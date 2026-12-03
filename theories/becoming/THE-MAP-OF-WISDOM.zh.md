@@ -2,7 +2,7 @@
 
 [English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
 
-*2026 年 11 月 28 日版，约需 18–23 分钟读完。*
+*2026 年 11 月 28 日版（2026 年 12 月 3 日更新），约需 23–29 分钟读完。*
 
 > **在碰任何数学之前，先问三个问题：**
 > **是什么维系它继续下去？哪些变化能到达它的决策？它们何时还来得及改变走向？**
@@ -75,6 +75,23 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 5. **守住切换后余裕：** 永远把储备余量维持在「发现延迟 + 转向消耗」之上，给转向留出真实缓冲。
 6. **把有限检查当证伪，不当永安绿灯：** 通过一千次测试只排除了已看到的违约，永远不签发「未来永远安全」的通行证。
 
+### 情绪与认知吸引子：具身心智如何在存活性锥内路由
+
+正因为大脑、身体、社会与 AI 都生长在**同一条相互贯通的因果流之中**而非站在其外，存活性锥并不止步于制度与软件——它也照亮了**情绪、欲望、嫉妒以及心智如何读懂他者心智**。
+
+在我们的形式模型里，单一语境无关的标量评分在交叉生态情境下失效，而试图对每个微观细节逐一全盘审议又会撞上代谢维护开销之墙——存活性由此被夹进居中的快速模式银行（`1 < 2 < 4`）。受这些形式切口启发，我们在 Stratum 2 提出一条可证伪假说：人与社会性动物的情绪与行为吸引子**并非**挂在理性旁边的非理性噪声，而是位于存活性锥内的低延迟、低功耗动力学路由层。在[情绪与行为吸引子地图](AFFECTIVE-ATTRACTORS.zh.md)与 [Paper 9 完整论文](../../papers/affective-attractors-and-moral-alignment/paper-zh.md)（`EA1`，`37` 条机器核验 Lean 4 定理：`27` 条零公理 L1 + `10` 条标准公理 L2）中，六大情绪族各自都呈现**活穿透吸引子**（连实境、有阻尼、可重校）与**死锁／劫持吸引子**（脱耦、自激过界、主动闭口或偏私闭包）的双面相图：
+
+- **预警与暂停：** 痛觉、恐惧与早期低耗抑制暂停（`止`）抢在储备与锁定倒计时之前转向，对照恐慌螺旋与创伤冻结（`λ = 1`）。
+- **边界重叠与止戈：** 有界愤怒、饱和死区（`止戈`）与宽恕重开，对照无阻尼复仇螺旋与冷酷战争。
+- **信任、内疚与滞后：** 健康内疚付费修复并保持纠偏传感端口敞开，对照毒羞耻主动关闭端口并耗竭归零；以及双稳态失信滞后——冲击跨过临界点后，仅靠环境恢复温和并不足以把滞留方拉回高信任盆地。
+- **关切半径：** 具身恻隐跨立场扩充，对照部落偏私排外与零关切冷漠中立。
+- **开放未来与主动探针：** 玩耍、好奇与健康困惑在储备预算内打破被动盲区，对照无预算鲁莽过探与僵化麻木。
+- **符号劫持与自蔽：** 损耗回耦解锁，对照代理成瘾锁死与主动自我致盲。
+
+[Paper 10](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md)（EA2）补上三族，形式包共 **38 条 Lean 4 定理（26 条零公理 L1 + 12 条 Std 3 L2）**。知足（够）能积出余裕，贪求棘轮则吃光起初的盈余。见贤思齐能缩小技能差距，恶意妒忌和红皇后争位却可耗尽双方。递归心智理论能帮助澄清误会，也可能因自封而加深猜疑。同样读准伙伴，行动仍可分为关切与攫取。冻结合成实验 `cognitive-attractors-lab` v1.0.0 共 1,360 幕，10/10 项判据吻合。过度询问的 80 幕全因储备耗竭而首破，逐步追踪才分清报警与首破的先后。[形式锚点](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2) · [留出结果](../../experiments/cognitive-attractors-lab/RESULTS.md) · [事后诊断](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
+
+两道严格的防火墙守住这座桥梁。其一（**防火墙一／规则 2**），预注册的合成压力实验室（[`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md)）只检验动力学模型一致性，从不替代真实神经科学或动物行为学实测：其 `v2.0.0` 留出运行（`1,360` 幕，`N = 80`/臂）匹配 **`9/10`** 项预注册判据（`8/9` 行为／壁垒判据 + `1/1` 软件防火墙锁，在 `14` 条含崩塌指标流上锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），诚实保留 **`H-A1-1` 为 `UNEXPECTED`**（`ScalarUtility` 存活 `31/80 = 0.3875`，高于严格的 `0.25` 上限，尽管仍显著败给四模情绪路由器的 `80/80`，`p = 3.55e-15`），并原样封存历史 `v1.1.0`（`7/10`）结果。其二（**防火墙二／`not_entails`**），若描述律满足参数独立性 `ParamIndep law`，在动力学 d 上有见证 `law d v`，且同一 d 上存在使 `¬ Target v₀` 成立的反赋值 v₀，则该律不能普遍推出这一关切目标。
+
 ---
 
 ## 4. 从文字的起源到形式化证明：不同世界如何协调，以及共有语言的四重边界
@@ -109,7 +126,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 恰恰就在这里，我们的 Lean 核心立下一道朴素而严格的逻辑边界，不论模型是哪一种：
 
-> **一条只谈动力学的定律从不提及「谁的损失算数」——因此没有任何可满足的纯动力学律，能在逻辑上迫使一个主体去在乎那些「伤害了也永不反噬回来」的单向依存者。**
+> **固定同一动力学 d。若关切单向依存者是目标，描述律满足 `ParamIndep law` 且有见证 `law d v`，而反赋值 v₀ 满足 `¬ Target v₀`，则在 v₀ 上描述律仍成立，关切目标却落空。**
 
 仅靠动力学推不出悬空的「应该」。是非在演化之中形成，形成于人，也形成于 AI。
 
@@ -134,6 +151,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 | **一眼看清形式数学核的不变量与防火墙横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
 | **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../tools/daoli.py) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
+| **看情绪、欲望、嫉妒与心智理论怎样落进存活性锥与双面相图（`EA1` / `EA2`）** | [情绪与行为吸引子地图](AFFECTIVE-ATTRACTORS.zh.md)（[English](AFFECTIVE-ATTRACTORS.md)） · [Paper 9 完整论文](../../papers/affective-attractors-and-moral-alignment/paper-zh.md) · [`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md) (EA1 · 37 · 9/10 · H-A1-1 UNEXPECTED) · [Paper 10](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md) · [`cognitive-attractors-lab` v1.0.0](../../experiments/cognitive-attractors-lab/RESULTS.md) (EA2 · 38 = 26 零公理 L1 + 12 Std 3 L2 · 10/10) · [POSTHOC-DIAGNOSTICS.md](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md) |
 | **深潜完整技术脊柱与核验总账** | [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
 | **在 60 分钟内自己跑一遍证明与失败记录** | [1 小时人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验总表](../../TESTS.zh.md) |
 | **读作者第一人称的初心与《道》之思** | [开篇：真理存在](OPENING.zh.md) · [THEWAY.md](../../THEWAY.md) |

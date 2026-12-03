@@ -84,6 +84,262 @@ Definitions and types:
 
 </details>
 
+<a id="module-6a440bce22ce"></a>
+
+<details>
+<summary>AlgebraicCancellation.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean`
+
+Imports: `AlgebraicCancellation.ArithmeticCircuits`, `AlgebraicCancellation.SignImpossibilityAndLowerBounds`, `AlgebraicCancellation.BosonSamplingPermanent`, `AlgebraicCancellation.AlgebraicBooleanFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L17) | 17 |
+| [AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L64) | 64 |
+
+Definitions and types:
+
+- `def` [AlgebraicCancellation.PolynomialSize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L11) (L11)
+- `def` [AlgebraicCancellation.benchmarkPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L13) (L13)
+- `structure` [AlgebraicCancellation.AlgebraicBenchmark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L52) (L52)
+- `def` [AlgebraicCancellation.AlgebraicBenchmark.vp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L56) (L56)
+- `def` [AlgebraicCancellation.AlgebraicBenchmark.vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L59) (L59)
+
+</details>
+
+<a id="module-a9a70e54648d"></a>
+
+<details>
+<summary>AlgebraicBooleanFirewall.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean`
+
+Imports: `AlgebraicCancellation.ArithmeticCircuits`, `AlgebraicCancellation.SignImpossibilityAndLowerBounds`, `AlgebraicCancellation.BosonSamplingPermanent`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ProjectionAudit.Core`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L23) | 23 |
+| [AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L35) | 35 |
+| [AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L57) | 57 |
+| [AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L65) | 65 |
+| [AlgebraicCancellation.machine_view_closed_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L75) | 75 |
+| [AlgebraicCancellation.algebraicCancellationLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L102) | 102 |
+| [AlgebraicCancellation.algebraic_cancellation_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L142) | 142 |
+| [AlgebraicCancellation.algebraic_cancellation_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L148) | 148 |
+
+Definitions and types:
+
+- `structure` [AlgebraicCancellation.ComplexityWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L13) (L13)
+- `def` [AlgebraicCancellation.BurgisserImplication](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L19) (L19)
+- `structure` [AlgebraicCancellation.FormalProofArtifact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L40) (L40)
+- `def` [AlgebraicCancellation.machineView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L45) (L45)
+- `def` [AlgebraicCancellation.IsFaithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L49) (L49)
+- `def` [AlgebraicCancellation.interpretedTruth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L52) (L52)
+- `inductive` [AlgebraicCancellation.CancellationExperiment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L85) (L85)
+- `def` [AlgebraicCancellation.cancellationPrediction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L91) (L91)
+- `def` [AlgebraicCancellation.AlgebraicCancellationLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L100) (L100)
+- `structure` [AlgebraicCancellation.AlgebraicCancellationSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L109) (L109)
+- `structure` [AlgebraicCancellation.AlgebraicSystemLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L113) (L113)
+- `def` [AlgebraicCancellation.algebraicCancellationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L125) (L125)
+
+</details>
+
+<a id="module-480db49a00e2"></a>
+
+<details>
+<summary>ArithmeticCircuits.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean`
+
+Imports: `Becoming.FieldElimination`, `Mathlib.LinearAlgebra.Matrix.Permanent`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`, `Mathlib.Algebra.CharP.Two`, `Mathlib.Tactic.Ring`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlgebraicCancellation.det_row_add_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L53) | 53 |
+| [AlgebraicCancellation.det_zero_of_two_rows_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L57) | 57 |
+| [AlgebraicCancellation.perm_allOnes_eq_factorial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L64) | 64 |
+| [AlgebraicCancellation.perm_allOnes_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L68) | 68 |
+| [AlgebraicCancellation.det_allOnes_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L74) | 74 |
+| [AlgebraicCancellation.permanent_eq_det_of_charTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L77) | 77 |
+| [AlgebraicCancellation.permanent_fin_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L84) | 84 |
+| [AlgebraicCancellation.twinRows_permanent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L94) | 94 |
+| [AlgebraicCancellation.perm_not_row_add_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L139) | 139 |
+| [AlgebraicCancellation.field_elimination_row_cancellation_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L162) | 162 |
+| [AlgebraicCancellation.perm2_slp_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L182) | 182 |
+| [AlgebraicCancellation.det2_slp_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L187) | 187 |
+| [AlgebraicCancellation.det3_slp_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L207) | 207 |
+
+Definitions and types:
+
+- `inductive` [AlgebraicCancellation.Gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L11) (L11)
+- `inductive` [AlgebraicCancellation.Program](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L17) (L17)
+- `def` [AlgebraicCancellation.Gate.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L21) (L21)
+- `def` [AlgebraicCancellation.Program.values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L28) (L28)
+- `structure` [AlgebraicCancellation.ArithDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L36) (L36)
+- `def` [AlgebraicCancellation.ArithDAG.size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L40) (L40)
+- `def` [AlgebraicCancellation.ArithDAG.evalWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L42) (L42)
+- `def` [AlgebraicCancellation.ArithDAG.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L45) (L45)
+- `abbrev` [AlgebraicCancellation.MonotoneArithDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L48) (L48)
+- `def` [AlgebraicCancellation.allOnes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L62) (L62)
+- `def` [AlgebraicCancellation.twinRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L91) (L91)
+- `def` [AlgebraicCancellation.products2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L173) (L173)
+- `def` [AlgebraicCancellation.perm2_slp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L177) (L177)
+- `def` [AlgebraicCancellation.det2_slp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L179) (L179)
+- `def` [AlgebraicCancellation.det3_slp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean#L194) (L194)
+
+</details>
+
+<a id="module-5e21643bcfcb"></a>
+
+<details>
+<summary>BosonSamplingPermanent.lean — 25 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean`
+
+Imports: `AlgebraicCancellation.ArithmeticCircuits`, `QuantumOperatorLayer`, `OperationalSpace.Models.QuantumL3`, `QuantumMultiBody.OperationalBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlgebraicCancellation.sum_orbitVector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L34) | 34 |
+| [AlgebraicCancellation.star_orbitVector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L40) | 40 |
+| [AlgebraicCancellation.orbitFactor_normalizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L48) | 48 |
+| [AlgebraicCancellation.orbit_transition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L58) | 58 |
+| [AlgebraicCancellation.bosonic_transition_eq_permanent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L92) | 92 |
+| [AlgebraicCancellation.fermionic_transition_eq_det](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L97) | 97 |
+| [AlgebraicCancellation.tensorPowerApply_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L102) | 102 |
+| [AlgebraicCancellation.bosonicState_inner_self_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L114) | 114 |
+| [AlgebraicCancellation.bosonicState_norm_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L119) | 119 |
+| [AlgebraicCancellation.fermionicState_inner_self_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L123) | 123 |
+| [AlgebraicCancellation.fermionicState_norm_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L128) | 128 |
+| [AlgebraicCancellation.orbit_exchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L133) | 133 |
+| [AlgebraicCancellation.bosonicState_exchange_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L150) | 150 |
+| [AlgebraicCancellation.fermionicState_exchange_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L154) | 154 |
+| [AlgebraicCancellation.hadamardBS_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L161) | 161 |
+| [AlgebraicCancellation.hong_ou_mandel_interference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L168) | 168 |
+| [AlgebraicCancellation.linear_optical_unitary_dpi_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L181) | 181 |
+
+Definitions and types:
+
+- `abbrev` [AlgebraicCancellation.ModeWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L11) (L11)
+- `def` [AlgebraicCancellation.orbitVector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L17) (L17)
+- `def` [AlgebraicCancellation.orbitFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L20) (L20)
+- `def` [AlgebraicCancellation.signedWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L22) (L22)
+- `def` [AlgebraicCancellation.bosonicState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L25) (L25)
+- `def` [AlgebraicCancellation.fermionicState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L28) (L28)
+- `def` [AlgebraicCancellation.tensorPowerApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L31) (L31)
+- `def` [AlgebraicCancellation.hadamardBS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean#L158) (L158)
+
+</details>
+
+<a id="module-a59a8a99b8e8"></a>
+
+<details>
+<summary>SignImpossibilityAndLowerBounds.lean — 81 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean`
+
+Imports: `AlgebraicCancellation.ArithmeticCircuits`, `Mathlib.Tactic.LinearCombination`, `Becoming.Kernel.FiniteCounting`, `Mathlib.LinearAlgebra.Matrix.SchurComplement`, `Mathlib.Data.Matrix.ColumnRowPartitioned`, `Mathlib.LinearAlgebra.Matrix.Hadamard`, `Mathlib.Algebra.MvPolynomial.Basic`, `Mathlib.LinearAlgebra.Matrix.Rank`, `Mathlib.Data.Fintype.Perm`, `Mathlib.Data.Nat.Choose.Central`, `Mathlib.Tactic.Positivity`, `Mathlib.Logic.Equiv.Fintype`, `Mathlib.Data.Fintype.Powerset`, `Mathlib.Data.Nat.Choose.Sum`, `Mathlib.GroupTheory.Perm.Sign`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlgebraicCancellation.polya_sign_flip_works_n2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L25) | 25 |
+| [AlgebraicCancellation.polya_charTwo_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L30) | 30 |
+| [AlgebraicCancellation.permanent_first_column](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L37) | 37 |
+| [AlgebraicCancellation.permanent_fin_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L45) | 45 |
+| [AlgebraicCancellation.polya_three_with_scalar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L55) | 55 |
+| [AlgebraicCancellation.polya_impossibility_n3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L87) | 87 |
+| [AlgebraicCancellation.permanent_border](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L97) | 97 |
+| [AlgebraicCancellation.det_border](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L103) | 103 |
+| [AlgebraicCancellation.hadamard_border](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L109) | 109 |
+| [AlgebraicCancellation.polya_impossibility_ge_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L117) | 117 |
+| [AlgebraicCancellation.grenetMatrix3_isAffine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L148) | 148 |
+| [AlgebraicCancellation.grenet_det7_computes_perm3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L169) | 169 |
+| [AlgebraicCancellation.permPoly_eq_matrix_permanent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L202) | 202 |
+| [AlgebraicCancellation.perm_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L224) | 224 |
+| [AlgebraicCancellation.rowDegree_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L232) | 232 |
+| [AlgebraicCancellation.colDegree_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L236) | 236 |
+| [AlgebraicCancellation.monomialDegree_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L240) | 240 |
+| [AlgebraicCancellation.rowDegree_perm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L244) | 244 |
+| [AlgebraicCancellation.colDegree_perm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L247) | 247 |
+| [AlgebraicCancellation.monomialDegree_var](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L251) | 251 |
+| [AlgebraicCancellation.supported_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L264) | 264 |
+| [AlgebraicCancellation.supported_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L269) | 269 |
+| [AlgebraicCancellation.balanced_register](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L286) | 286 |
+| [AlgebraicCancellation.mask_for_parse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L346) | 346 |
+| [AlgebraicCancellation.active_register_degrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L366) | 366 |
+| [AlgebraicCancellation.same_masks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L381) | 381 |
+| [AlgebraicCancellation.finite_injection_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L390) | 390 |
+| [AlgebraicCancellation.rectangle_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L404) | 404 |
+| [AlgebraicCancellation.balanced_choose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L424) | 424 |
+| [AlgebraicCancellation.balanced_register_capacity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L436) | 436 |
+| [AlgebraicCancellation.two_pow_le_choose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L459) | 459 |
+| [AlgebraicCancellation.jerrum_snir](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L473) | 473 |
+| [NonCommABP.contract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L522) | 522 |
+| [NonCommABP.forward_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L532) | 532 |
+| [NonCommABP.backward_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L543) | 543 |
+| [ncABP_hankel_factorizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L564) | 564 |
+| [ncABP_hankel_rank_le_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L577) | 577 |
+| [full_word_hankel_rank_le_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L594) | 594 |
+| [mem_initialRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L615) | 615 |
+| [slicePerm_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L626) | 626 |
+| [splice_surjective_forces_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L635) | 635 |
+| [nisan_layer_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L648) | 648 |
+| [nisan_ncPerm_layer_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L673) | 673 |
+| [nisan_ncDet_layer_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L676) | 676 |
+| [sum_width_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L679) | 679 |
+| [nisan_ncPerm_total_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L686) | 686 |
+| [nisan_ncDet_total_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L689) | 689 |
+
+Definitions and types:
+
+- `def` [AlgebraicCancellation.border](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L93) (L93)
+- `def` [AlgebraicCancellation.grenetMiddle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L132) (L132)
+- `def` [AlgebraicCancellation.grenetIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L135) (L135)
+- `def` [AlgebraicCancellation.grenetMatrix3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L139) (L139)
+- `def` [AlgebraicCancellation.IsAffineMatrixMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L145) (L145)
+- `abbrev` [AlgebraicCancellation.Exponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L194) (L194)
+- `abbrev` [AlgebraicCancellation.Poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L195) (L195)
+- `def` [AlgebraicCancellation.permMonomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L197) (L197)
+- `def` [AlgebraicCancellation.permPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L200) (L200)
+- `def` [AlgebraicCancellation.rowDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L228) (L228)
+- `def` [AlgebraicCancellation.colDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L229) (L229)
+- `def` [AlgebraicCancellation.monomialDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L230) (L230)
+- `def` [AlgebraicCancellation.Completes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L257) (L257)
+- `def` [AlgebraicCancellation.BalancedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L260) (L260)
+- `abbrev` [AlgebraicCancellation.registers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L276) (L276)
+- `inductive` [AlgebraicCancellation.FeedsProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L280) (L280)
+- `def` [AlgebraicCancellation.rowSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L343) (L343)
+- `def` [AlgebraicCancellation.colSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L344) (L344)
+- `abbrev` [Letter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L500) (L500)
+- `abbrev` [OrderedWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L501) (L501)
+- `structure` [NonCommABP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L503) (L503)
+- `def` [NonCommABP.forward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L512) (L512)
+- `def` [NonCommABP.backward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L516) (L516)
+- `def` [NonCommABP.coeff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L520) (L520)
+- `def` [splice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L556) (L556)
+- `def` [hankel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L560) (L560)
+- `def` [wordHankel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L588) (L588)
+- `def` [orderedCoeff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L602) (L602)
+- `def` [ncPerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L607) (L607)
+- `def` [ncDet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L608) (L608)
+- `abbrev` [Slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L610) (L610)
+- `def` [initialRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L612) (L612)
+- `def` [slicePerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L623) (L623)
+- `def` [sliceWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean#L632) (L632)
+
+</details>
+
 <a id="module-bc208760b971"></a>
 
 <details>
@@ -543,6 +799,97 @@ Definitions and types:
 - `def` [CausalFlowPhysics.ket0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1200) (L1200)
 - `def` [CausalFlowPhysics.ket00State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1204) (L1204)
 - `def` [CausalFlowPhysics.swapU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1287) (L1287)
+
+</details>
+
+<a id="module-1a8203e3ab26"></a>
+
+<details>
+<summary>CognitiveAttractorsCore.lean — 72 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.RelativePosition`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveAttractors.det_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L91) | 91 |
+| [CognitiveAttractors.det_orbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L97) | 97 |
+| [CognitiveAttractors.reach_det_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L103) | 103 |
+| [CognitiveAttractors.live_joy_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L162) | 162 |
+| [CognitiveAttractors.craving_ratchet_zero_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L188) | 188 |
+| [CognitiveAttractors.live_joy_sufficiency_stays_viable_with_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L298) | 298 |
+| [CognitiveAttractors.hedonic_neutral_trap_lacks_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L342) | 342 |
+| [CognitiveAttractors.craving_ratchet_drains_any_finite_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L379) | 379 |
+| [CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L424) | 424 |
+| [CognitiveAttractors.desire_loop_locks_when_reading_craving_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L452) | 452 |
+| [CognitiveAttractors.positional_zero_sum_and_level_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L491) | 491 |
+| [CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L520) | 520 |
+| [CognitiveAttractors.benign_emulation_preserves_joint_viability_and_skill_catchup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L608) | 608 |
+| [CognitiveAttractors.malicious_envy_sabotage_crashes_both_reserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L679) | 679 |
+| [CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L764) | 764 |
+| [CognitiveAttractors.tom_router_preserves_gfp_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L873) | 873 |
+| [CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L934) | 934 |
+| [CognitiveAttractors.first_order_tom_preserves_coordination_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L993) | 993 |
+| [CognitiveAttractors.tom_nesting_depth_sweet_spot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1104) | 1104 |
+| [CognitiveAttractors.open_inquiry_clears_false_suspicion_and_stays_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1200) | 1200 |
+| [CognitiveAttractors.sealed_paranoia_closes_inquiry_and_drains_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1255) | 1255 |
+| [CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1323) | 1323 |
+| [CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1437) | 1437 |
+| [CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1518) | 1518 |
+| [CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1543) | 1543 |
+| [CognitiveAttractors.cognitive_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1559) | 1559 |
+
+Definitions and types:
+
+- `def` [CognitiveAttractors.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L82) (L82)
+- `def` [CognitiveAttractors.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L86) (L86)
+- `structure` [CognitiveAttractors.SufficiencyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L126) (L126)
+- `inductive` [CognitiveAttractors.DesireMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L134) (L134)
+- `def` [CognitiveAttractors.desireStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L140) (L140)
+- `abbrev` [CognitiveAttractors.desireProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L148) (L148)
+- `abbrev` [CognitiveAttractors.desireOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L153) (L153)
+- `def` [CognitiveAttractors.headroomTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L158) (L158)
+- `def` [CognitiveAttractors.PosBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L512) (L512)
+- `structure` [CognitiveAttractors.EnvyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L561) (L561)
+- `inductive` [CognitiveAttractors.EnvyMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L572) (L572)
+- `def` [CognitiveAttractors.envyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L578) (L578)
+- `abbrev` [CognitiveAttractors.envyProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L591) (L591)
+- `abbrev` [CognitiveAttractors.envyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L596) (L596)
+- `def` [CognitiveAttractors.mutualHighSkillTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L601) (L601)
+- `structure` [CognitiveAttractors.ToMWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L843) (L843)
+- `inductive` [CognitiveAttractors.ToMAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L849) (L849)
+- `structure` [CognitiveAttractors.ToMRouter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L855) (L855)
+- `def` [CognitiveAttractors.ToMViabCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L860) (L860)
+- `def` [CognitiveAttractors.tomRouterOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L864) (L864)
+- `def` [CognitiveAttractors.tomWorldNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L900) (L900)
+- `def` [CognitiveAttractors.tomAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L908) (L908)
+- `def` [CognitiveAttractors.tomCoordStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L912) (L912)
+- `def` [CognitiveAttractors.egocentricEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L917) (L917)
+- `def` [CognitiveAttractors.firstOrderToMRouter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L922) (L922)
+- `inductive` [CognitiveAttractors.ToMMicroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1048) (L1048)
+- `def` [CognitiveAttractors.tomMicroStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1055) (L1055)
+- `def` [CognitiveAttractors.tomMicroActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1059) (L1059)
+- `def` [CognitiveAttractors.tomStepDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1064) (L1064)
+- `def` [CognitiveAttractors.tom0EgocentricPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1075) (L1075)
+- `def` [CognitiveAttractors.tom1PerspectivePartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1079) (L1079)
+- `def` [CognitiveAttractors.tomFullNestingPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1087) (L1087)
+- `def` [CognitiveAttractors.cognitiveUpkeepDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1095) (L1095)
+- `inductive` [CognitiveAttractors.MentalizingMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1145) (L1145)
+- `structure` [CognitiveAttractors.MentalizingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1151) (L1151)
+- `def` [CognitiveAttractors.clarifyCue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1158) (L1158)
+- `def` [CognitiveAttractors.mentalizingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1164) (L1164)
+- `abbrev` [CognitiveAttractors.mentalizingProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1182) (L1182)
+- `abbrev` [CognitiveAttractors.mentalizingOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1187) (L1187)
+- `def` [CognitiveAttractors.clearTrustTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1192) (L1192)
+- `structure` [CognitiveAttractors.SocialOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1390) (L1390)
+- `inductive` [CognitiveAttractors.SocialToMPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1398) (L1398)
+- `def` [CognitiveAttractors.socialToMStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1403) (L1403)
+- `abbrev` [CognitiveAttractors.socialToMOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1412) (L1412)
+- `def` [CognitiveAttractors.ToMAccuracyAndEgoSurvivalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1417) (L1417)
+- `def` [CognitiveAttractors.MutualCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1423) (L1423)
 
 </details>
 
@@ -3269,119 +3616,6 @@ Definitions and types:
 - `def` [FrontierB.TrustWriteSeparation.totalLeakDaoli](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean#L1376) (L1376)
 - `def` [FrontierB.TrustWriteSeparation.totalLeakB2Daoli](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean#L1380) (L1380)
 - `def` [FrontierB.TrustWriteSeparation.TrueReservePremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean#L1603) (L1603)
-
-</details>
-
-<a id="module-962cdfed72a6"></a>
-
-<details>
-<summary>GenerativeViability.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean`
-
-Imports: `GenerativeViability.Core`, `GenerativeViability.ReserveCoupledReading`, `GenerativeViability.HoldBeforeSteering`, `GenerativeViability.RefinedReadingPartitions`, `GenerativeViability.CoRegulationAndNetworks`, `GenerativeViability.PlanTransferAndOptions`, `GenerativeViability.NonPossessiveSupport`, `GenerativeViability.ContinuousFEPBridge`, `GenerativeViability.DynamicSubalgebraBoundary`, `GenerativeViability.ReserveCoupledReadingBridges`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-e8135b83b61d"></a>
-
-<details>
-<summary>CoRegulationAndNetworks.lean — 22 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean`
-
-Imports: `GenerativeViability.ReserveCoupledReading`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.natBlt_add_self_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L58) | 58 |
-| [GenerativeViability.coregTrajectory_after_withdrawal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L64) | 64 |
-| [GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L76) | 76 |
-| [GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L175) | 175 |
-| [GenerativeViability.anyNode_true_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L278) | 278 |
-| [GenerativeViability.networkUnlockedAt_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L296) | 296 |
-| [GenerativeViability.networkUnlockedAt_step_edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L303) | 303 |
-| [GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L331) | 331 |
-
-Definitions and types:
-
-- `def` [GenerativeViability.scaffoldCounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L39) (L39)
-- `def` [GenerativeViability.coregTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L42) (L42)
-- `def` [GenerativeViability.coregFocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L53) (L53)
-- `def` [GenerativeViability.deepLockedCounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L74) (L74)
-- `def` [GenerativeViability.peerCanUnlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L157) (L157)
-- `def` [GenerativeViability.peerCoregTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L161) (L161)
-- `def` [GenerativeViability.peerCoregFocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L170) (L170)
-- `def` [GenerativeViability.pooledSocietyCounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L268) (L268)
-- `def` [GenerativeViability.anyNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L274) (L274)
-- `def` [GenerativeViability.networkUnlockedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L290) (L290)
-- `def` [GenerativeViability.networkNodeFocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L312) (L312)
-- `def` [GenerativeViability.ringAdj3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L320) (L320)
-- `def` [GenerativeViability.specialistCounts3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L326) (L326)
-- `def` [GenerativeViability.societyNodes3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean#L329) (L329)
-
-</details>
-
-<a id="module-f67de64a6693"></a>
-
-<details>
-<summary>ContinuousFEPBridge.lean — 38 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean`
-
-Imports: `GenerativeViability.Core`, `ObservationalFidelity`, `FreeEnergyReals`, `ExpectedFreeEnergyReals`, `OperationalSpace.DonskerVaradhan`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Finset.Basic`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.viable_kernel_via_slack_refinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L71) | 71 |
-| [GenerativeViability.refined_macro_kernel_certifies_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L122) | 122 |
-| [GenerativeViability.l2Burden_zero_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L231) | 231 |
-| [GenerativeViability.sum_mul_le_sup_of_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L237) | 237 |
-| [GenerativeViability.exists_dirac_attains_sup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L246) | 246 |
-| [GenerativeViability.l2ListToFinsetNonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L254) | 254 |
-| [GenerativeViability.l2LeFoldExtMin_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L260) | 260 |
-| [GenerativeViability.l2FoldExtMax_eq_fin_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L273) | 273 |
-| [GenerativeViability.l2FoldExtMin_eq_fin_inf'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L287) | 287 |
-| [GenerativeViability.variational_burden_minimax_at_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L301) | 301 |
-| [GenerativeViability.variational_burden_freeEnergy_and_cone_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L395) | 395 |
-| [GenerativeViability.expectedFreeEnergy_policy_compatibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L481) | 481 |
-| [GenerativeViability.exteroceptiveTrace_step_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L517) | 517 |
-| [GenerativeViability.exteroceptiveTrace_eq_six_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L522) | 522 |
-| [GenerativeViability.twoWorld_pigeonhole_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L543) | 543 |
-| [GenerativeViability.twoWorld_probe_some_at_0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L607) | 607 |
-| [GenerativeViability.twoWorld_probe_none_at_fine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L615) | 615 |
-| [GenerativeViability.twoWorldInv_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L620) | 620 |
-| [GenerativeViability.two_world_exteroceptive_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L691) | 691 |
-| [GenerativeViability.phase_coupled_fixed_partition_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L799) | 799 |
-| [GenerativeViability.l2Burden_eq_neg_dvObjective_add_iface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L837) | 837 |
-| [GenerativeViability.donskerVaradhan_supersedes_binary_tau_switch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L862) | 862 |
-
-Definitions and types:
-
-- `def` [GenerativeViability.refinedMicroKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L93) (L93)
-- `def` [GenerativeViability.coarseProj32](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L104) (L104)
-- `def` [GenerativeViability.fairFin2Dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L109) (L109)
-- `def` [GenerativeViability.coarseMacroKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L114) (L114)
-- `def` [GenerativeViability.sharpMacroKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L117) (L117)
-- `def` [GenerativeViability.l2Burden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L223) (L223)
-- `def` [GenerativeViability.IsDistOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L228) (L228)
-- `def` [GenerativeViability.twoWorldXs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L494) (L494)
-- `def` [GenerativeViability.twoWorldActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L495) (L495)
-- `def` [GenerativeViability.twoWorldPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L497) (L497)
-- `def` [GenerativeViability.twoWorldIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L504) (L504)
-- `def` [GenerativeViability.twoWorldO₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L505) (L505)
-- `def` [GenerativeViability.twoWorldProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L506) (L506)
-- `def` [GenerativeViability.twoWorldOFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L507) (L507)
-- `def` [GenerativeViability.exteroceptiveTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L509) (L509)
-- `def` [GenerativeViability.twoWorldInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean#L602) (L602)
 
 </details>
 

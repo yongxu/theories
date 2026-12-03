@@ -11,6 +11,100 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 3
 
+<a id="module-08557fbeffed"></a>
+
+<details>
+<summary>QuantumL3.lean — 75 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.Classicality`, `OperationalSpace.PureMarginalFactorization`, `OperationalSpace.Models.ClassicalL2`, `QuantumOperatorLayer`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Models.QuantumL3.herm_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L74) | 74 |
+| [OperationalSpace.Models.QuantumL3.herm_smul_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L77) | 77 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseNorm_eq_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L110) | 110 |
+| [OperationalSpace.Models.QuantumL3.quantum_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L123) | 123 |
+| [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L148) | 148 |
+| [OperationalSpace.Models.QuantumL3.densityToState_stateToDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L153) | 153 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L159) | 159 |
+| [OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L183) | 183 |
+| [OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L193) | 193 |
+| [OperationalSpace.Models.QuantumL3.elemMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L207) | 207 |
+| [OperationalSpace.Models.QuantumL3.symMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L221) | 221 |
+| [OperationalSpace.Models.QuantumL3.symMat_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L227) | 227 |
+| [OperationalSpace.Models.QuantumL3.skewMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L240) | 240 |
+| [OperationalSpace.Models.QuantumL3.skewMat_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L250) | 250 |
+| [OperationalSpace.Models.QuantumL3.symBasis_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L262) | 262 |
+| [OperationalSpace.Models.QuantumL3.skewBasis_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L266) | 266 |
+| [OperationalSpace.Models.QuantumL3.herm_eq_sum_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L271) | 271 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L362) | 362 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L369) | 369 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L374) | 374 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L385) | 385 |
+| [OperationalSpace.Models.QuantumL3.vecMulVec_self_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L413) | 413 |
+| [OperationalSpace.Models.QuantumL3.trace_mul_vecMulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L423) | 423 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_eq_of_trace_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L433) | 433 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_psd_of_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L451) | 451 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_quantumUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L463) | 463 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_unit_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L470) | 470 |
+| [OperationalSpace.Models.QuantumL3.kronecker_add_left_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L478) | 478 |
+| [OperationalSpace.Models.QuantumL3.kronecker_smul_left_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L486) | 486 |
+| [OperationalSpace.Models.QuantumL3.traceForm_add_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L585) | 585 |
+| [OperationalSpace.Models.QuantumL3.traceForm_one_sub_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L591) | 591 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L609) | 609 |
+| [OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L619) | 619 |
+| [OperationalSpace.Models.QuantumL3.one_sub_projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L657) | 657 |
+| [OperationalSpace.Models.QuantumL3.one_sub_projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L662) | 662 |
+| [OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L682) | 682 |
+| [OperationalSpace.Models.QuantumL3.ludersInstrument_totalChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L710) | 710 |
+| [OperationalSpace.Models.QuantumL3.ludersInstrument_branchEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L718) | 718 |
+| [OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L745) | 745 |
+| [OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs_plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L753) | 753 |
+| [OperationalSpace.Models.QuantumL3.quantumSeparable_iff_isSeparableState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L792) | 792 |
+| [OperationalSpace.Models.QuantumL3.rieszHerm_involutionEffect_signedForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L851) | 851 |
+| [OperationalSpace.Models.QuantumL3.chshValue_involutionEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L863) | 863 |
+| [OperationalSpace.Models.QuantumL3.chshBounded_involutions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L892) | 892 |
+| [OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L911) | 911 |
+| [OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L926) | 926 |
+| [OperationalSpace.Models.QuantumL3.quantumBipartiteComposite_prodState_densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L964) | 964 |
+| [OperationalSpace.Models.QuantumL3.quantum_baseDist_zeroQubit_plusState_expands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L972) | 972 |
+| [OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L990) | 990 |
+| [OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L1007) | 1007 |
+| [OperationalSpace.Models.QuantumL3.diagEmbedChannel_applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L1042) | 1042 |
+| [OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L1052) | 1052 |
+
+Definitions and types:
+
+- `abbrev` [OperationalSpace.Models.QuantumL3.HermMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L71) (L71)
+- `def` [OperationalSpace.Models.QuantumL3.quantumUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L83) (L83)
+- `def` [OperationalSpace.Models.QuantumL3.quantumBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L93) (L93)
+- `def` [OperationalSpace.Models.QuantumL3.densityToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L132) (L132)
+- `def` [OperationalSpace.Models.QuantumL3.stateToDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L139) (L139)
+- `def` [OperationalSpace.Models.QuantumL3.krausOperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L169) (L169)
+- `def` [OperationalSpace.Models.QuantumL3.elemMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L204) (L204)
+- `def` [OperationalSpace.Models.QuantumL3.symMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L218) (L218)
+- `def` [OperationalSpace.Models.QuantumL3.symBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L233) (L233)
+- `def` [OperationalSpace.Models.QuantumL3.skewMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L237) (L237)
+- `def` [OperationalSpace.Models.QuantumL3.skewBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L259) (L259)
+- `def` [OperationalSpace.Models.QuantumL3.rieszHerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L358) (L358)
+- `def` [OperationalSpace.Models.QuantumL3.quantumProdForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L495) (L495)
+- `def` [OperationalSpace.Models.QuantumL3.quantumBipartiteComposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L509) (L509)
+- `def` [OperationalSpace.Models.QuantumL3.traceForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L574) (L574)
+- `def` [OperationalSpace.Models.QuantumL3.effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L598) (L598)
+- `def` [OperationalSpace.Models.QuantumL3.projZ0Effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L667) (L667)
+- `def` [OperationalSpace.Models.QuantumL3.projXPlusEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L673) (L673)
+- `def` [OperationalSpace.Models.QuantumL3.ludersInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L691) (L691)
+- `abbrev` [OperationalSpace.Models.QuantumL3.pauliZLudersInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L738) (L738)
+- `def` [OperationalSpace.Models.QuantumL3.QuantumSeparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L787) (L787)
+- `def` [OperationalSpace.Models.QuantumL3.involutionEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L834) (L834)
+- `def` [OperationalSpace.Models.QuantumL3.diagEmbedChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean#L1021) (L1021)
+
+</details>
+
 <a id="module-010590d3456b"></a>
 
 <details>
@@ -924,7 +1018,7 @@ Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `ProjectionAudit
 <details>
 <summary>Core.lean — 18 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) · [Theory](../../topics/COMPLEXITY-BOUNDARY-CHARTER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean`
 
@@ -3166,6 +3260,115 @@ Definitions and types:
 - `def` [«见道».«随境心»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean#L174) (L174)
 - `inductive` [«见道».«语境»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean#L179) (L179)
 - `def` [«见道».«机心»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean#L185) (L185)
+
+</details>
+
+<a id="module-8090dbd456e8"></a>
+
+<details>
+<summary>SocietalAllostasisCore.lean — 90 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) · [Theory](../../SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean`
+
+Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `ProjectionAudit.TwoProjections`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.Handoff`, `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, `Becoming.Boundaries`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SocietalAllostasis.region_kernel_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L25) | 25 |
+| [SocietalAllostasis.five_axis_dance_each_coordinate_matters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L74) | 74 |
+| [SocietalAllostasis.slogan_fiber_split_across_quadrants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L124) | 124 |
+| [SocietalAllostasis.slogan_split_localizes_situation_axis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L153) | 153 |
+| [SocietalAllostasis.situational_steering_certifies_both_quadrants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L162) | 162 |
+| [SocietalAllostasis.prescriptive_chain_sound_and_firewall2_honest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L206) | 206 |
+| [SocietalAllostasis.clock_progress_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L262) | 262 |
+| [SocietalAllostasis.static_homeostasis_breaks_under_environment_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L279) | 279 |
+| [SocietalAllostasis.monoculture_efficiency_collapses_on_first_offmodel_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L302) | 302 |
+| [SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L312) | 312 |
+| [SocietalAllostasis.static_vs_monoculture_vs_allostatic_dance_trichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L344) | 344 |
+| [SocietalAllostasis.top_down_moral_preaching_alienated_by_meso_amplifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L389) | 389 |
+| [SocietalAllostasis.institutional_rules_arbitraged_without_micro_deblinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L405) | 405 |
+| [SocietalAllostasis.three_scale_aligned_coupling_preserves_kernel_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L414) | 414 |
+| [SocietalAllostasis.nested_three_scale_necessity_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L435) | 435 |
+| [SocietalAllostasis.late_turn_exceeds_headroom_and_crashes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L458) | 458 |
+| [SocietalAllostasis.shock_therapy_crashes_where_staged_revocable_turn_succeeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L469) | 469 |
+| [SocietalAllostasis.staging_without_recovery_can_exhaust_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L494) | 494 |
+| [SocietalAllostasis.irrevocable_emergency_guardian_locks_vs_revocable_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L515) | 515 |
+| [SocietalAllostasis.single_guardian_blind_spot_refutes_central_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L553) | 553 |
+| [SocietalAllostasis.complementary_public_witnesses_eliminate_guardian_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L561) | 561 |
+| [SocietalAllostasis.public_infrastructure_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L602) | 602 |
+| [SocietalAllostasis.public_infrastructure_firewall2_and_shengsheng_boundary_seat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L614) | 614 |
+| [SocietalAllostasis.societal_allostasis_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L632) | 632 |
+
+Definitions and types:
+
+- `structure` [SocietalAllostasis.SocState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L34) (L34)
+- `def` [SocietalAllostasis.InDance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L42) (L42)
+- `def` [SocietalAllostasis.RigidQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L45) (L45)
+- `def` [SocietalAllostasis.FragQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L46) (L46)
+- `inductive` [SocietalAllostasis.SituationQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L48) (L48)
+- `def` [SocietalAllostasis.dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L52) (L52)
+- `def` [SocietalAllostasis.rigid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L53) (L53)
+- `def` [SocietalAllostasis.fragmented](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L54) (L54)
+- `def` [SocietalAllostasis.fatal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L55) (L55)
+- `def` [SocietalAllostasis.situationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L56) (L56)
+- `def` [SocietalAllostasis.civicProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L64) (L64)
+- `def` [SocietalAllostasis.civicTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L66) (L66)
+- `def` [SocietalAllostasis.CivicSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L68) (L68)
+- `def` [SocietalAllostasis.dance_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L71) (L71)
+- `def` [SocietalAllostasis.dance_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L85) (L85)
+- `def` [SocietalAllostasis.trapped_not_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L94) (L94)
+- `def` [SocietalAllostasis.fatal_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L106) (L106)
+- `def` [SocietalAllostasis.centralizeCoordinate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L111) (L111)
+- `def` [SocietalAllostasis.deregulatePluralize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L113) (L113)
+- `def` [SocietalAllostasis.steer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L115) (L115)
+- `def` [SocietalAllostasis.verbal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L118) (L118)
+- `def` [SocietalAllostasis.centralWorks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L119) (L119)
+- `def` [SocietalAllostasis.pluralWorks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L121) (L121)
+- `def` [SocietalAllostasis.ShengSheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L183) (L183)
+- `def` [SocietalAllostasis.directedSteer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L184) (L184)
+- `def` [SocietalAllostasis.Situation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L186) (L186)
+- `def` [SocietalAllostasis.Prescription](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L187) (L187)
+- `def` [SocietalAllostasis.diagnosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L188) (L188)
+- `def` [SocietalAllostasis.protectedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L192) (L192)
+- `def` [SocietalAllostasis.audited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L197) (L197)
+- `def` [SocietalAllostasis.action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L201) (L201)
+- `def` [SocietalAllostasis.sub_below_positive_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L223) (L223)
+- `structure` [SocietalAllostasis.Environment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L235) (L235)
+- `def` [SocietalAllostasis.envCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L242) (L242)
+- `def` [SocietalAllostasis.natDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L243) (L243)
+- `structure` [SocietalAllostasis.TrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L246) (L246)
+- `def` [SocietalAllostasis.movingBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L251) (L251)
+- `def` [SocietalAllostasis.trackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L253) (L253)
+- `def` [SocietalAllostasis.trackingStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L257) (L257)
+- `def` [SocietalAllostasis.futureTimes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L258) (L258)
+- `structure` [SocietalAllostasis.NestedSociety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L367) (L367)
+- `def` [SocietalAllostasis.NestedSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L372) (L372)
+- `def` [SocietalAllostasis.NestedAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L373) (L373)
+- `def` [SocietalAllostasis.nestedDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L377) (L377)
+- `def` [SocietalAllostasis.nestedCrash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L380) (L380)
+- `def` [SocietalAllostasis.nestedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L382) (L382)
+- `def` [SocietalAllostasis.nestedTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L386) (L386)
+- `def` [SocietalAllostasis.stagedReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L449) (L449)
+- `def` [SocietalAllostasis.remaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L450) (L450)
+- `def` [SocietalAllostasis.delayedReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L451) (L451)
+- `def` [SocietalAllostasis.targetAfterShock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L452) (L452)
+- `def` [SocietalAllostasis.reformStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L455) (L455)
+- `def` [SocietalAllostasis.handoffProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L500) (L500)
+- `def` [SocietalAllostasis.handoffRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L502) (L502)
+- `def` [SocietalAllostasis.handoffInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L503) (L503)
+- `def` [SocietalAllostasis.handoffReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L509) (L509)
+- `def` [SocietalAllostasis.qA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L546) (L546)
+- `def` [SocietalAllostasis.qB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L547) (L547)
+- `def` [SocietalAllostasis.publicSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L548) (L548)
+- `def` [SocietalAllostasis.jointAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L549) (L549)
+- `def` [SocietalAllostasis.jointClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L550) (L550)
+- `def` [SocietalAllostasis.PublicFiniteCalm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L588) (L588)
+- `def` [SocietalAllostasis.majorityBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L606) (L606)
+- `def` [SocietalAllostasis.inclusiveBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L607) (L607)
+- `def` [SocietalAllostasis.minorityCounted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L608) (L608)
+- `def` [SocietalAllostasis.PublicBoundarySeat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L609) (L609)
 
 </details>
 

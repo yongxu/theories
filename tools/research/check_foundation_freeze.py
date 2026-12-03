@@ -10,9 +10,8 @@ Reads `_process/FOUNDATION-FREEZE-v1.json` and inspects live repository state:
     non-private declaration coverage (including `«...»` identifiers) against live
     source; byte-exact SHA-256 hashing (`read_bytes()`); `0` nonempty authored axioms;
     flagship modules; and `market_names` debt.
-  - Tier B periphery manifest (`periphery-manifest.json`): exact 19/19 (17 Mathlib /
-    2 non-Mathlib) split, unique `(module, source, receipt)` 1-to-1 bindings,
-    mandatory `bridge_module` + non-empty `modules[]` receipt ownership, valid
+  - Tier B periphery manifest (`periphery-manifest.json`): configured exact entry/layer/Mathlib split, unique `(module, source, receipt)` 1-to-1 bindings,
+    explicit `bridge_module` or validated nested schema-3 package ownership, valid
     JSON-object receipts, and exact `source_paths == source_sha256` freshness (`0` stale).
   - Tier C runtime/auditor/replay/tamper paths: all configured artifacts exist.
   - Completion criterion (`COVERAGE.json` / `COMPLETION.md`): K1-K7 met with `0` findings.
@@ -43,6 +42,9 @@ from typing import Any
 import unicodedata
 
 sys.dont_write_bytecode = True
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.research.lean_receipts import normalize_sources
 
 DEFAULT_SPEC_REL = "_process/FOUNDATION-FREEZE-v1.json"
 
@@ -1152,6 +1154,10 @@ def check_tier_b_periphery(
                 if parse_ok and not isinstance(rdata, dict):
                     problems.append("receipt root must be a JSON object")
                 elif isinstance(rdata, dict):
+                    try:
+                        rdata = normalize_sources(rdata, mod_name, own_rel)
+                    except ValueError as exc:
+                        problems.append(str(exc))
                     status = rdata.get("status")
                     utc = rdata.get("utc")
                     if status != "passed":

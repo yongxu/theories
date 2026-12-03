@@ -1,4 +1,5 @@
 import copy
+import fcntl
 import json
 from pathlib import Path
 import tempfile
@@ -9,6 +10,33 @@ from tools.research import registry, navigation, research, lean_catalogue
 
 
 class ArchitectureTests(unittest.TestCase):
+    def test_live_markdown_skips_deleted_tracked_paths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'current.md').write_text('# Current\n')
+            with patch.object(research.moves, 'inventory', return_value=['removed.md', 'current.md']):
+                self.assertEqual(research.live_markdown(root), ['current.md'])
+
+    def test_existing_render_lock_needs_no_write_access_and_remains_exclusive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            lock = Path(folder) / 'research-navigation.lock'
+            lock.touch()
+            real_open = Path.open
+
+            def read_only(path, mode='r', *args, **kwargs):
+                if path == lock:
+                    self.assertEqual(mode, 'r')
+                return real_open(path, mode, *args, **kwargs)
+
+            with patch.object(research.subprocess, 'check_output', return_value=str(lock)), \
+                    patch.object(Path, 'open', read_only):
+                with research.render_lock():
+                    with lock.open('r') as contender:
+                        with self.assertRaises(BlockingIOError):
+                            fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                with lock.open('r') as released:
+                    fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
     def test_changed_source_selects_downstream_consumers(self):
         records = [{'id': 'a', '_record_path': 'r/a.json', 'references': [{'path': 'A.lean'}], 'dependencies': []},
                    {'id': 'b', '_record_path': 'r/b.json', 'references': [], 'dependencies': [{'id': 'a'}]},

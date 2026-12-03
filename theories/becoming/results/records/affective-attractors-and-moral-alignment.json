@@ -138,7 +138,7 @@
       "path": "theories/becoming/AFFECTIVE-ATTRACTORS.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "e685bbb98383ff053e75a04812cc00cce38af0a5c9490f69402c7343969d1992"
+      "sha256": "23d80bfa8fde5ffed8018512ef8537eeb7f2bccfe2355cdfc961fce1bb1204af"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",

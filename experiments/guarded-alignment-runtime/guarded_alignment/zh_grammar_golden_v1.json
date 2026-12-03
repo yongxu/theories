@@ -1,0 +1,2404 @@
+{
+  "version": 1,
+  "schema_id": "prc-zh-grammar-v1",
+  "scopes": {
+    "gold": {
+      "declarations": [
+        {"id":"bee","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Bee"},"aliases":[{"namespace":"glyph","spelling":"蜂"}],"genus":"animal","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"Iteration","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"Divergence","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"honey","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Honey"},"aliases":[{"namespace":"glyph","spelling":"蜜"}],"genus":"produce","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"cow","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Cattle"},"aliases":[{"namespace":"glyph","spelling":"牛"}],"genus":"animal","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"milk","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Milk"},"aliases":[{"namespace":"glyph","spelling":"奶"}],"genus":"produce","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"policy","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Policy"},"aliases":[{"namespace":"glyph","spelling":"策"}],"genus":null,"head_interface":"purpose","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"limit","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Limit"},"aliases":[{"namespace":"glyph","spelling":"限"}],"genus":null,"head_interface":"threshold","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"rate","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Rate"},"aliases":[{"namespace":"glyph","spelling":"率"}],"genus":null,"head_interface":"rate","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"kernel","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Kernel"},"aliases":[{"namespace":"glyph","spelling":"核"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"support","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Support"},"aliases":[{"namespace":"glyph","spelling":"扶"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"ticket","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Ticket"},"aliases":[{"namespace":"glyph","spelling":"票"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"person","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Person"},"aliases":[{"namespace":"glyph","spelling":"人"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Person"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"fan","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Fan"},"aliases":[{"namespace":"glyph","spelling":"扇"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"set","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Set"},"aliases":[{"namespace":"glyph","spelling":"集"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"way","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Way"},"aliases":[{"namespace":"glyph","spelling":"道"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"lock","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Lock"},"aliases":[{"namespace":"glyph","spelling":"锁"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"foldingFan","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Fan"},"aliases":[{"namespace":"glyph","spelling":"折扇"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"step","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Step"},"aliases":[{"namespace":"glyph","spelling":"步"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Step"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"generation","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Generation"},"aliases":[{"namespace":"glyph","spelling":"代"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Generation"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"stage","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Stage"},"aliases":[{"namespace":"glyph","spelling":"阶"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Stage"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"cycle","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Cycle"},"aliases":[{"namespace":"glyph","spelling":"环"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Cycle"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"boundary","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Boundary"},"aliases":[{"namespace":"glyph","spelling":"界"}],"genus":null,"head_interface":"threshold","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"beginning","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Beginning"},"aliases":[{"namespace":"glyph","spelling":"初"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"guard","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Guardable"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"守"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"withdraw","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Support"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"撤"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"returnTicket","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Ticket"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"退"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"obscure","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"蔽"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":["agent","patient"],"endpoint":null,"coord":null},
+        {"id":"fold","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Fan"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"折"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"close","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Closeable"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"闭"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"move","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Way"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"动"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"dry","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Lock"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"枯"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"through","kind":"result_state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Barrier"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"透"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Barrier"}},"coord":null},
+        {"id":"exhausted","kind":"result_state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Stock"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"尽"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":{"axis":"depletion","carrier":{"tag":"NamedTy","id":"Obj.Stock"}},"coord":null},
+        {"id":"slow","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Process"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"缓"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":true,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"frequent","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Process"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"屡"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"pierce","kind":"action","ty":{"tag":"NamedTy","id":"PassAction"},"aliases":[{"namespace":"glyph","spelling":"穿"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Barrier"}},"coord":null},
+        {"id":"consume","kind":"action","ty":{"tag":"NamedTy","id":"FlowAction"},"aliases":[{"namespace":"glyph","spelling":"耗"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":{"axis":"depletion","carrier":{"tag":"NamedTy","id":"Obj.Stock"}},"coord":{"family":"flow","member":"out","pole":-1}},
+        {"id":"supply","kind":"action","ty":{"tag":"NamedTy","id":"FlowAction"},"aliases":[{"namespace":"glyph","spelling":"补"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"flow","member":"in","pole":1}},
+        {"id":"split","kind":"action","ty":{"tag":"NamedTy","id":"PartitionAction"},"aliases":[{"namespace":"glyph","spelling":"分"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"partition","member":"apart","pole":-1}},
+        {"id":"join","kind":"action","ty":{"tag":"NamedTy","id":"PartitionAction"},"aliases":[{"namespace":"glyph","spelling":"合"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"partition","member":"together","pole":1}},
+        {"id":"choose","kind":"action","ty":{"tag":"NamedTy","id":"ChoiceAction"},"aliases":[{"namespace":"glyph","spelling":"选"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"probe","kind":"action","ty":{"tag":"NamedTy","id":"ProbeAction"},"aliases":[{"namespace":"glyph","spelling":"探"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"perish","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"亡"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"t","kind":"entity","ty":{"tag":"NamedTy","id":"Obj.Closeable"},"aliases":[{"namespace":"glyph","spelling":"t"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"FlowAction","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[{"namespace":"glyph","spelling":"FlowAction"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"PartitionAction","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[{"namespace":"glyph","spelling":"PartitionAction"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [{"id":"product_of","modifier_genus":"animal","head_genus":"produce"},{"id":"associated_product","modifier_genus":"produce","head_genus":"animal"}],
+      "spellings": [],
+      "subtype_edges": [["Obj.Set","Obj.Closeable"],["Obj.Way","Obj.Closeable"],["Obj.Kernel","Obj.Guardable"],["Obj.Boundary","Obj.Guardable"]],
+      "topic": {"tag":"Term","node":{"tag":"Global","id":"t"}},
+      "binder_default": null
+    },
+    "renamed": {
+      "declarations": [
+        {"id":"bee","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Bee"},"aliases":[{"namespace":"glyph","spelling":"㐀"}],"genus":"animal","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"Iteration","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"Divergence","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"honey","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Honey"},"aliases":[{"namespace":"glyph","spelling":"㐁"}],"genus":"produce","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"cow","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Cattle"},"aliases":[{"namespace":"glyph","spelling":"㐂"}],"genus":"animal","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"milk","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Milk"},"aliases":[{"namespace":"glyph","spelling":"㐃"}],"genus":"produce","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"policy","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Policy"},"aliases":[{"namespace":"glyph","spelling":"㐄"}],"genus":null,"head_interface":"purpose","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"limit","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Limit"},"aliases":[{"namespace":"glyph","spelling":"㐅"}],"genus":null,"head_interface":"threshold","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"rate","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Rate"},"aliases":[{"namespace":"glyph","spelling":"㐆"}],"genus":null,"head_interface":"rate","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"kernel","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Kernel"},"aliases":[{"namespace":"glyph","spelling":"㐇"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"support","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Support"},"aliases":[{"namespace":"glyph","spelling":"㐈"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"ticket","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Ticket"},"aliases":[{"namespace":"glyph","spelling":"㐉"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"person","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Person"},"aliases":[{"namespace":"glyph","spelling":"㐊"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Person"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"fan","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Fan"},"aliases":[{"namespace":"glyph","spelling":"㐋"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"set","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Set"},"aliases":[{"namespace":"glyph","spelling":"㐌"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"way","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Way"},"aliases":[{"namespace":"glyph","spelling":"㐍"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"lock","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Lock"},"aliases":[{"namespace":"glyph","spelling":"㐎"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"foldingFan","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Fan"},"aliases":[{"namespace":"glyph","spelling":"㐏㐋"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"step","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Step"},"aliases":[{"namespace":"glyph","spelling":"㐐"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Step"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"generation","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Generation"},"aliases":[{"namespace":"glyph","spelling":"㐑"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Generation"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"stage","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Stage"},"aliases":[{"namespace":"glyph","spelling":"㐒"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Stage"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"cycle","kind":"count_measure","ty":{"tag":"NamedTy","id":"Class.Cycle"},"aliases":[{"namespace":"glyph","spelling":"㐓"}],"genus":null,"head_interface":null,"count_domain":{"tag":"NamedTy","id":"Obj.Cycle"},"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"boundary","kind":"scale_measure","ty":{"tag":"NamedTy","id":"Class.Boundary"},"aliases":[{"namespace":"glyph","spelling":"㐔"}],"genus":null,"head_interface":"threshold","count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"beginning","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Beginning"},"aliases":[{"namespace":"glyph","spelling":"㐕"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"guard","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Guardable"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐖"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"withdraw","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Support"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐗"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"returnTicket","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Ticket"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐘"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"obscure","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐙"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":["agent","patient"],"endpoint":null,"coord":null},
+        {"id":"fold","kind":"action","ty":{"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}},{"role":"patient","ty":{"tag":"NamedTy","id":"Obj.Fan"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐏"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":true,"theme":"patient","subject_views":[],"endpoint":null,"coord":null},
+        {"id":"close","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Closeable"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐚"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"move","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Way"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐛"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"dry","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Lock"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐜"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"through","kind":"result_state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Barrier"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐝"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Barrier"}},"coord":null},
+        {"id":"exhausted","kind":"result_state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Stock"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐞"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":{"axis":"depletion","carrier":{"tag":"NamedTy","id":"Obj.Stock"}},"coord":null},
+        {"id":"slow","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Process"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐟"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":true,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"frequent","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Process"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"㐠"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null},
+        {"id":"pierce","kind":"action","ty":{"tag":"NamedTy","id":"PassAction"},"aliases":[{"namespace":"glyph","spelling":"㐡"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Barrier"}},"coord":null},
+        {"id":"consume","kind":"action","ty":{"tag":"NamedTy","id":"FlowAction"},"aliases":[{"namespace":"glyph","spelling":"㐢"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":{"axis":"depletion","carrier":{"tag":"NamedTy","id":"Obj.Stock"}},"coord":{"family":"flow","member":"out","pole":-1}},
+        {"id":"supply","kind":"action","ty":{"tag":"NamedTy","id":"FlowAction"},"aliases":[{"namespace":"glyph","spelling":"㐣"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"flow","member":"in","pole":1}},
+        {"id":"split","kind":"action","ty":{"tag":"NamedTy","id":"PartitionAction"},"aliases":[{"namespace":"glyph","spelling":"㐤"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"partition","member":"apart","pole":-1}},
+        {"id":"join","kind":"action","ty":{"tag":"NamedTy","id":"PartitionAction"},"aliases":[{"namespace":"glyph","spelling":"㐥"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":{"family":"partition","member":"together","pole":1}},
+        {"id":"choose","kind":"action","ty":{"tag":"NamedTy","id":"ChoiceAction"},"aliases":[{"namespace":"glyph","spelling":"㐦"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"probe","kind":"action","ty":{"tag":"NamedTy","id":"ProbeAction"},"aliases":[{"namespace":"glyph","spelling":"㐧"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"perish","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"㐨"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"t","kind":"entity","ty":{"tag":"NamedTy","id":"Obj.Closeable"},"aliases":[{"namespace":"glyph","spelling":"t"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"FlowAction","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[{"namespace":"glyph","spelling":"FlowAction"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"PartitionAction","kind":"other","ty":{"tag":"NamedTy","id":"Type"},"aliases":[{"namespace":"glyph","spelling":"PartitionAction"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [{"id":"product_of","modifier_genus":"animal","head_genus":"produce"},{"id":"associated_product","modifier_genus":"produce","head_genus":"animal"}],
+      "spellings": [],
+      "subtype_edges": [["Obj.Set","Obj.Closeable"],["Obj.Way","Obj.Closeable"],["Obj.Kernel","Obj.Guardable"],["Obj.Boundary","Obj.Guardable"]],
+      "topic": {"tag":"Term","node":{"tag":"Global","id":"t"}},
+      "binder_default": null
+    },
+    "withoutTopic": {
+      "declarations": [
+        {"id":"close","kind":"state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Closeable"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"闭"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "dual": {
+      "declarations": [
+        {"id":"cow","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Cattle"},"aliases":[{"namespace":"glyph","spelling":"牛"}],"genus":"animal","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"milk","kind":"entity","ty":{"tag":"NamedTy","id":"Class.Milk"},"aliases":[{"namespace":"glyph","spelling":"奶"}],"genus":"produce","head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [{"id":"product_of","modifier_genus":"animal","head_genus":"produce"},{"id":"traded_product","modifier_genus":"animal","head_genus":"produce"}],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "badEndpoint": {
+      "declarations": [
+        {"id":"through","kind":"result_state","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Barrier"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"透"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":"subject","subject_views":["subject"],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Barrier"}},"coord":null},
+        {"id":"pierce","kind":"action","ty":{"tag":"NamedTy","id":"PassAction"},"aliases":[{"namespace":"glyph","spelling":"穿"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":{"axis":"pass","carrier":{"tag":"NamedTy","id":"Obj.Stock"}},"coord":null}
+      ],
+      "facets": [],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "logic": {
+      "declarations": [
+        {"id":"A","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"A"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"B","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"B"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"C","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"C"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"P","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"P"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"Q","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"Q"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"R","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"R"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"若干","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"若干"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"v0","kind":"proposition","ty":{"tag":"NamedTy","id":"Prop"},"aliases":[{"namespace":"glyph","spelling":"v0"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": {"tag":"NamedTy","id":"Live"}
+    },
+    "math": {
+      "declarations": [
+        {"id":"natOrderedScale","kind":"other","ty":{"tag":"NamedTy","id":"Scale"},"aliases":[{"namespace":"glyph","spelling":"natOrderedScale"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"natEqScale","kind":"other","ty":{"tag":"NamedTy","id":"Scale"},"aliases":[{"namespace":"glyph","spelling":"natEqScale"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"L","kind":"other","ty":{"tag":"NamedTy","id":"Live"},"aliases":[{"namespace":"glyph","spelling":"L"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"q","kind":"other","ty":{"tag":"NamedTy","id":"Summary"},"aliases":[{"namespace":"glyph","spelling":"q"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"R","kind":"other","ty":{"tag":"NamedTy","id":"Rel"},"aliases":[{"namespace":"glyph","spelling":"R"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"C","kind":"other","ty":{"tag":"NamedTy","id":"Pred"},"aliases":[{"namespace":"glyph","spelling":"C"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"x","kind":"other","ty":{"tag":"NamedTy","id":"State"},"aliases":[{"namespace":"glyph","spelling":"x"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"y","kind":"other","ty":{"tag":"NamedTy","id":"State"},"aliases":[{"namespace":"glyph","spelling":"y"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"A","kind":"other","ty":{"tag":"NamedTy","id":"State"},"aliases":[{"namespace":"glyph","spelling":"A"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"B","kind":"other","ty":{"tag":"NamedTy","id":"State"},"aliases":[{"namespace":"glyph","spelling":"B"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"δ","kind":"other","ty":{"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}]},"aliases":[{"namespace":"glyph","spelling":"δ"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"δ_crit","kind":"other","ty":{"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}]},"aliases":[{"namespace":"glyph","spelling":"δ_crit"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"θ","kind":"other","ty":{"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}]},"aliases":[{"namespace":"glyph","spelling":"θ"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [{"namespace":"glyph","text":"拟确","operator":"core.exact_summary","index_roles":["live","summary"],"arg_roles":[]},{"namespace":"glyph","text":"exact_summary","operator":"core.exact_summary","index_roles":["live","summary"],"arg_roles":[]},{"namespace":"glyph","text":"通","operator":"core.exact_summary","index_roles":["summary","live"],"arg_roles":[]},{"namespace":"glyph","text":"ExactSummary","operator":"core.exact_summary","index_roles":[],"arg_roles":["live","summary"]},{"namespace":"glyph","text":"Agree","operator":"core.agree","index_roles":["rel"],"arg_roles":["left","right"]},{"namespace":"glyph","text":"同","operator":"core.agree","index_roles":["rel"],"arg_roles":["left","right"]},{"namespace":"glyph","text":"agree","operator":"core.agree","index_roles":["rel"],"arg_roles":["left","right"]},{"namespace":"glyph","text":"Closed","operator":"core.closed","index_roles":["step_rel"],"arg_roles":["pred"]},{"namespace":"glyph","text":"闭","operator":"core.closed","index_roles":["step_rel"],"arg_roles":["pred"]},{"namespace":"glyph","text":"closed","operator":"core.closed","index_roles":["step_rel"],"arg_roles":["pred"]},{"namespace":"glyph","text":"Directed","operator":"core.directed","index_roles":[],"arg_roles":["src","dst"]},{"namespace":"glyph","text":"Div","operator":"core.div","index_roles":[],"arg_roles":["left","right"]},{"namespace":"glyph","text":"Add","operator":"core.add","index_roles":["scale"],"arg_roles":["left","right"]}],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "alternatePermutation": {
+      "declarations": [{"id":"L","kind":"other","ty":{"tag":"NamedTy","id":"Live"},"aliases":[{"namespace":"glyph","spelling":"L"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},{"id":"q","kind":"other","ty":{"tag":"NamedTy","id":"Summary"},"aliases":[{"namespace":"glyph","spelling":"q"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}],
+      "facets": [],
+      "spellings": [{"namespace":"glyph","text":"通","operator":"core.exact_summary","index_roles":["live","summary"],"arg_roles":[]}],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "firstRead": {
+      "declarations": [
+        {"id":"readAction","kind":"action","ty":{"tag":"NamedTy","id":"ReadAction"},"aliases":[{"namespace":"glyph","spelling":"读"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "secondRead": {
+      "declarations": [
+        {"id":"readState","kind":"state","ty":{"tag":"NamedTy","id":"ReadState"},"aliases":[{"namespace":"glyph","spelling":"读"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    },
+    "host": {
+      "declarations": [
+        {"id":"Φ","kind":"other","ty":{"tag":"NamedTy","id":"KrausChannel"},"aliases":[{"namespace":"glyph","spelling":"Φ"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"ρ","kind":"other","ty":{"tag":"NamedTy","id":"DensityState"},"aliases":[{"namespace":"glyph","spelling":"ρ"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"σ","kind":"other","ty":{"tag":"NamedTy","id":"DensityState"},"aliases":[{"namespace":"glyph","spelling":"σ"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"realScale","kind":"other","ty":{"tag":"NamedTy","id":"Scale"},"aliases":[{"namespace":"glyph","spelling":"realScale"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"KrausChannel.applyDensity","kind":"other","ty":{"tag":"FnTy","params":[{"role":"means","ty":{"tag":"NamedTy","id":"KrausChannel"}},{"role":"subject","ty":{"tag":"NamedTy","id":"DensityState"}}],"ret":{"tag":"NamedTy","id":"DensityState"}},"aliases":[{"namespace":"glyph","spelling":"KrausChannel.applyDensity"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"SupportLe","kind":"relation","ty":{"tag":"FnTy","params":[{"role":"left","ty":{"tag":"NamedTy","id":"DensityState"}},{"role":"right","ty":{"tag":"NamedTy","id":"DensityState"}}],"ret":{"tag":"NamedTy","id":"Prop"}},"aliases":[{"namespace":"glyph","spelling":"SupportLe"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null},
+        {"id":"RelEnt","kind":"other","ty":{"tag":"FnTy","params":[{"role":"left","ty":{"tag":"NamedTy","id":"DensityState"}},{"role":"right","ty":{"tag":"NamedTy","id":"DensityState"}}],"ret":{"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"realScale"}}]}},"aliases":[{"namespace":"glyph","spelling":"RelEnt"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}
+      ],
+      "facets": [],
+      "spellings": [{"namespace":"call","text":"KrausChannel","operator":"KrausChannel.applyDensity","index_roles":["means"],"arg_roles":["subject"]}],
+      "subtype_edges": [],
+      "topic": null,
+      "binder_default": null
+    }
+  },
+  "phase4b_hooks": [
+    {"tag":"InductiveDecl","id":"RoleKind","params":[],"constructors":[{"id":"entity","fields":[]},{"id":"count_measure","fields":[]},{"id":"scale_measure","fields":[]},{"id":"state","fields":[]},{"id":"result_state","fields":[]},{"id":"action","fields":[]},{"id":"relation","fields":[]},{"id":"proposition","fields":[]},{"id":"other","fields":[]}]},
+    {"tag":"FunctionDecl","id":"roleIdentity","params":[{"role":"arg","ty":{"tag":"NamedTy","id":"RoleKind"}}],"ret":{"tag":"NamedTy","id":"RoleKind"},"body":{"tag":"Term","node":{"tag":"Bound","index":0}},"totality":"total"},
+    {"tag":"FunctionDecl","id":"partialRoleIdentity","params":[{"role":"arg","ty":{"tag":"NamedTy","id":"RoleKind"}}],"ret":{"tag":"NamedTy","id":"RoleKind"},"body":{"tag":"Term","node":{"tag":"Bound","index":0}},"totality":"partial"}
+  ],
+  "cases": [
+    {
+      "id": "f1-bee",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜜蜂",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Bee"},
+          "math": "«core.qual.associated_product»(head:=bee, mod:=honey)",
+          "zh": "蜜蜂",
+          "ascii": "«core.qual.associated_product»(head:=bee, mod:=honey)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-bee"
+    },
+    {
+      "id": "f1-renamed-bee",
+      "family": "F1",
+      "scope": "renamed",
+      "entry": "expr",
+      "source": "㐁㐀",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Bee"},
+          "math": "«core.qual.associated_product»(head:=bee, mod:=honey)",
+          "zh": "㐁㐀",
+          "ascii": "«core.qual.associated_product»(head:=bee, mod:=honey)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-bee"
+    },
+    {
+      "id": "f1-honey",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜂蜜",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Honey"},
+          "math": "«core.qual.product_of»(head:=honey, mod:=bee)",
+          "zh": "蜂蜜",
+          "ascii": "«core.qual.product_of»(head:=honey, mod:=bee)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-honey"
+    },
+    {
+      "id": "f1-renamed-honey",
+      "family": "F1",
+      "scope": "renamed",
+      "entry": "expr",
+      "source": "㐀㐁",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Honey"},
+          "math": "«core.qual.product_of»(head:=honey, mod:=bee)",
+          "zh": "㐀㐁",
+          "ascii": "«core.qual.product_of»(head:=honey, mod:=bee)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-honey"
+    },
+    {
+      "id": "f1-milk",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "牛奶",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Milk"},
+          "math": "«core.qual.product_of»(head:=milk, mod:=cow)",
+          "zh": "牛奶",
+          "ascii": "«core.qual.product_of»(head:=milk, mod:=cow)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-milk"
+    },
+    {
+      "id": "f1-renamed-milk",
+      "family": "F1",
+      "scope": "renamed",
+      "entry": "expr",
+      "source": "㐂㐃",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Milk"},
+          "math": "«core.qual.product_of»(head:=milk, mod:=cow)",
+          "zh": "㐂㐃",
+          "ascii": "«core.qual.product_of»(head:=milk, mod:=cow)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-milk"
+    },
+    {
+      "id": "f1-cattle",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "奶牛",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Cattle"},
+          "math": "«core.qual.associated_product»(head:=cow, mod:=milk)",
+          "zh": "奶牛",
+          "ascii": "«core.qual.associated_product»(head:=cow, mod:=milk)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-cattle"
+    },
+    {
+      "id": "f1-renamed-cattle",
+      "family": "F1",
+      "scope": "renamed",
+      "entry": "expr",
+      "source": "㐃㐂",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Cattle"},
+          "math": "«core.qual.associated_product»(head:=cow, mod:=milk)",
+          "zh": "㐃㐂",
+          "ascii": "«core.qual.associated_product»(head:=cow, mod:=milk)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "f1-cattle"
+    },
+    {
+      "id": "f1-honey-not-bee",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜂蜜",
+      "expected_type": {"tag":"NamedTy","id":"Class.Bee"},
+      "expect": {"error":{"code":"E-HEAD-KIND-MISMATCH","span":[0,6],"readings":[["modify","product_of",null]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f1-renamed-wrong-head",
+      "family": "F1",
+      "scope": "renamed",
+      "entry": "expr",
+      "source": "㐀㐁",
+      "expected_type": {"tag":"NamedTy","id":"Class.Bee"},
+      "expect": {"error":{"code":"E-HEAD-KIND-MISMATCH","span":[0,6],"readings":[["modify","product_of",null]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f1-no-coordination",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜂牛",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-ILL-TYPED","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f1-no-facet",
+      "family": "F1",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "牛核",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-ILL-TYPED","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Support-bare",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "撤扶",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Support-entity",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "撤扶",
+      "expected_type": {"tag":"NamedTy","id":"Class.Support"},
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Ticket-bare",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "退票",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Ticket-entity",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "退票",
+      "expected_type": {"tag":"NamedTy","id":"Class.Ticket"},
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Person-bare",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蔽人",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-Person-entity",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蔽人",
+      "expected_type": {"tag":"NamedTy","id":"Class.Person"},
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-purpose",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "守策",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.purpose"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"policy"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"guard"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Policy"},
+          "math": "«core.qual.purpose»(head:=policy, mod:=guard)",
+          "zh": "守策",
+          "ascii": "«core.qual.purpose»(head:=policy, mod:=guard)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-patient",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "守核",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.object"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"guard"}}},{"role":"patient","value":{"tag":"Term","node":{"tag":"Global","id":"kernel"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.object»(pred:=guard, patient:=kernel)",
+          "zh": "守核",
+          "ascii": "«core.object»(pred:=guard, patient:=kernel)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-lexical-fan",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "折扇",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Global","id":"foldingFan"}},
+          "type": {"tag":"NamedTy","id":"Class.Fan"},
+          "math": "foldingFan",
+          "zh": "折扇",
+          "ascii": "foldingFan"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-forced-fold",
+      "family": "F2",
+      "scope": "gold",
+      "entry": "productive",
+      "source": "拼(折,扇)",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,12],"readings":[["modify","affected_patient","patient"],["object","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-two-modifiers",
+      "family": "F2",
+      "scope": "dual",
+      "entry": "expr",
+      "source": "牛奶",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["modify","product_of",null],["modify","traded_product",null]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f2-incompatible-endpoint",
+      "family": "F2",
+      "scope": "badEndpoint",
+      "entry": "expr",
+      "source": "穿透",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-ILL-TYPED","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-voice-bare",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "人蔽",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["subject_pred","agent","agent"],["subject_pred","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-voice-prop",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "人蔽",
+      "expected_type": {"tag":"NamedTy","id":"Prop"},
+      "expect": {"error":{"code":"E-CONSTR-AMBIG","span":[0,6],"readings":[["subject_pred","agent","agent"],["subject_pred","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-voice-person",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "人蔽",
+      "expected_type": {"tag":"NamedTy","id":"Class.Person"},
+      "expect": {"error":{"code":"E-HEAD-KIND-MISMATCH","span":[0,6],"readings":[["subject_pred","agent","agent"],["subject_pred","patient","patient"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-lock",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "枯锁",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.property"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"lock"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"dry"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Lock"},
+          "math": "«core.qual.property»(head:=lock, mod:=dry)",
+          "zh": "枯锁",
+          "ascii": "«core.qual.property»(head:=lock, mod:=dry)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-lock-entity",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "枯锁",
+      "expected_type": {"tag":"NamedTy","id":"Class.Lock"},
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.property"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"lock"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"dry"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Lock"},
+          "math": "«core.qual.property»(head:=lock, mod:=dry)",
+          "zh": "枯锁",
+          "ascii": "«core.qual.property»(head:=lock, mod:=dry)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-lock-prop",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "枯锁",
+      "expected_type": {"tag":"NamedTy","id":"Prop"},
+      "expect": {"error":{"code":"E-HEAD-KIND-MISMATCH","span":[0,6],"readings":[["modify","property","subject"]]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-agent",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蔽者",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_agent.agent"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"obscure"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Person"},
+          "math": "«core.select_agent.agent»(pred:=obscure)",
+          "zh": "蔽者",
+          "ascii": "«core.select_agent.agent»(pred:=obscure)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-patient",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "受蔽者",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_agent.subject"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.promote_patient"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"obscure"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Person"},
+          "math": "«core.select_agent.subject»(pred:=«core.promote_patient»(pred:=obscure))",
+          "zh": "受蔽者",
+          "ascii": "«core.select_agent.subject»(pred:=«core.promote_patient»(pred:=obscure))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f3-intersection",
+      "family": "F3",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "所蔽之人",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.intersect"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"person"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_theme.patient"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"obscure"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Person"},
+          "math": "«core.qual.intersect»(head:=person, mod:=«core.select_theme.patient»(pred:=obscure))",
+          "zh": "所蔽之人",
+          "ascii": "«core.qual.intersect»(head:=person, mod:=«core.select_theme.patient»(pred:=obscure))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-not-inside",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "所不闭",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_theme.subject"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Closeable"},
+          "math": "«core.select_theme.subject»(pred:=«core.not_pred»(pred:=close))",
+          "zh": "所不闭",
+          "ascii": "«core.select_theme.subject»(pred:=«core.not_pred»(pred:=close))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-not-outside",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "非所闭",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not"}},"bindings":[{"role":"pred","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.member"}},"bindings":[{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"t"}}},{"role":"domain","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_theme.subject"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "¬(«core.member»(subject:=t, domain:=«core.select_theme.subject»(pred:=close)))",
+          "zh": "非所闭",
+          "ascii": "~(«core.member»(subject:=t, domain:=«core.select_theme.subject»(pred:=close)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-absent",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "无扶即亡",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.imp"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.absent"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"support"}}}]}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"perish"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(«core.absent»(domain:=support) → perish)",
+          "zh": "(无扶 即 亡)",
+          "ascii": "(«core.absent»(domain:=support) -> perish)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-nominal",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "道之不动",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.nominalize"}},"bindings":[{"role":"body","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.subj.subject"}},"bindings":[{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"way"}}},{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"move"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"EventDescription"},
+          "math": "«core.nominalize»(body:=«core.subj.subject»(subject:=way, pred:=«core.not_pred»(pred:=move)))",
+          "zh": "道之不动",
+          "ascii": "«core.nominalize»(body:=«core.subj.subject»(subject:=way, pred:=«core.not_pred»(pred:=move)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-none",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "靡不有初",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.none_satisfy"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.have"}},"bindings":[{"role":"patient","value":{"tag":"Term","node":{"tag":"Global","id":"beginning"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "«core.none_satisfy»(pred:=«core.not_pred»(pred:=«core.have»(patient:=beginning)))",
+          "zh": "靡不有初",
+          "ascii": "«core.none_satisfy»(pred:=«core.not_pred»(pred:=«core.have»(patient:=beginning)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-needs-topic",
+      "family": "F4",
+      "scope": "withoutTopic",
+      "entry": "expr",
+      "source": "非所闭",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-CONTEXT-REQUIRED","span":[0,3],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-classifier-operand",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "不所闭",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-PARTICLE-TYPE","span":[3,9],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-infix-operand",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "不或屡",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-PARTICLE-TYPE","span":[3,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f4-modal",
+      "family": "F4",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "可撤之扶",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.property"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"support"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.modal_possible"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"withdraw"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Support"},
+          "math": "«core.qual.property»(head:=support, mod:=«core.modal_possible»(pred:=withdraw))",
+          "zh": "可撤之扶",
+          "ascii": "«core.qual.property»(head:=support, mod:=«core.modal_possible»(pred:=withdraw))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-each-step",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "步步",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"step"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Step"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=step)",
+          "zh": "步步",
+          "ascii": "«core.each»(domain:=step)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-each-person",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "人人",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"person"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=person)",
+          "zh": "人人",
+          "ascii": "«core.each»(domain:=person)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-each-generation",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "代代",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"generation"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Generation"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=generation)",
+          "zh": "代代",
+          "ascii": "«core.each»(domain:=generation)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-each-stage",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "阶阶",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"stage"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Stage"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=stage)",
+          "zh": "阶阶",
+          "ascii": "«core.each»(domain:=stage)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-each-cycle",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "环环",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"cycle"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Cycle"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=cycle)",
+          "zh": "环环",
+          "ascii": "«core.each»(domain:=cycle)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-tentative-choose",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "选选",
+      "expected_type": {"tag":"NamedTy","id":"TentativeAction"},
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.tentative"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"choose"}}}]}},
+          "type": {"tag":"NamedTy","id":"TentativeAction"},
+          "math": "«core.tentative»(pred:=choose)",
+          "zh": "选选",
+          "ascii": "«core.tentative»(pred:=choose)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-choose-each",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "选选",
+      "expected_type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Step"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-choose-iteration",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "选选",
+      "expected_type": {"tag":"NamedTy","id":"Iteration"},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-tentative-consume",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "耗耗",
+      "expected_type": {"tag":"NamedTy","id":"TentativeAction"},
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.tentative"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"consume"}}}]}},
+          "type": {"tag":"NamedTy","id":"TentativeAction"},
+          "math": "«core.tentative»(pred:=consume)",
+          "zh": "耗耗",
+          "ascii": "«core.tentative»(pred:=consume)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-consume-each",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "耗耗",
+      "expected_type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Step"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-consume-iteration",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "耗耗",
+      "expected_type": {"tag":"NamedTy","id":"Iteration"},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-tentative-probe",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "探探",
+      "expected_type": {"tag":"NamedTy","id":"TentativeAction"},
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.tentative"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"probe"}}}]}},
+          "type": {"tag":"NamedTy","id":"TentativeAction"},
+          "math": "«core.tentative»(pred:=probe)",
+          "zh": "探探",
+          "ascii": "«core.tentative»(pred:=probe)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-probe-each",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "探探",
+      "expected_type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Step"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-probe-iteration",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "探探",
+      "expected_type": {"tag":"NamedTy","id":"Iteration"},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-boundary",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "界界",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-degree",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "缓缓",
+      "expected_type": {"tag":"NamedTy","id":"IntensifiedState"},
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.intensified"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"slow"}}}]}},
+          "type": {"tag":"NamedTy","id":"IntensifiedState"},
+          "math": "«core.intensified»(pred:=slow)",
+          "zh": "缓缓",
+          "ascii": "«core.intensified»(pred:=slow)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f5-divergence",
+      "family": "F5",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "缓缓",
+      "expected_type": {"tag":"NamedTy","id":"Divergence"},
+      "expect": {"error":{"code":"E-DUP-ASPECT","span":[0,6],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-exact-0",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "拟确[L, q]",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-1",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "exact_summary[L, q]",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-2",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "通[q, L]",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-3",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "以 q 确拟 L",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-4",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "ExactSummary(live:=L, summary:=q)",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-5",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "ExactSummary(summary:=q, live:=L)",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-exact-6",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "以q确拟L",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Global","id":"L"}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Global","id":"q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "拟确[L, q]",
+          "zh": "以 q 确拟 L",
+          "ascii": "exact_summary[L, q]"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "exact-summary"
+    },
+    {
+      "id": "f6-wrong-role",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "以 L 确拟 q",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ROLE-TYPE","span":[4,5],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-duplicate-role",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "ExactSummary(live:=L, live:=L, summary:=q)",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ROLE-DUP","span":[22,26],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-missing-role",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "ExactSummary(live:=L)",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ROLE-MISSING","span":[0,21],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-register-permutation",
+      "family": "F6",
+      "scope": "math",
+      "entry": "register",
+      "source": "",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ALIAS-CONFLICT","span":[0,0],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"declarations":[],"facets":[],"spellings":[{"namespace":"glyph","text":"通","operator":"core.exact_summary","index_roles":["live","summary"],"arg_roles":[]}],"subtype_edges":[]}
+    },
+    {
+      "id": "f6-register-permutation-reverse",
+      "family": "F6",
+      "scope": "alternatePermutation",
+      "entry": "register",
+      "source": "",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ALIAS-CONFLICT","span":[0,0],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"declarations":[],"facets":[],"spellings":[{"namespace":"glyph","text":"通","operator":"core.exact_summary","index_roles":["summary","live"],"arg_roles":[]}],"subtype_edges":[]}
+    },
+    {
+      "id": "f6-register-first",
+      "family": "F6",
+      "scope": "firstRead",
+      "entry": "register",
+      "source": "",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ALIAS-CONFLICT","span":[0,0],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"declarations":[{"id":"readState","kind":"state","ty":{"tag":"NamedTy","id":"ReadState"},"aliases":[{"namespace":"glyph","spelling":"读"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}],"facets":[],"spellings":[],"subtype_edges":[]}
+    },
+    {
+      "id": "f6-register-reverse",
+      "family": "F6",
+      "scope": "secondRead",
+      "entry": "register",
+      "source": "",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-ALIAS-CONFLICT","span":[0,0],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"declarations":[{"id":"readAction","kind":"action","ty":{"tag":"NamedTy","id":"ReadAction"},"aliases":[{"namespace":"glyph","spelling":"读"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}],"facets":[],"spellings":[],"subtype_edges":[]}
+    },
+    {
+      "id": "f6-register-cross-namespace",
+      "family": "F6",
+      "scope": "firstRead",
+      "entry": "register",
+      "source": "",
+      "expected_type": null,
+      "expect": {"registered":true},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"declarations":[{"id":"readCommand","kind":"action","ty":{"tag":"NamedTy","id":"ReadAction"},"aliases":[{"namespace":"cmd","spelling":"读"}],"genus":null,"head_interface":null,"count_domain":null,"gradable":false,"changes_patient":false,"theme":null,"subject_views":[],"endpoint":null,"coord":null}],"facets":[],"spellings":[],"subtype_edges":[]}
+    },
+    {
+      "id": "f6-lower-forward",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "lower",
+      "source": "若 P 则 Q",
+      "expected_type": null,
+      "expect": {"obligation":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"target_heading":"direction","target_obligation":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}},"strict_body_match":true}
+    },
+    {
+      "id": "f6-lower-reverse",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "lower",
+      "source": "若 Q 则 P",
+      "expected_type": null,
+      "expect": {"obligation":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"Q"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"P"}}}}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"target_heading":"direction","target_obligation":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"Q"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"P"}}}},"strict_body_match":true}
+    },
+    {
+      "id": "f6-lower-mismatch",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "lower",
+      "source": "若 Q 则 P",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-BODY-MISMATCH","span":[0,11],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"target_heading":"direction","target_obligation":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}},"strict_body_match":true}
+    },
+    {
+      "id": "f6-wide-native",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "若 P 则 Q ↔ R",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"R"}}}]}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P] ⊩ ((Q ↔ R))",
+          "zh": "若 P，则 ((Q 即且仅即 R))",
+          "ascii": "pre[P] |- ((Q <-> R))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "wide-conclusion"
+    },
+    {
+      "id": "f6-wide-math",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "前[P] ⊩ (Q) ↔ R",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"R"}}}]}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P] ⊩ ((Q ↔ R))",
+          "zh": "若 P，则 ((Q 即且仅即 R))",
+          "ascii": "pre[P] |- ((Q <-> R))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "wide-conclusion"
+    },
+    {
+      "id": "f6-iff-root",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "(前[P] ⊩ Q) ↔ R",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"R"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "((前[P] ⊩ (Q)) ↔ R)",
+          "zh": "((若 P，则 (Q)) 即且仅即 R)",
+          "ascii": "((pre[P] |- (Q)) <-> R)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-nonassoc",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "A ↔ B ↔ C",
+      "expected_type": null,
+      "expect": {"error":{"code":"E-SYNTAX","span":[8,11],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-comma-and",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "P，而 Q",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.and"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"P"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(P ∧ Q)",
+          "zh": "(P 且 Q)",
+          "ascii": "(P /\\ Q)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-paired-iff",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "A 与 (B ↔ C) 互为充要",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"A"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"B"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(A ↔ (B ↔ C))",
+          "zh": "(A 即且仅即 (B 即且仅即 C))",
+          "ascii": "(A <-> (B <-> C))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-adjacent-if",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "若P则Q",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P] ⊩ (Q)",
+          "zh": "若 P，则 (Q)",
+          "ascii": "pre[P] |- (Q)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-quoted-keyword",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "«若干»",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Global","id":"若干"}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "«若干»",
+          "zh": "«若干»",
+          "ascii": "«若干»"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-premises-0",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "若 P 且 Q 则 C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false},{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"Q"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P; Q] ⊩ (C)",
+          "zh": "若 P，Q，则 (C)",
+          "ascii": "pre[P; Q] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "separate-premises"
+    },
+    {
+      "id": "f6-premises-1",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "若 P，且 Q，则 C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false},{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"Q"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P; Q] ⊩ (C)",
+          "zh": "若 P，Q，则 (C)",
+          "ascii": "pre[P; Q] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "separate-premises"
+    },
+    {
+      "id": "f6-premises-2",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "前[P；Q] ⊩ C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"P"}},"binds_proof":false},{"proposition":{"tag":"Prop","node":{"tag":"Global","id":"Q"}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[P; Q] ⊩ (C)",
+          "zh": "若 P，Q，则 (C)",
+          "ascii": "pre[P; Q] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "separate-premises"
+    },
+    {
+      "id": "f6-one-premise-0",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "若 (P 且 Q) 则 C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.and"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"P"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}]}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[(P ∧ Q)] ⊩ (C)",
+          "zh": "若 (P 且 Q)，则 (C)",
+          "ascii": "pre[(P /\\ Q)] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "one-compound-premise"
+    },
+    {
+      "id": "f6-one-premise-1",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "前[P ∧ Q] ⊩ C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.and"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"P"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}]}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[(P ∧ Q)] ⊩ (C)",
+          "zh": "若 (P 且 Q)，则 (C)",
+          "ascii": "pre[(P /\\ Q)] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "one-compound-premise"
+    },
+    {
+      "id": "f6-empty",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "pre[] |- C",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[],"conclusion":{"tag":"Prop","node":{"tag":"Global","id":"C"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[] ⊩ (C)",
+          "zh": "前[] ⊩ (C)",
+          "ascii": "pre[] |- (C)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-material-precedence",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "P 或 Q 且 R 即 A 即 B",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.imp"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.or"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"P"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.and"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"R"}}}]}}}]}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.imp"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"A"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"B"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "((P ∨ (Q ∧ R)) → (A → B))",
+          "zh": "((P 或 (Q 且 R)) 即 (A 即 B))",
+          "ascii": "((P \\/ (Q /\\ R)) -> (A -> B))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-wide-negation",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "¬∀ u : Live, P ↔ Q",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not"}},"bindings":[{"role":"pred","value":{"tag":"Prop","node":{"tag":"Quant","universal":true,"domain":{"tag":"NamedTy","id":"Live"},"body":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.iff"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Global","id":"P"}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"Q"}}}]}}}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "¬((∀ v1 : Live, (P ↔ Q)))",
+          "zh": "非((凡 v1 : Live，(P 即且仅即 Q)))",
+          "ascii": "~((forall v1 : Live, (P <-> Q)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-free-name",
+      "family": "F6",
+      "scope": "logic",
+      "entry": "expr",
+      "source": "凡u₁ : Live，v0",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Quant","universal":true,"domain":{"tag":"NamedTy","id":"Live"},"body":{"tag":"Prop","node":{"tag":"Global","id":"v0"}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(∀ v1 : Live, v0)",
+          "zh": "(凡 v1 : Live，v0)",
+          "ascii": "(forall v1 : Live, v0)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-nested-index-0",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "凡u₁ : Live，有 s : Summary，通[s,u₁]",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Quant","universal":true,"domain":{"tag":"NamedTy","id":"Live"},"body":{"tag":"Prop","node":{"tag":"Quant","universal":false,"domain":{"tag":"NamedTy","id":"Summary"},"body":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Bound","index":1}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Bound","index":0}}}]}}}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(∀ v0 : Live, (∃ v1 : Summary, 拟确[v0, v1]))",
+          "zh": "(凡 v0 : Live，(有 v1 : Summary，以 v1 确拟 v0))",
+          "ascii": "(forall v0 : Live, (exists v1 : Summary, exact_summary[v0, v1]))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "nested-bound-indices"
+    },
+    {
+      "id": "f6-nested-index-1",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "forall l : Live, exists z : Summary, exact_summary[l,z]",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Quant","universal":true,"domain":{"tag":"NamedTy","id":"Live"},"body":{"tag":"Prop","node":{"tag":"Quant","universal":false,"domain":{"tag":"NamedTy","id":"Summary"},"body":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.exact_summary"}},"bindings":[{"role":"live","value":{"tag":"Term","node":{"tag":"Bound","index":1}}},{"role":"summary","value":{"tag":"Term","node":{"tag":"Bound","index":0}}}]}}}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(∀ v0 : Live, (∃ v1 : Summary, 拟确[v0, v1]))",
+          "zh": "(凡 v0 : Live，(有 v1 : Summary，以 v1 确拟 v0))",
+          "ascii": "(forall v0 : Live, (exists v1 : Summary, exact_summary[v0, v1]))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "alpha_equiv_group": "nested-bound-indices"
+    },
+    {
+      "id": "f6-dependent-scale",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "forall m : Scale, exists u : Quantity[m], u =[m] u",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Quant","universal":true,"domain":{"tag":"NamedTy","id":"Scale"},"body":{"tag":"Prop","node":{"tag":"Quant","universal":false,"domain":{"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Bound","index":0}}]},"body":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.eq"}},"bindings":[{"role":"scale","value":{"tag":"Term","node":{"tag":"Bound","index":1}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Bound","index":0}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Bound","index":0}}}]}}}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(∀ v0 : Scale, (∃ v1 : Quantity[v0], (v1 =[v0] v1)))",
+          "zh": "(凡 v0 : Scale，(有 v1 : Quantity[v0]，(v1 于尺 v0 同于 v1)))",
+          "ascii": "(forall v0 : Scale, (exists v1 : Quantity[v0], (v1 =[v0] v1)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-agree",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "x 与 y 于 R 相通",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.agree"}},"bindings":[{"role":"rel","value":{"tag":"Term","node":{"tag":"Global","id":"R"}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Global","id":"x"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"y"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "同[R] x y",
+          "zh": "(x 与 y 于 R 相通)",
+          "ascii": "agree[R] x y"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-closed",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "C 沿 R 闭合",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.closed"}},"bindings":[{"role":"step_rel","value":{"tag":"Term","node":{"tag":"Global","id":"R"}}},{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"C"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "闭[R] C",
+          "zh": "(C 沿 R 闭合)",
+          "ascii": "closed[R] C"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f6-directed",
+      "family": "F6",
+      "scope": "math",
+      "entry": "expr",
+      "source": "自 A 至 B",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.directed"}},"bindings":[{"role":"src","value":{"tag":"Term","node":{"tag":"Global","id":"A"}}},{"role":"dst","value":{"tag":"Term","node":{"tag":"Global","id":"B"}}}]}},
+          "type": {"tag":"NamedTy","id":"Directed"},
+          "math": "Directed(src:=A, dst:=B)",
+          "zh": "(自 A 至 B)",
+          "ascii": "Directed(src:=A, dst:=B)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f7-ledger-tree",
+      "family": "F7",
+      "scope": "math",
+      "entry": "expr",
+      "source": "4 + 1 ≤[natOrderedScale] 3 + 2",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.le"}},"bindings":[{"role":"scale","value":{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.add"}},"bindings":[{"role":"scale","value":{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Rat","num":"4","den":"1"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Rat","num":"1","den":"1"}}}]}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.add"}},"bindings":[{"role":"scale","value":{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Rat","num":"3","den":"1"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Rat","num":"2","den":"1"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "((4 +[natOrderedScale] 1) ≤[natOrderedScale] (3 +[natOrderedScale] 2))",
+          "zh": "((4 +[natOrderedScale] 1) 于尺 natOrderedScale 不逾 (3 +[natOrderedScale] 2))",
+          "ascii": "((4 +[natOrderedScale] 1) <=[natOrderedScale] (3 +[natOrderedScale] 2))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f7-quotient-tree",
+      "family": "F7",
+      "scope": "math",
+      "entry": "expr",
+      "source": "1 / θ",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.div"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Rat","num":"1","den":"1"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"θ"}}}]}},
+          "type": {"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}]},
+          "math": "(1 / θ)",
+          "zh": "(1 / θ)",
+          "ascii": "(1 / θ)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f7-ledger",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "4 + 1 ≤[natOrderedScale] 3 + 2",
+      "expected_type": null,
+      "expect": {"value":true},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{}}
+    },
+    {
+      "id": "f7-swapped",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "4 + 2 ≤[natOrderedScale] 3 + 1",
+      "expected_type": null,
+      "expect": {"value":false},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{}}
+    },
+    {
+      "id": "f7-threshold-closed",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "δ 于尺 natOrderedScale 不逾 δ_crit",
+      "expected_type": null,
+      "expect": {"value":true},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{"δ":{"tag":"Rat","num":"3","den":"1"},"δ_crit":{"tag":"Rat","num":"3","den":"1"}}}
+    },
+    {
+      "id": "f7-threshold-open",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "δ 于尺 natOrderedScale 逾 δ_crit",
+      "expected_type": null,
+      "expect": {"value":false},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{"δ":{"tag":"Rat","num":"3","den":"1"},"δ_crit":{"tag":"Rat","num":"3","den":"1"}}}
+    },
+    {
+      "id": "f7-half",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "1 / θ",
+      "expected_type": null,
+      "expect": {"value":{"tag":"Rat","num":"1","den":"2"}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{"θ":2}}
+    },
+    {
+      "id": "f7-ordered",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "0 ≤[natOrderedScale] 1",
+      "expected_type": null,
+      "expect": {"value":true},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{}}
+    },
+    {
+      "id": "f7-equality-order",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "0 ≤[natEqScale] 1",
+      "expected_type": null,
+      "expect": {"value":false},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{}}
+    },
+    {
+      "id": "f7-zero",
+      "family": "F7",
+      "scope": "math",
+      "entry": "evaluate",
+      "source": "1 / 0",
+      "expected_type": {"tag":"IndexTy","family":"Quantity","indices":[{"tag":"Term","node":{"tag":"Global","id":"natOrderedScale"}}]},
+      "expect": {"error":{"code":"E-DIV-ZERO","span":[0,0],"readings":[]}},
+      "wasm_pure": true,
+      "host_lean_only": false,
+      "input": {"valuation":{}}
+    },
+    {
+      "id": "f8-positive-01",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜜蜂",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Bee"},
+          "math": "«core.qual.associated_product»(head:=bee, mod:=honey)",
+          "zh": "蜜蜂",
+          "ascii": "«core.qual.associated_product»(head:=bee, mod:=honey)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-02",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "蜂蜜",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"honey"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"bee"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Honey"},
+          "math": "«core.qual.product_of»(head:=honey, mod:=bee)",
+          "zh": "蜂蜜",
+          "ascii": "«core.qual.product_of»(head:=honey, mod:=bee)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-03",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "牛奶",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.product_of"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Milk"},
+          "math": "«core.qual.product_of»(head:=milk, mod:=cow)",
+          "zh": "牛奶",
+          "ascii": "«core.qual.product_of»(head:=milk, mod:=cow)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-04",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "奶牛",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.associated_product"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"cow"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"milk"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Cattle"},
+          "math": "«core.qual.associated_product»(head:=cow, mod:=milk)",
+          "zh": "奶牛",
+          "ascii": "«core.qual.associated_product»(head:=cow, mod:=milk)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-05",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "守策",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.purpose"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"policy"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"guard"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Policy"},
+          "math": "«core.qual.purpose»(head:=policy, mod:=guard)",
+          "zh": "守策",
+          "ascii": "«core.qual.purpose»(head:=policy, mod:=guard)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-06",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "守核",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.object"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"guard"}}},{"role":"patient","value":{"tag":"Term","node":{"tag":"Global","id":"kernel"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"agent","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.object»(pred:=guard, patient:=kernel)",
+          "zh": "守核",
+          "ascii": "«core.object»(pred:=guard, patient:=kernel)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-07",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "闭集",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.property"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"set"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Set"},
+          "math": "«core.qual.property»(head:=set, mod:=close)",
+          "zh": "闭集",
+          "ascii": "«core.qual.property»(head:=set, mod:=close)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-08",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "折限",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.threshold"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"limit"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"fold"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Limit"},
+          "math": "«core.qual.threshold»(head:=limit, mod:=fold)",
+          "zh": "折限",
+          "ascii": "«core.qual.threshold»(head:=limit, mod:=fold)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-09",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "穿率",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.qual.rate"}},"bindings":[{"role":"head","value":{"tag":"Term","node":{"tag":"Global","id":"rate"}}},{"role":"mod","value":{"tag":"Term","node":{"tag":"Global","id":"pierce"}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Rate"},
+          "math": "«core.qual.rate»(head:=rate, mod:=pierce)",
+          "zh": "穿率",
+          "ascii": "«core.qual.rate»(head:=rate, mod:=pierce)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-10",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "穿透",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.result.pass"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"pierce"}}},{"role":"result","value":{"tag":"Term","node":{"tag":"Global","id":"through"}}}]}},
+          "type": {"tag":"NamedTy","id":"PassAction"},
+          "math": "«core.result.pass»(pred:=pierce, result:=through)",
+          "zh": "穿透",
+          "ascii": "«core.result.pass»(pred:=pierce, result:=through)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-11",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "耗尽",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.result.depletion"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"consume"}}},{"role":"result","value":{"tag":"Term","node":{"tag":"Global","id":"exhausted"}}}]}},
+          "type": {"tag":"NamedTy","id":"FlowAction"},
+          "math": "«core.result.depletion»(pred:=consume, result:=exhausted)",
+          "zh": "耗尽",
+          "ascii": "«core.result.depletion»(pred:=consume, result:=exhausted)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-12",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "补耗",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.coord"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Global","id":"supply"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"consume"}}}]}},
+          "type": {"tag":"IndexTy","family":"Pair","indices":[{"tag":"Term","node":{"tag":"Global","id":"FlowAction"}},{"tag":"Term","node":{"tag":"Global","id":"FlowAction"}}]},
+          "math": "«core.coord»(left:=supply, right:=consume)",
+          "zh": "补耗",
+          "ascii": "«core.coord»(left:=supply, right:=consume)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-13",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "分合",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.coord"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Global","id":"split"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"join"}}}]}},
+          "type": {"tag":"IndexTy","family":"Pair","indices":[{"tag":"Term","node":{"tag":"Global","id":"PartitionAction"}},{"tag":"Term","node":{"tag":"Global","id":"PartitionAction"}}]},
+          "math": "«core.coord»(left:=split, right:=join)",
+          "zh": "分合",
+          "ascii": "«core.coord»(left:=split, right:=join)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-14",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "道闭",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.subj.subject"}},"bindings":[{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"way"}}},{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "«core.subj.subject»(subject:=way, pred:=close)",
+          "zh": "道闭",
+          "ascii": "«core.subj.subject»(subject:=way, pred:=close)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-15",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "道之不动",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.nominalize"}},"bindings":[{"role":"body","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.subj.subject"}},"bindings":[{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"way"}}},{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"move"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"EventDescription"},
+          "math": "«core.nominalize»(body:=«core.subj.subject»(subject:=way, pred:=«core.not_pred»(pred:=move)))",
+          "zh": "道之不动",
+          "ascii": "«core.nominalize»(body:=«core.subj.subject»(subject:=way, pred:=«core.not_pred»(pred:=move)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-16",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "所不闭",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_theme.subject"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Class.Closeable"},
+          "math": "«core.select_theme.subject»(pred:=«core.not_pred»(pred:=close))",
+          "zh": "所不闭",
+          "ascii": "«core.select_theme.subject»(pred:=«core.not_pred»(pred:=close))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-17",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "非所闭",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not"}},"bindings":[{"role":"pred","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.member"}},"bindings":[{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"t"}}},{"role":"domain","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.select_theme.subject"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Global","id":"close"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "¬(«core.member»(subject:=t, domain:=«core.select_theme.subject»(pred:=close)))",
+          "zh": "非所闭",
+          "ascii": "~(«core.member»(subject:=t, domain:=«core.select_theme.subject»(pred:=close)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-18",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "无扶即亡",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.imp"}},"bindings":[{"role":"left","value":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.absent"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"support"}}}]}}},{"role":"right","value":{"tag":"Prop","node":{"tag":"Global","id":"perish"}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "(«core.absent»(domain:=support) → perish)",
+          "zh": "(无扶 即 亡)",
+          "ascii": "(«core.absent»(domain:=support) -> perish)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-19",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "步步",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"step"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Step"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=step)",
+          "zh": "步步",
+          "ascii": "«core.each»(domain:=step)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-20",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "人人",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.each"}},"bindings":[{"role":"domain","value":{"tag":"Term","node":{"tag":"Global","id":"person"}}}]}},
+          "type": {"tag":"FnTy","params":[{"role":"pred","ty":{"tag":"FnTy","params":[{"role":"subject","ty":{"tag":"NamedTy","id":"Obj.Person"}}],"ret":{"tag":"NamedTy","id":"Prop"}}}],"ret":{"tag":"NamedTy","id":"Prop"}},
+          "math": "«core.each»(domain:=person)",
+          "zh": "人人",
+          "ascii": "«core.each»(domain:=person)"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-positive-21",
+      "family": "F8",
+      "scope": "gold",
+      "entry": "expr",
+      "source": "靡不有初",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.none_satisfy"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.not_pred"}},"bindings":[{"role":"pred","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.have"}},"bindings":[{"role":"patient","value":{"tag":"Term","node":{"tag":"Global","id":"beginning"}}}]}}}]}}}]}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "«core.none_satisfy»(pred:=«core.not_pred»(pred:=«core.have»(patient:=beginning)))",
+          "zh": "靡不有初",
+          "ascii": "«core.none_satisfy»(pred:=«core.not_pred»(pred:=«core.have»(patient:=beginning)))"
+        }
+      },
+      "wasm_pure": true,
+      "host_lean_only": false
+    },
+    {
+      "id": "f8-host-umegaki",
+      "family": "F8",
+      "scope": "host",
+      "entry": "expr",
+      "source": "前[SupportLe(ρ, σ)] ⊩ (RelEnt(Φ(ρ), Φ(σ)) ≤[realScale] RelEnt(ρ, σ))",
+      "expected_type": null,
+      "expect": {
+        "ok": {
+          "ast": {"tag":"Prop","node":{"tag":"Telescope","premises":[{"proposition":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"SupportLe"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Global","id":"ρ"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"σ"}}}]}},"binds_proof":false}],"conclusion":{"tag":"Prop","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"core.le"}},"bindings":[{"role":"scale","value":{"tag":"Term","node":{"tag":"Global","id":"realScale"}}},{"role":"left","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"RelEnt"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"KrausChannel.applyDensity"}},"bindings":[{"role":"means","value":{"tag":"Term","node":{"tag":"Global","id":"Φ"}}},{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"ρ"}}}]}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"KrausChannel.applyDensity"}},"bindings":[{"role":"means","value":{"tag":"Term","node":{"tag":"Global","id":"Φ"}}},{"role":"subject","value":{"tag":"Term","node":{"tag":"Global","id":"σ"}}}]}}}]}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Apply","fn":{"tag":"Term","node":{"tag":"Global","id":"RelEnt"}},"bindings":[{"role":"left","value":{"tag":"Term","node":{"tag":"Global","id":"ρ"}}},{"role":"right","value":{"tag":"Term","node":{"tag":"Global","id":"σ"}}}]}}}]}}}},
+          "type": {"tag":"NamedTy","id":"Prop"},
+          "math": "前[«SupportLe»(left:=ρ, right:=σ)] ⊩ ((«RelEnt»(left:=«KrausChannel.applyDensity»(means:=Φ, subject:=ρ), right:=«KrausChannel.applyDensity»(means:=Φ, subject:=σ)) ≤[realScale] «RelEnt»(left:=ρ, right:=σ)))",
+          "zh": "若 «SupportLe»(left:=ρ, right:=σ)，则 ((«RelEnt»(left:=«KrausChannel.applyDensity»(means:=Φ, subject:=ρ), right:=«KrausChannel.applyDensity»(means:=Φ, subject:=σ)) 于尺 realScale 不逾 «RelEnt»(left:=ρ, right:=σ)))",
+          "ascii": "pre[«SupportLe»(left:=ρ, right:=σ)] |- ((«RelEnt»(left:=«KrausChannel.applyDensity»(means:=Φ, subject:=ρ), right:=«KrausChannel.applyDensity»(means:=Φ, subject:=σ)) <=[realScale] «RelEnt»(left:=ρ, right:=σ)))"
+        }
+      },
+      "wasm_pure": false,
+      "host_lean_only": true
+    }
+  ]
+}

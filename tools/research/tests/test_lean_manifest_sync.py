@@ -6,6 +6,7 @@ stay synchronized on every landing. Pure Python stdlib (`-O`-safe, no Lean invoc
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -49,6 +50,13 @@ FROZEN_LEGACY_RECEIPT_DIRS = frozenset({
 # landed together on main. Zero exemptions remain; NEVER add new packages here.
 PENDING_P7_LEDGER_SYNC_LIBS: frozenset[str] = frozenset()
 PENDING_P7_LEDGER_SYNC_DIRS: frozenset[str] = frozenset()
+
+# Standalone Init-only sub-packages under lean/ that deliberately carry their own
+# lakefile.toml + lean-toolchain + SHA-256 verification receipt so they remain
+# decoupled from the root Mathlib lakefile.toml. Enforced strictly below.
+STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset({
+    "daoli-ucic-metatheory",
+})
 
 
 def _parse_lake_libs(text: str) -> list[tuple[str, str]]:
@@ -124,7 +132,7 @@ class LeanManifestSyncTest(unittest.TestCase):
             if not entry.is_dir():
                 continue
             name = entry.name
-            if name in {".lake", "history", "becoming"} or name in FROZEN_LEGACY_RECEIPT_DIRS:
+            if name in {".lake", "history", "becoming"} or name in FROZEN_LEGACY_RECEIPT_DIRS or name in STANDALONE_SUBPACKAGE_DIRS:
                 continue
             if not list(entry.glob("*verification.json")):
                 continue
@@ -170,6 +178,28 @@ class LeanManifestSyncTest(unittest.TestCase):
                     f"{mod}: {field} path does not exist: {rel}",
                 )
 
+
+    def test_standalone_subpackages_are_self_contained_and_verified(self) -> None:
+        for dirname in sorted(STANDALONE_SUBPACKAGE_DIRS):
+            pkg = LEAN_ROOT / dirname
+            self.assertTrue(pkg.is_dir(), f"Missing standalone subpackage dir: {dirname}")
+            lakefile = pkg / "lakefile.toml"
+            self.assertTrue(lakefile.is_file(), f"{dirname}: missing standalone lakefile.toml")
+            self.assertIn("[[lean_lib]]", lakefile.read_text(encoding="utf-8"))
+            self.assertTrue((pkg / "lean-toolchain").is_file(), f"{dirname}: missing lean-toolchain")
+            receipts = sorted(pkg.glob("*verification.json"))
+            self.assertEqual(len(receipts), 1, f"{dirname}: expected 1 verification receipt, got {receipts}")
+            receipt = json.loads(receipts[0].read_text(encoding="utf-8"))
+            self.assertTrue(receipt.get("passed"), f"{dirname}: receipt passed != true")
+            self.assertFalse(receipt.get("errors"), f"{dirname}: receipt has errors: {receipt.get('errors')}")
+            self.assertEqual(receipt.get("unsafe_declarations"), 0, f"{dirname}: unsafe declarations > 0")
+            sha_map = receipt.get("source_sha256") or {}
+            self.assertTrue(sha_map, f"{dirname}: receipt missing source_sha256 map")
+            for rel, expected_sha in sha_map.items():
+                f = pkg / rel
+                self.assertTrue(f.is_file(), f"{dirname}: missing hashed file {rel}")
+                actual_sha = hashlib.sha256(f.read_bytes()).hexdigest()
+                self.assertEqual(actual_sha, expected_sha, f"{dirname}: SHA-256 mismatch on {rel}")
 
 if __name__ == "__main__":
     unittest.main()

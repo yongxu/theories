@@ -4100,6 +4100,22 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/acquired-perspective/verification/AcquiredPerspective.txt"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md": {
+      "title": "AlgebraicCancellation (CB3)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/check_algebraic_cancellation.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/test_algebraic_cancellation_tampers.py",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md": {
       "title": "Becoming: the formal core of the Theory of Becoming",
       "local_links": [
@@ -7098,6 +7114,13 @@
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/formal/verification.json"
       ]
     },
+    "experiments/societal-allostasis-lab/PROTOCOL.md": {
+      "title": "SA1 societal allostasis stress lab",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean"
+      ]
+    },
     "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md": {
       "title": "Referee Audit Log (`experiments/symbolic-flow-lab/`)",
       "local_links": [
@@ -7197,7 +7220,7 @@
       ]
     },
     "theories/becoming/AFFECTIVE-ATTRACTORS.md": {
-      "title": "Structural Dynamics Map of Emotional and Behavioral Attractors (`AFFECTIVE-ATTRACTORS` · Row `EA1`)",
+      "title": "Affective and Cognitive Attractors Across Nine Families (`EA1` + `EA2`)",
       "local_links": [
         "README.md",
         "TESTS.md",
@@ -7207,13 +7230,19 @@
         "experiments/affective-attractors-lab/RESULTS-v1.1-historical.md",
         "experiments/affective-attractors-lab/RESULTS.md",
         "experiments/affective-attractors-lab/daoli_audit.json",
+        "experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md",
+        "experiments/cognitive-attractors-lab/RESULTS.md",
+        "experiments/cognitive-attractors-lab/verify_freeze_manifest.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/check_affective_attractors.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
         "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
         "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
         "sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md",
         "sources/15-codex-theory-conversations/2026-12-03-affective-attractors-and-moral-alignment.md",
@@ -7227,7 +7256,7 @@
       ]
     },
     "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md": {
-      "title": "情绪与行为吸引子的结构动力学地图（`AFFECTIVE-ATTRACTORS` · Row `EA1`）",
+      "title": "情绪与认知吸引子的九族动力学地图（`EA1` + `EA2`）",
       "local_links": [
         "README.zh.md",
         "TESTS.md",
@@ -7237,13 +7266,19 @@
         "experiments/affective-attractors-lab/RESULTS-v1.1-historical.md",
         "experiments/affective-attractors-lab/RESULTS.md",
         "experiments/affective-attractors-lab/daoli_audit.json",
+        "experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md",
+        "experiments/cognitive-attractors-lab/RESULTS.md",
+        "experiments/cognitive-attractors-lab/verify_freeze_manifest.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/check_affective_attractors.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
         "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
         "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
         "sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md",
         "sources/15-codex-theory-conversations/2026-12-03-affective-attractors-and-moral-alignment.md",
@@ -7254,6 +7289,48 @@
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
+    "theories/becoming/ALGEBRAIC-CANCELLATION.md": {
+      "title": "What cancellation changes in a circuit and at a beamsplitter",
+      "local_links": [
+        "README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/KERNEL.md"
+      ]
+    },
+    "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md": {
+      "title": "同样的置换求和，为何在电路和分束器里有不同结果？",
+      "local_links": [
+        "README.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/KERNEL.zh.md"
       ]
     },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
@@ -7298,6 +7375,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
@@ -7333,12 +7411,15 @@
         "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/USES-EXAMPLES.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -7383,6 +7464,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
@@ -7408,12 +7490,17 @@
         "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
         "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
         "experiments/real-pipeline-audit/learned-receiver/score.py",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/USES-EXAMPLES.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -7495,14 +7582,18 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "experiments/scale-irreducibility-lab/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/DAOLI-ROSETTA.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/THE-MAP-OF-WISDOM.md",
         "theories/becoming/WISDOM-KERNEL.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -7542,14 +7633,18 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "experiments/scale-irreducibility-lab/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/WISDOM-KERNEL.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -7667,11 +7762,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
@@ -7701,11 +7799,15 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
@@ -7762,6 +7864,40 @@
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
+    "theories/becoming/INTERCONNECTED-BECOMING.md": {
+      "title": "Interconnected Becoming: Non-Self Boundaries, Living Dance, and the Complete Picture of 生生不息",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
+      "title": "缘起共舞与生生不息：无我边界、动态稳定与完整图解",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
       ]
     },
@@ -7892,6 +8028,7 @@
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "experiments/state-named-in-advance/README.md",
         "theories/LINEAGE.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/DAOLI-ROSETTA.md",
@@ -7930,6 +8067,7 @@
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "experiments/state-named-in-advance/README.md",
         "theories/LINEAGE.zh.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/DAOLI-ROSETTA.zh.md",
@@ -7952,6 +8090,50 @@
         "theories/becoming/chapters/README.md",
         "theories/becoming/review/README.zh.md",
         "theories/meta-attractor/README.md"
+      ]
+    },
+    "theories/becoming/SOCIETAL-ALLOSTASIS.md": {
+      "title": "Societal allostasis: from Situation to revocable steering",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "experiments/societal-allostasis-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-societal-allostasis-situation-steering-closure.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md",
+        "tools/daoli.py"
+      ]
+    },
+    "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md": {
+      "title": "社会的动态调适：从 Situation 到可撤回的转向",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "experiments/societal-allostasis-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-societal-allostasis-situation-steering-closure.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md": {
@@ -12327,6 +12509,30 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/history/THE-STEP-OF-INVARIANCE.md"
+      ]
+    },
+    "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md": {
+      "title": "Complexity Boundary & Four-Wall Rejection Filter Charter",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "_process/DIRECTION.md",
+        "_process/RESTRUCTURING-PLAN.md",
+        "experiments/guarded-alignment-runtime/guarded_alignment/projection_audit.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md"
       ]
     },
     "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md": {

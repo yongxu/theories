@@ -1,0 +1,9 @@
+[package]
+name = "daoli-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Daoli-μCIC independent zero-dependency no_std micro-kernel (permanent dual-referee TCB)"
+
+[lib]
+crate-type = ["rlib"]

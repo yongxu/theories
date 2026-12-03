@@ -27,7 +27,13 @@ from tools.research import the_map  # the laws and tests behind the map, on one 
 def render_lock():
     """Serialize cooperating writers; arbitrary prose editors retain hash guards."""
     path = subprocess.check_output(['git', 'rev-parse', '--git-path', 'research-navigation.lock'], cwd=ROOT, text=True).strip()
-    with (ROOT / path).open('a') as stream:
+    # flock needs an open descriptor, not write access to an existing lock file.
+    # Keep the same inode/lock shared with renderers outside a read-only .git sandbox.
+    try:
+        stream = (ROOT / path).open('r')
+    except FileNotFoundError:
+        stream = (ROOT / path).open('a')
+    with stream:
         try:
             fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -232,7 +238,8 @@ def link_destination(referrer, raw):
 
 def live_markdown(root, only=None):
     classifier = paths.Classifier(root=root)
-    return [f for f in moves.inventory(root) if f.endswith('.md') and classifier.role(f) == 'live'
+    return [f for f in moves.inventory(root) if f.endswith('.md') and (root / f).is_file()
+            and classifier.role(f) == 'live'
             and (not only or any(f == p.rstrip('/') or f.startswith(p.rstrip('/') + '/') for p in only))]
 
 

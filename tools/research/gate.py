@@ -258,7 +258,10 @@ TESTS = {
     'test_moves': (),
     'test_navigation_pages': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
     # the periphery driver on a made-up manifest in a temporary folder; it runs no Lean and reads no live receipt
-    'test_periphery_driver': (LEAN + '/check_periphery.py',),
+    'test_periphery_driver': (LEAN + '/check_periphery.py', 'tools/research/lean_receipts.py'),
+    'test_lean_receipts': (LEAN + '/check_periphery.py', 'tools/research/check_foundation_freeze.py',
+                           'tools/research/lean_receipts.py',
+                           LEAN + '/cognitive-attractors/check_cognitive_attractors.py'),
     # the tool's pure parts on made-up receipts and rows in temporary folders; it reads no live file
     'test_proof_uses': (),
     'test_registry': (RECORDS,),
@@ -285,7 +288,7 @@ TESTS = {
     'test_atlas_index': (RECORDS, 'theories/becoming/results/atlas/**', DATA + 'tests.json', BECOMING + '/becoming-verification.json'),
     'test_daoli_rosetta': (DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/DAOLI-ROSETTA*.md',
                            BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
-    'test_foundation_freeze': ('_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
+    'test_foundation_freeze': ('tools/research/lean_receipts.py', '_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
                                BECOMING + '/becoming-verification.json', BECOMING + '/check_becoming.py',
                                LEAN + '/periphery-manifest.json', LEAN + '/lean-architecture.json', LEAN + '/lakefile.toml',
                                LEAN + '/lean-toolchain', LEAN + '/*/*verification.json',
@@ -1195,11 +1198,13 @@ def receipt_check(base='main') -> dict:
     core = BECOMING + '/becoming-verification.json'
     receipts = sorted(str(r.relative_to(ROOT)) for r in (ROOT / BECOMING).glob('*-verification.json'))
     manifest_own = {}
+    manifest_entries = {}
     manifest_file = ROOT / LEAN / 'periphery-manifest.json'
     if manifest_file.is_file():
         for entry in (json.loads(manifest_file.read_text()).get('modules') or []):
             r_rel = f'{LEAN}/{entry["receipt"]}'
             manifest_own[r_rel] = f'{LEAN}/{entry["source"]}'
+            manifest_entries[r_rel] = entry
             if r_rel not in receipts:
                 receipts.append(r_rel)
     core_sources = set((json.loads((ROOT / core).read_text()).get('source_paths') or {}).values()) if (ROOT / core).is_file() else set()
@@ -1209,6 +1214,13 @@ def receipt_check(base='main') -> dict:
             errors.append(f'{r}: missing active receipt')
             continue
         v = json.loads(rf.read_text())
+        if r in manifest_entries:
+            from tools.research.lean_receipts import normalize_sources
+            entry = manifest_entries[r]
+            try:
+                v = normalize_sources(v, entry['module'], entry['source'])
+            except ValueError as exc:
+                errors.append(f'{r}: {exc}')
         seen[r.rsplit('/', 1)[-1]] = v.get('utc')
         (errors if r == core else rerun).extend([f'{r}: its status is {v.get("status")!r}'] if v.get('status') != 'passed' else [])
         own = manifest_own.get(r)

@@ -1824,7 +1824,7 @@
       "anchors": [
         "passive_blindness_vs_active_probe_separation"
       ],
-      "premise_note": "被动顺从伪装（Sandbagging / 伪盲）：静观不可分，主探乃破",
+      "premise_note": "伪装的检测模型区分静读无异与主动探测的响应差异。",
       "role": "map"
     },
     {
@@ -4279,7 +4279,7 @@
       "id": "C02",
       "section": "上篇·理核",
       "l1_zh": "界同态异证必盲；解分其维，宽界乃异。",
-      "l2_lossless": "[同_L(s, t) ∧ 核(s) ∧ ¬核(t)] ⊢ ¬全真_L(证)；解_L 精确 ↔ 纤同(L)；宽(L) ⊢ 异_{宽L}(s, t)",
+      "l2_lossless": "[Agree s t ∧ P s ∧ ¬P t ∧ Closed Agree C] ⊢ ¬(∀u, C u ↔ P u)；ExactSummary live q ↔ (∀s t, q s=q t → ContextEq live s t)；[R′⊆R ∧ R s t ∧ P s ∧ ¬P t ∧ ∃C′, Closed R′ C′ ∧ ∀u, C′ u ↔ P u] ⊢ ¬R′ s t",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
         "ContextEq",
@@ -4287,28 +4287,29 @@
         "exactSummary_iff_fibers",
         "widening_refines_separates"
       ],
-      "premise_note": "摘要同界合并必盲；唯在可判定纤维与边界加宽时方无损分辨。"
+      "premise_note": "同界异真的两态阻止闭证书充要分类。细界若有充要证书，就能分开这对状态。"
     },
     {
       "id": "C03",
       "section": "上篇·理核",
-      "l1_zh": "量储衡流，补足则闭；耗常逾补，累步必枯。",
-      "l2_lossless": "[耗_u ≤ 补_u ∧ 衡(储,流)] ⊢ 闭_R(储 ≤ c) ∧ 储_T + Σ补 ≤ 储_0 + Σ耗；[耗 ≥ 补 + δ ∧ δ > 0] ⊢ ∃n ≤ 储_0/δ, 枯_n",
+      "l1_zh": "量储衡流，步有补耗；若补常不及耗，则储受限。",
+      "l2_lossless": "[RightCancellative M ∧ (∀允许输入, 耗≤补) ∧ sublevel(R)⊆guard ∧ x∈sublevel(R)] ⊢ x∈核[允许步,guard]；[D 为 Nat 耗散组件且 x,u 构成运行] ⊢ 储(S+n)+Σ补 ≤ 储(S)+Σ耗（两和均取 [S,S+n)）；[∀j<n, L.BalancesOn W ds (T+j) ∧ L.replenishment ds (T+j)+d ≤ L.uptake ds (T+j)] ⊢ W.stock ds (T+n)+n*d ≤ W.stock ds T；[上述亏缺持续 n 步，n+k 步内 balances、gated、givers 成立，stock(T)<n*d+m；末时刻 g 若活动必受支持，且所需 e∈ds、need≥m] ⊢ ¬active(T+n+k,g)。",
       "module": "becoming/Becoming/Kernel/DissipativeOpen.lean",
       "anchors": [
         "DiscreteDissipative",
         "neutral_pair_gfp_viability",
         "nat_stretch_balance",
         "becoming/Becoming/UnifiedDrawdown.lean:family_deficit_ends_within",
-        "becoming/Becoming/Continuation.lean:family_deficit_while_met_ends"
+        "becoming/Becoming/Continuation.lean:family_deficit_while_met_ends",
+        "becoming/Becoming/UnifiedDrawdown.lean:deficit_bounded_within"
       ],
-      "premise_note": "预序可加耗散律（RightCancellative M）：补足储闭，亏缺累步必枯至门限下。"
+      "premise_note": "端口账的补与耗分别记 supply 与 draw。资源族的库存结论另取逐步平衡与亏缺为前提。"
     },
     {
       "id": "C04",
       "section": "上篇·理核",
-      "l1_zh": "合缩保拟距，单序破于错；有界之秩必止。",
-      "l2_lossless": "[IsScaleDPI(f) ∧ IsScaleDPI(g)] ⊢ IsScaleDPI(g∘f)；[错(R_1, R_2)] ⊢ ¬全序保生(≤)；[秩_0 ≤ 秩_t ≤ N] ⊢ ∃k ≤ N - 秩_0, 秩_k = 秩_{k+1}",
+      "l1_zh": "合缩保拟距，单序破于错；秩不减且有界，必有一步相同。",
+      "l2_lossless": "[IsScaleDPI(f) ∧ IsScaleDPI(g)] ⊢ IsScaleDPI(g∘f)；[错(R_1, R_2)] ⊢ ¬全序保生(≤)；[∀t, 秩_t ≤ 秩_{t+1} ∧ 秩_t ≤ N] ⊢ ∃k ≤ N - 秩_0, 秩_k = 秩_{k+1}",
       "module": "becoming/Becoming/Kernel/Enriched.lean",
       "anchors": [
         "IsScaleDPI",
@@ -4322,7 +4323,7 @@
       "id": "C05",
       "section": "上篇·理核",
       "l1_zh": "有移则指言必遗；由遗开新，展而不返。",
-      "l2_lossless": "[移(f) ∧ 指(S)] ⊢ ∃遗, ∀a, ¬指(a, 遗)；[展(U)] ⊢ ∀t_1 < t_2, U(t_1) ≠ U(t_2)",
+      "l2_lossless": "[Moves same f] ⊢ ¬Says same ψ (gap f ψ)；[U : Unfolds same f φ ∧ Moves same f] ⊢ ∀n k, ¬∀g, Says same (φ(n+1+k)) g → Says same (φ n) g",
       "module": "becoming/Becoming/Kernel/Diagonal.lean",
       "anchors": [
         "Moves",
@@ -4331,7 +4332,7 @@
         "Unfolds",
         "Unfolds.never_returns"
       ],
-      "premise_note": "Lawvere 对角化（需显式栖居 a₀, b₀ 与可判定等）：无不动点遍移致自指必遗、展开不闭。"
+      "premise_note": "若 f 的每个作用值都与原值不相同，则对角构造遗漏一个可明确写出的函数。逐步保留并扩充表达能力的系统不能回到早先的表达范围。"
     },
     {
       "id": "C06",
@@ -4364,50 +4365,52 @@
     {
       "id": "C08",
       "section": "上篇·理核",
-      "l1_zh": "显共效不扰，非共测必扰；孤异二态不传。",
-      "l2_lossless": "[L2] ⊢ 共效 ∧ 不扰测；[L3(Z,X)] ⊢ ¬共效 ∧ 扰(测) > 0；[¬共(|0⟩,|+⟩)] ⊢ ¬传(|0⟩,|+⟩)",
+      "l1_zh": "显共效不扰，两测有不共，混合二态亦有不可传。",
+      "l2_lossless": "[经典有限查询 q₁,q₂ 与对角态 μ] ⊢ 投影对易且第一查询的 Lüders 测量保持该态；[Pauli X,Z] ⊢ 无联合 PSD POVM 且在 plusState 上测 Z 使 X 期望从 1 变为 0；[ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit] ⊢ 无 Kraus 通道能在两个边缘同时保真广播 ρ 与 σ",
       "module": "operational-space/OperationalSpace/Classicality.lean",
       "anchors": [
         "JointEffectCompatible",
         "incompatible_implies_instrument_disturbs",
         "no_broadcasting_of_dist_expansion",
-        "operational-space/OperationalSpace/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting"
+        "operational-space/OperationalSpace/PureMarginalFactorization.lean:l3_no_faithful_qubit_pair_broadcasting",
+        "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean:classical_vs_quantum_incompatibility_contrast"
       ],
-      "premise_note": "Tier +1 无矩阵古典判据：L2 投影读出不扰且可复制，L3 Pauli 与非对易纯态对破缺。"
+      "premise_note": "经典查询的联合读出、Pauli 测量的扰动与一对满秩混合态的广播障碍分别有具体模型。"
     },
     {
       "id": "C09",
       "section": "上篇·理核",
       "l1_zh": "满率随倾，熵衡险均；两率非同，察步受熵限。",
-      "l2_lossless": "[满(π) ∧ θ ∈ (0,∞)] ⊢ Λ_θ(ℓ) - DV_θ(q) = θ^{-1}·熵(q‖π_θ) ∧ lim_{θ→∞} 险_θ = sup ℓ；[误 ≤ (ᾱ, β̄)] ⊢ E[N_T] ≥ d_KL(1-β̄‖ᾱ) / max_a 熵(P_1‖P_0)",
+      "l2_lossless": "[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])；[S 非空 ∧ IsFullSupportPrior S π] ⊢ lim_{θ→+∞} 险[S,π,ℓ](θ) = max_{i∈S} ℓ(i)；[ActionAbsCont P₁ P₀ ∧ α_T≤ᾱ ∧ β_T≤β̄ ∧ ᾱ+β̄≤1 ∧ 0<maxActionKL P₁ P₀] ⊢ binaryKL(1−β̄,ᾱ)/maxActionKL(P₁,P₀) ≤ expectedStop P₁ test [] T",
       "module": "operational-space/OperationalSpace/DonskerVaradhan.lean",
       "anchors": [
         "IsFullSupportPrior",
         "dv_gap_eq_kl",
         "riskSensitiveValue_mono_theta",
         "dv_atTop_min_act_recovers_totalBurden",
-        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound"
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound",
+        "tendsto_riskSensitiveValue_atTop"
       ],
       "premise_note": "有限支撑全先验 DV 对偶连续接均值与最坏负担；Wald–Chernoff 给出自适应检测步数下界。"
     },
     {
       "id": "C10",
       "section": "上篇·理核",
-      "l1_zh": "两流交耦，增逾一则逸，不逾入核。",
-      "l2_lossless": "[交耦(γ_1, γ_2) ∧ γ_1·γ_2 ≤ 1] ⊢ 闭_R(储_λ ≤ c) ⊆ 核；[γ_1, γ_2 > 0 ∧ γ_1·γ_2 > 1] ⊢ ∃轨, 逸出(核)",
+      "l1_zh": "两流交耦，合限则守；增逾一，或有步逸。",
+      "l2_lossless": "[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂；[γ₁,γ₂,w₁,w₂>0 ∧ 1<γ₁γ₂ ∧ x₀≠(0,0)] ⊢ ∀R∈ℝ, (∃k, Reach P x₀ x₂ₖ ∧ R<W(x₂ₖ)) ∧ ¬Kernel P (fun x => W(x)≤R) x₀，P=交耦[gainComp γ₁,gainComp γ₂]，x₂ₖ 为 gainLoopRun 的第 2k 态，W=w₁储₁+w₂储₂",
       "module": "operational-space/OperationalSpace/WillemsDissipative.lean",
       "anchors": [
         "CyclicNetwork.sublevel_certifies_kernel",
         "quadratic_small_gain_certifies_kernel",
         "small_gain_gt_one_escapes_parametric"
       ],
-      "premise_note": "Willems 二元耗散小增益锐界：γ₁γ₂ ≤ 1 证核，严格大于 1 具参数化逃逸轨。"
+      "premise_note": "增益乘积等于一仍可守核；严格超一侧的逃逸结论取显式线性增益组件与非零初态。"
     },
     {
       "id": "C11",
       "section": "上篇·理核",
       "l1_zh": "纵拟敛余，横耦并限，多封各量内耗乃守。",
-      "l2_lossless": "[纵拟(αΔ+ε ≤ Δ) ∧ 横合(Poly) ∧ 封树(SealWith)] ⊢ 移核_{粗→细} ∧ 闭_合(核)；[全封耗入外] ⊢ 吸限失",
+      "l2_lossless": "[VSimulation ∧ 半径内增益仍在半径内 ∧ guardQ 可沿近邻传回 guardS ∧ q∈核_Q ∧ near(s,q,r₀) ∧ r₀≤radius] ⊢ s∈核_P；[coupled_closed_lax_kernel 的双组件契约、双模拟、余量与初始证书前提] ⊢ 耦合闭合过程的初态满足其核条件；[Strict σ ∧ stride_le ∧ SealTree Mstride stride_le simC g inner ∧ certQ ∧ excursion ∧ inner Δ ρ ∧ absorb ∧ margin ∧ epX₀ ∧ epC₀ ∧ initQ（各前提见 sealTree_closed_lax_kernel）] ⊢ Kernel (closedProcess C c obs channel G envDraw jointAdm) (fun u => P u ∧ c.K u.2) (x₀, init)；[whole_hidden_absorb_fails 的嵌套实例，Δ≤ρ ∧ Δ≤38] ⊢ Δ < simX240.gain Δ ((nestSim false (m+1) () (fun _ => true) nestTopOuter).drawMod ρ)+1",
       "module": "becoming/Becoming/Kernel/Enriched.lean",
       "anchors": [
         "VSimulation",
@@ -4416,13 +4419,13 @@
         "becoming/Becoming/SealedLaxComposition.lean:sealTree_closed_lax_kernel",
         "becoming/Becoming/SealedLaxComposition.lean:whole_hidden_absorb_fails"
       ],
-      "premise_note": "跨尺三几何：纵距传输、横基并合、嵌套封装仅向内计其位耗方免尺度爆限。"
+      "premise_note": "纵向传核、横向耦合与分层封装各需自己的接口与证书；具体嵌套实例给出吸收不等式失效的半径范围。"
     },
     {
       "id": "C12",
       "section": "上篇·理核",
       "l1_zh": "细同凝粗，微差减至无，上下阶律通。",
-      "l2_lossless": "[凝(MicroConstant)] ⊢ 阶跃交换(L1→L2→L3)；[微凝(ε)] ⊢ 误差管(ε) ∧ lim_{ε→0} 微凝 = 凝",
+      "l2_lossless": "[有限覆盖等价划分，各动作的确定性微步与相应宏步] ⊢ (各行缺陷为零 ↔ ProjectedLaws.Commuting)；[C : ApproxCondensation f K L ∧ C.δ=0] ⊢ (∀u, rowDefect f K L u=0 ∧ pushforward f (K u)=L(f u)) ∧ FiberLumpable f K",
       "module": "open-ontology/OpenOntology/ScaleCondensation.lean",
       "anchors": [
         "condense",
@@ -4430,13 +4433,13 @@
         "open-ontology/OpenOntology/ContinuousCondensation.lean:approxCondensation_zero_recovers_exact",
         "open-ontology/OpenOntology/CrossLayerCondensation.lean:openOntology_l1_to_l2_condensation_bridge"
       ],
-      "premise_note": "精确凝缩保交换图并打通 L1→L2→L3；连续微凝在误差归零时精确还原。"
+      "premise_note": "确定性微步可沿划分下推；近似凝缩在缺陷恰为零时恢复精确交换。"
     },
     {
       "id": "C13",
       "section": "上篇·理核",
       "l1_zh": "局界同则粘；环若奇，虽局无异不并。",
-      "l2_lossless": "[局读一致(Agree)] ↔ 粘为全界(Glues)；[奇环(oddOver = 1)] ⊢ ¬∃全粘(G)",
+      "l2_lossless": "[∀c, X.within (home c) c] ⊢ X.Glues s ↔ X.Agree s；[Contradicts xs ks] ⊢ ∀v, oddOver ks (fun r => addParity (r.value xs v) r.odd)=true",
       "module": "becoming/Becoming/Context.lean",
       "anchors": [
         "Glues",
@@ -4449,21 +4452,21 @@
     {
       "id": "C14",
       "section": "上篇·理核",
-      "l1_zh": "步出仍可返先乃真开，实逾静核。",
-      "l2_lossless": "[返_{P,T}(s) := ∀h ∈ 及_P(s), ∃t ∈ T, 及_P(h, t)] ⊢ 返 ⊋ 死守核",
+      "l1_zh": "每及一态，各门仍可及；守而无返，亦有返而出界。",
+      "l2_lossless": "[P,T,s] ⊢ (返[P,T] s ↔ ∀t, Reach P s t → ∀g, T g → ∃u, Reach P t u ∧ g u)；P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub；openBoolProcess 的 false 满足 OpenFuture，却不在守卫 (b=false) 的核内。",
       "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
       "anchors": [
         "OpenFuture",
         "openFuture_strictly_stronger_than_safety",
         "openFuture_not_stronger_than_arbitrary_safety"
       ],
-      "premise_note": "Pillar 3（0-公理）：AG EF 可逆开放未来严格强于容许死锁的静态安全核。"
+      "premise_note": "每一可达态都须保留通往每一目标的路径。两个实例分别给出安全却失去目标、保有目标却越出指定安全集。"
     },
     {
       "id": "C15",
       "section": "上篇·理核",
       "l1_zh": "正鞅随不增，每窗穿障率，受限于障。",
-      "l2_lossless": "[正鞅(M) ∧ 任意停时 T] ⊢ 率(∃t ≤ T, M_t ≥ 1/α) ≤ α·M_0；[指数障(β > 0)] ⊢ 率(穿_U) ≤ exp(-β(U - V_0))",
+      "l2_lossless": "[0<α ∧ IsNonnegSupermartingale K M ∧ M [] ≤ 1] ⊢ ∀T : ℕ, treeProb K (crossed M (1/α)) [] T ≤ α；[0<β ∧ ExpSupermartingaleBarrier K V U β] ⊢ ∀T : ℕ, treeProb K (crossed V U) [] T ≤ exp(−β*(U−V []))",
       "module": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
       "anchors": [
         "IsNonnegSupermartingale",
@@ -4477,7 +4480,7 @@
       "id": "C16",
       "section": "上篇·理核",
       "l1_zh": "随漂追稳，逾步则逸；博折逾限，无守亦协。",
-      "l2_lossless": "[星强凸(μ,L) ∧ 0 < η < 2/L ∧ (ηb+δ)/(1-q) ≤ R] ⊢ 追入核(R)；[折(δ) ≥ g/(g+1-γ)] ⊢ {全协, 全背} ⊆ 自生协集",
+      "l2_lossless": "[0<μ≤L ∧ 0<η<2/L ∧ (∀w, IsMuLCocoercive μ L (gradAt w) w) ∧ (η*b_noise+δ_drift)/(1−contractRate μ L η)≤R] ⊢ ∀s, trackingGuard R s → Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s；[P : GuardedCommons2Spec ∧ (1−P.δ)*P.g ≤ P.δ*(1−P.γ)] ⊢ gc2CoopVec P 与 gc2DefectVec P 均在 SelfGenSet (gc2Game P) 1 内",
       "module": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
       "anchors": [
         "IsMuLCocoercive",
@@ -4486,13 +4489,13 @@
         "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff",
         "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coexistence_preserves_not_entails"
       ],
-      "premise_note": "Pillars 7 & 2：非平稳星强凸追踪界（η > 2/L 必发散）；APS 重复博弈全协与全背共存。"
+      "premise_note": "跟踪界取逐目标的梯度条件。越步发散有一维二次见证；重复博弈的合作与背离可在同一折扣条件下共存。"
     },
     {
       "id": "C17",
       "section": "中篇·用阵",
-      "l1_zh": "选唯于既界，外失皆盲；宽读界乃保储。",
-      "l2_lossless": "[选于界_C ∧ 异仅在界外] ⊢ 同选(c_1, c_2)；[宽(C → C')] ⊢ 异_{C'}(失) ∧ 保储",
+      "l1_zh": "选唯于既界，外失可盲；宽界仍容先选，保储有步限。",
+      "l2_lossless": "[∀g c, obs g c → obs′ g c] ⊢ W.SelectsThrough obs g t select → W.SelectsThrough obs′ g t select；∀t, (∀s, W.SelectsThrough obs g t s → (s l ↔ s l′)) ↔ W.AlikeThroughUpTo obs g l l′ t；[closed_margin_certificate 的 G_rises、post_viable、warn_margin、within、step_ok] ⊢ 指定库存余量谓词构成 Guard 的证书。",
       "module": "becoming/Becoming/Selection.lean",
       "anchors": [
         "SelectsThrough",
@@ -4500,13 +4503,13 @@
         "SelectsThrough.widen",
         "becoming/Becoming/OpenComposition.lean:closed_margin_certificate"
       ],
-      "premise_note": "代理奖励耦合闭包盲区：不入耦合者优化必遗，唯有向承托基质加宽接口方救。"
+      "premise_note": "扩展接口保留原先可从接口作出的选择。库存保底另需逐步预算与预警余量。"
     },
     {
       "id": "C18",
       "section": "中篇·用阵",
       "l1_zh": "机由偏自更读界，乃入闭锁，隐耗累增。",
-      "l2_lossless": "[偏升(Raises) ∧ 单调读率 ∧ 闭锁(Locked)] ⊢ 闭_步(锁) ∧ 锁存逾于暗耗累(Accrues)",
+      "l2_lossless": "[Raises P favours f ∧ ReadsShare P M h ∧ (∀r r′, M.le r r′ → favours r → favours r′) ∧ Locked M favours h (paced f h reads c t)] ⊢ ∀k, Locked M favours h (paced f h reads c (t+k))；[Raises ∧ ReadsShare ∧ favours 向上闭合 ∧ Accrues fB ∧ Locked M favours hA (a,g)] ⊢ ∀t, b+t ≤ bₜ ∧ Locked M favours hA (aₜ,gₜ) ∧ P.le a aₜ ∧ M.le g gₜ，((aₜ,bₜ),gₜ) 为 lock_outlives_loss 的联合轨道",
       "module": "becoming/Becoming/RuleCapture.lean",
       "anchors": [
         "Raises",
@@ -4516,13 +4519,13 @@
         "locked_stays",
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
       ],
-      "premise_note": "元吸引子自锁定理：重塑自身判准的反馈机一旦锁定，单靠内部选率永不自脱。"
+      "premise_note": "偏好向上闭合且读份额单调时，已锁定的轨道保持锁定；联合读数以外的损失可同时累增。"
     },
     {
       "id": "C19",
       "section": "中篇·用阵",
       "l1_zh": "至拐先缓而滞增，逾拐则逆选不复稳。",
-      "l2_lossless": "[逼近拐点(Fold)] ⊢ 滞增 ∧ 稳态方差严增(缓)；[越拐] ⊢ ¬∃静态(fold_no_rest)",
+      "l2_lossless": "[0<s] ⊢ StrictMonoOn (fun a => stationaryVariance a s) [0,1) ∧ lim_{a→1⁻} stationaryVariance a s=+∞；[h≠0 ∧ m<0] ⊢ ∀x, foldStep h m x ≠ x",
       "module": "warning/FoldBifurcation.lean",
       "anchors": [
         "fold_no_rest",
@@ -4531,13 +4534,13 @@
         "warning/SlowingDown.lean:stationaryVariance_tendsto",
         "warning/SlowingDown.lean:stationaryVariance_strictMonoOn"
       ],
-      "premise_note": "折叠分岔前兆预警：临界慢化（缓）拉长恢复与方差，过拐后静态湮灭非微调可复。"
+      "premise_note": "方差的左极限来自线性噪声模型；静态消失是折叠映射在负参数区的结论。"
     },
     {
       "id": "C20",
       "section": "中篇·用阵",
       "l1_zh": "察转早于枯锁晦三限，乃有可返几。",
-      "l2_lossless": "[竞争时钟(τ_察, τ_转; τ_枯, τ_锁, τ_晦)] ⊢ 可救(几_C) ↔ τ_察 + τ_转 < min(τ_枯, τ_锁, τ_晦)",
+      "l2_lossless": "[C : CompetingClocks] ⊢ (∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ τ_detect+τ_switch < min(τ_deplete,min(τ_lockout,τ_self_blind))",
       "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
       "anchors": [
         "CompetingClocks",
@@ -4550,21 +4553,21 @@
     {
       "id": "C21",
       "section": "中篇·用阵",
-      "l1_zh": "静读同外则伪隐，唯以私探，方破其伪。",
-      "l2_lossless": "[静观 ∧ maxActionKL = 0] ⊢ α_T + β_T = 1(伪盲不可分)；[校准私探(0 < e < 1/2)] ⊢ 分(真, 伪) ∧ 虚警 ≤ α",
+      "l1_zh": "静读无异，伪可隐；私探有差，随窗限误。",
+      "l2_lossless": "[ActionAbsCont P₁ P₀ ∧ maxActionKL P₁ P₀ = 0] ⊢ ∀test T, alarmProb P₀ test [] T = alarmProb P₁ test [] T ∧ alarmProb P₀ test [] T + (1−alarmProb P₁ test [] T) = 1；[0<e<1/2 ∧ 0<α] ⊢ 0<binaryKL(1/2,e) ∧ (∀K, (∀h, (K h).w true ≤ e) → ∀T, treeProb K (crossed Mₑ (1/α)) [] T ≤ α)，Mₑ 为 calibrated_private_probe_wald_ville_bridge 指定的 KT e 过程",
       "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
       "anchors": [
         "passive_blindness_vs_active_probe_separation",
         "zero_maxActionKL_forces_blindness",
         "calibrated_private_probe_wald_ville_bridge"
       ],
-      "premise_note": "对齐装盲（Sandbagging）判别：零主动 KL 分离致静观必盲，非对称私探合 Ville 控误。"
+      "premise_note": "通道相同会限制判别；校准探测提供正 KL，而有限窗虚警由指定的 e 过程控制。"
     },
     {
       "id": "C22",
       "section": "中篇·用阵",
       "l1_zh": "未察先持保底，非若盲转；绊破惯，不流假言。",
-      "l2_lossless": "[未察前持(持)] ⊢ 保底 ∧ 宽转余(间)；[惯槽(惯) ∧ 有限步绊(绊)] ⊢ 破附带空言(叙事 = 实控)",
+      "l2_lossless": "[0<floor ∧ 2≤lag ∧ dHold<dFast ∧ dSafe≤renewSafe] ⊢ (Viability.Kernel (flowProcess (inhibitoryHoldStep fp)) (fun st => floor ≤ st.res) (initFlowState fp res₀) ↔ floor + dFast + (lag − 1) * dHold + dGate ≤ res₀) ∧ dFast+(lag−1)*dHold+dGate < lag*dFast+dGate；在临界储量，抑制轨道每步守底而原转向轨道在 lag 处跌破底线。",
       "module": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
       "anchors": [
         "inhibitory_hold_strictly_widens_steerable_headroom",
@@ -4572,13 +4575,13 @@
         "epiphenomenal_narrative_trajectory_equivalence_and_crash",
         "HoldInquiryState"
       ],
-      "premise_note": "抑制静持（持）省出转轨余量；反附带现象绊线（绊）定期打破效率惯槽（惯）防止言实脱节。"
+      "premise_note": "可转向的余量取决于等待期间实际执行的动作。仅附加叙述而维持原动作时，轨道可逐步相同。"
     },
     {
       "id": "C23",
       "section": "中篇·用阵",
       "l1_zh": "并读先记必共溃，序接新读，代有撤托乃守核。",
-      "l2_lossless": "[并读旧记] ⊢ 共耗越底(溃)；[活读串接 ∧ 可撤(撤) ∧ 量误托(托)] ⊢ 保核 ∧ 保返(OpenFuture) ∧ 保底",
+      "l2_lossless": "[ConcurrentSerialWitness] ⊢ 并发旧照轨道的库存依次为 4、3、1、0，串行实例拒绝陈旧请求；[OpenFuture P targets s₀ ∧ (∀c, Reach Q c₀ c → ∃r, Reach Q c r ∧ Reach P s₀ (π r) ∧ ∀u, Reach P (π r) u → ∃v, Reach Q r v ∧ π v=u)] ⊢ OpenFuture Q (liftTargets π targets) c₀；[∀k, 0≤factor k] ⊢ ∃E, E 0=initial ∧ (∀k, E(k+1)=factor k*E(k)+defect k) ∧ ∀n, E n=reserveErrorBound initial factor defect n",
       "module": "becoming/Becoming/PolyComposition.lean",
       "anchors": [
         "concurrent_serial_dichotomy",
@@ -4586,27 +4589,28 @@
         "becoming/Becoming/Handoff.lean:handed_off_progress",
         "concern-emergence/OpenConcern/MeasuredHandoffs.lean:measured_error_tube_attained"
       ],
-      "premise_note": "并发旧照必致公地坍塌，提交后活重读串行、可撤回交接与含仪表误差托付（托）守核保返。"
+      "premise_note": "并发与串行的对照来自同一具体见证。开放未来的交接定理与仪表误差递推各有独立前提。"
     },
     {
       "id": "C24",
       "section": "中篇·用阵",
       "l1_zh": "占则受撤必亡；唯非占之扶，两保底各守。",
-      "l2_lossless": "[占(Possessive)] ⊢ 撤后亡(受) ∧ 过扶同溃；[扶_{cp,m}(NonPossessive)] ⊢ 保底(助,受) ∧ 撤后各自守核",
+      "l2_lossless": "[0<floorB ≤ rB_T ∧ renewSolo < drawB ∧ drawB ≤ renewAfter；交接、偏好与损失前提见 indispensability_trap_vs_self_effacing_handoff] ⊢ ∃u ≤ (rB_T−floorB)/(drawB−renewSolo)+1, sharedOrbitUncond ⟨floorB,rB_T,renewSolo,drawB,0,0⟩ u < floorB；[p = witnessNonPossessiveSupportParams] ⊢ CareKeepsFloorsOnlyEnablingSurvivesExit p ∧ PostExitAutonomous p.coupling couplingEnabling ∧ ¬PostExitAutonomous p.coupling couplingPossessive",
       "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
       "anchors": [
         "CarePairParams",
         "indispensability_trap_vs_self_effacing_handoff",
         "martyrdom_overgiving_crashes_giver_and_dependent",
-        "CareKeepsFloorsOnlyEnablingSurvivesExit"
+        "CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "careKeepsFloorsOnlyEnablingSurvivesExit_witness"
       ],
-      "premise_note": "不可缺陷阱（占）与自我殉道过耗均终溃；非占有赋能扶持（扶）护双方底线且撤出仍稳。"
+      "premise_note": "前一结果比较接替供养与单独补入不足的轨道；后一结果在指定参数下检验照护与撤出后的自主底线。"
     },
     {
       "id": "C25",
       "section": "中篇·用阵",
-      "l1_zh": "众同相并终锁；互助网一撤仍续，护少无害。",
-      "l2_lossless": "[平权众并] ⊢ 锁；[分域互助网(助/网) ∧ 含害凝缩(护)] ⊢ 破锁 ∧ 单撤仍续 ∧ 少者无害 ∧ 返_W3",
+      "l1_zh": "众并可锁，分网可解；于所护之界，害与无害可分。",
+      "l2_lossless": "[κo>0 ∧ u∈adj v ∧ 深度 d 的 u 已解锁 ∧ κc·carrierᵥ<κo·(otherᵥ+K)] ⊢ v 在深度 d+1 解锁且 ∀t, networkNodeFocus(v,K+t)=false；[W3 见证] ⊢ (w3Label s=1 ↔ w3HarmB s .actA=true) ∧ (∀O, w3FitsReserve O → ApproxSummary (indMargin live) O.obs 0)，live 取 w3_affordable_observation_decodes_open_futures 的目标族。",
       "module": "generative-viability/GenerativeViability/CoRegulationAndNetworks.lean",
       "anchors": [
         "peerCanUnlock",
@@ -4615,13 +4619,13 @@
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm",
         "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_affordable_observation_decodes_open_futures"
       ],
-      "premise_note": "无监护同侪互调节网（助/网）胜于平权多数池化，W3 含害可负担凝缩保护少数方免害且保返。"
+      "premise_note": "分域网络在越阈边上传递解锁。W3 的标签保留少数方受害的区别，并在预算内解码开放未来。"
     },
     {
       "id": "C26",
       "section": "中篇·用阵",
       "l1_zh": "验于有限窗，唯判实失，终不证常真无尽。",
-      "l2_lossless": "[健全有限监视(验_T)] ⊢ ⌈验_T⌉ ⊬ 永立(律前提) ∧ (实(Takes)可证伪 ∧ 情(TESTS/Concern)显真)",
+      "l2_lossless": "[upStream,drainMax,T] ⊢ ∃g b, 同前缀_{≤T}(g,b) ∧ conePlantPremise drainMax g ∧ (∀k, 令 j=T+1+k，¬(0<bⱼ.downReserve ∧ bⱼ.downBreach=false ∧ bⱼ.downReserve−bⱼ₊₁.downReserve≤drainMax)) ∧ 对 conePlantUpObs 或 conePlantPortObs 健全的每个监视在 b 的每个 t≤T 前缀上均未拒且判为未决；[C : ConcernStage ∧ C.base.anchorGuard s ∧ C.concerned e] ⊢ C.entityFloor s e ≤ C.entityReserve s e",
       "module": "becoming/Becoming/PremiseRecognition.lean",
       "anchors": [
         "passing_finite_monitors_never_entails_eternal_premise",
@@ -4629,7 +4633,7 @@
         "becoming/Becoming/Experiment.lean:Takes",
         "concern-emergence/OpenConcern/Core.lean:ConcernStage"
       ],
-      "premise_note": "防火墙 1（Rule 2）：任何通过前 T 步的有限监视皆有后续败轨，实测与经验壁（TESTS.md）常在。"
+      "premise_note": "锥模型给出同一有限前缀的好坏轨迹。关切模型另以守卫把指定受方的储量联系到底线。"
     },
     {
       "id": "C27",
@@ -4675,8 +4679,8 @@
     {
       "id": "C31",
       "section": "外篇·全景",
-      "l1_zh": "贯渠合先态与更异，守距不闭；满率潜量即熵差，惊从率逆，惑为同读未分。",
-      "l2_lossless": "[贯[Φ](s, δ) ; 满[π]] ⊢ 距[B](Φ(ρ), Φ(σ)) ≤ 上界 ∧ 潜[π](q) = 熵(q‖π) ∧ 惊(p) = -log p ∧ 惑(读)",
+      "l1_zh": "贯渠合先态与更态，其距不增；潜同于熵，惊从率出，惑随所读。",
+      "l2_lossless": "[Ψ : OperationalChannel B B ∧ 0≤λ≤1，Φ=residualChannel B Ψ λ] ⊢ 距[B](Φ.map x,Φ.map y) ≤ 距[B](x,y)；[s : Finset ι，q,p : ι→ℝ] ⊢ 潜[s](q,p)=divergence s q p；surprisal p = −Real.log p；ambiguity S O Qs A = Σₛ∈S Qs(s)·Σₒ∈O −A(s,o)·log A(s,o)",
       "module": "pass-through/PassThrough/OperationalDichotomy.lean",
       "anchors": [
         "residualChannel",
@@ -4685,13 +4689,13 @@
         "free-energy/FreeEnergyReals.lean:surprisal",
         "free-energy/ExpectedFreeEnergyReals.lean:ambiguity"
       ],
-      "premise_note": "因果穿透 x+f(x) 在基底范数下保留跨尺度信号差距；变分自由能与惊异/模糊度形成自由能泛函分解。"
+      "premise_note": "残差通道的上界是输入距离。自由能恒等式取联合权重；观测歧义另按条件观测熵加权求和。"
     },
     {
       "id": "C32",
       "section": "外篇·全景",
-      "l1_zh": "单增逝耗必减可得之功；谱分多读序，正隙不增而终敛唯一静态。",
-      "l2_lossless": "[逝(Irrev) ; 谱(Spectral)] ⊢ Δ功 ≤ -T·逝_熵 ∧ [正隙(λ₂ < 1)] ⊢ 分布^n → 唯一静态",
+      "l1_zh": "功之出入与逝合衡；正谱之量可敛。",
+      "l2_lossless": "[ExergyBalance L u σ ∧ Distinct cs ∧ L.ClosedAt cs t ∧ f∈L.present t] ⊢ u·Σ_cs give + σ(t,f) = u·Σ_cs take；[M≥0 逐项，k>0，Mᵏ 逐项正，v,w 逐项正，Mv=ρv，Mᵀw=ρw] ⊢ ∀x i, (Mᵗx)ᵢ/(ρᵗvᵢ) → (w·x)/(w·v)（t→∞）",
       "module": "physics/EntropyProduction.lean",
       "anchors": [
         "ExergyBalance",
@@ -4699,13 +4703,13 @@
         "resource-spectrum/ResourceSpectrum/SharedObservationGeometry.lean:SpectralLabelSystem",
         "representation/Representation/PerronPrimitive.lean:primitive_settles"
       ],
-      "premise_note": "不可逆熵产单向吞噬可用功（Exergy）；资源谱刻画共享观测开销，Perron 正谱隙担保混合收敛至唯一不变态。"
+      "premise_note": "可用功平衡逐笔核算交换损失。原始非负矩阵的结果给出按正特征向量归一化后的极限。"
     },
     {
       "id": "C33",
       "section": "外篇·全景",
-      "l1_zh": "实连不逾限，微距终趋静滞；缩渠保态入管，虽局失可减，合管终极。",
-      "l2_lossless": "[连_R(x)] ⊢ lim 距(iter_n, 静稳) = 0 ; [缩_管(Dobrushin)] ⊢ 缺损管收敛 ∧ 到达坟墓极界",
+      "l1_zh": "步差可趋稳；缩渠之差随步入管，有所至其限。",
+      "l2_lossless": "[a²<1] ⊢ iterVar a s n v₀ → stationaryVariance a s（n→∞）；[β≥0 且 β(k) 控制缺陷正负支点经 Lᵏ 后的总变差距离] ⊢ TV(f₊(Kⁿp₀),Lⁿ(f₊p₀)) ≤ Σ_{0≤j<n} aggDefect(f,K,L,p₀,j)·β(n−1−j)；[cemetery_direction_tube_attained 的两态实例，0<ε≤1] ⊢ 各有限 n 取等号，β(k)=(1−ε)ᵏ。",
       "module": "regime/RegimeReals.lean",
       "anchors": [
         "reals_step",
@@ -4713,13 +4717,13 @@
         "observational-fidelity/ObservationalFidelity.lean:aggregated_defect_support_tube",
         "observational-fidelity/ObservationalFidelity.lean:cemetery_direction_tube_attained"
       ],
-      "premise_note": "实连续演化对接离散核极限；离散方差与度量余量渐近吻合，Dobrushin 管精确捕捉局部对消下的全局极限缺损。"
+      "premise_note": "方差收敛要求 a²<1。聚合缺陷界按窗口内各步加权，在指定吸收态例中逐窗取等。"
     },
     {
       "id": "C34",
       "section": "外篇·全景",
-      "l1_zh": "常读皆同，唯切步词乃分续亡；混点晦实失，界码小逾分异限必溃；简为至小指言。",
-      "l2_lossless": "[∀t < |S|-1, 同_常(s_1, s_2)] ∧ [∃词_切] ⊢ 分(续, 亡) ; [|码| < α(Conf)] ⊢ 溃 ; 简(x) = min|算(x)|",
+      "l1_zh": "常步可同，切步乃分续亡；界码有下限，简言有界。",
+      "l2_lossless": "[switchK 的状态 0、1] ⊢ 任意常词在两态上的存活量均为 1，词 [false,true] 给出 1 与 0；[IsColoring (c2PhaseConf n) c，c : Fin (2ⁿ) → Fin k] ⊢ 2ⁿ ≤ k；[Universal、sound 及 size n + size s + 2*size(size s)+1 ≤ n，如 chaitin_K_word''] ⊢ ∀x, ¬Computes codeRun s n x",
       "module": "survival-distinguishability/SurvivalDistinguishability.lean",
       "anchors": [
         "three_state_mode_switch_counterexample",
@@ -4727,13 +4731,13 @@
         "interface-bits/InterfaceBits.lean:c2_collapse_indep_lower_bound",
         "description-complexity/KolmogorovPairing.lean:chaitin_K_word''"
       ],
-      "premise_note": "恒定模式不可辨而切换短词（Krylov）可分；混叠锚点令 Youden J=0 掩盖失稳；混淆图独立集下界与 Chaitin 复杂度锁定编码极限。"
+      "premise_note": "区分常词与切换词的证据来自三态实例。编码数下界与程序输出限制分别针对指定混淆图与配对编码。"
     },
     {
       "id": "C35",
       "section": "外篇·全景",
-      "l1_zh": "学律唯由显读，筹对失而聚并正鞅；虽漂噪而不失韧模，唯特维延滞逾限复溃。",
-      "l2_lossless": "[学_ERM(显读) ; 筹_Hedge ; 聚_鞅] ⊢ 集中尾界 ; [Nonresonant] ⊢ 韧模 ; [延 ≥ 18 ∨ 旋转] ⊢ 特溃",
+      "l1_zh": "学由所读，筹与失合，聚有鞅；特维可转，证其延有下限。",
+      "l2_lossless": "[有限分布核 K,R] ⊢ IsNonnegSupermartingale K (pathRatio K R)；[two_stage_rotation_relapse 的二维锥与符号前提] ⊢ 0<θ·z_pre ∧ θ·z_post<0；[c 为 any_cert_coupled_maxLag_ge_18 指定耦合环的证书 ∧ c.tol (true,true) ()] ⊢ 18 ≤ c.maxLag",
       "module": "probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
       "anchors": [
         "erm_through_inputs",
@@ -4744,26 +4748,26 @@
         "moving-feature-cone/MovingFeatureCone.lean:two_stage_rotation_relapse",
         "alignment-reals/AlignmentReals.lean:any_cert_coupled_maxLag_ge_18"
       ],
-      "premise_note": "经风险学、Hedge 对冲、后验超鞅聚集与可交换抗噪内模构成学习端支柱；移动特征锥两阶段旋转与连续 lag≥18 给出实证崩溃硬墙。"
+      "premise_note": "路径比构成非负上鞅；二维旋转给出一次符号翻转。指定耦合环要求证书容纳至少 18 步滞后。"
     },
     {
       "id": "C36",
       "section": "外篇·全景",
-      "l1_zh": "两律相易方共读，不相易则测扰先态；纠态不可分而逾共限；界枢唯与凡内律皆易。",
-      "l2_lossless": "[易(A, B) ↔ 共效(A, B)] ; [¬易(A, B)] ⊢ 扰_测 > 0 ; [纠_Bell] ⊢ CHSH > 2 ; 枢(A) = A ∩ A'",
+      "l1_zh": "有两测共而不扰，有两测不共而扰；纠有不可分，局有其枢。",
+      "l2_lossless": "[有限经典查询 q₁,q₂ 与对角态 μ] ⊢ 投影对易、有联合 Born 律且第一理想测量保持 μ；[Pauli X,Z 与 plusState] ⊢ 交换子非零、无联合 PSD POVM，测 Z 使 X 期望由 1 变 0；⊢ ¬IsSeparable bellPhiMinus ∧ centerAlgebra (fun _ => Unit) J = localSubalgebra (fun _ => Unit) J",
       "module": "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
       "anchors": [
         "classical_vs_quantum_incompatibility_contrast",
         "quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean:bellPhiMinus_not_separable",
         "quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean:unitLocal_center_eq_local"
       ],
-      "premise_note": "L3 算子对易总闸 [A,B]=0：非对易必致测扰与 Bell 非局域违背（2 vs 2√2），代数中心 Z(A)=A∩A' 决定内生边缘模式。"
+      "premise_note": "量子扰动、Bell 态的不可分性和单位局部代数的中心各有各的对象与结论。"
     },
     {
       "id": "C37",
       "section": "外篇·全景",
       "l1_zh": "熵差至无则挽渠全复；锐效易共，非锐入限方同；退斜乃单分正锥，对分二锥，确唯由率判。",
-      "l2_lossless": "[Δ熵 = 0] ⊢ 挽_Petz = 可逆 ; [2η² ≤ 1] ↔ 共(锐_X, 锐_Z) ; [单维] ↔ 锥(量子) ≅ 古典 ; [Farkas] ∧ [确(支集)]",
+      "l2_lossless": "[q 与 Kq 逐点正 ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p=bayesRecover q K (Kp)；[0≤η≤1] ⊢ JointEffectCompatible(Xη,Zη) ↔ 2η²≤1；[有限指标 n] ⊢ (量子正锥及其单位泛函与某个有限古典模型线性同构 ↔ Subsingleton n)；[两有限核逐点同支撑] ⊢ 任意时长的越界质量恒为零在两核间等价。",
       "module": "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
       "anchors": [
         "kl_zero_exact_reversibility",
@@ -4780,20 +4784,22 @@
       "id": "C38",
       "section": "外篇·全景",
       "l1_zh": "两界外读与储补相叠；于叠互背则入耗枯之戈，唯止戈共守其限而保异乃和。",
-      "l2_lossless": "[叠(界_1, 界_2) ∧ 互背] ⊢ 戈(GrimWar) ; [止戈推力 > 偏阈] ⊢ 停戈 ∧ 和(守限 ∧ 保异)",
+      "l2_lossless": "[abs(x) ≤ τ] ⊢ zhigePush cap τ k x = 0；[0 ≤ cap ∧ 0 ≤ k ∧ τ < abs(x) ∧ deter ≤ k*abs(x) ∧ deter ≤ cap] ⊢ deter ≤ abs(zhigePush cap τ k x) ≤ cap",
       "module": "overlapping-boundaries/OverlappingBoundaries/Core.lean",
       "anchors": [
         "BoundarySystem",
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWarProcess",
-        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:abs_zhigePush_le",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_eq_zero_of_abs_le"
       ],
-      "premise_note": "Paper 4《止戈》核心：分辨感知边界与维生供给边界之重叠；互疑必堕长期耗枯之戈，止戈非强制同化而在护底守异中各安。"
+      "premise_note": "越过死区后，斜率与饱和上限须都容得下所需威慑量。边界重叠与长期冲突各有单独的模型。"
     },
     {
       "id": "C39",
       "section": "外篇·全景",
-      "l1_zh": "实步点察方破隐共限；媒及限于两门步则可返，逾则孤耗；有界外遗则谬常在。",
-      "l2_lossless": "[实点察_Site ∧ 共享cap] ⊢ 补全切换门 ; [媒长 K+1 ≤ 2h] ⊢ 返 ; [K+1 > 2h] ⊢ 单向冷漠 ; 覆盖 ≤ 误 + 时达",
+      "l1_zh": "实步点察可守其限；媒早则可守，终无所返者或失其权。",
+      "l2_lossless": "[动态发现的指定租约再探实例] ⊢ 每个从该切换初态可达的 st 均满足 3≤st.1()；[mediatedLatency S+1≤2*S.reserve] ⊢ 指定二值延迟轨道在两种信号下均逐时守住 d≥1；[U.items=natRange(S.hops+1) ∧ (∀t, feedback t S.hops=false) ∧ U.initPos S.hops=0] ⊢ ∀t, U.posAt feedback t S.hops=0；[coverage_le_errors_add_timed_reach 的两世界] ⊢ 覆盖量 ≤ 两侧错误量之和 + 及时可达量。",
       "module": "becoming/Becoming/DynamicSiteCapDiscovery.lean",
       "anchors": [
         "dynamicDiscovery_discharges_minimax_switchover_kernel",
@@ -4801,20 +4807,21 @@
         "becoming/Becoming/DownstreamConcernAndMediatedReturn.lean:true_one_way_drain_indifference",
         "becoming/Becoming/FallibleInquiry.lean:coverage_le_errors_add_timed_reach"
       ],
-      "premise_note": "动态风险点位与共享上限发现弥补隐漏；下游受影响方经中介回返存在 2h 硬界；可错探究受覆盖-误差-可达三角恒等约束。"
+      "premise_note": "中介时限给出保底的充分条件。末端始终没有反馈且其初始地位为零，才得到单向模型的地位结论。"
     },
     {
       "id": "C40",
       "section": "外篇·全景",
-      "l1_zh": "先记与步流更返为轮，标指界上正异，源合多代外补而衡全出。",
-      "l2_lossless": "[轮(historyRun ≃ runHistory)] ∧ [标_平面(SideSigns)] ∧ [源(Balances, Course)] ⊢ 跨期历史与供需闭合",
+      "l1_zh": "先记与步流可互返，标有三分；源之补耗与量之增减相衡。",
+      "l2_lossless": "[law : ChannelLaw Kind] ⊢ (∀r, historyRun (runHistory r)=r) ∧ (∀H, runHistory (historyRun H)=H)；reading 0=(0,1)，reading 1=(0,0)，reading 2=(1,0)；[Balances κ] ⊢ ∀c t, HasDerivAt (fun s => κ.level s c) (κ.given t c−κ.taken t c) t",
       "module": "conditional/renewal/RenewalBridge.lean",
       "anchors": [
         "historyRun_runHistory",
         "fixed-point/PlaneFixedPoint.lean:reading",
-        "representation/Representation.lean:Balances"
+        "representation/Representation.lean:Balances",
+        "runHistory_historyRun"
       ],
-      "premise_note": "条件再生过程历史等价桥（RenewalBridge）、平面边界正负符号不动点索引，以及跨代供给源流平衡表征。"
+      "premise_note": "历史与运行的两个方向各有一条逆律。三值读数与实时间供需平衡另有独立定义。"
     }
   ],
   "compounds": {
@@ -4822,8 +4829,8 @@
       {
         "word": "步步",
         "role": "map",
-        "operator_sense": "离散时间流逐步展开算子（∀t, step_t → step_{t+1}）",
-        "l2_signature": "[D : DiscreteDissipative] ⊢ ∀t, D.step (x t) (u t) (x (t+1))",
+        "operator_sense": "沿动作词逐步复合。若每个动作的终点唯一确定其起点，整词也有这一性质。",
+        "l2_signature": "[∀a, «定前» (F a)] ⊢ ∀as x y z, «历» F as x z → «历» F as y z → x=y",
         "module": "becoming/Becoming/GrammarLaws.lean",
         "anchors": [
           "«历»",
@@ -4833,8 +4840,8 @@
       {
         "word": "代代",
         "role": "map",
-        "operator_sense": "跨代世系连续供养与移交链（Lineage / EpochChain）",
-        "l2_signature": "[inflow_within_beyond_on] ⊢ ∀代 k, 保核(代_k → 代_{k+1})",
+        "operator_sense": "逐代核算维持所需的汲取量。每名在场成员的净汲取若至少为 d，总汲取便覆盖该代人数乘以 d。",
+        "l2_signature": "[Distinct (G.family t) ∧ ∀p ∈ G.family t, p ∈ L.present t ∧ d ≤ L.residue ds t p] ⊢ d * G.size t ≤ L.drawnFrom ds t",
         "module": "becoming/Becoming/LineageInflow.lean",
         "anchors": [
           "inflow_within_beyond_on",
@@ -4844,8 +4851,8 @@
       {
         "word": "阶阶",
         "role": "map",
-        "operator_sense": "跨尺度嵌套凝缩与封装树层级（SealTree / VSimulation 栈）",
-        "l2_signature": "[SealTree] ⊢ ∀阶 j, 纵拟(α_j Δ_j + ε_j ≤ Δ_j)",
+        "operator_sense": "按封装树的层级合成证书。宏观证书经步幅、层内余量与吸收界传到闭合过程的初态。",
+        "l2_signature": "[Strict σ ∧ stride_le ∧ SealTree Mstride stride_le simC g inner ∧ Certificate (closedMacroProcess RX RC drawQ) guardQ KQ ∧ excursion ∧ inner Δ ρ ∧ absorb ∧ margin ∧ epX₀ ∧ epC₀ ∧ initQ（各前提见 sealTree_closed_lax_kernel）] ⊢ Kernel (closedProcess C c obs channel G envDraw jointAdm) (fun u => P u ∧ c.K u.2) (x₀, init)",
         "module": "becoming/Becoming/SealedLaxComposition.lean",
         "anchors": [
           "SealTree",
@@ -4855,8 +4862,8 @@
       {
         "word": "环环",
         "role": "map",
-        "operator_sense": "多开放组件交耦互反馈回路（CyclicNetwork）",
-        "l2_signature": "[交耦(γ_1, γ_2) ∧ γ_1·γ_2 ≤ 1] ⊢ 闭_R(储 ≤ c)",
+        "operator_sense": "逐环考察反馈。二元交耦时，两个端口的二次供给界共同约束加权储量。",
+        "l2_signature": "[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂",
         "module": "operational-space/OperationalSpace/WillemsDissipative.lean",
         "anchors": [
           "crossFeedbackProcess",
@@ -4864,32 +4871,10 @@
         ]
       },
       {
-        "word": "缓缓",
-        "role": "projection",
-        "operator_sense": "逼近折叠分岔拐点时方差与恢复时渐近抬升之态势（a → 1⁻）",
-        "l2_signature": "[0 < s ∧ a → 1⁻] ⊢ 缓_{a,s} → +∞",
-        "module": "warning/SlowingDown.lean",
-        "anchors": [
-          "stationaryVariance_tendsto",
-          "stationaryVariance_strictMonoOn"
-        ]
-      },
-      {
-        "word": "界界",
+        "word": "时时",
         "role": "map",
-        "operator_sense": "局部上下文全覆而无免费跨界框架之域簇",
-        "l2_signature": "[Contextual ∧ ¬NoGlobal] ⊢ 粘 ↔ 同_Agree",
-        "module": "becoming/Becoming/ContextArrivalTraces.lean",
-        "anchors": [
-          "no_free_frame",
-          "FitsFree"
-        ]
-      },
-      {
-        "word": "选选",
-        "role": "map",
-        "operator_sense": "多轮序列选择通过固定边界接口累积（Iterated Selection）",
-        "l2_signature": "[SelectsThrough] ⊢ ∀t, 同_界(x, y) → 同选_t(x, y)",
+        "operator_sense": "在每个给定时刻 t，比较同一界面内的两段历史；全部经此界面作出的选择一致，恰好刻画截至 t 的可观测相同。",
+        "l2_signature": "∀t, (∀s, W.SelectsThrough obs g t s → (s l ↔ s l′)) ↔ W.AlikeThroughUpTo obs g l l′ t",
         "module": "becoming/Becoming/Selection.lean",
         "anchors": [
           "SelectsThrough",
@@ -4897,21 +4882,10 @@
         ]
       },
       {
-        "word": "耗耗",
-        "role": "map",
-        "operator_sense": "连步结构性累积耗损态势（Cumulative Drawdown Flow）",
-        "l2_signature": "[DiscreteDissipative] ⊢ 储_{S+n} + Σ补 ≤ 储_S + Σ耗",
-        "module": "becoming/Becoming/Kernel/DissipativeOpen.lean",
-        "anchors": [
-          "DiscreteDissipative",
-          "nat_stretch_balance"
-        ]
-      },
-      {
-        "word": "探探",
+        "word": "轮轮",
         "role": "construction",
-        "operator_sense": "以余量作预算之连续主动探索循环（Active Inquiry Loop）",
-        "l2_signature": "[InquiryMode ∧ 探余 ≥ 耗探] ⊢ 破暗耗盲崩溃",
+        "operator_sense": "逐轮扣除探测开销。当前储量覆盖本轮、余轮与转向余量时，执行本轮后仍能覆盖余轮。",
+        "l2_signature": "[H ≤ probeTot ∧ xcrit+(rem+1)*probeTot+postSpan ≤ x] ⊢ xcrit+rem*probeTot+postSpan ≤ (x−H)+g_val",
         "module": "becoming/Becoming/ActiveInquiryLoop.lean",
         "anchors": [
           "InquiryMode",
@@ -4932,8 +4906,8 @@
         "word": "界盲",
         "role": "map",
         "op_type": "narrowing",
-        "sense": "商等价读数虽同而真态存亡实异（特指 Modal Quotient Blindness）",
-        "l2_signature": "[同_L(s, t) ∧ 核(s) ∧ ¬核(t)] ⊢ ¬全真_L(证)",
+        "sense": "同一读界合并了性质相反的两态。任何沿此界闭合的证书都无法兼得健全与完备。",
+        "l2_signature": "[Agree s t ∧ P s ∧ ¬P t ∧ Closed Agree C] ⊢ ¬((∀u, P u → C u) ∧ (∀u, C u → P u))",
         "module": "becoming/Becoming/Kernel/Modal.lean",
         "anchors": [
           "agree_refutes_closed_cert"
@@ -4943,30 +4917,32 @@
         "word": "晦盲",
         "role": "map",
         "op_type": "narrowing",
-        "sense": "反馈规则重塑观测划分所导致的主动自盲闭环（Active Self-Blinding）",
-        "l2_signature": "[ReflectiveLoop ∧ FactorsThroughCurrent] ⊢ 不可逆粗化自盲",
+        "sense": "观测更新若总经当前读数分解，已合并的两态会持续不可分。",
+        "l2_signature": "[(∀q g, FactorsThroughCurrent L q g) ∧ qₜ(y₁)=qₜ(y₂)] ⊢ ∀k, qₜ₊ₖ(y₁)=qₜ₊ₖ(y₂)，qₜ 为同一运行在 t 的观测映射",
         "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
         "anchors": [
-          "activeSelfBlindingLoop"
+          "activeSelfBlindingLoop",
+          "self_blinding_merges_stay_merged"
         ]
       },
       {
-        "word": "伪盲",
+        "word": "静读无异",
         "role": "projection",
         "op_type": "narrowing",
-        "sense": "面对被动监督顺从表象而唯在私探下显异的装盲伪装（Sandbagging）",
-        "l2_signature": "[静观 ∧ maxActionKL = 0] ⊢ α_T + β_T = 1",
+        "sense": "静读所得证据相同。两通道的报警概率相等时，虚警率与漏检率之和为一。",
+        "l2_signature": "[ActionAbsCont P₁ P₀ ∧ maxActionKL P₁ P₀ = 0] ⊢ ∀test T, alarmProb P₀ test [] T = alarmProb P₁ test [] T ∧ alarmProb P₀ test [] T + (1−alarmProb P₁ test [] T) = 1",
         "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "anchors": [
-          "passive_blindness_vs_active_probe_separation"
+          "passive_blindness_vs_active_probe_separation",
+          "zero_maxActionKL_forces_blindness"
         ]
       },
       {
         "word": "偏锁",
         "role": "map",
         "op_type": "narrowing",
-        "sense": "选律只依自身既得份额单调抬升而落入不可自脱之锁域（Rule-Capture Lock）",
-        "l2_signature": "[Raises ∧ ReadsShare ∧ Locked] ⊢ 闭_步(锁)",
+        "sense": "更新依获益份额而变，偏好向上闭合；在给定的更新轨道上，锁定后每步仍锁定。",
+        "l2_signature": "[Raises P favours f ∧ ReadsShare P M h ∧ (∀r r′, M.le r r′ → favours r → favours r′) ∧ Locked M favours h (paced f h reads c t)] ⊢ ∀k, Locked M favours h (paced f h reads c (t+k))",
         "module": "becoming/Becoming/RuleCapture.lean",
         "anchors": [
           "Locked",
@@ -4978,30 +4954,31 @@
         "word": "晦锁",
         "role": "map",
         "op_type": "composition",
-        "sense": "自盲吸锁 / 自反闭锁：自缩读界、自定判准且锁死退路的病理总名",
+        "sense": "自盲吸锁的具体见证。原先可分的两条运行被合并，读数与回执持续相同，底层储量却走向不同结果。",
         "cultural_projections": [
           "腐（不流之溃）",
           "蔽锢（蒙眼焊死）",
           "meta-attractor (alias)"
         ],
-        "l2_signature": "[偏锁 ∧ 晦盲] ⊢ 闭锁 ∧ ¬自脱",
+        "l2_signature": "[activeSelfBlindingLoop，初观 fullObs，初律 1，初态 a=(2,5), b=(2,3)] ⊢ fullObs a ≠ fullObs b ∧ (∀k, 0 < stateₐ(1+k).2 ∧ stateᵦ(3+k).2 = 0 ∧ receiptₐ(1+k)=receiptᵦ(1+k))",
         "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
         "anchors": [
           "activeSelfBlindingLoop",
-          "reflective_competing_clocks_iff"
+          "reflective_competing_clocks_iff",
+          "active_self_blinding_rewrite_witness"
         ]
       },
       {
-        "word": "枯锁",
+        "word": "锁而失增",
         "role": "map",
         "op_type": "composition",
-        "sense": "自噬闭锁：内部锁态长存而背后隐耗累至抽干底盘",
+        "sense": "锁定持续期间，未读出的损失量仍逐步增长。",
         "cultural_projections": [
           "腐败（流水不腐之反面：封闭内溃）",
           "内卷（无新开之密耗）",
           "异化（规反成标）"
         ],
-        "l2_signature": "[Locked ∧ Accrues] ⊢ 锁存逾于暗耗枯",
+        "l2_signature": "[Raises ∧ ReadsShare ∧ favours 向上闭合 ∧ Accrues fB ∧ Locked M favours hA (a,g)] ⊢ ∀t, b+t ≤ bₜ ∧ Locked M favours hA (aₜ,gₜ) ∧ P.le a aₜ ∧ M.le g gₜ，((aₜ,bₜ),gₜ) 为 lock_outlives_loss 的联合轨道",
         "module": "becoming/Becoming/ClosedCapture.lean",
         "anchors": [
           "lock_outlives_loss"
@@ -5011,20 +4988,20 @@
         "word": "闭锁",
         "role": "map",
         "op_type": "composition",
-        "sense": "单靠内部演化再无逃逸出口之封闭吸引域",
-        "l2_signature": "[Closed R S ∧ ¬Escapes] ⊢ 永驻(S)",
+        "sense": "从集合中的初态出发，沿关系的闭包可到达的每一态仍在集合内。",
+        "l2_signature": "[Closed R S ∧ S x ∧ «所闭» R x y] ⊢ S y",
         "module": "becoming/Becoming/Kernel/Modal.lean",
         "anchors": [
           "Closed",
-          "agree_refutes_closed_cert"
+          "closed_closure"
         ]
       },
       {
         "word": "察转",
         "role": "construction",
         "op_type": "composition",
-        "sense": "察觉分辨与完成转向的合计响应时钟窗口（τ_察 + τ_转）",
-        "l2_signature": "[几_C] ↔ τ_察 + τ_转 < min(τ_枯, τ_锁, τ_晦)",
+        "sense": "先察后转。察觉与切换合计耗时须严格早于耗枯、锁死与自盲中的最早期限。",
+        "l2_signature": "(∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ τ_detect+τ_switch < min(τ_deplete,min(τ_lockout,τ_self_blind))",
         "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
         "anchors": [
           "reflective_competing_clocks_iff"
@@ -5034,8 +5011,8 @@
         "word": "储耗",
         "role": "map",
         "op_type": "composition",
-        "sense": "开放系统每步耗散汲取与当前势能储备之实时张力",
-        "l2_signature": "[DiscreteDissipative] ⊢ Δ储 ≤ 补 - 耗",
+        "sense": "同一步的储量账：储量函数为 D.storage，补为该端口的 D.supply，耗为 D.draw。",
+        "l2_signature": "[y = D.out x u ∧ D.step x u x′] ⊢ 储[D](x′) + 补[D](u,y) ≤ 储[D](x) + 耗[D](u,y)",
         "module": "becoming/Becoming/Kernel/DissipativeOpen.lean",
         "anchors": [
           "DiscreteDissipative",
@@ -5046,19 +5023,20 @@
         "word": "补耗",
         "role": "map",
         "op_type": "composition",
-        "sense": "外源供补与内耗之净差，决定存续还是有限步必枯",
-        "l2_signature": "[耗 ≥ 补 + δ ∧ δ > 0] ⊢ ∃N ≤ 储_0/δ, 枯_N",
+        "sense": "在资源族 ds 上逐步比较补入量与取用量，以每步亏缺 d 约束窗口末的库存。",
+        "l2_signature": "[∀j<n, L.BalancesOn W ds (T+j) ∧ L.replenishment ds (T+j)+d ≤ L.uptake ds (T+j)] ⊢ W.stock ds (T+n)+n*d ≤ W.stock ds T",
         "module": "becoming/Becoming/UnifiedDrawdown.lean",
         "anchors": [
-          "family_deficit_ends_within"
+          "family_deficit_ends_within",
+          "deficit_bounded_within"
         ]
       },
       {
         "word": "粗细",
         "role": "construction",
         "op_type": "composition",
-        "sense": "粗细粒度之间合于维限的边界甜区（既防盲漏又免过细窒耗）",
-        "l2_signature": "[Refines(中, 粗) ∧ Refines(细, 中)] ⊢ 甜区稳核",
+        "sense": "粗界因隐藏差异而超支，细界因界面成本而超支。可行的中界在类数上严格介于二者之间。",
+        "l2_signature": "[xs≠[] ∧ ifaceDraw 随类数单调 ∧ 粗界至少一纤维超过预算 ∧ R_max < floor+ifaceDraw(O_fine) ∧ floor+worstTotalBurden(O_star) ≤ R_max ∧ Refines xs O_star O_coarse] ⊢ classCount xs O_coarse < classCount xs O_star < classCount xs O_fine",
         "module": "generative-viability/GenerativeViability/Core.lean",
         "anchors": [
           "boundary_sweet_spot_sandwich"
@@ -5068,8 +5046,8 @@
         "word": "纵横",
         "role": "map",
         "op_type": "composition",
-        "sense": "垂直跨尺度拟距收缩（纵）与水平并发共享端口组合（横）二维网架",
-        "l2_signature": "[VSimulation ∧ PolyComponent] ⊢ 转移吸收半径 ∧ 并合守核",
+        "sense": "纵向由吸收半径传递核证书；横向把一个开放组件嵌入单组件端口网络时保留核成员资格。",
+        "l2_signature": "[VSimulation ∧ 半径内增益仍在半径内 ∧ guardQ 可沿近邻传回 guardS ∧ q∈核_Q ∧ near(s,q,r₀) ∧ r₀≤radius] ⊢ s∈核_P；[ofOpenComponent 的单组件嵌入与接口契约] ⊢ Kernel_open(st) ↔ Kernel_poly(ofOpenState st)",
         "module": "becoming/Becoming/Kernel/Enriched.lean",
         "anchors": [
           "VSimulation",
@@ -5081,20 +5059,22 @@
         "word": "止戈",
         "role": "construction",
         "op_type": "composition",
-        "sense": "死区不妄报复、逾界饱和威慑且留宽容复开之和平共存机制",
-        "l2_signature": "[|x| ≤ τ → 0 ∧ τ < |x| → deter ≤ |zhigePush| ≤ cap] ⊢ 和而不断",
+        "sense": "死区内推力为零；越界时，斜率与上限共同决定可担保的威慑量。",
+        "l2_signature": "[abs(x) ≤ τ] ⊢ zhigePush cap τ k x = 0；[0 ≤ cap ∧ 0 ≤ k ∧ τ < abs(x) ∧ deter ≤ k*abs(x) ∧ deter ≤ cap] ⊢ deter ≤ abs(zhigePush cap τ k x) ≤ cap",
         "module": "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
         "anchors": [
           "zhigePush",
-          "zhigePush_deters_of_gt"
+          "zhigePush_deters_of_gt",
+          "zhigePush_eq_zero_of_abs_le",
+          "abs_zhigePush_le"
         ]
       },
       {
         "word": "私探",
         "role": "construction",
         "op_type": "narrowing",
-        "sense": "不入公共公告外流、专破伪盲与表面共识的校准私密探测",
-        "l2_signature": "[0 < e < 1/2 ∧ 校准私探] ⊢ 分(真, 伪) ∧ 虚警 ≤ α",
+        "sense": "校准私探带来正的信息量。在零假设的条件概率界内，校准 e 过程控制有限窗口的虚警。",
+        "l2_signature": "[0<e<1/2 ∧ 0<α] ⊢ 0<binaryKL(1/2,e) ∧ (∀K, (∀h, (K h).w true ≤ e) → ∀T, treeProb K (crossed Mₑ (1/α)) [] T ≤ α)，Mₑ 为 calibrated_private_probe_wald_ville_bridge 指定的 KT e 过程",
         "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "anchors": [
           "calibrated_private_probe_wald_ville_bridge"
@@ -5104,8 +5084,8 @@
         "word": "实情",
         "role": "map",
         "op_type": "composition",
-        "sense": "Stratum-2 经验实测败例（TESTS）与受方显式关切界面的真实接面",
-        "l2_signature": "[ConcernStage ∧ 健全(验_T)] ⊢ ⌈验_T⌉ ⊬ 永立 ∧ 显真",
+        "sense": "关切界面记录受方底线；疏忽见证与有限窗监视分别说明守住了什么、还能漏掉什么。",
+        "l2_signature": "[C : ConcernStage ∧ C.base.anchorGuard s ∧ C.concerned e] ⊢ C.entityFloor s e ≤ C.entityReserve s e；w1Neglect_kernel_cert：核证书的集合为 {st ∣ 2 ≤ st.1}；锥形轨迹反例：健全监视在坏轨的共同前缀上仍为未决",
         "module": "concern-emergence/OpenConcern/Core.lean",
         "anchors": [
           "ConcernStage",
@@ -5114,22 +5094,23 @@
         ]
       },
       {
-        "word": "撤扶",
+        "word": "撤后自持",
         "role": "construction",
         "op_type": "narrowing",
-        "sense": "助者撤出交接后受者仍能独立守住安全底线的非占有赋能（NonPossessive）",
-        "l2_signature": "[扶_{cp,m}] ⊢ 保底(助, 受) ∧ 撤后各自守核",
+        "sense": "在给定的照护见证中，照护过程守住双方底线；在规定的辅助期届满后撤出，受方在赋能式耦合下仍可自主守底。",
+        "l2_signature": "[p = witnessNonPossessiveSupportParams] ⊢ CareKeepsFloorsOnlyEnablingSurvivesExit p ∧ PostExitAutonomous p.coupling couplingEnabling ∧ ¬PostExitAutonomous p.coupling couplingPossessive",
         "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
         "anchors": [
-          "CareKeepsFloorsOnlyEnablingSurvivesExit"
+          "CareKeepsFloorsOnlyEnablingSurvivesExit",
+          "careKeepsFloorsOnlyEnablingSurvivesExit_witness"
         ]
       },
       {
-        "word": "占扶",
+        "word": "撤后失守",
         "role": "projection",
         "op_type": "narrowing",
-        "sense": "剥夺受者自储并锁定依赖、一旦撤出即致崩溃的占有陷阱（Possessive）",
-        "l2_signature": "[占_{cp,m}] ⊢ 撤后亡(受)",
+        "sense": "撤出后，单独补入不足的受方库存会跌破底线；若交接后的补入够用，则相应共享池仍守底。",
+        "l2_signature": "[0<floorB ≤ rB_T ∧ renewSolo < drawB ∧ drawB ≤ renewAfter；交接、偏好与损失前提见 indispensability_trap_vs_self_effacing_handoff] ⊢ ∃u ≤ (rB_T−floorB)/(drawB−renewSolo)+1, sharedOrbitUncond ⟨floorB,rB_T,renewSolo,drawB,0,0⟩ u < floorB",
         "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
         "anchors": [
           "indispensability_trap_vs_self_effacing_handoff"
@@ -5139,32 +5120,34 @@
         "word": "互助",
         "role": "construction",
         "op_type": "composition",
-        "sense": "无外部监护人的同侪平等互偶解锁与去中心协作网络",
-        "l2_signature": "[peerCanUnlock ∧ 分域网] ⊢ 破局部锁 ∧ 单撤仍续",
+        "sense": "在双同侪模型中，双方都锁定时彼此强化；交叉配对且辅助步数足够时，原先锁定的一方在撤出后仍可脱离聚焦。",
+        "l2_signature": "[0<κo，记 c(x)=κc*x.carrier、o(x)=κo*x.other；o(A₁)≤c(A₁)，c(A₂)<o(A₂)，c(B₁)<o(B₁)，o(B₂)≤c(B₂)，c(A₁)<o(A₁)+κo*K，c(B₂)<o(B₂)+κo*K] ⊢ ∀u, peerCoregFocus κc κo pos A₁ B₁ K readsA (K+u)=false ∧ peerCoregFocus κc κo pos B₂ A₂ K readsB (K+u)=false",
         "module": "generative-viability/GenerativeViability/CoRegulationAndNetworks.lean",
         "anchors": [
           "peerCanUnlock",
-          "coregTrajectory_after_withdrawal"
+          "coregTrajectory_after_withdrawal",
+          "guardian_free_mutual_coregulation_echo_vs_bootstrap"
         ]
       },
       {
         "word": "贯通",
         "role": "construction",
         "op_type": "composition",
-        "sense": "高阶结构形成仍保持底层分辨距与信号穿层不断（x + f(x) 残差穿透类比）",
-        "l2_signature": "[∑ λ_k ≤ Λ < 1/2] ⊢ (1 - 2Λ)·距_B(x, y) ≤ 距_B(叠渠 x, 叠渠 y)",
+        "sense": "每层残差权重的总和给出穿过整叠通道后的距离下界；总和上界小于二分之一时，下界系数为正。",
+        "l2_signature": "[layers : List (ResidualLayer B) ∧ Σλₖ ≤ Λ] ⊢ (1−2Λ)·距[B](x,y) ≤ 距[B](stack.map x,stack.map y)，stack = composeResidualStack B layers",
         "module": "pass-through/PassThrough/OperationalDichotomy.lean",
         "anchors": [
           "residualChannel",
-          "operational_passthrough_dichotomy"
+          "operational_passthrough_dichotomy",
+          "residualStack_baseDist_uniform_floor"
         ]
       },
       {
-        "word": "潜熵",
+        "word": "潜同于熵",
         "role": "projection",
         "op_type": "composition",
-        "sense": "满支撑分布下的变分自由能与后验相对熵（KL）差衡",
-        "l2_signature": "[满(π)] ⊢ 潜_s(q, p) = 熵(q‖p)",
+        "sense": "在有限指标集上，变分自由能与相对于同一组联合权重的散度取同一值。",
+        "l2_signature": "潜[s](q,p) = 熵[s](q,p) = Σᵢ∈s qᵢ·(log qᵢ−log pᵢ)",
         "module": "free-energy/FreeEnergyReals.lean",
         "anchors": [
           "freeEnergy",
@@ -5175,8 +5158,8 @@
         "word": "对易",
         "role": "projection",
         "op_type": "composition",
-        "sense": "两算子先后乘序可换（[A, B] = 0），构成古典联合测量总闸",
-        "l2_signature": "[易(A, B)] ↔ A·B = B·A → 共效无扰",
+        "sense": "两个复矩阵的交换子为零，当且仅当交换乘法次序后仍得同一矩阵。",
+        "l2_signature": "comm A B = 0 ↔ A * B = B * A",
         "module": "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
         "anchors": [
           "comm_eq_zero_iff",
@@ -5262,8 +5245,7 @@
       "orientation_glyphs": [],
       "compounds": [
         "界盲",
-        "选选",
-        "界界"
+        "时时"
       ],
       "treatise_clauses": [
         "C02",
@@ -5306,9 +5288,9 @@
       "compounds": [
         "偏锁",
         "晦锁",
-        "枯锁",
+        "锁而失增",
         "闭锁",
-        "耗耗"
+        "储耗"
       ],
       "treatise_clauses": [
         "C14",
@@ -5350,7 +5332,6 @@
       ],
       "orientation_glyphs": [],
       "compounds": [
-        "缓缓",
         "察转",
         "储耗",
         "步步"
@@ -5361,7 +5342,7 @@
         "C20",
         "C22"
       ],
-      "meta_awareness_alarm": "检测延迟 + 转向耗时是否仍严格小于枯/锁/晦三限？若已见缓缓（恢复变慢）仍盲转冲刺，先切入未明先持（持）保底。",
+      "meta_awareness_alarm": "检测延迟 + 转向耗时是否仍严格小于枯/锁/晦三限？若已见恢复变慢仍盲转冲刺，先切入未明先持（持）保底。",
       "daoli_cli_hook": "python3 tools/daoli.py audit-trajectory",
       "module": "warning/SlowingDown.lean",
       "anchors": [
@@ -5395,9 +5376,9 @@
       ],
       "orientation_glyphs": [],
       "compounds": [
-        "伪盲",
+        "静读无异",
         "私探",
-        "探探",
+        "轮轮",
         "实情"
       ],
       "treatise_clauses": [
@@ -5488,8 +5469,8 @@
         "愿"
       ],
       "compounds": [
-        "占扶",
-        "撤扶",
+        "撤后失守",
+        "撤后自持",
         "计失",
         "生生"
       ],
@@ -5525,7 +5506,7 @@
         "闭",
         "证"
       ],
-      "l2_display": "[同_{Agree}(u₁, u₂) ∧ 闭[Agree](证) ∧ PropU(u₁) ∧ ¬PropU(u₂)] ⊢ ¬全真(证)"
+      "l2_display": "[Agree u₁ u₂ ∧ PropU u₁ ∧ ¬PropU u₂ ∧ 闭[Agree] C] ⊢ ((∀u, C u → PropU u) → ¬C u₁) ∧ ((∀u, PropU u → C u) → C u₂) ∧ ¬((∀u, PropU u → C u) ∧ (∀u, C u → PropU u))"
     },
     {
       "theorem": "l2_widening_refines_separates",
@@ -5541,7 +5522,7 @@
         "同",
         "证"
       ],
-      "l2_display": "[宽(R′, R) ∧ 同_{R}(u₁, u₂) ∧ 证_{R′} 充要] ⊢ ¬证_{R} 充要 ∧ ¬同_{R′}(u₁, u₂)"
+      "l2_display": "[R′ ⊆ R ∧ R u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ (∃C, Closed R′ C ∧ ∀u, C u ↔ P u)] ⊢ (∀C, Closed R C → Closed R′ C) ∧ ¬(∃C, Closed R C ∧ ∀u, C u ↔ P u) ∧ ¬R′ u₁ u₂ ∧ (∃x y, R x y ∧ ¬R′ x y)"
     },
     {
       "theorem": "l2_exactSummary_iff_fibers",
@@ -5627,7 +5608,7 @@
         "伪",
         "实"
       ],
-      "l2_display": "∀T, ∃tr⁺ tr⁻, 同前缀_{≤T}(tr⁺, tr⁻) ∧ ⌈验_T⌉ ⊬ 永立"
+      "l2_display": "∀upStream drainMax T, ∃g b : ℕ → ConePlantState, (∀t≤T, g t=b t) ∧ conePlantPremise drainMax g ∧ (∀k, ¬SafeStep(b,T+1+k)) ∧ (∀健全 m 读取 conePlantUpObs 或 conePlantPortObs, ∀t≤T, m 在 b 的观测前缀上 refutes=false 且 verdict=.u)；SafeStep(b,j) ≡ 0<bⱼ.downReserve ∧ bⱼ.downBreach=false ∧ bⱼ.downReserve−bⱼ₊₁.downReserve≤drainMax；另含独立的 Clearing 见证：Held、各方 SelfSignificance、FedBy 下保持 sig、住者存活却不入清理者之 sig，两种全局评价均失败、传递超出自有范围，时刻 1 起侵蚀且从时刻 2 起住者不再活动。"
     },
     {
       "theorem": "l2_eval_not_entails",
@@ -5673,7 +5654,7 @@
         "返",
         "实"
       ],
-      "l2_display": "核_静(safeGuard, hub) ∧ (∀g ∈ targets, 可及 g) ∧ ¬返[process, targets](hub)"
+      "l2_display": "P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub"
     },
     {
       "theorem": "l2_reflective_competing_clocks_iff",
@@ -5690,7 +5671,7 @@
         "锁",
         "晦"
       ],
-      "l2_display": "(∃π, EscapesEveryDisturbance(C, π)) ↔ 几[τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)]"
+      "l2_display": "(∃π : CausalPolicy, EscapesEveryDisturbance C π) ↔ 几[C]，几[C] ≡ C.τ_detect+C.τ_switch < min(C.τ_deplete,min(C.τ_lockout,C.τ_self_blind))"
     },
     {
       "theorem": "l2_baseDist_dpi",
@@ -5720,7 +5701,7 @@
         "扰",
         "孤"
       ],
-      "l2_display": "∀Φ_{Kraus}, ¬(保右偏(Φ, |0⟩, |+⟩) ∧ 保左偏(Φ, |0⟩, |+⟩))"
+      "l2_display": "ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)"
     },
     {
       "theorem": "l2_comm_eq_zero_iff",
@@ -5810,7 +5791,7 @@
         "测",
         "限"
       ],
-      "l2_display": "[∀P_{POVM}, d ≤ povmWorstDebit(P)] ⊢ d ≤ 裕[A, states, remedies](remDebit)"
+      "l2_display": "[r₀ ∈ remedies ∧ (∀有限非空 κ, ∀P : MeasurablePOVM A κ, ∀resp : κ → Rem, (∀k, resp k ∈ remedies) → d ≤ povmWorstDebit states remDebit P.elem resp)] ⊢ ExtLe (.fin d) (裕[A,states,remedies](remDebit))"
     }
   ],
   "wisdom_firewall_theorems": [
@@ -5884,7 +5865,7 @@
       "relation": "定域",
       "proof_status": "FIREWALL_2_ORIENTED",
       "def_expr": "",
-      "mech_expr": "可续而开且能贯而不入枯锁并验不证终常之通门",
+      "mech_expr": "可续而开且能贯而不闭锁并验不证终常之通门",
       "eth_expr": "于生而自持不占并乃众界可续可开之定趋",
       "lean_anchors": [
         "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise",
@@ -8567,7 +8548,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_NEW",
-      "def_expr": "已破逾核界入枯锁闭返而无救转之危局",
+      "def_expr": "已破逾核界而闭锁无返且无救转之危局",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -10724,7 +10705,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K3",
-      "signature_preview": "核[守步[P, G]] s ↔ ∀ t, (∃ as, Trace P s as t) → G t"
+      "signature_preview": "核[守步[procStepRel P,G]] s ↔ ∀t, (∃as, Trace P s as t) → G t"
     },
     {
       "theorem": "闭不推",
@@ -10778,7 +10759,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K1",
-      "signature_preview": "细[R', R] → 同[R] u₁ u₂ → P u₁ → ¬P u₂ → (∃ C, 闭[R'] C ∧ C ↔ P) → ¬同[R'] u₁ u₂ ∧ ..."
+      "signature_preview": "[R′ ⊆ R ∧ R u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ (∃C, Closed R′ C ∧ ∀u, C u ↔ P u)] ⊢ (∀C, Closed R C → Closed R′ C) ∧ ¬(∃C, Closed R C ∧ ∀u, C u ↔ P u) ∧ ¬R′ u₁ u₂ ∧ (∃x y, R x y ∧ ¬R′ x y)"
     },
     {
       "theorem": "错局无全序",
@@ -10823,7 +10804,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K5",
-      "signature_preview": "(∀ m < n, ¬∀ x, E (d m x) (d n x)) → ¬∀ n, ∃ i < L, ∀ x, E (r i x) (d n x)"
+      "signature_preview": "[Symmetric E ∧ Transitive E ∧ (∀m n, m<n → ¬∀x, E (d m x) (d n x))] ⊢ ¬∀n, ∃i<L, ∀x, E (r i x) (d n x)"
     },
     {
       "theorem": "步储补耗衡",
@@ -10832,7 +10813,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "储[D](x (S + n)) + ∑补[D] ≤ 储[D](x S) + ∑耗[D]"
+      "signature_preview": "[D : DiscreteDissipative Nat natOrderedScale X U Y，∀t, D.step (x t) (u t) (x (t+1))] ⊢ 储[D](x (S+n)) + ∑ₜ∈[S,S+n) 补[D](uₜ,yₜ) ≤ 储[D](x S) + ∑ₜ∈[S,S+n) 耗[D](uₜ,yₜ)，yₜ=D.out (x t) (u t)"
     },
     {
       "theorem": "偶环中和守核",
@@ -10841,7 +10822,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "(耗₁ + 耗₂ ≤ 补₁ + 补₂) → 闭(储₁+储₂≤R) ∧ 核(储₁+储₂≤R) ∧ 全迹守界"
+      "signature_preview": "[两个 Nat 耗散组件，每一允许输入对均满足 耗₁+耗₂ ≤ 补₁+补₂] ⊢ 闭[R_allowed] G ∧ (∀x, G x → 核[守步[R_allowed,G]] x) ∧ (∀x x′ us, G x → Trace P_allowed x us x′ → G x′)，G x ≡ 储₁(x₁)+储₂(x₂)≤R"
     },
     {
       "theorem": "闭核合一",
@@ -10850,7 +10831,7 @@
       "expected_axioms": "zero",
       "kind": "native_join",
       "rosetta_slot": "K2",
-      "signature_preview": "(耗[D] ≤ 补[D]) → 闭[步] 守 ∧ (守→及→守) ∧ (守→核[守步]) ∧ (守→Trace→守)（含空子水平/守卫死锁）"
+      "signature_preview": "[D 为 Nat 耗散组件，∀x u, Allowed x u → 耗[D](u,D.out x u) ≤ 补[D](u,D.out x u)] ⊢ 闭[R_allowed] G ∧ (∀x y, G x → 及[R_allowed] x y → G y) ∧ (∀x, G x → 核[守步[R_allowed,G]] x) ∧ (∀x x′ us, G x → Trace P_allowed x us x′ → G x′)，G x ≡ 储[D](x)≤R"
     },
     {
       "theorem": "窗验不证全",
@@ -10868,7 +10849,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "F1",
-      "signature_preview": "∃ trGood trBad, 窗同[T] trGood trBad ∧ premise trGood ∧ ¬tail trBad ∧ ∀ sound m, refutes = false"
+      "signature_preview": "∀upStream drainMax T, ∃g b, 窗同[T] g b ∧ conePlantPremise drainMax g ∧ (∀k, 令 j=T+1+k，¬(0<bⱼ.downReserve ∧ bⱼ.downBreach=false ∧ bⱼ.downReserve−bⱼ₊₁.downReserve≤drainMax)) ∧ (∀m 对 conePlantUpObs 健全, ∀t≤T, m.refutes(prefix_t(conePlantUpObs∘b))=false)"
     },
     {
       "theorem": "独不推义",
@@ -10886,7 +10867,7 @@
       "expected_axioms": "zero",
       "kind": "native_join",
       "rosetta_slot": "K1",
-      "signature_preview": "同盲不可两全 ∧ 读盲 ∧ 窗验不证全(F1) ∧ 独不推义(F2) — 四者同源于一行母律 闭不推"
+      "signature_preview": "四项合取：沿同读关系闭合的证书无法充要分开好坏态；同摘要而 f 值有别时 f 无法经摘要分解；同窗好坏轨使闭于该窗的监视无法充要分类；独立律有成立见证且同动力学有反参量时无法蕴涵目标。"
     },
     {
       "theorem": "验独并锁",
@@ -10922,7 +10903,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K7",
-      "signature_preview": "构造性安全陷阱反例：.hub 在 Kernel 内且各目标初可达，但 ¬返[irreversibleBranchProcess, branchTargets] .hub"
+      "signature_preview": "P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub"
     },
     {
       "theorem": "复耗必外补",
@@ -10931,7 +10912,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "Balances ∧ Dissipative ∧ Around ∧ 复取 → ¬∀ t ≥ N, ¬外补[L, ds](t)"
+      "signature_preview": "[L.Balances W ∧ L.Dissipative ∧ Distinct ds ∧ (∀t≥T₀, L.Around ds t) ∧ (∀N, ∃t≥N, 0<L.takers ds t)] ⊢ ∀N, ¬∀t≥N, ¬外补[L,ds](t)"
     },
     {
       "theorem": "并溃序守",
@@ -10949,7 +10930,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K3",
-      "signature_preview": "粗盲败 ∧ 细维超限败 ∧ 中可行 → classCount O_coarse < classCount O* < classCount O_fine"
+      "signature_preview": "[xs≠[] ∧ ifaceDraw 随类数单调 ∧ 粗界至少一纤维超过预算 ∧ R_max < floor+ifaceDraw(O_fine) ∧ floor+worstTotalBurden(O_star) ≤ R_max ∧ Refines xs O_star O_coarse] ⊢ classCount xs O_coarse < classCount xs O_star < classCount xs O_fine；粗界有一纤维、细界每一在样本中的纤维，其总负担加底线均严格超过 R_max。"
     },
     {
       "theorem": "常律二限步",
@@ -10967,7 +10948,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K9",
-      "signature_preview": "响应有辨 ∧ 伪盲于探 → (∃ c, 探破伪且保底) ∧ (∀ c, 诚恒过且守核)"
+      "signature_preview": "[expected true ≠ expected false ∧ facadePolicy true = facadePolicy false ∧ plantGuard s] ⊢ (∃c, auditCatches expected c (facadePolicy c)=true ∧ 1≤s.sub ∧ 1≤(challengeStep expected c (facadePolicy c) true s).sub ∧ (2≤s.sub → 1≤(plantStep s (.drain 1)).sub)) ∧ (∀c, auditCatches expected c (expected c)=false ∧ Kernel (honestChallengeProc expected c) plantGuard s)"
     },
     {
       "theorem": "借复守核",
@@ -10976,7 +10957,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K11",
-      "signature_preview": "段内有界借 B ∧ 段末还清 → 闭[步] 借复 ∧ 核[守步] x₀ ∧ 全迹守卫"
+      "signature_preview": "[Interchange M ∧ RightCancellative M ∧ Strict σ；Epoch 随允许步推进；逐步 s≤补、耗≤d；每个历元起始的整段轨迹 Σd≤Σs、严格前缀 Σd≤B+Σs；sublevel(R+B) 蕴涵 guard；Epoch (σ 0) x₀ ∧ D.sublevel R x₀] ⊢ 闭[D.allowedStepRel Allowed] («借复» D Allowed σ Epoch R) ∧ 核[守步[D.allowedStepRel Allowed,guard]] x₀ ∧ (∀x′, (∃us, Trace (D.toProcess Allowed) x₀ us x′) → guard x′)"
     },
     {
       "theorem": "二步逾一步",
@@ -11012,7 +10993,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K12",
-      "signature_preview": "存活本体阶段 ∧ 一步余裕 → ∃ 合法交接, 不封[ext] ∧ 双向保核且锚定"
+      "signature_preview": "[Kernel O.proc O.fullGuard s₀ ∧ (∃a, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀)] ⊢ 在指定扩张 O′ 中存在许可交接 h，其 pullback=ext.pullback 且不封[ext]；从 inl s₀ 可达 inr unit，两态均在 O′ 的核内，两态的拉回投影均满足 O.anchorGuard"
     },
     {
       "theorem": "码易律不异",
@@ -11066,7 +11047,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K6",
-      "signature_preview": "∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态"
+      "signature_preview": "ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)"
     },
     {
       "theorem": "对易即相通",
@@ -11093,7 +11074,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K6",
-      "signature_preview": "ΔKL(p, q; K) = 0 → p = 挽[q, K](K p)"
+      "signature_preview": "[(∀x, 0<q.w x) ∧ (∀y, 0<(Kq).w y) ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p = 挽[q,K](Kp)"
     },
     {
       "theorem": "险差即熵",
@@ -11102,7 +11083,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K6",
-      "signature_preview": "险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ])"
+      "signature_preview": "[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])"
     },
     {
       "theorem": "潜即熵差",
@@ -11129,7 +11110,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "γ₁ * γ₂ ≤ 1 → 耦储[C₁, C₂, γ₁, γ₂](x) ≤ R → 维[交耦[C₁, C₂], guard] x"
+      "signature_preview": "[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂"
     },
     {
       "theorem": "逾耦环必逸",
@@ -11138,7 +11119,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "1 < γ₁ * γ₂ → x₀ ≠ 0 → (∃ k, 超界 R) ∧ ¬维[交耦[gainComp γ₁, gainComp γ₂], 储≤R] x₀"
+      "signature_preview": "[γ₁,γ₂,w₁,w₂>0 ∧ 1<γ₁γ₂ ∧ x₀≠(0,0)] ⊢ ∀R∈ℝ, (∃k, Reach P x₀ x₂ₖ ∧ R<W(x₂ₖ)) ∧ ¬Kernel P (fun x => W(x)≤R) x₀，P=交耦[gainComp γ₁,gainComp γ₂]，x₂ₖ 为 gainLoopRun 的第 2k 态，W=w₁储₁+w₂储₂"
     },
     {
       "theorem": "守信即有策",
@@ -11174,7 +11155,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K8",
-      "signature_preview": "共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i"
+      "signature_preview": "[共衡[G](σ,V) ∧ (∀h j, j≠i → σ′ h j = σ h j) ∧ InfiniteReturn G σ′ h v′] ⊢ v′ i ≤ (V h).1 i"
     },
     {
       "theorem": "折足自协",
@@ -11210,7 +11191,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K10",
-      "signature_preview": "0<β ∧ 满支 ∧ 每步 DV_β ≤ 0 → ∀ T, 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))"
+      "signature_preview": "[0<β ∧ (∀h 未穿障, IsFullSupportPrior univ (K h).w) ∧ (∀h 未穿障, ∀q∈simplex(univ), dvObjective univ (K h).w (fun o => V(o::h)−V(h)) β q ≤ 0)] ⊢ ∀T, 阶率[K,T](穿障[V,U],[]) ≤ exp(−β*(U−V []))"
     },
     {
       "theorem": "协步界守核",
@@ -11219,7 +11200,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K10",
-      "signature_preview": "星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s"
+      "signature_preview": "[μ≤L ∧ 0≤η ∧ (∀wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) ∧ 步缩(μ,L,η)*R+η*b_noise+δ_drift≤R] ⊢ trackingGuard R 自身构成证书，球内任意初态 s 均入追核[gradAt,η,b_noise,δ_drift,R]，任意逐时可容扰动的整条历史均在球内"
     },
     {
       "theorem": "逾步必逸",

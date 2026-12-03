@@ -163,17 +163,17 @@
         "expected_core_receipt_utc": "20261202T164633.825741Z"
       },
       "tier_b": {
-        "expected_entries": 75,
+        "expected_entries": 79,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 70,
+        "expected_mathlib_entries": 74,
         "expected_non_mathlib_entries": 5,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 18,
-          "L1-L3-constructive": 16,
+          "L1-L3-constructive": 19,
           "L2-continuous": 15,
           "L3-operator": 3,
-          "bridges-domain": 21,
+          "bridges-domain": 22,
           "bridges-legacy": 2
         }
       },
@@ -204,9 +204,13 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/test_symbolic_flow_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/test_cognitive_attractors_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/test_frontier_b_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/test_causal_flow_physics_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/test_causal_flow_physics_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/test_algebraic_cancellation_tampers.py"
         ]
       }
     },

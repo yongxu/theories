@@ -1,0 +1,115 @@
+# Five-plane complete invariant matrix · 道理 / 见道
+
+**What must remain true when a term becomes a judgment, a program, bytes, and finally someone else's evidence?** For PRC5 the unit of verification is a rule or interface, not an attack. Consider a dead `let`: its value can disappear from executable code, but its effect must still enter the judgment (P2.7), survive erasure (P2.9), and not force new computation (P3.1). Those are three different obligations. Passing any one does not discharge the others.
+
+**The Aristotle boundary.** Use *Sophistical Refutations* and *Prior Analytics* as an analogy for two kinds of work, not as a historical completeness claim. A catalogue of misleading arguments helps us recognize them; one more example can always be added. The fifteen `K-ATK` cases play this useful role. A calculus instead fixes the allowed forms and asks what follows from **every** derivation. Here `Term` has seven constructors: `sort`, `var`, `const`, `pi`, `lam`, `app`, `letIn`. An induction over the typing and conversion rules can exclude an infinite family of counterexamples without enumerating them. This is **规则极小极封闭**: keep the rules small enough to cover by cases. It does not mean the compiler, runtime or evidence chain is correct by definition.
+
+| Plane | What closes | What could still fail |
+|---|---|---|
+| 1 · Logical soundness | Lean judgments constrain universes, environments, binding, formation, elimination and semantic interpretation. | A missing Rust check; a model premise not met; confusing a bounded checker with unrestricted typing. |
+| 2 · Firewall 2 non-interference | The seven constructor slots, environment transport and supported erasure are covered by positive Lean results. **污点降维不失**: dropping a proof at runtime does not drop its effect. | The implementation may omit one join, or change a logical declaration outside the agreement hypothesis. |
+| 3 · Operational simulation | Enumerate what lowering must preserve: evaluation timing, eliminators/primitives, numeric representation, pointers/lifetimes. Compare source and target behavior. | An executable model can match its oracle while a compiled backend differs. |
+| 4 · Bounded totality on `wasm32` | Enumerate what can run out: logical work, stack frames, heap and address width. Probe each resource separately. | A finite run does not bound all programs, host stacks or allocators. |
+| 5 · Trust chain | Name each interface with the outside: bytes, requested goal, independent checker and producing toolchain. | Rule 2 / Ken Thompson horizon: an implementation cannot certify its own provenance by reproducing itself. |
+
+**“Complete” means the inventory has fixed slots for this specification.** Planes 1–2 close positively **within the stated premises**; probes test correspondence to Rust, not the truth of a Lean proof. Planes 3–4 close the *inventory* by syntax and resource enumeration, not the universal behavioral claim. Plane 5 stays an explicit trusted computing base (TCB). A new constructor, resource or external interface requires revisiting the inventory, not just appending an attack.
+
+## Reading the cells
+
+Each row gives the positive contract, legacy attack/audit crosswalk, and one or two implementation or model probes followed by the corresponding **receipt campaign keys**. A dash means no legacy ID, not no evidence. Probe labels in plain English are exact fixture names or failure messages identifying a fixed check, not observations that the check failed. [matrix.json](matrix.json) carries each declaration's source module, qualified symbol, axiom tier, status and individual evidence limit. Campaigns can serve several cells: do not sum their counts across rows.
+
+### Plane 1 · Logical soundness
+
+| Cell | Slot | Positive invariant | Legacy IDs | Minimal probes → campaign keys |
+|---|---|---|---|---|
+| P1.1 | Universe Algebra & Acyclicity | Level equality and order agree with evaluation at every natural valuation; accepted acyclic constraints have a satisfying valuation. | K-ATK-1 | `k_atk_1_universe_algebra_and_cycles`<br>`findings/imax-max-reflexivity.lean`<br>→ `1.level_grid`, `1.constraint_graph` |
+| P1.2 | Environment & Totality Conservativity | Logical declaration admission excludes partial definitions and theorems; offers and readings cannot extend the logical constant table. | K-ATK-4, K-ATK-8 | `k_atk_4_partial_exiled_from_logical_env`<br>`k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers`<br>→ `3.environment`, `3.negative` |
+| P1.3 | de Bruijn Substitution & Typed Conversion | Capture-avoiding substitution composes under binders; eta relates a function and its expansion at the same typed Pi, with effects bounded. | A-3 | `test_a3_eta_rejects_mismatched_effect_and_non_pi`<br>`test_a3_conversion_restores_context_on_budget_errors`<br>→ `3.environment`, `3.negative` |
+| P1.4 | Inductive Formation — Normalized Positivity, Predicativity, Uniformity | Check positivity in the extended binder context, bound data fields by the family universe, and preserve the identity level/effect spine of recursive heads. | K-ATK-2, A-1, A-2 | `test_a1_mentions_const_normalized_binder_let_positivity`<br>`test_a2_inductive_app_rejects_non_identity_eff_vars`<br>→ `3.negative` |
+| P1.5 | Subsingleton Elimination & Recursor iota Soundness | Permit large elimination only under the family test; reduction must preserve the major premise's indices and the recursive callback's captured effects. | K-ATK-3, A-5 | `k_atk_3_subsingleton_elimination_lean4_rule`<br>`test_a5_iota_ih_callback_preserves_tainted_capture_eff`<br>→ `3.environment`, `3.negative` |
+| P1.6 | Fundamental Soundness, Consistency & Sharp Obstructions | Checker acceptance yields a typing derivation. In a bounded environment model interpreting Empty as empty, closed Empty has no inhabitant. | — | `test_p1_proof_irrelevance_distinct_props_rejected`<br>`test_p1_constructor_universe_predicativity_box_rejected`<br>→ `3.environment`, `3.negative` |
+
+### Plane 2 · Firewall 2 non-interference
+
+| Cell | Slot | Positive invariant | Legacy IDs | Minimal probes → campaign keys |
+|---|---|---|---|---|
+| P2.1 | Taint Lattice Algebraic Laws | Order offers and effect variables by inclusion, not lexicographic order. Compatible joins bound both operands and lie below any valid common upper bound. | K-ATK-6 | `k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers`<br>→ `2.taint_poset` |
+| P2.2 | Syntactic Slot: Sort & Var | Sort contributes clean S1; Var returns its scoped local's valid non-U effect and shifts the local type, rather than inventing a clean effect. | — | `checker.rs::negative`<br>`test_a4_finish_lam_dom_eff_and_check_closed_term_scan`<br>→ `3.environment`, `3.negative` |
+| P2.3 | Syntactic Slot: Const & Polymorphic eff_vars | Instantiate only in-scope level/effect arguments; join the substituted declaration effect with all effect arguments. Transport requires agreement on the declaration base. | K-ATK-7 | `k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers`<br>`test_a2_inductive_app_rejects_non_identity_eff_vars`<br>→ `2.taint_poset`, `2.non_interference` |
+| P2.4 | Syntactic Slot: Pi | Join effects of the domain type, codomain under its binder, domain annotation and latent annotation; reject a U binder even if the result looks clean. | K-ATK-5, K-ATK-7 | `checker.rs::ni`<br>→ `2.non_interference` |
+| P2.5 | Syntactic Slot: Lam | Bound free-local captures and the body by the capture annotation; join it with both the domain type's effect and the declared domain effect. | K-ATK-5, A-4 | `test_a4_finish_lam_dom_eff_and_check_closed_term_scan`<br>→ `2.non_interference` |
+| P2.6 | Syntactic Slot: App | Check the argument effect against the domain and join function, argument and latent effects, even when the argument is a proof. | K-ATK-5 | `checker.rs::ni`<br>→ `2.non_interference`, `4A.kernel_terms_erasure` |
+| P2.7 | Syntactic Slot: Let | Bind the join of the annotation type's and value's effects, then join with the body; an unused binding is not a way to shed taint. | K-ATK-5, A-4 | `test_a4_let_capture_includes_domain_type_effect`<br>`k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers`<br>→ `2.non_interference` |
+| P2.8 | Inductive Indices, Recursor Motive & MetadataTable Isolation | Indices and motives are logical arguments, not metadata. Replacing metadata preserves typing, conversion and reduction; low judgments transport across base-agreeing environments. | K-ATK-8 | `k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers`<br>`k_atk_9_acc_rec_callback`<br>→ `2.non_interference`, `3.environment` |
+| P2.9 | Erasure Taint Preservation | On supported typing derivations in a valid context, erasure produces an ANF term retaining the source effect; clean S1 stays clean. | K-ATK-5 | `checker.rs::ni`<br>`erasure dropped effect`<br>→ `4A.kernel_terms_erasure`, `4A.erasure` |
+
+### Plane 3 · Compilation erasure and operational simulation
+
+| Cell | Slot | Positive invariant | Legacy IDs | Minimal probes → campaign keys |
+|---|---|---|---|---|
+| P3.1 | Value/Redex Boundary Preservation across Erasure | Building a closure or partial application leaves a value; erasing a trailing proof must not force the worker before saturation. | K-ATK-14 | `lost trailing proof thunk`<br>`False.elim trapped on closure creation`<br>→ `4A.erasure`, `4A.kernel_terms_erasure` |
+| P3.2 | Eliminator & Primitive Representation Fidelity | Fin values must pass their bound before erasure; Acc elimination must call the supplied recursive hypothesis on the predecessor, not return a canned value. | K-ATK-9 | `Fin false bound`<br>`k_atk_9_acc_rec_callback`<br>→ `4A.erasure`, `4A.kernel_terms_erasure` |
+| P3.3 | Exact Arithmetic & Canonical Rat Representation | Limb arithmetic agrees with integers; Rat has coprime components, positive denominator and a unique zero before either wire-format encoding. | K-ATK-13 | `Knuth add-back branch was not exercised`<br>`noncanonical zero`<br>→ `4B.exact_arithmetic` |
+| P3.4 | Memory Layout & Lifetime Safety | After the 8-byte header, trace pointer slots but not raw limbs; forwarding preserves sharing and leaves no reachable pointer into reclaimed scratch space. | — | `duplicate root lost sharing`<br>`raw limb followed as pointer`<br>→ `4C.arena` |
+
+### Plane 4 · Bounded totality on wasm32
+
+| Cell | Slot | Positive invariant | Legacy IDs | Minimal probes → campaign keys |
+|---|---|---|---|---|
+| P4.1 | Logical Steps & Universe Branch Budget | Charge level branching as well as term reduction to the shared budget. Running out is a limit error, not acceptance or logical falsity. | K-ATK-10 | `k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree`<br>→ `4C.kernel_budget`, `1.level_grid` |
+| P4.2 | Native/WASM Call-Stack Safety & Defunctionalization | Deep descent, including export and decoding, must use bounded frames or fail at the depth limit; binder context must survive the traversal. | K-ATK-10, A-6 | `test_a6_lean_export_deep_skewed_term_budgeted_no_overflow`<br>`test_a6_export_parameter_telescope_let_keeps_context`<br>→ `4C.kernel_budget`, `4C.codec_export_budget` |
+| P4.3 | Linear Memory / Heap Allocation Budget | Charge allocations before publishing them; failed promotion must leave the destination heap and allocation cursor unchanged. | K-ATK-10 | `promotion did not roll back`<br>`checker.rs::resource`<br>→ `4C.arena`, `4C.kernel_budget` |
+| P4.4 | Fixed-Width Integer & Address Arithmetic Overflow | Check widened address sums and object lengths before narrowing to wasm32; an unrepresentable allocation must fail without advancing the cursor. | — | `u32 pointer wrapped`<br>→ `4C.arena`, `4B.exact_arithmetic` |
+
+### Plane 5 · Trust chain and cross-boundary contracts
+
+| Cell | Slot | Positive invariant | Legacy IDs | Minimal probes → campaign keys |
+|---|---|---|---|---|
+| P5.1 | Canonical Bijective Codec & Closed-World Schema Parsing | For supported versions accept one canonical byte representation per value. Reject duplicate/unsorted set entries, trailing bytes and undispatched declaration keys. | K-ATK-11, K-ATK-13, A-7 | `test_a7_dcert_rejects_unsorted_duplicate_taint_and_polymorphic_root`<br>`K-ATK-13 decls`<br>→ `3.unsorted_dcert`, `3.certificate`, `4B.exact_arithmetic` |
+| P5.2 | Goal & Closure Binding | Verify the caller's expected closed root type and effect, root parameter counts and checked dependency order; a valid checksum alone cannot bind the goal. | K-ATK-11, A-7 | `k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal`<br>`test_a7_dcert_rejects_unsorted_duplicate_taint_and_polymorphic_root`<br>→ `3.certificate` |
+| P5.3 | Independent Oracle Fidelity & Axiom Guard | Replay exports in independent Lean, check the intended root type and inspect transitive axioms, rejecting nonempty dependencies even after successful elaboration. | K-ATK-12 | `verify_lean4_zero_axiom.py`<br>`axiom_guard_negative_control`<br>→ `3.environment`, `1.level_grid` |
+| P5.4 | Self-Hosting Authenticity & Micro-Kernel Isolation | A source mutation must change executed output, not merely a compiler hash; inspect the kernel module's imports independently of bootstrap equality. | K-ATK-15 | `test_bootstrap_phase4b.mjs`<br>`test_kernel_wasm.mjs`<br>→ `3.environment` |
+
+## Exactly what the Lean anchors buy
+
+**Where do the rules that aren't term constructors go?** `HasType.conv` and `DefEq`'s equality closure, congruence, beta/zeta, local/global delta, typed eta and proof irrelevance live at P1.3; `sortEq` uses P1.1, delta consults the admitted environment at P1.2, and iota is P1.5. The `Step` congruence rules descend through the corresponding binder, application and let slots. None creates an eighth term constructor. `EnvWF` starts empty and admits definitions/theorems at P1.2 or a checked inductive block at P1.4; constructors and recursors belong to that block. P1.6 asks what follows for the resulting judgments. In Plane 2 the lattice is P2.1, the seven constructors occupy P2.2–P2.7, the environment boundary is P2.8 and the erasure boundary is P2.9.
+
+The [DaoliUCIC sources](../integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/) separate three axiom tiers. The **12 core modules** use strictly `[]`: `LevelAlgebra`, `TaintLattice`, `Syntax`, `Typing`, `NonInterference`, `Soundness`, `Obstructions`, `AczelModel`, `ModelSoundness`, `Consistency`, `Plane1Closure`, `TaggedSoundness`. The two **classical companions** are not part of that count: `ClassicalConsistency.lean` uses `[Classical.choice]`; `CarneiroSoundness.lean` uses Lean's standard `{propext, Classical.choice, Quot.sound}`. Zero custom axioms and zero `sorry` do **not** mean zero standard axioms. The zero-axiom filter for exported user declarations in P5.3 is a different claim.
+
+The [kernel verification receipt](../integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/daoli-ucic-verification.json) records the warning-fatal build, each module's transitive axioms, and an `isUnsafe` check on every kernel declaration.
+
+| Kernel inventory | Declarations | Theorems |
+|---|---:|---:|
+| Core (12 modules) | 3,620 | 1,282 |
+| ClassicalConsistency | 16 | 14 |
+| CarneiroSoundness | 1,010 | 572 |
+| Total (14 modules) | 4,646 | 1,868 |
+
+`CarneiroSoundness` has 192 public exported theorems. The verifier checked 24 pinned theorem signatures and the typed `StandardIotaIndexSound` constructor, and found zero unsafe declarations. All four negative controls passed: `sorry`, `axiom`, `core_propext`, and `unsafe_char_literal` (rejected by both the scanner and the kernel audit).
+
+- **P1.1–P1.5.** `levelEq_iff` quantifies over *all* natural valuations, unlike the grid. `DefEq.eta` requires a typed function and typed expansion at the same Pi; proof irrelevance requires two proofs of the *same* proposition. `RecursivePositive` extends the context under Pi and checks normalized absence in its domain. The large-elimination tests distinguish a bare field returned as an index from one hidden under an application. `tagged_eq_rec` and `accRecRel_iota` are about their semantic representations, not carte blanche for raw recursor rewriting.
+- **P1.6, bounded soundness.** `carneiro_soundness_le` interprets `HasTypeLe 2` and `DefEqLe 2` under `CEnvModel`. All 23 standard constants are semantically typed. Bounded declarative consistency for `VerifiedEnv.withOr` and bounded **checker** consistency for full `VerifiedEnv.standard` are unconditional. `castTerm_aczel_unmarked_sound` separately validates the universe-transport term. `cEnvModel_extend_def` and `cEnvModel_extend_thm` preserve models with the stronger semantic iota rule (including `withOr`): the body must be closed and typed at bound 2, both parameter counts zero, and `MonoBody` and `ExtensionScope` satisfied. They do not cover arbitrary polymorphic declarations.
+- **P1.6, indexed and unrestricted typing.** `consistency_standard_le_of_indexSound` assumes `StandardIotaIndexSound`: index agreement for typed `Eq.rec` and `Acc.rec` steps. For the fixed two-valued `stdAtoms` evaluator, `unmatched_iota_with_propext_inconsistent` uses two raw `Eq.rec` steps: `Unmatched.redex zero` and `Unmatched.redex one` have equivalent sources but reducts denoting zero and one. Both pass the semantic application-chain test at Nat. `not_untyped_appChain_index_sound` refutes index agreement from that test alone; `Unmatched.matched_redex_typed` supplies a bounded derivation for the zero case. For one, `Unmatched.mismatched_major_rejected` checks that the bounded checker infers `Eq Nat 1 1` for the major and rejects its ascription to `Eq Nat 0 0`. Semantic membership alone does not furnish the required syntactic derivation; checker rejection is not a completeness theorem. This is neither an `Acc.rec` counterexample nor a proof of the typed premise. For **unrestricted** `Typing.HasType`, `carneiro_tower_consistency_withOr` is specifically about **`VerifiedEnv.withOr`** under an explicit `CarneiroTower` universe-chain premise; it does not establish the premise's minimality.
+- **P2.2–P2.9.** `hasType_syntactic_taints_bounded` ranges over typed syntax. `metadata_change_nonInterference` preserves typing, definitional equality and reduction in both directions when *only metadata* changes. `s1_indep_of_s2_s3_offers` needs `EnvAgreeBaseBelow`; `raw_agreement_counterexample` shows why weakening that premise would lose even a clean instance of a polymorphic constant. `taint_preserved_across_erasure` additionally needs `ErasureTyping` and `CtxValid`. The value/redex simulation in P3.1 is deliberately not attributed to this theorem.
+
+## Implementation and oracle receipts
+
+The original catalogue is `daoli-wasm/DESIGN.md` §4.3 in the `prc4-wasm-bootstrap` worktree. The [audit and resolution receipt](PRC4-AUDIT-FINDINGS.md) records `antigravity/prc4-kernel-audit-fixes-20261203` at `e19bf7ffa6`: **28/28 Rust tests** (6 unit, 12 audit, 10 original); the release module is **153,478 bytes < 150 KiB**, with zero WASI imports. The early audit uses P2.2 as a provisional label for A-4. In this fixed table A-4 lives at **P2.5 (Lam)** and **P2.7 (Let)**; the audit is preserved as written.
+
+**Probe sources.** `k_atk_*` and `test_a*` / `test_p1_*` name tests in the fix worktree's `daoli-wasm/crates/daoli-kernel/tests/{k_atk_suite,audit_a1_a7_regressions}.rs`. `checker.rs::` names fixtures in the [Rust property runner](fuzz/rust_prop_runner/src/checker.rs); model diagnostics identify checks in [runtime_models.py](fuzz/runtime_models.py). In the bootstrap worktree, `Fin false bound` is in `daoli-wasm/tests/test_stage0_wasm.mjs`; `K-ATK-13 decls` in `daoli-wasm/tests/diff_harness.mjs`. The P5.3 script is `daoli-wasm/scripts/verify_lean4_zero_axiom.py`; `axiom_guard_negative_control` is a recorded result of the [independent replay runner](fuzz/run_fuzz_suite.py).
+
+**P5.4 is not covered by a dedicated fuzz campaign.** Its two probes are under bootstrap `daoli-wasm/tests/`: `test_kernel_wasm.mjs` inspects the kernel import list; `test_bootstrap_phase4b.mjs` changes the emitter's XOR opcode to OR and its version string. The compiled `xor(13,7)` changes its executed result from **10 to 15**. This is stronger evidence than `stage2 == stage3` alone, but does not exclude shared compiler or host faults. `3.environment` is adjacent independent-replay evidence only, not a source-mutation trial.
+
+**Priority 3 receipt, 3 December 2026:** [report](fuzz/fuzz-report.json) · [method, seeds and replay instructions](fuzz/README.md). **52,257 trials** = **52,001/52,001 property trials passed** across 14 named campaigns + **255/256** additional Lean level identities passed. The 10,000 symbolic level pairs were evaluated at 6,250,000 grid valuations. Separately, all **500/500** accepted environments replayed in Lean `v4.30.0-rc2`, **5,000/5,000** authored declarations with `Lean.collectAxioms` returning `[]`; the injected transitive-axiom negative control was rejected. The 5,000 declarations are not another 5,000 trials.
+
+**Strict suite status: `FAIL`.** The [retained reflexivity control](fuzz/findings/imax-max-reflexivity.lean) is `Sort (imax 1 (max u v)) = Sort (imax 1 (max u v)) := rfl`. Even without Rust or the exporter, Lean `v4.30.0-rc2` reports `(kernel) application type mismatch`; the axiom guard also rejects its `sorryAx` recovery. The original identity was `L = max L L`. Shrinking tested 144 candidates (1-minimal under subtree deletion and zero replacement). This is an oracle compatibility finding, **not an established Rust level-arithmetic bug**.
+
+The report's three `coverage_gaps` apply even where all campaign trials passed:
+
+1. `4A`/`4B`/arena exercise executable reference models, not a production WASM runtime: the workspace located by the runner lacked erasure/ANF, BigNat/Rat, and forwarding-arena implementations. `4A.kernel_terms_erasure` uses real kernel typing/effects on inputs; `4C.kernel_budget` and `4C.codec_export_budget` target the actual checker/codec/exporter.
+2. `4A` covers a typed computational fragment and predecessor-relation `Acc` callbacks, not a complete dependent Daoli-μCIC elaborator. Equal callback counts (17,363 on each side) add evidence that value equality alone would miss.
+3. The `Rat` string/schema codecs model the published PRC1/PRC2 formats; the campaign does not invoke production PRC1/PRC2 codecs.
+
+## Check the map
+
+From the repository root run `python3 -O experiments/daoli-kernel-verification/check_matrix.py`. It checks the inventory, crosswalks, reader rows, campaign keys, local probe files and diagnostic/fixture names. It checks source hashes, counts and each anchor's module and transitive axioms against the passing kernel receipt. External Rust test names, bootstrap MJS fixtures/scripts and the Lean replay script are checked in the sibling `prc4-*` worktrees **when present**; otherwise they are reported as external receipts, not locally verified probes. **A passing matrix does not mean every trial passed.** The checker does not rebuild Lean, rerun fuzzing or certify the TCB.

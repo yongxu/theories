@@ -1,0 +1,3289 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "audit_digest": "eb0f0c4fa1debc1914cdae9a0d86343e3b4345980b7addca12c03fd3aab087ec",
+  "bridge_module": "AlgebraicCancellation",
+  "checker_files": {
+    "HeadlineContracts.lean": "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236",
+    "check_algebraic_cancellation.py": "0bb12bbcc336d2ef66dd8e513642c4a8a24eba594297f9f1f6d2f7092a479bcb",
+    "test_algebraic_cancellation_tampers.py": "9ed62bd552c4aed4d874593d2b0da1af8cda43814b3e0d58b891390cba387982"
+  },
+  "counts": {
+    "def": 63,
+    "theorem": 87,
+    "type": 11
+  },
+  "frozen": {
+    "branch": "antigravity/cb3-algebraic-cancellation-20261203",
+    "diff_merge_base": [],
+    "head": "c5e5822d59ab492c514d52b40a2f0c64fbd589ae",
+    "main": "c59ee49f0d5d83b32cf1bf3743bbf73d06a48739",
+    "paths": [
+      "becoming/Becoming",
+      "operational-space/OperationalSpace",
+      "umegaki-dpi/UmegakiDPI",
+      "quantum-operator-layer",
+      "quantum-multi-body/QuantumMultiBody",
+      "layer-joins/LayerJoins",
+      "causal-flow-physics",
+      "projection-audit",
+      "lakefile.toml",
+      "periphery-manifest.json"
+    ],
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contracts_verified": true,
+  "modules": {
+    "AlgebraicCancellation": {
+      "authored": {
+        "AlgebraicCancellation.AlgebraicBenchmark": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.vnp": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.vp": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.PolynomialSize": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.benchmarkPrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 4,
+      "authored_theorem_count": 2,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size",
+        "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp"
+      ],
+      "file": "AlgebraicCancellation.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "AlgebraicCancellation.AlgebraicBooleanFirewall"
+      ],
+      "other_constants": {
+        "AlgebraicCancellation.AlgebraicBenchmark._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.minimumSize": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicBenchmark.witnessed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.benchmarkPrefix.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size._proof_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size.match_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "other_constants_count": 22,
+      "other_constants_sha256": "8329e8242cec3ec2e970f88dd8b426499e0fc2708f18b96bbbd17410fa5485a1",
+      "sha256": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AlgebraicCancellation.AlgebraicBooleanFirewall": {
+      "authored": {
+        "AlgebraicCancellation.AlgebraicCancellationLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.BurgisserImplication": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.ComplexityWorld": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.FormalProofArtifact": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.IsFaithful": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.algebraicCancellationLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.algebraicCancellationWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.algebraic_cancellation_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.cancellationPrediction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.interpretedTruth": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.machineView": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.machine_view_closed_classifier": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 8,
+      "authored_type_count": 5,
+      "expected_theorems": [
+        "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep",
+        "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
+        "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth",
+        "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth",
+        "AlgebraicCancellation.machine_view_closed_classifier",
+        "AlgebraicCancellation.algebraicCancellationLaw_holds",
+        "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails",
+        "AlgebraicCancellation.algebraic_cancellation_cannot_entail_target"
+      ],
+      "file": "AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "other_constants": {
+        "AlgebraicCancellation.AlgebraicCancellationSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.beamsplitter": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.dim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.AlgebraicCancellationSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.dimension": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.interference": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.monotone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.orderedDet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.orderedPerm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.AlgebraicSystemLaw.scaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment._sizeOf_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment._sizeOf_inst": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.casesOn": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ctorElim": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ctorElimType": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ctorIdx": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.interference": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.CancellationExperiment.interference.elim": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.interference.sizeOf_spec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone.elim": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone.inj": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.monotone.sizeOf_spec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.noConfusionType": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered.elim": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered.inj": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.ordered.sizeOf_spec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.rec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.CancellationExperiment.recOn": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling.elim": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling.inj": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.CancellationExperiment.scaling.sizeOf_spec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ComplexityWorld._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.grh": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ComplexityWorld.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.npNotInPpoly": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.pNeNp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.ComplexityWorld.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ComplexityWorld.vpNeVnp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.formalStatement": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.intended": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.kernelVerdict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.FormalProofArtifact.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.algebraicCancellationLaw_holds.match_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.algebraicCancellationWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.algebraicCancellationWitness._proof_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.cancellationPrediction.match_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "other_constants_count": 97,
+      "other_constants_sha256": "853c8494b9977ab4505b7c703fa98e975413601361be0dedfe794b4fdda341ec",
+      "sha256": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AlgebraicCancellation.ArithmeticCircuits": {
+      "authored": {
+        "AlgebraicCancellation.ArithDAG": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.ArithDAG.eval": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.evalWith": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.size": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.Gate.eval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.MonotoneArithDAG": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.Program.values": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.allOnes": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.det2_slp": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.det2_slp_eval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.det3_slp_eval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det_allOnes_eq_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det_row_add_invariant": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det_zero_of_two_rows_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.field_elimination_row_cancellation_bridge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm2_slp": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.perm2_slp_eval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_allOnes_eq_factorial": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_allOnes_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permanent_eq_det_of_charTwo": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permanent_fin_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.products2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.twinRows": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.twinRows_permanent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 12,
+      "authored_theorem_count": 13,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "AlgebraicCancellation.det_row_add_invariant",
+        "AlgebraicCancellation.det_zero_of_two_rows_eq",
+        "AlgebraicCancellation.perm_allOnes_eq_factorial",
+        "AlgebraicCancellation.perm_allOnes_pos",
+        "AlgebraicCancellation.det_allOnes_eq_zero",
+        "AlgebraicCancellation.perm_not_row_add_invariant",
+        "AlgebraicCancellation.field_elimination_row_cancellation_bridge",
+        "AlgebraicCancellation.permanent_eq_det_of_charTwo",
+        "AlgebraicCancellation.det2_slp_eval",
+        "AlgebraicCancellation.perm2_slp_eval",
+        "AlgebraicCancellation.det3_slp_eval"
+      ],
+      "file": "AlgebraicCancellation/ArithmeticCircuits.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.FieldElimination",
+        "Mathlib.LinearAlgebra.Matrix.Permanent",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.CharP.Two",
+        "Mathlib.Tactic.Ring"
+      ],
+      "other_constants": {
+        "AlgebraicCancellation.ArithDAG._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.code": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.evalWith._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ArithDAG.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.ArithDAG.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ArithDAG.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ArithDAG.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ArithDAG.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.previous": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ArithDAG.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.ArithDAG.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.add": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Gate.add.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.add.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.add.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.add.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.add.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.const": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Gate.const.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.const.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.const.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.const.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.const.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.eval.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.mul": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Gate.mul.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.mul.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.mul.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.mul.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.mul.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.Gate.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.var": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Gate.var.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.var.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.var.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Gate.var.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Gate.var.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.below": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.brecOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.brecOn.eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program.brecOn.go": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.nil": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Program.nil.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.nil.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.Program.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.snoc": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.Program.snoc.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.snoc.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program.snoc.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program.snoc.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.snoc.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.Program.values._f": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.values._sunfold": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.values._unsafe_rec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Program.values.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.allOnes.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det2_slp._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det2_slp._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_11": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_12": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_13": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_14": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_15": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_16": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_17": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_18": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det3_slp._proof_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det_allOnes_eq_zero._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.det_allOnes_eq_zero._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm2_slp._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_not_row_add_invariant._proof_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.products2._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.products2._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.products2._proof_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.twinRows.congr_simp": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.twinRows.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.twinRows_permanent._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.twinRows_permanent._proof_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.twinRows_permanent._proof_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "other_constants_count": 117,
+      "other_constants_sha256": "3217104a3341859b05ea02b6d0b4034adb50397da38f9fdde0a9c2b5c6e54469",
+      "sha256": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AlgebraicCancellation.BosonSamplingPermanent": {
+      "authored": {
+        "AlgebraicCancellation.ModeWord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.bosonicState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.bosonicState_exchange_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.bosonicState_inner_self_eq_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.bosonicState_norm_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.bosonic_transition_eq_permanent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.fermionicState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.fermionicState_exchange_antisymm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.fermionicState_inner_self_eq_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.fermionicState_norm_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.fermionic_transition_eq_det": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hadamardBS": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.hadamardBS_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hong_ou_mandel_interference": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.linear_optical_unitary_dpi_join": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orbitFactor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.orbitFactor_normalizes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orbitVector": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.orbit_exchange": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orbit_transition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.signedWeight": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.star_orbitVector": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.sum_orbitVector": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.tensorPowerApply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.tensorPowerApply_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 17,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "AlgebraicCancellation.bosonic_transition_eq_permanent",
+        "AlgebraicCancellation.fermionic_transition_eq_det",
+        "AlgebraicCancellation.bosonicState_norm_one",
+        "AlgebraicCancellation.fermionicState_norm_one",
+        "AlgebraicCancellation.bosonicState_exchange_symm",
+        "AlgebraicCancellation.fermionicState_exchange_antisymm",
+        "AlgebraicCancellation.hadamardBS_isUnitary",
+        "AlgebraicCancellation.hong_ou_mandel_interference",
+        "AlgebraicCancellation.linear_optical_unitary_dpi_join"
+      ],
+      "file": "AlgebraicCancellation/BosonSamplingPermanent.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumMultiBody.OperationalBridge"
+      ],
+      "other_constants": {
+        "AlgebraicCancellation.bosonicState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.fermionicState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hadamardBS._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hadamardBS.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orbitFactor.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orbitVector.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.signedWeight.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.tensorPowerApply.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "other_constants_count": 8,
+      "other_constants_sha256": "b5e74e5b376aaefc44ceb5992f87494de8845cc3a7f2e1faeff57a018e337bb2",
+      "sha256": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AlgebraicCancellation.SignImpossibilityAndLowerBounds": {
+      "authored": {
+        "AlgebraicCancellation.BalancedWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Completes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Exponent": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FeedsProduct": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.IsAffineMatrixMap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Letter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.NonCommABP.backward": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.backward_congr": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.coeff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.contract": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.forward": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.forward_congr": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.OrderedWord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Poly": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.Slice": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.active_register_degrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register_capacity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.border": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.colDegree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.colDegree_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.colDegree_perm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.colSet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.det_border": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_injection_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.full_word_hankel_rank_le_width": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.grenetIndex": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.grenetMatrix3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.grenetMatrix3_isAffine": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.grenetMiddle": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.grenet_det7_computes_perm3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hadamard_border": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hankel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.initialRows": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.jerrum_snir": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.mask_for_parse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.mem_initialRows": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.monomialDegree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.monomialDegree_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.monomialDegree_var": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ncABP_hankel_factorizes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ncABP_hankel_rank_le_width": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.ncDet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.ncPerm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.nisan_layer_width": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.nisan_ncDet_layer_width": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.nisan_ncDet_total_size": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.nisan_ncPerm_layer_width": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.nisan_ncPerm_total_size": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orderedCoeff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.permMonomial": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.permPoly": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.permPoly_eq_matrix_permanent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_support": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permanent_border": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permanent_fin_three": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permanent_first_column": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.polya_charTwo_escape": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.polya_impossibility_ge_three": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.polya_impossibility_n3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.polya_sign_flip_works_n2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.polya_three_with_scalar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.rectangle_card": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.registers": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.rowDegree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.rowDegree_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.rowDegree_perm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.rowSet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.same_masks": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.slicePerm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.slicePerm_mem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.sliceWord": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.splice": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.splice_surjective_forces_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.sum_width_ge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.supported_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.supported_product": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.two_pow_le_choose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.wordHankel": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 32,
+      "authored_theorem_count": 47,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "AlgebraicCancellation.polya_sign_flip_works_n2",
+        "AlgebraicCancellation.polya_impossibility_n3",
+        "AlgebraicCancellation.polya_impossibility_ge_three",
+        "AlgebraicCancellation.polya_charTwo_escape",
+        "AlgebraicCancellation.grenet_det7_computes_perm3",
+        "AlgebraicCancellation.grenetMatrix3_isAffine",
+        "AlgebraicCancellation.permPoly_eq_matrix_permanent",
+        "AlgebraicCancellation.balanced_register",
+        "AlgebraicCancellation.jerrum_snir",
+        "AlgebraicCancellation.ncABP_hankel_factorizes",
+        "AlgebraicCancellation.ncABP_hankel_rank_le_width",
+        "AlgebraicCancellation.full_word_hankel_rank_le_width",
+        "AlgebraicCancellation.nisan_ncPerm_layer_width",
+        "AlgebraicCancellation.nisan_ncDet_layer_width",
+        "AlgebraicCancellation.nisan_ncPerm_total_size",
+        "AlgebraicCancellation.nisan_ncDet_total_size"
+      ],
+      "file": "AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "Mathlib.Tactic.LinearCombination",
+        "Becoming.Kernel.FiniteCounting",
+        "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+        "Mathlib.Data.Matrix.ColumnRowPartitioned",
+        "Mathlib.LinearAlgebra.Matrix.Hadamard",
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Nat.Choose.Central",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.GroupTheory.Perm.Sign"
+      ],
+      "other_constants": {
+        "AlgebraicCancellation.FeedsProduct.below": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "AlgebraicCancellation.FeedsProduct.below.carry": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FeedsProduct.below.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FeedsProduct.below.left": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FeedsProduct.below.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.FeedsProduct.below.right": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FeedsProduct.brecOn": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.FeedsProduct.carry": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FeedsProduct.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FeedsProduct.left": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.FeedsProduct.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.FeedsProduct.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.FeedsProduct.right": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.NonCommABP._sizeOf_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP._sizeOf_inst": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.backward.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.casesOn": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.coeff.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.ctorIdx": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.edge": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.forward._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.forward.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.mk": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "AlgebraicCancellation.NonCommABP.mk._flat_ctor": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.mk.inj": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.mk.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.mk.sizeOf_spec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.noConfusion": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.noConfusionType": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.rec": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "AlgebraicCancellation.NonCommABP.recOn": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.NonCommABP.sink": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.source": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.NonCommABP.width": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "AlgebraicCancellation.active_register_degrees._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.active_register_degrees._proof_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_choose._proof_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register._proof_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register._proof_1_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register_capacity._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.balanced_register_capacity._proof_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.border.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.colDegree.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.colDegree_perm._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.colSet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_injection_bound._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_injection_bound._proof_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.finite_injection_bound._proof_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.grenetMatrix3.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.grenetMiddle._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.grenetMiddle.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.hankel.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.initialRows._proof_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.initialRows._proof_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.initialRows.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.jerrum_snir._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.jerrum_snir._proof_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.mask_for_parse._proof_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.mask_for_parse._proof_1_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.monomialDegree.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orderedCoeff._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.orderedCoeff.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permMonomial._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permMonomial.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permPoly.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permPoly_eq_matrix_permanent._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.permPoly_eq_matrix_permanent._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_support._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.perm_support._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.rowDegree.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.rowSet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.slicePerm._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.sliceWord.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.splice.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.supported_add._simp_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.two_pow_le_choose._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.two_pow_le_choose._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.wordHankel._proof_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "AlgebraicCancellation.wordHankel._proof_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "other_constants_count": 85,
+      "other_constants_sha256": "f2588a47e74d1e629b2d70a4f3c0a05999ea995010bdd34983d11b0ee1b82dc3",
+      "sha256": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "AlgebraicCancellation",
+  "python_optimize": 1,
+  "row": "CB3",
+  "source_paths": {
+    "AlgebraicCancellation": "algebraic-cancellation/AlgebraicCancellation.lean",
+    "AlgebraicCancellation.AlgebraicBooleanFirewall": "algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+    "AlgebraicCancellation.ArithmeticCircuits": "algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+    "AlgebraicCancellation.BosonSamplingPermanent": "algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+    "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean"
+  },
+  "source_sha256": {
+    "AlgebraicCancellation": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
+    "AlgebraicCancellation.AlgebraicBooleanFirewall": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+    "AlgebraicCancellation.ArithmeticCircuits": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
+    "AlgebraicCancellation.BosonSamplingPermanent": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+    "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "burgisser_converse_wall": "passed",
+    "char_literal_positive_control": "passed",
+    "char_two_permanent_equals_det": "passed",
+    "dag_sharing_and_ordered_words": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence": "passed",
+    "forbidden_imports": "passed",
+    "grenet_det7_escape": "passed",
+    "headline_type_drift": "passed",
+    "hom_boson_vs_fermion_split": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "polya_n2_sign_flip_escape": "passed",
+    "positive_control": "passed",
+    "receipt_integrity": "passed",
+    "semantic_gap_wall": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T204354Z"
+}

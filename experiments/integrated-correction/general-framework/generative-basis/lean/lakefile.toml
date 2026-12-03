@@ -237,6 +237,21 @@ srcDir = "affective-attractors"
 roots = ["AffectiveAttractorsCore", "AffectiveAttractorsPhaseTransitions"]
 
 [[lean_lib]]
+name = "CognitiveAttractors"
+srcDir = "cognitive-attractors"
+roots = ["CognitiveAttractorsCore", "CognitiveAttractorsPhaseTransitions"]
+
+[[lean_lib]]
+name = "InterconnectedBecoming"
+srcDir = "interconnected-becoming"
+roots = ["InterconnectedBecomingCore", "InterconnectedBecomingPhaseTransitions"]
+
+[[lean_lib]]
+name = "SocietalAllostasis"
+srcDir = "societal-allostasis"
+roots = ["SocietalAllostasisCore", "SocietalAllostasisDynamics"]
+
+[[lean_lib]]
 name = "ImmanentChain"
 srcDir = "immanent-chain"
 roots = ["ImmanentChainCore", "ImmanentChainDynamics"]
@@ -267,6 +282,11 @@ roots = ["EntropyProduction"]
 name = "CausalFlowPhysics"
 srcDir = "causal-flow-physics"
 roots = ["CausalFlowPhysics"]
+
+[[lean_lib]]
+name = "AlgebraicCancellation"
+srcDir = "algebraic-cancellation"
+roots = ["AlgebraicCancellation"]
 
 [[lean_lib]]
 name = "Representation"

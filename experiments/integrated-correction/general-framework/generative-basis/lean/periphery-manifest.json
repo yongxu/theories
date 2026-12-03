@@ -104,6 +104,20 @@
       "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py"
     },
     {
+      "module": "AlgebraicCancellation",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "algebraic-cancellation/AlgebraicCancellation.lean",
+      "receipt": "algebraic-cancellation/algebraic-cancellation-verification.json",
+      "checker": "algebraic-cancellation/check_algebraic_cancellation.py",
+      "tamper_test": "algebraic-cancellation/test_algebraic_cancellation_tampers.py"
+    },
+    {
       "module": "RegimeReals",
       "region": "map",
       "layer": "L2-continuous",
@@ -998,6 +1012,45 @@
       "receipt": "affective-attractors/affective-attractors-verification.json",
       "checker": "affective-attractors/check_affective_attractors.py",
       "record": "affective-attractors-and-moral-alignment"
+    },
+    {
+      "module": "CognitiveAttractors",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "cognitive-attractors-and-theory-of-mind",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "cognitive-attractors/CognitiveAttractorsCore.lean",
+      "receipt": "cognitive-attractors/cognitive-attractors-verification.json",
+      "checker": "cognitive-attractors/check_cognitive_attractors.py"
+    },
+    {
+      "module": "InterconnectedBecoming",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "interconnected-becoming",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "interconnected-becoming/InterconnectedBecomingCore.lean",
+      "receipt": "interconnected-becoming/interconnected-becoming-verification.json",
+      "checker": "interconnected-becoming/check_interconnected_becoming.py"
+    },
+    {
+      "module": "SocietalAllostasis",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "societal-allostasis",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "societal-allostasis/SocietalAllostasisCore.lean",
+      "receipt": "societal-allostasis/societal-allostasis-verification.json",
+      "checker": "societal-allostasis/check_societal_allostasis.py"
     },
     {
       "module": "ImmanentChain",

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/daoli-kernel",
+    "crates/daoli-kernel-wasm",
+    "crates/daoli-core",
+    "crates/daoli-core-wasm",
+    "crates/daoli-stage0",
+    "crates/daoli-stage0-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
