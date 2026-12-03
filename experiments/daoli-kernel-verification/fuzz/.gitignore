@@ -1,0 +1,3 @@
+/.runs/
+/__pycache__/
+/rust_prop_runner/target/

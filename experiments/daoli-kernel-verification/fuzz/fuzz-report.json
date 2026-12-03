@@ -1,0 +1,3042 @@
+{
+  "artifacts": ".runs/20261203T123534719284Z",
+  "campaigns": {
+    "1.constraint_graph": {
+      "campaign": "1.constraint_graph",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 2000,
+      "trials": 2000
+    },
+    "1.level_grid": {
+      "campaign": "1.level_grid",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 10000,
+      "trials": 10000
+    },
+    "2.non_interference": {
+      "campaign": "2.non_interference",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 10000,
+      "trials": 10000
+    },
+    "2.taint_poset": {
+      "campaign": "2.taint_poset",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 10000,
+      "trials": 10000
+    },
+    "3.certificate": {
+      "campaign": "3.certificate",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 500,
+      "trials": 500
+    },
+    "3.environment": {
+      "campaign": "3.environment",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 500,
+      "trials": 500
+    },
+    "3.negative": {
+      "campaign": "3.negative",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 5000,
+      "trials": 5000
+    },
+    "3.unsorted_dcert": {
+      "campaign": "3.unsorted_dcert",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 1,
+      "trials": 1
+    },
+    "4A.erasure": {
+      "anf_acc_callbacks": 17363,
+      "failed": 0,
+      "passed": 2000,
+      "source_acc_callbacks": 17363,
+      "target": "executable reference model",
+      "trials": 2000
+    },
+    "4A.kernel_terms_erasure": {
+      "campaign": "4A.kernel_terms_erasure",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 2000,
+      "trials": 2000
+    },
+    "4B.exact_arithmetic": {
+      "add_backs": 1,
+      "failed": 0,
+      "passed": 5000,
+      "quotient_corrections": 63300,
+      "target": "executable reference model",
+      "trials": 5000
+    },
+    "4C.arena": {
+      "failed": 0,
+      "passed": 3000,
+      "target": "executable reference model",
+      "trials": 3000
+    },
+    "4C.codec_export_budget": {
+      "campaign": "4C.codec_export_budget",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 1000,
+      "trials": 1000
+    },
+    "4C.kernel_budget": {
+      "campaign": "4C.kernel_budget",
+      "failed": 0,
+      "kind": "summary",
+      "passed": 1000,
+      "trials": 1000
+    }
+  },
+  "coverage": {
+    "grid_valuations": 6250000,
+    "kind": "coverage",
+    "lean_identities": 256,
+    "level_eq_true": 590,
+    "level_leq_true": 3465
+  },
+  "coverage_gaps": [
+    "4A/4B/arena test explicit executable models, not a production WASM runtime: the located PRC4 workspace contains no erasure/ANF, BigNat/Rat, or forwarding-arena implementation.",
+    "4A source evaluator covers a typed computational fragment and predecessor-relation Acc callbacks; it is not a complete dependent Daoli-muCIC elaborator.",
+    "PRC1/PRC2 Rat string/schema codecs implement the published boundary formats; no production PRC1/PRC2 codec is called."
+  ],
+  "differential_finding": {
+    "classification": "Lean 4.30.0-rc2 oracle compatibility failure; Rust level arithmetic bug not established",
+    "evidence": "Plain reflexivity fails without Rust or the exporter. Lean reports kernel application type mismatch and the axiom guard rejects its sorryAx recovery.",
+    "minimal_left": "imax 1 (max u v)",
+    "minimality": "1-minimal under subtree deletion and zero replacement; 144 candidates tested",
+    "reproducers": [
+      "findings/imax-max-idempotence.lean",
+      "findings/imax-max-reflexivity.lean"
+    ]
+  },
+  "findings": [
+    {
+      "campaign": "1.lean",
+      "id": "id_90",
+      "kind": "differential_mismatch",
+      "left": "(imax (0 + 1) (max (imax (imax (imax 0 (max 0 u1)) (imax (imax 0 u1) 0)) (max (imax (imax u1 u3) (imax u2 0)) (max (imax u3 u0) (max u0 u1)))) (imax (max (u2 + 1) (max (max u0 u2) (imax u0 u1))) (max (max 0 0) u1))))",
+      "log": ".runs/20261203T123534719284Z/levels-lean.log",
+      "minimized": {
+        "classification": "Lean 4.30.0-rc2 oracle compatibility failure; Rust level arithmetic bug not established",
+        "evidence": "Plain reflexivity fails without Rust or the exporter. Lean reports kernel application type mismatch and the axiom guard rejects its sorryAx recovery.",
+        "minimal_left": "imax 1 (max u v)",
+        "minimality": "1-minimal under subtree deletion and zero replacement; 144 candidates tested",
+        "reproducers": [
+          "findings/imax-max-idempotence.lean",
+          "findings/imax-max-reflexivity.lean"
+        ]
+      },
+      "right": "(max (imax (0 + 1) (max (imax (imax (imax 0 (max 0 u1)) (imax (imax 0 u1) 0)) (max (imax (imax u1 u3) (imax u2 0)) (max (imax u3 u0) (max u0 u1)))) (imax (max (u2 + 1) (max (max u0 u2) (imax u0 u1))) (max (max 0 0) u1)))) (imax (0 + 1) (max (imax (imax (imax 0 (max 0 u1)) (imax (imax 0 u1) 0)) (max (imax (imax u1 u3) (imax u2 0)) (max (imax u3 u0) (max u0 u1)))) (imax (max (u2 + 1) (max (max u0 u2) (imax u0 u1))) (max (max 0 0) u1)))))",
+      "seed": 88314246857088,
+      "trial": 376
+    }
+  ],
+  "finished_utc": "2026-12-03T12:39:23.304369+00:00",
+  "kernel_path": "/Users/ren/theories/.claude/worktrees/prc4-kernel-fixes/daoli-wasm/crates/daoli-kernel",
+  "kernel_sha256": {
+    "src/budget.rs": "b7ac4fdcd0469a57468f03a03b7095a35eb831596201da2e658b9a152e3ba8ad",
+    "src/check.rs": "b47b7c7315f91965cbe7cf3ee95e40d16fa9920ce77d9c9d5d2d9fb160a112d1",
+    "src/dcert.rs": "acf973932a0fb892b8457fd7f4ed979fa46122dc6123252700a9144312e439a5",
+    "src/decimal.rs": "6b2f8f13ac13f34e3422127124696038641a99ca5d17414cebeb221075847e2f",
+    "src/env.rs": "e995304feea42ab87e65181492cd08ed6ce39f92b1229a35095a6e9c0bd5fd40",
+    "src/error.rs": "d1829f414686ee33f9094a4a07efd35f470955ef0fb918bde089359a7fe2eaa6",
+    "src/lean_export.rs": "e16b0f1fff1da3f45521995ef88cd56214f6d321559a642828c91be4fd6bf0ba",
+    "src/level.rs": "3c2188826eb966ac88045f424b33ae0e063ca610a846f446a3d3fc17c0527f2e",
+    "src/lib.rs": "d9ac5b9ab222882c1502f6b1814a6b6379edf91dd15ad0eb506320ddd9bc1f5d",
+    "src/sha256.rs": "c46bc2571e1bad14cde4a2dbce9fec7f38af4048e36bd2a263cf86d325e62c5c",
+    "src/taint.rs": "030e4e25ceff3bd99fdd4558fefda7b25d79a862fab09c8b73731dbb14a0e09f",
+    "src/term.rs": "69f4bb30c0a07417166f30f1fcf71a7a57a6ed278e9383324fa35df8f49d8d9d",
+    "tests/audit_a1_a7_regressions.rs": "a86f839374ebfaf97bc71f0a02b324114ec7cd72dc6cbc9668eac0e146c331f3",
+    "tests/k_atk_suite.rs": "d95389b28217bcfb212787c9d555685c73cc5eec577ff9ac32d79aa925a027ce"
+  },
+  "lean": {
+    "authored_environment_declarations_audited": 5000,
+    "axiom_guard_negative_control": true,
+    "environments": {
+      "expected": 500,
+      "exported": 500,
+      "failed": 0,
+      "missing": 0,
+      "passed": 500,
+      "results": [
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0000"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0001"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0002"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0003"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0004"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0005"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0006"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0007"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0008"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0009"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0010"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0011"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0012"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0013"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0014"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0015"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0016"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0017"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0018"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0019"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0020"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0021"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0022"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0023"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0024"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0025"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0026"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0027"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0028"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0029"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0030"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0031"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0032"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0033"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0034"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0035"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0036"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0037"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0038"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0039"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0040"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0041"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0042"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0043"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0044"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0045"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0046"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0047"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0048"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0049"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0050"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0051"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0052"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0053"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0054"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0055"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0056"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0057"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0058"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0059"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0060"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0061"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0062"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0063"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0064"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0065"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0066"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0067"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0068"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0069"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0070"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0071"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0072"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0073"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0074"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0075"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0076"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0077"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0078"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0079"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0080"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0081"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0082"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0083"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0084"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0085"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0086"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0087"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0088"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0089"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0090"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0091"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0092"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0093"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0094"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0095"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0096"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0097"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0098"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0099"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0100"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0101"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0102"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0103"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0104"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0105"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0106"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0107"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0108"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0109"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0110"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0111"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0112"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0113"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0114"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0115"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0116"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0117"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0118"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0119"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0120"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0121"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0122"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0123"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0124"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0125"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0126"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0127"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0128"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0129"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0130"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0131"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0132"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0133"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0134"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0135"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0136"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0137"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0138"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0139"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0140"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0141"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0142"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0143"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0144"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0145"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0146"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0147"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0148"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0149"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0150"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0151"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0152"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0153"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0154"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0155"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0156"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0157"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0158"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0159"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0160"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0161"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0162"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0163"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0164"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0165"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0166"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0167"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0168"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0169"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0170"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0171"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0172"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0173"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0174"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0175"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0176"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0177"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0178"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0179"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0180"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0181"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0182"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0183"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0184"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0185"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0186"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0187"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0188"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0189"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0190"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0191"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0192"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0193"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0194"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0195"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0196"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0197"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0198"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0199"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0200"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0201"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0202"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0203"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0204"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0205"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0206"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0207"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0208"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0209"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0210"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0211"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0212"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0213"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0214"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0215"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0216"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0217"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0218"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0219"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0220"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0221"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0222"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0223"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0224"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0225"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0226"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0227"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0228"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0229"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0230"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0231"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0232"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0233"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0234"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0235"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0236"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0237"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0238"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0239"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0240"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0241"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0242"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0243"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0244"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0245"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0246"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0247"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0248"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0249"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0250"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0251"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0252"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0253"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0254"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0255"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0256"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0257"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0258"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0259"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0260"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0261"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0262"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0263"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0264"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0265"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0266"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0267"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0268"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0269"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0270"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0271"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0272"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0273"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0274"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0275"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0276"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0277"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0278"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0279"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0280"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0281"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0282"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0283"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0284"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0285"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0286"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0287"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0288"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0289"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0290"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0291"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0292"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0293"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0294"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0295"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0296"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0297"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0298"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0299"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0300"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0301"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0302"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0303"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0304"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0305"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0306"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0307"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0308"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0309"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0310"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0311"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0312"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0313"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0314"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0315"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0316"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0317"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0318"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0319"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0320"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0321"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0322"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0323"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0324"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0325"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0326"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0327"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0328"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0329"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0330"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0331"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0332"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0333"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0334"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0335"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0336"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0337"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0338"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0339"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0340"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0341"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0342"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0343"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0344"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0345"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0346"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0347"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0348"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0349"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0350"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0351"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0352"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0353"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0354"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0355"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0356"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0357"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0358"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0359"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0360"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0361"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0362"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0363"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0364"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0365"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0366"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0367"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0368"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0369"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0370"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0371"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0372"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0373"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0374"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0375"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0376"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0377"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0378"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0379"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0380"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0381"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0382"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0383"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0384"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0385"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0386"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0387"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0388"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0389"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0390"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0391"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0392"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0393"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0394"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0395"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0396"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0397"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0398"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0399"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0400"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0401"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0402"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0403"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0404"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0405"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0406"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0407"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0408"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0409"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0410"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0411"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0412"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0413"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0414"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0415"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0416"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0417"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0418"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0419"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0420"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0421"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0422"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0423"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0424"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0425"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0426"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0427"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0428"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0429"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0430"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0431"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0432"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0433"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0434"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0435"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0436"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0437"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0438"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0439"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0440"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0441"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0442"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0443"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0444"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0445"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0446"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0447"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0448"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0449"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0450"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0451"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0452"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0453"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0454"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0455"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0456"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0457"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0458"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0459"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0460"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0461"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0462"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0463"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0464"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0465"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0466"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0467"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0468"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0469"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0470"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0471"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0472"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0473"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0474"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0475"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0476"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0477"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0478"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0479"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0480"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0481"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0482"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0483"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0484"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0485"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0486"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0487"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0488"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0489"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0490"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0491"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0492"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0493"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0494"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0495"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0496"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0497"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0498"
+        },
+        {
+          "axioms": [],
+          "compile": true,
+          "environment": "Env0499"
+        }
+      ]
+    },
+    "level_identities": {
+      "expected": 256,
+      "failed": 1,
+      "passed": 255,
+      "returncode": 1
+    },
+    "minimized_regressions": [
+      {
+        "axioms_zero": false,
+        "log": ".runs/20261203T123534719284Z/imax-max-idempotence.log",
+        "returncode": 1,
+        "source": "findings/imax-max-idempotence.lean"
+      },
+      {
+        "axioms_zero": false,
+        "log": ".runs/20261203T123534719284Z/imax-max-reflexivity.log",
+        "returncode": 1,
+        "source": "findings/imax-max-reflexivity.lean"
+      }
+    ],
+    "version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)"
+  },
+  "processes": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--manifest-path",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/runner/Cargo.toml"
+      ],
+      "log": ".runs/20261203T123534719284Z/build.log",
+      "returncode": 0,
+      "seconds": 0.646
+    },
+    {
+      "command": [
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/target/release/daoli-prop-runner",
+        "algebra",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z",
+        "88314246856712"
+      ],
+      "log": ".runs/20261203T123534719284Z/algebra.log",
+      "returncode": 0,
+      "seconds": 1.636
+    },
+    {
+      "command": [
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/target/release/daoli-prop-runner",
+        "checker",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z",
+        "88314246856712"
+      ],
+      "log": ".runs/20261203T123534719284Z/checker.log",
+      "returncode": 0,
+      "seconds": 2.899
+    },
+    {
+      "command": [
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/target/release/daoli-prop-runner",
+        "resource",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z",
+        "88314246856712"
+      ],
+      "log": ".runs/20261203T123534719284Z/resource.log",
+      "returncode": 0,
+      "seconds": 0.732
+    },
+    {
+      "command": [
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/target/release/daoli-prop-runner",
+        "erasure",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z",
+        "88314246856712"
+      ],
+      "log": ".runs/20261203T123534719284Z/erasure.log",
+      "returncode": 0,
+      "seconds": 0.344
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "--version"
+      ],
+      "log": ".runs/20261203T123534719284Z/lean-version.log",
+      "returncode": 0,
+      "seconds": 0.398
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Levels.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/levels-lean.log",
+      "returncode": 1,
+      "seconds": 27.917
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/findings/imax-max-idempotence.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/imax-max-idempotence.log",
+      "returncode": 1,
+      "seconds": 13.777
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/findings/imax-max-reflexivity.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/imax-max-reflexivity.log",
+      "returncode": 1,
+      "seconds": 5.124
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch000.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch000.log",
+      "returncode": 0,
+      "seconds": 12.053
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch001.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch001.log",
+      "returncode": 0,
+      "seconds": 11.924
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch002.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch002.log",
+      "returncode": 0,
+      "seconds": 16.577
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch003.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch003.log",
+      "returncode": 0,
+      "seconds": 16.674
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch004.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch004.log",
+      "returncode": 0,
+      "seconds": 12.397
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch005.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch005.log",
+      "returncode": 0,
+      "seconds": 12.29
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch006.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch006.log",
+      "returncode": 0,
+      "seconds": 6.798
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch007.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch007.log",
+      "returncode": 0,
+      "seconds": 6.603
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch008.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch008.log",
+      "returncode": 0,
+      "seconds": 8.03
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch009.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch009.log",
+      "returncode": 0,
+      "seconds": 8.26
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch010.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch010.log",
+      "returncode": 0,
+      "seconds": 7.802
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch011.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch011.log",
+      "returncode": 0,
+      "seconds": 7.689
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch012.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch012.log",
+      "returncode": 0,
+      "seconds": 7.684
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch013.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch013.log",
+      "returncode": 0,
+      "seconds": 7.436
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch014.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch014.log",
+      "returncode": 0,
+      "seconds": 8.228
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch015.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch015.log",
+      "returncode": 0,
+      "seconds": 8.171
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch016.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch016.log",
+      "returncode": 0,
+      "seconds": 10.99
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch017.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch017.log",
+      "returncode": 0,
+      "seconds": 11.056
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch018.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch018.log",
+      "returncode": 0,
+      "seconds": 10.225
+    },
+    {
+      "command": [
+        "/Users/ren/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0-rc2",
+        "-DwarningAsError=true",
+        "/Users/ren/theories/.claude/worktrees/prc5-daoli-ucic-metatheory/experiments/daoli-kernel-verification/fuzz/.runs/20261203T123534719284Z/Batch019.lean"
+      ],
+      "log": ".runs/20261203T123534719284Z/Batch019.log",
+      "returncode": 0,
+      "seconds": 10.089
+    }
+  ],
+  "row": "PRC5",
+  "schema_version": 1,
+  "seed": 88314246856712,
+  "started_utc": "20261203T123534719284Z",
+  "status": "FAIL",
+  "suite_sha256": {
+    "findings/imax-max-idempotence.lean": "50a47410fa2ba2a88f08a306d89d5594c6f6ba5fd1d78f00a01f153c35064452",
+    "findings/imax-max-reflexivity.lean": "162215af0344766493e4a7d51db45153908bfaf3a74be42c552f9548e1fb28ff",
+    "run_fuzz_suite.py": "1d4f43a80cf5b767c3031ac54bd8da8730b63ecc2bc399492279ac3d7b4efeb9",
+    "runtime_models.py": "0dfc2e40bc15dc9024a1413e3b869cbfd55893fd4b16f83bf052e16105355e47",
+    "rust_prop_runner/Cargo.toml": "e018ddd814cc9e5506de244de94a581e5e0f7946899daa76a21f9ff48012f613",
+    "rust_prop_runner/src/algebra.rs": "a0738c745da54f7e4f425cb3fac1ab891b1e99d0f29bdac30cdd2609f5306dae",
+    "rust_prop_runner/src/checker.rs": "fcdc5a78e28e7705db2eca278a0373854ca35500878b4f74bbc0d01d1f91f3af",
+    "rust_prop_runner/src/erasure.rs": "58729dd9c94b65170f34ff36cd8b708f1ab7c8bd3e8fb4e28a4203c664147c44",
+    "rust_prop_runner/src/main.rs": "056d8e8a5bd4974b5f75fdb279a10395afc5f8bea37304b22a46f713eae382b4",
+    "shrink_levels.py": "a6b6f0491217edea22e24f6fe364fd068b304333c6427d4aedc0118fe25279bd"
+  },
+  "total_property_failures": 0,
+  "total_property_trials": 52001,
+  "worker": 8
+}
