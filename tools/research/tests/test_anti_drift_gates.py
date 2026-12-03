@@ -15,11 +15,15 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
+import sys
 import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
 LEAN_ROOT = REPO / "experiments/integrated-correction/general-framework/generative-basis/lean"
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+import audit_support  # noqa: E402
 LAKEFILE = LEAN_ROOT / "lakefile.toml"
 MANIFEST_FILE = LEAN_ROOT / "periphery-manifest.json"
 
@@ -347,64 +351,9 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
 })
 
 
-CHAR_LIT_RE = re.compile(
-    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
-)
-
-
-def _is_lean_ident_char(ch: str) -> bool:
-    return ch.isalnum() or ch in "_'!?»."
-
-
 def strip_comments_and_strings(source: str) -> str:
-    """Blank Lean comments and string literals without using `assert` (-O-safe)."""
-    out: list[str] = []
-    i, n, depth, quoted = 0, len(source), 0, False
-    while i < n:
-        ch, pair = source[i], source[i:i + 2]
-        if depth:
-            if pair == "/-":
-                depth += 1
-                out.append("  ")
-                i += 2
-            elif pair == "-/":
-                depth -= 1
-                out.append("  ")
-                i += 2
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif quoted:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            else:
-                quoted = ch != '"'
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif pair == "/-":
-            depth = 1
-            out.append("  ")
-            i += 2
-        elif pair == "--":
-            end = source.find("\n", i)
-            end = n if end == -1 else end
-            out.append(" " * (end - i))
-            i = end
-        elif (
-            ch == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
-            and (literal := CHAR_LIT_RE.match(source, i))
-        ):
-            out.append(" " * (literal.end() - i))
-            i = literal.end()
-        elif ch == '"':
-            quoted = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
+    """Blank Lean comments and string literals using `audit_support.code_only` (-O-safe)."""
+    return audit_support.code_only(source)
 
 
 @dataclass(frozen=True)
@@ -759,12 +708,16 @@ class AntiDriftGateUnitTests(unittest.TestCase):
     def test_char_literals_keep_subsequent_theorems_visible(self) -> None:
         src = """def quote : Char := '"'
 def prime' : Char := '\\''
+def bangChar : Bool := !'"'.isAlpha
+def «q'"» : Nat := 0
+def interp : String := s!"{'"'}"
 theorem next' : True := trivial
 """
         stripped = strip_comments_and_strings(src)
         self.assertEqual(len(stripped), len(src))
         self.assertIn("def prime' : Char", stripped)
-        self.assertNotIn('"', stripped)
+        self.assertIn("def «q'\"» : Nat", stripped)
+        self.assertNotIn('"', stripped.replace('«q\'"»', ''))
         self.assertEqual([t.full_name for t in scan_theorems([("Demo.lean", src)])], ["next'"])
 
     def test_gate2_detects_unused_underscore_binders_and_ignores_valid_ones(self) -> None:

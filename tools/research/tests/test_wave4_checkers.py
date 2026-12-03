@@ -62,11 +62,63 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
             "open Nat in\nvariable {α : Type} in\ninstance [Inhabited α] : Inhabited α := ⟨default⟩",
             "noncomputable\nscoped[S] instance : Inhabited Bool := ⟨true⟩",
             "attribute [default_instance]\ninstance (n : Nat) : Inhabited Bool := ⟨true⟩",
+            "def bangChar : Bool := !'\"'.isAlpha\naxiom sneakyAfterBang : False\ntheorem ok : True := trivial\n",
         )
         for mod in self.CHECKERS:
             for src in bad_sources:
                 with self.assertRaises(ValueError):
                     mod.strict_scan(src)
+        with self.assertRaises(mc.core.audit_support.VerificationError):
+            mc.normalized_legacy_scan(
+                "def bangChar : Bool := !'\"'.isAlpha\naxiom sneakyAfterBang : False\ntheorem ok : True := trivial\n"
+            )
+
+    @unittest.skipUnless(LEAN_BIN.is_file(), "Lean v4.30.0-rc2 binary not present")
+    def test_unreceipted_non_private_dependency_triggers_environment_audit(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave4-unreceipted-pub-") as tmp:
+            root = Path(tmp)
+            for helper in ("becoming/check_becoming.py", "audit_support.py"):
+                path = root / helper
+                path.parent.mkdir(exist_ok=True)
+                path.symlink_to(LEAN_ROOT / helper)
+            dep_src = "structure Box where\n  val : Nat\n  deriving Repr\ntheorem depPub : True := trivial\n"
+            (root / "DepMod.lean").write_text(dep_src, encoding="utf-8")
+            (root / "TargetMod.lean").write_text("import DepMod\ntheorem targetOk : True := depPub\n", encoding="utf-8")
+            receipt_path = root / "receipt.json"
+            with (
+                mock.patch.object(mc, "LEAN_ROOT", root),
+                mock.patch.multiple(mc.core, LEAN_ROOT=root, CORE=(), OUT=root, CACHE=root / "cache",
+                                    LOCKS=root / "locks", SLOTS=root / "slots"),
+                mock.patch.dict(os.environ, LEAN=str(LEAN_BIN)),
+            ):
+                with self.assertRaisesRegex(ValueError, r"Unaccounted non-registry constant|Undeclared or unnamed typeclass instance"):
+                    mc.run_module_check(
+                        target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
+                        scope="Unreceipted non-private deriving Repr fixture", caller_file=Path(__file__),
+                        mathlib=False, allowed_axioms=mc.STANDARD_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                    )
+
+            clean_dep_src = "theorem depPub : True := trivial\n"
+            (root / "DepMod.lean").write_text(clean_dep_src, encoding="utf-8")
+            with (
+                mock.patch.object(mc, "LEAN_ROOT", root),
+                mock.patch.multiple(mc.core, LEAN_ROOT=root, CORE=(), OUT=root, CACHE=root / "cache",
+                                    LOCKS=root / "locks", SLOTS=root / "slots"),
+                mock.patch.dict(os.environ, LEAN=str(LEAN_BIN)),
+            ):
+                mc.run_module_check(
+                    target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
+                    scope="Unreceipted non-private dependency fixture", caller_file=Path(__file__),
+                    mathlib=False, allowed_axioms=mc.ZERO_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                )
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            self.assertEqual(receipt["status"], "passed")
+            self.assertEqual(receipt["unreceipted_dependencies"], ["DepMod"])
+            self.assertIn("DepMod", receipt["unreceipted_environment_audits"])
+            target, dep = receipt["modules"]
+            self.assertNotIn("environment_audit", receipt)
+            self.assertNotIn("environment_constants", target)
+            self.assertEqual(dep["environment_constants"], receipt["unreceipted_environment_audits"]["DepMod"]["module_constants"])
 
     @unittest.skipUnless(LEAN_BIN.is_file(), "Lean v4.30.0-rc2 binary not present")
     def test_unreceipted_dependency_private_environment_audit(self) -> None:

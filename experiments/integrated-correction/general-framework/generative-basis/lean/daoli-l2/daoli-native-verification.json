@@ -5,10 +5,23 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "utc": "20261203T204141.869626Z",
-  "verified_utc": "2026-12-03T20:41:41Z",
+  "utc": "20261203T224350.831084Z",
+  "verified_utc": "2026-12-03T22:43:50Z",
   "scope": "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, moving-target SGD), each with a 1:1 ASCII mirror (61/61), alongside 58 pinned glyph abbreviations and 52 scoped-notation app_unexpander roundtrips (52/52). Not proved: no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative claims), and whether any physical, neural, or social system satisfies these theorem premises is an empirical correspondence, not checked.",
+  "source_unchanged_during_check": true,
   "source_paths": {
+    "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
+    "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
+    "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean",
+    "DaoliL2": "daoli-l2/DaoliNativeKernel.lean"
+  },
+  "source_sha256": {
+    "DaoliNativeKernel": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
+    "DaoliNativePeriphery": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107",
+    "DaoliNativeSynthesis": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4",
+    "DaoliL2": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8"
+  },
+  "transitive_import_artifact_paths": {
     "AlignmentReals": "alignment-reals/AlignmentReals.lean",
     "Becoming.Acceptance": "becoming/Becoming/Acceptance.lean",
     "Becoming.Actuation": "becoming/Becoming/Actuation.lean",
@@ -214,9 +227,6 @@
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
     "ConstructiveSynthesis.VilleSupermartingale": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
     "ConstructiveSynthesis.WaldChernoffDetection": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
-    "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
-    "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
-    "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean",
     "FiniteProbKrylov": "finite-prob-krylov/FiniteProbKrylov.lean",
     "FreeEnergyReals": "free-energy/FreeEnergyReals.lean",
     "GenerativeCore": "GenerativeCore.lean",
@@ -239,10 +249,9 @@
     "QuantumOperatorLayer.SubalgebraBoundary": "quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
     "RelationalRenewal": "deeper/RelationalRenewal.lean",
     "ScaleIrreducibility.Core": "scale-irreducibility/ScaleIrreducibility/Core.lean",
-    "SlowingDown": "warning/SlowingDown.lean",
-    "DaoliL2": "daoli-l2/DaoliNativeKernel.lean"
+    "SlowingDown": "warning/SlowingDown.lean"
   },
-  "source_sha256": {
+  "transitive_import_artifact_sha256": {
     "AlignmentReals": "f09da1e172b18545cebb5535a136563b2ec4501b4c70777168e747f62a246f97",
     "Becoming.Acceptance": "a8ff1a2cd56eedd784d76e833f853085f6070f9b26b9115b03df045e3783d093",
     "Becoming.Actuation": "a35c1c3d8b0dbfe367c43059b6ee940e4348f08202de6be1fcec90ebb7922d59",
@@ -448,9 +457,6 @@
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "fa01d1613f9580f4f5c9742b8e5c10a0f82c1fd71cc2c3b94ce767f0b93faedd",
     "ConstructiveSynthesis.VilleSupermartingale": "99f765622e0e28e813de1cfb79174f0413c9be6721fd7520bc58ea4213d4af2f",
     "ConstructiveSynthesis.WaldChernoffDetection": "ff3efa263b21f6d5623e23f34912612c190a6d8948a1200e1f694eabcea40c1a",
-    "DaoliNativeKernel": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
-    "DaoliNativePeriphery": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107",
-    "DaoliNativeSynthesis": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4",
     "FiniteProbKrylov": "b186b2c44be91e202630fa9f86c0a5610ee1b9eca95aad7f9000d755f615e99e",
     "FreeEnergyReals": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5",
     "GenerativeCore": "d5f0bc032e3933d80911fec46fc26c4a38f99d68b0f46cb13f99f05d64ac7046",
@@ -473,8 +479,7 @@
     "QuantumOperatorLayer.SubalgebraBoundary": "540787972462b244afadae068fe1c26ef56cfeb8295a268211d049c9cc2cdfb1",
     "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
     "ScaleIrreducibility.Core": "a5114f27e362e3938b4d0502cefa736f50b234605bc1ba105a30155f6be7c31f",
-    "SlowingDown": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57",
-    "DaoliL2": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8"
+    "SlowingDown": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57"
   },
   "modules": [
     {

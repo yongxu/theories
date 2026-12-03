@@ -257,7 +257,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a27a092a6ae5c68ba2d1c9e2a043cb4f451f1654bb59f42c8c00652f3a6b3943"
+      "sha256": "e7b5ece30048aab5fcd90aae7aaed2e4ae73783f439bf6d50163bf220f63d705"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",

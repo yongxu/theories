@@ -35,41 +35,129 @@ def digest(data):
 
 
 CHAR_LIT_RE = re.compile(
-    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[\\\"'rnt])|[^'\\\n])'"
 )
+INTERP_HEADS = frozenset({
+    "s!", "f!", "m!", "println!", "dbg_trace", "throwError", "logError", "logWarning", "logInfo",
+})
 
 
-def _is_lean_ident_char(ch: str) -> bool:
-    return ch.isalnum() or ch in "_'!?»."
+def _is_letter_like(ch: str) -> bool:
+    code = ord(ch)
+    return (
+        (0x3B1 <= code <= 0x3C9 and code != 0x3BB)
+        or (0x391 <= code <= 0x3A9 and code != 0x3A0 and code != 0x3A3)
+        or (0x3CA <= code <= 0x3FB)
+        or (0x1F00 <= code <= 0x1FFE)
+        or (0x2100 <= code <= 0x214F)
+        or (0x1D49C <= code <= 0x1D59F)
+        or (0x00C0 <= code <= 0x00FF and code != 0x00D7 and code != 0x00F7)
+        or (0x0100 <= code <= 0x017F)
+    )
+
+
+def _is_subscript_alnum(ch: str) -> bool:
+    code = ord(ch)
+    return (
+        (0x2080 <= code <= 0x2089)
+        or (0x2090 <= code <= 0x209C)
+        or (0x1D62 <= code <= 0x1D6A)
+        or code == 0x2C7C
+    )
+
+
+def _is_id_first(ch: str) -> bool:
+    return ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ch == "_" or _is_letter_like(ch)
+
+
+def _is_id_rest(ch: str) -> bool:
+    return (
+        ("a" <= ch <= "z")
+        or ("A" <= ch <= "Z")
+        or ("0" <= ch <= "9")
+        or ch in "_'!?"
+        or _is_letter_like(ch)
+        or _is_subscript_alnum(ch)
+    )
+
+
+def _consume_ident(source: str, i: int, n: int) -> int:
+    while True:
+        if source[i] == "«":
+            close = source.find("»", i + 1)
+            _require(close != -1, "Unclosed guillemet identifier")
+            i = close + 1
+        else:
+            i += 1
+            while i < n and _is_id_rest(source[i]):
+                i += 1
+        if i + 1 < n and source[i] == "." and (source[i + 1] == "«" or _is_id_first(source[i + 1])):
+            i += 1
+            continue
+        return i
+
+
+def _raw_str_open(source: str, i: int, n: int) -> tuple[int, int] | None:
+    if source[i] != "r":
+        return None
+    j = i + 1
+    while j < n and source[j] == "#":
+        j += 1
+    if j < n and source[j] == '"':
+        return j - (i + 1), j + 1
+    return None
 
 
 def code_only(source):
-    output, i, depth, quoted = [], 0, 0, False
-    n = len(source)
+    """Strip comments and string/char literals using Lean v4.30.0-rc2 token rules (-O-safe)."""
+    output, stack = [], []
+    i, n = 0, len(source)
+    prev_ident = None
     while i < n:
-        pair, char = source[i:i + 2], source[i]
-        if depth:
+        mode, arg = stack[-1] if stack else ("code", 0)
+        char, pair = source[i], source[i:i + 2]
+        if mode == "comment":
             if pair == "/-":
-                depth += 1
+                stack[-1] = ("comment", arg + 1)
                 output.append("  ")
                 i += 2
             elif pair == "-/":
-                depth -= 1
+                if arg == 1:
+                    stack.pop()
+                else:
+                    stack[-1] = ("comment", arg - 1)
                 output.append("  ")
                 i += 2
             else:
                 output.append("\n" if char == "\n" else " ")
                 i += 1
-        elif quoted:
-            if char == "\\" and i + 1 < n:
-                output.append("  ")
+        elif mode in ("str", "interp_str"):
+            if char == "\\":
+                _require(i + 1 < n, "Unclosed string escape")
+                output.append(" \n" if source[i + 1] == "\n" else "  ")
                 i += 2
+            elif mode == "interp_str" and char == "{":
+                stack.append(("interp_expr", 1))
+                prev_ident = None
+                output.append(" ")
+                i += 1
+            elif char == '"':
+                stack.pop()
+                output.append(" ")
+                i += 1
             else:
-                quoted = char != '"'
+                output.append("\n" if char == "\n" else " ")
+                i += 1
+        elif mode == "raw_str":
+            if char == '"' and source[i + 1:i + 1 + arg] == "#" * arg:
+                stack.pop()
+                output.append(" " * (1 + arg))
+                i += 1 + arg
+            else:
                 output.append("\n" if char == "\n" else " ")
                 i += 1
         elif pair == "/-":
-            depth = 1
+            stack.append(("comment", 1))
             output.append("  ")
             i += 2
         elif pair == "--":
@@ -77,20 +165,64 @@ def code_only(source):
             end = n if end == -1 else end
             output.append(" " * (end - i))
             i = end
-        elif (
-            char == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
-            and (literal := CHAR_LIT_RE.match(source, i))
-        ):
-            output.append(" " * (literal.end() - i))
-            i = literal.end()
+        elif char.isspace():
+            output.append(char)
+            i += 1
+        elif mode == "interp_expr" and char == "{":
+            stack[-1] = ("interp_expr", arg + 1)
+            prev_ident = None
+            output.append(char)
+            i += 1
+        elif mode == "interp_expr" and char == "}":
+            if arg == 1:
+                stack.pop()
+                output.append(" ")
+            else:
+                stack[-1] = ("interp_expr", arg - 1)
+                output.append(char)
+            prev_ident = None
+            i += 1
         elif char == '"':
-            quoted = True
+            stack.append(("interp_str" if prev_ident in INTERP_HEADS else "str", 0))
+            prev_ident = None
             output.append(" ")
             i += 1
+        elif source.startswith(("''", "∑'", "∏'", "⨆'", "⨅'", "∫'", "Σ'", "Π'"), i):
+            output.append(source[i:i + 2])
+            i += 2
+            prev_ident = None
+        elif source.startswith("⁻¹'", i):
+            output.append("⁻¹'")
+            i += 3
+            prev_ident = None
+        elif char == "'":
+            literal = CHAR_LIT_RE.match(source, i)
+            _require(literal is not None, "Unclosed or invalid character literal")
+            output.append(" " * (literal.end() - i))
+            i = literal.end()
+            prev_ident = None
+        elif char == "`" and i + 1 < n and (source[i + 1] == "«" or _is_id_first(source[i + 1])):
+            end = _consume_ident(source, i + 1, n)
+            output.append(source[i:end])
+            i = end
+            prev_ident = None
+        elif (raw := _raw_str_open(source, i, n)) is not None:
+            hashes, next_i = raw
+            stack.append(("raw_str", hashes))
+            output.append(" " * (next_i - i))
+            i = next_i
+            prev_ident = None
+        elif char == "«" or _is_id_first(char):
+            end = _consume_ident(source, i, n)
+            ident = source[i:end]
+            output.append(ident)
+            i = end
+            prev_ident = ident
         else:
             output.append(char)
             i += 1
-    _require(not depth and not quoted, "Unclosed source comment/string")
+            prev_ident = None
+    _require(not stack, "Unclosed source comment/string")
     return "".join(output)
 
 

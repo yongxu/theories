@@ -311,33 +311,33 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
       "role": "receipt",
-      "sha256": "f9100ba50848d61b3b8750b62071bc43f7ce4e7846f20497ec3bbdbbb88f993f"
+      "sha256": "2ebfaa0483d28c7c940da7948af91ca34477c89723dbd8e8b0da9c7a4bd0f592"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "16e5efbf0ea5417a91c005282a3fc697d0fa9361f2dc2648fc33094f0f8c49b5"
+      "sha256": "d038b7acb03d2aee77d355df75026bfab8e0575a6a143dc4575bd96e978ae06d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "a7fa23744421d1f6c1301dd237a852760d0f99bd7c8b1da084c84749d3f31c7d"
+      "sha256": "d8b5db931244734f34745df96a1066de3d90ae03440fe08b379a3bc6d3956511"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "4b029b40f307a110a6590240c7829767a40c02501bae01c0d48e9fb78b7d4eab"
+      "sha256": "c6110979001f999e31daa21418e8d8c6e7299340be4c71da16330e8c9beeb8cc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "fe2f5e69070c8344e695e38fb7ae8da2a652a99912bf8853ea9b417eda819fbe"
+      "sha256": "0cb33a791a875ad3a9cb700ac69d0f680d9e08769c11b71334a2f51b78ff567f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e1949e68cc09cf05c25a01438835fcfba80edd2375c0e033262647b0d787a508"
+      "sha256": "a01e195e8490db7dada3a0114a84f380254b37fba8f5fe6bf658d0db82805d4f"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",

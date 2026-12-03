@@ -248,19 +248,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
       "role": "receipt",
-      "sha256": "5f236af54f0dff0854160d7ae8e290c001120b663a9131ce4aafa9d0043d7912",
+      "sha256": "5ed47d56ea43dd981f3737a334b6ae4ec2248a692aeff8f352047a289e130e38",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "c25c19dc5de7774b35829cbefa2793fd62c48ffa3392219f24c14ce414627be3",
+      "sha256": "c14d0acac201b47704dd065a311768080a3275fe6e519a3e7f4de6def48bb316",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
       "role": "receipt",
-      "sha256": "093f2d8df131a3e676f4cbce18183aecd9e12fc26e12e1e6fd60fcbc9f083a43",
+      "sha256": "c96da316282718fe80662efc99f7a404160342bbebc2db54beb5ac7a10e6abd4",
       "declarations": []
     }
   ],

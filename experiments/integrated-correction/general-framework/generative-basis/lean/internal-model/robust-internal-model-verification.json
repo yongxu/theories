@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261203T205018.839291Z",
+  "utc": "20261203T225008.074160Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261203T205018.839291Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261203T225008.074160Z",
   "bridge_module": "RobustInternalModel",
   "compile_order": [
     "LinearInternalModel",
@@ -21,13 +21,13 @@
   },
   "checker_sha256": {
     "check_robust_internal_model.py": "525685bb0993071765f664d3b118946a1d465035e0ea0390b0462b6116d397ba",
-    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
+    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3"
+    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
   },
-  "runner_sha256": "1684e5db607d82613f2d3ec40dab0c5b6884b3d5d0834dbe29c67fca88dcbe96",
+  "runner_sha256": "9b22fd6cfbc1ee7dd36b18c94ef8b680ea4482dcbae66d5ec77c87bdea67e83c",
   "source_commit": {
-    "main": "2d1bcb266539d15b75f62dc262f238f0ee6b8b47",
+    "main": "ac8a86ad1749d3267b38515c1e1c38b03ffb7af5",
     "copied": [
       "audit_support.py",
       "check_becoming.py",
@@ -46,8 +46,8 @@
     ],
     "reused": {
       "LinearInternalModel.log": {
-        "utc": "20261203T205008.214230Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261203T205008.214230Z"
+        "utc": "20261203T224954.188304Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261203T224954.188304Z"
       }
     },
     "keys": {
@@ -57,12 +57,12 @@
       "RobustInternalModelSignatures.log": "91993d287cf04c2373da7c2940db48c6e5a8f169431b466fd5ded42c5684cc65"
     },
     "seconds": {
-      "version.log": 0.05,
-      "RobustInternalModel.log": 16.538,
-      "RobustInternalModelAxiomAudit.log": 4.345,
-      "RobustInternalModelSignatures.log": 2.397
+      "version.log": 0.049,
+      "RobustInternalModel.log": 9.751,
+      "RobustInternalModelAxiomAudit.log": 2.439,
+      "RobustInternalModelSignatures.log": 2.174
     },
-    "wall_seconds": 23.352
+    "wall_seconds": 14.436
   },
   "inherited_receipts": {
     "LinearInternalModel": [
@@ -631,9 +631,9 @@
     "RobustInternalModelAxiomAudit.log": "e4559fbc2b02977be56416a048c2109fabc8727b0e857420b8da389d99441d01",
     "RobustInternalModelSignatures.lean": "f3c2b28d9a333b565d20751a20ee8ce621e42673cf361f92e29d8e6480b2e5fe",
     "RobustInternalModelSignatures.log": "0b3768337b46ee8baff3885483446baefacea332a40b477d9c5fae5634a63d01",
-    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3",
+    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
+    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

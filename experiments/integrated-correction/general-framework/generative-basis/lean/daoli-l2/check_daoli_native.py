@@ -999,6 +999,23 @@ def local_dependencies(lean_bin: str, roots: dict[str, Path]) -> dict[str, Path]
     return dependencies
 
 
+def local_dependency_edges(lean_bin: str, tracked: dict[str, Path]) -> dict[str, list[str]]:
+    """Return direct local import edges for each tracked module via one `lean --deps-json` call."""
+    if not tracked:
+        return {}
+    headers = subprocess.run(
+        [lean_bin, "--deps-json", *tracked.values()], capture_output=True, text=True, check=True
+    )
+    edges: dict[str, list[str]] = {}
+    for (mod, path), header in zip(tracked.items(), json.loads(headers.stdout)["imports"], strict=True):
+        if header["errors"]:
+            raise ValueError(f"{path}: {'; '.join(header['errors'])}")
+        edges[mod] = [
+            entry["module"] for entry in header["result"]["imports"] if entry["module"] in tracked
+        ]
+    return edges
+
+
 def _is_allowed_core_mod(mod: str) -> bool:
     for pref in ALLOWED_ZERO_AXIOM_CORE_IMPORTS:
         if pref.endswith("."):
@@ -1336,6 +1353,8 @@ def run_check(write_receipt: bool) -> int:
     roots = {Path(rel).stem: LEAN_DIR / rel for rel, *_ in FILE_SPECS}
     try:
         dependencies = local_dependencies(lean_bin, roots)
+        tracked_paths = dict(sorted((dependencies | roots).items()))
+        dep_edges = local_dependency_edges(lean_bin, tracked_paths)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"FAILED to resolve local imports: {exc}")
         return 1
@@ -1344,10 +1363,19 @@ def run_check(write_receipt: bool) -> int:
         olean = lake_cwd / ".lake/build/lib/lean" / Path(*mod.split(".")).with_suffix(".olean")
         if not olean.is_file() or olean.stat().st_mtime_ns < src.stat().st_mtime_ns:
             stale.append(f"+{mod}")
+            continue
+        for dep_mod in dep_edges.get(mod, ()):
+            if dep_mod in dependencies:
+                dep_olean = lake_cwd / ".lake/build/lib/lean" / Path(*dep_mod.split(".")).with_suffix(".olean")
+                if not dep_olean.is_file() or olean.stat().st_mtime_ns < dep_olean.stat().st_mtime_ns:
+                    stale.append(f"+{mod}")
+                    break
     if stale:
         print(f"FAILED: missing or stale local .olean files. Run in {lake_cwd}:")
         print("lake build", *stale)
         return 1
+    pre_source_sha256 = {mod: sha256_file(path) for mod, path in tracked_paths.items()}
+    pre_lean_bin_sha = sha256_file(Path(lean_bin))
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
@@ -1392,14 +1420,34 @@ def run_check(write_receipt: bool) -> int:
             print(" -", e)
         return 1
 
+    post_source_sha256 = {mod: sha256_file(path) for mod, path in tracked_paths.items()}
+    post_lean_bin_sha = sha256_file(Path(lean_bin))
+    source_unchanged = (
+        post_source_sha256 == pre_source_sha256
+        and post_lean_bin_sha == pre_lean_bin_sha
+        and all(
+            files_report[rel]["sha256"] == pre_source_sha256[Path(rel).stem]
+            for rel in files_report
+        )
+    )
+    if not source_unchanged:
+        print("FAILED: source or Lean compiler changed during verification")
+        return 1
+
     now_utc = datetime.now(timezone.utc)
-    source_paths = {
-        mod: os.path.relpath(path, LEAN_DIR) for mod, path in sorted((dependencies | roots).items())
-    }
-    source_paths["DaoliL2"] = source_paths["DaoliNativeKernel"]
+    root_paths = {mod: os.path.relpath(path, LEAN_DIR) for mod, path in sorted(roots.items())}
+    source_paths = {**root_paths, "DaoliL2": root_paths["DaoliNativeKernel"]}
     source_sha256 = {
-        mod: files_report[rel]["sha256"] if rel in files_report else sha256_file(LEAN_DIR / rel)
-        for mod, rel in source_paths.items()
+        mod: pre_source_sha256[mod if mod != "DaoliL2" else "DaoliNativeKernel"]
+        for mod in source_paths
+    }
+    transitive_import_artifact_paths = {
+        mod: os.path.relpath(path, LEAN_DIR)
+        for mod, path in sorted(dependencies.items())
+        if mod not in roots
+    }
+    transitive_import_artifact_sha256 = {
+        mod: pre_source_sha256[mod] for mod in transitive_import_artifact_paths
     }
     module_entries: list[dict] = []
     all_decls: list[dict] = []
@@ -1449,8 +1497,11 @@ def run_check(write_receipt: bool) -> int:
             "claims), and whether any physical, neural, or social system satisfies these theorem premises "
             "is an empirical correspondence, not checked."
         ),
+        "source_unchanged_during_check": True,
         "source_paths": source_paths,
         "source_sha256": source_sha256,
+        "transitive_import_artifact_paths": transitive_import_artifact_paths,
+        "transitive_import_artifact_sha256": transitive_import_artifact_sha256,
         "modules": module_entries,
         "total_theorems": sum(v["theorem_count"] for v in files_report.values()),
         "total_abbrevs_pinned": sum(v["abbrevs_pinned"] for v in files_report.values()),
@@ -1461,6 +1512,28 @@ def run_check(write_receipt: bool) -> int:
     if write_receipt:
         RECEIPT_PATH.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote SHA-256 verification receipt: {RECEIPT_PATH}")
+    else:
+        if not RECEIPT_PATH.is_file():
+            print(f"FAILED: missing verification receipt: {RECEIPT_PATH}")
+            return 1
+        try:
+            existing = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"FAILED: unreadable verification receipt {RECEIPT_PATH}: {exc}")
+            return 1
+        parity_checks = (
+            ("status", existing.get("status") == "passed"),
+            ("source_unchanged_during_check", existing.get("source_unchanged_during_check") is True),
+            ("source_paths", existing.get("source_paths") == source_paths),
+            ("source_sha256", existing.get("source_sha256") == source_sha256),
+            ("transitive_import_artifact_paths", existing.get("transitive_import_artifact_paths") == transitive_import_artifact_paths),
+            ("transitive_import_artifact_sha256", existing.get("transitive_import_artifact_sha256") == transitive_import_artifact_sha256),
+            ("files", existing.get("files") == files_report),
+        )
+        mismatched = [field for field, ok in parity_checks if not ok]
+        if mismatched:
+            print(f"FAILED: on-disk receipt {RECEIPT_PATH} does not match current verification ({', '.join(mismatched)})")
+            return 1
     return 0
 
 

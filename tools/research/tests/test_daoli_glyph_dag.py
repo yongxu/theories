@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -377,6 +379,28 @@ class DaoliGlyphDagTests(unittest.TestCase):
             self.assertTrue(any("env_decls_audited mismatch" in e for e in errs_rec), errs_rec)
             self.assertTrue(any("theorems_type_pinned mismatch" in e for e in errs_rec), errs_rec)
             self.assertTrue(any("mirrors_verified mismatch" in e for e in errs_rec), errs_rec)
+
+    def test_daoli_native_receipt_does_not_bind_transitive_dependencies(self):
+        becoming_dir = str(dgd.LEAN_BASE / "becoming")
+        if becoming_dir not in sys.path:
+            sys.path.insert(0, becoming_dir)
+        import check_becoming as cb  # noqa: E402
+
+        daoli_path = dgd.LEAN_BASE / "daoli-l2/daoli-native-verification.json"
+        daoli = json.loads(daoli_path.read_text(encoding="utf-8"))
+        expected_roots = {"DaoliL2", "DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis"}
+        self.assertEqual(set(daoli["source_paths"]), expected_roots)
+        self.assertEqual(set(daoli["source_sha256"]), expected_roots)
+        t_paths = daoli.get("transitive_import_artifact_paths") or {}
+        t_hashes = daoli.get("transitive_import_artifact_sha256") or {}
+        self.assertEqual(set(t_paths), set(t_hashes))
+        self.assertIn("GenerativeCore", t_paths)
+        self.assertIn("Becoming.Kernel.Modal", t_paths)
+
+        for mod, rel in (("GenerativeCore", "GenerativeCore.lean"), ("Becoming.Kernel.Modal", "becoming/Becoming/Kernel/Modal.lean")):
+            mod_path = dgd.LEAN_BASE / rel
+            mod_sha = hashlib.sha256(mod_path.read_bytes()).hexdigest()
+            self.assertEqual(cb.receipts_for(mod, mod_path, mod_sha, [(str(daoli_path), daoli)]), [])
 
 
 if __name__ == "__main__":

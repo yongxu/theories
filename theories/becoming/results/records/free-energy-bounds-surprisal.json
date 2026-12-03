@@ -460,7 +460,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "a4ff000914f64cddddb1dc73788478381fa596c665af64b3239665e9066a9009",
+      "sha256": "6fb4ecaba593024c36918e597e15b9130cb532d3bb5d6b8968e6bc3977bfc914",
       "declarations": []
     }
   ],

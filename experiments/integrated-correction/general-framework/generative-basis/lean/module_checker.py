@@ -75,7 +75,7 @@ STRUCT_AUX_SUFFIXES = STRUCT_DR_SUFFIXES | {
     "ctorIdx", "noConfusionType", "_sizeOf_1", "_sizeOf_inst",
 }
 PARENT_AUX_RE = re.compile(
-    r"^(?:_proof_\d+(?:_\d+)*|_simp_\d+(?:_\d+)*|match_\d+(?:_\d+)*|eq_\d+|eq_def|_f|_aux_\d+)$"
+    r"^(?:_proof_\d+(?:_\d+)*|_simp_\d+(?:_\d+)*|match_\d+(?:_\d+)*|eq_\d+|eq_def|_f|_aux_\d+|_unsafe_rec)$"
 )
 
 
@@ -91,65 +91,12 @@ def compiler_private_re(target: str) -> re.Pattern[str]:
     )
 
 
-CHAR_LIT_RE = re.compile(
-    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
-)
-
-
-def _is_lean_ident_char(ch: str) -> bool:
-    return ch.isalnum() or ch in "_'!?»."
-
-
 def strict_code_only(source: str) -> str:
-    """Strip comments and string literals without assert so -O preserves checks."""
-    out, i, depth, quoted = [], 0, 0, False
-    n = len(source)
-    while i < n:
-        ch, pair = source[i], source[i:i + 2]
-        if depth:
-            if pair == "/-":
-                depth += 1
-                out.append("  ")
-                i += 2
-            elif pair == "-/":
-                depth -= 1
-                out.append("  ")
-                i += 2
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif quoted:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            else:
-                quoted = ch != '"'
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif pair == "/-":
-            depth = 1
-            out.append("  ")
-            i += 2
-        elif pair == "--":
-            end = source.find("\n", i)
-            end = n if end == -1 else end
-            out.append(" " * (end - i))
-            i = end
-        elif (
-            ch == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
-            and (literal := CHAR_LIT_RE.match(source, i))
-        ):
-            out.append(" " * (literal.end() - i))
-            i = literal.end()
-        elif ch == '"':
-            quoted = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    require(not depth and not quoted, "Unclosed source comment/string")
-    return "".join(out)
+    """Strip comments and string literals using `audit_support.code_only` without assert so -O preserves checks."""
+    try:
+        return core.audit_support.code_only(source)
+    except core.audit_support.VerificationError as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def strict_scan_split(source: str, target: str = "Module") -> tuple[list[dict[str, str]], list[dict[str, str]]]:
@@ -209,7 +156,7 @@ def strict_scan(source: str, target: str = "Module") -> list[dict[str, str]]:
 
 def normalized_legacy_scan(src_text: str) -> dict:
     """Consistent comparison against shared scanner (`audit_support.scan`)."""
-    return core.scanned(strict_code_only(src_text).encode())
+    return core.scanned(src_text.encode("utf-8"))
 
 
 PRIVATE_KW_RE = re.compile(r"(?<![\w.'«»])private(?![\w.'«»])")
@@ -221,9 +168,10 @@ def env_audit_targets(
     private_registries: dict[str, list[dict[str, str]]],
     code_by_mod: dict[str, str],
 ) -> list[str]:
+    target = audited[0] if audited else None
     return [
         mod for mod in audited
-        if strict_env_audit or private_registries[mod] or PRIVATE_KW_RE.search(code_by_mod[mod])
+        if mod != target or strict_env_audit or private_registries[mod] or PRIVATE_KW_RE.search(code_by_mod[mod])
     ]
 
 
@@ -338,26 +286,44 @@ def regression_self_test(target: str = "Module") -> None:
     char_src = """def c1 : Char := '"'
 def c2 : Char := '\\''
 def f' : Nat := 0
+def g' : Nat := 1
+def bangChar : Bool := !'"'.isAlpha
+def qChar : Nat := ?'a'
+def «q'"» : Nat := 0
+def interpStr : String := s!"{'"'}"
+def plainBangStr : Nat := myFun! "hello {unclosed"
+theorem sumPrimes : Nat := f' + g'
 theorem ok' : True := trivial
 """
     char_decls, char_private = strict_scan_split(char_src)
-    require([d["name"] for d in char_decls] == ["c1", "c2", "f'", "ok'"] and not char_private, char_decls)
+    require(
+        [d["name"] for d in char_decls]
+        == ["c1", "c2", "f'", "g'", "bangChar", "qChar", "«q'\"»", "interpStr", "plainBangStr", "sumPrimes", "ok'"]
+        and not char_private,
+        char_decls,
+    )
     require(normalized_legacy_scan(char_src)["declarations"] == char_decls, "legacy Char scan mismatch")
     require(strict_code_only(char_src) == core.audit_support.code_only(char_src), "Char lexer mismatch")
 
-    hidden_axiom_src = """def c1 : Char := '"'
+    for hidden_axiom_src in (
+        """def c1 : Char := '"'
 axiom sneakyAx : False
 theorem sneakyThm : False := sneakyAx
 def c2 : Char :=
 '"'
 theorem ok : True := trivial
-"""
-    for scanner, error in ((strict_scan_split, ValueError), (normalized_legacy_scan, core.audit_support.VerificationError)):
-        try:
-            scanner(hidden_axiom_src)
-        except error:
-            continue
-        require(False, f"{scanner.__name__} missed axiom after Char literal")
+""",
+        """def bangChar : Bool := !'"'.isAlpha
+axiom sneakyAfterBang : False
+theorem ok : True := trivial
+""",
+    ):
+        for scanner, error in ((strict_scan_split, ValueError), (normalized_legacy_scan, core.audit_support.VerificationError)):
+            try:
+                scanner(hidden_axiom_src)
+            except error:
+                continue
+            require(False, f"{scanner.__name__} missed axiom after Char literal")
 
     private_src = (
         "namespace Demo\n"
@@ -377,6 +343,15 @@ theorem ok : True := trivial
     for dep_registry in ([{"kind": "theorem", "name": "Dep.priv"}], []):
         require(env_audit_targets(audited, False, {"Module": [], "Dep": dep_registry}, code) == ["Dep"],
                 "Missing environment audit for unreceipted private declaration")
+    require(
+        env_audit_targets(
+            ["Module", "PubDep"],
+            False,
+            {"Module": [], "PubDep": []},
+            {"Module": "theorem ok := trivial", "PubDep": "theorem depOk : True := trivial"},
+        ) == ["PubDep"],
+        "Missing unconditional environment audit for non-private unreceipted dependency",
+    )
 
     # Positive syntax cases: lemma, private theorem/def, class, scoped and local named instances.
     modern_src = (

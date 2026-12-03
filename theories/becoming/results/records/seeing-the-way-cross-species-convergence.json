@@ -190,7 +190,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/seeing-the-way-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "31cc6f110a7c5138e29ad8c268105b7c688bb6237a9546f9b77261be212e4b95"
+      "sha256": "cf3ab610c4165dddc82f4b2fdc07e62d75b08069436f971bfa065f43815bdac0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/test_seeing_the_way_tampers.py",
