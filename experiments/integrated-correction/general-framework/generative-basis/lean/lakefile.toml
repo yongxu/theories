@@ -318,3 +318,8 @@ roots = [
 name = "ProjectionAudit"
 srcDir = "projection-audit"
 roots = ["ProjectionAudit"]
+
+[[lean_lib]]
+name = "FrontierB"
+srcDir = "frontier-b"
+roots = ["FrontierB"]

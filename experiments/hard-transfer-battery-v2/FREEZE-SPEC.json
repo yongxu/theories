@@ -1,0 +1,25 @@
+{
+  "battery_version": "hard-transfer-battery-v2",
+  "created_utc": "2026-12-03T08:32:32Z",
+  "experiment": "b1-hard-transfer-battery-v2",
+  "external_humans_tested": 0,
+  "rule_7_status": "LOCAL_ONLY_AWAITING_REN_AUTHORIZATION",
+  "rubric": {
+    "cases": 4,
+    "items_per_case": 5,
+    "max_points": 20,
+    "arms": [
+      "Arm A (ONE-PAGE.md / DAOLI-SA-CONTEXT.zh.md)",
+      "Arm B (BASELINE-CHECKLIST.md)",
+      "Arm C (unassisted control)"
+    ]
+  },
+  "file_sha256": {
+    "experiments/hard-transfer-battery-v2/PROTOCOL.md": "26336586abe99005346a6e221c3e7fa8390fac0319a1bee0fb34aad0a90a97ce",
+    "experiments/hard-transfer-battery-v2/BATTERY-EN.md": "efe71ef52eb78adb3990d5b80545935890020ccbf8a150504d8d1b169084019e",
+    "experiments/hard-transfer-battery-v2/BATTERY-ZH.md": "f7af811a43e4e250eebcf01083d6f84d750e3f5931427505a6fb7f74664e267c",
+    "experiments/hard-transfer-battery-v2/SCORING-KEY-EN.md": "e0ddf3b3121f9cbe28b0afbe99bd171159d80225a0fddb764ce01fc24d5d9067",
+    "experiments/hard-transfer-battery-v2/SCORING-KEY-ZH.md": "0eae8d525da952d7c3c88629749452d62bc97a467ae0afede8e5a8c46d70a7d4",
+    "experiments/hard-transfer-battery-v2/BASELINE-CHECKLIST.md": "87a924a7de051aa82e7b34424c3527ef430795961a40c7f28c6dd3a09ec39aaf"
+  }
+}
