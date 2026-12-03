@@ -231,8 +231,10 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
 
 
 def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_induct: bool) -> bool:
-    """Strict compiler-helper classification: NEVER grants allowance to any source-authored
-    declaration (`has_decl_range=True`) and NEVER grants allowance solely from missing decl range."""
+    """Strict compiler-helper classification: kernel `ctor`/`recursor` kinds are handled directly;
+    for all other declaration kinds (`theorem`, `def`, `inductive`, etc.), NEVER grants allowance
+    to any source-ranged declaration (`has_decl_range=True`) and NEVER grants allowance solely
+    from missing decl range."""
     if kind in ("ctor", "recursor"):
         return True
     if has_decl_range:
