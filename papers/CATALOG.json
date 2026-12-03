@@ -163,6 +163,38 @@
       "manifest": "papers/cognitive-attractors-and-theory-of-mind/citations.json",
       "verifier": "papers/cognitive-attractors-and-theory-of-mind/verify_citations.py",
       "notes": "EA2 CognitiveAttractors paper (31/31 citations against 38-theorem receipt + pre-registered lab 10/10, independent Codex R5 ACCEPT); integrated locally via HC-TRAIN-8."
+    },
+    {
+      "id": "paper11",
+      "series_number": 11,
+      "title": "Why Complex Numbers, Which Spaces, What Situations, and Where Projections Arise",
+      "language": "en",
+      "row": "CFP2",
+      "status": "on_main",
+      "directory": "papers/complex-spaces-situations-and-projections",
+      "manuscripts": [
+        "papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/complex-spaces-situations-and-projections/citations.json",
+      "verifier": "papers/complex-spaces-situations-and-projections/verify_citations.py",
+      "notes": "CFP2 companion paper; integrated locally via HC-TRAIN-11."
+    },
+    {
+      "id": "paper12",
+      "series_number": 12,
+      "title": "Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes",
+      "language": "en",
+      "row": "CFP3",
+      "status": "on_main",
+      "directory": "papers/inevitable-laws-and-information-loss",
+      "manuscripts": [
+        "papers/inevitable-laws-and-information-loss/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/inevitable-laws-and-information-loss/citations.json",
+      "verifier": "papers/inevitable-laws-and-information-loss/verify_citations.py",
+      "notes": "CFP3 companion paper; integrated locally via HC-TRAIN-11."
     }
   ]
 }

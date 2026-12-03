@@ -1,4 +1,4 @@
-"""Read nested schema-3 source bindings without rewriting frozen Lean receipts."""
+"""Read nested source bindings without rewriting frozen Lean receipts."""
 from pathlib import PurePosixPath
 import re
 
@@ -12,7 +12,10 @@ def normalize_sources(receipt: dict, module: str, own_source: str) -> dict:
     """
     if any(key in receipt for key in ('bridge_module', 'source_paths', 'source_sha256')):
         return receipt
-    if receipt.get('schema_version') != 3:
+    # Unversioned nested receipts use package-relative module paths; schema 3
+    # uses paths relative to the Lean workspace. Never reinterpret a version.
+    package_relative = 'schema_version' not in receipt
+    if not package_relative and receipt.get('schema_version') != 3:
         return receipt
     if not isinstance(module, str) or not module or receipt.get('package') != module:
         raise ValueError('nested receipt package does not match manifest module')
@@ -30,6 +33,12 @@ def normalize_sources(receipt: dict, module: str, own_source: str) -> dict:
             raise ValueError(f'invalid nested source path for {name}')
         if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
             raise ValueError(f'invalid nested source sha256 for {name}')
+        if package_relative:
+            if (name != module and not name.startswith(module + '.')) or path != name.replace('.', '/') + '.lean':
+                raise ValueError(f'package-relative source does not match module {name}')
+            if PurePosixPath(own_source).name != module + '.lean':
+                raise ValueError('package-relative manifest source does not match package')
+            path = str(PurePosixPath(own_source).parent / path)
         if path in paths.values():
             raise ValueError(f'duplicate nested source path: {path}')
         paths[name], hashes[name] = path, digest

@@ -284,6 +284,16 @@ srcDir = "causal-flow-physics"
 roots = ["CausalFlowPhysics"]
 
 [[lean_lib]]
+name = "CausalSpaceProjection"
+srcDir = "causal-space-projection"
+roots = ["CausalSpaceProjection"]
+
+[[lean_lib]]
+name = "InevitableLaws"
+srcDir = "inevitable-laws"
+roots = ["InevitableLaws"]
+
+[[lean_lib]]
 name = "AlgebraicCancellation"
 srcDir = "algebraic-cancellation"
 roots = ["AlgebraicCancellation"]

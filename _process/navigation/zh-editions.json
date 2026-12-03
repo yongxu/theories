@@ -31,11 +31,23 @@
    "chinese": "e52068354eb9630c62b98548a1c2e5d3396403fb2b212ae448db7df425f73a28",
    "english_commit": "ec8f91a9fb"
   },
+  "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
+   "revised": "2026-12-04",
+   "english": "91864133c375d35957c01e9db923610b6bb09286b63b000b74e67f868858958c",
+   "chinese": "0ffdd25ed7c245d4a0be72b5b833cf905fb27b7cdc3a7f0215b4c6ccedfc8a72",
+   "english_commit": "bfbafaf282"
+  },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-04",
    "english": "44739402c3d414e97e6a2de331ba05890828c0ff832aa6a0a19f37d823e02fb8",
    "chinese": "a0e19ee5a736a766bc8fb274b9cead730345045dd41406d700c5862e3b103424",
    "english_commit": "ec8f91a9fb"
+  },
+  "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md": {
+   "revised": "2026-12-04",
+   "english": "f5e693ad245d16d78a126818819d93cbf57d50930c96071a5b26c9fbb34c1566",
+   "chinese": "64c4095bfc2a81c180ec5352ab247526337a9ae3abd9e16adc7fb5f2762dcef3",
+   "english_commit": "c4500922c2"
   },
   "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
    "revised": "2026-12-04",

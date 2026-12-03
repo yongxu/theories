@@ -104,6 +104,34 @@
       "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py"
     },
     {
+      "module": "CausalSpaceProjection",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "causal-space-projection/CausalSpaceProjection.lean",
+      "receipt": "causal-space-projection/causal-space-projection-verification.json",
+      "checker": "causal-space-projection/check_causal_space_projection.py",
+      "tamper_test": "causal-space-projection/test_causal_space_projection_tampers.py"
+    },
+    {
+      "module": "InevitableLaws",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "inevitable-laws/InevitableLaws.lean",
+      "receipt": "inevitable-laws/inevitable-laws-verification.json",
+      "checker": "inevitable-laws/check_inevitable_laws.py",
+      "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py"
+    },
+    {
       "module": "AlgebraicCancellation",
       "region": "root",
       "layer": "bridges-domain",

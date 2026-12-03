@@ -65,6 +65,35 @@ class NestedReceiptTests(unittest.TestCase):
                 receipt['modules'][name]['sha256'] = '0' * 64
                 self.audit(receipt, False)
 
+    def test_unversioned_package_relative_receipt_is_strict_and_unchanged(self):
+        self.entry['source'] = 'example/Example.lean'
+        (self.root / 'example/Example').mkdir(parents=True)
+        receipt = dict(package='Example', status='passed', toolchain='test-toolchain', modules={})
+        for name, path in [('Example', 'Example.lean'), ('Example.Phase', 'Example/Phase.lean')]:
+            raw = f'-- {name}\n'.encode()
+            (self.root / 'example' / path).write_bytes(raw)
+            receipt['modules'][name] = dict(file=path, sha256=hashlib.sha256(raw).hexdigest())
+        (self.root / 'manifest.json').write_text(json.dumps(dict(modules=[self.entry])))
+        before = copy.deepcopy(receipt)
+        normalized = normalize_sources(receipt, 'Example', self.entry['source'])
+        self.assertEqual(normalized['source_paths'],
+                         {'Example': 'example/Example.lean', 'Example.Phase': 'example/Example/Phase.lean'})
+        self.assertEqual(receipt, before)
+        self.audit(receipt, True)
+        for name in receipt['modules']:
+            changed = copy.deepcopy(receipt)
+            changed['modules'][name]['sha256'] = '0' * 64
+            self.audit(changed, False)
+        for path in ('../Example.lean', '/Example.lean', './Example.lean',
+                     'example/Example.lean', 'Example/Phase.lean'):
+            changed = copy.deepcopy(receipt)
+            changed['modules']['Example']['file'] = path
+            self.audit(changed, False)
+        for change in (dict(package='Other'), dict(schema_version=2),
+                       dict(schema_version=None), dict(source_paths=None),
+                       dict(modules={'Other': receipt['modules']['Example']})):
+            self.audit(dict(receipt, **change), False)
+
     def test_invalid_nested_ownership_and_bindings_are_rejected(self):
         changes = [dict(package='Other'), dict(schema_version=2), dict(modules={})]
         for field, value in [('file', '../core.lean'), ('file', '/core.lean'),
