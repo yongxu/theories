@@ -390,6 +390,28 @@ def _is_unescaped_link_start(text: str, pos: int) -> bool:
     return True
 
 
+def _starts_paragraph_interrupt(rest: str, start_col: int) -> bool:
+    col, stripped = _leading_columns(rest, start_col)
+    if col > 3 or not stripped:
+        return False
+    if stripped.startswith('>'):
+        return True
+    if stripped.startswith('<!--') or HTML_BLOCK_TYPE1_OPEN.match(stripped) or stripped.startswith('<?'):
+        return True
+    if re.match(r'^<![A-Za-z]', stripped) or stripped.startswith('<![CDATA[') or HTML_BLOCK_TYPE6_OPEN.match(stripped):
+        return True
+    if re.match(r'^(`{3,})[^`]*$', stripped) or re.match(r'^(~{3,})', stripped):
+        return True
+    if re.match(r'^#{1,6}(?:[ \t]+|$)', stripped):
+        return True
+    if re.fullmatch(r'(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})', stripped):
+        return True
+    # CommonMark list interruption: unordered list with non-empty content, or ordered '1.'/'1)' with content.
+    if re.match(r'^[-+*](?:[ \t]+\S)', stripped) or re.match(r'^1[.)][ \t]+\S', stripped):
+        return True
+    return False
+
+
 def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[tuple[int, int]]]], str]:
     lines = markdown_text.splitlines()
     s0_all_lines: list[str] = []
@@ -406,6 +428,17 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
     para_lines: list[str] = []
     para_can_be_setext = False
 
+    def consume_if_in_comment(line: str) -> bool:
+        nonlocal in_html_comment
+        if not in_html_comment:
+            return False
+        end_pos = line.find('-->')
+        if end_pos != -1:
+            in_html_comment = False
+            if in_s0:
+                s0_all_lines.append(line[end_pos + 3:])
+        return True
+
     def flush_para() -> None:
         nonlocal in_html_comment, para_lines, para_can_be_setext
         if not para_lines:
@@ -421,12 +454,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             s0_prose_blocks.append((vis, spans))
 
     for raw_line in lines:
-        if in_html_comment:
-            end_pos = raw_line.find('-->')
-            if end_pos != -1:
-                in_html_comment = False
-                if in_s0:
-                    s0_all_lines.append(raw_line[end_pos + 3:])
+        if consume_if_in_comment(raw_line):
             continue
 
         # Match active containers up to active leaf block depth or all open containers.
@@ -494,10 +522,37 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             continue
 
         if matched < len(containers):
+            # CommonMark lazy continuation: an open paragraph inside a blockquote/list
+            # continues across lines lacking container markers unless interrupted by a block.
+            if para_lines and not _starts_paragraph_interrupt(rest, cur_col):
+                para_lines.append(rest)
+                continue
             flush_para()
             containers = containers[:matched]
-            if in_html_comment:
+            if consume_if_in_comment(raw_line):
                 continue
+
+        # CommonMark §4.3: eligible Setext heading underlines take precedence over list items
+        # (e.g. a single '-' underline) and thematic breaks.
+        pre_col, pre_stripped = _leading_columns(rest, cur_col)
+        if not containers and para_lines and para_can_be_setext and pre_col <= 3 and re.fullmatch(r'(?:=+|-+)[ \t]*', pre_stripped):
+            raw_title = '\n'.join(para_lines)
+            para_lines = []
+            para_can_be_setext = False
+            vis_title, _, unclosed = _scan_inline(raw_title)
+            if unclosed:
+                in_html_comment = True
+                if consume_if_in_comment(raw_line):
+                    continue
+            level = 1 if pre_stripped.startswith('=') else 2
+            title = ' '.join(vis_title.split())
+            if level == 2 and title.startswith('0.'):
+                found_s0 += 1
+                in_s0 = True
+                s0_all_lines.append(title)
+            elif in_s0 and level <= 2:
+                in_s0 = False
+            continue
 
         # Open any new containers (blockquotes / list items) on this line.
         while True:
@@ -512,10 +567,14 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             ok_list, req_indent, after_list, next_col = _consume_one_list(rest, cur_col)
             if ok_list:
                 # In CommonMark, a list item can open on a fresh line or interrupt a paragraph
-                # (for unordered lists or ordered lists starting at 1 with content).
-                if not para_lines or not re.match(r'^\s*\d', rest) or (
-                    re.match(r'^\s*1[.)][ \t]+\S', rest) is not None
-                ):
+                # (for unordered lists with content, or ordered '1.'/'1)' with content).
+                _, list_stripped = _leading_columns(rest, cur_col)
+                can_interrupt = (
+                    not para_lines
+                    or re.match(r'^[-+*][ \t]+\S', list_stripped) is not None
+                    or re.match(r'^1[.)][ \t]+\S', list_stripped) is not None
+                )
+                if can_interrupt:
                     flush_para()
                     if in_html_comment:
                         break
@@ -524,7 +583,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
                     continue
             break
 
-        if in_html_comment:
+        if consume_if_in_comment(raw_line):
             continue
 
         if not rest.strip():
@@ -542,7 +601,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             # CommonMark §4.6 HTML blocks (Types 1–7): Markdown links are not parsed inside them.
             if stripped.startswith('<!--'):
                 flush_para()
-                if in_html_comment:
+                if consume_if_in_comment(raw_line):
                     continue
                 end_pos = stripped.find('-->')
                 if end_pos == -1:
@@ -565,7 +624,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
                 new_html_type = 7
             if new_html_type:
                 flush_para()
-                if in_html_comment:
+                if consume_if_in_comment(raw_line):
                     continue
                 if in_s0:
                     s0_all_lines.append(rest)
@@ -584,35 +643,17 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             m_fence = m_bt or m_tl
             if m_fence:
                 flush_para()
-                if in_html_comment:
+                if consume_if_in_comment(raw_line):
                     continue
                 fence_char, fence_len, fence_depth = m_fence.group(1)[0], len(m_fence.group(1)), len(containers)
                 if in_s0:
                     s0_all_lines.append(rest)
                 continue
 
-            if not containers and para_lines and para_can_be_setext and re.fullmatch(r'(?:=+|-+)[ \t]*', stripped):
-                raw_title = '\n'.join(para_lines)
-                para_lines = []
-                para_can_be_setext = False
-                vis_title, _, unclosed = _scan_inline(raw_title)
-                if unclosed:
-                    in_html_comment = True
-                    continue
-                level = 1 if stripped.startswith('=') else 2
-                title = ' '.join(vis_title.split())
-                if level == 2 and title.startswith('0.'):
-                    found_s0 += 1
-                    in_s0 = True
-                    s0_all_lines.append(title)
-                elif in_s0 and level <= 2:
-                    in_s0 = False
-                continue
-
             m_atx = re.match(r'^(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', stripped)
             if m_atx:
                 flush_para()
-                if in_html_comment:
+                if consume_if_in_comment(raw_line):
                     continue
                 vis_head, _, unclosed = _scan_inline(stripped)
                 if unclosed:
@@ -635,7 +676,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
 
             if re.fullmatch(r'(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})', stripped):
                 flush_para()
-                if in_html_comment:
+                if consume_if_in_comment(raw_line):
                     continue
                 if in_s0:
                     s0_all_lines.append(rest)

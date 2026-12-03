@@ -128,12 +128,16 @@ class CitationTests(unittest.TestCase):
         self.assertIn(stmt, raw)
         relocated = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'## 1. \n\n{stmt}\n\n', 1)
         relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
+        relocated_single_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n-\n\n{stmt}\n\n## 1. ', 1)
+        relocated_multi_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n---\n\n{stmt}\n\n## 1. ', 1)
         html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
         indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
         space_tab_code_block = raw.replace(stmt, f'\n\n \t{stmt}\n\n', 1)
         bq_fenced_code_block = raw.replace(stmt, f'\n\n> ```\n> {stmt}\n> ```\n\n', 1)
         bq_nested_fence_marker = raw.replace(stmt, f'\n\n> ~~~\n> > ~~~\n> {stmt}\n> ~~~\n\n', 1)
         list_fence_code_block = raw.replace(stmt, f'\n\n- ~~~\n  {stmt}\n  ~~~\n\n', 1)
+        bq_lazy_code_span = raw.replace(stmt, f'\n\n> ``前缀\n{stmt}\n后缀``\n\n', 1)
+        list_lazy_code_span = raw.replace(stmt, f'\n\n- ``前缀\n{stmt}\n后缀``\n\n', 1)
         multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
         escaped_link_bracket = raw.replace(stmt, '\\' + stmt, 1)
         comment_spliced_link = raw.replace(
@@ -155,12 +159,16 @@ class CitationTests(unittest.TestCase):
             ('substituted', raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1), 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_to_s1', relocated, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_to_indented_s1', relocated_indented, 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_after_single_hyphen_setext', relocated_single_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_after_multi_hyphen_setext', relocated_multi_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
             ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
             ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('space_tab_code_block_in_s0', space_tab_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_fenced_code_in_s0', bq_fenced_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_nested_fence_marker_in_s0', bq_nested_fence_marker, 'Paper §0 receipt SHA-256 mismatch'),
             ('list_marker_fenced_code_in_s0', list_fence_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('blockquote_lazy_multiline_code_span_in_s0', bq_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
+            ('list_lazy_multiline_code_span_in_s0', list_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_code_span_in_s0', multiline_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('escaped_link_bracket_in_s0', escaped_link_bracket, 'Paper §0 receipt SHA-256 mismatch'),
             ('comment_spliced_link_in_s0', comment_spliced_link, 'Paper §0 receipt SHA-256 mismatch'),
@@ -190,11 +198,18 @@ class CitationTests(unittest.TestCase):
             ('list_nested_indented_literal_comment_opener', '\n\n        <!-- literal\n'),
             ('inline_literal_comment_opener', '\n示例 `<!--` 文本。\n'),
             ('multiline_inline_literal_comment_opener', '\n示例 `前\n文字 <!--\n后` 文本。\n'),
+            ('comment_closed_on_heading_line', '\n\ntext <!-- note\n# -->\n'),
+            ('ordinary_list_in_s0', ''),
         ):
             with self.subTest(case=label):
+                content = (
+                    raw.replace('## 1. ', '- 普通列表项\n\n## 1. ', 1)
+                    if label == 'ordinary_list_in_s0'
+                    else raw + suffix
+                )
                 with tempfile.TemporaryDirectory() as td:
                     path = Path(td) / 'paper.md'
-                    path.write_text(raw + suffix)
+                    path.write_text(content)
                     with patch.object(vc, 'PAPER_PATH', path):
                         self.assertEqual(vc.verify()['status'], 'passed')
 
