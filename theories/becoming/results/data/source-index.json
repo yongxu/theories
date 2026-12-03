@@ -12350,6 +12350,30 @@
         "theories/becoming/history/THE-STEP-OF-INVARIANCE.md"
       ]
     },
+    "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md": {
+      "title": "Complexity Boundary & Four-Wall Rejection Filter Charter",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "_process/DIRECTION.md",
+        "_process/RESTRUCTURING-PLAN.md",
+        "experiments/guarded-alignment-runtime/guarded_alignment/projection_audit.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md"
+      ]
+    },
     "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md": {
       "title": "Locally aligned agents and collectively destructive attractors",
       "local_links": [

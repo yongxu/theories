@@ -12,6 +12,1010 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
+<a id="module-43075ae4b968"></a>
+
+<details>
+<summary>FiniteWitnessSoundness.lean — 116 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean) · No direct documentation link found
+
+`daoli-wasm/proofs/FiniteWitnessSoundness.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FiniteWitness.observations_length](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L117) | 117 |
+| [FiniteWitness.both_true](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L120) | 120 |
+| [FiniteWitness.replay_refutes](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L131) | 131 |
+| [FiniteWitness.Wire.readKind_id](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L275) | 275 |
+| [FiniteWitness.Decoder.consume_append](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L340) | 340 |
+| [FiniteWitness.Decoder.bit_append](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L356) | 356 |
+| [FiniteWitness.Decoder.append_assoc](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L366) | 366 |
+| [FiniteWitness.Decoder.args_append](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L371) | 371 |
+| [FiniteWitness.Decoder.profile_append](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L394) | 394 |
+| [FiniteWitness.Decoder.check_frame](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L424) | 424 |
+| [FiniteWitness.Decoder.wrong_frame](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L445) | 445 |
+| [FiniteWitness.append_width](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L467) | 467 |
+| [FiniteWitness.digest_width](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L473) | 473 |
+| [FiniteWitness.profile_width](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L475) | 475 |
+| [FiniteWitness.arg_width](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L480) | 480 |
+| [FiniteWitness.frame_fits](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L488) | 488 |
+| [FiniteWitness.emit_success](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L494) | 494 |
+| [FiniteWitness.target_b_replay_and_kernel_soundness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L500) | 500 |
+| [FiniteWitness.«有限见证必过核»](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L510) | 510 |
+| [FiniteWitness.wrong_goal_cert_rejected](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L513) | 513 |
+| [FiniteWitness.witness_checks](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L564) | 564 |
+| [FiniteWitness.modal_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L568) | 568 |
+| [FiniteWitness.enriched_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L569) | 569 |
+| [FiniteWitness.gfp_scc_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L570) | 570 |
+| [FiniteWitness.competing_clocks_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L571) | 571 |
+| [FiniteWitness.coupled_pair_scale_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L572) | 572 |
+| [FiniteWitness.param_indep_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L573) | 573 |
+| [FiniteWitness.anti_ranking_witness](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L574) | 574 |
+
+Definitions and types:
+
+- `inductive` [FiniteWitness.TemplateKind](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L13) (L13)
+- `structure` [FiniteWitness.ClaimCore](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L17) (L17)
+- `structure` [FiniteWitness.FinModel](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L22) (L22)
+- `def` [FiniteWitness.NonDegenerate](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L50) (L50)
+- `def` [FiniteWitness.IndicesInBounds](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L54) (L54)
+- `inductive` [FiniteWitness.Test](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L63) (L63)
+- `def` [FiniteWitness.atOr](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L69) (L69)
+- `def` [FiniteWitness.Test.eval](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L74) (L74)
+- `def` [FiniteWitness.within](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L82) (L82)
+- `def` [FiniteWitness.violation](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L87) (L87)
+- `def` [FiniteWitness.observations](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L102) (L102)
+- `def` [FiniteWitness.arity](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L113) (L113)
+- `def` [FiniteWitness.b1_replay](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L124) (L124)
+- `def` [FiniteWitness.ClosedClaim](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L128) (L128)
+- `abbrev` [FiniteWitness.Byte](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L137) (L137)
+- `abbrev` [FiniteWitness.Bytes](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L138) (L138)
+- `def` [FiniteWitness.roundConstants](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L142) (L142)
+- `def` [FiniteWitness.beBytes](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L152) (L152)
+- `def` [FiniteWitness.bitwise](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L158) (L158)
+- `def` [FiniteWitness.nibbleTable](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L163) (L163)
+- `def` [FiniteWitness.xorTable](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L165) (L165)
+- `def` [FiniteWitness.andTable](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L166) (L166)
+- `def` [FiniteWitness.wordwise](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L167) (L167)
+- `def` [FiniteWitness.xor32](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L171) (L171)
+- `def` [FiniteWitness.and32](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L172) (L172)
+- `def` [FiniteWitness.word](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L173) (L173)
+- `def` [FiniteWitness.rot](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L174) (L174)
+- `def` [FiniteWitness.mix](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L175) (L175)
+- `def` [FiniteWitness.atWord](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L176) (L176)
+- `def` [FiniteWitness.schedule](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L178) (L178)
+- `def` [FiniteWitness.round](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L188) (L188)
+- `def` [FiniteWitness.hashBlocks](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L198) (L198)
+- `def` [FiniteWitness.sha256](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L205) (L205)
+- `def` [FiniteWitness.Wire.le32](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L212) (L212)
+- `def` [FiniteWitness.Wire.name](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L213) (L213)
+- `def` [FiniteWitness.Wire.magic](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L214) (L214)
+- `def` [FiniteWitness.Wire.effect](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L215) (L215)
+- `def` [FiniteWitness.Wire.prop](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L216) (L216)
+- `def` [FiniteWitness.Wire.var](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L217) (L217)
+- `def` [FiniteWitness.Wire.constTerm](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L218) (L218)
+- `def` [FiniteWitness.Wire.app](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L219) (L219)
+- `def` [FiniteWitness.Wire.binder](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L220) (L220)
+- `def` [FiniteWitness.Wire.pi](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L221) (L221)
+- `def` [FiniteWitness.Wire.lam](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L222) (L222)
+- `def` [FiniteWitness.Wire.bitTy](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L223) (L223)
+- `def` [FiniteWitness.Wire.bitVal](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L224) (L224)
+- `def` [FiniteWitness.Wire.falseTy](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L225) (L225)
+- `def` [FiniteWitness.Wire.trueTy](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L226) (L226)
+- `def` [FiniteWitness.Wire.trueProof](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L227) (L227)
+- `def` [FiniteWitness.Wire.carrier](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L229) (L229)
+- `def` [FiniteWitness.Wire.bitCases](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L235) (L235)
+- `def` [FiniteWitness.Wire.compile](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L239) (L239)
+- `def` [FiniteWitness.Wire.quantify](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L245) (L245)
+- `def` [FiniteWitness.Wire.matchesRow](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L251) (L251)
+- `def` [FiniteWitness.Wire.closed](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L258) (L258)
+- `def` [FiniteWitness.Wire.rootType](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L264) (L264)
+- `def` [FiniteWitness.Wire.rootId](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L265) (L265)
+- `def` [FiniteWitness.Wire.readKind](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L269) (L269)
+- `def` [FiniteWitness.Wire.profile](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L279) (L279)
+- `def` [FiniteWitness.Wire.beforeProfile](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L283) (L283)
+- `def` [FiniteWitness.Wire.afterProfile](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L288) (L288)
+- `def` [FiniteWitness.Wire.proofHead](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L291) (L291)
+- `def` [FiniteWitness.Wire.args](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L294) (L294)
+- `def` [FiniteWitness.Wire.unsigned](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L298) (L298)
+- `def` [FiniteWitness.Wire.frame](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L301) (L301)
+- `def` [FiniteWitness.Wire.goalFrame](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L305) (L305)
+- `inductive` [FiniteWitness.Reject](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L310) (L310)
+- `abbrev` [FiniteWitness.Result](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L313) (L313)
+- `inductive` [FiniteWitness.Effect](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L314) (L314)
+- `abbrev` [FiniteWitness.cleanS1](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L315) (L315)
+- `structure` [FiniteWitness.Goal](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L318) (L318)
+- `def` [FiniteWitness.negated_closed_goal](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L322) (L322)
+- `def` [FiniteWitness.emit_dcert_bytes](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L324) (L324)
+- `def` [FiniteWitness.Decoder.consume](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L335) (L335)
+- `def` [FiniteWitness.Decoder.bit](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L347) (L347)
+- `def` [FiniteWitness.Decoder.args](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L359) (L359)
+- `def` [FiniteWitness.Decoder.profile](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L386) (L386)
+- `def` [FiniteWitness.Decoder.payload](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L404) (L404)
+- `def` [FiniteWitness.Decoder.check](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L412) (L412)
+- `def` [FiniteWitness.kernel_check_bytes](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L457) (L457)
+- `def` [FiniteWitness.budget_for](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L462) (L462)
+- `def` [FiniteWitness.exampleModel](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L527) (L527)
+- `def` [FiniteWitness.witnessModel](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L555) (L555)
+- `def` [FiniteWitness.sampleClaim](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L559) (L559)
+- `def` [FiniteWitness.Positive](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L561) (L561)
+- `def` [FiniteWitness.sampleBundle](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L576) (L576)
+- `def` [FiniteWitness.sampleBundles](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L582) (L582)
+- `def` [FiniteWitness.sameTemplateBundles](../../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean#L586) (L586)
+
+</details>
+
+<a id="module-9c50073f1a9c"></a>
+
+<details>
+<summary>TaintPreservation.lean — 53 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/proofs/TaintPreservation.lean) · No direct documentation link found
+
+`daoli-wasm/proofs/TaintPreservation.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TaintPreservation.le_self](../../../../daoli-wasm/proofs/TaintPreservation.lean#L30) | 30 |
+| [TaintPreservation.eff_annotate](../../../../daoli-wasm/proofs/TaintPreservation.lean#L171) | 171 |
+| [TaintPreservation.eff_let](../../../../daoli-wasm/proofs/TaintPreservation.lean#L222) | 222 |
+| [TaintPreservation.eff_app](../../../../daoli-wasm/proofs/TaintPreservation.lean#L229) | 229 |
+| [TaintPreservation.effects_agree](../../../../daoli-wasm/proofs/TaintPreservation.lean#L234) | 234 |
+| [TaintPreservation.taint_preserved_across_erasure_and_lowering](../../../../daoli-wasm/proofs/TaintPreservation.lean#L251) | 251 |
+| [TaintPreservation.«污点降维不失»](../../../../daoli-wasm/proofs/TaintPreservation.lean#L261) | 261 |
+| [TaintPreservation.clean_s1_preserved_across_lowering](../../../../daoli-wasm/proofs/TaintPreservation.lean#L265) | 265 |
+| [TaintPreservation.missing_offer](../../../../daoli-wasm/proofs/TaintPreservation.lean#L287) | 287 |
+| [TaintPreservation.refute_mutant_closure_capture_drop](../../../../daoli-wasm/proofs/TaintPreservation.lean#L290) | 290 |
+| [TaintPreservation.refute_mutant_dead_let_drop](../../../../daoli-wasm/proofs/TaintPreservation.lean#L293) | 293 |
+| [TaintPreservation.refute_mutant_erased_prop_arg_drop](../../../../daoli-wasm/proofs/TaintPreservation.lean#L296) | 296 |
+
+Definitions and types:
+
+- `inductive` [TaintPreservation.Stratum](../../../../daoli-wasm/proofs/TaintPreservation.lean#L8) (L8)
+- `structure` [TaintPreservation.TaintEffect](../../../../daoli-wasm/proofs/TaintPreservation.lean#L14) (L14)
+- `def` [TaintPreservation.cleanS1](../../../../daoli-wasm/proofs/TaintPreservation.lean#L19) (L19)
+- `def` [TaintPreservation.rank](../../../../daoli-wasm/proofs/TaintPreservation.lean#L21) (L21)
+- `def` [TaintPreservation.le_taint](../../../../daoli-wasm/proofs/TaintPreservation.lean#L24) (L24)
+- `def` [TaintPreservation.unionIds](../../../../daoli-wasm/proofs/TaintPreservation.lean#L35) (L35)
+- `def` [TaintPreservation.join](../../../../daoli-wasm/proofs/TaintPreservation.lean#L40) (L40)
+- `inductive` [TaintPreservation.Ty](../../../../daoli-wasm/proofs/TaintPreservation.lean#L46) (L46)
+- `def` [TaintPreservation.sameTy](../../../../daoli-wasm/proofs/TaintPreservation.lean#L49) (L49)
+- `structure` [TaintPreservation.Binder](../../../../daoli-wasm/proofs/TaintPreservation.lean#L59) (L59)
+- `abbrev` [TaintPreservation.Scope](../../../../daoli-wasm/proofs/TaintPreservation.lean#L63) (L63)
+- `def` [TaintPreservation.lookup](../../../../daoli-wasm/proofs/TaintPreservation.lean#L65) (L65)
+- `def` [TaintPreservation.varEff](../../../../daoli-wasm/proofs/TaintPreservation.lean#L69) (L69)
+- `def` [TaintPreservation.admitted](../../../../daoli-wasm/proofs/TaintPreservation.lean#L74) (L74)
+- `def` [TaintPreservation.captureEff](../../../../daoli-wasm/proofs/TaintPreservation.lean#L77) (L77)
+- `def` [TaintPreservation.slots](../../../../daoli-wasm/proofs/TaintPreservation.lean#L83) (L83)
+- `inductive` [TaintPreservation.Expr](../../../../daoli-wasm/proofs/TaintPreservation.lean#L90) (L90)
+- `def` [TaintPreservation.localBinder](../../../../daoli-wasm/proofs/TaintPreservation.lean#L98) (L98)
+- `def` [TaintPreservation.expr_eff](../../../../daoli-wasm/proofs/TaintPreservation.lean#L103) (L103)
+- `def` [TaintPreservation.checkedVar](../../../../daoli-wasm/proofs/TaintPreservation.lean#L114) (L114)
+- `def` [TaintPreservation.infer](../../../../daoli-wasm/proofs/TaintPreservation.lean#L119) (L119)
+- `def` [TaintPreservation.WellTypedLowerable](../../../../daoli-wasm/proofs/TaintPreservation.lean#L142) (L142)
+- `inductive` [TaintPreservation.Atom](../../../../daoli-wasm/proofs/TaintPreservation.lean#L144) (L144)
+- `inductive` [TaintPreservation.AnfExpr](../../../../daoli-wasm/proofs/TaintPreservation.lean#L152) (L152)
+- `def` [TaintPreservation.anf_eff](../../../../daoli-wasm/proofs/TaintPreservation.lean#L159) (L159)
+- `def` [TaintPreservation.annotate](../../../../daoli-wasm/proofs/TaintPreservation.lean#L163) (L163)
+- `inductive` [TaintPreservation.Lowering](../../../../daoli-wasm/proofs/TaintPreservation.lean#L174) (L174)
+- `def` [TaintPreservation.lowerLet](../../../../daoli-wasm/proofs/TaintPreservation.lean#L178) (L178)
+- `def` [TaintPreservation.lowerApp](../../../../daoli-wasm/proofs/TaintPreservation.lean#L186) (L186)
+- `def` [TaintPreservation.lowerTree](../../../../daoli-wasm/proofs/TaintPreservation.lean#L193) (L193)
+- `inductive` [TaintPreservation.Error](../../../../daoli-wasm/proofs/TaintPreservation.lean#L212) (L212)
+- `def` [TaintPreservation.lowerWith](../../../../daoli-wasm/proofs/TaintPreservation.lean#L215) (L215)
+- `def` [TaintPreservation.lower_all](../../../../daoli-wasm/proofs/TaintPreservation.lean#L220) (L220)
+- `def` [TaintPreservation.V](../../../../daoli-wasm/proofs/TaintPreservation.lean#L275) (L275)
+- `def` [TaintPreservation.natParam](../../../../daoli-wasm/proofs/TaintPreservation.lean#L276) (L276)
+- `def` [TaintPreservation.proofParam](../../../../daoli-wasm/proofs/TaintPreservation.lean#L277) (L277)
+- `def` [TaintPreservation.captureScope](../../../../daoli-wasm/proofs/TaintPreservation.lean#L278) (L278)
+- `def` [TaintPreservation.captureExpr](../../../../daoli-wasm/proofs/TaintPreservation.lean#L279) (L279)
+- `def` [TaintPreservation.deadExpr](../../../../daoli-wasm/proofs/TaintPreservation.lean#L280) (L280)
+- `def` [TaintPreservation.argumentExpr](../../../../daoli-wasm/proofs/TaintPreservation.lean#L281) (L281)
+- `def` [TaintPreservation.DropsOffer](../../../../daoli-wasm/proofs/TaintPreservation.lean#L283) (L283)
+
+</details>
+
+<a id="module-2bcc606cc2a8"></a>
+
+<details>
+<summary>TriSurfaceRoundtrip.lean — 99 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean) · No direct documentation link found
+
+`daoli-wasm/proofs/TriSurfaceRoundtrip.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TriSurfaceRoundtrip.eat_prefix](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L222) | 222 |
+| [TriSurfaceRoundtrip.readQuant_prefix](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L263) | 263 |
+| [TriSurfaceRoundtrip.append_assoc](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L278) | 278 |
+| [TriSurfaceRoundtrip.positive_head](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L283) | 283 |
+| [TriSurfaceRoundtrip.both_true](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L335) | 335 |
+| [TriSurfaceRoundtrip.highL](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L338) | 338 |
+| [TriSurfaceRoundtrip.highR](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L343) | 343 |
+| [TriSurfaceRoundtrip.high_le](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L348) | 348 |
+| [TriSurfaceRoundtrip.low_ge](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L352) | 352 |
+| [TriSurfaceRoundtrip.tail_bytes](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L356) | 356 |
+| [TriSurfaceRoundtrip.prefix_bytes](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L361) | 361 |
+| [TriSurfaceRoundtrip.write_grows](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L366) | 366 |
+| [TriSurfaceRoundtrip.depth_bytes](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L389) | 389 |
+| [TriSurfaceRoundtrip.no_bare_quant](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L424) | 424 |
+| [TriSurfaceRoundtrip.no_bare_zero](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L434) | 434 |
+| [TriSurfaceRoundtrip.next_operand](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L444) | 444 |
+| [TriSurfaceRoundtrip.read_write](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L448) | 448 |
+| [TriSurfaceRoundtrip.tri_surface_roundtrip_total](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L541) | 541 |
+| [TriSurfaceRoundtrip.«三表往返同构»](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L559) | 559 |
+| [TriSurfaceRoundtrip.fuel_boundary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L567) | 567 |
+| [TriSurfaceRoundtrip.pr1_necessary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L606) | 606 |
+| [TriSurfaceRoundtrip.pr2_necessary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L615) | 615 |
+| [TriSurfaceRoundtrip.pr3_necessary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L623) | 623 |
+| [TriSurfaceRoundtrip.pr4_necessary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L632) | 632 |
+| [TriSurfaceRoundtrip.pr5_necessary](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L640) | 640 |
+
+Definitions and types:
+
+- `inductive` [TriSurfaceRoundtrip.Surface](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L9) (L9)
+- `inductive` [TriSurfaceRoundtrip.EntryMode](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L10) (L10)
+- `inductive` [TriSurfaceRoundtrip.Ty](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L11) (L11)
+- `inductive` [TriSurfaceRoundtrip.Name](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L12) (L12)
+- `inductive` [TriSurfaceRoundtrip.Voice](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L13) (L13)
+- `inductive` [TriSurfaceRoundtrip.Role](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L14) (L14)
+- `inductive` [TriSurfaceRoundtrip.Scale](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L15) (L15)
+- `inductive` [TriSurfaceRoundtrip.NonzeroDigit](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L19) (L19)
+- `inductive` [TriSurfaceRoundtrip.PositiveLabel](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L20) (L20)
+- `def` [TriSurfaceRoundtrip.successorDigit](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L24) (L24)
+- `def` [TriSurfaceRoundtrip.successor](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L30) (L30)
+- `def` [TriSurfaceRoundtrip.digit](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L36) (L36)
+- `def` [TriSurfaceRoundtrip.digits](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L41) (L41)
+- `structure` [TriSurfaceRoundtrip.Scope](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L48) (L48)
+- `def` [TriSurfaceRoundtrip.voices](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L58) (L58)
+- `inductive` [TriSurfaceRoundtrip.Expr](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L62) (L62)
+- `def` [TriSurfaceRoundtrip.advance](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L71) (L71)
+- `def` [TriSurfaceRoundtrip.nested](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L77) (L77)
+- `def` [TriSurfaceRoundtrip.afterExpr](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L80) (L80)
+- `inductive` [TriSurfaceRoundtrip.Error](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L83) (L83)
+- `abbrev` [TriSurfaceRoundtrip.Result](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L85) (L85)
+- `abbrev` [TriSurfaceRoundtrip.Text](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L87) (L87)
+- `def` [TriSurfaceRoundtrip.bytes](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L89) (L89)
+- `def` [TriSurfaceRoundtrip.fuel_bound](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L93) (L93)
+- `def` [TriSurfaceRoundtrip.MAX_SOURCE_BYTES](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L94) (L94)
+- `def` [TriSurfaceRoundtrip.MAX_TOKENS](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L95) (L95)
+- `def` [TriSurfaceRoundtrip.MAX_NESTING](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L96) (L96)
+- `def` [TriSurfaceRoundtrip.negStart](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L98) (L98)
+- `def` [TriSurfaceRoundtrip.quant](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L100) (L100)
+- `def` [TriSurfaceRoundtrip.quantDelim](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L102) (L102)
+- `def` [TriSurfaceRoundtrip.iffOp](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L104) (L104)
+- `def` [TriSurfaceRoundtrip.spelling](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L106) (L106)
+- `def` [TriSurfaceRoundtrip.voiceText](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L109) (L109)
+- `def` [TriSurfaceRoundtrip.callText](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L114) (L114)
+- `def` [TriSurfaceRoundtrip.cmpTail](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L119) (L119)
+- `def` [TriSurfaceRoundtrip.cmpText](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L130) (L130)
+- `def` [TriSurfaceRoundtrip.write](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L136) (L136)
+- `def` [TriSurfaceRoundtrip.higher](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L150) (L150)
+- `def` [TriSurfaceRoundtrip.lower](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L151) (L151)
+- `def` [TriSurfaceRoundtrip.depth](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L153) (L153)
+- `def` [TriSurfaceRoundtrip.tokens](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L160) (L160)
+- `def` [TriSurfaceRoundtrip.inScope](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L169) (L169)
+- `def` [TriSurfaceRoundtrip.normal](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L176) (L176)
+- `def` [TriSurfaceRoundtrip.typeFits](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L182) (L182)
+- `def` [TriSurfaceRoundtrip.PR1](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L186) (L186)
+- `def` [TriSurfaceRoundtrip.PR2](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L187) (L187)
+- `def` [TriSurfaceRoundtrip.PR3](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L188) (L188)
+- `def` [TriSurfaceRoundtrip.PR4](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L189) (L189)
+- `def` [TriSurfaceRoundtrip.PR5](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L190) (L190)
+- `structure` [TriSurfaceRoundtrip.Form](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L192) (L192)
+- `structure` [TriSurfaceRoundtrip.CanonicalRepresentable](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L199) (L199)
+- `def` [TriSurfaceRoundtrip.print_S](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L208) (L208)
+- `def` [TriSurfaceRoundtrip.eat](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L217) (L217)
+- `def` [TriSurfaceRoundtrip.literal](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L230) (L230)
+- `abbrev` [TriSurfaceRoundtrip.Step](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L234) (L234)
+- `def` [TriSurfaceRoundtrip.finishNeg](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L236) (L236)
+- `def` [TriSurfaceRoundtrip.finishAll](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L241) (L241)
+- `def` [TriSurfaceRoundtrip.finishRight](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L246) (L246)
+- `def` [TriSurfaceRoundtrip.finishLeft](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L251) (L251)
+- `def` [TriSurfaceRoundtrip.zeroStart](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L256) (L256)
+- `def` [TriSurfaceRoundtrip.readQuant](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L258) (L258)
+- `def` [TriSurfaceRoundtrip.variableAt](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L270) (L270)
+- `def` [TriSurfaceRoundtrip.descend](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L290) (L290)
+- `def` [TriSurfaceRoundtrip.parse_S](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L322) (L322)
+- `def` [TriSurfaceRoundtrip.standardScope](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L564) (L564)
+- `def` [TriSurfaceRoundtrip.e0](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L565) (L565)
+- `inductive` [TriSurfaceRoundtrip.Condition](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L579) (L579)
+- `def` [TriSurfaceRoundtrip.holds](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L581) (L581)
+- `structure` [TriSurfaceRoundtrip.Failure](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L590) (L590)
+- `def` [TriSurfaceRoundtrip.staleBinder](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L600) (L600)
+- `def` [TriSurfaceRoundtrip.ambiguousVoice](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L601) (L601)
+- `def` [TriSurfaceRoundtrip.duplicateRole](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L602) (L602)
+- `def` [TriSurfaceRoundtrip.bareIff](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L603) (L603)
+- `def` [TriSurfaceRoundtrip.bareScale](../../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean#L604) (L604)
+
+</details>
+
+<a id="module-44bb49e64f63"></a>
+
+<details>
+<summary>Finite.lean — 65 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/Finite.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/Finite.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FW.sameBit_self](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L71) | 71 |
+| [FW.bandSelf](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L78) | 78 |
+| [FW.compareSelf](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L81) | 81 |
+| [FW.sameDigit_self](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L159) | 159 |
+| [FW.sameByte_self](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L164) | 164 |
+| [FW.consume_prepend](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L201) | 201 |
+| [FW.render_width](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L228) | 228 |
+| [FW.enough_self](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L236) | 236 |
+| [FW.consume_render](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L239) | 239 |
+| [FW.partsWidth](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L254) | 254 |
+| [FW.partsChecked](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L258) | 258 |
+| [FW.firstOfBoth](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L262) | 262 |
+| [FW.require3](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L265) | 265 |
+| [FW.emitOK](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L285) | 285 |
+| [FW.acceptOK](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L289) | 289 |
+
+Definitions and types:
+
+- `inductive` [FW.Kind](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L13) (L13)
+- `inductive` [FW.ClaimCore](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L23) (L23)
+- `def` [FW.kind](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L33) (L33)
+- `def` [FW.profile](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L43) (L43)
+- `def` [FW.band](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L53) (L53)
+- `def` [FW.bor](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L54) (L54)
+- `def` [FW.neg](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L55) (L55)
+- `def` [FW.within](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L56) (L56)
+- `def` [FW.violation](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L59) (L59)
+- `def` [FW.sameBit](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L70) (L70)
+- `def` [FW.compareList](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L73) (L73)
+- `inductive` [FW.FinModel](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L87) (L87)
+- `def` [FW.natLt](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L90) (L90)
+- `def` [FW.diff](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L94) (L94)
+- `def` [FW.regular](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L96) (L96)
+- `def` [FW.bounded](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L101) (L101)
+- `def` [FW.NonDegenerate](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L106) (L106)
+- `def` [FW.IndicesInBounds](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L107) (L107)
+- `def` [FW.observed](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L109) (L109)
+- `def` [FW.b1_replay](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L111) (L111)
+- `inductive` [FW.Digit](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L115) (L115)
+- `def` [FW.digitBits](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L134) (L134)
+- `inductive` [FW.Byte](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L154) (L154)
+- `abbrev` [FW.Bytes](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L156) (L156)
+- `def` [FW.sameDigit](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L158) (L158)
+- `def` [FW.sameByte](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L161) (L161)
+- `inductive` [FW.Rope](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L170) (L170)
+- `def` [FW.render](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L173) (L173)
+- `inductive` [FW.Trie](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L179) (L179)
+- `def` [FW.findRow](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L182) (L182)
+- `def` [FW.prepend](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L187) (L187)
+- `def` [FW.header](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L192) (L192)
+- `def` [FW.consume](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L196) (L196)
+- `def` [FW.rootWord](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L206) (L206)
+- `def` [FW.measurement](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L210) (L210)
+- `inductive` [FW.Result](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L213) (L213)
+- `inductive` [FW.Effect](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L214) (L214)
+- `def` [FW.require](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L215) (L215)
+- `inductive` [FW.Goal](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L216) (L216)
+- `def` [FW.negated_closed_goal](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L217) (L217)
+- `def` [FW.octets](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L220) (L220)
+- `def` [FW.width](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L223) (L223)
+- `def` [FW.length](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L227) (L227)
+- `def` [FW.enough](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L234) (L234)
+- `def` [FW.emitParts](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L249) (L249)
+- `def` [FW.byteBudget](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L250) (L250)
+- `def` [FW.checkParts](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L251) (L251)
+- `def` [FW.emitRow](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L271) (L271)
+- `def` [FW.acceptRow](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L273) (L273)
+- `def` [FW.oneField](../../../../daoli-wasm/scripts/cert_sources/Finite.lean#L278) (L278)
+
+</details>
+
+<a id="module-5fcb734cbf33"></a>
+
+<details>
+<summary>FiniteRows.lean — 15 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/FiniteRows.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FiniteWitness.recover2](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L41) | 41 |
+| [FiniteWitness.recover3](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L42) | 42 |
+| [FiniteWitness.recover4](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L43) | 43 |
+| [FiniteWitness.recover5](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L44) | 44 |
+| [FiniteWitness.recover8](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L45) | 45 |
+| [FiniteWitness.allObservationsRecover](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L47) | 47 |
+| [FiniteWitness.rowObservations](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L55) | 55 |
+| [FiniteWitness.rowBounds](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L58) | 58 |
+| [FiniteWitness.canonical_row_emits_same](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L63) | 63 |
+
+Definitions and types:
+
+- `def` [FiniteWitness.maskBit](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L6) (L6)
+- `def` [FiniteWitness.rowModel](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L8) (L8)
+- `def` [FiniteWitness.pack](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L28) (L28)
+- `def` [FiniteWitness.rowBits](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L32) (L32)
+- `def` [FiniteWitness.Recovered](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L34) (L34)
+- `def` [FiniteWitness.allRowBundles](../../../../daoli-wasm/scripts/cert_sources/FiniteRows.lean#L89) (L89)
+
+</details>
+
+<a id="module-8e7da472fb48"></a>
+
+<details>
+<summary>Surface.lean — 58 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/Surface.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/Surface.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SurfaceMachine.atom_shift](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L89) | 89 |
+| [SurfaceMachine.unary_shift](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L98) | 98 |
+| [SurfaceMachine.write_run](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L111) | 111 |
+| [SurfaceMachine.scan_path](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L161) | 161 |
+| [SurfaceMachine.scan_route](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L175) | 175 |
+| [SurfaceMachine.scan_text](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L192) | 192 |
+| [SurfaceMachine.enough_same](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L218) | 218 |
+| [SurfaceMachine.charge_exact](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L237) | 237 |
+| [SurfaceMachine.raw_inverse](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L246) | 246 |
+| [SurfaceMachine.read_output](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L255) | 255 |
+
+Definitions and types:
+
+- `inductive` [SurfaceMachine.Surface](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L8) (L8)
+- `inductive` [SurfaceMachine.Atom](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L9) (L9)
+- `inductive` [SurfaceMachine.Unary](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L10) (L10)
+- `inductive` [SurfaceMachine.Expr](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L11) (L11)
+- `inductive` [SurfaceMachine.UnitText](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L18) (L18)
+- `inductive` [SurfaceMachine.Text](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L25) (L25)
+- `inductive` [SurfaceMachine.Stack](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L29) (L29)
+- `inductive` [SurfaceMachine.State](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L35) (L35)
+- `def` [SurfaceMachine.shiftLeaf](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L40) (L40)
+- `def` [SurfaceMachine.pushUnary](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L43) (L43)
+- `def` [SurfaceMachine.beginQuant](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L48) (L48)
+- `def` [SurfaceMachine.beginUnary](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L53) (L53)
+- `def` [SurfaceMachine.pushIff](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L56) (L56)
+- `def` [SurfaceMachine.shiftScale](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L59) (L59)
+- `def` [SurfaceMachine.shiftAtom](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L63) (L63)
+- `def` [SurfaceMachine.shiftIff](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L67) (L67)
+- `def` [SurfaceMachine.reduce](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L72) (L72)
+- `def` [SurfaceMachine.step](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L77) (L77)
+- `def` [SurfaceMachine.run](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L81) (L81)
+- `def` [SurfaceMachine.atomWord](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L84) (L84)
+- `def` [SurfaceMachine.unaryWord](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L94) (L94)
+- `def` [SurfaceMachine.write](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L103) (L103)
+- `inductive` [SurfaceMachine.Bits](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L125) (L125)
+- `inductive` [SurfaceMachine.Trie](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L129) (L129)
+- `inductive` [SurfaceMachine.Path](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L133) (L133)
+- `def` [SurfaceMachine.spell](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L138) (L138)
+- `inductive` [SurfaceMachine.Scanner](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L142) (L142)
+- `def` [SurfaceMachine.arrived](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L148) (L148)
+- `def` [SurfaceMachine.bitZero](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L152) (L152)
+- `def` [SurfaceMachine.bitOne](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L154) (L154)
+- `def` [SurfaceMachine.scan](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L157) (L157)
+- `inductive` [SurfaceMachine.Route](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L168) (L168)
+- `def` [SurfaceMachine.routeBits](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L172) (L172)
+- `inductive` [SurfaceMachine.Dictionary](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L183) (L183)
+- `def` [SurfaceMachine.dictionaryWord](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L186) (L186)
+- `def` [SurfaceMachine.encode](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L189) (L189)
+- `inductive` [SurfaceMachine.Fuel](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L200) (L200)
+- `def` [SurfaceMachine.doubleFuel](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L202) (L202)
+- `def` [SurfaceMachine.startup](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L205) (L205)
+- `def` [SurfaceMachine.fuel_bound](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L209) (L209)
+- `def` [SurfaceMachine.enough](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L214) (L214)
+- `inductive` [SurfaceMachine.Result](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L221) (L221)
+- `def` [SurfaceMachine.finish](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L223) (L223)
+- `def` [SurfaceMachine.finishScanner](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L228) (L228)
+- `def` [SurfaceMachine.rawParse](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L231) (L231)
+- `def` [SurfaceMachine.charge](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L234) (L234)
+- `def` [SurfaceMachine.parser](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L240) (L240)
+- `def` [SurfaceMachine.outputBits](../../../../daoli-wasm/scripts/cert_sources/Surface.lean#L243) (L243)
+
+</details>
+
+<a id="module-25977e99f82d"></a>
+
+<details>
+<summary>SurfaceCorrespondence.lean — 57 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SurfaceCorrespondence.canonical_spellings](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L44) | 44 |
+| [SurfaceCorrespondence.plus_is_add](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L55) | 55 |
+| [SurfaceCorrespondence.power_is_pow](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L60) | 60 |
+| [SurfaceCorrespondence.concrete_scope](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L67) | 67 |
+| [SurfaceCorrespondence.concrete_print_parse](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L81) | 81 |
+| [SurfaceCorrespondence.malformed_scopes](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L89) | 89 |
+| [SurfaceCorrespondence.second_binder_boundary](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L109) | 109 |
+| [SurfaceCorrespondence.Shared.cons_eq](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L140) | 140 |
+| [SurfaceCorrespondence.Shared.utf8_append](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L143) | 143 |
+| [SurfaceCorrespondence.Shared.atom_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L155) | 155 |
+| [SurfaceCorrespondence.Shared.op_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L159) | 159 |
+| [SurfaceCorrespondence.Shared.left_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L163) | 163 |
+| [SurfaceCorrespondence.Shared.right_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L165) | 165 |
+| [SurfaceCorrespondence.Shared.neg_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L168) | 168 |
+| [SurfaceCorrespondence.Shared.quant_bits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L171) | 171 |
+| [SurfaceCorrespondence.Shared.close_tail](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L177) | 177 |
+| [SurfaceCorrespondence.Shared.word_agrees](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L182) | 182 |
+| [SurfaceCorrespondence.Shared.canonical_words](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L235) | 235 |
+| [SurfaceCorrespondence.Shared.type_agrees](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L254) | 254 |
+| [SurfaceCorrespondence.Shared.scope_agrees](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L260) | 260 |
+| [SurfaceCorrespondence.Shared.within_of_depth](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L272) | 272 |
+| [SurfaceCorrespondence.Shared.token_agrees](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L302) | 302 |
+| [SurfaceCorrespondence.Shared.put_size](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L316) | 316 |
+| [SurfaceCorrespondence.Shared.word_bound](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L336) | 336 |
+| [SurfaceCorrespondence.Shared.enc_bound](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L343) | 343 |
+| [SurfaceCorrespondence.Shared.moveCharge](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L351) | 351 |
+| [SurfaceCorrespondence.Shared.write_charge](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L354) | 354 |
+| [SurfaceCorrespondence.Shared.shared_limits](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L380) | 380 |
+| [SurfaceCorrespondence.Shared.shared_roundtrip](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L395) | 395 |
+| [SurfaceCorrespondence.physical_fuel_boundary](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L429) | 429 |
+| [SurfaceCorrespondence.Shared.replay_agrees](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L467) | 467 |
+
+Definitions and types:
+
+- `def` [SurfaceCorrespondence.bit](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L4) (L4)
+- `def` [SurfaceCorrespondence.byte](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L7) (L7)
+- `def` [SurfaceCorrespondence.encodeScalar](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L12) (L12)
+- `def` [SurfaceCorrespondence.utf8](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L21) (L21)
+- `def` [SurfaceCorrespondence.style](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L25) (L25)
+- `def` [SurfaceCorrespondence.resolved](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L28) (L28)
+- `inductive` [SurfaceCorrespondence.Sample](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L35) (L35)
+- `def` [SurfaceCorrespondence.sample](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L38) (L38)
+- `def` [SurfaceCorrespondence.physicalScope](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L53) (L53)
+- `def` [SurfaceCorrespondence.bitAt](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L101) (L101)
+- `abbrev` [SurfaceCorrespondence.Shared.RichScope](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L120) (L120)
+- `abbrev` [SurfaceCorrespondence.Shared.RichExpr](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L121) (L121)
+- `def` [SurfaceCorrespondence.Shared.Labels](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L125) (L125)
+- `def` [SurfaceCorrespondence.Shared.canon](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L132) (L132)
+- `def` [SurfaceCorrespondence.Shared.enc](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L135) (L135)
+- `def` [SurfaceCorrespondence.Shared.put](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L137) (L137)
+- `def` [SurfaceCorrespondence.Shared.atomChars](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L149) (L149)
+- `def` [SurfaceCorrespondence.Shared.mode](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L249) (L249)
+- `def` [SurfaceCorrespondence.Shared.expected](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L251) (L251)
+- `def` [SurfaceCorrespondence.Shared.putSize](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L315) (L315)
+- `def` [SurfaceCorrespondence.Shared.weight](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L325) (L325)
+- `def` [SurfaceCorrespondence.Shared.chargeText](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L332) (L332)
+- `def` [SurfaceCorrespondence.steps](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L423) (L423)
+- `def` [SurfaceCorrespondence.printedP](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L427) (L427)
+- `def` [SurfaceCorrespondence.Shared.characterReplay](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L451) (L451)
+- `def` [SurfaceCorrespondence.Shared.bitReplay](../../../../daoli-wasm/scripts/cert_sources/SurfaceCorrespondence.lean#L461) (L461)
+
+</details>
+
+<a id="module-b305160bd3df"></a>
+
+<details>
+<summary>SurfaceScope.lean — 22 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/SurfaceScope.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SurfaceMachine.allFive](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L43) | 43 |
+| [SurfaceMachine.scopeOK_of](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L55) | 55 |
+
+Definitions and types:
+
+- `inductive` [SurfaceMachine.EntryMode](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L6) (L6)
+- `inductive` [SurfaceMachine.BinderName](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L7) (L7)
+- `inductive` [SurfaceMachine.Voice](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L8) (L8)
+- `inductive` [SurfaceMachine.Role](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L9) (L9)
+- `inductive` [SurfaceMachine.Scale](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L10) (L10)
+- `structure` [SurfaceMachine.ScopeRules](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L12) (L12)
+- `def` [SurfaceMachine.voices](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L20) (L20)
+- `def` [SurfaceMachine.PR1](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L23) (L23)
+- `def` [SurfaceMachine.PR2](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L24) (L24)
+- `def` [SurfaceMachine.PR3](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L25) (L25)
+- `def` [SurfaceMachine.PR4](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L26) (L26)
+- `def` [SurfaceMachine.PR5](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L27) (L27)
+- `def` [SurfaceMachine.fresh](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L29) (L29)
+- `def` [SurfaceMachine.onlyAgent](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L30) (L30)
+- `def` [SurfaceMachine.roleOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L32) (L32)
+- `def` [SurfaceMachine.scaleOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L33) (L33)
+- `def` [SurfaceMachine.andFlag](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L35) (L35)
+- `def` [SurfaceMachine.flags](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L37) (L37)
+- `def` [SurfaceMachine.scopeOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L39) (L39)
+- `def` [SurfaceMachine.canonicalScope](../../../../daoli-wasm/scripts/cert_sources/SurfaceScope.lean#L60) (L60)
+
+</details>
+
+<a id="module-db2076f484b8"></a>
+
+<details>
+<summary>SurfaceTheorem.lean — 36 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SurfaceMachine.guard_true](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L49) | 49 |
+| [SurfaceMachine.both_yes](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L52) | 52 |
+| [SurfaceMachine.fits_of_le](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L60) | 60 |
+| [SurfaceMachine.depthFits_of](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L73) | 73 |
+| [SurfaceMachine.sameBits_refl](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L85) | 85 |
+| [SurfaceMachine.every_of](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L96) | 96 |
+| [SurfaceMachine.vocabOK_of](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L103) | 103 |
+| [SurfaceMachine.treeOK_of](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L116) | 116 |
+| [SurfaceMachine.print_ok](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L159) | 159 |
+| [SurfaceMachine.parse_ok](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L166) | 166 |
+| [SurfaceMachine.tri_surface_roundtrip_total](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L178) | 178 |
+
+Definitions and types:
+
+- `structure` [SurfaceMachine.Scope](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L5) (L5)
+- `inductive` [SurfaceMachine.Ty](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L9) (L9)
+- `def` [SurfaceMachine.typeFits](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L11) (L11)
+- `def` [SurfaceMachine.inScope](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L13) (L13)
+- `inductive` [SurfaceMachine.WithinDepth](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L21) (L21)
+- `def` [SurfaceMachine.plus](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L28) (L28)
+- `def` [SurfaceMachine.tokenCount](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L30) (L30)
+- `def` [SurfaceMachine.bitCount](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L35) (L35)
+- `def` [SurfaceMachine.twoPower](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L37) (L37)
+- `def` [SurfaceMachine.Legal](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L39) (L39)
+- `def` [SurfaceMachine.ExactVocabulary](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L44) (L44)
+- `def` [SurfaceMachine.guardResult](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L47) (L47)
+- `def` [SurfaceMachine.fitsNat](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L56) (L56)
+- `def` [SurfaceMachine.depthFits](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L68) (L68)
+- `def` [SurfaceMachine.sameBits](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L79) (L79)
+- `def` [SurfaceMachine.terminals](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L88) (L88)
+- `def` [SurfaceMachine.every](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L93) (L93)
+- `def` [SurfaceMachine.vocabOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L100) (L100)
+- `def` [SurfaceMachine.treeOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L106) (L106)
+- `def` [SurfaceMachine.bitsOK](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L107) (L107)
+- `def` [SurfaceMachine.Limits](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L109) (L109)
+- `def` [SurfaceMachine.CanonicalRepresentable](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L113) (L113)
+- `def` [SurfaceMachine.checked](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L121) (L121)
+- `def` [SurfaceMachine.print_S](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L124) (L124)
+- `def` [SurfaceMachine.parse_S](../../../../daoli-wasm/scripts/cert_sources/SurfaceTheorem.lean#L129) (L129)
+
+</details>
+
+<a id="module-83e77686eded"></a>
+
+<details>
+<summary>Taint.lean — 29 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/cert_sources/Taint.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/cert_sources/Taint.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Erase.joinEq](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L138) | 138 |
+| [Erase.typed_effect](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L141) | 141 |
+| [Erase.taint_preserved_across_erasure_and_lowering](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L154) | 154 |
+
+Definitions and types:
+
+- `inductive` [Erase.Key](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L11) (L11)
+- `abbrev` [Erase.Effect](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L13) (L13)
+- `def` [Erase.clean](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L14) (L14)
+- `def` [Erase.join](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L15) (L15)
+- `def` [Erase.le_taint](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L18) (L18)
+- `inductive` [Erase.Ty](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L21) (L21)
+- `inductive` [Erase.Binding](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L27) (L27)
+- `abbrev` [Erase.Scope](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L29) (L29)
+- `def` [Erase.typeOf](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L30) (L30)
+- `def` [Erase.effectOf](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L32) (L32)
+- `def` [Erase.capture_eff](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L34) (L34)
+- `inductive` [Erase.Source](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L40) (L40)
+- `inductive` [Erase.Anf](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L54) (L54)
+- `def` [Erase.selectCode](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L64) (L64)
+- `def` [Erase.lowerTree](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L68) (L68)
+- `inductive` [Erase.Expr](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L80) (L80)
+- `inductive` [Erase.AnfExpr](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L83) (L83)
+- `def` [Erase.codeEffect](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L86) (L86)
+- `def` [Erase.anf_eff](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L95) (L95)
+- `def` [Erase.expr_eff](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L97) (L97)
+- `inductive` [Erase.Result](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L100) (L100)
+- `def` [Erase.checkedCode](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L103) (L103)
+- `def` [Erase.lower_all](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L107) (L107)
+- `def` [Erase.hasType](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L112) (L112)
+- `inductive` [Erase.Typed](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L122) (L122)
+- `inductive` [Erase.WellTypedLowerable](../../../../daoli-wasm/scripts/cert_sources/Taint.lean#L134) (L134)
+
+</details>
+
+<a id="module-4474b1559ea9"></a>
+
+<details>
+<summary>FiniteWitnessSoundness.lean — 0 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/FiniteWitnessSoundness.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/FiniteWitnessSoundness.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-d541737b6830"></a>
+
+<details>
+<summary>SurfaceCorrespondence.lean — 0 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/SurfaceCorrespondence.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/SurfaceCorrespondence.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-6f24c428e3ca"></a>
+
+<details>
+<summary>TaintCorrespondence.lean — 27 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/TaintCorrespondence.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TaintCorrespondence.regular_le](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L20) | 20 |
+| [TaintCorrespondence.order_iff](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L34) | 34 |
+| [TaintCorrespondence.found](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L61) | 61 |
+| [TaintCorrespondence.split_mem](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L70) | 70 |
+| [TaintCorrespondence.push_spec](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L75) | 75 |
+| [TaintCorrespondence.union_spec](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L82) | 82 |
+| [TaintCorrespondence.orLeft](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L113) | 113 |
+| [TaintCorrespondence.orRight](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L115) | 115 |
+| [TaintCorrespondence.join_corresponds](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L118) | 118 |
+| [TaintCorrespondence.lowering_preserves_correspondence](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L147) | 147 |
+| [TaintCorrespondence.three_sources_correspond](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L192) | 192 |
+
+Definitions and types:
+
+- `def` [TaintCorrespondence.regular](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L5) (L5)
+- `def` [TaintCorrespondence.reading](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L12) (L12)
+- `def` [TaintCorrespondence.keys](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L17) (L17)
+- `def` [TaintCorrespondence.Logical](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L107) (L107)
+- `def` [TaintCorrespondence.SameEffects](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L142) (L142)
+- `inductive` [TaintCorrespondence.Fixture](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L165) (L165)
+- `def` [TaintCorrespondence.named](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L168) (L168)
+- `def` [TaintCorrespondence.q](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L173) (L173)
+- `def` [TaintCorrespondence.natSlots](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L174) (L174)
+- `def` [TaintCorrespondence.proofSlots](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L176) (L176)
+- `def` [TaintCorrespondence.captured](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L178) (L178)
+- `def` [TaintCorrespondence.closureTree](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L179) (L179)
+- `def` [TaintCorrespondence.deadTree](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L180) (L180)
+- `def` [TaintCorrespondence.unusedParam](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L182) (L182)
+- `def` [TaintCorrespondence.argTree](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L183) (L183)
+- `def` [TaintCorrespondence.resolved](../../../../daoli-wasm/scripts/oracles/TaintCorrespondence.lean#L185) (L185)
+
+Contains 4 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-f2af5b003951"></a>
+
+<details>
+<summary>TaintPreservation.lean — 1 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/TaintPreservation.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/TaintPreservation.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [expectedDrop](../../../../daoli-wasm/scripts/oracles/TaintPreservation.lean#L18) (L18)
+
+Contains 6 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-be0a8653bd55"></a>
+
+<details>
+<summary>TriSurfaceRoundtrip.lean — 1 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/TriSurfaceRoundtrip.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/TriSurfaceRoundtrip.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `abbrev` [SurfaceClaim](../../../../daoli-wasm/scripts/oracles/TriSurfaceRoundtrip.lean#L5) (L5)
+
+Contains 8 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-bd9c52933048"></a>
+
+<details>
+<summary>export_FiniteWitnessSoundness.lean — 0 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/export_FiniteWitnessSoundness.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/export_FiniteWitnessSoundness.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-4cfc5272a9b7"></a>
+
+<details>
+<summary>export_TaintPreservation.lean — 0 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/export_TaintPreservation.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/export_TaintPreservation.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-26a147d07a9e"></a>
+
+<details>
+<summary>export_TriSurfaceRoundtrip.lean — 0 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/oracles/export_TriSurfaceRoundtrip.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/oracles/export_TriSurfaceRoundtrip.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-c69de4eb768e"></a>
+
+<details>
+<summary>phase4b_audit_rows.lean — 3 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/phase4b_audit_rows.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/phase4b_audit_rows.lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [FiniteRowAudit.readDigit](../../../../daoli-wasm/scripts/phase4b_audit_rows.lean#L7) (L7)
+- `def` [FiniteRowAudit.readBytes](../../../../daoli-wasm/scripts/phase4b_audit_rows.lean#L15) (L15)
+- `def` [FiniteRowAudit.model](../../../../daoli-wasm/scripts/phase4b_audit_rows.lean#L32) (L32)
+
+</details>
+
+<a id="module-ba4c6c1c4e57"></a>
+
+<details>
+<summary>phase4b_translate.lean — 11 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/scripts/phase4b_translate.lean) · No direct documentation link found
+
+`daoli-wasm/scripts/phase4b_translate.lean`
+
+Imports: `Lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [Phase4BTranslate.tag](../../../../daoli-wasm/scripts/phase4b_translate.lean#L9) (L9)
+- `def` [Phase4BTranslate.levelTerm](../../../../daoli-wasm/scripts/phase4b_translate.lean#L12) (L12)
+- `structure` [Phase4BTranslate.Extraction](../../../../daoli-wasm/scripts/phase4b_translate.lean#L22) (L22)
+- `def` [Phase4BTranslate.encLevel](../../../../daoli-wasm/scripts/phase4b_translate.lean#L26) (L26)
+- `def` [Phase4BTranslate.natTerm](../../../../daoli-wasm/scripts/phase4b_translate.lean#L29) (L29)
+- `def` [Phase4BTranslate.project](../../../../daoli-wasm/scripts/phase4b_translate.lean#L43) (L43)
+- `def` [Phase4BTranslate.term](../../../../daoli-wasm/scripts/phase4b_translate.lean#L62) (L62)
+- `structure` [Phase4BTranslate.Output](../../../../daoli-wasm/scripts/phase4b_translate.lean#L94) (L94)
+- `def` [Phase4BTranslate.visit](../../../../daoli-wasm/scripts/phase4b_translate.lean#L98) (L98)
+- `def` [Phase4BTranslate.extract](../../../../daoli-wasm/scripts/phase4b_translate.lean#L134) (L134)
+- `def` [main](../../../../daoli-wasm/scripts/phase4b_translate.lean#L142) (L142)
+
+</details>
+
+<a id="module-e6d09b454c8e"></a>
+
+<details>
+<summary>delegated_umegaki.lean — 1 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/tests/delegated_umegaki.lean) · No direct documentation link found
+
+`daoli-wasm/tests/delegated_umegaki.lean`
+
+Imports: `UmegakiDPI.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [delegated_goal](../../../../daoli-wasm/tests/delegated_umegaki.lean#L4) | 4 |
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-4de07b2b44de"></a>
+
+<details>
+<summary>finite_modal_oracle.lean — 5 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/tests/finite_modal_oracle.lean) · No direct documentation link found
+
+`daoli-wasm/tests/finite_modal_oracle.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [finite_modal_refutation](../../../../daoli-wasm/tests/finite_modal_oracle.lean#L12) | 12 |
+
+Definitions and types:
+
+- `def` [witnessP](../../../../daoli-wasm/tests/finite_modal_oracle.lean#L1) (L1)
+- `def` [witnessR](../../../../daoli-wasm/tests/finite_modal_oracle.lean#L7) (L7)
+- `def` [expectedP](../../../../daoli-wasm/tests/finite_modal_oracle.lean#L18) (L18)
+- `def` [expectedR](../../../../daoli-wasm/tests/finite_modal_oracle.lean#L24) (L24)
+
+Contains 2 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-adc2d04dd62f"></a>
+
+<details>
+<summary>finite_modal_refutation.lean — 3 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/tests/finite_modal_refutation.lean) · No direct documentation link found
+
+`daoli-wasm/tests/finite_modal_refutation.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [finite_modal_refutation](../../../../daoli-wasm/tests/finite_modal_refutation.lean#L12) | 12 |
+
+Definitions and types:
+
+- `def` [witnessP](../../../../daoli-wasm/tests/finite_modal_refutation.lean#L1) (L1)
+- `def` [witnessR](../../../../daoli-wasm/tests/finite_modal_refutation.lean#L7) (L7)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 <a id="module-6c1fd9e1dba5"></a>
 
 <details>
