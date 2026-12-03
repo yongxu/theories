@@ -4,7 +4,7 @@
 
 ## 1. 一眼看全图：从因果流内部看物理规律涌现
 
-**不站到自然之外，怎样看见熵、对称性破缺、经典性以及基本物理规律，从同一条相互关联的因果流中产生？** 这是对 [Ren 在 2026 年 12 月 3 日所问问题](../../sources/15-codex-theory-conversations/2026-12-03-causal-flow-physics-and-full-system-synergy.md)的理解。[CFP1](../../_process/board/rows/CFP1.md) 给出三种具体回答。保留联合态，幺正演化不改变整体熵；只读系统，原本能在局部读出的差别，可以只留在**系统与环境的关联**里。再看自旋：正负两群的磁化强度可以相互抵消，使均值严格为零，哪怕零附近几乎没有概率质量。
+**不站到自然之外，怎样看见熵、对称性破缺、经典性以及基本物理规律，从同一条相互关联的因果流中产生？** 这是对 [Ren 在 2026 年 12 月 3 日所问问题](../../sources/15-codex-theory-conversations/2026-12-03-causal-flow-physics-and-full-system-synergy.md)的理解。[CFP1](../../_process/board/closed/CFP1.md) 给出三种具体回答。保留联合态，幺正演化不改变整体熵；只读系统，原本能在局部读出的差别，可以只留在**系统与环境的关联**里。再看自旋：正负两群的磁化强度可以相互抵消，使均值严格为零，哪怕零附近几乎没有概率质量。
 
 ```mermaid
 flowchart TD
@@ -90,9 +90,9 @@ Ren 的第二个问题是：这些工作**合起来**能做什么？最值得交
 
 | 层次 | 提供方 → 接收方 | 交接的对象；验收的办法 |
 |---|---|---|
-| 一 · 物理与基底 | CFP1 ↔ [FB2](../../_process/board/rows/FB2.md) ↔ [LR0](../../_process/board/rows/LR0.md) / [LR1](../../_process/board/rows/LR1.md) / [LR2](../../_process/board/rows/LR2.md) | 传递有限量子通道、以距离作储量的证明和可广播的输出态对，不传递“所有基底都服从量子力学”的假设。对照 FB2 的混合 I 型 $\ell^1(\mathbb N,M_2(\mathbb C))$、`gbit`／PR 盒与 BBLW 不可广播范围：PR 盒的 CHSH 值 $4$ 不是 LR2 的量子齐雷尔松界 $2\sqrt2$。LR0 检查前提；LR1 保持导入无环；LR2 的 $n$ 节点 Willems M 矩阵检验还需网络增益，不能只交一个态对的数据处理不等式。 |
-| 二 · 生命、心智与社会吸引子 | CFP1 + [FB1](../../_process/board/rows/FB1.md) → [JD1 / SeeingTheWay][seeing]、[JD2 / ImmanentChain][chain]、[EA1][affect] / [EA2](../../_process/board/rows/EA2.md) | 交出**两种不同的极限方案**：固定温度取 $N\to\infty$；或在有限种群 KMR 链中固定 $N$，令突变率 $\varepsilon\to0^+$。FB1 还问何时能由选择揭示偏好。解释知足与贪求、嫉妒、递归心智推断与偏执时，先给出状态、反馈和扰动，再谈吸引域。两种极限都不直接证明心理学或伦理命题。 |
-| 三 · 情境追踪与真实学习器监督 | CFP1 → [PRC3](../../_process/board/rows/PRC3.md) → [FB3](../../_process/board/rows/FB3.md) / [FB4](../../_process/board/rows/FB4.md) | 以贝尔前缀碰撞测试 `ProjectionAudit`：$X_{\rm full}\mapsto(X_{\rm verbal},\mathrm{Loss}(\pi_{\rm lang}))$。定位被删坐标，并区分话轮交界丢失与模型内部丢失。FB3 提出用 Gram–Schmidt 正交化长出新特征；检验新特征能否分辨原来的两例而不破坏旧读数。FB4 将写权限分离，并比较四个不依赖真值预言机的探针：`canaryDisagreement`、`witnessDivergence`、`auditLoad`、`writeCoupling`。它们都不是在学习器中测量量子互信息 $I(S':E')$。 |
+| 一 · 物理与基底 | CFP1 ↔ [FB2](../../_process/board/closed/FB2.md) ↔ [LR0](../../_process/board/rows/LR0.md) / [LR1](../../_process/board/rows/LR1.md) / [LR2](../../_process/board/rows/LR2.md) | 传递有限量子通道、以距离作储量的证明和可广播的输出态对，不传递“所有基底都服从量子力学”的假设。对照 FB2 的混合 I 型 $\ell^1(\mathbb N,M_2(\mathbb C))$、`gbit`／PR 盒与 BBLW 不可广播范围：PR 盒的 CHSH 值 $4$ 不是 LR2 的量子齐雷尔松界 $2\sqrt2$。LR0 检查前提；LR1 保持导入无环；LR2 的 $n$ 节点 Willems M 矩阵检验还需网络增益，不能只交一个态对的数据处理不等式。 |
+| 二 · 生命、心智与社会吸引子 | CFP1 + [FB1](../../_process/board/closed/FB1.md) → [JD1 / SeeingTheWay][seeing]、[JD2 / ImmanentChain][chain]、[EA1][affect] / [EA2](../../_process/board/rows/EA2.md) | 交出**两种不同的极限方案**：固定温度取 $N\to\infty$；或在有限种群 KMR 链中固定 $N$，令突变率 $\varepsilon\to0^+$。FB1 还问何时能由选择揭示偏好。解释知足与贪求、嫉妒、递归心智推断与偏执时，先给出状态、反馈和扰动，再谈吸引域。两种极限都不直接证明心理学或伦理命题。 |
+| 三 · 情境追踪与真实学习器监督 | CFP1 → [PRC3](../../_process/board/closed/PRC3.md) → [FB3](../../_process/board/closed/FB3.md) / [FB4](../../_process/board/closed/FB4.md) | 以贝尔前缀碰撞测试 `ProjectionAudit`：$X_{\rm full}\mapsto(X_{\rm verbal},\mathrm{Loss}(\pi_{\rm lang}))$。定位被删坐标，并区分话轮交界丢失与模型内部丢失。FB3 提出用 Gram–Schmidt 正交化长出新特征；检验新特征能否分辨原来的两例而不破坏旧读数。FB4 将写权限分离，并比较四个不依赖真值预言机的探针：`canaryDisagreement`、`witnessDivergence`、`auditLoad`、`writeCoupling`。它们都不是在学习器中测量量子互信息 $I(S':E')$。 |
 | 四 · 可移植检查与跨传统公地 | [PRC1](../../_process/board/rows/PRC1.md) → [PRC2](../../_process/board/rows/PRC2.md) / [PRC4](../../_process/board/rows/PRC4.md) → [WS](../../_process/board/rows/WS.md) / [WT](../../_process/board/rows/WT.md)；[SH1](../../_process/board/rows/SH1.md) → [HC1](../../_process/board/rows/HC1.md) | 给前提与反驳编译器同一算例；数学符号与中文组合语法必须生成同一有类型中间表示和判断。PRC4 的目标是浏览器原生、`<150 KB` 的 `wasm32` `Daoli-μCIC` 检查内核，加上自举的三表面「文」**编译器**；自举的不是可信内核。WS/WT 的 33 语种公地传递的是解读，不增加证明权威。SH1 负责结构整洁；HC1 把已冻结、已核验的版本排入合并列车。 |
 
 ## 5. “都合流的版本”：三个可以马上约定的接口
