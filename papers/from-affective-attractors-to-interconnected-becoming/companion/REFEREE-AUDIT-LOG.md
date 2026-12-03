@@ -27,4 +27,8 @@
 6. **Round 6 (`b2eb02d004`, 4 Dec 2026, log `/Users/ren/.cache/cx/runs/20261204-033542-58579`) — `REVISE` (0 Critical, 4 Moderate, 1 Minor; all verifier-only):**
    - Confirmed `F11` formula and timing exact, all `212/212` relative links & `146/146` Lean declaration links matching an independent CommonMark renderer, `38/38` anchors, `(38, 38)` collection adapter, and `gate.py` `failed: []`.
    - Flagged 4 verifier Moderates (reference-style images `![alt][ref]` leaking `[ref]` as shortcut links; HTML `data-href` spoofing `href` and HTML character entities `S5&#46;7` in labels; declaration index omitting 21 `noncomputable def` declarations and dropping namespace identity on qualified labels; §8 audit table parsed from raw text rather than visible non-commented Markdown) plus 1 Minor (`<!--` inside inline code hiding subsequent headings).
-   - Addressed in Round 7 commit (awaiting Round 7 referee check).
+   - Addressed in Round 7 (`8f50655f7f`).
+7. **Round 7 (`8f50655f7f`, 4 Dec 2026, log `/Users/ren/.cache/cx/runs/20261204-034523-70902`) — `REVISE` (0 Critical, 4 Moderate, 0 Minor; all verifier-only):**
+   - Confirmed the committed paper, both overviews, all `212` relative links, all `146` Lean declaration links, all `38` visible §8 rows, all `255` declarations (`504` keys), and Round 6 tamper rejections pass inspection.
+   - Flagged 4 verifier Moderates (4-space indented code blocks not masked; §8 GFM table structure not enforced via header+delimiter row + per-row cell-4 hyperlink extraction; partial emphasis `[S5.**7**]` bypassing `_rendered_label()`; double HTML entity decoding on `HTMLParser` `href` attribute).
+   - Addressed in Round 8 commit via unified CommonMark/GFM block masking, GFM table parser binding cell 4 per rendered row, full CommonMark inline text renderer, and single-decoded `HTMLParser` `href` (awaiting Round 8 referee check).

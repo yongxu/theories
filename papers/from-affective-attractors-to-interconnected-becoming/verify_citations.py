@@ -322,78 +322,291 @@ def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> s
     raise RuntimeError(f"Could not locate top-level `:=` for declaration at line {start_line_1based}")
 
 
-def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
-    """Parse visible (non-commented, non-fenced) §8 Audit Table rows of form:
-    | `S1.1` | `EA1` | `FullName` | `axioms` | [file#L123](...) | summary |"""
-    visible_text = _mask_fences_and_comments(paper_text)
-    rows: dict[str, dict] = {}
-    pat = re.compile(
-        r"^\|\s*`(S\d+\.\d+)`\s*\|\s*`(EA[123])`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]+)\|$"
+def _split_gfm_row(line: str) -> list[str] | None:
+    """Split a GFM table row into cells respecting backslash-escaped pipes `\\|` and inline code spans."""
+    s = line.strip()
+    if "|" not in s:
+        return None
+    cells: list[str] = []
+    buf: list[str] = []
+    i, n = 0, len(s)
+    while i < n:
+        ch = s[i]
+        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
+        if ch == "`":
+            j = i
+            while j < n and s[j] == "`":
+                j += 1
+            run = j - i
+            k = j
+            close = -1
+            while k < n:
+                if s[k] == "`":
+                    m = k
+                    while m < n and s[m] == "`":
+                        m += 1
+                    if m - k == run:
+                        close = m
+                        break
+                    k = m
+                    continue
+                k += 1
+            if close != -1:
+                buf.append(s[i:close])
+                i = close
+                continue
+            buf.append(s[i:j])
+            i = j
+            continue
+        if ch == "|":
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip())
+    if s.startswith("|") and cells and cells[0] == "":
+        cells = cells[1:]
+    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
+        cells = cells[:-1]
+    return cells if cells else None
+
+
+_GFM_DELIM_CELL_RE = re.compile(r"^:?-{1,}:?$")
+_GFM_THEMATIC_BREAK_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
+
+
+def _leading_columns(line: str) -> int:
+    col = 0
+    for ch in line:
+        if ch == " ":
+            col += 1
+        elif ch == "\t":
+            col += 4 - (col % 4)
+        else:
+            break
+    return col
+
+
+def _is_gfm_delimiter_row(line: str, expected_cols: int) -> bool:
+    if _leading_columns(line) > 3:
+        return False
+    cells = _split_gfm_row(line)
+    return (
+        cells is not None
+        and len(cells) == expected_cols
+        and all(_GFM_DELIM_CELL_RE.fullmatch(c) is not None for c in cells)
     )
-    if re.search(r"^## ", visible_text, re.M):
+
+
+def _extract_gfm_tables(visible_text: str) -> list[tuple[list[str], list[list[str]]]]:
+    """Extract rendered GFM tables `(header_cells, body_rows)` from block-masked visible Markdown."""
+    lines = _split_source_lines(visible_text)
+    tables: list[tuple[list[str], list[list[str]]]] = []
+    i, n = 0, len(lines)
+    while i < n:
+        line = lines[i]
+        if _leading_columns(line) <= 3 and line.strip() and i + 1 < n:
+            hdr = _split_gfm_row(line)
+            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
+                ncols = len(hdr)
+                body: list[list[str]] = []
+                k = i + 2
+                while k < n:
+                    row_line = lines[k]
+                    if not row_line.strip() or _leading_columns(row_line) > 3:
+                        break
+                    if (
+                        _MD_HEADING_RE.match(row_line)
+                        or row_line.lstrip(" ").startswith(">")
+                        or _GFM_THEMATIC_BREAK_RE.match(row_line)
+                    ):
+                        break
+                    cells = _split_gfm_row(row_line)
+                    if cells is None:
+                        break
+                    if len(cells) < ncols:
+                        cells = cells + [""] * (ncols - len(cells))
+                    elif len(cells) > ncols:
+                        cells = cells[:ncols]
+                    body.append(cells)
+                    k += 1
+                tables.append((hdr, body))
+                i = k
+                continue
+        i += 1
+    return tables
+
+
+def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
+    """Parse rendered GFM §8 Audit Table rows from block-masked visible Markdown, validating the
+    GFM header+delimiter structure and extracting the actual rendered hyperlink inside cell 4 of
+    each corresponding row."""
+    visible_text = _mask_fences_and_comments(paper_text)
+    ref_defs = _extract_ref_defs(paper_text)
+    if re.search(r"^ {0,3}## ", visible_text, re.M):
         section = re.search(
-            r"^## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^## |\Z)",
+            r"^ {0,3}## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^ {0,3}## |\Z)",
             visible_text,
             re.M | re.S,
         )
-        require(section is not None, "Missing paper section 8 Audit Table")
+        require(section is not None, "Missing visible paper section 8 Audit Table")
         visible_text = section.group(1)
-    for line in _split_source_lines(visible_text):
-        m = pat.match(line.strip())
-        if not m:
+
+    tables = _extract_gfm_tables(visible_text)
+    require(bool(tables), "Missing rendered GFM table in section 8 Audit Table")
+
+    rows: dict[str, dict] = {}
+    for _hdr, body in tables:
+        for cells in body:
+            if len(cells) != 6:
+                continue
+            cid = _rendered_label(cells[0])
+            if not re.fullmatch(r"S\d+\.\d+", cid):
+                continue
+            pkg = _rendered_label(cells[1])
+            require(re.fullmatch(r"EA[123]", pkg) is not None, f"Malformed citation row in section 8 (package {pkg!r}): {cells}")
+            full_name = _rendered_label(cells[2])
+            require(bool(full_name), f"Malformed citation row in section 8 (empty name): {cells}")
+            ax_label = _rendered_label(cells[3])
+            require(bool(ax_label), f"Malformed citation row in section 8 (empty axioms): {cells}")
+            src_links = _iter_rendered_links(cells[4], extra_ref_defs=ref_defs)
             require(
-                re.match(r"^\|\s*`S\d+\.\d+`", line.strip()) is None,
-                f"Malformed citation row in section 8: {line}",
+                len(src_links) == 1,
+                f"Expected exactly 1 rendered hyperlink in §8 row {cid} source cell, got {len(src_links)}: {cells[4]!r}",
             )
-            continue
-        cid, pkg, full_name, ax_label, link_text, link_href, summary = m.groups()
-        require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
-        require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
-        line_m = re.search(r"#L(\d+)$", link_href)
-        require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
-        rows[cid] = {
-            "package": pkg,
-            "full_name": full_name,
-            "ax_label": ax_label,
-            "link_text": link_text,
-            "link_href": link_href,
-            "line": int(line_m.group(1)),
-            "summary": summary.strip(),
-        }
+            raw_link_label, link_href = src_links[0]
+            link_text = _rendered_label(raw_link_label)
+            summary = _rendered_label(cells[5])
+            require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
+            require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
+            line_m = re.search(r"#L(\d+)$", link_href)
+            require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
+            rows[cid] = {
+                "package": pkg,
+                "full_name": full_name,
+                "ax_label": ax_label,
+                "link_text": link_text,
+                "link_href": link_href,
+                "line": int(line_m.group(1)),
+                "summary": summary.strip(),
+            }
     return rows
 
 
 _MD_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 _MD_ANCHOR_ATTR_RE = re.compile(r"""<[A-Za-z][^>]*?\s(?:id|name)\s*=\s*(["'])([^"']+)\1""")
+_LIST_MARKER_RE = re.compile(r"^([ \t]*)((?:[-*+]|\d{1,9}[.)]))([ \t]+|$)")
+
+
+_RAW_HTML_OPEN_RE = re.compile(r"^<(pre|script|style|textarea)(?:[ \t>]|$)", re.I)
 
 
 def _fence_mask(text: str) -> str:
-    """Blank fenced code blocks while preserving line lengths and newlines."""
+    """Blank fenced code blocks, CommonMark indented code blocks (4+ leading columns outside
+    list continuation bodies and paragraph continuations), and CommonMark Type-1 raw HTML blocks
+    (`<pre>`, `<script>`, `<style>`, `<textarea>`) while preserving offsets and LF newlines."""
     out = list(text)
-    pos, fence = 0, None
-    for line in text.splitlines(keepends=True):
-        stripped = line.lstrip(" ")
-        indent = len(line) - len(stripped)
-        m = re.match(r"(`{3,}|~{3,})", stripped) if indent <= 3 else None
-        if fence is None and m:
-            fence = m.group(1)
+    fence: str | None = None
+    raw_html_end_re: re.Pattern[str] | None = None
+    in_indented_code = False
+    indented_base = 4
+    can_start_indented = True
+    list_content_col: int | None = None
+
+    for lm in re.finditer(r"[^\n]*\n|[^\n]+", text):
+        pos, end = lm.start(), lm.end()
+        raw_line = lm.group(0)
+        line = raw_line[:-1] if raw_line.endswith("\n") else raw_line
+        if line.endswith("\r"):
+            line = line[:-1]
+        indent = _leading_columns(line)
+        stripped = line.lstrip(" \t")
+        blank = False
+
+        if raw_html_end_re is not None:
             blank = True
+            if raw_html_end_re.search(line):
+                raw_html_end_re = None
+                can_start_indented = True
         elif fence is not None:
             blank = True
-            if (
-                m
-                and m.group(1)[0] == fence[0]
-                and len(m.group(1)) >= len(fence)
-                and not stripped[len(m.group(1)) :].strip()
-            ):
-                fence = None
-        else:
-            blank = False
+            if indent <= 3:
+                m_close = re.match(r"(`{3,}|~{3,})", stripped)
+                if (
+                    m_close
+                    and m_close.group(1)[0] == fence[0]
+                    and len(m_close.group(1)) >= len(fence)
+                    and not stripped[len(m_close.group(1)) :].strip()
+                ):
+                    fence = None
+                    can_start_indented = True
+        elif in_indented_code:
+            if not stripped:
+                blank = False
+            elif indent >= indented_base:
+                blank = True
+            else:
+                in_indented_code = False
+
+        if raw_html_end_re is None and fence is None and not in_indented_code and not blank:
+            if not stripped:
+                can_start_indented = True
+            else:
+                if indent == 0 and not _LIST_MARKER_RE.match(line):
+                    list_content_col = None
+                threshold = (
+                    list_content_col + 4
+                    if (list_content_col is not None and indent >= list_content_col)
+                    else 4
+                )
+                m_raw = _RAW_HTML_OPEN_RE.match(stripped) if indent <= 3 else None
+                if can_start_indented and indent >= threshold:
+                    in_indented_code = True
+                    indented_base = threshold
+                    blank = True
+                elif m_raw is not None:
+                    tag_name = m_raw.group(1).lower()
+                    end_re = re.compile(rf"</{tag_name}>", re.I)
+                    blank = True
+                    if not end_re.search(line):
+                        raw_html_end_re = end_re
+                    else:
+                        can_start_indented = True
+                elif indent <= 3 and re.match(r"(`{3,}|~{3,})", stripped):
+                    m_open = re.match(r"(`{3,}|~{3,})", stripped)
+                    if m_open is not None and not (m_open.group(1)[0] == "`" and "`" in stripped[len(m_open.group(1)) :]):
+                        fence = m_open.group(1)
+                        blank = True
+                        can_start_indented = True
+                    else:
+                        can_start_indented = False
+                elif _MD_HEADING_RE.match(line) or _GFM_THEMATIC_BREAK_RE.match(line):
+                    list_content_col = None
+                    can_start_indented = True
+                else:
+                    lm_match = _LIST_MARKER_RE.match(line)
+                    max_list_indent = (list_content_col + 3) if list_content_col is not None else 3
+                    if lm_match is not None and indent <= max_list_indent:
+                        marker_end = _leading_columns(lm_match.group(1)) + len(lm_match.group(2))
+                        after_spaces = lm_match.group(3)
+                        if after_spaces:
+                            pad = _leading_columns(lm_match.group(1) + lm_match.group(2) + after_spaces) - marker_end
+                            list_content_col = marker_end + (1 if pad >= 5 else pad)
+                        else:
+                            list_content_col = marker_end + 1
+                        can_start_indented = not stripped[len(lm_match.group(2)) :].strip()
+                    else:
+                        can_start_indented = False
+
         if blank:
-            for i in range(pos, pos + len(line)):
+            for i in range(pos, end):
                 if out[i] != "\n":
                     out[i] = " "
-        pos += len(line)
     return "".join(out)
 
 
@@ -446,19 +659,126 @@ def _github_slug(heading: str) -> str:
     return kept.replace(" ", "-")
 
 
+_HTML_ENTITY_RE = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#[xX][0-9A-Fa-f]{1,6});")
+_INLINE_HTML_TAG_RE = re.compile(r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?/?>", re.S)
+
+
 def _rendered_label(label: str) -> str:
-    """Strip HTML tags, backticks, HTML character entities, backslash punctuation escapes, and
-    matched Markdown emphasis markers from a link label while preserving internal underscores."""
-    s = html_unescape(re.sub(r"<[^>]*>", "", label).replace("`", ""))
-    s = re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", s).strip()
-    while True:
-        prev = s
-        for open_m, close_m in (("**", "**"), ("__", "__"), ("~~", "~~"), ("*", "*"), ("_", "_")):
-            if len(s) > len(open_m) + len(close_m) and s.startswith(open_m) and s.endswith(close_m):
-                s = s[len(open_m) : -len(close_m)].strip()
-        if s == prev:
-            break
-    return s
+    """Render a CommonMark+GFM inline label to its visible plain text:
+    - preserves code spans verbatim (stripping CommonMark single leading/trailing pad spaces);
+    - unescapes backslash ASCII punctuation and HTML character references outside code spans;
+    - strips HTML tags/comments outside code spans;
+    - resolves CommonMark `*`/`_` and GFM `~` emphasis delimiters (including intraword `S5.**7**`)
+      while keeping intraword `_` in Lean identifiers (`real_thm`) intact."""
+    tokens: list[list] = []  # ["lit", str] or ["delim", ch, cur_cnt, orig_cnt, can_open, can_close]
+    i, n = 0, len(label)
+    while i < n:
+        ch = label[i]
+        if ch == "`":
+            j = i
+            while j < n and label[j] == "`":
+                j += 1
+            run_len = j - i
+            k = j
+            close_start = -1
+            while k < n:
+                if label[k] == "`":
+                    m = k
+                    while m < n and label[m] == "`":
+                        m += 1
+                    if m - k == run_len:
+                        close_start = k
+                        break
+                    k = m
+                    continue
+                k += 1
+            if close_start != -1:
+                inner = label[j:close_start].replace("\n", " ")
+                if len(inner) >= 2 and inner[0] == " " and inner[-1] == " " and inner.strip(" "):
+                    inner = inner[1:-1]
+                tokens.append(["lit", inner])
+                i = close_start + run_len
+                continue
+            tokens.append(["lit", label[i:j]])
+            i = j
+            continue
+        if ch == "\\" and i + 1 < n and label[i + 1] in "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~":
+            tokens.append(["lit", label[i + 1]])
+            i += 2
+            continue
+        if ch == "<":
+            tm = _INLINE_HTML_TAG_RE.match(label, i)
+            if tm is not None:
+                i = tm.end()
+                continue
+        if ch == "&":
+            em = _HTML_ENTITY_RE.match(label, i)
+            if em is not None:
+                tokens.append(["lit", html_unescape(em.group(0))])
+                i = em.end()
+                continue
+        if ch in ("*", "_", "~"):
+            j = i
+            while j < n and label[j] == ch:
+                j += 1
+            cnt = j - i
+            before = label[i - 1] if i > 0 else "\n"
+            after = label[j] if j < n else "\n"
+            b_ws = before.isspace()
+            a_ws = after.isspace()
+            b_p = (not b_ws) and (unicodedata.category(before)[0] in "PS")
+            a_p = (not a_ws) and (unicodedata.category(after)[0] in "PS")
+            left_flank = (not a_ws) and ((not a_p) or b_ws or b_p)
+            right_flank = (not b_ws) and ((not b_p) or a_ws or a_p)
+            if ch == "_":
+                can_open = left_flank and ((not right_flank) or b_p)
+                can_close = right_flank and ((not left_flank) or a_p)
+            else:
+                can_open = left_flank
+                can_close = right_flank
+            tokens.append(["delim", ch, cnt, cnt, can_open, can_close])
+            i = j
+            continue
+        tokens.append(["lit", ch])
+        i += 1
+
+    # CommonMark emphasis / GFM strikethrough delimiter matching
+    for idx, tok in enumerate(tokens):
+        if tok[0] != "delim":
+            continue
+        while tok[2] > 0 and tok[5]:  # cur_cnt > 0 and can_close
+            ch = tok[1]
+            opener_idx = -1
+            for k in range(idx - 1, -1, -1):
+                cand = tokens[k]
+                if cand[0] != "delim" or cand[1] != ch or cand[2] <= 0 or not cand[4]:
+                    continue
+                if ch == "~":
+                    if cand[2] != tok[2] or tok[2] > 2:
+                        continue
+                elif (cand[4] and cand[5]) or (tok[4] and tok[5]):
+                    if (cand[3] + tok[3]) % 3 == 0 and not (cand[3] % 3 == 0 and tok[3] % 3 == 0):
+                        continue
+                opener_idx = k
+                break
+            if opener_idx == -1:
+                break
+            opener = tokens[opener_idx]
+            use = tok[2] if ch == "~" else (2 if (opener[2] >= 2 and tok[2] >= 2) else 1)
+            opener[2] -= use
+            tok[2] -= use
+            for mid in range(opener_idx + 1, idx):
+                if tokens[mid][0] == "delim":
+                    tokens[mid][4] = False
+                    tokens[mid][5] = False
+
+    parts = []
+    for tok in tokens:
+        if tok[0] == "lit":
+            parts.append(tok[1])
+        elif tok[2] > 0:
+            parts.append(tok[1] * tok[2])
+    return "".join(parts).strip()
 
 
 def _mask_fences_and_comments(text: str) -> str:
@@ -672,7 +992,8 @@ class _HTMLAnchorExtractor(HTMLParser):
         href: str | None = None
         for attr_name, attr_val in attrs:
             if attr_name.lower() == "href" and attr_val is not None:
-                href = html_unescape(attr_val).strip()
+                # HTMLParser has ALREADY entity-decoded attribute values once; do NOT decode again.
+                href = attr_val.strip()
                 break
         if href:
             raw_tag = self.get_starttag_text() or ""
@@ -689,16 +1010,32 @@ class _HTMLAnchorExtractor(HTMLParser):
             self._flush_active(len(self._raw))
 
 
-def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
+def _extract_ref_defs(text: str) -> dict[str, str]:
+    """Extract CommonMark reference-link definitions outside code blocks, inline code, and comments."""
+    masked = _non_rendered_mask(text)
+    ref_defs: dict[str, str] = {}
+    for m in _REF_DEF_RE.finditer(masked):
+        raw_key = text[m.start(1) : m.end(1)]
+        norm_key = _norm_ref_label(raw_key)
+        dest_grp = 2 if m.group(2) is not None else 3
+        raw_dest = html_unescape(
+            re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", text[m.start(dest_grp) : m.end(dest_grp)])
+        )
+        if norm_key and norm_key not in ref_defs:
+            ref_defs[norm_key] = raw_dest
+    return ref_defs
+
+
+def _iter_rendered_links(text: str, *, extra_ref_defs: dict[str, str] | None = None) -> list[tuple[str, str]]:
     """Extract rendered Markdown & HTML hyperlink nodes `(raw_label, destination)` outside fenced
-    code blocks, inline code spans, and HTML comments:
+    code blocks, indented code blocks, inline code spans, and HTML comments:
     - consumes ALL Markdown images (`![...](...)`, `![...][ref]`, `![...][]`, `![...]`) first so
       neither image alt text nor image reference keys are ever mistaken for hyperlinks;
     - parses inline links `[label](dest "title")` with `<dest>` and balanced parens;
     - resolves full `[label][ref]`, collapsed `[label][]`, and shortcut `[label]` reference links;
     - extracts HTML `<a href="...">inner</a>` via stdlib `HTMLParser` (exact `href` only)."""
     masked = _non_rendered_mask(text)
-    ref_defs: dict[str, str] = {}
+    ref_defs: dict[str, str] = dict(extra_ref_defs) if extra_ref_defs else {}
     ref_def_spans: list[tuple[int, int]] = []
     for m in _REF_DEF_RE.finditer(masked):
         raw_key = text[m.start(1) : m.end(1)]

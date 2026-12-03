@@ -58,35 +58,59 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         self.assertIn('"a\u0085b"', sig6)
 
     def test_4_parse_audit_table_rejects_duplicate_malformed_and_empty_summary(self) -> None:
-        dup = (
+        hdr = (
             "## 8. 机器可核查总账（Audit Table）\n"
-            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
-            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+        )
+        dup = (
+            hdr
+            + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
         )
         with self.assertRaisesRegex(RuntimeError, r"Duplicate ID S1\.1"):
             vc.parse_paper_audit_table(dup)
 
-        bad = (
-            "## 8. 机器可核查总账（Audit Table）\n"
-            "| `S1.1` | `EA9` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
-        )
+        bad = hdr + "| `S1.1` | `EA9` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
         with self.assertRaisesRegex(RuntimeError, r"Malformed citation row"):
             vc.parse_paper_audit_table(bad)
 
-        empty_summary = (
-            "## 8. 机器可核查总账（Audit Table）\n"
-            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) |   |\n"
-        )
+        empty_summary = hdr + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) |   |\n"
         with self.assertRaisesRegex(RuntimeError, r"Empty summary cell"):
             vc.parse_paper_audit_table(empty_summary)
+
+        # Missing GFM delimiter row, 4-space indented table, and HTML-commented table MUST ALL fail!
+        no_delim = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(no_delim)
+
+        indented_table = (
+            "## 8. 机器可核查总账（Audit Table）\n\n"
+            "    | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "    |---|---|---|---|---|---|\n"
+            "    | `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(indented_table)
 
         commented_table = (
             "## 8. 机器可核查总账（Audit Table）\n"
             "<!--\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
             "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
             "-->\n"
         )
-        self.assertEqual(vc.parse_paper_audit_table(commented_table), {})
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(commented_table)
+
+        no_src_link = hdr + "| `S1.1` | `EA1` | `A.t` | `[]` | f.lean#L1 | note |\n"
+        with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
+            vc.parse_paper_audit_table(no_src_link)
 
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
@@ -158,16 +182,30 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # Reference-style images (`![alt][ref]`, `![alt][]`, `![alt]`) must NOT count as hyperlinks!
+            # Reference-style images (`![alt][ref]`, `![alt][]`, `![alt]`) and 4-space indented code
+            # blocks must NOT count as hyperlinks!
             md.write_text("![`real_thm`][real_thm]\n\n[real_thm]: Sample.lean#L2\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # HTML `data-href` must NEVER spoof exact `href`, and HTML entities (`S1&#46;1`) must unescape!
+            md.write_text("    [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # HTML `data-href` must NEVER spoof exact `href`, HTML `href` must NOT double-decode
+            # `&amp;#35;`, and partial emphasis (`[S1.**1**]`) + HTML entities (`S1&#46;1`) must bind!
             other_md = td_path / "other.md"
             other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
 
             md.write_text('<a data-href="Sample.lean#L2" href="other.md">S1.1</a>\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('<a href="Sample.lean&amp;#35;L2">S1.1</a>\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken relative link"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[S1.**1**](other.md)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
 
