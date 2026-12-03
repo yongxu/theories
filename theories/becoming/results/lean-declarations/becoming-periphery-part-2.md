@@ -11,84 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 2
 
-<a id="module-a798c6cc6dc7"></a>
-
-<details>
-<summary>BasinSelectionFirewall.lean — 59 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean`
-
-Imports: `ConstructiveSynthesis.APSSelfGeneration`, `OverlappingBoundaries.StoppingConflictDynamics`, `OpenConcern.ReplicatorThresholds`, `Becoming.EvaluativeIndependence`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L116) | 116 |
-| [OpenFrontier.BasinSelectionFirewall.defectRisk_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L150) | 150 |
-| [OpenFrontier.BasinSelectionFirewall.defectRisk_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L155) | 155 |
-| [OpenFrontier.BasinSelectionFirewall.uCC_ge_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L163) | 163 |
-| [OpenFrontier.BasinSelectionFirewall.uDC_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L169) | 169 |
-| [OpenFrontier.BasinSelectionFirewall.coopSurplus_baseline_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L179) | 179 |
-| [OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_aps_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L187) | 187 |
-| [OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_zhige](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L203) | 203 |
-| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L224) | 224 |
-| [OpenFrontier.BasinSelectionFirewall.payoffGap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L233) | 233 |
-| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L244) | 244 |
-| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_r](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L273) | 273 |
-| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_rho](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L303) | 303 |
-| [OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L338) | 338 |
-| [OpenFrontier.BasinSelectionFirewall.interface_knobs_flip_risk_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L371) | 371 |
-| [OpenFrontier.BasinSelectionFirewall.zhige_threshold_decreases_with_clarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L406) | 406 |
-| [OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams_tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L431) | 431 |
-| [OpenFrontier.BasinSelectionFirewall.affineReplicator_eq_payoffGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L437) | 437 |
-| [OpenFrontier.BasinSelectionFirewall.coordCoopFitness_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L455) | 455 |
-| [OpenFrontier.BasinSelectionFirewall.coordDefectFitness_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L468) | 468 |
-| [OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L479) | 479 |
-| [OpenFrontier.BasinSelectionFirewall.replicator_flows_to_coop_above_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L499) | 499 |
-| [OpenFrontier.BasinSelectionFirewall.fwPotential_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L845) | 845 |
-| [OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L870) | 870 |
-| [OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L876) | 876 |
-| [OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L892) | 892 |
-| [OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L908) | 908 |
-| [OpenFrontier.BasinSelectionFirewall.low_noise_resistance_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L915) | 915 |
-| [OpenFrontier.BasinSelectionFirewall.kmr_eventual_coop_lt_defect_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L931) | 931 |
-| [OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L975) | 975 |
-| [OpenFrontier.BasinSelectionFirewall.below_structural_threshold_defect_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1026) | 1026 |
-| [OpenFrontier.BasinSelectionFirewall.concrete_fixed_payoff_interface_steering_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1116) | 1116 |
-| [OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1188) | 1188 |
-
-Definitions and types:
-
-- `structure` [OpenFrontier.BasinSelectionFirewall.StagePayoffCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L75) (L75)
-- `structure` [OpenFrontier.BasinSelectionFirewall.InterfaceKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L88) (L88)
-- `def` [OpenFrontier.BasinSelectionFirewall.toGC2Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L101) (L101)
-- `def` [OpenFrontier.BasinSelectionFirewall.uCC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L125) (L125)
-- `def` [OpenFrontier.BasinSelectionFirewall.uDC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L131) (L131)
-- `def` [OpenFrontier.BasinSelectionFirewall.uCD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L136) (L136)
-- `def` [OpenFrontier.BasinSelectionFirewall.uDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L140) (L140)
-- `def` [OpenFrontier.BasinSelectionFirewall.coopSurplus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L143) (L143)
-- `def` [OpenFrontier.BasinSelectionFirewall.defectRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L147) (L147)
-- `def` [OpenFrontier.BasinSelectionFirewall.coopExpectedPayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L211) (L211)
-- `def` [OpenFrontier.BasinSelectionFirewall.defectExpectedPayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L215) (L215)
-- `def` [OpenFrontier.BasinSelectionFirewall.tippingThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L221) (L221)
-- `def` [OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L418) (L418)
-- `def` [OpenFrontier.BasinSelectionFirewall.coordReplicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L444) (L444)
-- `def` [OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L451) (L451)
-- `def` [OpenFrontier.BasinSelectionFirewall.resistanceToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L832) (L832)
-- `def` [OpenFrontier.BasinSelectionFirewall.resistanceToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L837) (L837)
-- `def` [OpenFrontier.BasinSelectionFirewall.fwPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L842) (L842)
-- `def` [OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L863) (L863)
-- `def` [OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L867) (L867)
-- `def` [OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L884) (L884)
-- `def` [OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L889) (L889)
-- `def` [OpenFrontier.BasinSelectionFirewall.fixedStageCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1078) (L1078)
-- `def` [OpenFrontier.BasinSelectionFirewall.subcriticalKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1088) (L1088)
-- `def` [OpenFrontier.BasinSelectionFirewall.supercriticalKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1100) (L1100)
-- `def` [OpenFrontier.BasinSelectionFirewall.StructuralSteersToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean#L1170) (L1170)
-
-</details>
-
 <a id="module-587ffe19d6d7"></a>
 
 <details>
@@ -2273,6 +2195,147 @@ Definitions and types:
 
 - `def` [ProbabilisticLearning.UpdatesKeepFree.featureRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L51) (L51)
 - `def` [ProbabilisticLearning.UpdatesKeepFree.predictionRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L69) (L69)
+
+</details>
+
+<a id="module-688b6603bca6"></a>
+
+<details>
+<summary>ProjectionAudit.lean — 1 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean`
+
+Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `ProjectionAudit.TwoProjections`, `ProjectionAudit.Instances`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProjectionAudit.projection_audit_master_witnesses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean#L32) | 32 |
+
+</details>
+
+<a id="module-a2f9cf6b51be"></a>
+
+<details>
+<summary>Core.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProjectionAudit.verbal_cert_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L68) | 68 |
+| [ProjectionAudit.verbalInvariant_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L78) | 78 |
+| [ProjectionAudit.situational_refutes_verbal_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L93) | 93 |
+| [ProjectionAudit.situational_not_verbalInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L104) | 104 |
+| [ProjectionAudit.situational_witnesses_dropped_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L117) | 117 |
+| [ProjectionAudit.exists_diff_fin_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L129) | 129 |
+| [ProjectionAudit.situational_localizes_dropped_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L151) | 151 |
+| [ProjectionAudit.paired_projection_verbalInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L161) | 161 |
+| [ProjectionAudit.widening_by_dropped_restores_exactness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L171) | 171 |
+| [ProjectionAudit.benign_drop_preserves_equivalence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L192) | 192 |
+| [ProjectionAudit.benign_drop_preserves_verbalInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L199) | 199 |
+| [ProjectionAudit.ablation_split_certifies_situational](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L213) | 213 |
+| [ProjectionAudit.ablation_individual_necessity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L232) | 232 |
+
+Definitions and types:
+
+- `structure` [ProjectionAudit.VerbalProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L41) (L41)
+- `def` [ProjectionAudit.VerbalEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L46) (L46)
+- `def` [ProjectionAudit.Situational](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L51) (L51)
+- `def` [ProjectionAudit.VerbalInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L57) (L57)
+- `def` [ProjectionAudit.LosslessPairing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean#L63) (L63)
+
+</details>
+
+<a id="module-c379999b8730"></a>
+
+<details>
+<summary>Instances.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean`
+
+Imports: `ProjectionAudit.TwoProjections`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProjectionAudit.Instances.k1_lossless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L42) | 42 |
+| [ProjectionAudit.Instances.k1_verbal_blindness_and_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L51) | 51 |
+| [ProjectionAudit.Instances.k7_competing_clocks_structural_turn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L100) | 100 |
+| [ProjectionAudit.Instances.k2_concurrent_seam_leak](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L140) | 140 |
+| [ProjectionAudit.Instances.f2_value_smuggling_turn_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L155) | 155 |
+
+Definitions and types:
+
+- `def` [ProjectionAudit.Instances.k1Projection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L34) (L34)
+- `def` [ProjectionAudit.Instances.k1Viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L39) (L39)
+- `def` [ProjectionAudit.Instances.k7FastClocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L73) (L73)
+- `def` [ProjectionAudit.Instances.k7SlowClocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L81) (L81)
+- `def` [ProjectionAudit.Instances.k7VerbalMaxim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L89) (L89)
+- `def` [ProjectionAudit.Instances.k7Escapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L92) (L92)
+- `def` [ProjectionAudit.Instances.k2StepLocalSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L124) (L124)
+- `def` [ProjectionAudit.Instances.k2StepCompositeSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean#L131) (L131)
+
+</details>
+
+<a id="module-f4056436f78b"></a>
+
+<details>
+<summary>SeamAndTurn.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean`
+
+Imports: `ProjectionAudit.Core`, `Becoming.Kernel.DissipativeOpen`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProjectionAudit.chain_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L71) | 71 |
+| [ProjectionAudit.seamLeak_refutes_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L92) | 92 |
+| [ProjectionAudit.seamLeak_compatible_with_verbal_match](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L107) | 107 |
+| [ProjectionAudit.structuralTurn_implies_situational](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L126) | 126 |
+| [ProjectionAudit.unscoped_contradictory_turn_refuted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L139) | 139 |
+| [ProjectionAudit.orderedThresholdTurn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L151) | 151 |
+
+Definitions and types:
+
+- `structure` [ProjectionAudit.ReasoningStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L35) (L35)
+- `def` [ProjectionAudit.SeamAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L42) (L42)
+- `def` [ProjectionAudit.composeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L46) (L46)
+- `def` [ProjectionAudit.ChainAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L54) (L54)
+- `def` [ProjectionAudit.chainPost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L62) (L62)
+- `def` [ProjectionAudit.SeamDeficit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L82) (L82)
+- `def` [ProjectionAudit.SeamLeak](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L86) (L86)
+- `def` [ProjectionAudit.StructuralTurn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean#L121) (L121)
+
+</details>
+
+<a id="module-d04fc06681a9"></a>
+
+<details>
+<summary>TwoProjections.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean`
+
+Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProjectionAudit.two_projection_attribution_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L50) | 50 |
+| [ProjectionAudit.model_fiber_split_refutes_every_verbal_refinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L71) | 71 |
+| [ProjectionAudit.finite_audit_never_certifies_global_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L96) | 96 |
+| [ProjectionAudit.verbal_catalog_diagonal_unsaid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L113) | 113 |
+| [ProjectionAudit.crossed_contexts_force_scalar_verbal_situational](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L124) | 124 |
+| [ProjectionAudit.evaluative_turn_smuggling_refuted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean#L138) | 138 |
 
 </details>
 
