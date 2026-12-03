@@ -18,13 +18,17 @@ Verifies live consistency of all 38 anchored theorems (`S1.1`–`S5.8`) across a
    `native_decide`) outside comments/strings;
 3. Anti-drift binding of every citation ID `S1.1`–`S5.8` to its pinned `(package, module, full_name)`
    so coordinated manifest+table ID swaps fail hard; exact `[]` vs exact 3-axiom `Std 3` labeling;
-4. `paper-zh.md`: exact 38 unique IDs (`S1.1`–`S5.8`) & 38 unique theorem names matching
-   `citations.json` and the §8 Audit Table 1-to-1 (including non-empty premise/conclusion cells),
-   exact target `.lean` filename + line anchor matching `entry["file"]`, plus full relative-link
-   and `#L<line>` declaration-name/ID binding checks across `paper-zh.md`, `README.md`,
+4. Single-parse CommonMark+GFM document verification across `paper-zh.md`, `README.md`,
    `companion/REFEREE-AUDIT-LOG.md`, and both non-empty bilingual overviews
-   `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md` (rejecting malformed `#L...` fragments
-   and valid-but-wrong Lean declaration targets).
+   `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md`:
+   - recursive block parsing (YAML front matter, blockquotes, lists, fenced & indented code blocks,
+     CommonMark §4.6 HTML blocks Types 1–7, ATX/setext headings, link reference definitions, and
+     GFM §4.10 tables with strict unescaped-pipe splitting);
+   - single-pass rendered hyperlink extraction (inline, reference, HTML `<a>` via stdlib
+     `HTMLParser` with single-decoded exact `href`, excluding images/code/comments) and full
+     CommonMark+GFM inline visible-text rendering;
+   - label-first canonical binding of citation IDs, `File.lean#L...` labels, and all 255 modifier-
+     & namespace-aware Lean declarations across all 6 `.lean` sources regardless of destination syntax.
 
 Supports both `--strict-lines` (default) and `--gate` (`papers/verify_collection.py` compatible;
 emits `"citations_verified"` in JSON stdout).
@@ -140,6 +144,9 @@ def require(cond: bool, msg: str) -> None:
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# --------------------------------------------------------------------------- Lean parsing
 
 
 def strip_lean_comments(src: str, *, strip_strings: bool = True) -> str:
@@ -322,907 +329,6 @@ def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> s
     raise RuntimeError(f"Could not locate top-level `:=` for declaration at line {start_line_1based}")
 
 
-def _split_gfm_row(line: str) -> list[str] | None:
-    """Split a GFM table row into cells respecting backslash-escaped pipes `\\|` and inline code spans."""
-    s = line.strip()
-    if "|" not in s:
-        return None
-    cells: list[str] = []
-    buf: list[str] = []
-    i, n = 0, len(s)
-    while i < n:
-        ch = s[i]
-        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
-            buf.append("|")
-            i += 2
-            continue
-        if ch == "`":
-            j = i
-            while j < n and s[j] == "`":
-                j += 1
-            run = j - i
-            k = j
-            close = -1
-            while k < n:
-                if s[k] == "`":
-                    m = k
-                    while m < n and s[m] == "`":
-                        m += 1
-                    if m - k == run:
-                        close = m
-                        break
-                    k = m
-                    continue
-                k += 1
-            if close != -1:
-                buf.append(s[i:close])
-                i = close
-                continue
-            buf.append(s[i:j])
-            i = j
-            continue
-        if ch == "|":
-            cells.append("".join(buf).strip())
-            buf = []
-            i += 1
-            continue
-        buf.append(ch)
-        i += 1
-    cells.append("".join(buf).strip())
-    if s.startswith("|") and cells and cells[0] == "":
-        cells = cells[1:]
-    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
-        cells = cells[:-1]
-    return cells if cells else None
-
-
-_GFM_DELIM_CELL_RE = re.compile(r"^:?-{1,}:?$")
-_GFM_THEMATIC_BREAK_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
-
-
-def _leading_columns(line: str) -> int:
-    col = 0
-    for ch in line:
-        if ch == " ":
-            col += 1
-        elif ch == "\t":
-            col += 4 - (col % 4)
-        else:
-            break
-    return col
-
-
-def _is_gfm_delimiter_row(line: str, expected_cols: int) -> bool:
-    if _leading_columns(line) > 3:
-        return False
-    cells = _split_gfm_row(line)
-    return (
-        cells is not None
-        and len(cells) == expected_cols
-        and all(_GFM_DELIM_CELL_RE.fullmatch(c) is not None for c in cells)
-    )
-
-
-def _extract_gfm_tables(visible_text: str) -> list[tuple[list[str], list[list[str]]]]:
-    """Extract rendered GFM tables `(header_cells, body_rows)` from block-masked visible Markdown."""
-    lines = _split_source_lines(visible_text)
-    tables: list[tuple[list[str], list[list[str]]]] = []
-    i, n = 0, len(lines)
-    while i < n:
-        line = lines[i]
-        if _leading_columns(line) <= 3 and line.strip() and i + 1 < n:
-            hdr = _split_gfm_row(line)
-            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
-                ncols = len(hdr)
-                body: list[list[str]] = []
-                k = i + 2
-                while k < n:
-                    row_line = lines[k]
-                    if not row_line.strip() or _leading_columns(row_line) > 3:
-                        break
-                    if (
-                        _MD_HEADING_RE.match(row_line)
-                        or row_line.lstrip(" ").startswith(">")
-                        or _GFM_THEMATIC_BREAK_RE.match(row_line)
-                    ):
-                        break
-                    cells = _split_gfm_row(row_line)
-                    if cells is None:
-                        break
-                    if len(cells) < ncols:
-                        cells = cells + [""] * (ncols - len(cells))
-                    elif len(cells) > ncols:
-                        cells = cells[:ncols]
-                    body.append(cells)
-                    k += 1
-                tables.append((hdr, body))
-                i = k
-                continue
-        i += 1
-    return tables
-
-
-def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
-    """Parse rendered GFM §8 Audit Table rows from block-masked visible Markdown, validating the
-    GFM header+delimiter structure and extracting the actual rendered hyperlink inside cell 4 of
-    each corresponding row."""
-    visible_text = _mask_fences_and_comments(paper_text)
-    ref_defs = _extract_ref_defs(paper_text)
-    if re.search(r"^ {0,3}## ", visible_text, re.M):
-        section = re.search(
-            r"^ {0,3}## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^ {0,3}## |\Z)",
-            visible_text,
-            re.M | re.S,
-        )
-        require(section is not None, "Missing visible paper section 8 Audit Table")
-        visible_text = section.group(1)
-
-    tables = _extract_gfm_tables(visible_text)
-    require(bool(tables), "Missing rendered GFM table in section 8 Audit Table")
-
-    rows: dict[str, dict] = {}
-    for _hdr, body in tables:
-        for cells in body:
-            if len(cells) != 6:
-                continue
-            cid = _rendered_label(cells[0])
-            if not re.fullmatch(r"S\d+\.\d+", cid):
-                continue
-            pkg = _rendered_label(cells[1])
-            require(re.fullmatch(r"EA[123]", pkg) is not None, f"Malformed citation row in section 8 (package {pkg!r}): {cells}")
-            full_name = _rendered_label(cells[2])
-            require(bool(full_name), f"Malformed citation row in section 8 (empty name): {cells}")
-            ax_label = _rendered_label(cells[3])
-            require(bool(ax_label), f"Malformed citation row in section 8 (empty axioms): {cells}")
-            src_links = _iter_rendered_links(cells[4], extra_ref_defs=ref_defs)
-            require(
-                len(src_links) == 1,
-                f"Expected exactly 1 rendered hyperlink in §8 row {cid} source cell, got {len(src_links)}: {cells[4]!r}",
-            )
-            raw_link_label, link_href = src_links[0]
-            link_text = _rendered_label(raw_link_label)
-            summary = _rendered_label(cells[5])
-            require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
-            require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
-            line_m = re.search(r"#L(\d+)$", link_href)
-            require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
-            rows[cid] = {
-                "package": pkg,
-                "full_name": full_name,
-                "ax_label": ax_label,
-                "link_text": link_text,
-                "link_href": link_href,
-                "line": int(line_m.group(1)),
-                "summary": summary.strip(),
-            }
-    return rows
-
-
-_MD_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
-_MD_ANCHOR_ATTR_RE = re.compile(r"""<[A-Za-z][^>]*?\s(?:id|name)\s*=\s*(["'])([^"']+)\1""")
-_LIST_MARKER_RE = re.compile(r"^([ \t]*)((?:[-*+]|\d{1,9}[.)]))([ \t]+|$)")
-
-
-_RAW_HTML_OPEN_RE = re.compile(r"^<(pre|script|style|textarea)(?:[ \t>]|$)", re.I)
-
-
-def _fence_mask(text: str) -> str:
-    """Blank fenced code blocks, CommonMark indented code blocks (4+ leading columns outside
-    list continuation bodies and paragraph continuations), and CommonMark Type-1 raw HTML blocks
-    (`<pre>`, `<script>`, `<style>`, `<textarea>`) while preserving offsets and LF newlines."""
-    out = list(text)
-    fence: str | None = None
-    raw_html_end_re: re.Pattern[str] | None = None
-    in_indented_code = False
-    indented_base = 4
-    can_start_indented = True
-    list_content_col: int | None = None
-
-    for lm in re.finditer(r"[^\n]*\n|[^\n]+", text):
-        pos, end = lm.start(), lm.end()
-        raw_line = lm.group(0)
-        line = raw_line[:-1] if raw_line.endswith("\n") else raw_line
-        if line.endswith("\r"):
-            line = line[:-1]
-        indent = _leading_columns(line)
-        stripped = line.lstrip(" \t")
-        blank = False
-
-        if raw_html_end_re is not None:
-            blank = True
-            if raw_html_end_re.search(line):
-                raw_html_end_re = None
-                can_start_indented = True
-        elif fence is not None:
-            blank = True
-            if indent <= 3:
-                m_close = re.match(r"(`{3,}|~{3,})", stripped)
-                if (
-                    m_close
-                    and m_close.group(1)[0] == fence[0]
-                    and len(m_close.group(1)) >= len(fence)
-                    and not stripped[len(m_close.group(1)) :].strip()
-                ):
-                    fence = None
-                    can_start_indented = True
-        elif in_indented_code:
-            if not stripped:
-                blank = False
-            elif indent >= indented_base:
-                blank = True
-            else:
-                in_indented_code = False
-
-        if raw_html_end_re is None and fence is None and not in_indented_code and not blank:
-            if not stripped:
-                can_start_indented = True
-            else:
-                if indent == 0 and not _LIST_MARKER_RE.match(line):
-                    list_content_col = None
-                threshold = (
-                    list_content_col + 4
-                    if (list_content_col is not None and indent >= list_content_col)
-                    else 4
-                )
-                m_raw = _RAW_HTML_OPEN_RE.match(stripped) if indent <= 3 else None
-                if can_start_indented and indent >= threshold:
-                    in_indented_code = True
-                    indented_base = threshold
-                    blank = True
-                elif m_raw is not None:
-                    tag_name = m_raw.group(1).lower()
-                    end_re = re.compile(rf"</{tag_name}>", re.I)
-                    blank = True
-                    if not end_re.search(line):
-                        raw_html_end_re = end_re
-                    else:
-                        can_start_indented = True
-                elif indent <= 3 and re.match(r"(`{3,}|~{3,})", stripped):
-                    m_open = re.match(r"(`{3,}|~{3,})", stripped)
-                    if m_open is not None and not (m_open.group(1)[0] == "`" and "`" in stripped[len(m_open.group(1)) :]):
-                        fence = m_open.group(1)
-                        blank = True
-                        can_start_indented = True
-                    else:
-                        can_start_indented = False
-                elif _MD_HEADING_RE.match(line) or _GFM_THEMATIC_BREAK_RE.match(line):
-                    list_content_col = None
-                    can_start_indented = True
-                else:
-                    lm_match = _LIST_MARKER_RE.match(line)
-                    max_list_indent = (list_content_col + 3) if list_content_col is not None else 3
-                    if lm_match is not None and indent <= max_list_indent:
-                        marker_end = _leading_columns(lm_match.group(1)) + len(lm_match.group(2))
-                        after_spaces = lm_match.group(3)
-                        if after_spaces:
-                            pad = _leading_columns(lm_match.group(1) + lm_match.group(2) + after_spaces) - marker_end
-                            list_content_col = marker_end + (1 if pad >= 5 else pad)
-                        else:
-                            list_content_col = marker_end + 1
-                        can_start_indented = not stripped[len(lm_match.group(2)) :].strip()
-                    else:
-                        can_start_indented = False
-
-        if blank:
-            for i in range(pos, end):
-                if out[i] != "\n":
-                    out[i] = " "
-    return "".join(out)
-
-
-def _code_mask(text: str) -> str:
-    """Blank both fenced code blocks and inline code spans (matching `tools/research/moves.py`)."""
-    masked = _fence_mask(text)
-    runs = [(m.start(), m.end()) for m in re.finditer(r"`+", masked)]
-    by_length: dict[int, list[int]] = defaultdict(list)
-    for k, (a, b) in enumerate(runs):
-        by_length[b - a].append(k)
-    position = {k: i for ks in by_length.values() for i, k in enumerate(ks)}
-    result, k, done = list(masked), 0, -1
-    while k < len(runs):
-        a, b = runs[k]
-        if a < done:
-            k += 1
-            continue
-        same = by_length[b - a]
-        i = position[k] + 1
-        while i < len(same) and runs[same[i]][0] < done:
-            i += 1
-        if i < len(same) and "\n\n" not in masked[b : runs[same[i]][0]]:
-            end = runs[same[i]][1]
-            for x in range(a, end):
-                if result[x] != "\n":
-                    result[x] = " "
-            done = end
-        k += 1
-    return "".join(result)
-
-
-def _slug_text(heading: str) -> str:
-    heading = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    heading = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    heading = re.sub(r"\[([^\]]*)\]\[[^\]]*\]", r"\1", heading)
-    heading = re.sub(r"<[^>]*>", "", heading)
-    heading = heading.replace("`", "")
-    heading = re.sub(r"(?<![\w])[*_]+|[*_]+(?![\w])", "", heading)
-    heading = re.sub(r"&(?:[a-zA-Z]+|#\d+);", "", heading)
-    return heading
-
-
-def _github_slug(heading: str) -> str:
-    text = _slug_text(heading).strip().lower()
-    kept = "".join(
-        c
-        for c in text
-        if c in " -" or unicodedata.category(c)[0] in "LMN" or unicodedata.category(c) == "Pc"
-    )
-    return kept.replace(" ", "-")
-
-
-_HTML_ENTITY_RE = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#[xX][0-9A-Fa-f]{1,6});")
-_INLINE_HTML_TAG_RE = re.compile(r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?/?>", re.S)
-
-
-def _rendered_label(label: str) -> str:
-    """Render a CommonMark+GFM inline label to its visible plain text:
-    - preserves code spans verbatim (stripping CommonMark single leading/trailing pad spaces);
-    - unescapes backslash ASCII punctuation and HTML character references outside code spans;
-    - strips HTML tags/comments outside code spans;
-    - resolves CommonMark `*`/`_` and GFM `~` emphasis delimiters (including intraword `S5.**7**`)
-      while keeping intraword `_` in Lean identifiers (`real_thm`) intact."""
-    tokens: list[list] = []  # ["lit", str] or ["delim", ch, cur_cnt, orig_cnt, can_open, can_close]
-    i, n = 0, len(label)
-    while i < n:
-        ch = label[i]
-        if ch == "`":
-            j = i
-            while j < n and label[j] == "`":
-                j += 1
-            run_len = j - i
-            k = j
-            close_start = -1
-            while k < n:
-                if label[k] == "`":
-                    m = k
-                    while m < n and label[m] == "`":
-                        m += 1
-                    if m - k == run_len:
-                        close_start = k
-                        break
-                    k = m
-                    continue
-                k += 1
-            if close_start != -1:
-                inner = label[j:close_start].replace("\n", " ")
-                if len(inner) >= 2 and inner[0] == " " and inner[-1] == " " and inner.strip(" "):
-                    inner = inner[1:-1]
-                tokens.append(["lit", inner])
-                i = close_start + run_len
-                continue
-            tokens.append(["lit", label[i:j]])
-            i = j
-            continue
-        if ch == "\\" and i + 1 < n and label[i + 1] in "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~":
-            tokens.append(["lit", label[i + 1]])
-            i += 2
-            continue
-        if ch == "<":
-            tm = _INLINE_HTML_TAG_RE.match(label, i)
-            if tm is not None:
-                i = tm.end()
-                continue
-        if ch == "&":
-            em = _HTML_ENTITY_RE.match(label, i)
-            if em is not None:
-                tokens.append(["lit", html_unescape(em.group(0))])
-                i = em.end()
-                continue
-        if ch in ("*", "_", "~"):
-            j = i
-            while j < n and label[j] == ch:
-                j += 1
-            cnt = j - i
-            before = label[i - 1] if i > 0 else "\n"
-            after = label[j] if j < n else "\n"
-            b_ws = before.isspace()
-            a_ws = after.isspace()
-            b_p = (not b_ws) and (unicodedata.category(before)[0] in "PS")
-            a_p = (not a_ws) and (unicodedata.category(after)[0] in "PS")
-            left_flank = (not a_ws) and ((not a_p) or b_ws or b_p)
-            right_flank = (not b_ws) and ((not b_p) or a_ws or a_p)
-            if ch == "_":
-                can_open = left_flank and ((not right_flank) or b_p)
-                can_close = right_flank and ((not left_flank) or a_p)
-            else:
-                can_open = left_flank
-                can_close = right_flank
-            tokens.append(["delim", ch, cnt, cnt, can_open, can_close])
-            i = j
-            continue
-        tokens.append(["lit", ch])
-        i += 1
-
-    # CommonMark emphasis / GFM strikethrough delimiter matching
-    for idx, tok in enumerate(tokens):
-        if tok[0] != "delim":
-            continue
-        while tok[2] > 0 and tok[5]:  # cur_cnt > 0 and can_close
-            ch = tok[1]
-            opener_idx = -1
-            for k in range(idx - 1, -1, -1):
-                cand = tokens[k]
-                if cand[0] != "delim" or cand[1] != ch or cand[2] <= 0 or not cand[4]:
-                    continue
-                if ch == "~":
-                    if cand[2] != tok[2] or tok[2] > 2:
-                        continue
-                elif (cand[4] and cand[5]) or (tok[4] and tok[5]):
-                    if (cand[3] + tok[3]) % 3 == 0 and not (cand[3] % 3 == 0 and tok[3] % 3 == 0):
-                        continue
-                opener_idx = k
-                break
-            if opener_idx == -1:
-                break
-            opener = tokens[opener_idx]
-            use = tok[2] if ch == "~" else (2 if (opener[2] >= 2 and tok[2] >= 2) else 1)
-            opener[2] -= use
-            tok[2] -= use
-            for mid in range(opener_idx + 1, idx):
-                if tokens[mid][0] == "delim":
-                    tokens[mid][4] = False
-                    tokens[mid][5] = False
-
-    parts = []
-    for tok in tokens:
-        if tok[0] == "lit":
-            parts.append(tok[1])
-        elif tok[2] > 0:
-            parts.append(tok[1] * tok[2])
-    return "".join(parts).strip()
-
-
-def _mask_fences_and_comments(text: str) -> str:
-    """Blank fenced code blocks and real HTML comments in CommonMark left-to-right precedence
-    order, keeping inline code spans visible so literal `<!--` inside inline code never blanks
-    subsequent headings or table rows."""
-    fenced = _fence_mask(text)
-    out = list(fenced)
-    i, n = 0, len(fenced)
-    while i < n:
-        if fenced[i] == "`":
-            j = i
-            while j < n and fenced[j] == "`":
-                j += 1
-            run_len = j - i
-            k = j
-            close_end = -1
-            while k < n:
-                if fenced[k : k + 2] == "\n\n":
-                    break
-                if fenced[k] == "`":
-                    m = k
-                    while m < n and fenced[m] == "`":
-                        m += 1
-                    if m - k == run_len:
-                        close_end = m
-                        break
-                    k = m
-                    continue
-                k += 1
-            i = close_end if close_end != -1 else j
-            continue
-        if fenced[i : i + 4] == "<!--":
-            end = fenced.find("-->", i + 4)
-            stop = (end + 3) if end != -1 else n
-            for x in range(i, stop):
-                if out[x] != "\n":
-                    out[x] = " "
-            i = stop
-            continue
-        i += 1
-    return "".join(out)
-
-
-def _non_rendered_mask(text: str) -> str:
-    """Blank fenced code blocks, then scan left-to-right to blank inline code spans and HTML
-    comments in CommonMark precedence order while preserving offsets and newlines."""
-    fenced = _fence_mask(text)
-    out = list(fenced)
-    i, n = 0, len(fenced)
-    while i < n:
-        if fenced[i : i + 4] == "<!--":
-            end = fenced.find("-->", i + 4)
-            stop = (end + 3) if end != -1 else n
-            for x in range(i, stop):
-                if out[x] != "\n":
-                    out[x] = " "
-            i = stop
-            continue
-        if fenced[i] == "`":
-            j = i
-            while j < n and fenced[j] == "`":
-                j += 1
-            run_len = j - i
-            k = j
-            close_end = -1
-            while k < n:
-                if fenced[k : k + 2] == "\n\n":
-                    break
-                if fenced[k] == "`":
-                    m = k
-                    while m < n and fenced[m] == "`":
-                        m += 1
-                    if m - k == run_len:
-                        close_end = m
-                        break
-                    k = m
-                    continue
-                k += 1
-            if close_end != -1:
-                for x in range(i, close_end):
-                    if out[x] != "\n":
-                        out[x] = " "
-                i = close_end
-                continue
-            i = j
-            continue
-        i += 1
-    return "".join(out)
-
-
-def _norm_ref_label(label: str) -> str:
-    return re.sub(r"\s+", " ", label.strip()).casefold()
-
-
-_REF_DEF_RE = re.compile(
-    r"""^ {0,3}\[([^\]\n]+)\]:[ \t]*(?:\n[ \t]*)?(?:<([^>\n]+)>|(\S+))(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*$""",
-    re.M,
-)
-
-
-def _parse_inline_dest(text: str, start_after_lparen: int) -> tuple[str, int] | None:
-    """Parse `(dest [title])` starting immediately after `(`. Returns `(unescaped_dest, close_paren_idx)` or None."""
-    n = len(text)
-    k = start_after_lparen
-    while k < n and text[k] in " \t\n":
-        k += 1
-    if k >= n:
-        return None
-    if text[k] == "<":
-        k += 1
-        dest_start = k
-        while k < n and text[k] not in ">\n":
-            if text[k] == "\\" and k + 1 < n:
-                k += 2
-                continue
-            k += 1
-        if k >= n or text[k] != ">":
-            return None
-        dest = text[dest_start:k]
-        k += 1
-    else:
-        dest_start = k
-        pdepth = 0
-        while k < n and text[k] not in " \t\n":
-            if text[k] == "\\" and k + 1 < n:
-                k += 2
-                continue
-            if text[k] == "(":
-                pdepth += 1
-            elif text[k] == ")":
-                if pdepth == 0:
-                    break
-                pdepth -= 1
-            k += 1
-        dest = text[dest_start:k]
-    if not dest:
-        return None
-    while k < n and text[k] in " \t\n":
-        k += 1
-    if k < n and text[k] in ('"', "'", "("):
-        delim = ")" if text[k] == "(" else text[k]
-        k += 1
-        while k < n and text[k] != delim:
-            if text[k] == "\\" and k + 1 < n:
-                k += 2
-                continue
-            k += 1
-        if k >= n or text[k] != delim:
-            return None
-        k += 1
-        while k < n and text[k] in " \t\n":
-            k += 1
-    if k >= n or text[k] != ")":
-        return None
-    dest = html_unescape(re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", dest))
-    return dest, k
-
-
-def _find_matching_rbracket(scan_masked: str, open_bracket: int) -> int:
-    """Find matching `]` for `[` at `open_bracket` within the same paragraph, or -1."""
-    n = len(scan_masked)
-    depth = 0
-    j = open_bracket + 1
-    while j < n:
-        if j > open_bracket + 1 and scan_masked[j] == "\n" and scan_masked[j - 1] == "\n":
-            return -1
-        ch = scan_masked[j]
-        if ch == "[" and scan_masked[j - 1] != "\\":
-            depth += 1
-        elif ch == "]" and scan_masked[j - 1] != "\\":
-            if depth == 0:
-                return j
-            depth -= 1
-        j += 1
-    return -1
-
-
-class _HTMLAnchorExtractor(HTMLParser):
-    """Stdlib HTML5 attribute parser for `<a>` elements: reads ONLY exact `href` (never `data-href`)
-    and slices visible inner text from the original source using line/column offsets."""
-
-    def __init__(self, raw_text: str, line_starts: list[int], is_consumed_fn) -> None:
-        super().__init__(convert_charrefs=False)
-        self._raw = raw_text
-        self._line_starts = line_starts
-        self._is_consumed = is_consumed_fn
-        self._active: tuple[int, int, str] | None = None
-        self.anchors: list[tuple[int, str, str]] = []
-
-    def _offset(self) -> int:
-        ln, col = self.getpos()
-        return self._line_starts[ln - 1] + col
-
-    def _flush_active(self, end_off: int) -> None:
-        if self._active is None:
-            return
-        start_off, inner_start, href = self._active
-        inner_raw = self._raw[inner_start:end_off]
-        self.anchors.append((start_off, inner_raw, href))
-        self._active = None
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() != "a":
-            return
-        start_off = self._offset()
-        if self._active is not None:
-            self._flush_active(start_off)
-        if self._is_consumed(start_off):
-            return
-        href: str | None = None
-        for attr_name, attr_val in attrs:
-            if attr_name.lower() == "href" and attr_val is not None:
-                # HTMLParser has ALREADY entity-decoded attribute values once; do NOT decode again.
-                href = attr_val.strip()
-                break
-        if href:
-            raw_tag = self.get_starttag_text() or ""
-            self._active = (start_off, start_off + len(raw_tag), href)
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag.lower() != "a" or self._active is None:
-            return
-        self._flush_active(self._offset())
-
-    def close(self) -> None:
-        super().close()
-        if self._active is not None:
-            self._flush_active(len(self._raw))
-
-
-def _extract_ref_defs(text: str) -> dict[str, str]:
-    """Extract CommonMark reference-link definitions outside code blocks, inline code, and comments."""
-    masked = _non_rendered_mask(text)
-    ref_defs: dict[str, str] = {}
-    for m in _REF_DEF_RE.finditer(masked):
-        raw_key = text[m.start(1) : m.end(1)]
-        norm_key = _norm_ref_label(raw_key)
-        dest_grp = 2 if m.group(2) is not None else 3
-        raw_dest = html_unescape(
-            re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", text[m.start(dest_grp) : m.end(dest_grp)])
-        )
-        if norm_key and norm_key not in ref_defs:
-            ref_defs[norm_key] = raw_dest
-    return ref_defs
-
-
-def _iter_rendered_links(text: str, *, extra_ref_defs: dict[str, str] | None = None) -> list[tuple[str, str]]:
-    """Extract rendered Markdown & HTML hyperlink nodes `(raw_label, destination)` outside fenced
-    code blocks, indented code blocks, inline code spans, and HTML comments:
-    - consumes ALL Markdown images (`![...](...)`, `![...][ref]`, `![...][]`, `![...]`) first so
-      neither image alt text nor image reference keys are ever mistaken for hyperlinks;
-    - parses inline links `[label](dest "title")` with `<dest>` and balanced parens;
-    - resolves full `[label][ref]`, collapsed `[label][]`, and shortcut `[label]` reference links;
-    - extracts HTML `<a href="...">inner</a>` via stdlib `HTMLParser` (exact `href` only)."""
-    masked = _non_rendered_mask(text)
-    ref_defs: dict[str, str] = dict(extra_ref_defs) if extra_ref_defs else {}
-    ref_def_spans: list[tuple[int, int]] = []
-    for m in _REF_DEF_RE.finditer(masked):
-        raw_key = text[m.start(1) : m.end(1)]
-        norm_key = _norm_ref_label(raw_key)
-        dest_grp = 2 if m.group(2) is not None else 3
-        raw_dest = html_unescape(
-            re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", text[m.start(dest_grp) : m.end(dest_grp)])
-        )
-        if norm_key and norm_key not in ref_defs:
-            ref_defs[norm_key] = raw_dest
-        ref_def_spans.append((m.start(), m.end()))
-
-    scan_chars = list(masked)
-    for a, b in ref_def_spans:
-        for i in range(a, b):
-            if scan_chars[i] != "\n":
-                scan_chars[i] = " "
-    scan_masked = "".join(scan_chars)
-    n = len(scan_masked)
-
-    found: list[tuple[int, str, str]] = []
-    consumed: list[tuple[int, int]] = []
-
-    def is_consumed(idx: int) -> bool:
-        return any(a <= idx < b for a, b in consumed)
-
-    # 0. Consume ALL Markdown images (`![alt](dest)`, `![alt][ref]`, `![alt][]`, `![alt]`)
-    i = 0
-    while i < n:
-        if scan_masked[i : i + 2] == "![" and (i == 0 or scan_masked[i - 1] != "\\"):
-            close_idx = _find_matching_rbracket(scan_masked, i + 1)
-            if close_idx != -1:
-                if close_idx + 1 < n and scan_masked[close_idx + 1] == "(":
-                    parsed = _parse_inline_dest(text, close_idx + 2)
-                    if parsed is not None:
-                        _dest, end_paren = parsed
-                        consumed.append((i, end_paren + 1))
-                        i = end_paren + 1
-                        continue
-                if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
-                    r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
-                    if r_end != -1:
-                        raw_alt = text[i + 2 : close_idx]
-                        raw_ref = text[close_idx + 2 : r_end]
-                        key = _norm_ref_label(raw_alt if not raw_ref.strip() else raw_ref)
-                        if key in ref_defs:
-                            consumed.append((i, r_end + 1))
-                            i = r_end + 1
-                            continue
-                raw_alt = text[i + 2 : close_idx]
-                if _norm_ref_label(raw_alt) in ref_defs:
-                    consumed.append((i, close_idx + 1))
-                    i = close_idx + 1
-                    continue
-        i += 1
-
-    # 1. Inline hyperlinks `[label](dest ...)` (excluding already-consumed images)
-    pos = 0
-    while True:
-        close_idx = scan_masked.find("](", pos)
-        if close_idx == -1:
-            break
-        pos = close_idx + 2
-        if is_consumed(close_idx):
-            continue
-        depth = 0
-        open_idx = -1
-        j = close_idx - 1
-        while j >= 0:
-            if j > 0 and scan_masked[j] == "\n" and scan_masked[j - 1] == "\n":
-                break
-            ch = scan_masked[j]
-            if ch == "]" and (j == 0 or scan_masked[j - 1] != "\\"):
-                depth += 1
-            elif ch == "[" and (j == 0 or scan_masked[j - 1] != "\\"):
-                if depth == 0:
-                    open_idx = j
-                    break
-                depth -= 1
-            j -= 1
-        if open_idx == -1 or is_consumed(open_idx):
-            continue
-        if open_idx > 0 and scan_masked[open_idx - 1] == "!" and (open_idx == 1 or scan_masked[open_idx - 2] != "\\"):
-            continue
-        parsed = _parse_inline_dest(text, close_idx + 2)
-        if parsed is None:
-            continue
-        dest, end_paren = parsed
-        raw_label = text[open_idx + 1 : close_idx]
-        found.append((open_idx, raw_label, dest))
-        consumed.append((open_idx, end_paren + 1))
-        pos = end_paren + 1
-
-    # 2. Reference-style hyperlinks `[label][ref]`, `[label][]`, and shortcut `[label]`
-    if ref_defs:
-        i = 0
-        while i < n:
-            if scan_masked[i] != "[" or (i > 0 and scan_masked[i - 1] == "\\") or is_consumed(i):
-                i += 1
-                continue
-            if i > 0 and scan_masked[i - 1] == "!" and (i == 1 or scan_masked[i - 2] != "\\"):
-                i += 1
-                continue
-            close_idx = _find_matching_rbracket(scan_masked, i)
-            if close_idx == -1 or is_consumed(close_idx):
-                i += 1
-                continue
-            raw_label = text[i + 1 : close_idx]
-            if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
-                r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
-                if r_end != -1 and not is_consumed(r_end):
-                    raw_ref = text[close_idx + 2 : r_end]
-                    key = _norm_ref_label(raw_label if not raw_ref.strip() else raw_ref)
-                    if key in ref_defs:
-                        found.append((i, raw_label, ref_defs[key]))
-                        consumed.append((i, r_end + 1))
-                        i = r_end + 1
-                        continue
-            key = _norm_ref_label(raw_label)
-            if key in ref_defs and not (close_idx + 1 < n and scan_masked[close_idx + 1] == "("):
-                found.append((i, raw_label, ref_defs[key]))
-                consumed.append((i, close_idx + 1))
-                i = close_idx + 1
-                continue
-            i += 1
-
-    # 3. Rendered HTML `<a href="...">inner</a>` via stdlib HTMLParser (exact `href` attribute only)
-    line_starts = [0]
-    for idx_ch, ch in enumerate(scan_masked):
-        if ch == "\n":
-            line_starts.append(idx_ch + 1)
-    extractor = _HTMLAnchorExtractor(text, line_starts, is_consumed)
-    extractor.feed(scan_masked)
-    extractor.close()
-    found.extend(extractor.anchors)
-
-    found.sort(key=lambda item: item[0])
-    return [(lbl, dest) for _off, lbl, dest in found]
-
-
-def _extract_md_anchors(md_text: str) -> set[str]:
-    """Extract GitHub heading anchors (ATX/setext with `-1`, `-2` duplicate suffixes, preserving
-    visible inline-code text in headings and never letting literal `<!--` inside inline code hide
-    later headings) and HTML ids outside YAML front matter, code, and HTML comments."""
-    visible = _mask_fences_and_comments(md_text)
-    lines = _split_source_lines(visible)
-    start = 0
-    if lines and lines[0].strip() == "---":
-        for k in range(1, len(lines)):
-            if lines[k].strip() in ("---", "..."):
-                start = k + 1
-                break
-    found: set[str] = set()
-    counts: dict[str, int] = {}
-
-    def add(heading: str) -> None:
-        slug = _github_slug(heading)
-        if not slug:
-            return
-        n = counts.get(slug, 0)
-        counts[slug] = n + 1
-        found.add(slug if not n else f"{slug}-{n}")
-
-    previous = ""
-    for k in range(start, len(lines)):
-        line = lines[k]
-        m = _MD_HEADING_RE.match(line)
-        if m:
-            add(m.group(2) or "")
-            previous = ""
-            continue
-        if (
-            previous.strip()
-            and re.match(r"^ {0,3}(=+|-+)[ \t]*$", line)
-            and not re.match(r"^ {0,3}([-*+]|\d+[.)])\s", previous)
-            and not previous.lstrip().startswith(("|", ">"))
-            and not _MD_HEADING_RE.match(previous)
-        ):
-            add(previous.strip())
-            previous = ""
-            continue
-        previous = line
-    body_non_rendered_masked = _non_rendered_mask("\n".join(lines[start:]))
-    found |= {m.group(2) for m in _MD_ANCHOR_ATTR_RE.finditer(body_non_rendered_masked)}
-    return found
-
-
 _LEAN_DECL_RE = re.compile(
     r"^(?:(?:noncomputable|private|protected|partial|unsafe|scoped|local)\s+)*"
     r"(?:theorem|def|structure|inductive|abbrev|class|instance)\s+([A-Za-z_][A-Za-z0-9_'.]*)"
@@ -1272,6 +378,1141 @@ def build_lean_decl_index(
     return dict(decl_index)
 
 
+# ------------------------------------------------------- Single-Parse CommonMark + GFM engine
+
+
+_MD_ATX_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
+_MD_SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
+_MD_THEMATIC_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
+_MD_LIST_RE = re.compile(r"^([ \t]*)((?:[-*+]|\d{1,9}[.)]))([ \t]+|$)")
+_MD_FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+# CommonMark §4.6 HTML Block Types 1–7
+_HTML_TYPE1_OPEN_RE = re.compile(r"^ {0,3}<(pre|script|style|textarea)(?:[ \t>]|$)", re.I)
+_HTML_TYPE2_OPEN_RE = re.compile(r"^ {0,3}<!--")
+_HTML_TYPE3_OPEN_RE = re.compile(r"^ {0,3}<\?")
+_HTML_TYPE4_OPEN_RE = re.compile(r"^ {0,3}<![A-Z]")
+_HTML_TYPE5_OPEN_RE = re.compile(r"^ {0,3}<!\[CDATA\[")
+_HTML_TYPE6_TAGS = (
+    "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|"
+    "dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|"
+    "h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|"
+    "noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|"
+    "thead|title|tr|track|ul"
+)
+_HTML_TYPE6_OPEN_RE = re.compile(rf"^ {{0,3}}</?(?:{_HTML_TYPE6_TAGS})(?:[ \t>]|/>|$)", re.I)
+_HTML_ATTR_SPEC = r"""(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)"""
+_HTML_OPEN_TAG_RE = rf"<[A-Za-z][A-Za-z0-9-]*{_HTML_ATTR_SPEC}*\s*/?>"
+_HTML_CLOSE_TAG_RE = r"</[A-Za-z][A-Za-z0-9-]*\s*>"
+_HTML_TYPE7_OPEN_RE = re.compile(rf"^ {{0,3}}(?:{_HTML_OPEN_TAG_RE}|{_HTML_CLOSE_TAG_RE})[ \t]*$")
+
+_INLINE_HTML_TAG_RE = re.compile(
+    rf"<!--.*?-->|{_HTML_CLOSE_TAG_RE}|{_HTML_OPEN_TAG_RE}",
+    re.S,
+)
+_HTML_ENTITY_RE = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#[xX][0-9A-Fa-f]{1,6});")
+_ASCII_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+_GFM_DELIM_CELL_RE = re.compile(r"^:?-{1,}:?$")
+
+
+def _leading_columns(line: str) -> int:
+    col = 0
+    for ch in line:
+        if ch == " ":
+            col += 1
+        elif ch == "\t":
+            col += 4 - (col % 4)
+        else:
+            break
+    return col
+
+
+def _strip_columns(line: str, cols: int) -> str:
+    """Strip up to `cols` leading visual columns (expanding tabs to multiples of 4)."""
+    col = 0
+    i = 0
+    n = len(line)
+    while i < n and col < cols:
+        ch = line[i]
+        if ch == " ":
+            col += 1
+            i += 1
+        elif ch == "\t":
+            tab_w = 4 - (col % 4)
+            if col + tab_w > cols:
+                rem = (col + tab_w) - cols
+                return (" " * rem) + line[i + 1 :]
+            col += tab_w
+            i += 1
+        else:
+            break
+    return line[i:]
+
+
+def _strip_bq_prefix(line: str) -> str:
+    """Strip one CommonMark blockquote marker `^ {0,3}>[ \\t]?` preserving remaining tab alignment."""
+    col = 0
+    i = 0
+    n = len(line)
+    while i < n and col < 3 and line[i] == " ":
+        col += 1
+        i += 1
+    if i >= n or line[i] != ">":
+        return line
+    col += 1
+    i += 1
+    if i < n:
+        if line[i] == " ":
+            i += 1
+        elif line[i] == "\t":
+            tab_w = 4 - (col % 4)
+            return (" " * (tab_w - 1)) + line[i + 1 :]
+    return line[i:]
+
+
+def _unescape_md_dest(raw: str) -> str:
+    out: list[str] = []
+    i, n = 0, len(raw)
+    while i < n:
+        if raw[i] == "\\" and i + 1 < n and raw[i + 1] in _ASCII_PUNCT:
+            out.append(raw[i + 1])
+            i += 2
+            continue
+        if raw[i] == "&":
+            em = _HTML_ENTITY_RE.match(raw, i)
+            if em is not None:
+                out.append(html_unescape(em.group(0)))
+                i = em.end()
+                continue
+        out.append(raw[i])
+        i += 1
+    return "".join(out)
+
+
+def _norm_ref_label(label: str) -> str:
+    return re.sub(r"\s+", " ", label.strip()).casefold()
+
+
+def _split_gfm_row(line: str) -> list[str] | None:
+    """Split a GFM §4.10 table row strictly on every unescaped `|` (BEFORE inline code spans)."""
+    s = line.strip()
+    if "|" not in s:
+        return None
+    cells: list[str] = []
+    buf: list[str] = []
+    i, n = 0, len(s)
+    while i < n:
+        ch = s[i]
+        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
+        if ch == "|":
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip())
+    if s.startswith("|") and cells and cells[0] == "":
+        cells = cells[1:]
+    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
+        cells = cells[:-1]
+    return cells if cells else None
+
+
+def _is_gfm_delimiter_row(line: str, expected_cols: int) -> bool:
+    if _leading_columns(line) > 3:
+        return False
+    cells = _split_gfm_row(line)
+    return (
+        cells is not None
+        and len(cells) == expected_cols
+        and all(_GFM_DELIM_CELL_RE.fullmatch(c) is not None for c in cells)
+    )
+
+
+def _match_open_fence(line: str) -> tuple[str, int] | None:
+    if _leading_columns(line) > 3:
+        return None
+    m = _MD_FENCE_RE.match(line)
+    if m is None:
+        return None
+    seq, info = m.group(1), m.group(2)
+    if seq[0] == "`" and "`" in info:
+        return None
+    return seq[0], len(seq)
+
+
+def _is_close_fence(line: str, fence_char: str, min_len: int) -> bool:
+    if _leading_columns(line) > 3:
+        return False
+    s = line.lstrip(" ")
+    if not s or s[0] != fence_char:
+        return False
+    j = 0
+    while j < len(s) and s[j] == fence_char:
+        j += 1
+    return j >= min_len and not s[j:].strip()
+
+
+def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | None:
+    """Parse a CommonMark §4.7 link reference definition starting at `lines[start]`.
+    Returns `(normalized_key, destination, next_line_idx)` or None."""
+    if _leading_columns(lines[start]) > 3:
+        return None
+    first = lines[start].lstrip(" ")
+    if not first.startswith("["):
+        return None
+
+    # Accumulate label across lines until unescaped `]:` (no blank lines, no unescaped `[`/`]`).
+    lbl_parts: list[str] = []
+    idx = start
+    pos = len(lines[start]) - len(first) + 1
+    found_colon = False
+    while idx < len(lines):
+        cur = lines[idx]
+        if idx > start and not cur.strip():
+            return None
+        i = pos
+        while i < len(cur):
+            ch = cur[i]
+            if ch == "\\" and i + 1 < len(cur):
+                lbl_parts.append(cur[i : i + 2])
+                i += 2
+                continue
+            if ch == "[":
+                return None
+            if ch == "]":
+                if i + 1 < len(cur) and cur[i + 1] == ":":
+                    pos = i + 2
+                    found_colon = True
+                    break
+                return None
+            lbl_parts.append(ch)
+            i += 1
+        if found_colon:
+            break
+        lbl_parts.append(" ")
+        idx += 1
+        pos = 0
+    if not found_colon:
+        return None
+    raw_label = "".join(lbl_parts)
+    if not raw_label.strip():
+        return None
+
+    # Optional spaces/tabs, optional single newline before destination.
+    rest = lines[idx][pos:].lstrip(" \t")
+    dest_line_idx = idx
+    if not rest:
+        if idx + 1 >= len(lines) or not lines[idx + 1].strip():
+            return None
+        dest_line_idx = idx + 1
+        rest = lines[dest_line_idx].lstrip(" \t")
+
+    # Parse `<dest>` (may be empty `<>`) or bare destination.
+    if rest.startswith("<"):
+        k = 1
+        while k < len(rest) and rest[k] not in ">\n":
+            if rest[k] == "\\" and k + 1 < len(rest):
+                k += 2
+                continue
+            k += 1
+        if k >= len(rest) or rest[k] != ">":
+            return None
+        raw_dest = rest[1:k]
+        after_dest = rest[k + 1 :]
+    else:
+        k = 0
+        pdepth = 0
+        while k < len(rest) and rest[k] not in " \t":
+            if rest[k] == "\\" and k + 1 < len(rest):
+                k += 2
+                continue
+            if rest[k] == "(":
+                pdepth += 1
+            elif rest[k] == ")":
+                if pdepth == 0:
+                    return None
+                pdepth -= 1
+            k += 1
+        if k == 0 or pdepth != 0:
+            return None
+        raw_dest = rest[:k]
+        after_dest = rest[k:]
+
+    # Validate optional title on same line (or next line).
+    next_idx = dest_line_idx + 1
+    if after_dest.strip():
+        if not after_dest[0].isspace():
+            return None
+        t = after_dest.lstrip(" \t")
+        if t[0] not in ('"', "'", "("):
+            return None
+        delim = ")" if t[0] == "(" else t[0]
+        m_end = 1
+        while m_end < len(t) and t[m_end] != delim:
+            if t[m_end] == "\\" and m_end + 1 < len(t):
+                m_end += 2
+                continue
+            m_end += 1
+        if m_end >= len(t) or t[m_end] != delim or t[m_end + 1 :].strip():
+            return None
+    elif next_idx < len(lines):
+        cand = lines[next_idx].lstrip(" \t")
+        if cand and cand[0] in ('"', "'", "("):
+            delim = ")" if cand[0] == "(" else cand[0]
+            m_end = 1
+            while m_end < len(cand) and cand[m_end] != delim:
+                if cand[m_end] == "\\" and m_end + 1 < len(cand):
+                    m_end += 2
+                    continue
+                m_end += 1
+            if m_end < len(cand) and cand[m_end] == delim and not cand[m_end + 1 :].strip():
+                next_idx += 1
+
+    return _norm_ref_label(raw_label), _unescape_md_dest(raw_dest), next_idx
+
+
+def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
+    line = lines[idx]
+    if not line.strip():
+        return True
+    ind = _leading_columns(line)
+    if ind <= 3:
+        if line.lstrip(" ").startswith(">"):
+            return True
+        if _match_open_fence(line) is not None:
+            return True
+        if _MD_ATX_RE.match(line) or _MD_THEMATIC_RE.match(line):
+            return True
+        if (
+            _HTML_TYPE1_OPEN_RE.match(line)
+            or _HTML_TYPE2_OPEN_RE.match(line)
+            or _HTML_TYPE3_OPEN_RE.match(line)
+            or _HTML_TYPE4_OPEN_RE.match(line)
+            or _HTML_TYPE5_OPEN_RE.match(line)
+            or _HTML_TYPE6_OPEN_RE.match(line)
+        ):
+            return True
+        lm = _MD_LIST_RE.match(line)
+        if lm is not None and (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")):
+            if line[lm.end() :].strip():
+                return True
+        if idx + 1 < len(lines):
+            hdr = _split_gfm_row(line)
+            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[idx + 1], len(hdr)):
+                return True
+    return False
+
+
+def _parse_blocks(
+    lines: list[str],
+    ref_defs: dict[str, str],
+    *,
+    top_level: bool = False,
+) -> list[dict]:
+    """Recursive CommonMark + GFM block parser producing rendered AST blocks and collecting
+    document-wide link reference definitions (including inside blockquotes and lists)."""
+    blocks: list[dict] = []
+    i, n = 0, len(lines)
+
+    # Skip YAML front matter at top level only (not headings, not HTML IDs, not links).
+    if top_level and n > 0 and lines[0].strip() == "---":
+        for k in range(1, n):
+            if lines[k].strip() in ("---", "..."):
+                i = k + 1
+                break
+
+    while i < n:
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+
+        ind = _leading_columns(line)
+
+        # 1. Indented code block (4+ leading columns at block start)
+        if ind >= 4:
+            k = i + 1
+            while k < n and (not lines[k].strip() or _leading_columns(lines[k]) >= 4):
+                k += 1
+            blocks.append({"kind": "code_block"})
+            i = k
+            continue
+
+        # 2. Blockquote container (`^ {0,3}>`) — strip prefix and recurse!
+        if line.lstrip(" ").startswith(">"):
+            bq_lines: list[str] = []
+            k = i
+            while k < n and _leading_columns(lines[k]) <= 3 and lines[k].lstrip(" ").startswith(">"):
+                bq_lines.append(_strip_bq_prefix(lines[k]))
+                k += 1
+            blocks.extend(_parse_blocks(bq_lines, ref_defs, top_level=False))
+            i = k
+            continue
+
+        # 3. Fenced code block
+        fence = _match_open_fence(line)
+        if fence is not None:
+            fchar, flen = fence
+            k = i + 1
+            while k < n and not _is_close_fence(lines[k], fchar, flen):
+                k += 1
+            blocks.append({"kind": "code_block"})
+            i = (k + 1) if k < n else n
+            continue
+
+        # 4. CommonMark §4.6 HTML Blocks Types 1–7
+        m_t1 = _HTML_TYPE1_OPEN_RE.match(line)
+        if m_t1 is not None:
+            tag = m_t1.group(1).lower()
+            end_re = re.compile(rf"</{tag}>", re.I)
+            chunk = [line]
+            k = i
+            while not end_re.search(lines[k]) and k + 1 < n:
+                k += 1
+                chunk.append(lines[k])
+            kind = "html_raw" if tag == "pre" else "html_opaque"
+            blocks.append({"kind": kind, "text": "\n".join(chunk)})
+            i = k + 1
+            continue
+
+        if _HTML_TYPE2_OPEN_RE.match(line):
+            k = i
+            while "-->" not in lines[k] and k + 1 < n:
+                k += 1
+            blocks.append({"kind": "html_comment"})
+            i = k + 1
+            continue
+
+        if _HTML_TYPE3_OPEN_RE.match(line):
+            k = i
+            while "?>" not in lines[k] and k + 1 < n:
+                k += 1
+            blocks.append({"kind": "html_opaque"})
+            i = k + 1
+            continue
+
+        if _HTML_TYPE4_OPEN_RE.match(line):
+            k = i
+            while ">" not in lines[k] and k + 1 < n:
+                k += 1
+            blocks.append({"kind": "html_opaque"})
+            i = k + 1
+            continue
+
+        if _HTML_TYPE5_OPEN_RE.match(line):
+            k = i
+            while "]]>" not in lines[k] and k + 1 < n:
+                k += 1
+            blocks.append({"kind": "html_opaque"})
+            i = k + 1
+            continue
+
+        if _HTML_TYPE6_OPEN_RE.match(line) or _HTML_TYPE7_OPEN_RE.match(line):
+            chunk = [line]
+            k = i + 1
+            while k < n and lines[k].strip():
+                chunk.append(lines[k])
+                k += 1
+            blocks.append({"kind": "html_raw", "text": "\n".join(chunk)})
+            i = k
+            continue
+
+        # 5. ATX heading
+        m_atx = _MD_ATX_RE.match(line)
+        if m_atx is not None:
+            blocks.append({"kind": "heading", "level": len(m_atx.group(1)), "text": (m_atx.group(2) or "").strip()})
+            i += 1
+            continue
+
+        # 6. Thematic break
+        if _MD_THEMATIC_RE.match(line):
+            blocks.append({"kind": "hr"})
+            i += 1
+            continue
+
+        # 7. List item container (`- `, `* `, `+ `, `1. `, `1) `) — strip item indent and recurse!
+        lm = _MD_LIST_RE.match(line)
+        if lm is not None:
+            marker_end = _leading_columns(lm.group(1)) + len(lm.group(2))
+            after = lm.group(3)
+            if after:
+                pad = _leading_columns(lm.group(1) + lm.group(2) + after) - marker_end
+                content_col = marker_end + (1 if pad >= 5 else pad)
+                first_body = _strip_columns(line[len(lm.group(1)) + len(lm.group(2)) :], content_col - marker_end)
+            else:
+                content_col = marker_end + 1
+                first_body = ""
+            item_lines = [first_body]
+            k = i + 1
+            while k < n:
+                cur = lines[k]
+                if not cur.strip():
+                    # Include blank line only if another indented line of this item follows.
+                    m_next = k + 1
+                    while m_next < n and not lines[m_next].strip():
+                        m_next += 1
+                    if m_next < n and _leading_columns(lines[m_next]) >= content_col:
+                        item_lines.append("")
+                        k += 1
+                        continue
+                    break
+                if _leading_columns(cur) >= content_col:
+                    item_lines.append(_strip_columns(cur, content_col))
+                    k += 1
+                    continue
+                if not _starts_paragraph_interrupt(lines, k) and not _MD_LIST_RE.match(cur):
+                    item_lines.append(cur.lstrip(" "))
+                    k += 1
+                    continue
+                break
+            blocks.extend(_parse_blocks(item_lines, ref_defs, top_level=False))
+            i = k
+            continue
+
+        # 8. Link reference definition (`[label]: dest [title]`)
+        ref_parsed = _try_parse_ref_def(lines, i)
+        if ref_parsed is not None:
+            rkey, rdest, next_i = ref_parsed
+            if rkey not in ref_defs:
+                ref_defs[rkey] = rdest
+            i = next_i
+            continue
+
+        # 9. GFM §4.10 Table (`header` + matching delimiter row)
+        if i + 1 < n:
+            hdr = _split_gfm_row(line)
+            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
+                ncols = len(hdr)
+                body_rows: list[list[str]] = []
+                k = i + 2
+                while k < n:
+                    rline = lines[k]
+                    if not rline.strip() or _leading_columns(rline) > 3:
+                        break
+                    if (
+                        rline.lstrip(" ").startswith(">")
+                        or _match_open_fence(rline) is not None
+                        or _MD_ATX_RE.match(rline)
+                        or _MD_THEMATIC_RE.match(rline)
+                        or _HTML_TYPE1_OPEN_RE.match(rline)
+                        or _HTML_TYPE2_OPEN_RE.match(rline)
+                        or _HTML_TYPE6_OPEN_RE.match(rline)
+                    ):
+                        break
+                    cells = _split_gfm_row(rline)
+                    if cells is None:
+                        break
+                    if len(cells) < ncols:
+                        cells = cells + [""] * (ncols - len(cells))
+                    elif len(cells) > ncols:
+                        cells = cells[:ncols]
+                    body_rows.append(cells)
+                    k += 1
+                blocks.append({"kind": "gfm_table", "header": hdr, "rows": body_rows})
+                i = k
+                continue
+
+        # 10. Paragraph or Setext heading
+        para_lines = [line]
+        k = i + 1
+        setext_level: int | None = None
+        while k < n:
+            cur = lines[k]
+            if not cur.strip():
+                break
+            sm = _MD_SETEXT_RE.match(cur)
+            if sm is not None:
+                setext_level = 1 if sm.group(1)[0] == "=" else 2
+                k += 1
+                break
+            if _starts_paragraph_interrupt(lines, k):
+                break
+            para_lines.append(cur)
+            k += 1
+        if setext_level is not None:
+            blocks.append({"kind": "heading", "level": setext_level, "text": " ".join(x.strip() for x in para_lines)})
+        else:
+            blocks.append({"kind": "paragraph", "text": "\n".join(para_lines)})
+        i = k
+
+    return blocks
+
+
+def _inline_non_rendered_mask(text: str) -> str:
+    """Mask inline code spans and inline HTML comments left-to-right in CommonMark precedence order."""
+    out = list(text)
+    i, n = 0, len(text)
+    while i < n:
+        if text[i : i + 4] == "<!--":
+            end = text.find("-->", i + 4)
+            stop = (end + 3) if end != -1 else n
+            for x in range(i, stop):
+                if out[x] != "\n":
+                    out[x] = " "
+            i = stop
+            continue
+        if text[i] == "`":
+            j = i
+            while j < n and text[j] == "`":
+                j += 1
+            run_len = j - i
+            k = j
+            close_end = -1
+            while k < n:
+                if text[k] == "`":
+                    m = k
+                    while m < n and text[m] == "`":
+                        m += 1
+                    if m - k == run_len:
+                        close_end = m
+                        break
+                    k = m
+                    continue
+                k += 1
+            if close_end != -1:
+                for x in range(i, close_end):
+                    if out[x] != "\n":
+                        out[x] = " "
+                i = close_end
+                continue
+            i = j
+            continue
+        i += 1
+    return "".join(out)
+
+
+def _rendered_label(label: str) -> str:
+    """Render a CommonMark+GFM inline label to its visible plain text:
+    - preserves code spans verbatim (stripping CommonMark single pad spaces);
+    - unescapes backslash ASCII punctuation and HTML character references outside code spans;
+    - strips HTML tags (including quoted attributes containing `>`) and HTML comments outside code;
+    - resolves CommonMark §6.2 `*`/`_` and GFM `~` emphasis delimiters (including intraword
+      `S5.**7**`) while keeping intraword `_` in Lean identifiers (`real_thm`) intact."""
+    tokens: list[list] = []
+    i, n = 0, len(label)
+    while i < n:
+        ch = label[i]
+        if ch == "`":
+            j = i
+            while j < n and label[j] == "`":
+                j += 1
+            run_len = j - i
+            k = j
+            close_start = -1
+            while k < n:
+                if label[k] == "`":
+                    m = k
+                    while m < n and label[m] == "`":
+                        m += 1
+                    if m - k == run_len:
+                        close_start = k
+                        break
+                    k = m
+                    continue
+                k += 1
+            if close_start != -1:
+                inner = label[j:close_start].replace("\n", " ")
+                if len(inner) >= 2 and inner[0] == " " and inner[-1] == " " and inner.strip(" "):
+                    inner = inner[1:-1]
+                tokens.append(["lit", inner])
+                i = close_start + run_len
+                continue
+            tokens.append(["lit", label[i:j]])
+            i = j
+            continue
+        if ch == "\\" and i + 1 < n and label[i + 1] in _ASCII_PUNCT:
+            tokens.append(["lit", label[i + 1]])
+            i += 2
+            continue
+        if ch == "<":
+            tm = _INLINE_HTML_TAG_RE.match(label, i)
+            if tm is not None:
+                i = tm.end()
+                continue
+        if ch == "&":
+            em = _HTML_ENTITY_RE.match(label, i)
+            if em is not None:
+                tokens.append(["lit", html_unescape(em.group(0))])
+                i = em.end()
+                continue
+        if ch in ("*", "_", "~"):
+            j = i
+            while j < n and label[j] == ch:
+                j += 1
+            cnt = j - i
+            before = label[i - 1] if i > 0 else "\n"
+            after = label[j] if j < n else "\n"
+            b_ws = before.isspace()
+            a_ws = after.isspace()
+            b_p = (not b_ws) and (unicodedata.category(before)[0] in "PS")
+            a_p = (not a_ws) and (unicodedata.category(after)[0] in "PS")
+            left_flank = (not a_ws) and ((not a_p) or b_ws or b_p)
+            right_flank = (not b_ws) and ((not b_p) or a_ws or a_p)
+            if ch == "_":
+                can_open = left_flank and ((not right_flank) or b_p)
+                can_close = right_flank and ((not left_flank) or a_p)
+            else:
+                can_open = left_flank
+                can_close = right_flank
+            tokens.append(["delim", ch, cnt, cnt, can_open, can_close])
+            i = j
+            continue
+        tokens.append(["lit", ch])
+        i += 1
+
+    for idx, tok in enumerate(tokens):
+        if tok[0] != "delim":
+            continue
+        while tok[2] > 0 and tok[5]:
+            ch = tok[1]
+            opener_idx = -1
+            for k in range(idx - 1, -1, -1):
+                cand = tokens[k]
+                if cand[0] != "delim" or cand[1] != ch or cand[2] <= 0 or not cand[4]:
+                    continue
+                if ch == "~":
+                    if cand[2] != tok[2] or tok[2] > 2:
+                        continue
+                elif (cand[4] and cand[5]) or (tok[4] and tok[5]):
+                    if (cand[3] + tok[3]) % 3 == 0 and not (cand[3] % 3 == 0 and tok[3] % 3 == 0):
+                        continue
+                opener_idx = k
+                break
+            if opener_idx == -1:
+                break
+            opener = tokens[opener_idx]
+            use = tok[2] if ch == "~" else (2 if (opener[2] >= 2 and tok[2] >= 2) else 1)
+            opener[2] -= use
+            tok[2] -= use
+            for mid in range(opener_idx + 1, idx):
+                if tokens[mid][0] == "delim":
+                    tokens[mid][4] = False
+                    tokens[mid][5] = False
+
+    parts = []
+    for tok in tokens:
+        if tok[0] == "lit":
+            parts.append(tok[1])
+        elif tok[2] > 0:
+            parts.append(tok[1] * tok[2])
+    return "".join(parts).strip()
+
+
+def _github_slug(heading: str) -> str:
+    # Remove link/image destinations first, then render visible inline text.
+    h = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h)
+    h = re.sub(r"\[([^\]]*)\]\[[^\]]*\]", r"\1", h)
+    text = _rendered_label(h).lower()
+    kept = "".join(
+        c
+        for c in text
+        if c in " -" or unicodedata.category(c)[0] in "LMN" or unicodedata.category(c) == "Pc"
+    )
+    return kept.replace(" ", "-")
+
+
+def _parse_inline_dest(text: str, start_after_lparen: int) -> tuple[str, int] | None:
+    """Parse `(dest [title])` starting after `(`. Allows empty destinations `()` and `(<>)`."""
+    n = len(text)
+    k = start_after_lparen
+    while k < n and text[k] in " \t\n":
+        k += 1
+    if k >= n:
+        return None
+    if text[k] == ")":
+        return "", k
+    if text[k] == "<":
+        k += 1
+        dest_start = k
+        while k < n and text[k] not in ">\n":
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            k += 1
+        if k >= n or text[k] != ">":
+            return None
+        dest = text[dest_start:k]
+        k += 1
+    else:
+        dest_start = k
+        pdepth = 0
+        while k < n and text[k] not in " \t\n":
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            if text[k] == "(":
+                pdepth += 1
+            elif text[k] == ")":
+                if pdepth == 0:
+                    break
+                pdepth -= 1
+            k += 1
+        dest = text[dest_start:k]
+    while k < n and text[k] in " \t\n":
+        k += 1
+    if k < n and text[k] in ('"', "'", "("):
+        delim = ")" if text[k] == "(" else text[k]
+        k += 1
+        while k < n and text[k] != delim:
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            k += 1
+        if k >= n or text[k] != delim:
+            return None
+        k += 1
+        while k < n and text[k] in " \t\n":
+            k += 1
+    if k >= n or text[k] != ")":
+        return None
+    return _unescape_md_dest(dest), k
+
+
+def _find_matching_rbracket(scan_masked: str, open_bracket: int) -> int:
+    n = len(scan_masked)
+    depth = 0
+    j = open_bracket + 1
+    while j < n:
+        ch = scan_masked[j]
+        if ch == "[" and scan_masked[j - 1] != "\\":
+            depth += 1
+        elif ch == "]" and scan_masked[j - 1] != "\\":
+            if depth == 0:
+                return j
+            depth -= 1
+        j += 1
+    return -1
+
+
+class _HTMLAnchorAndIdExtractor(HTMLParser):
+    """Stdlib HTML5 attribute parser extracting exact `href` on `<a>` (including empty `""`, never
+    `data-href`, never double-decoding) and exact `id`/`name` anchor attributes."""
+
+    def __init__(self, raw_text: str, line_starts: list[int], is_consumed_fn) -> None:
+        super().__init__(convert_charrefs=False)
+        self._raw = raw_text
+        self._line_starts = line_starts
+        self._is_consumed = is_consumed_fn
+        self._active: tuple[int, int, str] | None = None
+        self.anchors: list[tuple[int, str, str]] = []
+        self.ids: set[str] = set()
+
+    def _offset(self) -> int:
+        ln, col = self.getpos()
+        return self._line_starts[ln - 1] + col
+
+    def _flush_active(self, end_off: int) -> None:
+        if self._active is None:
+            return
+        start_off, inner_start, href = self._active
+        self.anchors.append((start_off, self._raw[inner_start:end_off], href))
+        self._active = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        start_off = self._offset()
+        for attr_name, attr_val in attrs:
+            if attr_name.lower() in ("id", "name") and attr_val:
+                self.ids.add(attr_val)
+        if tag.lower() != "a":
+            return
+        if self._active is not None:
+            self._flush_active(start_off)
+        if self._is_consumed(start_off):
+            return
+        href: str | None = None
+        for attr_name, attr_val in attrs:
+            if attr_name.lower() == "href" and attr_val is not None:
+                # HTMLParser has already decoded character refs in `attrs` once; do NOT decode again.
+                href = attr_val.strip()
+                break
+        if href is not None:
+            raw_tag = self.get_starttag_text() or ""
+            self._active = (start_off, start_off + len(raw_tag), href)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "a" or self._active is None:
+            return
+        self._flush_active(self._offset())
+
+    def close(self) -> None:
+        super().close()
+        if self._active is not None:
+            self._flush_active(len(self._raw))
+
+
+def _extract_html_only(raw_html: str) -> tuple[list[tuple[str, str]], set[str]]:
+    """Extract raw HTML `<a>` hyperlinks and `id`/`name` attributes from an HTML block (ignoring HTML comments)."""
+    masked = re.sub(
+        r"<!--.*?-->|<!--.*\Z",
+        lambda m: "".join("\n" if ch == "\n" else " " for ch in m.group(0)),
+        raw_html,
+        flags=re.S,
+    )
+    line_starts = [0]
+    for idx_ch, ch in enumerate(masked):
+        if ch == "\n":
+            line_starts.append(idx_ch + 1)
+    ext = _HTMLAnchorAndIdExtractor(raw_html, line_starts, lambda _off: False)
+    ext.feed(masked)
+    ext.close()
+    return [(lbl, dest) for _off, lbl, dest in ext.anchors], ext.ids
+
+
+def _extract_inline_links_and_ids(
+    chunk: str,
+    ref_defs: dict[str, str],
+) -> tuple[list[tuple[str, str]], set[str]]:
+    """Extract rendered Markdown hyperlinks, HTML `<a>` tags, and HTML `id`/`name` attrs from an
+    inline Markdown chunk (paragraph, heading, or GFM table cell), consuming images first."""
+    scan_masked = _inline_non_rendered_mask(chunk)
+    n = len(scan_masked)
+    found: list[tuple[int, str, str]] = []
+    consumed: list[tuple[int, int]] = []
+
+    def is_consumed(idx: int) -> bool:
+        return any(a <= idx < b for a, b in consumed)
+
+    # 0. Consume ALL Markdown images (`![alt](dest)`, `![alt][ref]`, `![alt][]`, `![alt]`)
+    i = 0
+    while i < n:
+        if scan_masked[i : i + 2] == "![" and (i == 0 or scan_masked[i - 1] != "\\"):
+            close_idx = _find_matching_rbracket(scan_masked, i + 1)
+            if close_idx != -1:
+                if close_idx + 1 < n and scan_masked[close_idx + 1] == "(":
+                    parsed = _parse_inline_dest(chunk, close_idx + 2)
+                    if parsed is not None:
+                        consumed.append((i, parsed[1] + 1))
+                        i = parsed[1] + 1
+                        continue
+                if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
+                    r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
+                    if r_end != -1:
+                        raw_alt = chunk[i + 2 : close_idx]
+                        raw_ref = chunk[close_idx + 2 : r_end]
+                        key = _norm_ref_label(raw_alt if not raw_ref.strip() else raw_ref)
+                        if key in ref_defs:
+                            consumed.append((i, r_end + 1))
+                            i = r_end + 1
+                            continue
+                if _norm_ref_label(chunk[i + 2 : close_idx]) in ref_defs:
+                    consumed.append((i, close_idx + 1))
+                    i = close_idx + 1
+                    continue
+        i += 1
+
+    # 1. Inline hyperlinks `[label](dest [title])` (including empty `()`)
+    pos = 0
+    while True:
+        close_idx = scan_masked.find("](", pos)
+        if close_idx == -1:
+            break
+        pos = close_idx + 2
+        if is_consumed(close_idx):
+            continue
+        depth = 0
+        open_idx = -1
+        j = close_idx - 1
+        while j >= 0:
+            ch = scan_masked[j]
+            if ch == "]" and (j == 0 or scan_masked[j - 1] != "\\"):
+                depth += 1
+            elif ch == "[" and (j == 0 or scan_masked[j - 1] != "\\"):
+                if depth == 0:
+                    open_idx = j
+                    break
+                depth -= 1
+            j -= 1
+        if open_idx == -1 or is_consumed(open_idx):
+            continue
+        if open_idx > 0 and scan_masked[open_idx - 1] == "!" and (open_idx == 1 or scan_masked[open_idx - 2] != "\\"):
+            continue
+        parsed = _parse_inline_dest(chunk, close_idx + 2)
+        if parsed is None:
+            continue
+        dest, end_paren = parsed
+        found.append((open_idx, chunk[open_idx + 1 : close_idx], dest))
+        consumed.append((open_idx, end_paren + 1))
+        pos = end_paren + 1
+
+    # 2. Reference-style hyperlinks `[label][ref]`, `[label][]`, and shortcut `[label]`
+    if ref_defs:
+        i = 0
+        while i < n:
+            if scan_masked[i] != "[" or (i > 0 and scan_masked[i - 1] == "\\") or is_consumed(i):
+                i += 1
+                continue
+            if i > 0 and scan_masked[i - 1] == "!" and (i == 1 or scan_masked[i - 2] != "\\"):
+                i += 1
+                continue
+            close_idx = _find_matching_rbracket(scan_masked, i)
+            if close_idx == -1 or is_consumed(close_idx):
+                i += 1
+                continue
+            raw_label = chunk[i + 1 : close_idx]
+            if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
+                r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
+                if r_end != -1 and not is_consumed(r_end):
+                    raw_ref = chunk[close_idx + 2 : r_end]
+                    key = _norm_ref_label(raw_label if not raw_ref.strip() else raw_ref)
+                    if key in ref_defs:
+                        found.append((i, raw_label, ref_defs[key]))
+                        consumed.append((i, r_end + 1))
+                        i = r_end + 1
+                        continue
+            key = _norm_ref_label(raw_label)
+            if key in ref_defs and not (close_idx + 1 < n and scan_masked[close_idx + 1] == "("):
+                found.append((i, raw_label, ref_defs[key]))
+                consumed.append((i, close_idx + 1))
+                i = close_idx + 1
+                continue
+            i += 1
+
+    # 3. Raw HTML `<a>` and `id`/`name` outside inline code/comments
+    line_starts = [0]
+    for idx_ch, ch in enumerate(scan_masked):
+        if ch == "\n":
+            line_starts.append(idx_ch + 1)
+    ext = _HTMLAnchorAndIdExtractor(chunk, line_starts, is_consumed)
+    ext.feed(scan_masked)
+    ext.close()
+    found.extend(ext.anchors)
+
+    found.sort(key=lambda item: item[0])
+    return [(lbl, dest) for _off, lbl, dest in found], ext.ids
+
+
+def parse_markdown_document(md_text: str) -> dict:
+    """Single-parse CommonMark + GFM representation of `md_text`, providing consistent rendered
+    headings, anchors, document-wide references, hyperlinks, and section-tagged GFM tables."""
+    lines = _split_source_lines(md_text)
+    ref_defs: dict[str, str] = {}
+    blocks = _parse_blocks(lines, ref_defs, top_level=True)
+
+    anchors: set[str] = set()
+    slug_counts: dict[str, int] = {}
+    headings: list[tuple[int, str]] = []
+    links: list[tuple[str, str]] = []
+    section_tables: list[dict] = []
+    current_h2: str | None = None
+
+    for blk in blocks:
+        kind = blk["kind"]
+        if kind == "heading":
+            lvl = blk["level"]
+            htext = blk["text"]
+            headings.append((lvl, htext))
+            if lvl == 2:
+                current_h2 = htext
+            slug = _github_slug(htext)
+            if slug:
+                cnt = slug_counts.get(slug, 0)
+                slug_counts[slug] = cnt + 1
+                anchors.add(slug if not cnt else f"{slug}-{cnt}")
+            h_links, h_ids = _extract_inline_links_and_ids(htext, ref_defs)
+            links.extend(h_links)
+            anchors |= h_ids
+        elif kind == "paragraph":
+            p_links, p_ids = _extract_inline_links_and_ids(blk["text"], ref_defs)
+            links.extend(p_links)
+            anchors |= p_ids
+        elif kind == "gfm_table":
+            parsed_rows: list[list[tuple[str, list[tuple[str, str]]]]] = []
+            for hcell in blk["header"]:
+                c_links, c_ids = _extract_inline_links_and_ids(hcell, ref_defs)
+                links.extend(c_links)
+                anchors |= c_ids
+            for row in blk["rows"]:
+                parsed_row: list[tuple[str, list[tuple[str, str]]]] = []
+                for cell in row:
+                    c_links, c_ids = _extract_inline_links_and_ids(cell, ref_defs)
+                    links.extend(c_links)
+                    anchors |= c_ids
+                    parsed_row.append((cell, c_links))
+                parsed_rows.append(parsed_row)
+            section_tables.append({"section_h2": current_h2, "header": blk["header"], "rows": parsed_rows})
+        elif kind == "html_raw":
+            h_links, h_ids = _extract_html_only(blk["text"])
+            links.extend(h_links)
+            anchors |= h_ids
+
+    return {
+        "ref_defs": ref_defs,
+        "anchors": anchors,
+        "headings": headings,
+        "links": links,
+        "section_tables": section_tables,
+        "total_lines": len(lines),
+    }
+
+
+def parse_paper_audit_table(paper_text: str, *, parsed_doc: dict | None = None) -> dict[str, dict]:
+    """Extract rendered §8 GFM Audit Table rows from the single-parse document, verifying that
+    each expected citation occupies a real GFM table row with its single rendered hyperlink in cell 4."""
+    doc = parsed_doc if parsed_doc is not None else parse_markdown_document(paper_text)
+    has_h2 = any(lvl == 2 for lvl, _ in doc["headings"])
+    if has_h2:
+        sec8_exists = any(
+            lvl == 2 and re.match(r"^8\.\s+.*Audit Table", htext) is not None
+            for lvl, htext in doc["headings"]
+        )
+        require(sec8_exists, "Missing visible paper section 8 Audit Table")
+        tables = [
+            tbl
+            for tbl in doc["section_tables"]
+            if tbl["section_h2"] is not None and re.match(r"^8\.\s+.*Audit Table", tbl["section_h2"]) is not None
+        ]
+    else:
+        tables = doc["section_tables"]
+
+    require(bool(tables), "Missing rendered GFM table in section 8 Audit Table")
+
+    rows: dict[str, dict] = {}
+    for tbl in tables:
+        for parsed_row in tbl["rows"]:
+            if len(parsed_row) != 6:
+                continue
+            cid = _rendered_label(parsed_row[0][0])
+            if not re.fullmatch(r"S\d+\.\d+", cid):
+                continue
+            pkg = _rendered_label(parsed_row[1][0])
+            require(
+                re.fullmatch(r"EA[123]", pkg) is not None,
+                f"Malformed citation row in section 8 (package {pkg!r}): {parsed_row[1][0]!r}",
+            )
+            full_name = _rendered_label(parsed_row[2][0])
+            require(bool(full_name), f"Malformed citation row in section 8 (empty name) for {cid}")
+            ax_label = _rendered_label(parsed_row[3][0])
+            require(bool(ax_label), f"Malformed citation row in section 8 (empty axioms) for {cid}")
+            src_links = parsed_row[4][1]
+            require(
+                len(src_links) == 1,
+                f"Expected exactly 1 rendered hyperlink in §8 row {cid} source cell, got {len(src_links)}: {parsed_row[4][0]!r}",
+            )
+            raw_link_label, link_href = src_links[0]
+            link_text = _rendered_label(raw_link_label)
+            summary = _rendered_label(parsed_row[5][0])
+            require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
+            require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
+            line_m = re.search(r"#L(\d+)$", link_href)
+            require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
+            rows[cid] = {
+                "package": pkg,
+                "full_name": full_name,
+                "ax_label": ax_label,
+                "link_text": link_text,
+                "link_href": link_href,
+                "line": int(line_m.group(1)),
+                "summary": summary.strip(),
+            }
+    return rows
+
+
 def verify_markdown_links(
     md_path: Path,
     by_id: dict[str, dict] | None = None,
@@ -1279,20 +1520,15 @@ def verify_markdown_links(
     *,
     decl_index: dict[str, set[tuple[Path, int]]] | None = None,
     min_lean_links: int = 0,
+    parsed_doc: dict | None = None,
 ) -> int:
-    """Verify every rendered hyperlink node and `#L...` / `#heading` anchor in `md_path`:
-    - ignores fenced code blocks, inline code spans, HTML comments, and Markdown images (inline & ref);
-    - resolves inline links (including optional titles), reference-style links, and HTML `<a>` tags
-      via stdlib `HTMLParser` (exact `href` attribute only);
-    - binds recognized citation-ID (`S#.#`), `File.lean#L...`, and indexed Lean declaration labels
-      (including `noncomputable def` and namespace-qualified names) BEFORE destination-syntax
-      branches, requiring exact canonical `.lean#L<line>` targeting;
-    - validates both internal and cross-file `.md#fragment` anchors and CRLF/LF bounds-checked
-      `#L<n>` / `#L<a>-L<b>` line ranges."""
+    """Verify every rendered hyperlink node in `md_path` using the single-parse CommonMark+GFM AST."""
     text = md_path.read_text(encoding="utf-8")
     require(bool(text.strip()), f"Empty markdown document: {md_path.name}")
+    doc = parsed_doc if parsed_doc is not None else parse_markdown_document(text)
+
     md_cache: dict[Path, tuple[set[str], int]] = {
-        md_path.resolve(): (_extract_md_anchors(text), len(_split_source_lines(text)))
+        md_path.resolve(): (doc["anchors"], doc["total_lines"])
     }
     lean_decl_cache: dict[Path, tuple[int, dict[int, tuple[str, str]]]] = {}
     known_decls: dict[str, set[tuple[Path, int]]] = {}
@@ -1319,8 +1555,8 @@ def verify_markdown_links(
         wanted = unquote(raw_frag)
         resolved = target_path.resolve()
         if resolved not in md_cache:
-            target_text = resolved.read_text(encoding="utf-8")
-            md_cache[resolved] = (_extract_md_anchors(target_text), len(_split_source_lines(target_text)))
+            target_doc = parse_markdown_document(resolved.read_text(encoding="utf-8"))
+            md_cache[resolved] = (target_doc["anchors"], target_doc["total_lines"])
         anchors, total_lines = md_cache[resolved]
         line_m = re.fullmatch(r"L(\d+)(?:-L(\d+))?", wanted)
         if line_m is not None:
@@ -1333,7 +1569,7 @@ def verify_markdown_links(
 
     checked = 0
     validated_lean_decl_links = 0
-    for label, raw_href in _iter_rendered_links(text):
+    for label, raw_href in doc["links"]:
         rendered = _rendered_label(label)
         is_cid_label = bool(re.fullmatch(r"S\d+\.\d+", rendered))
         is_file_line_label = bool(re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L\d+", rendered))
@@ -1351,20 +1587,21 @@ def verify_markdown_links(
         is_external = raw_href.lower().startswith(("http://", "https://", "mailto:"))
         if is_cid_label and by_id is not None:
             require(
-                not is_external and not raw_href.startswith("#"),
+                bool(raw_href) and not is_external and not raw_href.startswith("#"),
                 f"Citation ID link [{label}]({raw_href}) in {md_path.name} must target its pinned .lean#L<line> file",
             )
         if is_file_line_label:
             require(
-                not is_external and not raw_href.startswith("#"),
+                bool(raw_href) and not is_external and not raw_href.startswith("#"),
                 f"Lean file-line link [{label}]({raw_href}) in {md_path.name} must target a .lean#L<line> file",
             )
         if is_known_decl_label:
             require(
-                not is_external and not raw_href.startswith("#"),
+                bool(raw_href) and not is_external and not raw_href.startswith("#"),
                 f"Lean declaration link [{label}]({raw_href}) in {md_path.name} must target its canonical .lean#L<line> source",
             )
 
+        require(bool(raw_href), f"Empty link destination on [{label}]() in {md_path.name}")
         if is_external:
             continue
         if raw_href.startswith("#"):
@@ -1490,12 +1727,18 @@ def main(argv: list[str] | None = None) -> int:
     require(OVERVIEW_EN.exists(), f"Missing bilingual overview {OVERVIEW_EN}")
 
     citations = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
-    require(citations.get("toolchain") == EXPECTED_TOOLCHAIN,
-            f"citations.json toolchain mismatch: {citations.get('toolchain')!r} != {EXPECTED_TOOLCHAIN!r}")
-    require(citations.get("row") == EXPECTED_ROW,
-            f"citations.json row mismatch: {citations.get('row')!r} != {EXPECTED_ROW!r}")
-    require(set(citations.get("receipts", {}).keys()) == set(PACKAGE_SPECS.keys()),
-            "citations.json must bind exactly EA1, EA2, EA3 receipts")
+    require(
+        citations.get("toolchain") == EXPECTED_TOOLCHAIN,
+        f"citations.json toolchain mismatch: {citations.get('toolchain')!r} != {EXPECTED_TOOLCHAIN!r}",
+    )
+    require(
+        citations.get("row") == EXPECTED_ROW,
+        f"citations.json row mismatch: {citations.get('row')!r} != {EXPECTED_ROW!r}",
+    )
+    require(
+        set(citations.get("receipts", {}).keys()) == set(PACKAGE_SPECS.keys()),
+        "citations.json must bind exactly EA1, EA2, EA3 receipts",
+    )
 
     receipts_data: dict[str, dict] = {}
     sources: dict[tuple[str, str], str] = {}
@@ -1514,8 +1757,10 @@ def main(argv: list[str] | None = None) -> int:
 
         rec = json.loads(rpath.read_text(encoding="utf-8"))
         require(rec.get("status") == "passed", f"{pkg} receipt status != passed")
-        require(rec.get("toolchain") == EXPECTED_TOOLCHAIN,
-                f"{pkg} receipt toolchain mismatch: {rec.get('toolchain')!r}")
+        require(
+            rec.get("toolchain") == EXPECTED_TOOLCHAIN,
+            f"{pkg} receipt toolchain mismatch: {rec.get('toolchain')!r}",
+        )
         require(rec.get("python_optimize") is True, f"{pkg} receipt not generated under -O")
         require(rec.get("frozen_paths_checked_untouched") is True, f"{pkg} receipt missing frozen_paths_checked_untouched")
         require(rec.get("tampers_checked") is True, f"{pkg} receipt missing tampers_checked")
@@ -1542,11 +1787,15 @@ def main(argv: list[str] | None = None) -> int:
             and rec.get("total_authored_theorems") == spec["expected_total_theorems"],
             f"{pkg} total theorem count mismatch",
         )
-        require(cit_rec.get("total_authored_theorems") == spec["expected_total_theorems"],
-                f"citations.json theorem count mismatch for {pkg}")
+        require(
+            cit_rec.get("total_authored_theorems") == spec["expected_total_theorems"],
+            f"citations.json theorem count mismatch for {pkg}",
+        )
 
-        require(core_mod["authored_union_axioms"] == [],
-                f"{pkg} Core authored axioms non-empty: {core_mod['authored_union_axioms']}")
+        require(
+            core_mod["authored_union_axioms"] == [],
+            f"{pkg} Core authored axioms non-empty: {core_mod['authored_union_axioms']}",
+        )
         require(
             set(phase_mod["authored_union_axioms"]).issubset(STANDARD_AXIOMS),
             f"{pkg} PhaseTransitions non-standard axioms: {phase_mod['authored_union_axioms']}",
@@ -1617,8 +1866,10 @@ def main(argv: list[str] | None = None) -> int:
 
     require(seen_ids == set(EXPECTED_IDS), f"Citation ID set mismatch: {sorted(seen_ids ^ set(EXPECTED_IDS))}")
 
+    # Single parse of `paper-zh.md` shared by both §8 GFM Audit Table validation and link checking.
     paper_text = PAPER_PATH.read_text(encoding="utf-8")
-    table_rows = parse_paper_audit_table(paper_text)
+    paper_doc = parse_markdown_document(paper_text)
+    table_rows = parse_paper_audit_table(paper_text, parsed_doc=paper_doc)
     require(
         set(table_rows.keys()) == set(EXPECTED_IDS),
         f"Paper §8 Audit Table ID mismatch: {sorted(set(table_rows.keys()) ^ set(EXPECTED_IDS))}",
@@ -1644,29 +1895,9 @@ def main(argv: list[str] | None = None) -> int:
             f"§8 target file mismatch for {cid}: {resolved_target} != {expected_target}",
         )
 
-    # Double-lock §8: verify all 38 pinned links are actually rendered hyperlinks inside §8 itself.
-    visible_paper = _mask_fences_and_comments(paper_text)
-    sec8_match = re.search(r"^## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^## |\Z)", visible_paper, re.M | re.S)
-    require(sec8_match is not None, "Missing visible section 8 Audit Table")
-    sec8_rendered = set()
-    for lbl, href in _iter_rendered_links(sec8_match.group(1)):
-        if "#" in href and not href.lower().startswith(("http://", "https://", "mailto:")):
-            rel_p, frag_p = href.split("#", 1)
-            sec8_rendered.add((_rendered_label(lbl), (HERE / rel_p).resolve(), frag_p))
-    for cid, entry in by_id.items():
-        expected_tuple = (
-            f"{Path(entry['file']).name}#L{entry['line']}",
-            (LEAN_ROOT / entry["file"]).resolve(),
-            f"L{entry['line']}",
-        )
-        require(
-            expected_tuple in sec8_rendered,
-            f"§8 rendered hyperlink missing for {cid}: expected {expected_tuple[0]}",
-        )
-
     decl_index = build_lean_decl_index(sources, receipts_data, LEAN_ROOT)
     links_checked = {
-        "paper_zh": verify_markdown_links(PAPER_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=38),
+        "paper_zh": verify_markdown_links(PAPER_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=38, parsed_doc=paper_doc),
         "readme": verify_markdown_links(HERE / "README.md", by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index),
         "audit_log": verify_markdown_links(AUDIT_LOG_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index),
         "overview_zh": verify_markdown_links(OVERVIEW_ZH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=20),

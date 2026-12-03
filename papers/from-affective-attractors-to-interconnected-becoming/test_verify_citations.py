@@ -112,6 +112,37 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
             vc.parse_paper_audit_table(no_src_link)
 
+        # Wrapping §8 table in `<div>` without a blank line (CommonMark Type-6 HTML block)
+        # OR putting an unescaped `|` inside backticks in the header MUST fail!
+        div_wrapped = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "<div>\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            "</div>\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(div_wrapped)
+
+        pipe_in_code_hdr = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | `完整|定理名` | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(pipe_in_code_hdr)
+
+        # Document-wide reference link defined before §8 MUST succeed inside §8!
+        ref_before_sec8 = (
+            "[r-s11]: f.lean#L1\n\n"
+            + hdr
+            + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1][r-s11] | note |\n"
+        )
+        parsed = vc.parse_paper_audit_table(ref_before_sec8)
+        self.assertEqual(parsed["S1.1"]["link_href"], "f.lean#L1")
+
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
@@ -192,8 +223,15 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
+            # Fenced code inside a blockquote must NOT count as hyperlinks!
+            md.write_text("> ```\n> [`real_thm`](Sample.lean#L2)\n> ```\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
             # HTML `data-href` must NEVER spoof exact `href`, HTML `href` must NOT double-decode
-            # `&amp;#35;`, and partial emphasis (`[S1.**1**]`) + HTML entities (`S1&#46;1`) must bind!
+            # `&amp;#35;`, quoted `>` inside HTML attributes (`<span title=">">`), empty destinations
+            # (`[S1.1]()` and `<a href="">S1.1</a>`), blockquote ref defs, partial emphasis, and
+            # HTML entities must ALL bind canonically!
             other_md = td_path / "other.md"
             other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
 
@@ -203,6 +241,22 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
             md.write_text('<a href="Sample.lean&amp;#35;L2">S1.1</a>\n', encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Broken relative link"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('[S1.<span title=">">1</span>](other.md)\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[S1.1]()\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('<a href="">S1.1</a>\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[S1.1][bqref]\n\n> [bqref]: other.md\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
 
             md.write_text("[S1.**1**](other.md)\n", encoding="utf-8")
