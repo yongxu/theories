@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Optimized-Python regression and tamper tests; never mutates Lean sources."""
+from contextlib import redirect_stdout, redirect_stderr
+from copy import deepcopy
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import uuid
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('es1_paper11_citations_' + uuid.uuid4().hex, HERE / 'verify_citations.py')
+if spec is None or spec.loader is None:
+    raise RuntimeError('Cannot load Paper 11 verifier')
+vc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vc)
+
+
+class CitationTests(unittest.TestCase):
+    def test_nested_comments_strings_offsets(self):
+        src = 'foo/- outer /- inner -/ -/bar\n-- axiom\ntheorem ok : True := by trivial\n"sorry \\" admit"\n'
+        clean = vc.strip_lean_comments(src)
+        self.assertEqual(len(clean), len(src))
+        self.assertEqual(clean.count('\n'), src.count('\n'))
+        self.assertEqual(clean.split()[:2], ['foo', 'bar'])
+        self.assertIsNone(vc.FORBIDDEN.search(clean))
+        self.assertIsNotNone(vc.FORBIDDEN.search(vc.strip_lean_comments(src + 'axiom bad : False')))
+        with self.assertRaisesRegex(RuntimeError, 'Unclosed block comment'):
+            vc.strip_lean_comments('/- outer /- inner -/')
+        with self.assertRaisesRegex(RuntimeError, 'Unclosed string'):
+            vc.strip_lean_comments('"unterminated')
+
+    def test_nested_let_header(self):
+        src = 'theorem foo (h : (let z := 2; z = 2)) :\n let x := (let y := 1; y)\n let q := x + 1\n q = 2 := by rfl\n'
+        self.assertEqual(vc.extract_complete_header_signature(src, 1),
+                         'theorem foo (h : (let z := 2; z = 2)) : let x := (let y := 1; y) let q := x + 1 q = 2')
+        sig = vc.extract_complete_header_signature('theorem text : "a := b" = "a := b" := rfl', 1)
+        self.assertEqual(sig, 'theorem text : "a := b" = "a := b"')
+
+    def test_equation_header(self):
+        src = 'theorem shift (n : Nat) : ∀ k : Nat, k = k\n | 0 => rfl\n | k + 1 => rfl\n'
+        self.assertEqual(vc.extract_complete_header_signature(src, 1),
+                         'theorem shift (n : Nat) : ∀ k : Nat, k = k')
+
+    def test_duplicate_audit_id(self):
+        row = '| `E1.1` | `A.b`<br>[f:L1](f#L1) | `[]` | p | q | r |\n'
+        with self.assertRaisesRegex(RuntimeError, 'Duplicate ID'):
+            vc.parse_paper_audit_table(row + row)
+
+    def test_live_strict_and_gate(self):
+        for flag in ('--strict-lines', '--gate'):
+            with self.subTest(flag=flag):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    self.assertEqual(vc.main([flag]), 0)
+                data = json.loads(output.getvalue())
+                self.assertEqual(data['status'], 'passed')
+                self.assertEqual(data['citations_verified'], 36)
+                self.assertEqual(data['verified_anchors'], 36)
+                self.assertEqual((data['zero_axiom_anchors'], data['mathlib_std3_anchors']), (25, 11))
+                self.assertEqual(data['receipt_sha256'], vc.RECEIPT_SHA256)
+
+    def check_manifest_tamper(self, change, message):
+        data = deepcopy(json.loads(vc.CITATIONS_PATH.read_text()))
+        change(data)
+        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+            path = Path(td) / 'citations.json'
+            path.write_text(json.dumps(data))
+            with patch.object(vc, 'CITATIONS_PATH', path):
+                with self.assertRaisesRegex(RuntimeError, message):
+                    vc.verify()
+
+    def test_duplicate_manifest_id(self):
+        self.check_manifest_tamper(lambda d: d['anchors'].append(d['anchors'][0]), 'Duplicate ID')
+
+    def test_nonexistent_source(self):
+        self.check_manifest_tamper(lambda d: d['anchors'][0].update(file='missing/Ghost.lean'), 'Citation file mismatch')
+
+    def test_mismatched_manifest_receipt(self):
+        self.check_manifest_tamper(lambda d: d.update(receipt_sha256='0' * 64), 'Manifest receipt mismatch')
+
+    def test_live_receipt_byte_tamper(self):
+        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+            path = Path(td) / 'receipt.json'
+            path.write_bytes(vc.RECEIPT_PATH.read_bytes() + b'\n')
+            with patch.object(vc, 'RECEIPT_PATH', path):
+                with self.assertRaisesRegex(RuntimeError, 'Receipt SHA-256 mismatch'):
+                    vc.verify()
+                with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                    self.assertEqual(vc.main(['--gate']), 1)
+
+    def test_signature_line_axiom_and_name_tampers(self):
+        cases = [('header_signature', 'theorem truncated : True', 'Complete header signature'),
+                 ('line', 1, 'Exact source line'), ('axioms', ['propext'], 'Exact axioms'),
+                 ('full_name', 'EvolutionaryWay.wrong', 'Anchor identity')]
+        for key, value, message in cases:
+            with self.subTest(key=key):
+                self.check_manifest_tamper(lambda d: d['anchors'][0].update({key: value}), message)
+
+    def test_audit_line_and_extra_column_rejected(self):
+        raw = vc.PAPER_PATH.read_text()
+        a = json.loads(vc.CITATIONS_PATH.read_text())['anchors'][0]
+        changed = raw.replace(f"{a['module']}.lean:L{a['line']}", f"{a['module']}.lean:L1")
+        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+            path = Path(td) / 'paper.md'
+            path.write_text(changed)
+            with patch.object(vc, 'PAPER_PATH', path):
+                with self.assertRaisesRegex(RuntimeError, 'Audit displayed line'):
+                    vc.verify()
+        with self.assertRaisesRegex(RuntimeError, 'six columns'):
+            vc.parse_paper_audit_table('| `E1.1` | x | y | z | a | b | extra |')
+
+    def test_broken_relative_link(self):
+        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+            path = Path(td) / 'links.md'
+            path.write_text('[missing](does-not-exist.md)\n')
+            with self.assertRaisesRegex(RuntimeError, 'Broken relative link'):
+                vc.verify_markdown_links(path)
+
+
+if __name__ == '__main__':
+    unittest.main()
