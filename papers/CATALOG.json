@@ -195,6 +195,22 @@
       "manifest": "papers/inevitable-laws-and-information-loss/citations.json",
       "verifier": "papers/inevitable-laws-and-information-loss/verify_citations.py",
       "notes": "CFP3 companion paper; integrated locally via HC-TRAIN-11."
+    },
+    {
+      "id": "paper13",
+      "series_number": 13,
+      "title": "进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究",
+      "language": "zh",
+      "row": "ES1",
+      "status": "on_main",
+      "directory": "papers/evolution-selecting-the-way-and-conscience",
+      "manuscripts": [
+        "papers/evolution-selecting-the-way-and-conscience/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/evolution-selecting-the-way-and-conscience/citations.json",
+      "verifier": "papers/evolution-selecting-the-way-and-conscience/verify_citations.py",
+      "notes": "The frozen standalone manuscript carries the pre-catalog working label Paper 11. HC-TRAIN-12 registers ES1 at series number 13 after CFP2 (Paper 11) and CFP3 (Paper 12). Its 36 anchors bind to the EvolutionaryWay receipt."
     }
   ]
 }

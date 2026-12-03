@@ -252,6 +252,11 @@ srcDir = "societal-allostasis"
 roots = ["SocietalAllostasisCore", "SocietalAllostasisDynamics"]
 
 [[lean_lib]]
+name = "EvolutionaryWay"
+srcDir = "evolutionary-way"
+roots = ["EvolutionaryWayCore", "EvolutionaryWayDynamics"]
+
+[[lean_lib]]
 name = "ImmanentChain"
 srcDir = "immanent-chain"
 roots = ["ImmanentChainCore", "ImmanentChainDynamics"]

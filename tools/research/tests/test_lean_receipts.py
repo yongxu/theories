@@ -65,6 +65,18 @@ class NestedReceiptTests(unittest.TestCase):
                 receipt['modules'][name]['sha256'] = '0' * 64
                 self.audit(receipt, False)
 
+    def test_schema_four_binds_both_workspace_relative_sources(self):
+        self.receipt['schema_version'] = 4
+        self.audit(self.receipt, True)
+        for entry in self.receipt['modules'].values():
+            path = self.root / entry['file']
+            with self.subTest(source=path.name):
+                original = path.read_bytes()
+                path.write_bytes(original + b'-- changed\n')
+                self.audit(self.receipt, False)
+                path.write_bytes(original)
+        self.audit(dict(self.receipt, schema_version=5), False)
+
     def test_unversioned_package_relative_receipt_is_strict_and_unchanged(self):
         self.entry['source'] = 'example/Example.lean'
         (self.root / 'example/Example').mkdir(parents=True)

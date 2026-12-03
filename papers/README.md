@@ -6,7 +6,7 @@
 
 ---
 
-## 一、论文总目录（Papers 1–12）
+## 一、论文总目录（Papers 1–13）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -20,11 +20,11 @@
 | **Paper 8** | **见道与跨物种收敛猜想：非标量良知、环境择压去蔽与无彼我同见的形式化研究** | ZH | `SeeingTheWay`（`78` 零公理定理）、跨物种收敛三地基、反驳单拉智轴、关切之源与同见即道（`JD1` + `PP5`） | `PP5` · **`on_main`** | [seeing-the-way-cross-species-conjecture/paper-zh.md](seeing-the-way-cross-species-conjecture/paper-zh.md) | `papers/seeing-the-way-cross-species-conjecture/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 9** | **情绪与行为吸引子的动力学地图：多维认知对齐的形式机制、相变壁垒与可证伪神经—行为检验** | ZH | `AffectiveAttractors`（`37` 定理：`27` 零公理 + `10` 相变）、内疚 vs 耻辱、代理成瘾、双稳创伤、止戈阻尼与 `v2.0.0` 压力实验室（`EA1`） | `EA1` · **`on_main`** | [affective-attractors-and-moral-alignment/paper-zh.md](affective-attractors-and-moral-alignment/paper-zh.md) | `papers/affective-attractors-and-moral-alignment/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 10** | **认知与心理吸引子的动力学地图：知足与贪求棘轮、妒忌红皇后、递归心智理论与马基雅维利防火墙** | ZH | `CognitiveAttractors`（`38` 定理：`26` 零公理 + `12` 相变）、知足与贪求、妒忌红皇后、递归心智理论与马基雅维利防火墙、预注册压力实验室（`EA2`） | `EA2` · **`on_main`** | [cognitive-attractors-and-theory-of-mind/paper-zh.md](cognitive-attractors-and-theory-of-mind/paper-zh.md) | `papers/cognitive-attractors-and-theory-of-mind/verify_citations.py` + `papers/verify_collection.py --gate` |
-
 | **Paper 11** | *Why Complex Numbers, Which Spaces, What Situations, and Where Projections Arise* | EN | 复数的操作必要性、空间层级、区分情境与投影分类（`CFP2`） | `CFP2` · **`on_main`** | [complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md](complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md) | `papers/complex-spaces-situations-and-projections/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | EN | 波粒互补、不确定性、普朗克辐射、视界热力学与算术信息损失（`CFP3`） | `CFP3` · **`on_main`** | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) | `papers/inevitable-laws-and-information-loss/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 13** | **进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究** | ZH | `EvolutionaryWay`（`45` 条手写定理，其中 `39` 条公开），长视界生态选择、良知内化与异化机制（`36/36` 条引证） | `ES1` · **`on_main`** | [evolution-selecting-the-way-and-conscience/paper-zh.md](evolution-selecting-the-way-and-conscience/paper-zh.md) | `papers/evolution-selecting-the-way-and-conscience/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–12 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 12 篇论文与绑定收据。)*
+*(注：Papers 1–13 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 13 篇论文与绑定收据。)*
 
 ---
 

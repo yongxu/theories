@@ -1081,6 +1081,19 @@
       "checker": "societal-allostasis/check_societal_allostasis.py"
     },
     {
+      "module": "EvolutionaryWay",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "evolutionary-way",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "evolutionary-way/EvolutionaryWayCore.lean",
+      "receipt": "evolutionary-way/evolutionary-way-verification.json",
+      "checker": "evolutionary-way/check_evolutionary_way.py"
+    },
+    {
       "module": "ImmanentChain",
       "region": "way",
       "layer": "L1-L3-constructive",

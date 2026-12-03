@@ -12,10 +12,10 @@ def normalize_sources(receipt: dict, module: str, own_source: str) -> dict:
     """
     if any(key in receipt for key in ('bridge_module', 'source_paths', 'source_sha256')):
         return receipt
-    # Unversioned nested receipts use package-relative module paths; schema 3
-    # uses paths relative to the Lean workspace. Never reinterpret a version.
+    # Unversioned nested receipts use package-relative module paths; schemas 3 and 4
+    # use paths relative to the Lean workspace. Never reinterpret a version.
     package_relative = 'schema_version' not in receipt
-    if not package_relative and receipt.get('schema_version') != 3:
+    if not package_relative and receipt.get('schema_version') not in (3, 4):
         return receipt
     if not isinstance(module, str) or not module or receipt.get('package') != module:
         raise ValueError('nested receipt package does not match manifest module')
