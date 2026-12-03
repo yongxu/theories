@@ -1,0 +1,742 @@
+{
+  "paper": "paper11",
+  "row": "CFP2",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+  "receipt_sha256": "95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637",
+  "anchors": [
+    {
+      "id": "P1.1",
+      "full_name": "CausalSpaceProjection.realRotGen_no_real_eigenvalue",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem realRotGen_no_real_eigenvalue (r : ℝ) (v : Fin 2 → ℝ) (hv : v ≠ 0) : realRotGen *ᵥ v ≠ r • v"
+    },
+    {
+      "id": "P1.2",
+      "full_name": "CausalSpaceProjection.complex_generator_observable_bijection",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem complex_generator_observable_bijection {n : Type*} (M : Matrix n n ℂ) : Mᴴ = -M ↔ IsHermitian (Complex.I • M)"
+    },
+    {
+      "id": "P1.3",
+      "full_name": "CausalSpaceProjection.single_system_real_reproduces_complex",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 218,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem single_system_real_reproduces_complex {n : Type*} [Fintype n] [DecidableEq n] (ρ : DensityState n) (U E : Matrix n n ℂ) : (realifyMat E * (realifyMat U * ((1/2 : ℝ) • realifyMat ρ.mat) * (realifyMat U)ᵀ)).trace = (E * (U * ρ.mat * Uᴴ)).trace.re"
+    },
+    {
+      "id": "P1.4",
+      "full_name": "CausalSpaceProjection.single_system_real_probability_bounds",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 230,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem single_system_real_probability_bounds {n : Type*} [Fintype n] [DecidableEq n] (ρ : DensityState n) (U E : Matrix n n ℂ) (hU : IsUnitary U) (hE : IsPosSemidef E) (hEc : IsPosSemidef (1 - E)) : (realifyEffect E * (realifyMat U * (realifyState ρ).val.val * (realifyMat U)ᵀ)).trace ∈ Set.Icc (0 : ℝ) 1"
+    },
+    {
+      "id": "P1.5",
+      "full_name": "CausalSpaceProjection.finrank_realSymMat",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 260,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem finrank_realSymMat (d : ℕ) : Module.finrank ℝ (RealSymMat (Fin d)) = realSymDim d"
+    },
+    {
+      "id": "P1.6",
+      "full_name": "CausalSpaceProjection.finrank_complexHermMat",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 294,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem finrank_complexHermMat (d : ℕ) : Module.finrank ℝ (HermMat (Fin d)) = complexHermDim d"
+    },
+    {
+      "id": "P1.7",
+      "full_name": "CausalSpaceProjection.complex_unique_local_tomography_dim",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 329,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem complex_unique_local_tomography_dim (dA dB : ℕ) (hA : 2 ≤ dA) (hB : 2 ≤ dB) : realSymDim dA * realSymDim dB < realSymDim (dA * dB) ∧ complexHermDim (dA * dB) = complexHermDim dA * complexHermDim dB ∧ quatHermDim (dA * dB) < quatHermDim dA * quatHermDim dB"
+    },
+    {
+      "id": "P1.8",
+      "full_name": "CausalSpaceProjection.complex_local_tomography_holds",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 359,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem complex_local_tomography_holds {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (X Y : HermMat (m × n)) (h : ∀ (A : HermMat m) (B : HermMat n), ((A.val ⊗ₖ B.val) * X.val).trace.re = ((A.val ⊗ₖ B.val) * Y.val).trace.re) : X = Y"
+    },
+    {
+      "id": "P1.9",
+      "full_name": "CausalSpaceProjection.complex_local_tomography_holds_effects",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 631,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem complex_local_tomography_holds_effects {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (X Y : HermMat (m × n)) (h : ∀ (E : Matrix m m ℂ) (F : Matrix n n ℂ), (IsPosSemidef E ∧ IsPosSemidef (1 - E)) → (IsPosSemidef F ∧ IsPosSemidef (1 - F)) → ((E ⊗ₖ F) * X.val).trace.re = ((E ⊗ₖ F) * Y.val).trace.re) : X = Y"
+    },
+    {
+      "id": "P1.10",
+      "full_name": "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 462,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem real_local_tomography_fails_sigmaY_witness : (RealIsPosSemidef realBlindStatePlus ∧ realBlindStatePlus.trace = 1) ∧ (RealIsPosSemidef realBlindStateMinus ∧ realBlindStateMinus.trace = 1) ∧ realBlindStatePlus ≠ realBlindStateMinus ∧ (∀ A B : RealSymMat (Fin 2), ((A.val ⊗ₖ B.val) * realBlindStatePlus).trace = ((A.val ⊗ₖ B.val) * realBlindStateMinus).trace) ∧ realSigmaYTensorSigmaYᵀ = realSigmaYTensorSigmaY ∧ (realSigmaYTensorSigmaY * realBlindStatePlus).trace = 1 ∧ (realSigmaYTensorSigmaY * realBlindStateMinus).trace = -1"
+    },
+    {
+      "id": "P1.11",
+      "full_name": "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 755,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem realBlindStates_povm_and_baseDist_one : (RealIsPosSemidef realBlindPOVMPlus ∧ RealIsPosSemidef realBlindPOVMMinus ∧ realBlindPOVMPlus + realBlindPOVMMinus = 1) ∧ (realBlindEffectPlus.eval realBlindStatePlusState = 1 ∧ realBlindEffectPlus.eval realBlindStateMinusState = 0) ∧ (realQuantumBaseNormSpace (Fin 2 × Fin 2)).baseDist realBlindStatePlusState.val realBlindStateMinusState.val = 1"
+    },
+    {
+      "id": "P1.12",
+      "full_name": "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson",
+      "module": "CausalSpaceProjection.ComplexNecessity",
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "line": 563,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem single_source_chsh_real_attains_tsirelson : (realBellPhiPlus * (realChshA₀ ⊗ₖ realChshB₀ + realChshA₀ ⊗ₖ realChshB₁ + realChshA₁ ⊗ₖ realChshB₀ - realChshA₁ ⊗ₖ realChshB₁)).trace = 2 * Real.sqrt 2"
+    },
+    {
+      "id": "P2.1",
+      "full_name": "CausalSpaceProjection.postBobState_sum",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem postBobState_sum (m : NetworkModel K a u v c) : ∑ b, postBobState m b = partialTraceB_real m.ρAB₁ ⊗ₖ partialTraceA_real m.ρB₂C"
+    },
+    {
+      "id": "P2.2",
+      "full_name": "CausalSpaceProjection.postBobState_posSemidef",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem postBobState_posSemidef (m : NetworkModel K a u v c) (b : Fin 4) : (postBobState m b).PosSemidef"
+    },
+    {
+      "id": "P2.3",
+      "full_name": "CausalSpaceProjection.renou_network_le_six_sqrt_two",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 342,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem renou_network_le_six_sqrt_two (m : NetworkModel K a u v c) : renouScore m ≤ 6 * Real.sqrt 2"
+    },
+    {
+      "id": "P2.4",
+      "full_name": "CausalSpaceProjection.renou_real_network_lt_six_sqrt_two",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 381,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem renou_real_network_lt_six_sqrt_two (m : RealNetworkModel a u v c) : renouRealScore m < 6 * Real.sqrt 2"
+    },
+    {
+      "id": "P2.5",
+      "full_name": "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 587,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem renou_real_network_strictly_below_six_sqrt_two (m : RealNetworkModel a u v c) : renouRealScore m ≠ 6 * Real.sqrt 2"
+    },
+    {
+      "id": "P2.6",
+      "full_name": "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 717,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem renou_complex_network_attains_six_sqrt_two : renouComplexScore renouComplexWitness = 6 * Real.sqrt 2"
+    },
+    {
+      "id": "P2.7",
+      "full_name": "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network",
+      "module": "CausalSpaceProjection.RenouNetwork",
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "line": 796,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem renou_complex_strictly_beats_every_real_network (m : RealNetworkModel a u v c) : renouRealScore m < renouComplexScore renouComplexWitness"
+    },
+    {
+      "id": "P3.1",
+      "full_name": "CausalSpaceProjection.causality_implies_no_signaling_effects",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem causality_implies_no_signaling_effects (C : BipartiteComposite B₁ B₂ B₁₂) (ΦB : OperationalChannel B₂ B₂) (F : OperationalChannel B₁₂ B₁₂) (hlocal : ActsLocallyOnRight C ΦB F) (e₁ : Effect B₁) (s : State B₁₂) : C.prodForm e₁.form B₂.unit (F.applyState s).val = C.prodForm e₁.form B₂.unit s.val ∧ (MarginalCompatibleLeft C → e₁.eval (C.margLeft.applyState (F.applyState s)) = e₁.eval (C.margLeft.applyState s))"
+    },
+    {
+      "id": "P3.2",
+      "full_name": "CausalSpaceProjection.classical_local_channel_no_signaling",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem classical_local_channel_no_signaling {U V : Type*} [Fintype U] [Fintype V] (Φ : OperationalChannel (classicalBaseNormSpace V) (classicalBaseNormSpace V)) (e : Effect (classicalBaseNormSpace U)) (s : State (classicalBaseNormSpace (U × V))) : let C := classicalBipartiteComposite U V e.eval (C.margLeft.applyState ((classicalRightChannel U Φ).applyState s)) = e.eval (C.margLeft.applyState s)"
+    },
+    {
+      "id": "P3.3",
+      "full_name": "CausalSpaceProjection.quantum_marginal_compatible_left",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_marginal_compatible_left (m n : Type*) [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] : MarginalCompatibleLeft (quantumBipartiteComposite m n)"
+    },
+    {
+      "id": "P3.4",
+      "full_name": "CausalSpaceProjection.quantum_local_channel_no_signaling",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 137,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_local_channel_no_signaling (Φ : KrausChannel ι n n) (ρ : DensityState (m × n)) : partialTraceB_density ((idTensorKraus m Φ).applyDensity ρ) = partialTraceB_density ρ"
+    },
+    {
+      "id": "P3.5",
+      "full_name": "CausalSpaceProjection.quantum_purification_exists",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 197,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_purification_exists {n : Type*} [Fintype n] [DecidableEq n] (ρ : DensityState n) : ∃ (ψ : n × n → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1), partialTraceB_density (pureKetDensity ψ hψ) = ρ"
+    },
+    {
+      "id": "P3.6",
+      "full_name": "CausalSpaceProjection.quantum_purification_unique_unitary",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 288,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_purification_unique_unitary {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] (ψ₁ ψ₂ : n × m → ℂ) (h₁ : star ψ₁ ⬝ᵥ ψ₁ = 1) (h₂ : star ψ₂ ⬝ᵥ ψ₂ = 1) (same : partialTraceB_density (pureKetDensity ψ₁ h₁) = partialTraceB_density (pureKetDensity ψ₂ h₂)) : ∃ U : Matrix m m ℂ, IsUnitary U ∧ ∃ hlocal : IsUnitary ((1 : Matrix n n ℂ) ⊗ₖ U), pureKetDensity ψ₂ h₂ = (unitaryKrausChannel (1 ⊗ₖ U) hlocal.1).applyDensity (pureKetDensity ψ₁ h₁)"
+    },
+    {
+      "id": "P3.7",
+      "full_name": "CausalSpaceProjection.classical_extreme_iff_dirac",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 333,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem classical_extreme_iff_dirac {U : Type*} [Fintype U] (s : State (classicalBaseNormSpace U)) : IsExtremeOpState _ s ↔ ∃ u₀ : U, s.val u₀ = 1 ∧ ∀ u, u ≠ u₀ → s.val u = 0"
+    },
+    {
+      "id": "P3.8",
+      "full_name": "CausalSpaceProjection.classical_mixed_no_purification",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 389,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem classical_mixed_no_purification {U : Type*} [Fintype U] (V : Type*) [Fintype V] (s : State (classicalBaseNormSpace U)) (hmixed : ¬ IsExtremeOpState _ s) : ¬ ∃ joint : State (classicalBaseNormSpace (U × V)), IsExtremeOpState _ joint ∧ (classicalBipartiteComposite U V).margLeft.applyState joint = s"
+    },
+    {
+      "id": "P3.9",
+      "full_name": "CausalSpaceProjection.purification_dichotomy_fair_coin",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 421,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem purification_dichotomy_fair_coin (V : Type*) [Fintype V] : (∃ (ψ : Fin 2 × Fin 2 → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1), pureKetDensity ψ hψ = bellPhiPlus) ∧ partialTraceB_density bellPhiPlus = DensityState.maxMixed (Fin 2) ∧ ¬ ∃ joint : State (classicalBaseNormSpace (Fin 2 × V)), IsExtremeOpState _ joint ∧ (classicalBipartiteComposite (Fin 2) V).margLeft.applyState joint = classicalFairCoin"
+    },
+    {
+      "id": "P3.10",
+      "full_name": "CausalSpaceProjection.wavefunction_basis_preserves_inner",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 451,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem wavefunction_basis_preserves_inner {n : Type*} [Fintype n] [DecidableEq n] (U : Matrix n n ℂ) (hU : IsUnitary U) (ψ φ : n → ℂ) : star (wavefunctionCoords U ψ) ⬝ᵥ wavefunctionCoords U φ = star ψ ⬝ᵥ φ"
+    },
+    {
+      "id": "P3.11",
+      "full_name": "CausalSpaceProjection.wavefunction_basis_lossless_traceDist",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 459,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem wavefunction_basis_lossless_traceDist {n : Type*} [Fintype n] [DecidableEq n] (U : Matrix n n ℂ) (hU : IsUnitary U) (ρ σ : DensityState n) : (basisReprChannel Uᴴ hU.conjTranspose).applyDensity ((basisReprChannel U hU).applyDensity ρ) = ρ ∧ traceDist ((basisReprChannel U hU).applyDensity ρ) ((basisReprChannel U hU).applyDensity σ) = traceDist ρ σ"
+    },
+    {
+      "id": "P3.12",
+      "full_name": "CausalSpaceProjection.hadamard_position_momentum_equiv",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 491,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem hadamard_position_momentum_equiv : IsUnitary hadamardU ∧ wavefunctionCoords hadamardU QuantumOperatorLayer.ket0 = CausalFlowPhysics.ketPlus ∧ wavefunctionCoords hadamardUᴴ CausalFlowPhysics.ketPlus = QuantumOperatorLayer.ket0"
+    },
+    {
+      "id": "P3.13",
+      "full_name": "CausalSpaceProjection.isolated_no_privileged_basis",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 507,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem isolated_no_privileged_basis {n : Type*} [Fintype n] [DecidableEq n] (U₁ U₂ V : Matrix n n ℂ) (h₁ : IsUnitary U₁) (h₂ : IsUnitary U₂) (hV : IsUnitary V) : let W := U₂ * U₁ᴴ IsUnitary W ∧ IsUnitary (W * V * Wᴴ) ∧ (W * V * Wᴴ) * W = W * V ∧ ∀ ψ, wavefunctionCoords U₂ ((W * V * Wᴴ) *ᵥ (W *ᵥ ψ)) = wavefunctionCoords U₁ (V *ᵥ ψ)"
+    },
+    {
+      "id": "P3.14",
+      "full_name": "CausalSpaceProjection.coupling_breaks_basis_symmetry",
+      "module": "CausalSpaceProjection.SpaceHierarchy",
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "line": 527,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem coupling_breaks_basis_symmetry : let ω := DensityState.maxMixed (Fin 2) let Φ := stinespringLocalChannel czUnitary czUnitary_isUnitary.1 ω Φ.applyDensity QuantumOperatorLayer.ket0State = QuantumOperatorLayer.ket0State ∧ Φ.applyDensity ket1State = ket1State ∧ Φ.applyDensity ketPlusState = ω ∧ traceDist (Φ.applyDensity QuantumOperatorLayer.ket0State) QuantumOperatorLayer.ket0State = 0 ∧ traceDist (Φ.applyDensity ket1State) ket1State = 0 ∧ traceDist (Φ.applyDensity ketPlusState) ketPlusState = 1 / 2 ∧ 0 < traceDist (Φ.applyDensity ketPlusState) ketPlusState"
+    },
+    {
+      "id": "P4.1",
+      "full_name": "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 72,
+      "axioms": [],
+      "header_signature": "theorem operationalSplit_refutes_coarse_and_widening_separates {Carrier Coarse Wide : Type*} (S : OperationalSituationSplit Carrier Coarse Wide) (cert : Coarse → Prop) : Situational S.coarse S.target ∧ ¬ VerbalInvariant S.coarse S.target ∧ ¬ ((∀ x, S.target x → cert (S.coarse x)) ∧ (∀ x, cert (S.coarse x) → S.target x)) ∧ (S.coarse S.left, S.wide S.left) ≠ (S.coarse S.right, S.wide S.right)"
+    },
+    {
+      "id": "P4.2",
+      "full_name": "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 123,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung1_passive_prefix_vs_causal_intervention (T : Nat) (scmCert : (Bool × Bool → ℝ) → Prop) (traceCert : List (DensityState (Fin 2)) → Prop) : (Situational scmPassiveJoint scmYRespondsToX ∧ ¬ ((∀ m, scmYRespondsToX m → scmCert (scmPassiveJoint m)) ∧ (∀ m, scmCert (scmPassiveJoint m) → scmYRespondsToX m)) ∧ scmDoXFalseY false ≠ scmDoXFalseY true) ∧ (Situational (prefixOf T) AlwaysProductIsolated ∧ ¬ ((∀ tr, AlwaysProductIsolated tr → traceCert (prefixOf T tr)) ∧ (∀ tr, traceCert (prefixOf T tr) → AlwaysProductIsolated tr)))"
+    },
+    {
+      "id": "P4.3",
+      "full_name": "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 146,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung2_classical_vs_quantum_four_criteria : ((∀ i : Fin 2, (diagDist ketPlusState).w i = classicalFairCoin.val i) ∧ (∀ e f : Effect (classicalBaseNormSpace (Fin 2)), JointEffectCompatible (classicalBaseNormSpace (Fin 2)) e f) ∧ ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect) ∧ ((∀ obs : Fin 2 → Bool, InstrumentNonDisturbing (classicalBaseNormSpace (Fin 2)) (classicalReadoutInstrument obs)) ∧ ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument) ∧ (CHSHBounded (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) ∧ ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)) ∧ ((∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2)) (classicalBaseNormSpace (Fin 2 × Fin 2)), StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧ (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ))"
+    },
+    {
+      "id": "P4.4",
+      "full_name": "CausalSpaceProjection.rung3_real_vs_complex_quantum",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 205,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung3_real_vs_complex_quantum {a u v c : Type*} [Fintype a] [Fintype u] [Fintype v] [Fintype c] [DecidableEq a] [DecidableEq u] [DecidableEq v] [DecidableEq c] (m : RealNetworkModel a u v c) (prodCert : (RealSymMat (Fin 2) → RealSymMat (Fin 2) → ℝ) → Prop) : ((realBellPhiPlus * (realChshA₀ ⊗ₖ realChshB₀ + realChshA₀ ⊗ₖ realChshB₁ + realChshA₁ ⊗ₖ realChshB₀ - realChshA₁ ⊗ₖ realChshB₁)).trace = 2 * Real.sqrt 2 ∧ (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2) ∧ (Situational realProductReadout (fun ρ => (realSigmaYTensorSigmaY * ρ).trace = 1) ∧ ¬ ((∀ ρ, (realSigmaYTensorSigmaY * ρ).trace = 1 → prodCert (realProductReadout ρ)) ∧ (∀ ρ, prodCert (realProductReadout ρ) → (realSigmaYTensorSigmaY * ρ).trace = 1)) ∧ (∀ X Y : HermMat (Fin 2 × Fin 2), (∀ A B : HermMat (Fin 2), ((A.val ⊗ₖ B.val) * X.val).trace.re = ((A.val ⊗ₖ B.val) * Y.val).trace.re) → X = Y)) ∧ (renouComplexScore renouComplexWitness = 6 * Real.sqrt 2 ∧ renouRealScore m < renouComplexScore renouComplexWitness)"
+    },
+    {
+      "id": "P4.5",
+      "full_name": "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 231,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung4_quantum_vs_postquantum_gpt {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (s : State (quantumBaseNormSpace (m × n))) (a₀ a₁ : Effect (quantumBaseNormSpace m)) (b₀ b₁ : Effect (quantumBaseNormSpace n)) : ((∀ Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace, ∀ x : GbitVec, gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧ (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace, ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) ∧ (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2)) (quantumBaseNormSpace (Fin 2 × Fin 2)), ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ)) ∧ (|(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2 ∧ gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState = 4 ∧ 2 * Real.sqrt 2 < gbitBipartiteComposite.chshValue gbitEffX gbitEffY gbitEffX gbitEffY prBoxState)"
+    },
+    {
+      "id": "P4.6",
+      "full_name": "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 294,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung5_pure_wavefunction_vs_open_mixed (ptrCert : DensityState (Fin 2) → Prop) : Situational (pinch (n := Fin 2)).applyDensity (fun ρ : DensityState (Fin 2) => vonNeumannEnt ρ = 0) ∧ ¬ ((∀ ρ : DensityState (Fin 2), vonNeumannEnt ρ = 0 → ptrCert (pinch.applyDensity ρ)) ∧ (∀ ρ : DensityState (Fin 2), ptrCert (pinch.applyDensity ρ) → vonNeumannEnt ρ = 0)) ∧ projXPlusEffect.eval (densityToState ketPlusState) = 1 ∧ projXPlusEffect.eval (densityToState (DensityState.maxMixed (Fin 2))) = 1 / 2 ∧ quantumMutualInfo ((unitaryKrausChannel czUnitary czUnitary_isUnitary.1).applyDensity (DensityState.kronecker ketPlusState (DensityState.maxMixed (Fin 2)))) = Real.log 2"
+    },
+    {
+      "id": "P4.7",
+      "full_name": "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection",
+      "module": "CausalSpaceProjection.SituationalDiscrimination",
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "line": 384,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem rung6_isolated_basis_symmetry_vs_einselection (probeCert : DensityState (Fin 2) → Prop) : let zChan : DensityState (Fin 2) → DensityState (Fin 2) := (stinespringLocalChannel czUnitary czUnitary_isUnitary.1 (DensityState.maxMixed (Fin 2))).applyDensity (zChan (DensityState.maxMixed (Fin 2)) = xPinchApply (DensityState.maxMixed (Fin 2)) ∧ zChan QuantumOperatorLayer.ket0State = QuantumOperatorLayer.ket0State ∧ xPinchApply QuantumOperatorLayer.ket0State = DensityState.maxMixed (Fin 2) ∧ zChan QuantumOperatorLayer.ket0State ≠ xPinchApply QuantumOperatorLayer.ket0State) ∧ (Situational (fun ch : DensityState (Fin 2) → DensityState (Fin 2) => ch (DensityState.maxMixed (Fin 2))) (fun ch => ch QuantumOperatorLayer.ket0State = QuantumOperatorLayer.ket0State) ∧ ¬ ((∀ ch : DensityState (Fin 2) → DensityState (Fin 2), ch QuantumOperatorLayer.ket0State = QuantumOperatorLayer.ket0State → probeCert (ch (DensityState.maxMixed (Fin 2)))) ∧ (∀ ch : DensityState (Fin 2) → DensityState (Fin 2), probeCert (ch (DensityState.maxMixed (Fin 2))) → ch QuantumOperatorLayer.ket0State = QuantumOperatorLayer.ket0State)))"
+    },
+    {
+      "id": "P5.1",
+      "full_name": "CausalSpaceProjection.stage1_unitary_projection_zero_loss",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage1_unitary_projection_zero_loss (U : Matrix n n ℂ) (hU : IsUnitary U) : let Φ := (unitaryKrausChannel U hU.1).applyDensity Function.Injective Φ ∧ (∀ ρ σ, traceDist (Φ ρ) (Φ σ) = traceDist ρ σ) ∧ ∀ ρ, vonNeumannEnt (Φ ρ) = vonNeumannEnt ρ"
+    },
+    {
+      "id": "P5.2",
+      "full_name": "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage2_partial_trace_collapses_distinguishability : 3 / 4 ≤ traceDist bellPhiPlus mixedPair ∧ 0 < traceDist bellPhiPlus mixedPair ∧ traceDist (partialTraceB_density bellPhiPlus) (partialTraceB_density mixedPair) = 0"
+    },
+    {
+      "id": "P5.3",
+      "full_name": "CausalSpaceProjection.stage2_partial_trace_lossy_and_entropy_accounting",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage2_partial_trace_lossy_and_entropy_accounting {s e : Type*} [Fintype s] [DecidableEq s] [Fintype e] [DecidableEq e] (U : Matrix (s × e) (s × e) ℂ) (hU : IsUnitary U) (ρ : DensityState s) (ω : DensityState e) (hE : SupportLe (partialTraceA_density ((unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρ ω))).mat ω.mat) : let out := (unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρ ω) let sys := partialTraceB_density out let bath := partialTraceA_density out let sigmaOut := localEntropyProduction ρ sys bath ω (bellPhiPlus ≠ mixedPair ∧ partialTraceB_density bellPhiPlus = DensityState.maxMixed (Fin 2) ∧ partialTraceB_density mixedPair = DensityState.maxMixed (Fin 2)) ∧ sigmaOut = quantumMutualInfo out + umegakiRelEnt bath ω ∧ 0 ≤ sigmaOut ∧ (sigmaOut = 0 ↔ out = DensityState.kronecker sys ω)"
+    },
+    {
+      "id": "P5.4",
+      "full_name": "CausalSpaceProjection.stage3_pinching_idempotent_and_classical",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage3_pinching_idempotent_and_classical : (∀ ρ : DensityState n, pinch.applyDensity (pinch.applyDensity ρ) = pinch.applyDensity ρ) ∧ (∀ ρ σ : DensityState n, pinch.applyDensity ρ = pinch.applyDensity σ ↔ ∀ i, ρ.mat i i = σ.mat i i) ∧ (∀ ρ : DensityState n, pinch.applyDensity ρ = diagState (diagDist ρ))"
+    },
+    {
+      "id": "P5.5",
+      "full_name": "CausalSpaceProjection.stage3_orthogonal_phase_collision",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage3_orthogonal_phase_collision : traceDist ketPlusState ketMinusState = 1 ∧ pinch.applyDensity ketPlusState = DensityState.maxMixed (Fin 2) ∧ pinch.applyDensity ketMinusState = DensityState.maxMixed (Fin 2)"
+    },
+    {
+      "id": "P5.6",
+      "full_name": "CausalSpaceProjection.stage3_biased_records_not_idempotent",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage3_biased_records_not_idempotent : let ω := biasedQubitDiag (3 / 4) (by norm_num) (by norm_num) let Φ := (stinespringLocalChannel czUnitary czUnitary_isUnitary.1 ω).applyDensity (Φ ketPlusState).mat 0 1 = 1 / 4 ∧ (Φ (Φ ketPlusState)).mat 0 1 = 1 / 8 ∧ Φ (Φ ketPlusState) ≠ Φ ketPlusState"
+    },
+    {
+      "id": "P5.7",
+      "full_name": "CausalSpaceProjection.stage3_orthogonal_records_classical_interface",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 165,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage3_orthogonal_records_classical_interface {e : Type*} [Fintype e] [DecidableEq e] (V : n → Matrix e e ℂ) (hV : ∀ i, IsUnitary (V i)) (ω : DensityState e) (records : OrthogonalEnvRecords V ω) (ρ σ : DensityState n) (a b : Effect (quantumBaseNormSpace n)) : let Φ := stinespringLocalChannel (pointerControlledUnitary V) (pointerControlledUnitary_isUnitary V hV).1 ω let x := Φ.applyDensity ρ let y := Φ.applyDensity σ x = pinch.applyDensity ρ ∧ Φ.applyDensity x = x ∧ JointEffectCompatible _ (a.pullback (krausOperationalChannel Φ)) (b.pullback (krausOperationalChannel Φ)) ∧ ∃ B : KrausChannel (Fin (Fintype.card n)) n (n × n), partialTraceB_density (B.applyDensity x) = x ∧ partialTraceA_density (B.applyDensity x) = x ∧ partialTraceB_density (B.applyDensity y) = y ∧ partialTraceA_density (B.applyDensity y) = y"
+    },
+    {
+      "id": "P5.8",
+      "full_name": "CausalSpaceProjection.stage4_luders_distance_and_coincidence",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 230,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage4_luders_distance_and_coincidence {κ : Type*} [Fintype κ] (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (ρ : DensityState n) (k : κ) (hp : 0 < (P k * ρ.mat).trace.re) : let p := (P k * ρ.mat).trace.re let unread := (ludersChannel P hP).applyDensity ρ let branch := ludersConditionedState (P k) (hP.1 k) ρ hp traceDist unread branch = 1 - p ∧ (unread = branch ↔ p = 1)"
+    },
+    {
+      "id": "P5.9",
+      "full_name": "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 323,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage4_strictly_separated_from_stage3_decoherence : let d := pinch.applyDensity ketPlusState d = DensityState.maxMixed (Fin 2) ∧ vonNeumannEnt d = Real.log 2 ∧ 0 < Real.log 2 ∧ plusZBranch true = QuantumOperatorLayer.ket0State ∧ plusZBranch false = ket1State ∧ (∀ b, vonNeumannEnt (plusZBranch b) = 0 ∧ traceDist d (plusZBranch b) = 1 / 2) ∧ projXPlusEffect.eval (densityToState ketPlusState) = 1 ∧ projXPlusEffect.eval (pauliZLudersInstrument.totalChannel.applyState (densityToState ketPlusState)) = 1 / 2"
+    },
+    {
+      "id": "P5.10",
+      "full_name": "CausalSpaceProjection.stage4_measurement_interpretation_firewall",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 390,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage4_measurement_interpretation_firewall : ParamIndep OperationalMeasurementLaw ∧ ∀ target : MeasurementInterpretation, ¬ ∀ d interp, OperationalMeasurementLaw d interp → interp = target"
+    },
+    {
+      "id": "P5.11",
+      "full_name": "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 418,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage5_macro_mean_projection_hides_bimodal_peaks {β J : ℝ} (hβ : 0 < β) (hJ : 1 < β * J) : (∀ s : CWSystem, s.zeroFieldMean = 0) ∧ Situational CWSystem.zeroFieldMean CWSystem.centralMode ∧ (∃ δ > 0, ∃ c > 0, (∀ᶠ N : ℕ in atTop, cwMass N β J 0 (fun x => |x| ≤ δ) ≤ ((N : ℝ) + 1)^2 * Real.exp (-(N : ℝ)*c)) ∧ Tendsto (fun N => cwMass N β J 0 (fun x => |x| ≤ δ)) atTop (𝓝 0)) ∧ ∃ m > 0, (∀ N ≥ 1, Tendsto (cwExpectedMag N β J) (𝓝 0) (𝓝 0) ∧ cwExpectedMag N β J 0 = 0) ∧ ∀ h > 0, ∀ᶠ N : ℕ in atTop, m ≤ cwExpectedMag N β J h"
+    },
+    {
+      "id": "P5.12",
+      "full_name": "CausalSpaceProjection.stage5_unified_two_projection_bridge",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 451,
+      "axioms": [],
+      "header_signature": "theorem stage5_unified_two_projection_bridge {World Local Verbal : Type*} (phys : World → Local) (lang : Local → Verbal) (future : World → Prop) {yes no : World} (collision : phys yes = phys no) (good : future yes) (bad : ¬ future no) (cert : Verbal → Prop) (prem predicts : Local → Prop) (sound : ∀ x, prem x → predicts x) (dec : Decidable (prem (phys no))) : (¬ ((∀ w, future w → cert (lang (phys w))) ∧ (∀ w, cert (lang (phys w)) → future w))) ∧ ((¬ prem (phys no)) ∨ (prem (phys no) ∧ predicts (phys no) ∧ ¬ future no ∧ ¬ ∀ w, predicts (phys w) → future w))"
+    },
+    {
+      "id": "P5.13",
+      "full_name": "CausalSpaceProjection.stage5_bell_release_verbal_ceiling",
+      "module": "CausalSpaceProjection.ProjectionTaxonomy",
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "line": 464,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem stage5_bell_release_verbal_ceiling {Verbal : Type*} (T : Nat) (lang : List (DensityState (Fin 2)) → Verbal) (cert : Verbal → Prop) (refutes : List (DensityState (Fin 2)) → Bool) (sound : ∀ tr, AlwaysProductIsolated tr → refutes (prefixOf T tr) = false) : Situational (prefixOf T) AlwaysProductIsolated ∧ (¬ ((∀ tr, AlwaysProductIsolated tr → cert (lang (prefixOf T tr))) ∧ (∀ tr, cert (lang (prefixOf T tr)) → AlwaysProductIsolated tr))) ∧ refutes (prefixOf T (bellReleaseTrace T)) = false ∧ ¬ AlwaysProductIsolated (bellReleaseTrace T)"
+    },
+    {
+      "id": "P6.1",
+      "full_name": "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited",
+      "module": "CausalSpaceProjection",
+      "file": "CausalSpaceProjection.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem causalSpaceProjectionLaw_inhabited : CausalSpaceProjectionLaw causalSpaceSystemWitness"
+    },
+    {
+      "id": "P6.2",
+      "full_name": "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall",
+      "module": "CausalSpaceProjection",
+      "file": "CausalSpaceProjection.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem causal_space_projection_firewall1_prefix_wall (T : Nat) (refutes : List (DensityState (Fin 2)) → Bool) (hSound : ∀ tr, AlwaysProductIsolated tr → refutes (prefixOf T tr) = false) (cert : List (DensityState (Fin 2)) → Prop) : refutes (prefixOf T (bellReleaseTrace T)) = false ∧ ¬ AlwaysProductIsolated (bellReleaseTrace T) ∧ ¬ ((∀ tr, AlwaysProductIsolated tr → cert (prefixOf T tr)) ∧ (∀ tr, cert (prefixOf T tr) → AlwaysProductIsolated tr))"
+    },
+    {
+      "id": "P6.3",
+      "full_name": "CausalSpaceProjection.causal_space_projection_firewall2_not_entails",
+      "module": "CausalSpaceProjection",
+      "file": "CausalSpaceProjection.lean",
+      "line": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem causal_space_projection_firewall2_not_entails {Pos F : Type} (p : Pos) (f : F) : let w := causalSpaceFirewallWitness p f ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧ ¬ Becoming.Unrestricted w.adverseEval"
+    },
+    {
+      "id": "P6.4",
+      "full_name": "CausalSpaceProjection.causal_space_projection_cannot_entail_target",
+      "module": "CausalSpaceProjection",
+      "file": "CausalSpaceProjection.lean",
+      "line": 105,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem causal_space_projection_cannot_entail_target {V : Type*} (target : V → Prop) (v₀ : V) (hFail : ¬ target v₀) : ¬ ∀ (d : CausalSpaceSystem) (v : V), CausalSpaceProjectionLaw d → target v"
+    }
+  ]
+}
