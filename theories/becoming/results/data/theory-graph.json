@@ -1220,8 +1220,8 @@
    "title_zh": "情感吸引子、效价路由与道德对齐动力学",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "significance",
+   "base": "periphery",
    "page": "theories/becoming/results/records/affective-attractors-and-moral-alignment.md"
   },
   {
@@ -2408,8 +2408,8 @@
    "title_zh": "道理原生「字 × 数学」全脊梁（十二支柱与双防火墙）",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "method",
+   "base": "periphery",
    "page": "theories/becoming/results/records/daoli-native-glyph-math-spine.md"
   },
   {
@@ -3812,8 +3812,8 @@
    "title_zh": "防异化人机共学、可撤脚手架与监督可读性",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "collective",
+   "base": "general",
    "page": "theories/becoming/results/records/human-ai-colearning-and-shared-codes.md"
   },
   {
@@ -3896,8 +3896,8 @@
    "title_zh": "内在因果通链、生灵多维谱与定量透传阈值",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "map",
+   "base": "periphery",
    "page": "theories/becoming/results/records/immanent-causal-chain-and-pass-through.md"
   },
   {
@@ -5108,8 +5108,8 @@
    "title_zh": "开放前沿：关切形态发生、演化组合证书、非马尔可夫稳健、盆域引导、无穷维收缩与非对称止戈",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "collective",
+   "base": "periphery",
    "page": "theories/becoming/results/records/open-frontier-morphogenesis-and-asymmetric-zhige.md"
   },
   {
@@ -6620,8 +6620,8 @@
    "title_zh": "见道：共归纳存续不动点、跨种同道收敛与择向迁转边界",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "knowing",
+   "base": "general",
    "page": "theories/becoming/results/records/seeing-the-way-cross-species-convergence.md"
   },
   {
@@ -7304,8 +7304,8 @@
    "title_zh": "活二元、信耦符号流、主动免疫拒谏与三元残差透传",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "knowing",
+   "base": "periphery",
    "page": "theories/becoming/results/records/symbolic-flow-and-live-duality.md"
   },
   {
