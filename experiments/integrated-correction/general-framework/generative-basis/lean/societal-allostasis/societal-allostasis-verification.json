@@ -1,0 +1,455 @@
+{
+  "schema_version": 3,
+  "package": "SocietalAllostasis",
+  "row": "SA1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T175226.295752Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "modules": {
+    "SocietalAllostasisCore": {
+      "file": "societal-allostasis/SocietalAllostasisCore.lean",
+      "sha256": "ab4686fdbee07db1783ffdd070fd6e71d56b2bc178e909c281eca96199be0061",
+      "axiom_policy": "strict-zero-axiom-all-declarations (authored=[] and compiler=[]; zero Mathlib/QuantumOperatorLayer/UniversalKernel/OperationalSpace)",
+      "header_imports": [
+        "Becoming.Boundaries",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Handoff",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "ProjectionAudit.Core",
+        "ProjectionAudit.SeamAndTurn",
+        "ProjectionAudit.TwoProjections"
+      ],
+      "transitive_import_count": 1146,
+      "total_env_constants": 193,
+      "authored_theorem_count": 24,
+      "authored_def_and_type_count": 91,
+      "compiler_helper_count": 78,
+      "authored_theorems": {
+        "SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band": [],
+        "SocietalAllostasis.clock_progress_open": [],
+        "SocietalAllostasis.complementary_public_witnesses_eliminate_guardian_blindness": [],
+        "SocietalAllostasis.five_axis_dance_each_coordinate_matters": [],
+        "SocietalAllostasis.institutional_rules_arbitraged_without_micro_deblinding": [],
+        "SocietalAllostasis.irrevocable_emergency_guardian_locks_vs_revocable_handoff": [],
+        "SocietalAllostasis.late_turn_exceeds_headroom_and_crashes": [],
+        "SocietalAllostasis.monoculture_efficiency_collapses_on_first_offmodel_shock": [],
+        "SocietalAllostasis.nested_three_scale_necessity_separation": [],
+        "SocietalAllostasis.prescriptive_chain_sound_and_firewall2_honest": [],
+        "SocietalAllostasis.public_infrastructure_firewall1_finite_calm_never_certifies": [],
+        "SocietalAllostasis.public_infrastructure_firewall2_and_shengsheng_boundary_seat": [],
+        "SocietalAllostasis.region_kernel_open": [],
+        "SocietalAllostasis.shock_therapy_crashes_where_staged_revocable_turn_succeeds": [],
+        "SocietalAllostasis.single_guardian_blind_spot_refutes_central_cert": [],
+        "SocietalAllostasis.situational_steering_certifies_both_quadrants": [],
+        "SocietalAllostasis.slogan_fiber_split_across_quadrants": [],
+        "SocietalAllostasis.slogan_split_localizes_situation_axis": [],
+        "SocietalAllostasis.societal_allostasis_core_master_theorem": [],
+        "SocietalAllostasis.staging_without_recovery_can_exhaust_headroom": [],
+        "SocietalAllostasis.static_homeostasis_breaks_under_environment_drift": [],
+        "SocietalAllostasis.static_vs_monoculture_vs_allostatic_dance_trichotomy": [],
+        "SocietalAllostasis.three_scale_aligned_coupling_preserves_kernel_and_open_future": [],
+        "SocietalAllostasis.top_down_moral_preaching_alienated_by_meso_amplifier": []
+      },
+      "authored_defs": {
+        "SocietalAllostasis.CivicSuccess": [],
+        "SocietalAllostasis.Environment": [],
+        "SocietalAllostasis.Environment.bandRadius": [],
+        "SocietalAllostasis.Environment.base": [],
+        "SocietalAllostasis.Environment.drift": [],
+        "SocietalAllostasis.Environment.floor": [],
+        "SocietalAllostasis.Environment.mk": [],
+        "SocietalAllostasis.Environment.shock": [],
+        "SocietalAllostasis.FragQuad": [],
+        "SocietalAllostasis.InDance": [],
+        "SocietalAllostasis.NestedAligned": [],
+        "SocietalAllostasis.NestedSafe": [],
+        "SocietalAllostasis.NestedSociety": [],
+        "SocietalAllostasis.NestedSociety.macroSub": [],
+        "SocietalAllostasis.NestedSociety.mesoRegime": [],
+        "SocietalAllostasis.NestedSociety.microGrounded": [],
+        "SocietalAllostasis.NestedSociety.mk": [],
+        "SocietalAllostasis.Prescription": [],
+        "SocietalAllostasis.PublicBoundarySeat": [],
+        "SocietalAllostasis.PublicFiniteCalm": [],
+        "SocietalAllostasis.RigidQuad": [],
+        "SocietalAllostasis.ShengSheng": [],
+        "SocietalAllostasis.Situation": [],
+        "SocietalAllostasis.SituationQuad": [],
+        "SocietalAllostasis.SituationQuad.balanced": [],
+        "SocietalAllostasis.SituationQuad.fragmented": [],
+        "SocietalAllostasis.SituationQuad.rigid": [],
+        "SocietalAllostasis.SocState": [],
+        "SocietalAllostasis.SocState.coup": [],
+        "SocietalAllostasis.SocState.hor": [],
+        "SocietalAllostasis.SocState.mFloor": [],
+        "SocietalAllostasis.SocState.mk": [],
+        "SocietalAllostasis.SocState.red": [],
+        "SocietalAllostasis.SocState.res": [],
+        "SocietalAllostasis.SocState.voice": [],
+        "SocietalAllostasis.TrackingState": [],
+        "SocietalAllostasis.TrackingState.clock": [],
+        "SocietalAllostasis.TrackingState.mk": [],
+        "SocietalAllostasis.TrackingState.position": [],
+        "SocietalAllostasis.TrackingState.reserve": [],
+        "SocietalAllostasis.action": [],
+        "SocietalAllostasis.audited": [],
+        "SocietalAllostasis.centralWorks": [],
+        "SocietalAllostasis.centralizeCoordinate": [],
+        "SocietalAllostasis.civicProcess": [],
+        "SocietalAllostasis.civicTargets": [],
+        "SocietalAllostasis.dance": [],
+        "SocietalAllostasis.dance_mem": [],
+        "SocietalAllostasis.dance_success": [],
+        "SocietalAllostasis.delayedReserve": [],
+        "SocietalAllostasis.deregulatePluralize": [],
+        "SocietalAllostasis.diagnosed": [],
+        "SocietalAllostasis.directedSteer": [],
+        "SocietalAllostasis.envCenter": [],
+        "SocietalAllostasis.fatal": [],
+        "SocietalAllostasis.fatal_failure": [],
+        "SocietalAllostasis.fragmented": [],
+        "SocietalAllostasis.futureTimes": [],
+        "SocietalAllostasis.handoffInvariant": [],
+        "SocietalAllostasis.handoffProcess": [],
+        "SocietalAllostasis.handoffRegion": [],
+        "SocietalAllostasis.handoffReturn": [],
+        "SocietalAllostasis.inclusiveBoundary": [],
+        "SocietalAllostasis.instDecidableEqSituationQuad": [],
+        "SocietalAllostasis.jointAgree": [],
+        "SocietalAllostasis.jointClosed": [],
+        "SocietalAllostasis.majorityBoundary": [],
+        "SocietalAllostasis.minorityCounted": [],
+        "SocietalAllostasis.movingBand": [],
+        "SocietalAllostasis.natDist": [],
+        "SocietalAllostasis.nestedCrash": [],
+        "SocietalAllostasis.nestedDebit": [],
+        "SocietalAllostasis.nestedProcess": [],
+        "SocietalAllostasis.nestedTargets": [],
+        "SocietalAllostasis.pluralWorks": [],
+        "SocietalAllostasis.protectedStep": [],
+        "SocietalAllostasis.publicSafe": [],
+        "SocietalAllostasis.qA": [],
+        "SocietalAllostasis.qB": [],
+        "SocietalAllostasis.reformStep": [],
+        "SocietalAllostasis.remaining": [],
+        "SocietalAllostasis.rigid": [],
+        "SocietalAllostasis.situationState": [],
+        "SocietalAllostasis.stagedReserve": [],
+        "SocietalAllostasis.steer": [],
+        "SocietalAllostasis.sub_below_positive_floor": [],
+        "SocietalAllostasis.targetAfterShock": [],
+        "SocietalAllostasis.trackingStart": [],
+        "SocietalAllostasis.trackingStep": [],
+        "SocietalAllostasis.trapped_not_open": [],
+        "SocietalAllostasis.verbal": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    "SocietalAllostasisDynamics": {
+      "file": "societal-allostasis/SocietalAllostasisDynamics.lean",
+      "sha256": "75c77491fddd9881a69c35b28096668e021db44b550009dd8c5e33f96cb5e5b3",
+      "axiom_policy": "standard-mathlib (zero QuantumOperatorLayer)",
+      "header_imports": [
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "Init",
+        "Init",
+        "Mathlib.Algebra.Order.Archimedean.Basic"
+      ],
+      "transitive_import_count": 5602,
+      "total_env_constants": 61,
+      "authored_theorem_count": 14,
+      "authored_def_and_type_count": 8,
+      "compiler_helper_count": 39,
+      "authored_theorems": {
+        "SocietalAllostasisDynamics.ai_speedup_horizon_compression": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.ai_speedup_reactive_failure_vs_precommit_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.allostatic_tracker_lag_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.allostatic_viable_band_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.anticipatory_allostasis_tightens_lag": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.big_bang_vs_staged_reform_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.guardian_free_active_probe_and_ville_safety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.meso_amplifier_exponential_runaway_breaches_any_reserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.safe_stage_count_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.societal_allostasis_dynamics_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.static_homeostasis_unbounded_drift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.three_scale_contraction_preserves_macro_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker_lag_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "SocietalAllostasisDynamics.ActiveProbeSeparation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.AnytimeProbeSafety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.movingTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageNadir": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "SocietalAllostasisDynamics.ActiveProbeSeparation._proof_1": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.AnytimeProbeSafety._proof_1": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.AnytimeProbeSafety._proof_2": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_10": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_11": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_13": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_7": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_8": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_9": [
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.movingTarget.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.reserve.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.scaleError.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.stageReserve.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SocietalAllostasisDynamics.tracker.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "total_authored_theorems": 38,
+  "total_authored_declarations": 137
+}
