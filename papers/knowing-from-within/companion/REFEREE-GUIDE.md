@@ -106,7 +106,7 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 - **Full Package Counts (`36` theorems, `61` declarations, `157` environment constants across `5` modules):**
   - `OverlappingBoundaries.Core` (`L1`, `Core.lean`): `9` theorems, `18` declarations, `37` environment constants, strictly `[]` (`0` authored axioms; `BoundarySystem.mk.injEq` uses `propext` only).
   - `OverlappingBoundaries.DynamicsAndRegimes` (`L2`, `DynamicsAndRegimes.lean`): `10` theorems, `15` declarations, `67` environment constants, `['Classical.choice', 'Quot.sound', 'propext']`.
-  - `OverlappingBoundaries.StoppingConflictCore` (`L1`, `OB2`, developed in companion **Paper 4** [../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md](../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md)): `9` theorems, `16` declarations, `37` environment constants, `[]` (`0` axioms).
+  - `OverlappingBoundaries.StoppingConflictCore` (`L1`, `OB2`, developed in companion **Paper 4** [../../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md](../../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md)): `9` theorems, `16` declarations, `37` environment constants, `[]` (`0` axioms).
   - `OverlappingBoundaries.StoppingConflictDynamics` (`L2`, `OB2`): `8` theorems, `12` declarations, `16` environment constants, `['Classical.choice', 'Quot.sound', 'propext']`.
   - `OverlappingBoundaries` (import-only root): `0` constants.
   ```sh
