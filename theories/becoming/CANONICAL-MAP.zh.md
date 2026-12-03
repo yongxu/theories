@@ -4,7 +4,7 @@
 
 *本版落后于英文版：它依 2026 年 12 月 1 日的[英文版](CANONICAL-MAP.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
 
-*核验总账，同步至核心回执 `20261202T164633.825741Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 29–38 分钟读完。*
+*核验总账，同步至核心回执 `20261203T133131.197834Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 29–38 分钟读完。*
 
 ---
 
@@ -65,7 +65,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
-*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261202T164633.825741Z`；仅用 Python 标准库）。*
+*由 `python3 -B tools/research/architecture_map.py` 确定性生成（回执 `20261203T133131.197834Z`；仅用 Python 标准库）。*
 
 | 层级 | 旗舰模块（`28` 已落地：`22` 核心 + `6` 外围） | 一句话职能 | 语义基底 |
 |---|---|---|---|
@@ -148,7 +148,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 | 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|
-| **核心 Lean 主干（层级 A，`0` 公理）** | `605` 个核心闭包模块（`583` 核心、`16` `L0-kernel` 锚定 `Becoming.Kernel.*`、`3` 根基、`12` 实例、`7` 应用）；`27,874` 条定理（核心 `26,712`）；`39,704` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `20261202T164633.825741Z`）；拓展 `K3` `0` 发现（`65/65`） | [KERNEL.zh.md](KERNEL.zh.md)、[RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **核心 Lean 主干（层级 A，`0` 公理）** | `605` 个核心闭包模块（`583` 核心、`16` `L0-kernel` 锚定 `Becoming.Kernel.*`、`3` 根基、`12` 实例、`7` 应用）；`27,874` 条定理（核心 `26,712`）；`39,704` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `20261203T133131.197834Z`）；拓展 `K3` `0` 发现（`65/65`） | [KERNEL.zh.md](KERNEL.zh.md)、[RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
 | **已核外围模块（层级 B）**<a id="pl-tier-b"></a> | `72/72` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`68` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`18` 项 `L0-universal` [`OperationalSpace` `#24`、`UniversalKernel` `#20`] + `12` 项 Mathlib `L1-L3-constructive` [`GenerativeViability` `#21`、`ScaleIrreducibility` `#22`、`OpenOntology` `#23`、`ConstructiveSynthesis` `#25`、`OpenConcern` `#26`、`OverlappingBoundaries`、`MultiLevelCodes`、`OpenFrontier`、`SymbolicFlow`、`AffectiveAttractors`、`ImmanentChain`、`DaoliL2`] + `15` 项 `L2-continuous`（含四个模块的 `ProbabilisticLearning` 库，每模块一个核验条目，以及 `ResourceSpectrum` 与 `PassThrough`） + `3` 项 `L3-operator` [`QuantumOperatorLayer` `#19`、`UmegakiDPI`、`QuantumMultiBody`] + `20` 项 `bridges-domain`）+ `4` 个非 Mathlib `v4.30.0-rc2`（`2` 项零公理 `L1-L3-constructive`：`SeeingTheWay`、`HumanAICoLearning`；`2` 项 `bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
 | **图集、记录与智慧对照表** | `745` 条记录（`714` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`256` 条动态（`1,793` 前提条目）；[检验覆盖与图集对应关系](results/atlas/JOINS.md#tests)；`1,183` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md)、[对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
 
