@@ -35,11 +35,12 @@ fn check(env: &Env, term: &Term, ty: &Term, eff: &TaintEffect) -> Result<(), Ker
 fn test_a1_mentions_const_normalized_binder_let_positivity() {
     for negative in [false, true] {
         let mut env = bool_env();
-        // The local type alias is beneath a function binder; its use is negative
-        // exactly when the alias denotes the inductive under construction.
+        // Put the local alias inside the field's domain so `check_strict_positivity`
+        // hands the full `Pi`/`Let` domain directly to `mentions_const_normalized`.
         let inner = Term::let_in(Term::type0(), if negative { c(20) } else { c(1) }, pi(v(0), c(1)));
-        let field = pi(c(1), inner);
-        let result = env.add_decl(family(20, Term::type0(), vec![pi(field, c(20))]), &mut KernelBudget::default());
+        let dom_with_binder_let = pi(c(1), inner);
+        let field = pi(dom_with_binder_let, c(20));
+        let result = env.add_decl(family(20, Term::type0(), vec![field]), &mut KernelBudget::default());
         if negative { assert_eq!(result, Err(KernelError::NonStrictlyPositive)); }
         else { result.expect("a local let beneath a binder must not cause a false positivity rejection"); }
     }
@@ -197,14 +198,35 @@ fn test_a6_lean_export_deep_skewed_term_budgeted_no_overflow() {
 }
 
 #[test]
-fn test_a6_export_parameter_telescope_let_keeps_context() {
+fn test_a6_export_parameter_telescope_let_and_alias_expand() {
+    // Verifies `inductive_type` expands both a telescope `let` and a transparent alias
+    // referencing preceding parameters cleanly (while `test_a6_export_iterative_deep_term_budgeted`
+    // directly exercises iterative heap-frame defunctionalization on 5,000-deep terms).
     let mut env = Env::new();
-    let tail = Term::let_in(Term::type0(), v(0), pi(v(0), Term::type0()));
+    let alias_ty = pi(Term::type0(), Term::sort(Level::succ(Level::one())));
+    let alias_val = lam(Term::type0(), pi(v(0), Term::type0()));
+    env.add_decl(
+        DeclInput::Def {
+            id: 19,
+            name: "ParamTail".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: clean(),
+            totality: Totality::Total,
+            ty: alias_ty,
+            val: alias_val,
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut KernelBudget::default(),
+    )
+    .unwrap();
+    let tail = Term::let_in(Term::type0(), v(0), Term::app(c(19), v(0)));
     let mut input = family(20, pi(Term::type0(), tail), vec![]);
     let DeclInput::Inductive(ind) = &mut input else { unreachable!() };
     ind.num_params = 2;
     env.add_decl(input, &mut KernelBudget::default()).unwrap();
-    let export = export_env_to_lean4(&env, 20).expect("let telescope references the preceding parameter");
+    let export = export_env_to_lean4(&env, 20).expect("let + alias telescope references the preceding parameter");
     assert!(export.contains("(_x0 : Type) (_x1 : _x0) : Type"), "{export}");
 }
 

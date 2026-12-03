@@ -189,7 +189,7 @@ export function checkVilleTrace(invoke) {
   console.log(`PASS FB4 Ville stream 0 (${observations.length} observations): REFUTED at step ${result.step} before collapse ${collapse}`);
 }
 
-if (path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((err) => {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

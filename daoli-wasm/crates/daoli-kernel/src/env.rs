@@ -1188,3 +1188,40 @@ fn synthesize_recursor_type(
 
     Ok(body)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Directly mutation-tests `mentions_const_normalized`'s binder `PushCtx`/`PopCtx` discipline:
+    /// - Under an outer local `let` bound to `target` (`ctx[0].val = Some(Const(target))`):
+    ///   - `Pi(_, Var(0))` shadows `Var(0)` with a binder (`val: None`), so it MUST return `false`
+    ///     (without `PushCtx`, `Var(0)` mistakenly unfolds outer `ctx[0]` and returns `true`).
+    ///   - `Pi(_, Var(1))` references outer `ctx[0]` across the binder, so it MUST return `true`
+    ///     (without `PushCtx`, `Var(1)` is out-of-range in `ctx` and returns `false`).
+    #[test]
+    fn test_a1_mentions_const_normalized_push_pop_ctx_mutation_sensitive() {
+        let env = Env::new();
+        let target: ConstId = 20;
+        let mut ctx = vec![LocalEntry {
+            ty: Term::type0(),
+            eff: TaintEffect::clean_s1(),
+            val: Some(Term::const_simple(target)),
+        }];
+        let mut budget = KernelBudget::default();
+
+        let shadowed = Term::pi_clean(RoleSlot::Value, Term::type0(), Term::var(0));
+        assert!(
+            !mentions_const_normalized(&env, &mut ctx, &shadowed, target, &mut budget).unwrap(),
+            "inner binder Var(0) must shadow outer let-bound target"
+        );
+        assert_eq!(ctx.len(), 1);
+
+        let outer_ref = Term::pi_clean(RoleSlot::Value, Term::type0(), Term::var(1));
+        assert!(
+            mentions_const_normalized(&env, &mut ctx, &outer_ref, target, &mut budget).unwrap(),
+            "Var(1) under one binder must unfold outer let-bound target"
+        );
+        assert_eq!(ctx.len(), 1);
+    }
+}
