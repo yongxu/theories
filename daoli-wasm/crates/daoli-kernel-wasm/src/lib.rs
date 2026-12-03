@@ -42,22 +42,35 @@ mod wasm_alloc {
     const MAX_HEAP_BYTES: usize = 16 * 1024 * 1024; // 16 MiB hard cap
     const PAGE_SIZE: usize = 65_536;
 
-    struct BumpArena {
+    // Single-threaded ABI: every call starts with a reset. Common alignments
+    // reuse power-of-two blocks within that request, including their padding.
+    // The first word of each free block links to the next block of that size.
+    const CLASSES: usize = MAX_HEAP_BYTES.trailing_zeros() as usize;
+    struct RequestArena {
+        free: UnsafeCell<[usize; CLASSES]>,
         base: UnsafeCell<usize>,
         cursor: UnsafeCell<usize>,
         limit: UnsafeCell<usize>,
     }
 
-    unsafe impl Sync for BumpArena {}
+    unsafe impl Sync for RequestArena {}
 
     #[global_allocator]
-    static ALLOCATOR: BumpArena = BumpArena {
+    static ALLOCATOR: RequestArena = RequestArena {
+        free: UnsafeCell::new([0; CLASSES]),
         base: UnsafeCell::new(0),
         cursor: UnsafeCell::new(0),
         limit: UnsafeCell::new(0),
     };
 
-    impl BumpArena {
+    impl RequestArena {
+        fn class(layout: Layout) -> Option<usize> {
+            if layout.align() > 8 || layout.size() > MAX_HEAP_BYTES / 2 {
+                return None;
+            }
+            Some(layout.size().max(8).next_power_of_two().trailing_zeros() as usize)
+        }
+
         unsafe fn ensure_init(&self) {
             if *self.base.get() == 0 {
                 let pages = core::arch::wasm32::memory_size(0);
@@ -70,15 +83,26 @@ mod wasm_alloc {
 
         pub unsafe fn reset(&self) {
             self.ensure_init();
+            *self.free.get() = [0; CLASSES];
             *self.cursor.get() = *self.base.get();
         }
     }
 
-    unsafe impl GlobalAlloc for BumpArena {
+    unsafe impl GlobalAlloc for RequestArena {
         unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
             self.ensure_init();
             let align = layout.align().max(8);
-            let size = layout.size();
+            let size = if let Some(class) = Self::class(layout) {
+                let head = &mut (*self.free.get())[class];
+                let ptr = *head as *mut usize;
+                if !ptr.is_null() {
+                    *head = ptr.read();
+                    return ptr.cast();
+                }
+                1 << class
+            } else {
+                layout.size()
+            };
             let cur = *self.cursor.get();
             let aligned = (cur.checked_add(align - 1).unwrap_or(usize::MAX)) & !(align - 1);
             let end = match aligned.checked_add(size) {
@@ -103,8 +127,12 @@ mod wasm_alloc {
             aligned as *mut u8
         }
 
-        unsafe fn dealloc(&self, _ptr: *mut u8, _layout: Layout) {
-            // Request-scoped bump arena reclaimed atomically by `daoli_reset()`.
+        unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+            if let Some(class) = Self::class(layout) {
+                let head = &mut (*self.free.get())[class];
+                ptr.cast::<usize>().write(*head);
+                *head = ptr as usize;
+            }
         }
     }
 

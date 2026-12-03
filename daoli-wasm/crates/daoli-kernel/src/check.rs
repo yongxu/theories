@@ -13,7 +13,7 @@ use crate::env::{DeclKind, Env};
 use crate::error::KernelError;
 use crate::level::{level_eq, level_is_always_zero, Level};
 use crate::taint::{Stratum, TaintEffect};
-use crate::term::{ConstId, RoleSlot, Term};
+use crate::term::{push_pending, ConstId, RoleSlot, Term};
 
 #[derive(Clone, Debug)]
 pub struct LocalEntry {
@@ -148,7 +148,18 @@ fn whnf_inner(
     budget: &mut KernelBudget,
 ) -> Result<Term, KernelError> {
     budget.check_depth(depth)?;
-    let mut cur = term.clone_budgeted(budget)?;
+    whnf_owned(env, ctx, term.clone_budgeted(budget)?, depth, budget)
+}
+
+fn whnf_owned(
+    env: &Env,
+    ctx: &[LocalEntry],
+    mut cur: Term,
+    depth: u32,
+    budget: &mut KernelBudget,
+) -> Result<Term, KernelError> {
+    budget.check_depth(depth)?;
+    budget.charge_traversal()?;
     let mut spine: Vec<Term> = Vec::new();
 
     loop {
@@ -160,7 +171,7 @@ fn whnf_inner(
             }
             Term::Let { val, body, .. } => {
                 budget.charge_step()?;
-                cur = body.subst_top(&val, budget)?;
+                cur = body.subst_top_owned(&val, budget)?;
             }
             Term::Var(i) => {
                 let idx = i as usize;
@@ -178,7 +189,7 @@ fn whnf_inner(
             Term::Lam { body, .. } if !spine.is_empty() => {
                 budget.charge_step()?;
                 let arg = spine.pop().ok_or(KernelError::LimitDepth)?;
-                cur = body.subst_top(&arg, budget)?;
+                cur = body.subst_top_owned(&arg, budget)?;
             }
             Term::Const(id, lvls, effs) => {
                 if let Some(decl) = env.get(id) {
@@ -363,6 +374,43 @@ pub fn is_def_eq_with_ctx(
     is_def_eq_inner(env, ctx, a, b, 0, budget)
 }
 
+/// Reflexivity for applications of variables, sorts and constants with
+/// no effect arguments. This avoids unfolding a common function on identical arguments.
+/// Binders, effect arguments and all mismatches use ordinary conversion.
+fn same_application(
+    mut a: &Term,
+    mut b: &Term,
+    mut depth: u32,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    let mut siblings = Vec::new();
+    loop {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match (a, b) {
+            (Term::Var(i), Term::Var(j)) if i == j => {}
+            (Term::Sort(i), Term::Sort(j)) if level_eq(i, j, budget)? => {}
+            (Term::Const(i, x, p), Term::Const(j, y, q)) if i == j && p.is_empty() && q.is_empty() && x.len() == y.len() => {
+                for (l, r) in x.iter().zip(y.iter()) {
+                    if !level_eq(l, r, budget)? {
+                        return Ok(false);
+                    }
+                }
+            }
+            (Term::App(f, x), Term::App(g, y)) => {
+                push_pending(&mut siblings, (x.as_ref(), y.as_ref(), depth + 1), budget)?;
+                (a, b, depth) = (f, g, depth + 1);
+                continue;
+            }
+            _ => return Ok(false),
+        }
+        match siblings.pop() {
+            Some(next) => (a, b, depth) = next,
+            None => return Ok(true),
+        }
+    }
+}
+
 fn is_def_eq_inner(
     env: &Env,
     ctx: &mut Vec<LocalEntry>,
@@ -371,6 +419,9 @@ fn is_def_eq_inner(
     base_depth: u32,
     budget: &mut KernelBudget,
 ) -> Result<bool, KernelError> {
+    if same_application(a, b, base_depth, budget)? {
+        return Ok(true);
+    }
     enum EqFrame {
         Check(Term, Term, u32),
         PushCtx(LocalEntry),
@@ -393,22 +444,17 @@ fn is_def_eq_inner(
                 budget.check_depth(depth)?;
                 budget.charge_step()?;
 
-                // Quick syntactic check for identical atoms
-                match (&t1, &t2) {
-                    (Term::Var(i), Term::Var(j)) if i == j => continue,
-                    (Term::Sort(l1), Term::Sort(l2)) => {
-                        if level_eq(l1, l2, budget)? {
-                            continue;
-                        } else {
-                            ctx.truncate(saved_len);
-                            return Ok(false);
-                        }
-                    }
-                    _ => {}
+                if same_application(&t1, &t2, depth, budget)? {
+                    continue;
+                }
+                // Distinct sorts cannot become equal by reduction.
+                if matches!((&t1, &t2), (Term::Sort(_), Term::Sort(_))) {
+                    ctx.truncate(saved_len);
+                    return Ok(false);
                 }
 
-                let n1 = whnf_inner(env, ctx, &t1, depth, budget)?;
-                let n2 = whnf_inner(env, ctx, &t2, depth, budget)?;
+                let n1 = whnf_owned(env, ctx, t1, depth, budget)?;
+                let n2 = whnf_owned(env, ctx, t2, depth, budget)?;
 
                 let matched = match (&n1, &n2) {
                     (Term::Sort(l1), Term::Sort(l2)) => level_eq(l1, l2, budget)?,
@@ -428,20 +474,12 @@ fn is_def_eq_inner(
                         }
                     }
                     (
-                        Term::Pi {
-                            dom_eff: de1,
-                            latent_eff: le1,
-                            dom: d1,
-                            cod: c1,
-                            ..
-                        },
-                        Term::Pi {
-                            dom_eff: de2,
-                            latent_eff: le2,
-                            dom: d2,
-                            cod: c2,
-                            ..
-                        },
+                        Term::Pi { dom_eff: de1, latent_eff: le1, dom: d1, cod: c1, .. },
+                        Term::Pi { dom_eff: de2, latent_eff: le2, dom: d2, cod: c2, .. },
+                    )
+                    | (
+                        Term::Lam { dom_eff: de1, capture_eff: le1, dom: d1, body: c1, .. },
+                        Term::Lam { dom_eff: de2, capture_eff: le2, dom: d2, body: c2, .. },
                     ) => {
                         if de1 != de2 || le1 != le2 {
                             false
@@ -457,73 +495,22 @@ fn is_def_eq_inner(
                             true
                         }
                     }
-                    (
-                        Term::Lam {
-                            dom_eff: de1,
-                            capture_eff: ce1,
-                            dom: d1,
-                            body: b1,
-                            ..
-                        },
-                        Term::Lam {
-                            dom_eff: de2,
-                            capture_eff: ce2,
-                            dom: d2,
-                            body: b2,
-                            ..
-                        },
-                    ) => {
-                        if de1 != de2 || ce1 != ce2 {
-                            false
+                    // Eta compares the lambda body and the other term applied
+                    // to the fresh bound variable, in their original order.
+                    (Term::Lam { dom_eff, dom, body, .. }, other)
+                    | (other, Term::Lam { dom_eff, dom, body, .. }) => {
+                        let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
+                        let body = (**body).clone();
+                        let (left, right) = if matches!(n1, Term::Lam { .. }) {
+                            (body, applied)
                         } else {
-                            stack.push(EqFrame::PopCtx);
-                            stack.push(EqFrame::Check((**b1).clone(), (**b2).clone(), depth + 1));
-                            stack.push(EqFrame::PushCtx(LocalEntry {
-                                ty: (**d1).clone(),
-                                eff: de1.clone(),
-                                val: None,
-                            }));
-                            stack.push(EqFrame::Check((**d1).clone(), (**d2).clone(), depth + 1));
-                            true
-                        }
-                    }
-                    // Eta expansion (Lam vs non-Lam)
-                    (
-                        Term::Lam {
-                            dom_eff: de1,
-                            dom: d1,
-                            body: b1,
-                            ..
-                        },
-                        other,
-                    ) => {
-                        let shifted = other.shift(1, 0, budget)?;
-                        let applied = Term::app(shifted, Term::Var(0));
+                            (applied, body)
+                        };
                         stack.push(EqFrame::PopCtx);
-                        stack.push(EqFrame::Check((**b1).clone(), applied, depth + 1));
+                        stack.push(EqFrame::Check(left, right, depth + 1));
                         stack.push(EqFrame::PushCtx(LocalEntry {
-                            ty: (**d1).clone(),
-                            eff: de1.clone(),
-                            val: None,
-                        }));
-                        true
-                    }
-                    (
-                        other,
-                        Term::Lam {
-                            dom_eff: de2,
-                            dom: d2,
-                            body: b2,
-                            ..
-                        },
-                    ) => {
-                        let shifted = other.shift(1, 0, budget)?;
-                        let applied = Term::app(shifted, Term::Var(0));
-                        stack.push(EqFrame::PopCtx);
-                        stack.push(EqFrame::Check(applied, (**b2).clone(), depth + 1));
-                        stack.push(EqFrame::PushCtx(LocalEntry {
-                            ty: (**d2).clone(),
-                            eff: de2.clone(),
+                            ty: (**dom).clone(),
+                            eff: dom_eff.clone(),
                             val: None,
                         }));
                         true
@@ -597,7 +584,7 @@ fn check_term_is_sort_inner(
     budget: &mut KernelBudget,
 ) -> Result<Level, KernelError> {
     let (ty, _) = infer_type_inner(env, ctx, term, depth, budget)?;
-    let norm = whnf_inner(env, ctx, &ty, depth, budget)?;
+    let norm = whnf_owned(env, ctx, ty, depth, budget)?;
     match norm {
         Term::Sort(l) => Ok(l),
         _ => Err(KernelError::NotASort),
@@ -784,7 +771,7 @@ fn infer_type_inner(
                 } => {
                     let (dom_sort_ty, dom_infer_eff) =
                         results.pop().ok_or(KernelError::LimitDepth)?;
-                    let norm_dom = whnf_inner(env, ctx, &dom_sort_ty, depth, budget)?;
+                    let norm_dom = whnf_owned(env, ctx, dom_sort_ty, depth, budget)?;
                     let Term::Sort(u1) = norm_dom else {
                         return Err(KernelError::NotASort);
                     };
@@ -808,7 +795,7 @@ fn infer_type_inner(
                 } => {
                     let (cod_sort_ty, cod_infer_eff) =
                         results.pop().ok_or(KernelError::LimitDepth)?;
-                    let norm_cod = whnf_inner(env, ctx, &cod_sort_ty, depth, budget)?;
+                    let norm_cod = whnf_owned(env, ctx, cod_sort_ty, depth, budget)?;
                     ctx.pop();
                     let Term::Sort(u2) = norm_cod else {
                         return Err(KernelError::NotASort);
@@ -833,7 +820,7 @@ fn infer_type_inner(
                 } => {
                     let (dom_sort_ty, dom_infer_eff) =
                         results.pop().ok_or(KernelError::LimitDepth)?;
-                    let norm_dom = whnf_inner(env, ctx, &dom_sort_ty, depth, budget)?;
+                    let norm_dom = whnf_owned(env, ctx, dom_sort_ty, depth, budget)?;
                     if !matches!(norm_dom, Term::Sort(_)) {
                         return Err(KernelError::NotASort);
                     }
@@ -893,7 +880,7 @@ fn infer_type_inner(
                 Frame::FinishApp { arg, depth } => {
                     let (arg_ty, arg_eff) = results.pop().ok_or(KernelError::LimitDepth)?;
                     let (fn_ty, fn_eff) = results.pop().ok_or(KernelError::LimitDepth)?;
-                    let norm_fn = whnf_inner(env, ctx, &fn_ty, depth, budget)?;
+                    let norm_fn = whnf_owned(env, ctx, fn_ty, depth, budget)?;
                     let Term::Pi {
                         dom_eff,
                         latent_eff,
@@ -910,7 +897,7 @@ fn infer_type_inner(
                     if !arg_eff.le_taint(&dom_eff) {
                         return Err(KernelError::DomEffMismatch);
                     }
-                    let res_ty = cod.subst_top(arg, budget)?;
+                    let res_ty = cod.subst_top_owned(arg, budget)?;
                     let res_eff = fn_eff.join(&arg_eff)?.join(&latent_eff)?;
                     results.push((res_ty, res_eff));
                 }
@@ -922,7 +909,7 @@ fn infer_type_inner(
                 } => {
                     let (dom_sort_ty, dom_infer_eff) =
                         results.pop().ok_or(KernelError::LimitDepth)?;
-                    let norm_dom = whnf_inner(env, ctx, &dom_sort_ty, depth, budget)?;
+                    let norm_dom = whnf_owned(env, ctx, dom_sort_ty, depth, budget)?;
                     if !matches!(norm_dom, Term::Sort(_)) {
                         return Err(KernelError::InvalidLetType);
                     }
@@ -964,7 +951,7 @@ fn infer_type_inner(
                         results.pop().ok_or(KernelError::LimitDepth)?;
                     // Preserve dead-let taint unconditionally (K-ATK-5)!
                     let total_eff = prefix_eff.join(&body_eff)?;
-                    let res_ty = body_ty.subst_top(val, budget)?;
+                    let res_ty = body_ty.subst_top_owned(val, budget)?;
                     results.push((res_ty, total_eff));
                 }
             }

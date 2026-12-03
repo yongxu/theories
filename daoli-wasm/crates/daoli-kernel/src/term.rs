@@ -100,6 +100,25 @@ impl Rewrite<'_> {
     }
 }
 
+/// Charge the capacity of each freshly allocated traversal buffer, including
+/// growth. Leaves require no auxiliary storage.
+pub(crate) fn push_pending<T>(
+    stack: &mut Vec<T>,
+    item: T,
+    budget: &mut KernelBudget,
+) -> Result<(), KernelError> {
+    if stack.len() == stack.capacity() {
+        let next = stack.len().max(2).checked_mul(2)
+            .ok_or(KernelError::LimitMemoryBudget)?;
+        let bytes = next.checked_mul(core::mem::size_of::<T>())
+            .ok_or(KernelError::LimitMemoryBudget)?;
+        budget.charge_alloc(bytes as u64)?;
+        stack.reserve_exact(next - stack.len());
+    }
+    stack.push(item);
+    Ok(())
+}
+
 impl Term {
     pub fn sort(l: Level) -> Self {
         Self::Sort(l)
@@ -342,6 +361,50 @@ impl Term {
         })
     }
 
+    /// Open an owned binder in place. Only substituted arguments need a
+    /// fresh copy; the other nodes retain their boxes and annotations.
+    pub(crate) fn subst_top_owned(
+        mut self,
+        arg: &Term,
+        budget: &mut KernelBudget,
+    ) -> Result<Self, KernelError> {
+        let mut siblings = Vec::new();
+        let (mut node, mut bound, mut depth) = (&mut self, 0, 0);
+        loop {
+            budget.check_depth(depth)?;
+            budget.charge_traversal()?;
+            match node {
+                Term::Var(i) if *i == bound => *node = arg.shift(bound, 0, budget)?,
+                Term::Var(i) if *i > bound => *i -= 1,
+                Term::Var(_) | Term::Sort(_) | Term::Const(..) => {}
+                Term::App(f, x) => {
+                    push_pending(&mut siblings, (x.as_mut(), bound, depth + 1), budget)?;
+                    node = f;
+                    depth += 1;
+                    continue;
+                }
+                Term::Pi { dom, cod: body, .. } | Term::Lam { dom, body, .. } => {
+                    push_pending(&mut siblings, (body.as_mut(), bound + 1, depth + 1), budget)?;
+                    node = dom;
+                    depth += 1;
+                    continue;
+                }
+                Term::Let { dom, val, body } => {
+                    push_pending(&mut siblings, (body.as_mut(), bound + 1, depth + 1), budget)?;
+                    push_pending(&mut siblings, (val.as_mut(), bound, depth + 1), budget)?;
+                    node = dom;
+                    depth += 1;
+                    continue;
+                }
+            }
+            match siblings.pop() {
+                Some(next) => (node, bound, depth) = next,
+                None => break,
+            }
+        }
+        Ok(self)
+    }
+
     /// Iterative instantiation of universe level params and effect variables inside a term.
     pub fn inst_levels_and_effs(
         &self,
@@ -454,5 +517,32 @@ impl Term {
             head = Term::App(Box::new(head), Box::new(a));
         }
         Ok(head)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn owned_substitution_preserves_binders_and_annotations() {
+        let effect = TaintEffect::s2([7].into_iter().collect());
+        // Under the lambda and let the replaced variable has index 2.
+        // Index 1 is locally bound and index 3 refers past the removed binder.
+        let body = Term::Lam {
+            role: RoleSlot::Proof,
+            dom_eff: effect.clone(),
+            capture_eff: effect,
+            dom: Box::new(Term::pi_clean(RoleSlot::Domain, Term::var(0), Term::var(1))),
+            body: Box::new(Term::let_in(
+                Term::var(1),
+                Term::var(0),
+                Term::app(Term::var(2), Term::app(Term::var(1), Term::var(3))),
+            )),
+        };
+        let argument = Term::app(Term::var(0), Term::var(1));
+        let expected = body.subst_top(&argument, &mut KernelBudget::default()).unwrap();
+        let actual = body.subst_top_owned(&argument, &mut KernelBudget::default()).unwrap();
+        assert_eq!(actual, expected);
     }
 }

@@ -370,28 +370,45 @@ fn prepare_branch_params(
 
 /// Complete check: `forall v, a(v) <= b(v)`.
 pub fn level_leq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool, KernelError> {
-    let params = prepare_branch_params(a, Some(b), budget)?;
-    let count = 1u64 << params.len();
-    for mask in 0..count {
-        budget.charge_level_branch()?;
-        let na = eval_branch(a, &params, mask, budget)?;
-        let nb = eval_branch(b, &params, mask, budget)?;
-        if !na.leq(&nb) {
-            return Ok(false);
-        }
-    }
-    Ok(true)
+    compare_branches(a, b, false, budget)
 }
 
 /// Complete check: `forall v, a(v) == b(v)`.
 pub fn level_eq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool, KernelError> {
+    // Closed offsets have one value. Comparing them needs no IMax valuation.
+    let (mut x, mut y) = (a, b);
+    let mut depth = 0;
+    loop {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match (x, y) {
+            (Level::Zero, Level::Zero) => return Ok(true),
+            (Level::Succ(l), Level::Succ(r)) => {
+                x = l;
+                y = r;
+                depth += 1;
+            }
+            (Level::Zero, Level::Succ(_)) | (Level::Succ(_), Level::Zero) => return Ok(false),
+            _ => break,
+        }
+    }
+
+    compare_branches(a, b, true, budget)
+}
+
+fn compare_branches(
+    a: &Level,
+    b: &Level,
+    equality: bool,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
     let params = prepare_branch_params(a, Some(b), budget)?;
     let count = 1u64 << params.len();
     for mask in 0..count {
         budget.charge_level_branch()?;
         let na = eval_branch(a, &params, mask, budget)?;
         let nb = eval_branch(b, &params, mask, budget)?;
-        if !(na.leq(&nb) && nb.leq(&na)) {
+        if !na.leq(&nb) || (equality && !nb.leq(&na)) {
             return Ok(false);
         }
     }
