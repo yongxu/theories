@@ -19,7 +19,7 @@ Audits:
    Each pin checks the parent, level parameters, normalized pretty type, structural kernel
    `Expr` encoding, and axioms. The encoding serializes `Name` structurally and compares
    expressions modulo alpha-equivalence (omitting non-semantic binder names) and `.mdata`
-   payloads. It retains `.mdata` wrappers (0 such nodes appear in live types), implicit
+   payloads. It retains `.mdata` wrappers (0 such nodes appear in the 16 pinned types), implicit
    arguments, binder info, de Bruijn indices, literals, projections, let flags, and levels.
 5. Frozen-path and ES1 allowlist checks against `main` and the working tree, including renames.
 6. Execution of `test_evolutionary_way_tampers.py` under `-O` unless `--skip-tampers` is passed.
@@ -545,7 +545,7 @@ private def encodeExpr : Expr → String
         header_imports: list[str] = []
         transitive_imports: set[str] = set()
         authored_theorems: dict[str, list[str]] = {}
-        source_authored_defs_and_types: dict[str, list[str]] = {}
+        source_associated_defs_and_types: dict[str, list[str]] = {}
         generated_non_helper_constants: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
         observed_aux_proofs: dict[str, list[str]] = {}
@@ -638,7 +638,7 @@ private def encodeExpr : Expr → String
                             f"Theorem axiom mismatch for {name}: expected {sorted(expected_theorem_axioms)}, got {axs}")
                 authored_theorems[name] = axs
             elif has_dr:
-                source_authored_defs_and_types[name] = axs
+                source_associated_defs_and_types[name] = axs
             else:
                 generated_non_helper_constants[name] = axs
 
@@ -670,7 +670,7 @@ private def encodeExpr : Expr → String
             "total_env_constants": total_env_constants,
             "public_theorem_count": len(public_theorems),
             "authored_theorem_count": len(authored_theorems),
-            "source_authored_def_and_type_count": len(source_authored_defs_and_types),
+            "source_associated_def_and_type_count": len(source_associated_defs_and_types),
             "generated_non_helper_constant_count": len(generated_non_helper_constants),
             "struct_prop_projection_count": len(observed_struct_projs),
             "pinned_eq_helper_count": len(observed_pinned_eq_helpers),
@@ -678,11 +678,11 @@ private def encodeExpr : Expr → String
             "pinned_induct_propext_count": len(observed_pinned_inj_eq),
             "compiler_helper_count": len(compiler_helpers),
             "authored_theorems": dict(sorted(authored_theorems.items())),
-            "source_authored_defs_and_types": dict(sorted(source_authored_defs_and_types.items())),
+            "source_associated_defs_and_types": dict(sorted(source_associated_defs_and_types.items())),
             "generated_non_helper_constants": dict(sorted(generated_non_helper_constants.items())),
             "struct_prop_projections": dict(sorted(observed_struct_projs.items())),
             "authored_union_axioms": sorted(
-                {a for group in (authored_theorems, source_authored_defs_and_types, observed_struct_projs)
+                {a for group in (authored_theorems, source_associated_defs_and_types, observed_struct_projs)
                  for axs in group.values() for a in axs}
             ),
             "auxiliary_proofs_under_authored_policy": dict(sorted(observed_aux_proofs.items())),
@@ -821,7 +821,7 @@ def main() -> int:
     }
 
     receipt = {
-        "schema_version": 3,
+        "schema_version": 4,
         "package": "EvolutionaryWay",
         "row": "ES1",
         "status": "passed",
@@ -833,8 +833,15 @@ def main() -> int:
         "modules": new_modules,
         "total_public_theorems": core_audit["public_theorem_count"] + dyn_audit["public_theorem_count"],
         "total_authored_theorems": core_audit["authored_theorem_count"] + dyn_audit["authored_theorem_count"],
-        "total_source_authored_declarations": sum(
-            m["authored_theorem_count"] + m["source_authored_def_and_type_count"] + m["struct_prop_projection_count"]
+        "declaration_count_convention": (
+            "total_source_associated_env_constants counts all non-helper environment constants with direct "
+            "Lean source declaration ranges (45 authored theorems, 2 verified structure Prop projections, "
+            "definitions/types, plus implicit structure constructors and data-field projections; distinct "
+            "from explicit top-level declaration commands). total_env_non_helper_constants additionally "
+            "includes range-free generated constants such as _sizeOf_* and matchers."
+        ),
+        "total_source_associated_env_constants": sum(
+            m["authored_theorem_count"] + m["source_associated_def_and_type_count"] + m["struct_prop_projection_count"]
             for m in new_modules.values()
         ),
         "total_env_non_helper_constants": sum(

@@ -425,7 +425,7 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
             self.assertEqual(tuple(receipt[key] for key in (
                 "pinned_eq_helper_count", "pinned_aux_proof_count", "struct_prop_projection_count",
                 "pinned_induct_propext_count")), counts)
-            self.assertEqual(receipt["source_authored_defs_and_types"], {"sourceDef": []})
+            self.assertEqual(receipt["source_associated_defs_and_types"], {"sourceDef": []})
             self.assertEqual(receipt["generated_non_helper_constants"], {"_sizeOf_1": []})
             self.assertEqual(receipt["authored_theorems"], {"t": sorted(expected_axioms)})
             for family, inventory, _ in families:

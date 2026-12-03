@@ -8,11 +8,11 @@ The ledger covers 36 public theorems. Core contributes 25 anchors plus three pub
 
 `EvolutionaryWayCore.lean` directly imports `Becoming.*` modules and `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`. The former `GenerativeViability.Core` import was removed. The upstream checker restricts transitive import roots to the seven-root allowlist `{Becoming, ConstructiveSynthesis, GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}`. The closure contains zero imports from `Mathlib`, `QuantumOperatorLayer`, `UniversalKernel`, or `GenerativeViability`.
 
-The eight pinned Core `.mk.injEq` helpers each use `[propext]`. The upstream audit checks their kernel types by structural `Expr` modulo alpha-equivalence and `.mdata` payloads, with structural `Name` encoding. Each of the 11 authored Dynamics theorems has exactly `{Classical.choice, Quot.sound, propext}`. Its three pinned `.eq_1` helpers use the same three axioms and its three pinned `._proof_*` auxiliary proofs use `[propext]` each. `total_source_authored_declarations = 128` counts 45 theorems, 81 source definitions and types, and two structure-field projections. `total_env_non_helper_constants = 202` also includes 74 generated constants, among them `_sizeOf_*` declarations and matchers.
+The eight pinned Core `.mk.injEq` helpers each use `[propext]`. The upstream audit checks their kernel types by structural `Expr` modulo alpha-equivalence and `.mdata` payloads, with structural `Name` encoding (0 `.mdata` nodes appear in the 16 pinned types). Each of the 11 authored Dynamics theorems has exactly `{Classical.choice, Quot.sound, propext}`. Its three pinned `.eq_1` helpers use the same three axioms and its three pinned `._proof_*` auxiliary proofs use `[propext]` each. `total_source_associated_env_constants = 128` counts all non-helper environment constants carrying direct Lean source declaration ranges (45 authored theorems, two verified structure `Prop` projections, and 81 source-associated definitions, types, implicit structure constructors, and data-field projections — distinct from explicit top-level declaration commands). `total_env_non_helper_constants = 202` additionally includes 74 range-free generated constants, among them `_sizeOf_*` declarations and matchers.
 
 [verify_citations.py](verify_citations.py) and [test_verify_citations.py](test_verify_citations.py) use only Python's standard library, work under `-O`, and invoke neither Lean nor Lake. Both verifier modes enforce exact lines. They check the pinned receipt bytes and flags, both live source hashes, all anchor identities/signatures/axioms, the six-column §8 table, prohibited Lean tokens outside comments/strings, zero Python assertion statements, and relative file links in all manuscript and companion Markdown. Header signatures end immediately before the outer `:=` or equation `|`, retaining nested `let ... :=` assignments. All manifest paths are repository-root-relative.
 
-The paper verifier compares the manuscript and ledger with the pinned upstream receipt. Semantic review of the Chinese text and assessment of the prospective EC protocols remain separate. The referee log records the Round 1 REVISE decision and the changes prepared for Round 2. [Referee audit log](companion/REFEREE-AUDIT-LOG.md)
+The paper verifier compares the manuscript and ledger with the pinned upstream receipt. Semantic review of the Chinese text and assessment of the prospective EC protocols remain separate. The referee log records the blind cross-model review rounds and corresponding revisions. [Referee audit log](companion/REFEREE-AUDIT-LOG.md)
 
 Run from the repository root:
 
@@ -38,7 +38,7 @@ The first two commands also check every relative Markdown file link in `*.md` an
 Pinned upstream receipt SHA-256:
 
 ```text
-68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616
+78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80
 ```
 
 The revised manuscript and prospective protocols are local to Row `ES1`.

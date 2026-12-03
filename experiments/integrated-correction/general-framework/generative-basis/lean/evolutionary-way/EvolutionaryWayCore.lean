@@ -219,7 +219,7 @@ inductive EcoMode where
 
 /-- Below the floor the next state is `⟨0, 0⟩`. Whenever `floor ≤ s.pool`, population becomes
 `s.pop + rExt` or `s.pop + rKey` according to the mode. A safe `pop₀ = 0` can therefore grow.
-This idealized additive carrying-capacity rule differs from multiplicative birth-death dynamics. -/
+This idealized additive growth rule conditional on the resource floor differs from multiplicative birth-death dynamics. -/
 def ecoStep (mode : EcoMode) (floor renew rExt rKey dExt dKey : Nat)
     (s : EcoLineageState) : EcoLineageState :=
   match Nat.decLe floor s.pool with
@@ -1296,10 +1296,10 @@ theorem evolved_conscience_internalizes_long_horizon_viability
   exact ⟨rfl, hK.2.1, hK.2.2⟩
 
 /-- **Theorem 4.2 (`conscience_selection_across_generations`):**
-Over any long horizon `t = K + 1 + m` past depletion (`pool₀ < floor + K * (dExt - renew)`), an
-unalienated conscience-bearing lineage `cGood` strictly dominates a conscienceless myopic lineage
-`cMyopic` (`cMyopic.approves .extractor = true`): myopic population collapses to `0` while
-conscience-bearing population stays strictly positive and viable. -/
+Given `UnalienatedConscience cGood`, an `InternalConscience` `cMyopic` approving extraction
+(`cMyopic.approves .extractor = true`), `0 < floor ≤ pool₀`, `0 < rKey`, `dKey ≤ renew < dExt`,
+and `pool₀ < floor + K * (dExt - renew)`, at every `t = K + 1 + m` the extraction-approving
+lineage's population is `0` while `cGood`'s population stays positive (`0 < pop`) and `floor ≤ pool`. -/
 theorem conscience_selection_across_generations
     (cGood cMyopic : InternalConscience)
     (hGood : UnalienatedConscience cGood) (hMyopic : cMyopic.approves .extractor = true)

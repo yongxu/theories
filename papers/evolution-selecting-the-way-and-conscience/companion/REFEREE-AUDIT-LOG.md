@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision was **REVISE**. This log records the revisions prepared for Round 2. A Round 2 referee verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** with all three Critical findings closed, zero critical defects, and 2 Moderate + 2 Minor findings remaining. This log records the Round 2 referee verdict and the revisions prepared for Round 3; a Round 3 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -87,6 +87,39 @@ The independent AST walk printed `bare_asserts=0; files=2`. `git diff --check` e
 | `verify_citations.py` | `24da0b7ef86c9c30941b3d30e6eca3f54aafc9fd8989ac6c4d9d41c169631281` |
 | `evolutionary-way-verification.json` | `68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616` |
 | `EvolutionaryWayCore.lean` | `e45b880e9e664de96249c6596267a913c8063acb8387a0a75485c4447ce6aeb4` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 2 — REVISE (`4027342228`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-020108-11861` contains the referee decision in `last.md`. All three Round 1 Critical findings were closed under the seven-root Core import policy, all 45 authored theorems and both `SubstrateMorphism` projections reproduced their exact axiom sets, all 16 structural pins matched, and zero critical defects were found. Two Moderate and two Minor findings remained and are closed for Round 3 as follows:
+
+### Moderate findings closed for Round 3
+
+1. **Common evaluation interface for E4 held-out choice.** [Manuscript §6.6](../paper-zh.md#L298-L302) now explicitly specifies a common evaluation interface for both frozen policies (both the joint-vs-capped-baseline comparison and the five-arm restoration comparison): at held-out unguarded evaluation, both arms strip the pre-commit cap, independent resource readout, probes, any arm-specific action-reweighting/override module, and external reward/penalty/feedback; both receive identical standard observations and run identical action-decoding/selection code, scoring each frozen policy's raw action proposal before any arm-specific intervention. The capped runtime rollout continues to measure the full engineering package separately.
+2. **Source-associated environment constant convention.** [check_evolutionary_way.py](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/check_evolutionary_way.py) (schema v4) renames `source_authored_defs_and_types` / `total_source_authored_declarations` to `source_associated_defs_and_types` / `total_source_associated_env_constants` and adds an explicit `declaration_count_convention` field in the [Round 3 Lean receipt](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json) stating that `128` counts all non-helper environment constants with direct Lean source declaration ranges (45 authored theorems, 2 verified structure `Prop` projections, definitions/types, plus implicit structure constructors and data-field projections — distinct from explicit top-level declaration commands). [verify_citations.py](../verify_citations.py), [paper-zh.md](../paper-zh.md#L320), [README.md](../README.md), and [test_evolutionary_way_tampers.py](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/test_evolutionary_way_tampers.py) are synchronized to schema v4 and the renamed fields.
+
+### Minor findings closed for Round 3
+
+1. **Qualified `.mdata` count.** [check_evolutionary_way.py](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/check_evolutionary_way.py#L22) and [README.md](../README.md#L11) now state that `0` `.mdata` nodes appear in the **16 pinned types** (rather than claiming zero across all live elaborated types).
+2. **Corrected ecological docstrings.** In [EvolutionaryWayCore.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean), line 222 describes `ecoStep` as an "additive growth rule conditional on the resource floor" (replacing "carrying-capacity rule"), and lines 1298–1302 (`conscience_selection_across_generations`) state every signature hypothesis (`UnalienatedConscience cGood`, `cMyopic.approves .extractor = true`, `0 < floor ≤ pool₀`, `0 < rKey`, `dKey ≤ renew < dExt`, `pool₀ < floor + K * (dExt - renew)`) while describing `cMyopic` accurately as an `InternalConscience` approving extraction rather than "conscienceless". All 36 theorem line numbers remain unchanged.
+
+## Round 3 verification & SHA-256 snapshot
+
+Both `check_evolutionary_way.py` (write-receipt + 14/14 tampers) and `check_evolutionary_way.py --check-only` passed under `python3 -B -O` (`receipt_preserved: true`, `receipt_sha256: 78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`). Both paper citation modes (`--strict-lines` and `--gate`), the 12-test `-O` unittest suite, the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`:
+
+```json
+{"bare_asserts": 0, "citations_verified": 36, "markdown_files_checked": 3, "mathlib_std3_anchors": 11, "python_optimize": true, "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80", "relative_links_checked": 81, "source_sha256": {"EvolutionaryWayCore": "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50", "EvolutionaryWayDynamics": "397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34"}, "status": "passed", "verified_anchors": 36, "zero_axiom_anchors": 25}
+```
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `38b6028cc53d0fdef9205f8c0556e40afacdd40b6707e44a1fbb817ae007a5a1` |
+| `test_verify_citations.py` | `443aed6131b14f716589040073c59d75662cb53b9a530c6d06374160ccaae349` |
+| `verify_citations.py` | `1d1c57628c0d161d9ab7dd5b0149f534c452160927641f0d28593d5925a9c9e0` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
 
 The delivery records the byte hash of this completed audit log.

@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 LEAN_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way'
 RECEIPT_REL = LEAN_REL + '/evolutionary-way-verification.json'
-RECEIPT_SHA256 = '68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616'
+RECEIPT_SHA256 = '78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80'
 RECEIPT_PATH = REPO_ROOT / RECEIPT_REL
 CITATIONS_PATH = HERE / 'citations.json'
 PAPER_PATH = HERE / 'paper-zh.md'
@@ -204,11 +204,13 @@ def verify() -> dict:
     require(receipt['status'] == 'passed', 'Receipt status')
     for flag in ('python_optimize', 'frozen_paths_checked_untouched', 'tampers_checked'):
         require(receipt.get(flag) is True, 'Receipt flag: ' + flag)
-    require(receipt.get('schema_version') == 3 and receipt.get('package') == 'EvolutionaryWay'
+    require(receipt.get('schema_version') == 4 and receipt.get('package') == 'EvolutionaryWay'
             and receipt.get('row') == 'ES1', 'Receipt identity/schema')
     require(receipt.get('toolchain') == 'leanprover/lean4:v4.30.0-rc2', 'Receipt toolchain')
     require((receipt['total_public_theorems'], receipt['total_authored_theorems']) == (39, 45), 'Receipt theorem counts')
-    require(receipt['total_source_authored_declarations'] == 128, 'Source-authored declaration count')
+    require(isinstance(receipt.get('declaration_count_convention'), str) and bool(receipt['declaration_count_convention']),
+            'Declaration count convention')
+    require(receipt['total_source_associated_env_constants'] == 128, 'Source-associated env constant count')
     require(receipt['total_env_non_helper_constants'] == 202, 'Environment non-helper constant count')
     sources = {}
     for module, public, authored, axioms in (

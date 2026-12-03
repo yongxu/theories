@@ -1,17 +1,17 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "package": "EvolutionaryWay",
   "row": "ES1",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T184841.870642Z",
+  "utc": "20261203T192603.701032Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "EvolutionaryWayCore": {
       "file": "evolutionary-way/EvolutionaryWayCore.lean",
-      "sha256": "e45b880e9e664de96249c6596267a913c8063acb8387a0a75485c4447ce6aeb4",
+      "sha256": "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50",
       "axiom_policy": "zero-axiom-authored (verified transitive import roots subset of {Becoming, ConstructiveSynthesis, GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}; zero Mathlib/QuantumOperatorLayer/UniversalKernel/GenerativeViability; 8 pinned .mk.injEq [propext] helpers verified by structural Expr)",
       "header_imports": [
         "Becoming.Boundaries",
@@ -30,7 +30,7 @@
       "total_env_constants": 299,
       "public_theorem_count": 28,
       "authored_theorem_count": 34,
-      "source_authored_def_and_type_count": 73,
+      "source_associated_def_and_type_count": 73,
       "generated_non_helper_constant_count": 74,
       "struct_prop_projection_count": 2,
       "pinned_eq_helper_count": 0,
@@ -73,7 +73,7 @@
         "_private.EvolutionaryWayCore.0.EvolutionaryWay.nat_mul_lt_mul_left": [],
         "_private.EvolutionaryWayCore.0.EvolutionaryWay.nat_sub_add_eq": []
       },
-      "source_authored_defs_and_types": {
+      "source_associated_defs_and_types": {
         "EvolutionaryWay.BiospherePolicy": [],
         "EvolutionaryWay.BiospherePolicy.anticipatoryJianDao": [],
         "EvolutionaryWay.BiospherePolicy.reactiveTrial": [],
@@ -277,7 +277,7 @@
       "total_env_constants": 25,
       "public_theorem_count": 11,
       "authored_theorem_count": 11,
-      "source_authored_def_and_type_count": 8,
+      "source_associated_def_and_type_count": 8,
       "generated_non_helper_constant_count": 0,
       "struct_prop_projection_count": 0,
       "pinned_eq_helper_count": 3,
@@ -341,7 +341,7 @@
           "propext"
         ]
       },
-      "source_authored_defs_and_types": {
+      "source_associated_defs_and_types": {
         "EvolutionaryWayDynamics.AnytimeBound": [
           "Classical.choice",
           "Quot.sound",
@@ -422,6 +422,7 @@
   },
   "total_public_theorems": 39,
   "total_authored_theorems": 45,
-  "total_source_authored_declarations": 128,
+  "declaration_count_convention": "total_source_associated_env_constants counts all non-helper environment constants with direct Lean source declaration ranges (45 authored theorems, 2 verified structure Prop projections, definitions/types, plus implicit structure constructors and data-field projections; distinct from explicit top-level declaration commands). total_env_non_helper_constants additionally includes range-free generated constants such as _sizeOf_* and matchers.",
+  "total_source_associated_env_constants": 128,
   "total_env_non_helper_constants": 202
 }
