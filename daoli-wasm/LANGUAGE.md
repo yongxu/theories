@@ -51,7 +51,7 @@ maximum to N pages (2–1024), allowing reproducible exhaustion tests.
 | Integer | `add`, `sub`, `mul`, `div`, `rem`, `eq`, `lt`, `le`, `and`, `or`, `xor`, `shl`, `shr` |
 | 32-bit | `i32.add/sub/mul/div/rem/eq/lt/and/or/xor/shl/shr` |
 | Bytes | `bytes.alloc(n)`, `bytes.len(b)`, `bytes.get(b,i)`, `bytes.set(b,i,v)`, `bytes.slice(b,start,len)`, `bytes.concat(a,b)`, `bytes.eq(a,b)` |
-| Encoding | `bytes.u32_le(b,offset)` reads four little-endian bytes; `bytes.leb128(n)` encodes an unsigned integer |
+| Encoding | `bytes.u32_le(b,offset)` reads four little-endian bytes. `bytes.put_u32_le(b,offset,value)` writes the low 32 bits at a checked offset and returns the same buffer. `bytes.leb128(n)` encodes an unsigned integer |
 | ABI input | `bytes.from_buffer(ptr,len)` bounds-checks and copies input memory |
 | Builder | `vec.new(capacity)`, `vec.push(v,byte)`, `vec.append(v,bytes)`, `vec.len(v)`, `vec.bytes(v)` |
 | Objects | constructor calls, exhaustive `match`, `field0`, `field1`, `promote(value)` |
@@ -174,7 +174,7 @@ The emitter uses native CFG instructions and a shared program-counter dispatch
 loop, not a host interpreter. Function calls keep return PCs and destination
 registers in heap frames. MVP self and mutual tail calls reuse the current
 frame; the tail-call profile uses `return_call` / `return_call_indirect` for
-dispatch. Non-tail calls allocate continuation frames in both profiles.
+dispatch. Non-tail calls reuse returned continuation frames in both profiles.
 
 ## Layout and limits
 

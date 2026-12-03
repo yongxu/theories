@@ -58,7 +58,7 @@ fn join(a:&TaintEffect,b:&TaintEffect)->Result<TaintEffect> {
 }
 pub(crate) fn prim_arity(s:&str)->Option<usize> {
     Some(match s {
-        "Nat.add"|"Nat.mul"|"Nat.eq"|"Nat.lt"|"Nat.limb"|"add"|"sub"|"mul"|"div"|"rem"|"eq"|"lt"|"le"|"and"|"or"|"xor"|"shl"|"shr"| "i32.add"|"i32.sub"|"i32.mul"|"i32.div"|"i32.rem"|"i32.eq"|"i32.lt"|"i32.and"|"i32.or"|"i32.xor"|"i32.shl"|"i32.shr"| "bytes.get"|"bytes.concat"|"bytes.eq"|"bytes.u32_le"|"vec.push"|"vec.append"|"bytes.from_buffer"|"fin"|"Fin.mk"|"taint"=>2, "bytes.set"|"bytes.slice"=>3, "Nat.of_u64"|"Nat.from_decimal"|"Nat.to_decimal"|"Nat.limbs"|"Nat.succ"|"Nat.pred"|"Fin.val"|"bytes.alloc"|"bytes.len"|"bytes.leb128"|"vec.new"|"vec.bytes"|"vec.len"|"promote"|"field0"|"field1"|"Sigma.snd"|"Subtype.property"=>1, "False.rec"|"False.elim"=>1, _=>return None
+        "Nat.add"|"Nat.mul"|"Nat.eq"|"Nat.lt"|"Nat.limb"|"add"|"sub"|"mul"|"div"|"rem"|"eq"|"lt"|"le"|"and"|"or"|"xor"|"shl"|"shr"| "i32.add"|"i32.sub"|"i32.mul"|"i32.div"|"i32.rem"|"i32.eq"|"i32.lt"|"i32.and"|"i32.or"|"i32.xor"|"i32.shl"|"i32.shr"| "bytes.get"|"bytes.concat"|"bytes.eq"|"bytes.u32_le"|"vec.push"|"vec.append"|"bytes.from_buffer"|"fin"|"Fin.mk"|"taint"=>2, "bytes.set"|"bytes.slice"|"bytes.put_u32_le"=>3, "Nat.of_u64"|"Nat.from_decimal"|"Nat.to_decimal"|"Nat.limbs"|"Nat.succ"|"Nat.pred"|"Fin.val"|"bytes.alloc"|"bytes.len"|"bytes.leb128"|"vec.new"|"vec.bytes"|"vec.len"|"promote"|"field0"|"field1"|"Sigma.snd"|"Subtype.property"=>1, "False.rec"|"False.elim"=>1, _=>return None
     })
 }
 pub fn lower(m:&Module)->Result<AnfModule> {

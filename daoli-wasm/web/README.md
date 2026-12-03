@@ -12,6 +12,16 @@ cargo build --manifest-path daoli-wasm/Cargo.toml \
 /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/serve_local.mjs
 ```
 
+To enable **Stage 2 (Self-Hosted 文)**, run the bootstrap harness after the Rust
+build and before `copy_wasm.mjs`. The copy step includes the compiler from
+`target/phase4b/wen-stage2.wasm` when available. Select the compiler on the
+Live compiler tab. Stage 2 compiles executable 文 text to MVP WASM and reports
+its ANF effects. The finite closure example runs with either compiler.
+
+```sh
+/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_bootstrap_phase4b.mjs
+```
+
 Open `http://127.0.0.1:8787`. All assets, fonts and WASM execute locally; there
 are no npm packages, CDN requests or bundlers. HTTP is needed for ES module
 workers, so opening `index.html` with `file://` is not sufficient.

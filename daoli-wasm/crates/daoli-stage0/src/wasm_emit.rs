@@ -232,6 +232,12 @@ fn promote(sbase:u32)->Func {
     let mut c=Code::default();
     c.get(0).i(3).op(0x71).i(1).op(0x46).if_().get(0).op(0x0f).end();
     c.get(0).i(sbase).op(0x49).if_().get(0).op(0x0f).end();
+    // A leaf has no graph edges. Copy its complete object to Result in one
+    // allocation, independent of the amount of temporary Scratch consumed.
+    c.get(0).ld(0).i(65535).op(0x71).op(0x45).if_();
+    c.get(0).ld(4).i(16).op(0x76).i(4).op(0x6c).tee(4).i(1).call(0).set(6);
+    c.gg(2).if_().i(16).op(0x0f).end();
+    c.get(6).get(0).get(4).call(3).get(6).op(0x0f).end();
     // locals saved result=1,saved scratch=2,capacity=3,i=4,src=5,dst=6,j=7,root=8,child=9.
     c.gg(0).set(1).gg(1).tee(2).gs(11).i(16).set(3);
     c.block().loop_().get(3).get(2).i(sbase).op(0x6b).i(2).op(0x76).op(0x4f).br_if(1).get(3).i(2).op(0x6c).set(3).br(0).end().end();
@@ -249,7 +255,7 @@ fn promote(sbase:u32)->Func {
     c.get(2).gs(1).gg(2).if_().get(1).gs(0).i(16).op(0x0f).end().get(8).end();
     fun(&[0x7f],&[0x7f],9,c)
 }
-fn apply(meta:u32,regs:u32)->Func {
+fn apply(meta:u32,regs:u32,arg_scratch:u32)->Func {
     let mut c=Code::default();
     let raw=12+regs*4;
     let frame_size=(regs+5)*4;
@@ -265,7 +271,11 @@ fn apply(meta:u32,regs:u32)->Func {
     c.block().loop_().get(12).get(2).op(0x4f).br_if(1);
     c.get(9).ld(12).get(8).op(0x6a).get(12).op(0x6a).ld8(0).get(11).op(0x6a).set(11);
     c.get(12).i(1).op(0x6a).set(12).br(0).end().end();
-    c.get(6).get(11).op(0x6a).tee(14).i(4).op(0x6c).i(16).op(0x6a).i(0).call(0).set(13);
+    // Only partial applications escape. Saturated calls can gather arguments
+    // in a shared temporary, including tail calls which overwrite their caller.
+    c.get(6).get(11).op(0x6a).set(14);
+    c.get(10).get(19).op(0x46).if_().i(arg_scratch).set(13).else_();
+    c.get(14).i(4).op(0x6c).i(16).op(0x6a).i(0).call(0).set(13).end();
     c.gg(2).if_().op(0x0f).end();
     c.get(13).get(14).i(2<<28).op(0x72).st(0).get(13).get(14).i(4).op(0x6a).i(16).op(0x74).st(4);
     c.get(13).i(8).op(0x6a).get(0).i(8).op(0x6a).get(6).i(4).op(0x6c).call(3);
@@ -278,7 +288,11 @@ fn apply(meta:u32,regs:u32)->Func {
     // Unsaturated even if all remaining source parameters are erased: preserve the zero-arg thunk.
     c.get(10).get(19).op(0x49).if_().gg(3).get(3).i(4).op(0x6c).op(0x6a).get(13).st(12).get(4).gs(4).op(0x0f).end();
     c.gg(3).set(20);
-    c.get(5).if_().get(20).set(16).else_().alloc(frame_size).set(16).gg(2).if_().op(0x0f).end();
+    c.get(5).if_().get(20).set(16).else_();
+    // Frame pointers never escape into language values. Link returned
+    // continuation frames through their former caller slot (offset 8).
+    c.gg(15).if_().gg(15).tee(16).ld(8).gs(15).else_();
+    c.alloc(frame_size).set(16).gg(2).if_().op(0x0f).end().end();
     c.get(16).i(regs+1).st(0).get(16).i((regs+5)<<16).st(4).get(16).get(20).st(8).get(16).get(4).st(raw).get(16).get(3).st(raw+4).end();
     c.i(0).set(12).get(18).set(14);
     c.block().loop_().get(12).get(19).op(0x4f).br_if(1).i(0).set(15);
@@ -399,10 +413,18 @@ fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
             trap_bounds(c,a[0],0);
             c.r(a[0]).get(0).op(0x6a).scalar(a[2]).op(0xa7).st8(12);
             c.dest(d).r(a[0]).st(0);
-        }, "bytes.u32_le"=> {
+        }, "bytes.u32_le"|"bytes.put_u32_le"=> {
+            // An offset is a source i64. Check all 64 bits before narrowing,
+            // including the four-byte access at the very end of the object.
+            c.scalar(a[1]).r(a[0]).ld(8).op(0xad).op(0x56).if_().op(0).end();
             c.scalar(a[1]).op(0xa7).set(0);
-            c.get(0).op(0xad).j(4).op(0x7c).r(a[0]).ld(8).op(0xad).op(0x56).if_().op(0).end();
-            c.dest(d).r(a[0]).get(0).op(0x6a).ld(12).op(0xad).call(1).st(0);
+            c.get(0).i(4).op(0x6a).r(a[0]).ld(8).op(0x4b).if_().op(0).end();
+            if n=="bytes.put_u32_le" {
+                c.r(a[0]).get(0).op(0x6a).scalar(a[2]).op(0xa7).st(12);
+                c.dest(d).r(a[0]).st(0);
+            } else {
+                c.dest(d).r(a[0]).get(0).op(0x6a).ld(12).op(0xad).call(1).st(0);
+            }
         }, "bytes.slice"=> {
             c.scalar(a[1]).op(0xa7).set(0).scalar(a[2]).op(0xa7).set(1);
             c.get(0).op(0xad).get(1).op(0xad).op(0x7c).r(a[0]).ld(8).op(0xad).op(0x56).if_().op(0).end();
@@ -584,7 +606,7 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
                 }, Op::Return(r)=> {
                     c.r(*r).gs(5).gg(3).ld(8).tee(0).op(0x45).if_().i(u32::MAX).gs(4).else_();
                     c.get(0).gg(3).ld(raw+4).i(4).op(0x6c).op(0x6a).gg(5).st(12);
-                    c.gg(3).ld(raw).gs(4).get(0).gs(3).end();
+                    c.gg(3).ld(raw).gs(4).gg(3).gg(15).st(8).gg(3).gs(15).get(0).gs(3).end();
                     flow=true;
                 }
             }
@@ -612,10 +634,14 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     };
     let rbase=(data.len()as u32+7)&!7;
     let sbase=((m.memory_pages*65536/4).max(rbase+4096)+7)&!7;
-    if sbase>=m.memory_pages*65536 {
+    // The temporary used by saturated calls belongs to this invocation's
+    // Scratch. It holds captures and arguments, never arbitrary registers.
+    let arg_slots=m.functions.iter().map(|f|f.captures+f.params.len()).max().unwrap_or(0) as u32;
+    let scratch_start=sbase+((16+4*arg_slots+7)&!7);
+    if scratch_start>=m.memory_pages*65536 {
         return Err("E-LIMIT:STATIC-DATA")
     }
-    let mut funcs=vec![allocator(sbase),boxer(),bytes_new(),copy(),promote(sbase),intern(sbase),apply(meta,regs),exec];
+    let mut funcs=vec![allocator(sbase),boxer(),bytes_new(),copy(),promote(sbase),intern(sbase),apply(meta,regs,sbase),exec];
     // Entry wrapper: zero arguments, or exactly the buffer ABI (op,ptr,len).
     let entry=&m.functions[m.entry];
     if !matches!(entry.params.len(),0|3) {
@@ -640,7 +666,7 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     a.get(0).i(0).call(0).end();
     funcs.push(fun(&[0x7f],&[0x7f],0,a));
     let mut reset=Code::default();
-    reset.i(rbase).gs(0).i(sbase).gs(1).i(0).gs(2).i(0).gs(3).i(0).gs(5).end();
+    reset.i(rbase).gs(0).i(scratch_start).gs(1).i(0).gs(2).i(0).gs(3).i(0).gs(5).i(0).gs(15).end();
     funcs.push(fun(&[],&[],0,reset));
     let mut invoke=Code::default();
     for i in 0..3 {
@@ -684,7 +710,7 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     u(&mut b,sbase.div_ceil(65536));
     u(&mut b,m.memory_pages);
     section(&mut out,5,b);
-    let globals=[rbase,sbase,0,0,0,0,sbase,0,0,0,0,0,0,0,0];
+    let globals=[rbase,scratch_start,0,0,0,0,sbase,0,0,0,0,0,0,0,0,0];
     let mut b=Vec::new();
     u(&mut b,globals.len()as u32);
     for g in globals {

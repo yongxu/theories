@@ -14,8 +14,8 @@
    - Exact base-$2^{30}$ `BigNat`/`Rat`, lossless Stage -1 v4 Role-Typed ADT envelope (`PRC1` + `PRC2` + `PRC3`), Tri-Surface `文` ⇄ Chinese Native Skeleton ⇄ `EN ASCII`, 3-valued Target B polynomial + CDCL SAT witness engine, Target C `行/监` + `FB4` 4-observable monitor.
 4. **`crates/daoli-stage0`** & **`crates/daoli-stage0-wasm`** *(Phase 4A Step 5)*:
    - Typed relevance erasure, `Wen-ANF` with checked `anf_eff`, DAG-forwarding Dual Arena, explicit continuation frames, deterministic 9-section `wasm32` emitter (MVP + `tail-call` profiles), offline browser playground (`web/`).
-5. **`wen-compiler/`** *(Phase 4B Step 6)*:
-   - Self-hosted Tri-Surface `文` compiler passing bit-exact fixed point (`sha256(stage2.wasm) == sha256(stage3.wasm)` + `K-ATK-15` source mutation check) and 3 CompCert-lite theorems verified by both `daoli-kernel.wasm` and local Lean `v4.30.0-rc2` (`axioms == []`).
+5. **`wen-compiler/`** *(Phase 4B Step 6A)*:
+   - The executable 文 compiler rebuilds itself byte for byte. K-ATK-15 changes both the compiler metadata and the executed output of a program it compiles. The three compiler proofs are a later Phase 4B step. [Step 6A receipt and reproduction commands](STEP6A.md)
 
 Step 4 implementation, ABI, wire additions and verification receipts: [STEP4.md](STEP4.md).
 

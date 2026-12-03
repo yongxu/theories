@@ -263,7 +263,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                                 Ty::I64
                                             })?
                                         }
-                                        if matches!(n,"bytes.concat"|"bytes.slice"|"bytes.set") {
+                                        if matches!(n,"bytes.concat"|"bytes.slice"|"bytes.set"|"bytes.put_u32_le") {
                                             Ty::Bytes
                                         }
                                         else {
