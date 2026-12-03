@@ -66,6 +66,119 @@ pub enum KernelError {
 }
 
 impl KernelError {
+    /// Write the structured ABI diagnostic without linking the formatting machinery.
+    pub fn push_detail(&self, out: &mut alloc::string::String) {
+        use crate::decimal::push_decimal;
+        match self {
+            Self::LevelCycle => out.push_str("LevelCycle"),
+            Self::LevelParamOutOfScope { param, scope } => {
+                out.push_str("LevelParamOutOfScope { param: ");
+                push_decimal(out, *param as u64);
+                out.push_str(", scope: ");
+                push_decimal(out, *scope as u64);
+                out.push_str(" }");
+            }
+            Self::LevelArityMismatch { expected, got } => {
+                out.push_str("LevelArityMismatch { expected: ");
+                push_decimal(out, *expected as u64);
+                out.push_str(", got: ");
+                push_decimal(out, *got as u64);
+                out.push_str(" }");
+            }
+            Self::LevelOverflow => out.push_str("LevelOverflow"),
+            Self::TaintDrop => out.push_str("TaintDrop"),
+            Self::ReadImport => out.push_str("ReadImport"),
+            Self::OfferInLogicalEnv => out.push_str("OfferInLogicalEnv"),
+            Self::OfferLeanAnchor => out.push_str("OfferLeanAnchor"),
+            Self::EffVarOutOfScope { var, scope } => {
+                out.push_str("EffVarOutOfScope { var: ");
+                push_decimal(out, *var as u64);
+                out.push_str(", scope: ");
+                push_decimal(out, *scope as u64);
+                out.push_str(" }");
+            }
+            Self::EffArityMismatch { expected, got } => {
+                out.push_str("EffArityMismatch { expected: ");
+                push_decimal(out, *expected as u64);
+                out.push_str(", got: ");
+                push_decimal(out, *got as u64);
+                out.push_str(" }");
+            }
+            Self::InvalidStratumUpgrade => out.push_str("InvalidStratumUpgrade"),
+            Self::PartialInLogicalEnv => out.push_str("PartialInLogicalEnv"),
+            Self::NonStrictlyPositive => out.push_str("NonStrictlyPositive"),
+            Self::UnsupportedMutualOrNested => out.push_str("UnsupportedMutualOrNested"),
+            Self::SubsingletonElimForbidden => out.push_str("SubsingletonElimForbidden"),
+            Self::InvalidInductiveHead => out.push_str("InvalidInductiveHead"),
+            Self::InvalidUniformParam => out.push_str("InvalidUniformParam"),
+            Self::InductiveNotSort => out.push_str("InductiveNotSort"),
+            Self::InvalidConstructorType => out.push_str("InvalidConstructorType"),
+            Self::InvalidRecursorApplication => out.push_str("InvalidRecursorApplication"),
+            Self::UnboundVar { index, ctx_len } => {
+                out.push_str("UnboundVar { index: ");
+                push_decimal(out, *index as u64);
+                out.push_str(", ctx_len: ");
+                push_decimal(out, *ctx_len as u64);
+                out.push_str(" }");
+            }
+            Self::UnknownConst { id } => {
+                out.push_str("UnknownConst { id: ");
+                push_decimal(out, *id as u64);
+                out.push_str(" }");
+            }
+            Self::DuplicateConstId { id } => {
+                out.push_str("DuplicateConstId { id: ");
+                push_decimal(out, *id as u64);
+                out.push_str(" }");
+            }
+            Self::ForwardConstRef { caller, target } => {
+                out.push_str("ForwardConstRef { caller: ");
+                push_decimal(out, *caller as u64);
+                out.push_str(", target: ");
+                push_decimal(out, *target as u64);
+                out.push_str(" }");
+            }
+            Self::NotAFunction => out.push_str("NotAFunction"),
+            Self::NotASort => out.push_str("NotASort"),
+            Self::TypeMismatch => out.push_str("TypeMismatch"),
+            Self::RoleMismatch => out.push_str("RoleMismatch"),
+            Self::DomEffMismatch => out.push_str("DomEffMismatch"),
+            Self::CaptureEffMismatch => out.push_str("CaptureEffMismatch"),
+            Self::InvalidLetType => out.push_str("InvalidLetType"),
+            Self::ProofIrrelevanceTypeMismatch => out.push_str("ProofIrrelevanceTypeMismatch"),
+            Self::LimitSteps => out.push_str("LimitSteps"),
+            Self::LimitLevelBranch => out.push_str("LimitLevelBranch"),
+            Self::LimitTraversal => out.push_str("LimitTraversal"),
+            Self::LimitMemoryBudget => out.push_str("LimitMemoryBudget"),
+            Self::LimitDepth => out.push_str("LimitDepth"),
+            Self::CertBadMagic => out.push_str("CertBadMagic"),
+            Self::CertBadVersion { got } => {
+                out.push_str("CertBadVersion { got: ");
+                push_decimal(out, *got as u64);
+                out.push_str(" }");
+            }
+            Self::CertBadChecksum => out.push_str("CertBadChecksum"),
+            Self::CertTrailingBytes { extra } => {
+                out.push_str("CertTrailingBytes { extra: ");
+                push_decimal(out, *extra as u64);
+                out.push_str(" }");
+            }
+            Self::CertTruncated => out.push_str("CertTruncated"),
+            Self::CertInvalidTag { tag } => {
+                out.push_str("CertInvalidTag { tag: ");
+                push_decimal(out, *tag as u64);
+                out.push_str(" }");
+            }
+            Self::CertInvalidUtf8 => out.push_str("CertInvalidUtf8"),
+            Self::CertRootGoalMismatch => out.push_str("CertRootGoalMismatch"),
+            Self::CertMissingRoot { root_id } => {
+                out.push_str("CertMissingRoot { root_id: ");
+                push_decimal(out, *root_id as u64);
+                out.push_str(" }");
+            }
+        }
+    }
+
     pub fn code(&self) -> &'static str {
         match self {
             Self::LevelCycle => "E-KERNEL-LEVEL-CYCLE",

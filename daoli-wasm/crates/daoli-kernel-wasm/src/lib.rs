@@ -1,23 +1,15 @@
 //! Zero-WASI `wasm32-unknown-unknown` binary entry point for `Daoli-μCIC` micro-kernel.
 //!
-//! Exports strictly the 5-function buffer ABI (DESIGN.md §2 / §4):
-//! - `memory` (exported linear memory)
+//! Exports linear `memory` and three functions:
 //! - `daoli_alloc(len: u32) -> u32`
 //! - `daoli_reset()`
 //! - `daoli_invoke(op: u32, ptr: u32, len: u32) -> u64` (packed `(out_ptr << 32) | out_len`)
 //!
 //! Supported ops:
 //! - `op == 1` (`OP_VERIFY_DCERT`):
-//!   Input binary layout:
-//!     `[max_steps: u32][max_branches: u32][max_traversals: u32][max_depth: u32]`
-//!     `[expected_root_type_len: u32][expected_root_type_bytes: ...]` (encoded via dcert single-decl bundle or standalone term)
-//!     `[expected_root_eff_stratum: u8][offer_count: u32][offers...][eff_var_count: u32][eff_vars...]`
-//!     `[dcert_len: u32][dcert_bytes: ...]`
-//!   Actually even simpler & self-describing:
-//!     `op == 1`: Verify `"DCERT\x01"` with caller-supplied expected goal envelope:
-//!       `[budget: 4 * u32][dcert_len: u32][dcert_bytes][goal_cert_len: u32][goal_cert_bytes]`
-//!       where `goal_cert_bytes` is a `"DCERT\x01"` containing a `Def`/`Thm` whose `ty` & `declared_eff`
-//!       define the caller's expected goal, OR `goal_cert_len == 0` is REJECTED (forces explicit root goal!).
+//!   Input: `[budget: 4 * u32][dcert_len: u32][dcert_bytes][goal_len: u32][goal_bytes]`.
+//!   Integers are little-endian. Budget fields are steps, branches, traversals, and depth.
+//!   The required second DCERT carries the expected root's type and declared effect.
 //!   Output: UTF-8 JSON `{"ok":true,"root_id":...,"sha256":"...","steps":...}` or
 //!           `{"ok":false,"code":"E-...","detail":"..."}`.
 //! - `op == 2` (`OP_EXPORT_LEAN4`):
@@ -32,12 +24,13 @@
 
 extern crate alloc;
 
-use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
+use daoli_kernel::decimal::push_decimal;
+use daoli_kernel::lean_export::export_env_to_lean4_with_budget;
 use daoli_kernel::{
-    decode_dcert, export_env_to_lean4, verify_dcert, DeclInput, KernelBudget, KernelError, Sha256,
+    decode_dcert, verify_dcert, DeclInput, KernelBudget, KernelError, Sha256,
 };
 
 #[cfg(target_arch = "wasm32")]
@@ -125,18 +118,16 @@ mod wasm_alloc {
     }
 }
 
-fn hex_encode(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789abcdef";
-    let mut s = String::with_capacity(bytes.len() * 2);
+const HEX: &[u8; 16] = b"0123456789abcdef";
+
+fn push_hex(s: &mut String, bytes: &[u8]) {
     for &b in bytes {
         s.push(HEX[(b >> 4) as usize] as char);
         s.push(HEX[(b & 0x0f) as usize] as char);
     }
-    s
 }
 
-fn json_escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 8);
+fn push_json_escaped(out: &mut String, s: &str) {
     for ch in s.chars() {
         match ch {
             '"' => out.push_str("\\\""),
@@ -144,11 +135,13 @@ fn json_escape(s: &str) -> String {
             '\n' => out.push_str("\\n"),
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c if c < ' ' => {
+                out.push_str("\\u00");
+                push_hex(out, &[c as u8]);
+            }
             c => out.push(c),
         }
     }
-    out
 }
 
 fn read_u32_le(data: &[u8], off: &mut usize) -> Result<u32, KernelError> {
@@ -161,12 +154,21 @@ fn read_u32_le(data: &[u8], off: &mut usize) -> Result<u32, KernelError> {
 }
 
 fn err_json(e: &KernelError) -> Vec<u8> {
-    format!(
-        "{{\"ok\":false,\"code\":\"{}\",\"detail\":\"{}\"}}",
-        e.code(),
-        json_escape(&format!("{:?}", e))
-    )
-    .into_bytes()
+    let mut out = String::from("{\"ok\":false,\"code\":\"");
+    out.push_str(e.code());
+    out.push_str("\",\"detail\":\"");
+    e.push_detail(&mut out);
+    out.push_str("\"}");
+    out.into_bytes()
+}
+
+fn success(root_id: u32, sha: &[u8; 32]) -> String {
+    let mut out = String::from("{\"ok\":true,\"root_id\":");
+    push_decimal(&mut out, root_id.into());
+    out.push_str(",\"sha256\":\"");
+    push_hex(&mut out, sha);
+    out.push('"');
+    out
 }
 
 /// Core dispatch logic (also unit-testable natively).
@@ -228,15 +230,15 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
 
                 let (verified, _env) =
                     verify_dcert(dcert_bytes, expected_ty, expected_eff, &mut budget)?;
-                Ok(format!(
-                    "{{\"ok\":true,\"root_id\":{},\"sha256\":\"{}\",\"steps\":{},\"level_branches\":{},\"traversals\":{}}}",
-                    verified.root_id,
-                    hex_encode(&verified.sha256),
-                    verified.steps_used,
-                    budget.level_branches,
-                    budget.traversals
-                )
-                .into_bytes())
+                let mut out = success(verified.root_id, &verified.sha256);
+                out.push_str(",\"steps\":");
+                push_decimal(&mut out, verified.steps_used);
+                out.push_str(",\"level_branches\":");
+                push_decimal(&mut out, budget.level_branches);
+                out.push_str(",\"traversals\":");
+                push_decimal(&mut out, budget.traversals);
+                out.push('}');
+                Ok(out.into_bytes())
             })();
             match res {
                 Ok(bytes) => bytes,
@@ -251,21 +253,23 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 for decl in bundle.decls {
                     env.add_decl(decl, &mut budget)?;
                 }
-                let lean = export_env_to_lean4(&env, bundle.root_id)?;
-                Ok(format!(
-                    "{{\"ok\":true,\"root_id\":{},\"sha256\":\"{}\",\"lean4\":\"{}\"}}",
-                    bundle.root_id,
-                    hex_encode(&sha),
-                    json_escape(&lean)
-                )
-                .into_bytes())
+                let lean = export_env_to_lean4_with_budget(&env, bundle.root_id, &mut budget)?;
+                let mut out = success(bundle.root_id, &sha);
+                out.push_str(",\"lean4\":\"");
+                push_json_escaped(&mut out, &lean);
+                out.push_str("\"}");
+                Ok(out.into_bytes())
             })();
             match res {
                 Ok(bytes) => bytes,
                 Err(e) => err_json(&e),
             }
         }
-        3 => hex_encode(&Sha256::digest(input)).into_bytes(),
+        3 => {
+            let mut out = String::with_capacity(64);
+            push_hex(&mut out, &Sha256::digest(input));
+            out.into_bytes()
+        }
         4 => b"{\"ok\":true,\"kernel\":\"daoli-ucic\",\"version\":1,\"zero_wasi\":true,\"tcb\":\"independent-non-self-hosted\"}"
             .to_vec(),
         _ => b"{\"ok\":false,\"code\":\"E-ABI-UNKNOWN-OP\"}".to_vec(),

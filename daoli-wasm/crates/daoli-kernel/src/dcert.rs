@@ -306,6 +306,14 @@ impl<'a> Reader<'a> {
         Ok(b)
     }
 
+    fn read_bool(&mut self) -> Result<bool, KernelError> {
+        match self.read_u8()? {
+            0 => Ok(false),
+            1 => Ok(true),
+            tag => Err(KernelError::CertInvalidTag { tag }),
+        }
+    }
+
     fn read_u32(&mut self) -> Result<u32, KernelError> {
         if self.pos + 4 > self.data.len() {
             return Err(KernelError::CertTruncated);
@@ -468,25 +476,19 @@ fn decode_term(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<Term, Ke
                             effs.into_boxed_slice(),
                         ));
                     }
-                    3 => {
+                    3 | 4 => {
                         let rb = r.read_u8()?;
                         let role =
                             RoleSlot::from_u8(rb).ok_or(KernelError::CertInvalidTag { tag: rb })?;
                         let dom_eff = decode_taint(r, budget)?;
-                        let latent_eff = decode_taint(r, budget)?;
-                        stack.push(Frame::BuildPi(role, dom_eff, latent_eff));
-                        stack.push(Frame::Read(depth + 1)); // cod
-                        stack.push(Frame::Read(depth + 1)); // dom
-                    }
-                    4 => {
-                        let rb = r.read_u8()?;
-                        let role =
-                            RoleSlot::from_u8(rb).ok_or(KernelError::CertInvalidTag { tag: rb })?;
-                        let dom_eff = decode_taint(r, budget)?;
-                        let capture_eff = decode_taint(r, budget)?;
-                        stack.push(Frame::BuildLam(role, dom_eff, capture_eff));
-                        stack.push(Frame::Read(depth + 1)); // body
-                        stack.push(Frame::Read(depth + 1)); // dom
+                        let eff = decode_taint(r, budget)?;
+                        stack.push(if tag == 3 {
+                            Frame::BuildPi(role, dom_eff, eff)
+                        } else {
+                            Frame::BuildLam(role, dom_eff, eff)
+                        });
+                        stack.push(Frame::Read(depth + 1)); // codomain or body
+                        stack.push(Frame::Read(depth + 1)); // domain
                     }
                     5 => {
                         stack.push(Frame::BuildApp);
@@ -566,63 +568,29 @@ fn decode_constraints(
 fn decode_decl(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<DeclInput, KernelError> {
     let tag = r.read_u8()?;
     match tag {
-        1 => {
+        1 | 2 => {
             let id = r.read_u32()?;
             let name = r.read_str(budget)?;
             let level_params = r.read_u32()?;
             let eff_params = r.read_u32()?;
             let declared_eff = decode_taint(r, budget)?;
-            let tot = match r.read_u8()? {
-                0 => Totality::Total,
-                1 => Totality::Partial,
-                other => return Err(KernelError::CertInvalidTag { tag: other }),
-            };
-            let transparent = match r.read_u8()? {
-                0 => false,
-                1 => true,
-                other => return Err(KernelError::CertInvalidTag { tag: other }),
-            };
+            let totality = if r.read_bool()? { Totality::Partial } else { Totality::Total };
+            // Only a definition carries a transparency flag.
+            let transparent = tag == 1 && r.read_bool()?;
             let level_constraints = decode_constraints(r, budget)?;
             let ty = decode_term(r, budget)?;
-            let val = decode_term(r, budget)?;
-            Ok(DeclInput::Def {
-                id,
-                name,
-                level_params,
-                eff_params,
-                declared_eff,
-                totality: tot,
-                ty,
-                val,
-                transparent,
-                level_constraints,
-            })
-        }
-        2 => {
-            let id = r.read_u32()?;
-            let name = r.read_str(budget)?;
-            let level_params = r.read_u32()?;
-            let eff_params = r.read_u32()?;
-            let declared_eff = decode_taint(r, budget)?;
-            let tot = match r.read_u8()? {
-                0 => Totality::Total,
-                1 => Totality::Partial,
-                other => return Err(KernelError::CertInvalidTag { tag: other }),
-            };
-            let level_constraints = decode_constraints(r, budget)?;
-            let ty = decode_term(r, budget)?;
-            let proof = decode_term(r, budget)?;
-            Ok(DeclInput::Thm {
-                id,
-                name,
-                level_params,
-                eff_params,
-                declared_eff,
-                totality: tot,
-                ty,
-                proof,
-                level_constraints,
-            })
+            let body = decode_term(r, budget)?;
+            if tag == 1 {
+                Ok(DeclInput::Def {
+                    id, name, level_params, eff_params, declared_eff, totality,
+                    ty, val: body, transparent, level_constraints,
+                })
+            } else {
+                Ok(DeclInput::Thm {
+                    id, name, level_params, eff_params, declared_eff, totality,
+                    ty, proof: body, level_constraints,
+                })
+            }
         }
         3 => {
             let id = r.read_u32()?;
@@ -668,11 +636,7 @@ fn decode_decl(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<DeclInpu
             let id = r.read_u32()?;
             let name = r.read_str(budget)?;
             let summary = r.read_str(budget)?;
-            let has_lean_anchors = match r.read_u8()? {
-                0 => false,
-                1 => true,
-                other => return Err(KernelError::CertInvalidTag { tag: other }),
-            };
+            let has_lean_anchors = r.read_bool()?;
             Ok(DeclInput::Offer {
                 id,
                 name,
@@ -706,11 +670,28 @@ pub fn decode_dcert(
     let payload = &bytes[..payload_end];
     let claimed_hash = &bytes[payload_end..];
     let computed_hash = Sha256::digest(payload);
-    if computed_hash.as_slice() != claimed_hash {
+    let checksum_ok = computed_hash.as_slice() == claimed_hash;
+    let mut r = Reader::new(&payload[DCERT_MAGIC.len()..]);
+    let bundle = decode_bundle(&mut r, budget);
+    if !checksum_ok {
+        // A valid frame followed by junk has its authentic trailer immediately
+        // after the last declaration, rather than at the end of the input.
+        if bundle.is_ok() && r.remaining() > 0 {
+            let end = DCERT_MAGIC.len() + r.pos;
+            if Sha256::digest(&bytes[..end]) == bytes[end..end + 32] {
+                return Err(KernelError::CertTrailingBytes { extra: r.remaining() });
+            }
+        }
         return Err(KernelError::CertBadChecksum);
     }
+    let bundle = bundle?;
+    if r.remaining() != 0 {
+        return Err(KernelError::CertTrailingBytes { extra: r.remaining() });
+    }
+    Ok((bundle, computed_hash))
+}
 
-    let mut r = Reader::new(&payload[6..]);
+fn decode_bundle(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<CertBundle, KernelError> {
     let version = r.read_u32()?;
     if version != DCERT_VERSION {
         return Err(KernelError::CertBadVersion { got: version });
@@ -720,14 +701,9 @@ pub fn decode_dcert(
     budget.charge_alloc(decl_count as u64 * 64)?;
     let mut decls = Vec::with_capacity(decl_count.min(256));
     for _ in 0..decl_count {
-        decls.push(decode_decl(&mut r, budget)?);
+        decls.push(decode_decl(r, budget)?);
     }
-    if r.remaining() != 0 {
-        return Err(KernelError::CertTrailingBytes {
-            extra: r.remaining(),
-        });
-    }
-    Ok((CertBundle { root_id, decls }, computed_hash))
+    Ok(CertBundle { root_id, decls })
 }
 
 /// Full independent certificate verification (K-ATK-11):

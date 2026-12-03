@@ -46,44 +46,40 @@ fn add_bool(env: &mut Env, budget: &mut KernelBudget) {
     .expect("DBool inductive should check");
 }
 
-fn add_nat(env: &mut Env, budget: &mut KernelBudget) {
+fn nat_decl() -> DeclInput {
     // id=10: DNat : Type 0; ctors: 11=zero, 12=succ; rec=13
-    env.add_decl(
-        DeclInput::Inductive(InductiveInput {
-            id: 10,
-            name: "DNat".into(),
-            level_params: 0,
-            eff_params: 0,
-            declared_eff: TaintEffect::clean_s1(),
-            num_params: 0,
-            mutual_count: 1,
-            ty: Term::type0(),
-            ctors: vec![
-                CtorInput {
-                    id: 11,
-                    name: "zero".into(),
-                    ty: Term::const_simple(10),
-                },
-                CtorInput {
-                    id: 12,
-                    name: "succ".into(),
-                    ty: Term::pi_clean(
-                        RoleSlot::Domain,
-                        Term::const_simple(10),
-                        Term::const_simple(10),
-                    ),
-                },
-            ],
-            rec_id: 13,
-            rec_name: "DNat.rec".into(),
-            level_constraints: vec![],
-        }),
-        budget,
-    )
-    .expect("DNat inductive should check");
+    DeclInput::Inductive(InductiveInput {
+        id: 10,
+        name: "DNat".into(),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: TaintEffect::clean_s1(),
+        num_params: 0,
+        mutual_count: 1,
+        ty: Term::type0(),
+        ctors: vec![
+            CtorInput {
+                id: 11,
+                name: "zero".into(),
+                ty: Term::const_simple(10),
+            },
+            CtorInput {
+                id: 12,
+                name: "succ".into(),
+                ty: Term::pi_clean(
+                    RoleSlot::Domain,
+                    Term::const_simple(10),
+                    Term::const_simple(10),
+                ),
+            },
+        ],
+        rec_id: 13,
+        rec_name: "DNat.rec".into(),
+        level_constraints: vec![],
+    })
 }
 
-fn add_eq(env: &mut Env, budget: &mut KernelBudget) {
+fn eq_decl() -> DeclInput {
     // id=20: DEq.{u} (A : Sort u) (a : A) : A -> Prop; ctor 21=refl; rec=22
     // Params: A (Sort Param 0), a (Var 0). Index: b (Var 1). Result: Prop.
     let eq_ty = Term::pi_clean(
@@ -114,28 +110,24 @@ fn add_eq(env: &mut Env, budget: &mut KernelBudget) {
             ),
         ),
     );
-    env.add_decl(
-        DeclInput::Inductive(InductiveInput {
-            id: 20,
-            name: "DEq".into(),
-            level_params: 1,
-            eff_params: 0,
-            declared_eff: TaintEffect::clean_s1(),
-            num_params: 2,
-            mutual_count: 1,
-            ty: eq_ty,
-            ctors: vec![CtorInput {
-                id: 21,
-                name: "refl".into(),
-                ty: refl_ty,
-            }],
-            rec_id: 22,
-            rec_name: "DEq.rec".into(),
-            level_constraints: vec![],
-        }),
-        budget,
-    )
-    .expect("DEq inductive should check");
+    DeclInput::Inductive(InductiveInput {
+        id: 20,
+        name: "DEq".into(),
+        level_params: 1,
+        eff_params: 0,
+        declared_eff: TaintEffect::clean_s1(),
+        num_params: 2,
+        mutual_count: 1,
+        ty: eq_ty,
+        ctors: vec![CtorInput {
+            id: 21,
+            name: "refl".into(),
+            ty: refl_ty,
+        }],
+        rec_id: 22,
+        rec_name: "DEq.rec".into(),
+        level_constraints: vec![],
+    })
 }
 
 fn nat_lit(n: u32) -> Term {
@@ -353,7 +345,7 @@ fn k_atk_3_subsingleton_elimination_lean4_rule() {
     let mut b = KernelBudget::default();
     let mut env = Env::new();
     add_bool(&mut env, &mut b);
-    add_eq(&mut env, &mut b);
+    env.add_decl(eq_decl(), &mut b).unwrap();
 
     // 1. Or : Prop -> Prop -> Prop (2 constructors -> large elim FORBIDDEN)
     env.add_decl(
@@ -749,13 +741,7 @@ fn k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers() {
     assert!(meta.register_offer(1, "v".into(), "s".into(), false).is_ok());
 }
 
-#[test]
-fn k_atk_9_nat_add_eq_and_acc_rec_callback() {
-    let mut b = KernelBudget::default();
-    let mut env = Env::new();
-    add_nat(&mut env, &mut b);
-    add_eq(&mut env, &mut b);
-
+fn arithmetic_bundle() -> CertBundle {
     // Define `add : DNat -> DNat -> DNat` using `DNat.rec.{1}`!
     // add = fun (n : DNat) (m : DNat) =>
     //   DNat.rec.{1} (fun _ => DNat) m (fun (_ : DNat) (ih : DNat) => succ ih) n
@@ -796,29 +782,25 @@ fn k_atk_9_nat_add_eq_and_acc_rec_callback() {
             ),
         ),
     );
-    env.add_decl(
-        DeclInput::Def {
-            id: 14,
-            name: "dadd".into(),
-            level_params: 0,
-            eff_params: 0,
-            declared_eff: TaintEffect::clean_s1(),
-            totality: Totality::Total,
-            ty: add_ty,
-            val: add_body,
-            transparent: true,
-            level_constraints: vec![],
-        },
-        &mut b,
-    )
-    .expect("dadd checks");
+    let add = DeclInput::Def {
+        id: 14,
+        name: "dadd".into(),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: TaintEffect::clean_s1(),
+        totality: Totality::Total,
+        ty: add_ty,
+        val: add_body,
+        transparent: true,
+        level_constraints: vec![],
+    };
 
     // Prove theorem `add_2_3_eq_5 : DEq.{1} DNat (dadd 2 3) 5 := DEq.refl.{1} DNat 5`!
     let add_2_3 = Term::app(Term::app(Term::const_simple(14), nat_lit(2)), nat_lit(3));
     let thm_ty = Term::app(
         Term::app(
             Term::app(Term::const_with(20, vec![Level::one()], vec![]), nat_ty.clone()),
-            add_2_3.clone(),
+            add_2_3,
         ),
         nat_lit(5),
     );
@@ -826,23 +808,27 @@ fn k_atk_9_nat_add_eq_and_acc_rec_callback() {
         Term::app(Term::const_with(21, vec![Level::one()], vec![]), nat_ty.clone()),
         nat_lit(5),
     );
-    env.add_decl(
-        DeclInput::Thm {
-            id: 25,
-            name: "add_2_3_eq_5".into(),
-            level_params: 0,
-            eff_params: 0,
-            declared_eff: TaintEffect::clean_s1(),
-            totality: Totality::Total,
-            ty: thm_ty.clone(),
-            proof: thm_proof,
-            level_constraints: vec![],
-        },
-        &mut b,
-    )
-    .expect("add_2_3_eq_5 theorem must check via iota reduction!");
+    let theorem = DeclInput::Thm {
+        id: 25,
+        name: "add_2_3_eq_5".into(),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: TaintEffect::clean_s1(),
+        totality: Totality::Total,
+        ty: thm_ty,
+        proof: thm_proof,
+        level_constraints: vec![],
+    };
+    CertBundle { root_id: 25, decls: vec![nat_decl(), eq_decl(), add, theorem] }
+}
 
-    // Also test Acc inductive + large elimination + recursive callback reduction!
+#[test]
+fn k_atk_9_acc_rec_callback() {
+    let mut b = KernelBudget::default();
+    let mut env = Env::new();
+    add_bool(&mut env, &mut b);
+    env.add_decl(nat_decl(), &mut b).unwrap();
+
     // id=40: DAcc (A : Type 0) (R : A -> A -> Prop) : A -> Prop
     // ctor 41=intro : Pi (A : Type 0) (R : A -> A -> Prop) (x : A) (h : Pi (y : A) (r : R y x), DAcc A R y), DAcc A R x
     // rec=42
@@ -919,11 +905,9 @@ fn k_atk_9_nat_add_eq_and_acc_rec_callback() {
     };
     assert!(acc_info.allows_large_elim, "DAcc MUST allow large elim!");
 
-    // Check `export_env_to_lean4` emits clean Init-only Lean 4 source!
-    let lean_src = export_env_to_lean4(&env, 25).expect("Lean export succeeds");
-    assert!(lean_src.contains("set_option genInjectivity false"));
-    assert!(lean_src.contains("theorem add_2_3_eq_5"));
-    assert!(lean_src.contains("#print axioms add_2_3_eq_5"));
+    check_acc_depth(&mut env);
+    let lean = export_env_to_lean4(&env, 53).unwrap();
+    assert!(lean.contains("inductive DAcc "));
 }
 
 #[test]
@@ -961,33 +945,6 @@ fn k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree() {
 fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
     let mut b = KernelBudget::default();
     let nat_ty = Term::const_simple(10);
-    let eq_ty = Term::pi_clean(
-        RoleSlot::Domain,
-        Term::sort(Level::param(0)),
-        Term::pi_clean(
-            RoleSlot::Value,
-            Term::var(0),
-            Term::pi_clean(RoleSlot::Value, Term::var(1), Term::prop()),
-        ),
-    );
-    let refl_ty = Term::pi_clean(
-        RoleSlot::Domain,
-        Term::sort(Level::param(0)),
-        Term::pi_clean(
-            RoleSlot::Value,
-            Term::var(0),
-            Term::app(
-                Term::app(
-                    Term::app(
-                        Term::const_with(20, vec![Level::param(0)], vec![]),
-                        Term::var(1),
-                    ),
-                    Term::var(0),
-                ),
-                Term::var(0),
-            ),
-        ),
-    );
     let goal_0_eq_0 = Term::app(
         Term::app(
             Term::app(Term::const_with(20, vec![Level::one()], vec![]), nat_ty.clone()),
@@ -1006,49 +963,8 @@ fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
     let bundle = CertBundle {
         root_id: 25,
         decls: vec![
-            DeclInput::Inductive(InductiveInput {
-                id: 10,
-                name: "DNat".into(),
-                level_params: 0,
-                eff_params: 0,
-                declared_eff: TaintEffect::clean_s1(),
-                num_params: 0,
-                mutual_count: 1,
-                ty: Term::type0(),
-                ctors: vec![
-                    CtorInput {
-                        id: 11,
-                        name: "zero".into(),
-                        ty: Term::const_simple(10),
-                    },
-                    CtorInput {
-                        id: 12,
-                        name: "succ".into(),
-                        ty: Term::pi_clean(RoleSlot::Domain, nat_ty.clone(), nat_ty.clone()),
-                    },
-                ],
-                rec_id: 13,
-                rec_name: "DNat.rec".into(),
-                level_constraints: vec![],
-            }),
-            DeclInput::Inductive(InductiveInput {
-                id: 20,
-                name: "DEq".into(),
-                level_params: 1,
-                eff_params: 0,
-                declared_eff: TaintEffect::clean_s1(),
-                num_params: 2,
-                mutual_count: 1,
-                ty: eq_ty,
-                ctors: vec![CtorInput {
-                    id: 21,
-                    name: "refl".into(),
-                    ty: refl_ty,
-                }],
-                rec_id: 22,
-                rec_name: "DEq.rec".into(),
-                level_constraints: vec![],
-            }),
+            nat_decl(),
+            eq_decl(),
             DeclInput::Thm {
                 id: 25,
                 name: "zero_eq_zero".into(),
@@ -1148,4 +1064,128 @@ fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
             target: 99
         }
     );
+}
+
+fn apps<const N: usize>(head: Term, args: [Term; N]) -> Term {
+    args.into_iter().fold(head, Term::app)
+}
+
+fn definition(id: u32, name: &str, ty: Term, val: Term) -> DeclInput {
+    DeclInput::Def {
+        id,
+        name: name.into(),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: TaintEffect::clean_s1(),
+        totality: Totality::Total,
+        ty,
+        val,
+        transparent: true,
+        level_constraints: vec![],
+    }
+}
+
+fn check_acc_depth(env: &mut Env) {
+    let c = Term::const_simple;
+    let v = Term::var;
+    let lam = |dom, body| Term::lam_clean(RoleSlot::Value, dom, body);
+    let pi = |dom, body| Term::pi_clean(RoleSlot::Value, dom, body);
+    let cases = |motive, no, yes, x| {
+        apps(Term::const_with(4, vec![Level::one()], vec![]), [motive, no, yes, x])
+    };
+    let mut define = |id, name, ty, val| {
+        env.add_decl(definition(id, name, ty, val), &mut KernelBudget::default()).unwrap();
+    };
+
+    // R y false = False, R y true = (false = y), both in their Church encoding.
+    // Thus the only edge is false < true. An edge transports any predicate of false to y.
+    let predicate = pi(c(1), Term::prop());
+    let empty = pi(Term::prop(), v(0));
+    let equal_false_y = pi(predicate.clone(), pi(Term::app(v(0), c(2)), Term::app(v(1), v(3))));
+    define(50, "edge", pi(c(1), pi(c(1), Term::prop())),
+        lam(c(1), lam(c(1), cases(lam(c(1), Term::prop()), empty, equal_false_y, v(0)))));
+    let edge = |y, x| apps(c(50), [y, x]);
+    let edge_proof = lam(predicate, lam(Term::app(v(0), c(2)), v(0)));
+    define(51, "false_lt_true", edge(c(2), c(3)), edge_proof);
+
+    let acc = |x| apps(c(40), [c(1), c(50), x]);
+    let intro = |x, h| apps(c(41), [c(1), c(50), x, h]);
+    // No predecessor at false. At true, transport the false witness along the edge.
+    let h0 = lam(c(1), lam(edge(v(0), c(2)), Term::app(v(0), acc(v(1)))));
+    define(52, "acc_false", acc(c(2)), intro(c(2), h0));
+    let h1 = lam(c(1), lam(edge(v(0), c(3)), apps(v(0), [lam(c(1), acc(v(0))), c(52)])));
+    define(53, "acc_true", acc(c(3)), intro(c(3), h1));
+
+    // The step returns one at the leaf and succ (ih false false_lt_true) at true.
+    let ih_ty = |x_under_y| pi(c(1), pi(edge(v(0), x_under_y), c(10)));
+    let branch_ty = lam(c(1), pi(ih_ty(v(1)), c(10)));
+    let leaf = lam(ih_ty(c(2)), nat_lit(1));
+    let parent = lam(ih_ty(c(3)), Term::app(c(12), apps(v(0), [c(2), c(51)])));
+    let h_ty = pi(c(1), pi(edge(v(0), v(1)), acc(v(1))));
+    let step = lam(c(1), lam(h_ty, lam(ih_ty(v(2)),
+        Term::app(cases(branch_ty, leaf, parent, v(2)), v(0)))));
+    let motive = lam(c(1), lam(acc(v(0)), c(10)));
+    for (index, witness, depth) in [(2, 52, 1), (3, 53, 2)] {
+        let term = apps(Term::const_with(42, vec![Level::one()], vec![]),
+            [c(1), c(50), motive.clone(), step.clone(), c(index), c(witness)]);
+        let mut b = KernelBudget::default();
+        daoli_kernel::check_closed_term(env, &term, &c(10), &TaintEffect::clean_s1(), &mut b)
+            .expect("well-typed DAcc.rec.{1} application");
+        let whnf = whnf_with_ctx(env, &[], &term, &mut b).unwrap();
+        assert!(is_def_eq_with_ctx(env, &mut vec![], &whnf, &nat_lit(depth), &mut b).unwrap());
+    }
+}
+
+#[test]
+fn wasm_certificate_fixtures() {
+    // Set DAOLI_FIXTURE_DIR to regenerate. The default run compares the wire bytes
+    // with the checked-in vectors used directly by the standalone Node suite.
+    let fixture_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures");
+    let fixture = |name: &str, bundle: &CertBundle| {
+        let bytes = encode_dcert(bundle, &mut KernelBudget::default()).unwrap();
+        let file = format!("{name}.dcert");
+        if let Some(dir) = std::env::var_os("DAOLI_FIXTURE_DIR") {
+            std::fs::write(std::path::Path::new(&dir).join(file), &bytes).unwrap();
+        } else {
+            assert_eq!(std::fs::read(fixture_dir.join(file)).unwrap(), bytes, "{name}");
+        }
+        bytes
+    };
+    let valid = arithmetic_bundle();
+    let cert = fixture("add_2_3_eq_5", &valid);
+    let root = valid.decls.last().unwrap().clone();
+    let DeclInput::Thm { ty, .. } = &root else { unreachable!() };
+    let (_, env) = verify_dcert(&cert, ty, &TaintEffect::clean_s1(), &mut KernelBudget::default()).unwrap();
+    let lean = export_env_to_lean4(&env, valid.root_id).unwrap();
+    assert!(lean.contains("set_option genInjectivity false"));
+    assert!(lean.contains("#print axioms add_2_3_eq_5"));
+    let mut goal = CertBundle { root_id: valid.root_id, decls: vec![root] };
+    fixture("goal", &goal);
+    let DeclInput::Thm { ty, .. } = &mut goal.decls[0] else { unreachable!() };
+    let Term::App(_, rhs) = ty else { unreachable!() };
+    **rhs = nat_lit(6);
+    fixture("wrong_goal", &goal);
+
+    let zero = || definition(60, "value", Term::const_simple(10), nat_lit(0));
+    let mut partial = zero();
+    let DeclInput::Def { totality, .. } = &mut partial else { unreachable!() };
+    *totality = Totality::Partial;
+    let mut marked = zero();
+    let DeclInput::Def { declared_eff, .. } = &mut marked else { unreachable!() };
+    *declared_eff = TaintEffect::s2([1].into());
+    let dead_let = definition(61, "dead_let", Term::const_simple(10),
+        Term::let_in(Term::const_simple(10), Term::const_simple(60), nat_lit(0)));
+    let mut signature = Term::pi_clean(RoleSlot::Value, Term::const_simple(10), Term::const_simple(10));
+    let Term::Pi { dom_eff, .. } = &mut signature else { unreachable!() };
+    *dom_eff = TaintEffect::reading_u();
+    let leak = definition(60, "u_in_signature", signature,
+        Term::lam_clean(RoleSlot::Value, Term::const_simple(10), Term::var(0)));
+    let offer = DeclInput::Offer { id: 60, name: "offer".into(), summary: "keep the future open".into(),
+        has_lean_anchors: false };
+    for (name, extra) in [("partial", vec![partial]), ("dead_let", vec![marked, dead_let]),
+                          ("u_leak", vec![leak]), ("offer", vec![offer])] {
+        let mut bundle = valid.clone();
+        bundle.decls.extend(extra);
+        fixture(name, &bundle);
+    }
 }

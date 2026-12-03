@@ -302,115 +302,17 @@ fn build_rec_ih_callback(
         // In `t`, `Var(kept_inner + 0)` is the LAST field before `rf.field_idx`, ...,
         // `Var(kept_inner + rf.field_idx + num_params - 1)` is `param_0`.
         let sub_count = (num_params + rf.field_idx) as usize;
-        // Replace iteratively using a single pass over `t`!
-        enum Frame<'a> {
-            Visit(&'a Term, u32, u32),
-            BuildPi(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildLam(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildApp,
-            BuildLet,
-        }
-        let mut stack: Vec<Frame<'_>> = vec![Frame::Visit(t, kept_inner, 0)];
-        let mut vals: Vec<Term> = Vec::new();
-        while let Some(fr) = stack.pop() {
-            match fr {
-                Frame::Visit(node, bdepth, d) => {
-                    budget.check_depth(d)?;
-                    budget.charge_traversal()?;
-                    match node {
-                        Term::Sort(l) => vals.push(Term::Sort(l.clone())),
-                        Term::Var(i) => {
-                            if *i < bdepth {
-                                vals.push(Term::Var(*i));
-                            } else {
-                                let rel = (*i - bdepth) as usize;
-                                if rel < sub_count {
-                                    // `rel == 0` -> `ctor_args[sub_count - 1]`, etc.
-                                    let arg = ctor_args[sub_count - 1 - rel];
-                                    vals.push(arg.shift(bdepth, 0, budget)?);
-                                } else {
-                                    vals.push(Term::Var(*i - (sub_count as u32)));
-                                }
-                            }
-                        }
-                        Term::Const(cid, lvls, effs) => {
-                            vals.push(Term::Const(*cid, lvls.clone(), effs.clone()));
-                        }
-                        Term::Pi {
-                            role,
-                            dom_eff,
-                            latent_eff,
-                            dom,
-                            cod,
-                        } => {
-                            stack.push(Frame::BuildPi(*role, dom_eff, latent_eff));
-                            stack.push(Frame::Visit(cod, bdepth + 1, d + 1));
-                            stack.push(Frame::Visit(dom, bdepth, d + 1));
-                        }
-                        Term::Lam {
-                            role,
-                            dom_eff,
-                            capture_eff,
-                            dom,
-                            body,
-                        } => {
-                            stack.push(Frame::BuildLam(*role, dom_eff, capture_eff));
-                            stack.push(Frame::Visit(body, bdepth + 1, d + 1));
-                            stack.push(Frame::Visit(dom, bdepth, d + 1));
-                        }
-                        Term::App(f, a) => {
-                            stack.push(Frame::BuildApp);
-                            stack.push(Frame::Visit(a, bdepth, d + 1));
-                            stack.push(Frame::Visit(f, bdepth, d + 1));
-                        }
-                        Term::Let { dom, val, body } => {
-                            stack.push(Frame::BuildLet);
-                            stack.push(Frame::Visit(body, bdepth + 1, d + 1));
-                            stack.push(Frame::Visit(val, bdepth, d + 1));
-                            stack.push(Frame::Visit(dom, bdepth, d + 1));
-                        }
-                    }
-                }
-                Frame::BuildPi(r, de, le) => {
-                    let c = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    vals.push(Term::Pi {
-                        role: r,
-                        dom_eff: de.clone(),
-                        latent_eff: le.clone(),
-                        dom: Box::new(dom),
-                        cod: Box::new(c),
-                    });
-                }
-                Frame::BuildLam(r, de, ce) => {
-                    let b = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    vals.push(Term::Lam {
-                        role: r,
-                        dom_eff: de.clone(),
-                        capture_eff: ce.clone(),
-                        dom: Box::new(dom),
-                        body: Box::new(b),
-                    });
-                }
-                Frame::BuildApp => {
-                    let a = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let f = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    vals.push(Term::App(Box::new(f), Box::new(a)));
-                }
-                Frame::BuildLet => {
-                    let b = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let v = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    vals.push(Term::Let {
-                        dom: Box::new(dom),
-                        val: Box::new(v),
-                        body: Box::new(b),
-                    });
-                }
+        t.rewrite_vars(kept_inner, budget, &|index, depth, budget| {
+            if index < depth {
+                return Ok(Term::Var(index));
             }
-        }
-        vals.pop().ok_or(KernelError::LimitDepth)
+            let rel = (index - depth) as usize;
+            if rel < sub_count {
+                ctor_args[sub_count - 1 - rel].shift(depth, 0, budget)
+            } else {
+                Ok(Term::Var(index - sub_count as u32))
+            }
+        })
     };
 
     let mut rec_args = Vec::with_capacity(rec_prefix.len() + rf.target_indices.len() + 1);

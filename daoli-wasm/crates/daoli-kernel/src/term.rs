@@ -84,6 +84,22 @@ pub enum Term {
     },
 }
 
+type RewriteVar<'a> = dyn Fn(u32, u32, &mut KernelBudget) -> Result<Term, KernelError> + 'a;
+
+enum Rewrite<'a> {
+    Variables(&'a RewriteVar<'a>),
+    Instantiate(&'a [Level], &'a [TaintEffect]),
+}
+
+impl Rewrite<'_> {
+    fn effect(&self, effect: &TaintEffect) -> Result<TaintEffect, KernelError> {
+        match self {
+            Self::Variables(_) => Ok(effect.clone()),
+            Self::Instantiate(_, args) => effect.subst_eff_vars(args),
+        }
+    }
+}
+
 impl Term {
     pub fn sort(l: Level) -> Self {
         Self::Sort(l)
@@ -148,13 +164,36 @@ impl Term {
         cutoff: u32,
         budget: &mut KernelBudget,
     ) -> Result<Term, KernelError> {
-        if amount == 0 {
-            return self.clone_budgeted(budget);
-        }
+        self.rewrite_vars(0, budget, &|i, depth, _| {
+            let index = if i >= depth && i - depth >= cutoff {
+                i.checked_add(amount).ok_or(KernelError::LimitDepth)?
+            } else {
+                i
+            };
+            Ok(Term::Var(index))
+        })
+    }
+
+    /// Rewrite variables in one budgeted traversal, tracking the enclosing binders.
+    pub(crate) fn rewrite_vars(
+        &self,
+        cutoff: u32,
+        budget: &mut KernelBudget,
+        rewrite: &RewriteVar<'_>,
+    ) -> Result<Term, KernelError> {
+        self.rewrite(cutoff, Rewrite::Variables(rewrite), budget)
+    }
+
+    fn rewrite(
+        &self,
+        cutoff: u32,
+        rewrite: Rewrite<'_>,
+        budget: &mut KernelBudget,
+    ) -> Result<Term, KernelError> {
         enum Frame<'a> {
             Visit(&'a Term, u32, u32), // (term, cutoff, depth)
-            BuildPi(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildLam(RoleSlot, &'a TaintEffect, &'a TaintEffect),
+            BuildPi(RoleSlot, TaintEffect, TaintEffect),
+            BuildLam(RoleSlot, TaintEffect, TaintEffect),
             BuildApp,
             BuildLet,
         }
@@ -167,20 +206,36 @@ impl Term {
                     budget.charge_traversal()?;
                     match node {
                         Term::Sort(l) => {
-                            budget.charge_alloc(24)?;
-                            vals.push(Term::Sort(l.clone()));
-                        }
-                        Term::Var(i) => {
-                            let new_i = if *i >= cut {
-                                i.checked_add(amount).ok_or(KernelError::LimitDepth)?
-                            } else {
-                                *i
+                            let lvl = match rewrite {
+                                Rewrite::Instantiate(levels, _) => l.subst(levels, budget)?,
+                                Rewrite::Variables(_) => {
+                                    budget.charge_alloc(24)?;
+                                    l.clone()
+                                }
                             };
-                            vals.push(Term::Var(new_i));
+                            vals.push(Term::Sort(lvl));
                         }
+                        Term::Var(i) => vals.push(match rewrite {
+                            Rewrite::Variables(f) => f(*i, cut, budget)?,
+                            Rewrite::Instantiate(..) => Term::Var(*i),
+                        }),
                         Term::Const(id, lvls, effs) => {
                             budget.charge_alloc(32 + (lvls.len() + effs.len()) as u64 * 24)?;
-                            vals.push(Term::Const(*id, lvls.clone(), effs.clone()));
+                            let (levels, effects) = match rewrite {
+                                Rewrite::Variables(_) => (lvls.clone(), effs.clone()),
+                                Rewrite::Instantiate(levels, _) => {
+                                    let mut new_levels = Vec::with_capacity(lvls.len());
+                                    for lvl in lvls.iter() {
+                                        new_levels.push(lvl.subst(levels, budget)?);
+                                    }
+                                    let mut new_effects = Vec::with_capacity(effs.len());
+                                    for eff in effs.iter() {
+                                        new_effects.push(rewrite.effect(eff)?);
+                                    }
+                                    (new_levels.into_boxed_slice(), new_effects.into_boxed_slice())
+                                }
+                            };
+                            vals.push(Term::Const(*id, levels, effects));
                         }
                         Term::Pi {
                             role,
@@ -189,7 +244,11 @@ impl Term {
                             dom,
                             cod,
                         } => {
-                            stack.push(Frame::BuildPi(*role, dom_eff, latent_eff));
+                            stack.push(Frame::BuildPi(
+                                *role,
+                                rewrite.effect(dom_eff)?,
+                                rewrite.effect(latent_eff)?,
+                            ));
                             stack.push(Frame::Visit(cod, cut + 1, depth + 1));
                             stack.push(Frame::Visit(dom, cut, depth + 1));
                         }
@@ -200,7 +259,11 @@ impl Term {
                             dom,
                             body,
                         } => {
-                            stack.push(Frame::BuildLam(*role, dom_eff, capture_eff));
+                            stack.push(Frame::BuildLam(
+                                *role,
+                                rewrite.effect(dom_eff)?,
+                                rewrite.effect(capture_eff)?,
+                            ));
                             stack.push(Frame::Visit(body, cut + 1, depth + 1));
                             stack.push(Frame::Visit(dom, cut, depth + 1));
                         }
@@ -214,357 +277,6 @@ impl Term {
                             stack.push(Frame::Visit(body, cut + 1, depth + 1));
                             stack.push(Frame::Visit(val, cut, depth + 1));
                             stack.push(Frame::Visit(dom, cut, depth + 1));
-                        }
-                    }
-                }
-                Frame::BuildPi(role, dom_eff, latent_eff) => {
-                    let cod = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Pi {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        latent_eff: latent_eff.clone(),
-                        dom: Box::new(dom),
-                        cod: Box::new(cod),
-                    });
-                }
-                Frame::BuildLam(role, dom_eff, capture_eff) => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Lam {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        capture_eff: capture_eff.clone(),
-                        dom: Box::new(dom),
-                        body: Box::new(body),
-                    });
-                }
-                Frame::BuildApp => {
-                    let a = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let f = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(32)?;
-                    vals.push(Term::App(Box::new(f), Box::new(a)));
-                }
-                Frame::BuildLet => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let val = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(48)?;
-                    vals.push(Term::Let {
-                        dom: Box::new(dom),
-                        val: Box::new(val),
-                        body: Box::new(body),
-                    });
-                }
-            }
-        }
-        vals.pop().ok_or(KernelError::LimitDepth)
-    }
-
-    /// Budget-checked iterative deep clone (safe on 5,000-deep skewed terms!).
-    pub fn clone_budgeted(&self, budget: &mut KernelBudget) -> Result<Term, KernelError> {
-        enum Frame<'a> {
-            Visit(&'a Term, u32),
-            BuildPi(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildLam(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildApp,
-            BuildLet,
-        }
-        let mut stack: Vec<Frame<'_>> = vec![Frame::Visit(self, 0)];
-        let mut vals: Vec<Term> = Vec::new();
-        while let Some(frame) = stack.pop() {
-            match frame {
-                Frame::Visit(node, depth) => {
-                    budget.check_depth(depth)?;
-                    budget.charge_traversal()?;
-                    match node {
-                        Term::Sort(l) => {
-                            budget.charge_alloc(24)?;
-                            vals.push(Term::Sort(l.clone()));
-                        }
-                        Term::Var(i) => vals.push(Term::Var(*i)),
-                        Term::Const(id, lvls, effs) => {
-                            budget.charge_alloc(32 + (lvls.len() + effs.len()) as u64 * 24)?;
-                            vals.push(Term::Const(*id, lvls.clone(), effs.clone()));
-                        }
-                        Term::Pi {
-                            role,
-                            dom_eff,
-                            latent_eff,
-                            dom,
-                            cod,
-                        } => {
-                            stack.push(Frame::BuildPi(*role, dom_eff, latent_eff));
-                            stack.push(Frame::Visit(cod, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
-                        }
-                        Term::Lam {
-                            role,
-                            dom_eff,
-                            capture_eff,
-                            dom,
-                            body,
-                        } => {
-                            stack.push(Frame::BuildLam(*role, dom_eff, capture_eff));
-                            stack.push(Frame::Visit(body, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
-                        }
-                        Term::App(f, a) => {
-                            stack.push(Frame::BuildApp);
-                            stack.push(Frame::Visit(a, depth + 1));
-                            stack.push(Frame::Visit(f, depth + 1));
-                        }
-                        Term::Let { dom, val, body } => {
-                            stack.push(Frame::BuildLet);
-                            stack.push(Frame::Visit(body, depth + 1));
-                            stack.push(Frame::Visit(val, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
-                        }
-                    }
-                }
-                Frame::BuildPi(role, dom_eff, latent_eff) => {
-                    let cod = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Pi {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        latent_eff: latent_eff.clone(),
-                        dom: Box::new(dom),
-                        cod: Box::new(cod),
-                    });
-                }
-                Frame::BuildLam(role, dom_eff, capture_eff) => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Lam {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        capture_eff: capture_eff.clone(),
-                        dom: Box::new(dom),
-                        body: Box::new(body),
-                    });
-                }
-                Frame::BuildApp => {
-                    let a = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let f = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(32)?;
-                    vals.push(Term::App(Box::new(f), Box::new(a)));
-                }
-                Frame::BuildLet => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let val = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(48)?;
-                    vals.push(Term::Let {
-                        dom: Box::new(dom),
-                        val: Box::new(val),
-                        body: Box::new(body),
-                    });
-                }
-            }
-        }
-        vals.pop().ok_or(KernelError::LimitDepth)
-    }
-
-    /// Iterative beta-substitution `self[Var(0) := arg]`, shifting down free vars `> 0`.
-    pub fn subst_top(&self, arg: &Term, budget: &mut KernelBudget) -> Result<Term, KernelError> {
-        enum Frame<'a> {
-            Visit(&'a Term, u32, u32), // (node, binder_depth, tree_depth)
-            BuildPi(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildLam(RoleSlot, &'a TaintEffect, &'a TaintEffect),
-            BuildApp,
-            BuildLet,
-        }
-        let mut stack: Vec<Frame<'_>> = vec![Frame::Visit(self, 0, 0)];
-        let mut vals: Vec<Term> = Vec::new();
-        while let Some(frame) = stack.pop() {
-            match frame {
-                Frame::Visit(node, bdepth, depth) => {
-                    budget.check_depth(depth)?;
-                    budget.charge_traversal()?;
-                    match node {
-                        Term::Sort(l) => {
-                            budget.charge_alloc(24)?;
-                            vals.push(Term::Sort(l.clone()));
-                        }
-                        Term::Var(i) => {
-                            if *i == bdepth {
-                                let shifted = arg.shift(bdepth, 0, budget)?;
-                                vals.push(shifted);
-                            } else if *i > bdepth {
-                                vals.push(Term::Var(*i - 1));
-                            } else {
-                                vals.push(Term::Var(*i));
-                            }
-                        }
-                        Term::Const(id, lvls, effs) => {
-                            budget.charge_alloc(32 + (lvls.len() + effs.len()) as u64 * 24)?;
-                            vals.push(Term::Const(*id, lvls.clone(), effs.clone()));
-                        }
-                        Term::Pi {
-                            role,
-                            dom_eff,
-                            latent_eff,
-                            dom,
-                            cod,
-                        } => {
-                            stack.push(Frame::BuildPi(*role, dom_eff, latent_eff));
-                            stack.push(Frame::Visit(cod, bdepth + 1, depth + 1));
-                            stack.push(Frame::Visit(dom, bdepth, depth + 1));
-                        }
-                        Term::Lam {
-                            role,
-                            dom_eff,
-                            capture_eff,
-                            dom,
-                            body,
-                        } => {
-                            stack.push(Frame::BuildLam(*role, dom_eff, capture_eff));
-                            stack.push(Frame::Visit(body, bdepth + 1, depth + 1));
-                            stack.push(Frame::Visit(dom, bdepth, depth + 1));
-                        }
-                        Term::App(f, a) => {
-                            stack.push(Frame::BuildApp);
-                            stack.push(Frame::Visit(a, bdepth, depth + 1));
-                            stack.push(Frame::Visit(f, bdepth, depth + 1));
-                        }
-                        Term::Let { dom, val, body } => {
-                            stack.push(Frame::BuildLet);
-                            stack.push(Frame::Visit(body, bdepth + 1, depth + 1));
-                            stack.push(Frame::Visit(val, bdepth, depth + 1));
-                            stack.push(Frame::Visit(dom, bdepth, depth + 1));
-                        }
-                    }
-                }
-                Frame::BuildPi(role, dom_eff, latent_eff) => {
-                    let cod = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Pi {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        latent_eff: latent_eff.clone(),
-                        dom: Box::new(dom),
-                        cod: Box::new(cod),
-                    });
-                }
-                Frame::BuildLam(role, dom_eff, capture_eff) => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(64)?;
-                    vals.push(Term::Lam {
-                        role,
-                        dom_eff: dom_eff.clone(),
-                        capture_eff: capture_eff.clone(),
-                        dom: Box::new(dom),
-                        body: Box::new(body),
-                    });
-                }
-                Frame::BuildApp => {
-                    let a = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let f = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(32)?;
-                    vals.push(Term::App(Box::new(f), Box::new(a)));
-                }
-                Frame::BuildLet => {
-                    let body = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let val = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    let dom = vals.pop().ok_or(KernelError::LimitDepth)?;
-                    budget.charge_alloc(48)?;
-                    vals.push(Term::Let {
-                        dom: Box::new(dom),
-                        val: Box::new(val),
-                        body: Box::new(body),
-                    });
-                }
-            }
-        }
-        vals.pop().ok_or(KernelError::LimitDepth)
-    }
-
-    /// Iterative instantiation of universe level params and effect variables inside a term.
-    pub fn inst_levels_and_effs(
-        &self,
-        levels: &[Level],
-        effs: &[TaintEffect],
-        budget: &mut KernelBudget,
-    ) -> Result<Term, KernelError> {
-        enum Frame<'a> {
-            Visit(&'a Term, u32),
-            BuildPi(RoleSlot, TaintEffect, TaintEffect),
-            BuildLam(RoleSlot, TaintEffect, TaintEffect),
-            BuildApp,
-            BuildLet,
-        }
-        let mut stack: Vec<Frame<'_>> = vec![Frame::Visit(self, 0)];
-        let mut vals: Vec<Term> = Vec::new();
-        while let Some(frame) = stack.pop() {
-            match frame {
-                Frame::Visit(node, depth) => {
-                    budget.check_depth(depth)?;
-                    budget.charge_traversal()?;
-                    match node {
-                        Term::Sort(l) => {
-                            let nl = l.subst(levels, budget)?;
-                            vals.push(Term::Sort(nl));
-                        }
-                        Term::Var(i) => vals.push(Term::Var(*i)),
-                        Term::Const(id, lvls, teffs) => {
-                            let mut nlvls = Vec::with_capacity(lvls.len());
-                            for l in lvls.iter() {
-                                nlvls.push(l.subst(levels, budget)?);
-                            }
-                            let mut neffs = Vec::with_capacity(teffs.len());
-                            for e in teffs.iter() {
-                                neffs.push(e.subst_eff_vars(effs)?);
-                            }
-                            budget.charge_alloc(32 + (nlvls.len() + neffs.len()) as u64 * 24)?;
-                            vals.push(Term::Const(
-                                *id,
-                                nlvls.into_boxed_slice(),
-                                neffs.into_boxed_slice(),
-                            ));
-                        }
-                        Term::Pi {
-                            role,
-                            dom_eff,
-                            latent_eff,
-                            dom,
-                            cod,
-                        } => {
-                            let ndom = dom_eff.subst_eff_vars(effs)?;
-                            let nlat = latent_eff.subst_eff_vars(effs)?;
-                            stack.push(Frame::BuildPi(*role, ndom, nlat));
-                            stack.push(Frame::Visit(cod, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
-                        }
-                        Term::Lam {
-                            role,
-                            dom_eff,
-                            capture_eff,
-                            dom,
-                            body,
-                        } => {
-                            let ndom = dom_eff.subst_eff_vars(effs)?;
-                            let ncap = capture_eff.subst_eff_vars(effs)?;
-                            stack.push(Frame::BuildLam(*role, ndom, ncap));
-                            stack.push(Frame::Visit(body, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
-                        }
-                        Term::App(f, a) => {
-                            stack.push(Frame::BuildApp);
-                            stack.push(Frame::Visit(a, depth + 1));
-                            stack.push(Frame::Visit(f, depth + 1));
-                        }
-                        Term::Let { dom, val, body } => {
-                            stack.push(Frame::BuildLet);
-                            stack.push(Frame::Visit(body, depth + 1));
-                            stack.push(Frame::Visit(val, depth + 1));
-                            stack.push(Frame::Visit(dom, depth + 1));
                         }
                     }
                 }
@@ -612,6 +324,32 @@ impl Term {
             }
         }
         vals.pop().ok_or(KernelError::LimitDepth)
+    }
+
+    /// Budget-checked iterative deep clone (safe on 5,000-deep skewed terms!).
+    pub fn clone_budgeted(&self, budget: &mut KernelBudget) -> Result<Term, KernelError> {
+        self.shift(0, 0, budget)
+    }
+
+    /// Iterative beta-substitution `self[Var(0) := arg]`, shifting down free vars `> 0`.
+    pub fn subst_top(&self, arg: &Term, budget: &mut KernelBudget) -> Result<Term, KernelError> {
+        self.rewrite_vars(0, budget, &|i, depth, budget| {
+            if i == depth {
+                arg.shift(depth, 0, budget)
+            } else {
+                Ok(Term::Var(if i > depth { i - 1 } else { i }))
+            }
+        })
+    }
+
+    /// Iterative instantiation of universe level params and effect variables inside a term.
+    pub fn inst_levels_and_effs(
+        &self,
+        levels: &[Level],
+        effs: &[TaintEffect],
+        budget: &mut KernelBudget,
+    ) -> Result<Term, KernelError> {
+        self.rewrite(0, Rewrite::Instantiate(levels, effs), budget)
     }
 
     /// Iteratively checks whether constant `target` occurs anywhere in `self`.

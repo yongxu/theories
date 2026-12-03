@@ -11,6 +11,7 @@ extern crate alloc;
 pub mod budget;
 pub mod check;
 pub mod dcert;
+pub mod decimal;
 pub mod env;
 pub mod error;
 pub mod lean_export;
