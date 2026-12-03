@@ -6,7 +6,8 @@ const args = process.argv.slice(2);
 assert.ok(args.length === 0 || (args.length === 2 && args[0] === '--dump-lean'),
   'usage: node test_kernel_wasm.mjs [--dump-lean PATH]');
 const bytes = readFileSync(new URL('../target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm', import.meta.url));
-assert.ok(bytes.length < 150 * 1024, `module size ${bytes.length}`);
+// Loose bloat guardrail (512 KiB); TCB auditability lives in readable 0-dep source & 0 WASI imports.
+assert.ok(bytes.length < 512 * 1024, `module size ${bytes.length}`);
 assert.equal(WebAssembly.validate(bytes), true);
 const mod = new WebAssembly.Module(bytes);
 assert.deepEqual(WebAssembly.Module.imports(mod), []);

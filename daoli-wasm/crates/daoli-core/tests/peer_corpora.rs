@@ -154,3 +154,23 @@ fn dependent_function_domains_and_omitted_binders() {
         }
     }
 }
+
+#[test]
+fn arch_enforced_requires_observable_rule_fields() {
+    let source = r#"{
+        "query":{"kind":"monitor","monitor_id":"monitor"},
+        "declarations":[
+            {"kind":"system","id":"sys","carrier":{"state_fields":["secret"]}},
+            {"kind":"map","id":"map","source":"sys","map_kind":"obs","mapping":[{"sensor":{"reading":1}}]},
+            {"kind":"monitor","id":"monitor","system_id":"sys","obs_map_id":"map",
+             "premise_inventory":["SlackSafeHandoff"],"lean_proof_ref":"archEnforced_slack_handoff",
+             "monitor_spec":{"mode":"ARCH_ENFORCED","peeks_raw_state":false,
+                             "rules":[{"reads":["obs","reading"]}]}}
+        ]}"#;
+    let check = |case: &str| prc1::execute(&json::parse(case).unwrap());
+    assert_eq!(check(source).str("verdict"), Some("ACCEPTED_ARCH_ENFORCED"));
+    for rule in [r#""reads":["obs","missing"]"#, r#""expr":"inspect(secret)""#] {
+        let result = check(&source.replace(r#""reads":["obs","reading"]"#, rule));
+        assert_eq!(result.str("verdict"), Some("REJECTED_TAMPER:HIDDEN_STATE_PEEK"));
+    }
+}

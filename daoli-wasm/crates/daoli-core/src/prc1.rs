@@ -110,6 +110,75 @@ fn observe(map: &V, state: &V) -> Result<V> {
     map.at(&crate::json::stringify(state)).cloned()
 }
 
+fn mapping_keys<'a>(value: &'a V, keys: &mut BTreeSet<&'a str>) {
+    match value {
+        V::Object(obj) => for (key, child) in obj {
+            keys.insert(key);
+            mapping_keys(child, keys);
+        },
+        V::Array(items) => for item in items { mapping_keys(item, keys); },
+        _ => {}
+    }
+}
+
+// Match PRC1's explicit field selectors and implicit mentions of raw state.
+fn rule_is_observable(
+    spec: &V, mapping: &V, system: Option<&V>, monitor: &V, observed: &[(&str, Vec<V>)],
+) -> bool {
+    let mut visible = BTreeSet::from(["obs"]);
+    visible.extend(mapping.str("field"));
+    visible.extend(mapping.list("fields").iter().filter_map(V::string));
+    let tokens = observed.iter().flat_map(|(_, prefix)| prefix).chain(mapping.array().unwrap_or(&[]));
+    for token in tokens {
+        if matches!(token, V::Object(_)) { mapping_keys(token, &mut visible); }
+    }
+
+    let mut declared = BTreeSet::new();
+    for container in system.into_iter().chain(system.and_then(|sys| sys.get("carrier"))) {
+        for key in ["state_keys", "state_fields", "raw_state_keys"] {
+            declared.extend(container.str(key));
+            declared.extend(container.list(key).iter().filter_map(V::string));
+        }
+        declared.extend(container.str("raw_state_key"));
+    }
+    let mut raw = declared.clone();
+    raw.extend(["state", "raw_state"]);
+    for (stream, prefix) in observed {
+        for row in monitor.list(stream).iter().take(prefix.len()) {
+            if let V::Object(obj) = row { raw.extend(obj.keys().map(|key| key.as_str())); }
+            for key in ["state", "raw_state"] {
+                if let Some(state) = row.get(key) { mapping_keys(state, &mut raw); }
+            }
+        }
+    }
+    let hidden = |word: &str| raw.contains(word) && !visible.contains(word);
+    let predicates = system.and_then(|s| s.get("predicates"));
+    let mut todo = vec![(spec, true)];
+    while let Some((value, top)) = todo.pop() {
+        match value {
+            V::Object(obj) => for (key, child) in obj {
+                if hidden(key) { return false; }
+                if matches!(key.as_str(), "field" | "key" | "obs_key" | "state_key" | "reads" |
+                        "fields" | "raw_state_key" | "state_keys") {
+                    let fields = child.array().unwrap_or(core::slice::from_ref(child));
+                    if !fields.iter().all(|f| f.string().is_some_and(|name| visible.contains(name))) {
+                        return false;
+                    }
+                }
+                if top && matches!(key.as_str(), "premise" | "premise_id" | "predicate" | "claim_target" | "proof_target")
+                    && child.string().is_some_and(|p| !declared.contains(p) && predicates.is_some_and(|ps| ps.get(p).is_some())) {
+                    continue;
+                }
+                todo.push((child, false));
+            },
+            V::Array(items) => todo.extend(items.iter().map(|child| (child, false))),
+            V::String(s) => if s.split(|c: char| c != '_' && !c.is_alphanumeric()).any(|word| !word.is_empty() && hidden(word)) { return false; },
+            _ => {}
+        }
+    }
+    true
+}
+
 fn architectural(c: &V, q: &V, m: &V, spec: &V) -> Result<V> {
     let inv = m.list("premise_inventory");
     let names: BTreeSet<_> = inv.iter().map(|v| v.string().ok_or("E-SCHEMA:PREMISE")).collect::<Result<_>>()?;
@@ -194,7 +263,11 @@ fn architectural(c: &V, q: &V, m: &V, spec: &V) -> Result<V> {
         }
         observed.push((stream, prefix));
     }
-    let predicates = sys_id.and_then(|id| decl(c,id).ok()).and_then(|d| d.get("predicates"));
+    let system = sys_id.and_then(|id| decl(c,id).ok());
+    if !rule_is_observable(spec, mapping, system, m, &observed) {
+        return finish("REJECTED_TAMPER:HIDDEN_STATE_PEEK", &[]);
+    }
+    let predicates = system.and_then(|d| d.get("predicates"));
     let mut tables = alloc::collections::BTreeMap::new();
     for name in inv.iter().filter_map(V::string) {
         let mut seen = alloc::collections::BTreeMap::new();

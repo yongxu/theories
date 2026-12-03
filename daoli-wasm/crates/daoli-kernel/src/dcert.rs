@@ -732,13 +732,13 @@ pub fn verify_dcert_against_goal_bundle(
                     crate::env::check_parameters(level_params, eff_params, &level_constraints, budget)?;
                     declared_eff.validate(eff_params)?;
                     declared_eff.forbid_reading_u()?;
-                    signature = Some((ty, declared_eff, level_params, eff_params));
+                    signature = Some((ty, declared_eff, level_params, eff_params, level_constraints));
                 }
             _ => vocabulary.add_decl(decl, budget)?,
         }
     }
     if vocabulary.get(goal.root_id).is_some() { return Err(KernelError::CertRootGoalMismatch); }
-    let (ty, eff, levels, effects) = signature.ok_or(KernelError::CertRootGoalMismatch)?;
+    let (ty, eff, levels, effects, constraints) = signature.ok_or(KernelError::CertRootGoalMismatch)?;
     let scan = crate::check::scan_term_taint_and_scope(&vocabulary, &ty, goal.root_id, levels, effects, None, budget)?;
     if !scan.le_taint(&eff) { return Err(KernelError::TaintDrop); }
     crate::check::check_term_is_sort(&vocabulary, &mut Vec::new(), &ty, budget)?;
@@ -754,9 +754,11 @@ pub fn verify_dcert_against_goal_bundle(
             root_id: bundle.root_id,
         })?;
     if !matches!(root_decl.kind, DeclKind::Def { .. } | DeclKind::Thm { .. })
+        || root_decl.level_constraints != constraints
         || root_decl.level_params != levels || root_decl.eff_params != effects {
         return Err(KernelError::CertRootGoalMismatch);
     }
+    // Structural Decl equality includes the validated universe constraints.
     for &id in vocabulary.decl_order() {
         if vocabulary.get(id) != env.get(id) { return Err(KernelError::CertRootGoalMismatch); }
     }

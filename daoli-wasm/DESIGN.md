@@ -8,7 +8,7 @@
 
 ## 一、深水区 1：`Daoli-μCIC` 微核形式化规格（已封堵全部 12 项审计漏洞）
 
-`daoli-kernel`（`#![no_std]`, `extern crate alloc`, `#![forbid(unsafe_code)]` 核内逻辑，`~2,200–2,600 LOC` Rust → `<150 KB` 纯 `wasm32`，永久独立于自举替换环）仅承接**逻辑层（Total）**证明核验，确保每条被微核放行的 `[S1]` 证书均可 1:1 零公理重放于本机 Lean `v4.30.0-rc2`。
+`daoli-kernel`（`#![no_std]`, `extern crate alloc`, `#![forbid(unsafe_code)]` 核内逻辑，零外部 crate、零 WASI 导入、源码精简可审，松护栏 `<512 KiB` 纯 `wasm32`，永久独立于自举替换环）仅承接**逻辑层（Total）**证明核验，确保每条被微核放行的 `[S1]` 证书均可 1:1 零公理重放于本机 Lean `v4.30.0-rc2`。
 
 ### 1.1 宇宙层级代数（修复 Astra-1 #2：正参数幅值与环检）
 

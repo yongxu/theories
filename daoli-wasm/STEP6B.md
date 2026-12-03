@@ -36,9 +36,9 @@ Kernel op 1 checks the goal vocabulary and the theorem environment independently
 
 | Release WASM | Bytes | Imports | SHA-256 of the module |
 |---|---:|---:|---|
-| Kernel | 153,387 | 0 | `6ecb01ac6d500d56d39461cd23d1ba69108cd55740f65ff26f7b6dd28fbeff5b` |
-| Core | 547,932 | 0 | `047dbf0b5a66d59a4b195a3e80b776afc6959a8bc85770def69f0922fa160296` |
-| Stage 0 | 479,894 | 0 | `998f783c43778a0b9045b9de3072f74e1f676e6deea0800020331597c970e325` |
+| Kernel | 153,127 | 0 | `fce668129c5f2e81a84a9bb8cd1cf8327174e41e7d361ce8d632b04ce6a72868` |
+| Core | 557,524 | 0 | `691bd9945ac89a7044810fee55d39f8d36c4c97cb5f1671a6d14275839fac29e` |
+| Stage 0 | 482,958 | 0 | `633bc01404435879d590e33acb6826c1e6b34de4d972aaa8e2909c9b01e0e25d` |
 | Self-hosted stages 2 and 3 | 75,925 each | 0 | `05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc` |
 
 ## Reproduction

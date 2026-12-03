@@ -22,15 +22,19 @@ use crate::term::{ConstId, RoleSlot, Term};
 
 pub(crate) const MAX_ARITY: u32 = 256;
 
-pub(crate) fn check_parameters(levels: u32, effects: u32, constraints: &[(u32, Level)], budget: &mut KernelBudget) -> Result<(), KernelError> {
+pub(crate) fn check_parameters(levels: u32, effects: u32, constraints: &[(u32, Level)], budget: &mut KernelBudget) -> Result<u64, KernelError> {
     if levels > MAX_ARITY || effects > MAX_ARITY {
         return Err(KernelError::LimitMemoryBudget);
     }
+    let start = budget.traversals;
     for (param, rhs) in constraints {
         Level::Param(*param).check_scope(levels, budget)?;
         rhs.check_scope(levels, budget)?;
     }
-    check_constraints_acyclic(constraints, budget)
+    // Scope visits the pair's LHS and every owned level node on its RHS.
+    let copy_bytes = (budget.traversals - start).saturating_mul(core::mem::size_of::<Level>() as u64);
+    check_constraints_acyclic(constraints, budget)?;
+    Ok(copy_bytes)
 }
 
 /// Totality annotation on incoming declarations.
@@ -177,6 +181,7 @@ pub struct Decl {
     pub id: ConstId,
     pub name: String,
     pub level_params: u32,
+    pub level_constraints: Vec<(u32, Level)>,
     pub eff_params: u32,
     pub declared_eff: TaintEffect,
     pub ty: Term,
@@ -256,7 +261,7 @@ impl Env {
                 ty,
                 val,
                 Some(transparent),
-                &level_constraints,
+                level_constraints,
                 budget,
             ),
             DeclInput::Thm {
@@ -279,7 +284,7 @@ impl Env {
                 ty,
                 proof,
                 None,
-                &level_constraints,
+                level_constraints,
                 budget,
             ),
             DeclInput::Inductive(ind) => self.add_inductive(ind, budget),
@@ -298,7 +303,7 @@ impl Env {
         ty: Term,
         val: Term,
         transparency: Option<bool>,
-        level_constraints: &[(u32, Level)],
+        level_constraints: Vec<(u32, Level)>,
         budget: &mut KernelBudget,
     ) -> Result<(), KernelError> {
         if totality == Totality::Partial {
@@ -307,7 +312,7 @@ impl Env {
         if self.get(id).is_some() {
             return Err(KernelError::DuplicateConstId { id });
         }
-        check_parameters(level_params, eff_params, level_constraints, budget)?;
+        check_parameters(level_params, eff_params, &level_constraints, budget)?;
         declared_eff.validate(eff_params)?;
         declared_eff.forbid_reading_u()?;
 
@@ -345,6 +350,7 @@ impl Env {
                 eff_params,
                 declared_eff,
                 ty,
+                level_constraints,
                 kind: match transparency {
                     Some(transparent) => DeclKind::Def { val, transparent },
                     None => DeclKind::Thm { proof: val },
@@ -366,7 +372,9 @@ impl Env {
         if ind.num_params > MAX_ARITY || ind.ctors.len() > MAX_ARITY as usize {
             return Err(KernelError::LimitMemoryBudget);
         }
-        check_parameters(ind.level_params, ind.eff_params, &ind.level_constraints, budget)?;
+        let constraint_bytes = check_parameters(ind.level_params, ind.eff_params, &ind.level_constraints, budget)?;
+        // One copy per constructor and family. The recursor takes the original vector.
+        budget.charge_alloc(constraint_bytes.saturating_mul(ind.ctors.len() as u64 + 1))?;
         ind.declared_eff.validate(ind.eff_params)?;
         ind.declared_eff.forbid_reading_u()?;
 
@@ -401,6 +409,7 @@ impl Env {
 
         // Unpack I's telescope into params, indices, and result Sort(res_level).
         let mut ctx: Vec<LocalEntry> = Vec::new();
+        check_term_is_sort(self, &mut ctx, &ind.ty, budget)?;
         let mut param_binders: Vec<(RoleSlot, TaintEffect, TaintEffect, Term)> = Vec::new();
         let mut index_binders: Vec<(RoleSlot, TaintEffect, TaintEffect, Term)> = Vec::new();
         let mut cur = ind.ty.clone_budgeted(budget)?;
@@ -458,6 +467,7 @@ impl Env {
                 eff_params: ind.eff_params,
                 declared_eff: ind.declared_eff.clone(),
                 ty: ind.ty.clone_budgeted(budget)?,
+                level_constraints: ind.level_constraints.clone(),
                 kind: DeclKind::Inductive(placeholder_info),
             },
         );
@@ -482,6 +492,7 @@ impl Env {
 
                 // Check constructor type is a well-formed telescope matching params, strictly positive fields, and I head.
                 let mut cctx: Vec<LocalEntry> = Vec::new();
+                check_term_is_sort(self, &mut cctx, &ctor.ty, budget)?;
                 let mut ccur = ctor.ty.clone_budgeted(budget)?;
 
                 // 1. Check uniform parameter prefix matches I's parameters.
@@ -601,7 +612,7 @@ impl Env {
             Ok(parsed_ctors)
         })();
         let slot = self.decls.partition_point(|d| d.id < ind.id);
-        self.decls.remove(slot);
+        let family_constraints = self.decls.remove(slot).level_constraints;
         let parsed_ctors = checked?;
 
         // 4. Lean 4 `inductive.cpp:440-495` subsingleton elimination check (K-ATK-3).
@@ -684,6 +695,7 @@ impl Env {
                 eff_params: ind.eff_params,
                 declared_eff: ind.declared_eff.clone(),
                 ty: ind.ty,
+                level_constraints: family_constraints,
                 kind: DeclKind::Inductive(ind_info),
             },
         );
@@ -698,6 +710,7 @@ impl Env {
                     eff_params: ind.eff_params,
                     declared_eff: ind.declared_eff.clone(),
                     ty: cty,
+                    level_constraints: ind.level_constraints.clone(),
                     kind: DeclKind::Ctor(cinfo),
                 },
             );
@@ -712,6 +725,7 @@ impl Env {
                 eff_params: ind.eff_params,
                 declared_eff: ind.declared_eff,
                 ty: rec_ty,
+                level_constraints: ind.level_constraints,
                 kind: DeclKind::Recursor(rec_info),
             },
         );
@@ -945,6 +959,14 @@ fn synthesize_recursor_type(
         .map(|e| TaintEffect::eff_var(crate::taint::Stratum::S1, e))
         .collect();
 
+    // Every recursor/constructor occurrence carries these effects at instantiation.
+    let mut family_eff = ind.declared_eff.clone();
+    for eff in &id_effs { family_eff = family_eff.join(eff)?; }
+    let generated_pi = |role, dom, cod| Term::Pi {
+        role, dom_eff: family_eff.clone(), latent_eff: family_eff.clone(),
+        dom: Box::new(dom), cod: Box::new(cod),
+    };
+
     // Helper: build `I params[depth_above_params] indices`
     let mk_ind_app = |depth_above_params: u32,
                       idx_args: Vec<Term>,
@@ -969,7 +991,7 @@ fn synthesize_recursor_type(
         motive_idx_vars.push(Term::Var(i_count - 1 - j));
     }
     let major_dom_in_motive = mk_ind_app(i_count, motive_idx_vars, budget)?;
-    let mut motive_ty = Term::pi_clean(RoleSlot::Elim, major_dom_in_motive, Term::Sort(motive_level));
+    let mut motive_ty = generated_pi(RoleSlot::Elim, major_dom_in_motive, Term::Sort(motive_level));
     for (role, dom_eff, latent_eff, dom) in index_binders.iter().rev() {
         motive_ty = Term::Pi {
             role: *role,
@@ -997,7 +1019,7 @@ fn synthesize_recursor_type(
         tail_idx_vars.push(Term::Var(i_count - 1 - j));
     }
     let major_dom = mk_ind_app(1 + m_count + i_count, tail_idx_vars, budget)?;
-    body = Term::pi_clean(RoleSlot::Elim, major_dom, body);
+    body = generated_pi(RoleSlot::Elim, major_dom, body);
 
     // Wrap `indices` (each `index_binders[j].dom` was written in context `[params, idx_0..idx_{j-1}]`;
     // here context is `[params, motive, minors, idx_0..idx_{j-1}]`, so shift vars `>= j` by `1 + m_count`!)
@@ -1075,8 +1097,7 @@ fn synthesize_recursor_type(
             let mut ih_ty = Term::mk_apps(ih_motive_var, ih_ret_args, budget)?;
 
             // Wrap `rf.binders` in reverse.
-            let mut capture = ind.declared_eff.clone();
-            for eff in &id_effs { capture = capture.join(eff)?; }
+            let mut capture = family_eff.clone();
             for (b_idx, (b_role, b_deff, b_leff, b_dom)) in rf.binders.iter().enumerate().rev() {
                 let b_u32 = b_idx as u32;
                 let s1 = b_dom.shift(shift_above_params, b_u32 + rf.field_idx, budget)?;
@@ -1091,7 +1112,10 @@ fn synthesize_recursor_type(
                 };
             }
 
-            minor_ty = Term::pi_clean(RoleSlot::Premise, ih_ty, minor_ty);
+            minor_ty = Term::Pi {
+                role: RoleSlot::Premise, dom_eff: capture.clone(), latent_eff: capture,
+                dom: Box::new(ih_ty), cod: Box::new(minor_ty),
+            };
         }
 
         // Wrap constructor fields `0..nf` in reverse.
@@ -1100,17 +1124,17 @@ fn synthesize_recursor_type(
             minor_ty = Term::Pi {
                 role: *f_role,
                 dom_eff: f_deff.clone(),
-                latent_eff: f_leff.clone(),
+                latent_eff: f_leff.join(&family_eff)?,
                 dom: Box::new(shifted_f_dom),
                 cod: Box::new(minor_ty),
             };
         }
 
-        body = Term::pi_clean(RoleSlot::Premise, minor_ty, body);
+        body = generated_pi(RoleSlot::Premise, minor_ty, body);
     }
 
     // 4. Wrap `motive`
-    body = Term::pi_clean(RoleSlot::Motive, motive_ty, body);
+    body = generated_pi(RoleSlot::Motive, motive_ty, body);
 
     // 5. Wrap `params`
     for (role, dom_eff, latent_eff, dom) in param_binders.iter().rev() {

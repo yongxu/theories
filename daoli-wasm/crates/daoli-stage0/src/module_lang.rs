@@ -457,12 +457,37 @@ fn from_json(v:&V)->Result<Module> {
     m.effect_symbols=names;
     Ok(m)
 }
-fn wire_ty(v:&V)->Result<Ty> {
+// Source labels resolve in telescope order. Bound terms use the same fresh symbols.
+#[derive(Clone)]
+struct WireBinding {
+    label: String,
+    symbol: String,
+    proposition: bool,
+}
+type WireScope = Vec<WireBinding>;
+
+fn wire_ty(v: &V, scope: &WireScope, uid: &mut usize) -> Result<Ty> {
+    let label = match v.str("tag") {
+        Some("NamedTy" | "ProofTy") => Some(v.text("id")?),
+        _ => v.string(),
+    };
+    if let Some(label) = label {
+        if let Some(binding) = scope.iter().rev().find(|b| b.label == label) {
+            if binding.proposition || v.str("tag") == Some("ProofTy") {
+                return Ok(Ty::Proof(binding.symbol.clone()));
+            }
+        }
+    }
     if let Some(s)=v.string() {
         return erasure::normalize(s,&BTreeMap::new(),&BTreeSet::new())
     }
     match v.str("tag") {
-        Some("NamedTy")=>erasure::normalize(v.text("id")?,&BTreeMap::new(),&BTreeSet::new()), Some("ProofTy")=>Ok(Ty::Proof(v.text("id")?.into())), Some("FnTy")=>Ok(Ty::Closure), Some("Sort")=>Ok(Ty::Sort(v.at("level")?.usize()? as u32)), _=>Err("E-TYPE:UNSUPPORTED"),
+        Some("NamedTy")=>erasure::normalize(v.text("id")?,&BTreeMap::new(),&BTreeSet::new()), Some("ProofTy")=>Ok(Ty::Proof(v.text("id")?.into())), Some("FnTy") if v.get("params").is_some() || v.get("ret").is_some() => {
+            let mut inside = scope.clone();
+            let params = wire_params(v.at("params")?, &mut inside, uid, true)?;
+            Ok(Ty::function(&params, wire_ty(v.at("ret")?, &inside, uid)?))
+        },
+        Some("FnTy")=>Ok(Ty::Closure(None)), Some("Sort")=>Ok(Ty::Sort(v.at("level")?.usize()? as u32)), _=>Err("E-TYPE:UNSUPPORTED"),
     }
 }
 fn wire_effect(v:&V)->Result<TaintEffect> {
@@ -497,10 +522,19 @@ fn wire_effect(v:&V)->Result<TaintEffect> {
     }
     Ok(e)
 }
-fn wire_params(v:&V)->Result<Vec<Binder>> {
-    v.array()?.iter().map(|p|Ok(Binder {
-        name:p.str("role").or_else(||p.str("name")).ok_or("E-SCHEMA:ROLE")?.into(),ty:wire_ty(p.at("ty")?)?,eff:wire_effect(p)?
-    })).collect()
+fn wire_params(v: &V, scope: &mut WireScope, uid: &mut usize, fresh: bool) -> Result<Vec<Binder>> {
+    let mut params = Vec::new();
+    for p in v.array()? {
+        let label = p.str("role").or_else(|| p.str("name")).ok_or("E-SCHEMA:ROLE")?;
+        let ty = wire_ty(p.at("ty")?, scope, uid)?;
+        let name = if fresh {
+            *uid += 1;
+            alloc::format!("\0b{uid}")
+        } else { label.into() };
+        scope.push(WireBinding { label: label.into(), symbol: name.clone(), proposition: ty == Ty::Sort(0) });
+        params.push(Binder { name, ty, eff: wire_effect(p)? });
+    }
+    Ok(params)
 }
 fn from_phase4(v:&V)->Result<Module> {
     let declarations=v.get("phase4b_hooks").or_else(||v.get("declarations")).ok_or("E-SCHEMA:DECLARATIONS")?.array()?;
@@ -514,30 +548,16 @@ fn from_phase4(v:&V)->Result<Module> {
         }
     }
     let mut uid = 0;
-    let mut fresh = || {
-        uid += 1;
-        alloc::format!("\0b{uid}")
-    };
-    let mut bind_params = |v: &V| -> Result<Vec<Binder>> {
-        let mut ps = wire_params(v)?;
-        let mut resolved = BTreeMap::new();
-        for p in &mut ps {
-            if let Ty::Proof(ref mut name) = p.ty {
-                if let Some(local) = resolved.get(name) { *name = String::clone(local); }
-            }
-            let symbol = fresh();
-            resolved.insert(core::mem::replace(&mut p.name, symbol.clone()), symbol);
-        }
-        Ok(ps)
-    };
-    let mut jobs:Vec<(Id,&V,Vec<String>)>=Vec::new();
+    let mut jobs: Vec<(Id, &V, WireScope)> = Vec::new();
     for d in declarations {
         match d.str("tag") {
             Some("FunctionDecl")=> {
                 if !matches!(d.str("totality"),Some("total"|"partial")) {
                     return Err("E-SCHEMA:TOTALITY")
                 }
-                let ps=bind_params(d.at("params")?)?;
+                let mut scope = WireScope::new();
+                let ps = wire_params(d.at("params")?, &mut scope, &mut uid, true)?;
+                let ret = wire_ty(d.at("ret")?, &scope, &mut uid)?;
                 let body=reserve(&mut m);
                 let mut eff=wire_effect(d.at("ret")?)?;
                 if let Some(e)=d.get("effect") {
@@ -547,9 +567,9 @@ fn from_phase4(v:&V)->Result<Module> {
                     eff=eff.join(&p.eff).map_err(|_|"E-READ-IMPORT")?
                 }
                 m.nodes[body].eff=eff;
-                jobs.push((body,d.at("body")?,ps.iter().map(|p|p.name.clone()).collect()));
+                jobs.push((body,d.at("body")?,scope));
                 m.functions.push(Function {
-                    name:d.text("id")?.into(),params:ps,body,ret:wire_ty(d.at("ret")?)?
+                    name:d.text("id")?.into(),params:ps,body,ret
                 });
             }, Some("InductiveDecl")=> {
                 if !d.list("params").is_empty() {
@@ -557,7 +577,7 @@ fn from_phase4(v:&V)->Result<Module> {
                 }
                 for(tag,c)in d.at("constructors")?.array()?.iter().enumerate() {
                     m.ctors.push(Constructor {
-                        name:c.text("id")?.into(),family:d.text("id")?.into(),tag:tag as u32,fields:wire_params(c.at("params")?)?
+                        name:c.text("id")?.into(),family:d.text("id")?.into(),tag:tag as u32,fields:wire_params(c.at("params")?, &mut Vec::new(), &mut uid, false)?
                     });
                 }
             }, Some("OfferDecl")=> {
@@ -576,7 +596,7 @@ fn from_phase4(v:&V)->Result<Module> {
         else {
             v
         };
-        let mut add=|v,scope:Vec<String>| {
+        let mut add=|v,scope:WireScope| {
             let id=reserve(&mut m);
             jobs.push((id,v,scope));
             id
@@ -588,7 +608,7 @@ fn from_phase4(v:&V)->Result<Module> {
                 Kind::Var(name.into())
             }, Some("Bound")=> {
                 let i=n.at("index")?.usize()?;
-                Kind::Var(scope.get(scope.len().checked_sub(i.checked_add(1).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?.clone())
+                Kind::Var(scope.get(scope.len().checked_sub(i.checked_add(1).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?.symbol.clone())
             }, Some("Rat")=> {
                 if n.text("den")?!="1" {
                     return Err("E-TYPE:MACHINE-INTEGER")
@@ -606,17 +626,17 @@ fn from_phase4(v:&V)->Result<Module> {
                 }
                 Kind::Call(c,args)
             }, Some("Lam")=> {
-                let ps=bind_params(n.at("params")?)?;
-                let mut inside=scope;
-                inside.extend(ps.iter().map(|p|p.name.clone()));
+                let mut inside = scope;
+                let ps = wire_params(n.at("params")?, &mut inside, &mut uid, true)?;
                 Kind::Lam(ps,add(n.at("body")?,inside))
             }, Some("Let")=> {
                 let val=add(n.at("value")?,scope.clone());
                 let name=alloc::format!("\0let{}",id);
+                let ty = wire_ty(n.at("ty")?, &scope, &mut uid)?;
                 let mut inside=scope;
-                inside.push(name.clone());
+                inside.push(WireBinding { label: n.str("name").unwrap_or("").into(), symbol: name.clone(), proposition: ty == Ty::Sort(0) });
                 Kind::Let(Binder {
-                    name,ty:wire_ty(n.at("ty")?)?,eff:wire_effect(n.at("ty")?)?
+                    name,ty,eff:wire_effect(n.at("ty")?)?
                 },val,add(n.at("body")?,inside))
             }, Some("If")=>Kind::If(add(n.at("condition")?,scope.clone()),add(n.at("then")?,scope.clone()),add(n.at("else")?,scope)), Some("Match")=> {
                 let scr=add(n.at("scrutinee")?,scope.clone());
@@ -628,7 +648,7 @@ fn from_phase4(v:&V)->Result<Module> {
                     }
                     let vars:Vec<_>=(0..count).map(|i|alloc::format!("\0match{id}_{branch}_{i}")).collect();
                     let mut inner=scope.clone();
-                    inner.extend(vars.clone());
+                    inner.extend(vars.iter().map(|name| WireBinding { label: String::new(), symbol: name.clone(), proposition: false }));
                     bs.push((b.text("constructor")?.into(),vars,add(b.at("body")?,inner)));
                 }
                 Kind::Match(scr,bs)
@@ -685,6 +705,35 @@ fn from_phase4(v:&V)->Result<Module> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn json_result_resolves_the_same_proposition_as_the_proof_parameter() {
+        let source = r#"{"schema_id":"prc-zh-grammar-v1","version":1,"phase4b_hooks":[
+            {"tag":"FunctionDecl","id":"identity","totality":"total",
+             "params":[{"role":"P","ty":"Prop"},{"role":"h","ty":{"tag":"ProofTy","id":"P"}}],
+             "ret":{"tag":"ProofTy","id":"P"},"body":{"tag":"Bound","index":0}},
+            {"tag":"FunctionDecl","id":"main","totality":"total","params":[],"ret":"True",
+             "body":{"tag":"Apply","fn":{"tag":"Global","id":"identity"},"bindings":[
+                 {"role":"P","value":{"tag":"Global","id":"True"}},
+                 {"role":"h","value":{"tag":"Global","id":"proof"}}]}}
+        ]}"#;
+        for source in [String::from(source), source.replace(r#"{"tag":"ProofTy","id":"P"}"#, r#""P""#)] {
+            crate::compile(&source, crate::WasmProfile::Mvp).unwrap();
+        }
+    }
+
+    #[test]
+    fn branches_compare_the_inner_closure_signature() {
+        let first = "lam(){return lam(x:i64){return 1;};}";
+        let second = "lam(){return lam(y:Bytes){return 1;};}";
+        for source in [
+            alloc::format!("fn main(){{return if(1,{first},{second});}}"),
+            alloc::format!("inductive T{{A;B;}} fn main(){{return match A{{A=>{first};B=>{second};}};}}"),
+        ] {
+            assert_eq!(crate::compile(&source, crate::WasmProfile::Mvp), Err("E-TYPE:CLOSURE-SIGNATURE"));
+            crate::compile(&source.replace("y:Bytes", "y:i64"), crate::WasmProfile::Mvp).unwrap();
+        }
+    }
+
     #[test]
 fn bilingual() {
         for s in ["fn main(){let x = add(2,3); return x;}","函 main(){令 x = add(2,3); 返 x;}"] {

@@ -392,8 +392,14 @@ pub fn effect_json(e:&TaintEffect)->V {
         daoli_kernel::Stratum::S1=>"S1",daoli_kernel::Stratum::S2=>"S2",daoli_kernel::Stratum::S3=>"S3",daoli_kernel::Stratum::U=>"U"
     })),("offers",V::Array(e.offers.iter().map(|&v|V::number(v as usize)).collect())),("eff_vars",V::Array(e.eff_vars.iter().map(|&v|V::number(v as usize)).collect()))])
 }
+fn result_type_label(ty: &Ty) -> V {
+    match ty {
+        Ty::Closure(_) => V::from("Closure"),
+        _ => V::String(alloc::format!("{ty:?}")),
+    }
+}
 pub fn audit(m:&AnfModule)->V {
-    V::object(&[("kernel_checked",V::Bool(m.kernel_checked)),("effect_symbols",V::Object(m.effect_symbols.iter().map(|(k,&v)|(k.clone(),V::number(v as usize))).collect())),("entry",V::from(m.functions[m.entry].name.as_str())),("stage",V::from("stage0")),("functions",V::Array(m.functions.iter().map(|f|V::object(&[("name",V::from(f.name.as_str())),("result_type",V::from(alloc::format!("{:?}",f.result_type).as_str())),("anf_eff",effect_json(&f.anf_eff)),("source_arity",V::number(f.params.len())),("relevance_mask",V::Array(f.saturation.relevance_mask.iter().map(|&b|V::Bool(b)).collect())),("captures",V::number(f.captures)),("nodes",V::Array(f.code.iter().map(|e|V::object(&[("op",V::from(alloc::format!("{:?}",e.op).as_str())),("anf_eff",effect_json(&e.anf_eff))])).collect()))])).collect()))])
+    V::object(&[("kernel_checked",V::Bool(m.kernel_checked)),("effect_symbols",V::Object(m.effect_symbols.iter().map(|(k,&v)|(k.clone(),V::number(v as usize))).collect())),("entry",V::from(m.functions[m.entry].name.as_str())),("stage",V::from("stage0")),("functions",V::Array(m.functions.iter().map(|f|V::object(&[("name",V::from(f.name.as_str())),("result_type",result_type_label(&f.result_type)),("anf_eff",effect_json(&f.anf_eff)),("source_arity",V::number(f.params.len())),("relevance_mask",V::Array(f.saturation.relevance_mask.iter().map(|&b|V::Bool(b)).collect())),("captures",V::number(f.captures)),("nodes",V::Array(f.code.iter().map(|e|V::object(&[("op",V::from(alloc::format!("{:?}",e.op).as_str())),("anf_eff",effect_json(&e.anf_eff))])).collect()))])).collect()))])
 }
 
 #[cfg(test)]

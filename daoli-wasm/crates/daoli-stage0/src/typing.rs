@@ -1,21 +1,21 @@
 //! Executable type checking. Proposition evidence has no computational elimination
 //! except the explicit singleton rules; this is separate from μCIC proof admission.
 use alloc::{ collections::BTreeMap,vec,vec::Vec };
-use crate::{ erasure::Ty,module_lang::{ Module,Kind,Id },Result };
+use crate::{ erasure::{ClosureSig, Ty},module_lang::{ Module,Kind,Id },Result };
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct Info {
-    pub ty:Ty,pub call:Option<(Vec<Ty>,Ty,usize,Vec<alloc::string::String>)>
+    pub ty: Ty
 }
 impl Info {
     pub(crate) fn ty(ty:Ty)->Self {
         Self {
-            ty,call:None
+            ty
         }
     }
 }
 type Scope=BTreeMap<alloc::string::String,Info>;
 fn compatible(a:&Ty,b:&Ty)->bool {
-    a==b||matches!(a,Ty::Never)||matches!(b,Ty::Never)||(matches!(a,Ty::Auto)&&b.relevant())||matches!(b,Ty::Auto)||matches!((a,b),(Ty::I32,Ty::I64)|(Ty::I64,Ty::I32))
+    a==b || matches!((a,b), (Ty::Closure(_), Ty::Closure(None))) ||matches!(a,Ty::Never)||matches!(b,Ty::Never)||(matches!(a,Ty::Auto)&&b.relevant())||matches!(b,Ty::Auto)||matches!((a,b),(Ty::I32,Ty::I64)|(Ty::I64,Ty::I32))
 }
 fn require(a:&Ty,b:&Ty)->Result<()> {
     if compatible(a,b) {
@@ -26,14 +26,11 @@ fn require(a:&Ty,b:&Ty)->Result<()> {
     }
 }
 fn check_branch(a: &Info, b: &Info) -> Result<()> {
-    require(&a.ty, &b.ty)?;
-    if a.ty == Ty::Closure && b.ty == Ty::Closure {
-        match (&a.call, &b.call) {
-            (Some((p, r, n, _)), Some((q, s, m, _))) if p[*n..] == q[*m..] && r == s => {}
-            _ => return Err("E-TYPE:CLOSURE-SIGNATURE"),
-        }
+    match (&a.ty, &b.ty) {
+        (Ty::Closure(Some(left)), Ty::Closure(Some(right))) if left == right => Ok(()),
+        (Ty::Closure(_), Ty::Closure(_)) => Err("E-TYPE:CLOSURE-SIGNATURE"),
+        _ => require(&a.ty, &b.ty),
     }
-    Ok(())
 }
 enum Work {
     Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>)
@@ -65,9 +62,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                 i.clone()
                             }
                             else if let Some((ix,f))=m.functions.iter().enumerate().find(|(_,f)|f.name==*n) {
-                                Info {
-                                    ty:Ty::Closure,call:Some((f.params.iter().map(|p|p.ty.clone()).collect(),rets[ix].clone(),0,f.params.iter().map(|p|p.name.clone()).collect()))
-                                }
+                                Info::ty(Ty::function(&f.params, rets[ix].clone()))
                             }
                             else if matches!(n.as_str(),"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Nat"|"Fin"|"Bytes") {
                                 Info::ty(Ty::Sort(if matches!(n.as_str(),"True"|"False") {
@@ -130,7 +125,7 @@ pub fn check(m:&Module)->Result<Checked> {
                         };
                         require(&infos[*v].ty,&b.ty)?;
                         let mut i=infos[*v].clone();
-                        if b.ty!=Ty::Auto {
+                        if !matches!(b.ty, Ty::Auto | Ty::Closure(None)) {
                             i.ty=b.ty.clone()
                         }
                         scope.insert(b.name.clone(),i);
@@ -140,9 +135,7 @@ pub fn check(m:&Module)->Result<Checked> {
                         let Kind::Lam(ps,b)=&m.nodes[id].kind else {
                             unreachable!()
                         };
-                        infos[id]=Info {
-                            ty:Ty::Closure,call:Some((ps.iter().map(|p|p.ty.clone()).collect(),infos[*b].ty.clone(),0,ps.iter().map(|p|p.name.clone()).collect()))
-                        };
+                        infos[id]=Info::ty(Ty::function(ps, infos[*b].ty.clone()));
                     }, Work::Match(id,scope)=> {
                         let Kind::Match(s,bs)=&m.nodes[id].kind else {
                             unreachable!()
@@ -290,30 +283,32 @@ pub fn check(m:&Module)->Result<Checked> {
                             }
                         }
                         else {
-                            require(&infos[*c].ty,&Ty::Closure)?;
-                            if let Some((ps,ret,supplied,names))=&infos[*c].call {
-                                if supplied+args.len()>ps.len() {
-                                    return Err("E-ARITY")
-                                }
-                                let mut instantiated=ps.clone();
-                                for(i,&arg)in args.iter().enumerate(){
-                                    let slot=supplied+i;require(&infos[arg].ty,&instantiated[slot])?;
-                                    if instantiated[slot]==Ty::Sort(0){
-                                        let Kind::Var(proposition)=&m.nodes[arg].kind else{return Err("E-TYPE:PROPOSITION-INSTANCE")};
-                                        for ty in &mut instantiated[slot+1..]{if let Ty::Proof(name)=ty{if *name==names[slot]{*name=proposition.clone();}}}
+                            if let Ty::Closure(Some(sig)) = &infos[*c].ty {
+                                if args.len() > sig.params.len() { return Err("E-ARITY"); }
+                                let mut params = sig.params.clone();
+                                let mut result = sig.result.clone();
+                                for (i, &arg) in args.iter().enumerate() {
+                                    require(&infos[arg].ty, &params[i])?;
+                                    if params[i] == Ty::Sort(0) {
+                                        let Kind::Var(prop) = &m.nodes[arg].kind else { return Err("E-TYPE:PROPOSITION-INSTANCE"); };
+                                        for ty in params[i+1..].iter_mut().chain(core::iter::once(&mut result)) {
+                                            ty.instantiate_proof(&sig.names[i], prop);
+                                        }
                                     }
                                 }
-                                masks.insert(id,ps[*supplied..*supplied+args.len()].iter().map(Ty::relevant).collect());
-                                if supplied+args.len()==ps.len() {
-                                    Info::ty(ret.clone())
-                                }
-                                else {
-                                    Info {
-                                        ty:Ty::Closure,call:Some((instantiated,ret.clone(),supplied+args.len(),names.clone()))
-                                    }
+                                masks.insert(id, params[..args.len()].iter().map(Ty::relevant).collect());
+                                if args.len() == params.len() {
+                                    Info::ty(result)
+                                } else {
+                                    Info::ty(Ty::Closure(Some(ClosureSig {
+                                        params: params.split_off(args.len()),
+                                        names: sig.names[args.len()..].to_vec(),
+                                        result,
+                                    }.into())))
                                 }
                             }
                             else {
+                                require(&infos[*c].ty, &Ty::Closure(None))?;
                                 masks.insert(id,args.iter().map(|&a|infos[a].ty.relevant()).collect());
                                 Info::ty(Ty::Auto)
                             }
@@ -323,7 +318,7 @@ pub fn check(m:&Module)->Result<Checked> {
                 }
             }
             require(&infos[f.body].ty,&f.ret)?;
-            rets[fi]=if f.ret==Ty::Auto {
+            rets[fi]=if matches!(f.ret, Ty::Auto | Ty::Closure(None)) {
                 infos[f.body].ty.clone()
             }
             else {

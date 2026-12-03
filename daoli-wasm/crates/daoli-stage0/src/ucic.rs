@@ -25,7 +25,7 @@ impl Lower<'_>{
  fn call(&mut self,callee:Id,args:Vec<Id>,ty:Ty)->Id{
   let mask=args.iter().map(|&a|self.facts.info[a].ty.relevant()).collect();let id=self.node(Kind::Call(callee,args),ty);self.facts.masks.insert(id,mask);id
  }
- fn prim(&mut self,name:&str,args:Vec<Id>,ty:Ty)->Id{let callee=self.var(name,Ty::Closure);self.call(callee,args,ty)}
+ fn prim(&mut self,name:&str,args:Vec<Id>,ty:Ty)->Id{let callee=self.var(name,Ty::Closure(None));self.call(callee,args,ty)}
  fn fresh(&mut self,prefix:&str)->String{let n=self.serial;self.serial+=1;format!("$ucic_{}_{}",prefix,n)}
  fn norm(&mut self,t:&Term,ctx:&[LocalEntry])->Result<Term>{k(daoli_kernel::whnf_with_ctx(self.env,ctx,t,self.budget))}
  fn nat_family(&self,id:u32)->bool{
@@ -54,7 +54,7 @@ impl Lower<'_>{
    UcicRelevance::Sort=>return Ok(Ty::Sort(0)),UcicRelevance::Proof=>return Ok(Ty::Proof("$checked".into())),_=>{}
   }
   let t=self.norm(ty,ctx)?;
-  if matches!(t,Term::Pi{..}){return Ok(Ty::Closure)}
+  if matches!(t,Term::Pi{..}){return Ok(Ty::Closure(None))}
   let(h,a)=k(t.unfold_apps(self.budget))?;
   if let Term::Const(id,ls,_)=h{
    if self.nat_family(*id){return Ok(Ty::Nat)}
@@ -134,7 +134,7 @@ impl Lower<'_>{
      let name=self.fresh("def");self.defs.insert(key,name.clone());let body=self.expr(&inst,&[],&[])?;
      self.m.functions.push(Function{name:name.clone(),params:Vec::new(),body,ret:result_ty.clone()});name
     };
-    let callee=self.var(&name,Ty::Closure);let value=self.call(callee,Vec::new(),result_ty);self.set(out,value,effect);
+    let callee=self.var(&name,Ty::Closure(None));let value=self.call(callee,Vec::new(),result_ty);self.set(out,value,effect);
    },_=>return Err("E-UCIC:ERASURE-INTERNAL")
   }Ok(())
  }
@@ -165,14 +165,14 @@ impl Lower<'_>{
     }else{
      let cname=self.fresh("constructor");let fields=params[p..].to_vec();
      self.m.ctors.push(Constructor{name:cname.clone(),family:format!("{}-family",fname),tag:c.ctor_idx,fields:fields.clone()});
-     let f=self.var(&cname,Ty::Closure);let values=fields.iter().map(|p|self.var(&p.name,p.ty.clone())).collect();self.call(f,values,output_ty.clone())
+     let f=self.var(&cname,Ty::Closure(None));let values=fields.iter().map(|p|self.var(&p.name,p.ty.clone())).collect();self.call(f,values,output_ty.clone())
     }
    },
    DeclKind::Recursor(r)=>self.recursor_body(&fname,r,levels,effs,&params,&ctx,&names,&output_ty,args)?,_=>unreachable!()
   };
   self.m.functions.push(Function{name:fname.clone(),params:params.clone(),body,ret:output_ty.clone()});
-  let f=self.var(&fname,Ty::Closure);let mut values=Vec::new();for arg in args.iter().take(arity){values.push(self.expr(arg,outer,scope)?)}
-  let value=self.call(f,values,if args.len()<arity{Ty::Closure}else{output_ty});
+  let f=self.var(&fname,Ty::Closure(None));let mut values=Vec::new();for arg in args.iter().take(arity){values.push(self.expr(arg,outer,scope)?)}
+  let value=self.call(f,values,if args.len()<arity{Ty::Closure(None)}else{output_ty});
   self.facts.masks.insert(value,params[..args.len().min(arity)].iter().map(|p|p.ty.relevant()).collect());
   let mut value=value;for arg in args.iter().skip(arity){let a=self.expr(arg,outer,scope)?;let mut arg_ctx=self.copy_ctx(outer)?;let cl=k(classify_ucic_term(self.env,&mut arg_ctx,arg,self.budget))?;value=self.call(value,vec![a],result_ty.clone());self.facts.masks.insert(value,vec![cl.relevance==UcicRelevance::Computational]);}
   Ok(value)
@@ -229,9 +229,9 @@ impl Lower<'_>{
     let mut major=k(field_term.shift(rf.binder_count,0,self.budget))?;
     for j in 0..rf.binder_count{major=Term::app(major,Term::var(rf.binder_count-1-j));}
     recursive_args.push(self.expr(&major,&callback_ctx,&callback_names)?);
-    let callee=self.var(fname,Ty::Closure);let recurse=self.call(callee,recursive_args,output.clone());
+    let callee=self.var(fname,Ty::Closure(None));let recurse=self.call(callee,recursive_args,output.clone());
     self.facts.masks.insert(recurse,params.iter().map(|p|p.ty.relevant()).collect());
-    let callback=if callback_params.is_empty(){recurse}else{self.node(Kind::Lam(callback_params,recurse),Ty::Closure)};
+    let callback=if callback_params.is_empty(){recurse}else{self.node(Kind::Lam(callback_params,recurse),Ty::Closure(None))};
     values.push(callback);
    }
    // Every retained μCIC value uses the same word representation (pointer or

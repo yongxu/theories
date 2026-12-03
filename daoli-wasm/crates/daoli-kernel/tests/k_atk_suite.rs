@@ -1299,3 +1299,126 @@ fn a_caller_goal_binds_dependencies_and_requires_a_value_root() {
         assert_eq!(verify(&goal, &encode(&arity)).unwrap_err(), KernelError::CertRootGoalMismatch);
     }
 }
+
+#[test]
+fn goal_bundle_binds_valid_level_constraints() {
+    let mut dependency = definition(1, "P", Term::type0(), Term::prop());
+    let DeclInput::Def { level_params, level_constraints, .. } = &mut dependency else { unreachable!() };
+    *level_params = 1;
+    *level_constraints = vec![(0, Level::Zero)];
+    let root = definition(2, "root", Term::type0(), Term::const_with(1, vec![Level::one()], vec![]));
+    let mut bundle = CertBundle { root_id: 2, decls: vec![dependency, root] };
+    let encode = |b: &CertBundle| encode_dcert(b, &mut KernelBudget::default()).unwrap();
+    let cert = encode(&bundle);
+    let DeclInput::Def { level_constraints, .. } = &mut bundle.decls[0] else { unreachable!() };
+    *level_constraints = vec![(0, Level::one())];
+    let goal = encode(&bundle);
+    for bytes in [&goal, &cert] {
+        verify_dcert_against_goal_bundle(bytes, bytes, &mut KernelBudget::default()).unwrap();
+    }
+    assert_eq!(verify_dcert_against_goal_bundle(&cert, &goal, &mut KernelBudget::default()).unwrap_err(),
+               KernelError::CertRootGoalMismatch);
+}
+
+#[test]
+fn unused_ill_typed_let_cannot_disappear_from_an_inductive_telescope() {
+    for constructor in [true, false] {
+        let DeclInput::Inductive(mut ind) = nat_decl() else { unreachable!() };
+        let ty = if constructor { &mut ind.ctors[1].ty } else { &mut ind.ty };
+        *ty = Term::let_in(Term::prop(), Term::type0(), ty.clone());
+        let mut env = Env::new();
+        assert_eq!(env.add_decl(DeclInput::Inductive(ind), &mut KernelBudget::default()),
+                   Err(KernelError::TypeMismatch));
+        assert!(env.is_empty());
+    }
+}
+
+#[test]
+fn iota_passes_a_well_typed_effectful_callback_to_the_minor() {
+    use daoli_kernel::{check::LocalEntry, infer_type_with_ctx};
+    let mut env = Env::new();
+    let mut budget = KernelBudget::default();
+    add_bool(&mut env, &mut budget);
+    let e = TaintEffect::eff_var(Stratum::S1, 0);
+    let s2 = TaintEffect::s2([17].into());
+    let bool_ty = Term::const_simple(1);
+    let pi = |dom, cod, eff: &TaintEffect| Term::Pi {
+        role: RoleSlot::Value, dom_eff: eff.clone(), latent_eff: eff.clone(),
+        dom: Box::new(dom), cod: Box::new(cod),
+    };
+    let lam = |dom, body| Term::Lam {
+        role: RoleSlot::Value, dom_eff: s2.clone(), capture_eff: s2.clone(),
+        dom: Box::new(dom), body: Box::new(body),
+    };
+    let family = Term::const_with(10, vec![], vec![e.clone()]);
+    let field = pi(bool_ty.clone(), family.clone(), &e);
+    env.add_decl(DeclInput::Inductive(InductiveInput {
+        id: 10, name: "Tree".into(), level_params: 0, eff_params: 1, declared_eff: e.clone(),
+        num_params: 0, mutual_count: 1, ty: Term::type0(), level_constraints: vec![],
+        ctors: vec![CtorInput { id: 11, name: "leaf".into(), ty: family.clone() },
+                    CtorInput { id: 12, name: "node".into(), ty: pi(field, family, &e) }],
+        rec_id: 13, rec_name: "Tree.rec".into(),
+    }), &mut budget).unwrap();
+    let tree = |id| Term::const_with(id, vec![], vec![s2.clone()]);
+    let rec = Term::const_with(13, vec![Level::one()], vec![s2.clone()]);
+    let prefix = apps(rec, [lam(tree(10), bool_ty.clone()), Term::const_simple(2)]);
+    let major = Term::app(tree(12), lam(bool_ty.clone(), tree(11)));
+
+    // First evaluate a closed minor that calls its IH all the way to the leaf.
+    let callback_ty = pi(bool_ty.clone(), bool_ty.clone(), &s2);
+    let minor = lam(pi(bool_ty.clone(), tree(10), &s2),
+                    lam(callback_ty, Term::app(Term::var(0), Term::const_simple(3))));
+    let closed = apps(prefix.clone(), [minor, major.clone()]);
+    let normal = whnf_with_ctx(&env, &[], &closed, &mut budget).unwrap();
+    assert_eq!(normal, Term::const_simple(2));
+    for term in [&closed, &normal] {
+        daoli_kernel::check_closed_term(&env, term, &bool_ty, &s2, &mut budget).unwrap();
+    }
+
+    // A neutral node minor leaves its two arguments visible after iota.
+    let (ty, _) = infer_type_with_ctx(&env, &mut vec![], &prefix, &mut budget).unwrap();
+    let Term::Pi { dom: minor_ty, .. } = whnf_with_ctx(&env, &[], &ty, &mut budget).unwrap() else { panic!() };
+    let mut ctx = vec![LocalEntry { ty: *minor_ty, eff: s2.clone(), val: None }];
+    let redex = apps(prefix, [Term::var(0), major]);
+    let reduced = whnf_with_ctx(&env, &ctx, &redex, &mut budget).unwrap();
+    let (minor, args) = reduced.unfold_apps(&mut budget).unwrap();
+    assert_eq!(minor, &Term::var(0));
+    assert_eq!(args.len(), 2);
+    assert!(matches!(args[1], Term::Lam { capture_eff, .. } if capture_eff == &s2));
+    for term in [&redex, &reduced] {
+        let (ty, effect) = infer_type_with_ctx(&env, &mut ctx, term, &mut budget).unwrap();
+        assert_eq!(effect, s2);
+        assert!(is_def_eq_with_ctx(&env, &mut ctx, &ty, &bool_ty, &mut budget).unwrap());
+    }
+}
+
+#[test]
+fn lean_replays_early_definitions_named_like_family_members() {
+    use std::{io::Write, process::{Command, Stdio}};
+    let mut env = Env::new();
+    let mut budget = KernelBudget::default();
+    let DeclInput::Inductive(mut tree) = nat_decl() else { unreachable!() };
+    tree.name = "Tree".into();
+    let occupied = ["casesOn", "rec", "recOn", "noConfusion", "noConfusionType", "brecOn",
+                    "below", "ibelow", "binductionOn", "zero"];
+    for (i, suffix) in occupied.iter().enumerate() {
+        let def = definition(100 + i as u32, &format!("Tree.{suffix}"), Term::type0(), Term::prop());
+        env.add_decl(def, &mut budget).unwrap();
+    }
+    env.add_decl(DeclInput::Inductive(tree), &mut budget).unwrap();
+    let source = export_env_to_lean4(&env, 100).unwrap();
+    for (i, suffix) in occupied.iter().enumerate() {
+        assert!(source.contains(&format!("def Tree.{suffix}_c{} :", 100 + i)));
+    }
+    let lean = std::env::var_os("DAOLI_LEAN").map(std::path::PathBuf::from).unwrap_or_else(||
+        std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
+            .join(".elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean"));
+    let version = Command::new(&lean).arg("--version").output().unwrap();
+    assert!(String::from_utf8_lossy(&version.stdout).starts_with("Lean (version 4.30.0-rc2,"));
+    let mut child = Command::new(lean).args(["-DwarningAsError=true", "--stdin"])
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+    child.stdin.take().unwrap().write_all(source.as_bytes()).unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success(), "{output:?}");
+    assert!(String::from_utf8_lossy(&output.stdout).contains("'DaoliKernelExport.Tree.casesOn_c100' does not depend on any axioms"));
+}

@@ -54,7 +54,7 @@ pub fn export_env_to_lean4_with_budget(
             for &ctor_id in &info.ctor_ids {
                 let ctor = env.get(ctor_id).ok_or(KernelError::UnknownConst { id: ctor_id })?;
                 out.push_str("  | ");
-                out.push_str(names.get(ctor_id)?.rsplit('.').next().unwrap_or(""));
+                out.push_str(leaf(names.get(ctor_id)?));
                 inductive_type(&mut out, env, &names, &ctor.ty, info.num_params, Some(id), budget)?;
                 out.push('\n');
             }
@@ -112,54 +112,68 @@ fn inductive_type(
     term(out, env, names, cursor, params, ctor_family, params, budget)
 }
 
-struct Names(Vec<(ConstId, String)>);
+struct ExportName {
+    id: ConstId,
+    name: String,
+    family: bool,
+}
+
+struct Names(Vec<ExportName>);
+
+// Reserving a family reserves these immediate children under its final spelling.
+fn auxiliary_of(name: &str, family: &str) -> bool {
+    name.strip_prefix(family).is_some_and(|suffix| matches!(suffix,
+        ".rec" | ".casesOn" | ".recOn" | ".below" | ".brecOn" | ".ibelow" |
+        ".binductionOn" | ".noConfusion" | ".noConfusionType"))
+}
 
 impl Names {
     fn get(&self, id: ConstId) -> Result<&str, KernelError> {
-        self.0.iter().find(|(cid, _)| *cid == id).map(|(_, name)| name.as_str())
+        self.0.iter().find(|entry| entry.id == id).map(|entry| entry.name.as_str())
             .ok_or(KernelError::UnknownConst { id })
     }
 
     fn new(env: &Env, budget: &mut KernelBudget) -> Result<Self, KernelError> {
         let mut names = Self(Vec::new());
-        for &id in env.decl_order() {
-            let decl = env.get(id).ok_or(KernelError::UnknownConst { id })?;
-            if matches!(decl.kind, DeclKind::Recursor(_)) { continue; }
-            let mut name = String::new();
-            let local = if let DeclKind::Ctor(c) = &decl.kind {
-                name.push_str(names.get(c.ind_id)?);
-                name.push('.');
-                decl.name.rsplit('.').next().unwrap_or("")
-            } else { &decl.name };
-            ident(&mut name, local);
-            // Lean also generates auxiliary constants when it reads an inductive.
-            // A checked input may explicitly contain one of those definitions.
-            if let Some((family, leaf)) = name.rsplit_once('.') {
-                if matches!(leaf, "casesOn" | "recOn" | "below" | "brecOn" | "noConfusion" | "noConfusionType")
-                    && names.0.iter().any(|(id, used)| used == family
-                        && env.get(*id).is_some_and(|d| matches!(d.kind, DeclKind::Inductive(_)))) {
+        for families_first in [true, false] {
+            for &id in env.decl_order() {
+                let decl = env.get(id).ok_or(KernelError::UnknownConst { id })?;
+                if matches!(decl.kind, DeclKind::Recursor(_)) { continue; }
+                let family = matches!(decl.kind, DeclKind::Inductive(_));
+                if (family || matches!(decl.kind, DeclKind::Ctor(_))) != families_first { continue; }
+                let mut name = String::new();
+                let local = if let DeclKind::Ctor(c) = &decl.kind {
+                    name.push_str(names.get(c.ind_id)?);
+                    name.push('.');
+                    leaf(&decl.name)
+                } else { &decl.name };
+                ident(&mut name, local);
+                loop {
+                    let mut collision = false;
+                    for used in &names.0 {
+                        budget.charge_traversal()?;
+                        if used.name == name || (used.family && auxiliary_of(&name, &used.name))
+                            || (family && auxiliary_of(&used.name, &name)) {
+                            collision = true;
+                            break;
+                        }
+                    }
+                    if !collision { break; }
                     numbered(&mut name, "_c", id);
                 }
-            }
-            loop {
-                let rec = matches!(decl.kind, DeclKind::Inductive(_)).then(|| name.clone() + ".rec");
-                let mut collision = false;
-                for (_, used) in &names.0 {
-                    budget.charge_traversal()?;
-                    if *used == name || rec.as_ref() == Some(used) { collision = true; break; }
+                if let DeclKind::Inductive(info) = &decl.kind {
+                    names.0.push(ExportName { id: info.rec_id, name: name.clone() + ".rec", family: false });
                 }
-                if !collision {
-                    if let (Some(rec), DeclKind::Inductive(info)) = (rec, &decl.kind) {
-                        names.0.push((info.rec_id, rec));
-                    }
-                    break;
-                }
-                numbered(&mut name, "_c", id);
+                names.0.push(ExportName { id, name, family });
             }
-            names.0.push((id, name));
         }
         Ok(names)
     }
+}
+
+fn leaf(name: &str) -> &str {
+    let start = name.bytes().rposition(|b| b == b'.').map_or(0, |i| i + 1);
+    name.get(start..).unwrap_or(name)
 }
 
 fn ident(out: &mut String, s: &str) {
@@ -167,7 +181,7 @@ fn ident(out: &mut String, s: &str) {
         out.push_str("d_anon");
         return;
     }
-    if s.chars().all(|c| !c.is_ascii_alphanumeric()) || s.starts_with(|c: char| c.is_ascii_digit()) {
+    if !s.bytes().any(|b| b.is_ascii_alphanumeric()) || s.as_bytes()[0].is_ascii_digit() {
         out.push('d');
     }
     for ch in s.chars() {

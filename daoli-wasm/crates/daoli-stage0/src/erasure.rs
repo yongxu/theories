@@ -1,10 +1,72 @@
 //! Normalized type relevance and source saturation are independent quantities.
-use alloc::{ collections::{ BTreeMap, BTreeSet }, string::String, vec::Vec };
+use alloc::{ rc::Rc, collections::{ BTreeMap, BTreeSet }, string::String, vec::Vec };
 use crate::{ Result, TaintEffect };
 #[derive(Clone, Debug, PartialEq, Eq)] pub enum Ty {
-    Auto, Never, Nat, I32, I64, Bytes, Adt(String), Closure, Proof(String), Sort(u32)
+    Auto, Never, Nat, I32, I64, Bytes, Adt(String), Closure(Option<Rc<ClosureSig>>), Proof(String), Sort(u32)
 }
+#[derive(Clone, Debug)]
+pub struct ClosureSig {
+    pub params: Vec<Ty>,
+    pub names: Vec<String>,
+    pub result: Ty,
+}
+
+impl ClosureSig {
+    fn same_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> bool {
+        if self.params.len() != other.params.len() { return false; }
+        let outer = bound.len();
+        for (i, (left, right)) in self.params.iter().zip(&other.params).enumerate() {
+            if !left.same_in(right, bound) { return false; }
+            bound.push((&self.names[i], &other.names[i]));
+        }
+        let equal = self.result.same_in(&other.result, bound);
+        bound.truncate(outer);
+        equal
+    }
+}
+
+impl PartialEq for ClosureSig {
+    fn eq(&self, other: &Self) -> bool { self.same_in(other, &mut Vec::new()) }
+}
+impl Eq for ClosureSig {}
+
 impl Ty {
+    fn same_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> bool {
+        match (self, other) {
+            (Self::Closure(Some(a)), Self::Closure(Some(b))) => a.same_in(b, bound),
+            (Self::Proof(a), Self::Proof(b)) => {
+                match (bound.iter().rposition(|(n, _)| n == a), bound.iter().rposition(|(_, n)| n == b)) {
+                    (None, None) => a == b,
+                    (left, right) => left == right,
+                }
+            }
+            _ => self == other,
+        }
+    }
+
+    pub(crate) fn instantiate_proof(&mut self, binder: &str, proposition: &str) {
+        match self {
+            Self::Proof(name) if name == binder => *name = proposition.into(),
+            Self::Closure(Some(sig)) => {
+                let sig = Rc::make_mut(sig);
+                for (name, ty) in sig.names.iter().zip(&mut sig.params) {
+                    ty.instantiate_proof(binder, proposition);
+                    if name == binder { return; }
+                }
+                sig.result.instantiate_proof(binder, proposition);
+            }
+            _ => {}
+        }
+    }
+
+    pub(crate) fn function(params: &[Binder], result: Ty) -> Self {
+        Self::Closure(Some(Rc::new(ClosureSig {
+            params: params.iter().map(|p| p.ty.clone()).collect(),
+            names: params.iter().map(|p| p.name.clone()).collect(),
+            result,
+        })))
+    }
+
     pub fn relevant(&self) -> bool {
         !matches!(self, Self::Proof(_) | Self::Sort(_))
     }
@@ -50,7 +112,7 @@ pub fn normalize(name: &str, aliases: &BTreeMap<String,String>, props: &BTreeSet
         n = next;
     }
     Ok(match n {
-        "i32" | "Bool" => Ty::I32, "i64" => Ty::I64, "Nat" | "Fin" => Ty::Nat, "Bytes" | "字节" => Ty::Bytes, "Vec" => Ty::Adt("$Vec".into()), "Closure" => Ty::Closure, "Prop" => Ty::Sort(0), "Type" => Ty::Sort(1), "False" | "True" => Ty::Proof(n.into()), _ if props.contains(n) => Ty::Proof(n.into()), _ => Ty::Adt(n.into()),
+        "i32" | "Bool" => Ty::I32, "i64" => Ty::I64, "Nat" | "Fin" => Ty::Nat, "Bytes" | "字节" => Ty::Bytes, "Vec" => Ty::Adt("$Vec".into()), "Closure" => Ty::Closure(None), "Prop" => Ty::Sort(0), "Type" => Ty::Sort(1), "False" | "True" => Ty::Proof(n.into()), _ if props.contains(n) => Ty::Proof(n.into()), _ => Ty::Adt(n.into()),
     })
 }
 /// Compatibility helper; literal evidence is synthesized and checked by μCIC.

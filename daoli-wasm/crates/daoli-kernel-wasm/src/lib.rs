@@ -155,30 +155,28 @@ fn push_hex(s: &mut String, bytes: &[u8]) {
     }
 }
 
-fn push_json_escaped(out: &mut String, s: &str) {
-    for ch in s.chars() {
-        match ch {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            c if c < ' ' => {
-                out.push_str("\\u00");
-                push_hex(out, &[c as u8]);
+fn push_json_escaped(out: &mut Vec<u8>, s: &str) {
+    for b in s.bytes() {
+        match b {
+            b'"' => out.extend_from_slice(br#"\""#),
+            b'\\' => out.extend_from_slice(br"\\"),
+            b'\n' => out.extend_from_slice(br"\n"),
+            b'\r' => out.extend_from_slice(br"\r"),
+            b'\t' => out.extend_from_slice(br"\t"),
+            0..32 => {
+                out.extend_from_slice(br"\u00");
+                out.push(HEX[(b >> 4) as usize]);
+                out.push(HEX[(b & 15) as usize]);
             }
-            c => out.push(c),
+            _ => out.push(b),
         }
     }
 }
 
-fn read_u32_le(data: &[u8], off: &mut usize) -> Result<u32, KernelError> {
-    if *off + 4 > data.len() {
-        return Err(KernelError::CertTruncated);
-    }
-    let v = u32::from_le_bytes([data[*off], data[*off + 1], data[*off + 2], data[*off + 3]]);
-    *off += 4;
-    Ok(v)
+fn read_u32_le(data: &mut &[u8]) -> Result<u32, KernelError> {
+    let (word, rest) = data.split_first_chunk::<4>().ok_or(KernelError::CertTruncated)?;
+    *data = rest;
+    Ok(u32::from_le_bytes(*word))
 }
 
 fn err_json(e: &KernelError) -> Vec<u8> {
@@ -203,28 +201,20 @@ fn success(root_id: u32, sha: &[u8; 32]) -> String {
 pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
     match op {
         1 => {
-            let mut off = 0usize;
+            let mut data = input;
             let res = (|| -> Result<Vec<u8>, KernelError> {
-                let max_steps = read_u32_le(input, &mut off)? as u64;
-                let max_branches = read_u32_le(input, &mut off)? as u64;
-                let max_traversals = read_u32_le(input, &mut off)? as u64;
-                let max_depth = read_u32_le(input, &mut off)?;
-                let dcert_len = read_u32_le(input, &mut off)? as usize;
-                if off.checked_add(dcert_len).map_or(true, |e| e > input.len()) {
-                    return Err(KernelError::CertTruncated);
-                }
-                let dcert_bytes = &input[off..off + dcert_len];
-                off += dcert_len;
-                let goal_len = read_u32_le(input, &mut off)? as usize;
-                if goal_len == 0 || off.checked_add(goal_len).map_or(true, |e| e > input.len()) {
-                    return Err(KernelError::CertRootGoalMismatch);
-                }
-                let goal_bytes = &input[off..off + goal_len];
-                off += goal_len;
-                if off != input.len() {
-                    return Err(KernelError::CertTrailingBytes {
-                        extra: input.len() - off,
-                    });
+                let max_steps = read_u32_le(&mut data)? as u64;
+                let max_branches = read_u32_le(&mut data)? as u64;
+                let max_traversals = read_u32_le(&mut data)? as u64;
+                let max_depth = read_u32_le(&mut data)?;
+                let dcert_len = read_u32_le(&mut data)? as usize;
+                let (dcert_bytes, rest) = data.split_at_checked(dcert_len).ok_or(KernelError::CertTruncated)?;
+                data = rest;
+                let goal_len = read_u32_le(&mut data)? as usize;
+                if goal_len == 0 { return Err(KernelError::CertRootGoalMismatch); }
+                let (goal_bytes, trailing) = data.split_at_checked(goal_len).ok_or(KernelError::CertRootGoalMismatch)?;
+                if !trailing.is_empty() {
+                    return Err(KernelError::CertTrailingBytes { extra: trailing.len() });
                 }
 
                 let mut budget = KernelBudget::tight(
@@ -264,9 +254,10 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 let lean = export_env_to_lean4_with_budget(&env, bundle.root_id, &mut budget)?;
                 let mut out = success(bundle.root_id, &sha);
                 out.push_str(",\"lean4\":\"");
-                push_json_escaped(&mut out, &lean);
-                out.push_str("\"}");
-                Ok(out.into_bytes())
+                let mut bytes = out.into_bytes();
+                push_json_escaped(&mut bytes, &lean);
+                bytes.extend_from_slice(b"\"}");
+                Ok(bytes)
             })();
             match res {
                 Ok(bytes) => bytes,
