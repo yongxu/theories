@@ -57,7 +57,11 @@
 
 ---
 
-## Round 3 — Audited Commit `8d49632d86` → Round 4 Final Polish
+## Round 3 → Round 4 — Final Double `ACCEPT`
 
-- **Reviewer 1 (OpenAI Codex `gpt-6.2-astra/high`, session `01a23938-e832-7e61-ae0e-21342faf5f68`, log `/Users/ren/.cache/cx/runs/20261203-081140-600`):** **`REVISE`** — `0` Critical, `3` small prose Moderate (`E3.2`/`E3.3` positivity premises `0 < drainStep, 0 < floor`; `E8.1` bounded drift & tube-radius coverage on maps `L63`; `F5` giving the matched-information non-play arm identical reserve visibility and freedom to withhold queries), `2` Minor (`ctor`/`recursor` kernel-kind exception in helper-classifier wording; A1 collapse recorded before reserve reset).
-- **Round-3 → Round-4 Fixes Applied:** All `3` Moderate + `2` Minor items fixed cleanly across `paper-zh.md`, `AFFECTIVE-ATTRACTORS{.zh}.md`, `posthoc_diagnostics.py` / `POSTHOC-DIAGNOSTICS.md`, `check_affective_attractors.py` docstring, and this log (zero edits to `.lean` files, `affective-attractors-verification.json`, or frozen `FREEZE-SPEC.json` files). Submitting to Codex (`01a23938-e832-7e61-ae0e-21342faf5f68`) for final confirmation.
+- **Round 3 (Audited Commit `8d49632d86`):** OpenAI Codex (`gpt-6.2-astra/high`, session `01a23938-e832-7e61-ae0e-21342faf5f68`, log `/Users/ren/.cache/cx/runs/20261203-081140-600`) returned `REVISE` (`0` Critical, `3` small prose Moderate: `E3.2`/`E3.3` positivity premises `0 < drainStep, 0 < floor`, `E8.1` bounded drift & tube-radius coverage on maps `L63`, `F5` identical reserve visibility & query-withholding freedom in the matched non-play control; `2` Minor: `ctor`/`recursor` kernel-kind exception in helper-classifier wording, A1 collapse recorded before reserve reset). All 5 items were resolved in commit `8d6dd254e5` (zero edits to `.lean` files, verification receipt, or frozen `FREEZE-SPEC.json` files).
+- **Round 4 (Audited Commit `8d6dd254e5`):** **OpenAI Codex (`gpt-6.2-astra/high`, session `01a23938-e832-7e61-ae0e-21342faf5f68`, log `/Users/ren/.cache/cx/runs/20261203-081826-9309`) returned `ACCEPT`** (`0` Critical, `0` Moderate; 1 nonblocking module-docstring wording polish in `check_affective_attractors.py:14-16`, applied in this final freeze commit alongside recording this verdict).
+- **Final Combined Peer-Review Outcome:** **Double Independent `ACCEPT`**
+  - Reviewer 1 (OpenAI Codex `gpt-6.2-astra/high`, session `01a23938-e832-7e61-ae0e-21342faf5f68`): **`ACCEPT`**
+  - Reviewer 2 (Independent Cold-Read Pro Subagent, conversation `0b05bdb1-2762-4230-8132-b2ff8a9cc9c6`): **`ACCEPT`**
+  - Host Claude CLI (`theories-claude`): unavailable due to host OAuth expiration (reported transparently above).

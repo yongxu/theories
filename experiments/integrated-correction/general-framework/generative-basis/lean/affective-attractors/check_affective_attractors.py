@@ -12,8 +12,9 @@ Audits:
    **transitive** `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
    `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
    `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
-   internal-splitter compiler-helper classification (never granting helper allowance to any
-   source-ranged declaration or solely from missing decl range).
+   internal-splitter compiler-helper classification (handling kernel `ctor`/`recursor` kinds
+   directly, while never granting helper allowance to any source-ranged `theorem`/`def`/`inductive`
+   declaration or solely from missing decl range).
 5. Frozen-path integrity check against `main` (handling git rename lines cleanly).
 6. Execution of `test_affective_attractors_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
