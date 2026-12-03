@@ -2259,6 +2259,25 @@
         "theories/becoming/history/EVIDENCE-AND-INSTITUTIONAL-CORRECTION.md"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md": {
+      "title": "Frontier B Synthesis — Lean 4 Package `FrontierB` (`FB1`–`FB4`) & Pre-Registered Local Labs (`B1`–`B6`)",
+      "local_links": [
+        "experiments/continuous-ontology-lab/RESULTS.md",
+        "experiments/hard-transfer-battery-v2/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/Synthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/test_frontier_b_tampers.py",
+        "experiments/rlhf-trust-write-separation-lab/README.md",
+        "experiments/rlhf-trust-write-separation-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-frontier-b-lean-first-parallel.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md": {
       "title": "Frontier 2: interface certificates under evolving forms, capabilities and objectives",
       "local_links": [
