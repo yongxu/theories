@@ -1,0 +1,2431 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bridge_module": "CausalFlowPhysics",
+  "checker_files": {
+    "HeadlineContracts.lean": "c98e48790bc63ae2cf0df02d3033f97a9bc8ce2b8f8002c7deb179d12a2a63a4",
+    "check_causal_flow_physics.py": "0547cfb67c70662a2362dd27289307f50a34c029b73aed3256ae8ea790097d23",
+    "test_causal_flow_physics_tampers.py": "2e1316ec91b1647fa9858f9cdc31431afcf6fb68c23cfaba43c3eb377138d576"
+  },
+  "counts": {
+    "def": 44,
+    "theorem": 113,
+    "type": 2
+  },
+  "frozen": {
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
+    ],
+    "diff_merge_base": [],
+    "head": "ea05151a70ac4607d0d44e29db7638b858986b62",
+    "main": "05ff7e9599f316106a5a4b746c6662805b1fab6a",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contracts_verified": true,
+  "modules": {
+    "CausalFlowPhysics": {
+      "authored": {
+        "CausalFlowPhysics.AlwaysProductIsolated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalFlowPhysics.ObsTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.PhysicsLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalFlowPhysics.bellReleaseTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.bellReleaseTrace_agrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellReleaseTrace_not_isolated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.causalFlowPhysicsWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.causal_flow_physics_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.causal_flow_physics_firewall_not_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.local_sound_monitor_passes_bell_release": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.mixedTrace_isolated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.prefixOf": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.prefixOf_switchAfter": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.switchAfter": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 6,
+      "authored_theorem_count": 9,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation",
+        "CausalFlowPhysics.local_sound_monitor_passes_bell_release",
+        "CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock",
+        "CausalFlowPhysics.causal_flow_physics_firewall_not_entails",
+        "CausalFlowPhysics.causal_flow_physics_cannot_entail_target"
+      ],
+      "file": "CausalFlowPhysics.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalFlowPhysics.CurieWeissSSB",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Continuity",
+        "Becoming.Presence",
+        "Becoming.Continuation"
+      ],
+      "other_constants": {
+        "CausalFlowPhysics.AlwaysProductIsolated._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.AlwaysProductIsolated._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.J": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.bath": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.input": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.CausalFlowPhysicsSystem.β": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.PhysicsLaw.brokenLimits": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.PhysicsLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.PhysicsLaw.classicality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.PhysicsLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalFlowPhysics.PhysicsLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.PhysicsLaw.production": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.PhysicsLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalFlowPhysics.PhysicsLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.bellReleaseTrace._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellReleaseTrace.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellReleaseTrace_not_isolated._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.causalFlowPhysicsWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.causalFlowPhysicsWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.causalFlowPhysicsWitness._proof_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMag.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.switchAfter.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "QuantumOperatorLayer.DensityState.pure.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalFlowPhysics.CurieWeissSSB": {
+      "authored": {
+        "CausalFlowPhysics.binEnt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.binEnt_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.choose_le_exp_binEnt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwBinTerm_mode": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm_sum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwChoose_sandwich": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwExpectedMag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwExpectedMag_lower": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwExpectedMag_tendsto_zero_field": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwFerromagnetic_broken_fixed_points": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwFerromagnetic_zero_unstable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLatticeIndex": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwLatticeIndex_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwMag_mem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMass": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwMass_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMass_tendsto": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMeanFieldStep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwMeanFieldStep_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMeanFieldStep_commutes_neg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMeanFieldStep_keeps_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwParamagnetic_certifies_kernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagnetic_geometric_decay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagnetic_tendsto_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwPartition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwPartition_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwPositiveSlope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwProb": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwProb_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwProb_sum_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwProb_zero_field_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwRateSlope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwRate_continuous": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate_curvature_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate_deriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate_even": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate_positive_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwTanh_deriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwTilt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwWeight": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.cwWeight_sandwich": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwWeight_zero_field_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cw_equator_exponential_suppression": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.exp_binEnt_div_le_choose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 14,
+      "authored_theorem_count": 38,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero",
+        "CausalFlowPhysics.cwExpectedMag_tendsto_zero_field",
+        "CausalFlowPhysics.cwMeanFieldStep_commutes_neg",
+        "CausalFlowPhysics.cwParamagnetic_certifies_kernel",
+        "CausalFlowPhysics.cwParamagnetic_tendsto_zero",
+        "CausalFlowPhysics.cwFerromagnetic_broken_fixed_points",
+        "CausalFlowPhysics.cwChoose_sandwich",
+        "CausalFlowPhysics.cw_equator_exponential_suppression",
+        "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits"
+      ],
+      "file": "CausalFlowPhysics/CurieWeissSSB.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Commuting",
+        "Becoming.Viability",
+        "OperationalSpace.Base",
+        "OperationalSpace.RealScale",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CausalFlowPhysics.binEnt.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm_mode._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm_mode._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwBinTerm_mode._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwLattice_tendsto._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMag._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMass.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwMeanFieldStep.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwParamagneticTube.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwPartition_pos._simp_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwProb.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwProb_sum_one._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRate.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwRateSlope.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwTanh_deriv._simp_1_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwTilt.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwWeight.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cwWeight_sandwich._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.ContractiveTube.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.ContractiveTube.tubeSet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.Distinguishability.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Real.binEntropy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalFlowPhysics.DecoherenceAndClassicality": {
+      "authored": {
+        "CausalFlowPhysics.OrthogonalEnvRecords": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.czFamily": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.czFamily_decoherenceFactor_diag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.czFamily_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.czFamily_orthogonal_on_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.czUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.czUnitary_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cz_einselection_entropy_and_classicality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.cz_partial_decoherence_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.decoherenceFactor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.decoherenceFactor_diag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ketPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.ketPlusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.ketPlusState_mat_entry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ketPlus_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.lossless_global_compression_expands_environment": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.maxMixed_fin2_eq_biasedHalf": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.orthogonal_records_effects_joint_compatible": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.orthogonal_records_eq_pinch": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.orthogonal_records_eq_pinch_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.orthogonal_records_states_broadcastable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.pointerControlledUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.pointerControlledUnitary_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.pointer_decoherence_diag_preserved": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.pointer_decoherence_entry_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.subalgebra_commutant_blindness_and_healing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 20,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CausalFlowPhysics.pointer_decoherence_entry_law",
+        "CausalFlowPhysics.pointer_decoherence_diag_preserved",
+        "CausalFlowPhysics.orthogonal_records_eq_pinch",
+        "CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist",
+        "CausalFlowPhysics.orthogonal_records_effects_joint_compatible",
+        "CausalFlowPhysics.orthogonal_records_states_broadcastable",
+        "CausalFlowPhysics.cz_einselection_entropy_and_classicality",
+        "CausalFlowPhysics.cz_partial_decoherence_wall",
+        "CausalFlowPhysics.lossless_global_compression_expands_environment",
+        "CausalFlowPhysics.subalgebra_commutant_blindness_and_healing"
+      ],
+      "file": "CausalFlowPhysics/DecoherenceAndClassicality.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "LayerJoins.Dephasing",
+        "OperationalSpace.CommutingBroadcast",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "Becoming.LeastLoss"
+      ],
+      "other_constants": {
+        "CausalFlowPhysics.czFamily.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.czFamily.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.czFamily.match_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.czUnitary.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ketPlus._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ketPlus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ketPlusState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.pointerControlledUnitary.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "UmegakiDPI.biasedQubitDiag.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.DecoherenceAndClassicality.0.CausalFlowPhysics.czFamily.match_1.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.DecoherenceAndClassicality.0.CausalFlowPhysics.czFamily.match_1.eq_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.DecoherenceAndClassicality.0.CausalFlowPhysics.czFamily.match_1.splitter": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "sha256": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalFlowPhysics.InternalEntropyProduction": {
+      "authored": {
+        "CausalFlowPhysics.bathEntropyFlow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.bellDisentangleU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.bellDisentangleU_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellDisentangleU_maps_bellPhiPlus_to_ket00": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellPhiPlus_marginalE_eq_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellPhiPlus_marginalS_eq_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bipartite_relEnt_product_ref_decomp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bipartite_supportLe_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bipartite_supportLe_marginals": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.densityState_eigs_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.densityState_eigs_sum_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.exact_quantum_entropy_production": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.gibbsPartition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.gibbsPartition_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.gibbsState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.gibbsState_isPosDef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.global_reversible_vs_local_arrow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ket0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.ket00State": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.ket0State": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.ket0_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.kroneckerSpectralWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.localEntropyProduction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.maxMixedSpectralWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.neg_matLog_gibbsState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceA_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceB_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceLeft_applyDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceLeft_apply_eq_partialTraceA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceRight": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.partialTraceRight_applyDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.partialTraceRight_apply_eq_partialTraceB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.quadForm_eq_zero_iff_gram_mulVec_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.quantumMutualInfo": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.quantumMutualInfo_eq_entropies": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.quantumMutualInfo_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.quantum_landauer_thermal_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.stinespringLocalChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.stinespringLocalChannel_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.stinespringLocalChannel_applyDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.stinespring_induces_willems_viability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.sum_prod_quadForm_partialTraceA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.sum_prod_quadForm_partialTraceB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.swapU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.swapU_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.tensorPrepareChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.tensorPrepareChannel_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.trace_mul_matLog_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.umegakiRelEnt_eq_neg_vonNeumannEnt_sub": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.umegakiRelEnt_kronecker_right": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.unitaryConjSpectralWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.unitaryKrausChannel_apply_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_pure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_spectral": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_subadditive": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_unitary_invariant": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 17,
+      "authored_theorem_count": 46,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CausalFlowPhysics.vonNeumannEnt_unitary_invariant",
+        "CausalFlowPhysics.vonNeumannEnt_kronecker",
+        "CausalFlowPhysics.bipartite_supportLe_marginals",
+        "CausalFlowPhysics.quantumMutualInfo_nonneg",
+        "CausalFlowPhysics.vonNeumannEnt_subadditive",
+        "CausalFlowPhysics.global_reversible_vs_local_arrow",
+        "CausalFlowPhysics.exact_quantum_entropy_production",
+        "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff",
+        "CausalFlowPhysics.quantum_landauer_thermal_bound",
+        "CausalFlowPhysics.stinespring_induces_willems_viability",
+        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel",
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel"
+      ],
+      "file": "CausalFlowPhysics/InternalEntropyProduction.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.PureMarginalFactorization",
+        "UmegakiDPI.Core",
+        "UmegakiDPI.Corollaries",
+        "QuantumMultiBody.OperationalBridge",
+        "QuantumOperatorLayer.BellBlindness",
+        "OperationalSpace.DPIAsDissipation",
+        "OperationalSpace.Models.QuantumL3"
+      ],
+      "other_constants": {
+        "CausalFlowPhysics.bathEntropyFlow.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellDisentangleU._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellDisentangleU.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.bellDisentangleU.match_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.bipartite_supportLe_kronecker._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.exact_quantum_entropy_production._abel_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.gibbsState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.gibbsState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ket0.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ket00State.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.ket0State.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.kroneckerSpectralWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.kroneckerSpectralWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.kroneckerSpectralWitness.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.localEntropyProduction.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.maxMixedSpectralWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.maxMixedSpectralWitness.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.neg_matLog_gibbsState._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.neg_matLog_gibbsState._simp_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.neg_matLog_gibbsState._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.stinespringLocalChannel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.swapU.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.tensorPrepareChannel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.tensorPrepareChannel._simp_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.tensorPrepareChannel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.unitaryConjSpectralWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.unitaryConjSpectralWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.vonNeumannEnt_maxMixed._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumOperatorLayer.DensityState.kronecker.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumOperatorLayer.spectralWitnessOfHermitian.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.eq_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalFlowPhysics.InternalEntropyProduction.0.CausalFlowPhysics.bellDisentangleU.match_1.splitter": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "CausalFlowPhysics",
+  "python_optimize": 1,
+  "row": "CFP1",
+  "source_paths": {
+    "CausalFlowPhysics": "causal-flow-physics/CausalFlowPhysics.lean",
+    "CausalFlowPhysics.CurieWeissSSB": "causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+    "CausalFlowPhysics.DecoherenceAndClassicality": "causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+    "CausalFlowPhysics.InternalEntropyProduction": "causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean"
+  },
+  "source_sha256": {
+    "CausalFlowPhysics": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5",
+    "CausalFlowPhysics.CurieWeissSSB": "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df",
+    "CausalFlowPhysics.DecoherenceAndClassicality": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
+    "CausalFlowPhysics.InternalEntropyProduction": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "char_literal_positive_control": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence": "passed",
+    "finite_zero_field": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "orthogonal_records": "passed",
+    "positive_control": "passed",
+    "product_preparation": "passed",
+    "singular_bath_support": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T124912Z"
+}

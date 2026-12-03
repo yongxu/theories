@@ -2259,6 +2259,25 @@
         "theories/becoming/history/EVIDENCE-AND-INSTITUTIONAL-CORRECTION.md"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md": {
+      "title": "Frontier B Synthesis — Lean 4 Package `FrontierB` (`FB1`–`FB4`) & Pre-Registered Local Labs (`B1`–`B6`)",
+      "local_links": [
+        "experiments/continuous-ontology-lab/RESULTS.md",
+        "experiments/hard-transfer-battery-v2/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/Synthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/test_frontier_b_tampers.py",
+        "experiments/rlhf-trust-write-separation-lab/README.md",
+        "experiments/rlhf-trust-write-separation-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-frontier-b-lean-first-parallel.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md": {
       "title": "Frontier 2: interface certificates under evolving forms, capabilities and objectives",
       "local_links": [
@@ -4942,6 +4961,17 @@
         "theories/becoming/chapters/08-METHOD.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md": {
+      "title": "CausalFlowPhysics (CFP1)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md": {
       "title": "Stage 1 Adversarial Paper Attack & Verified Contract: Concern-Order Emergence Across Open Ontologies & Scales (`#26 OpenConcern`)",
       "local_links": [
@@ -7305,6 +7335,7 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
@@ -7467,6 +7498,7 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/DAOLI-ROSETTA.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/KERNEL.md",
@@ -7513,6 +7545,7 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/KERNEL.zh.md",
@@ -7636,6 +7669,7 @@
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",

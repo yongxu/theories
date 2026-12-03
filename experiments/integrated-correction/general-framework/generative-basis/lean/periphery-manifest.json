@@ -90,6 +90,20 @@
       "record": "entropy-production-over-reals"
     },
     {
+      "module": "CausalFlowPhysics",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "causal-flow-physics/CausalFlowPhysics.lean",
+      "receipt": "causal-flow-physics/causal-flow-physics-verification.json",
+      "checker": "causal-flow-physics/check_causal_flow_physics.py",
+      "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py"
+    },
+    {
       "module": "RegimeReals",
       "region": "map",
       "layer": "L2-continuous",
@@ -1025,6 +1039,20 @@
       "source": "projection-audit/ProjectionAudit.lean",
       "receipt": "projection-audit/projection-audit-verification.json",
       "checker": "projection-audit/check_projection_audit.py"
+    },
+    {
+      "module": "FrontierB",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "frontier-b-revealed-pref-post-quantum-continuous-ontology-and-trust-write",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "frontier-b/FrontierB.lean",
+      "receipt": "frontier-b/frontier-b-verification.json",
+      "checker": "frontier-b/check_frontier_b.py",
+      "record": "non-possessive-support"
     }
   ]
 }

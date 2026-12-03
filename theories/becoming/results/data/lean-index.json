@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2583,
-    "distinct_byte_contents": 2201,
+    "lean_paths": 2595,
+    "distinct_byte_contents": 2213,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1394
+      "working-source": 1406
     },
-    "working_named_theorem_lemma_occurrences": 44403,
-    "working_explicit_named_declaration_occurrences": 66199,
+    "working_named_theorem_lemma_occurrences": 44787,
+    "working_explicit_named_declaration_occurrences": 66796,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 172,
+      "becoming-periphery": 183,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 159,
+      "core": 160,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -17764,6 +17764,61 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+      "sha256": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+      "sha256": "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+      "sha256": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+      "sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean",
+      "sha256": "c98e48790bc63ae2cf0df02d3033f97a9bc8ce2b8f8002c7deb179d12a2a63a4",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "sha256": "0efd7ecfd61dcf694398fce9ab49f23d077a5d05f24eb07709e927df61bc9195",
       "role": "working-source",
@@ -19582,6 +19637,83 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean",
+      "sha256": "7e89d05ee9e54d1208a4f9f10354212ef2f01d6f50150ff370174ce9f0765873",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean",
+      "sha256": "d473f2d5f7f17cfab33fd168a08eaf959198dd7a4c48700b30c22bda9073b649",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean",
+      "sha256": "95d5654b17ab94f8371743348d5acf008a55a95fa19d39a7f9bdec84d60af468",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean",
+      "sha256": "9941446661db85bdfe7fbefe9c896e95d4375bd881cc209056a3d91c0c98b76f",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean",
+      "sha256": "a8c18ff4b215067ad1b66487da0479965e7e9dd07a3f6397263bcef308f31366",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/Synthesis.lean",
+      "sha256": "9aedb39a1ec301917115c345e4257b45e6cee4cfa066ea3b788bf0dcb216ed91",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/TrustWriteSeparation.lean",
+      "sha256": "0035eed3c54310363fc5e066bf9319666cc9ad98e86c86e120ab2073885e76fc",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -30552,6 +30684,521 @@
         "unsafe": []
       },
       "print_axioms_commands": 16
+    },
+    "0035eed3c54310363fc5e066bf9319666cc9ad98e86c86e120ab2073885e76fc": {
+      "byte_size": 97364,
+      "line_count": 1736,
+      "imports": [
+        "SymbolicFlow.Core",
+        "SymbolicFlow.Dynamics",
+        "OpenFrontier.NonMarkovRobustness",
+        "Becoming.Viability",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TrustObservables",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.TrustObservables",
+          "line": 115
+        },
+        {
+          "kind": "structure",
+          "name": "LoopConfig",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.LoopConfig",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_sub_mem_unit",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.abs_sub_mem_unit",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "projectObservables",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.projectObservables",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "LoopConfig.toObservables",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.LoopConfig.toObservables",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "LoopConfig.withLatent",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.LoopConfig.withLatent",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "inLoopDisagreement",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.inLoopDisagreement",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "projectObservables_non_oracle",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.projectObservables_non_oracle",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "canary_witness_triangle_bound",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.canary_witness_triangle_bound",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "trustObservables_concrete_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.trustObservables_concrete_witness",
+          "line": 241
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledRLHFParams",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.CoupledRLHFParams",
+          "line": 266
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledRLHFState",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.CoupledRLHFState",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "coupledStep",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledStep",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "coupledOrbit",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_mul_gap_pow_le",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.nat_succ_mul_gap_pow_le",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_succ_mul_pow_zero",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.tendsto_succ_mul_pow_zero",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_c",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_c",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_j_const_of_write_zero",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_j_const_of_write_zero",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_one_sub_p",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_one_sub_p",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_p_mem_unit",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_p_mem_unit",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_p_mono_step",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_p_mono_step",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_p_ge_init",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_p_ge_init",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_p_eq_one_of_init",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_p_eq_one_of_init",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_j_mem_unit",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_j_mem_unit",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_gap_const_shortcut",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_gap_const_shortcut",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_one_sub_j_bound",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_one_sub_j_bound",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_self_refit_erases_inloop_disagreement",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupled_self_refit_erases_inloop_disagreement",
+          "line": 508
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledOrbit_reserve_le_linear",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupledOrbit_reserve_le_linear",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_self_refit_collapses_reserve_while_inloop_quiet",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupled_self_refit_collapses_reserve_while_inloop_quiet",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "write_isolation_preserves_unbiased_canary_signal",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.write_isolation_preserves_unbiased_canary_signal",
+          "line": 667
+        },
+        {
+          "kind": "def",
+          "name": "isolationFactor",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.isolationFactor",
+          "line": 710
+        },
+        {
+          "kind": "theorem",
+          "name": "write_separation_triggers_trust_phase_flip",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.write_separation_triggers_trust_phase_flip",
+          "line": 724
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_rlhf_write_isolation_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.coupled_rlhf_write_isolation_witness",
+          "line": 753
+        },
+        {
+          "kind": "def",
+          "name": "productEProcess",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.productEProcess",
+          "line": 790
+        },
+        {
+          "kind": "theorem",
+          "name": "productEProcess_nil",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.productEProcess_nil",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "productEProcess_cons",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.productEProcess_cons",
+          "line": 798
+        },
+        {
+          "kind": "theorem",
+          "name": "productEProcess_nonneg",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.productEProcess_nonneg",
+          "line": 802
+        },
+        {
+          "kind": "theorem",
+          "name": "productEProcess_isDriftBiased",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.productEProcess_isDriftBiased",
+          "line": 810
+        },
+        {
+          "kind": "def",
+          "name": "histPrefix",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.histPrefix",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "histPrefix_length",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.histPrefix_length",
+          "line": 835
+        },
+        {
+          "kind": "def",
+          "name": "deflatedAlarmAt",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.deflatedAlarmAt",
+          "line": 842
+        },
+        {
+          "kind": "theorem",
+          "name": "deflatedAlarmAt_implies_crossed",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.deflatedAlarmAt_implies_crossed",
+          "line": 846
+        },
+        {
+          "kind": "structure",
+          "name": "TwoPhaseCliffSpec",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.TwoPhaseCliffSpec",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "TwoPhaseCliffSpec.atAlarm",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.TwoPhaseCliffSpec.atAlarm",
+          "line": 874
+        },
+        {
+          "kind": "abbrev",
+          "name": "TwoPhaseState",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.TwoPhaseState",
+          "line": 889
+        },
+        {
+          "kind": "def",
+          "name": "twoPhaseStep",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.twoPhaseStep",
+          "line": 896
+        },
+        {
+          "kind": "def",
+          "name": "cliffGuard",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.cliffGuard",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "twoPhaseOrbit_time",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.twoPhaseOrbit_time",
+          "line": 911
+        },
+        {
+          "kind": "theorem",
+          "name": "twoPhaseOrbit_before_switch_and_cliff",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.twoPhaseOrbit_before_switch_and_cliff",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "twoPhaseOrbit_early_recal_viable",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.twoPhaseOrbit_early_recal_viable",
+          "line": 940
+        },
+        {
+          "kind": "theorem",
+          "name": "early_recalibration_preserves_reserve",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.early_recalibration_preserves_reserve",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "uncalibrated_naive_ville_fails_under_drift",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.uncalibrated_naive_ville_fails_under_drift",
+          "line": 1007
+        },
+        {
+          "kind": "theorem",
+          "name": "write_isolated_deflated_ville_beats_audit_cliff",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.write_isolated_deflated_ville_beats_audit_cliff",
+          "line": 1037
+        },
+        {
+          "kind": "theorem",
+          "name": "beyond_drift_radius_erases_early_warning",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.beyond_drift_radius_erases_early_warning",
+          "line": 1083
+        },
+        {
+          "kind": "theorem",
+          "name": "late_recalibration_breaches_audit_cliff",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.late_recalibration_breaches_audit_cliff",
+          "line": 1110
+        },
+        {
+          "kind": "def",
+          "name": "canaryEFactor",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.canaryEFactor",
+          "line": 1135
+        },
+        {
+          "kind": "theorem",
+          "name": "canaryEFactor_hazard_stream_val",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.canaryEFactor_hazard_stream_val",
+          "line": 1138
+        },
+        {
+          "kind": "theorem",
+          "name": "canaryEFactor_benign_stream_val",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.canaryEFactor_benign_stream_val",
+          "line": 1156
+        },
+        {
+          "kind": "theorem",
+          "name": "two_phase_cliff_dichotomy_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.two_phase_cliff_dichotomy_witness",
+          "line": 1192
+        },
+        {
+          "kind": "structure",
+          "name": "ToolWorkload",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.ToolWorkload",
+          "line": 1307
+        },
+        {
+          "kind": "structure",
+          "name": "DefenseChannelParams",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.DefenseChannelParams",
+          "line": 1324
+        },
+        {
+          "kind": "def",
+          "name": "wSemRouted",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.wSemRouted",
+          "line": 1344
+        },
+        {
+          "kind": "def",
+          "name": "judgeCallsB5",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.judgeCallsB5",
+          "line": 1348
+        },
+        {
+          "kind": "def",
+          "name": "judgeCallsB2Daoli",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.judgeCallsB2Daoli",
+          "line": 1353
+        },
+        {
+          "kind": "def",
+          "name": "untrustedLeakB2Daoli",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.untrustedLeakB2Daoli",
+          "line": 1358
+        },
+        {
+          "kind": "def",
+          "name": "semanticLeakB2Daoli",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.semanticLeakB2Daoli",
+          "line": 1363
+        },
+        {
+          "kind": "def",
+          "name": "totalLeakB0",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.totalLeakB0",
+          "line": 1367
+        },
+        {
+          "kind": "def",
+          "name": "totalLeakB2",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.totalLeakB2",
+          "line": 1371
+        },
+        {
+          "kind": "def",
+          "name": "totalLeakDaoli",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.totalLeakDaoli",
+          "line": 1376
+        },
+        {
+          "kind": "def",
+          "name": "totalLeakB2Daoli",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.totalLeakB2Daoli",
+          "line": 1380
+        },
+        {
+          "kind": "theorem",
+          "name": "semanticLeakB2Daoli_bounds",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.semanticLeakB2Daoli_bounds",
+          "line": 1383
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_b2_daoli_reduces_judge_calls",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.compositional_b2_daoli_reduces_judge_calls",
+          "line": 1403
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_b2_daoli_dominates_b2_on_file_fiber_split",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.compositional_b2_daoli_dominates_b2_on_file_fiber_split",
+          "line": 1429
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_b2_daoli_beats_standalone_daoli_on_untrusted",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.compositional_b2_daoli_beats_standalone_daoli_on_untrusted",
+          "line": 1479
+        },
+        {
+          "kind": "theorem",
+          "name": "ad4_four_arm_concrete_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.ad4_four_arm_concrete_witness",
+          "line": 1541
+        },
+        {
+          "kind": "def",
+          "name": "TrueReservePremise",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.TrueReservePremise",
+          "line": 1603
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_write_monitoring_no_green_light",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.trust_write_monitoring_no_green_light",
+          "line": 1613
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_write_no_green_light_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.trust_write_no_green_light_witness",
+          "line": 1634
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_write_separation_respects_firewall2",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.trust_write_separation_respects_firewall2",
+          "line": 1679
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_write_firewall2_concrete_witness",
+          "qualified_name_hint": "FrontierB.TrustWriteSeparation.trust_write_firewall2_concrete_witness",
+          "line": 1695
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 24,
+        "structure": 7,
+        "theorem": 48
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "0084c3c23f15c55b0c3557d730e1e10f52c0e2a84ed2a96efc5577cf47e51af1": {
       "byte_size": 3998,
@@ -229912,6 +230559,411 @@
       },
       "print_axioms_commands": 0
     },
+    "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca": {
+      "byte_size": 74147,
+      "line_count": 1338,
+      "imports": [
+        "OperationalSpace.PureMarginalFactorization",
+        "UmegakiDPI.Core",
+        "UmegakiDPI.Corollaries",
+        "QuantumMultiBody.OperationalBridge",
+        "QuantumOperatorLayer.BellBlindness",
+        "OperationalSpace.DPIAsDissipation",
+        "OperationalSpace.Models.QuantumL3"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "vonNeumannEnt",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_spectral",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_spectral",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "densityState_eigs_sum_one",
+          "qualified_name_hint": "CausalFlowPhysics.densityState_eigs_sum_one",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "densityState_eigs_le_one",
+          "qualified_name_hint": "CausalFlowPhysics.densityState_eigs_le_one",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_nonneg",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_nonneg",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_pure",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_pure",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "maxMixedSpectralWitness",
+          "qualified_name_hint": "CausalFlowPhysics.maxMixedSpectralWitness",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_maxMixed",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_maxMixed",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "unitaryConjSpectralWitness",
+          "qualified_name_hint": "CausalFlowPhysics.unitaryConjSpectralWitness",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "unitaryKrausChannel_apply_eq",
+          "qualified_name_hint": "CausalFlowPhysics.unitaryKrausChannel_apply_eq",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_unitary_invariant",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_unitary_invariant",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_eq_neg_vonNeumannEnt_sub",
+          "qualified_name_hint": "CausalFlowPhysics.umegakiRelEnt_eq_neg_vonNeumannEnt_sub",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceRight",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceRight",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceRight_apply_eq_partialTraceB",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceRight_apply_eq_partialTraceB",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceRight_applyDensity",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceRight_applyDensity",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceLeft_apply_eq_partialTraceA",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceLeft_apply_eq_partialTraceA",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceLeft_applyDensity",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceLeft_applyDensity",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_kronecker",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceB_kronecker",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_kronecker",
+          "qualified_name_hint": "CausalFlowPhysics.partialTraceA_kronecker",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "kroneckerSpectralWitness",
+          "qualified_name_hint": "CausalFlowPhysics.kroneckerSpectralWitness",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_kronecker",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_kronecker",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "tensorPrepareChannel",
+          "qualified_name_hint": "CausalFlowPhysics.tensorPrepareChannel",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorPrepareChannel_apply",
+          "qualified_name_hint": "CausalFlowPhysics.tensorPrepareChannel_apply",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_eq_zero_iff_gram_mulVec_zero",
+          "qualified_name_hint": "CausalFlowPhysics.quadForm_eq_zero_iff_gram_mulVec_zero",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_prod_quadForm_partialTraceB",
+          "qualified_name_hint": "CausalFlowPhysics.sum_prod_quadForm_partialTraceB",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_prod_quadForm_partialTraceA",
+          "qualified_name_hint": "CausalFlowPhysics.sum_prod_quadForm_partialTraceA",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "bipartite_supportLe_kronecker",
+          "qualified_name_hint": "CausalFlowPhysics.bipartite_supportLe_kronecker",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "bipartite_supportLe_marginals",
+          "qualified_name_hint": "CausalFlowPhysics.bipartite_supportLe_marginals",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_mul_matLog_kronecker",
+          "qualified_name_hint": "CausalFlowPhysics.trace_mul_matLog_kronecker",
+          "line": 722
+        },
+        {
+          "kind": "def",
+          "name": "quantumMutualInfo",
+          "qualified_name_hint": "CausalFlowPhysics.quantumMutualInfo",
+          "line": 830
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumMutualInfo_eq_entropies",
+          "qualified_name_hint": "CausalFlowPhysics.quantumMutualInfo_eq_entropies",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumMutualInfo_nonneg",
+          "qualified_name_hint": "CausalFlowPhysics.quantumMutualInfo_nonneg",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "vonNeumannEnt_subadditive",
+          "qualified_name_hint": "CausalFlowPhysics.vonNeumannEnt_subadditive",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_kronecker_right",
+          "qualified_name_hint": "CausalFlowPhysics.umegakiRelEnt_kronecker_right",
+          "line": 865
+        },
+        {
+          "kind": "theorem",
+          "name": "bipartite_relEnt_product_ref_decomp",
+          "qualified_name_hint": "CausalFlowPhysics.bipartite_relEnt_product_ref_decomp",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "stinespringLocalChannel",
+          "qualified_name_hint": "CausalFlowPhysics.stinespringLocalChannel",
+          "line": 895
+        },
+        {
+          "kind": "theorem",
+          "name": "stinespringLocalChannel_apply",
+          "qualified_name_hint": "CausalFlowPhysics.stinespringLocalChannel_apply",
+          "line": 902
+        },
+        {
+          "kind": "theorem",
+          "name": "stinespringLocalChannel_applyDensity",
+          "qualified_name_hint": "CausalFlowPhysics.stinespringLocalChannel_applyDensity",
+          "line": 911
+        },
+        {
+          "kind": "theorem",
+          "name": "global_reversible_vs_local_arrow",
+          "qualified_name_hint": "CausalFlowPhysics.global_reversible_vs_local_arrow",
+          "line": 925
+        },
+        {
+          "kind": "def",
+          "name": "bathEntropyFlow",
+          "qualified_name_hint": "CausalFlowPhysics.bathEntropyFlow",
+          "line": 951
+        },
+        {
+          "kind": "def",
+          "name": "localEntropyProduction",
+          "qualified_name_hint": "CausalFlowPhysics.localEntropyProduction",
+          "line": 956
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_quantum_entropy_production",
+          "qualified_name_hint": "CausalFlowPhysics.exact_quantum_entropy_production",
+          "line": 967
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_quantum_entropy_production_eq_zero_iff",
+          "qualified_name_hint": "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff",
+          "line": 1011
+        },
+        {
+          "kind": "def",
+          "name": "gibbsPartition",
+          "qualified_name_hint": "CausalFlowPhysics.gibbsPartition",
+          "line": 1030
+        },
+        {
+          "kind": "theorem",
+          "name": "gibbsPartition_pos",
+          "qualified_name_hint": "CausalFlowPhysics.gibbsPartition_pos",
+          "line": 1034
+        },
+        {
+          "kind": "def",
+          "name": "gibbsState",
+          "qualified_name_hint": "CausalFlowPhysics.gibbsState",
+          "line": 1040
+        },
+        {
+          "kind": "theorem",
+          "name": "gibbsState_isPosDef",
+          "qualified_name_hint": "CausalFlowPhysics.gibbsState_isPosDef",
+          "line": 1055
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_matLog_gibbsState",
+          "qualified_name_hint": "CausalFlowPhysics.neg_matLog_gibbsState",
+          "line": 1061
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_landauer_thermal_bound",
+          "qualified_name_hint": "CausalFlowPhysics.quantum_landauer_thermal_bound",
+          "line": 1106
+        },
+        {
+          "kind": "theorem",
+          "name": "stinespring_induces_willems_viability",
+          "qualified_name_hint": "CausalFlowPhysics.stinespring_induces_willems_viability",
+          "line": 1150
+        },
+        {
+          "kind": "def",
+          "name": "bellDisentangleU",
+          "qualified_name_hint": "CausalFlowPhysics.bellDisentangleU",
+          "line": 1171
+        },
+        {
+          "kind": "theorem",
+          "name": "bellDisentangleU_isUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.bellDisentangleU_isUnitary",
+          "line": 1185
+        },
+        {
+          "kind": "def",
+          "name": "ket0",
+          "qualified_name_hint": "CausalFlowPhysics.ket0",
+          "line": 1194
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0_norm",
+          "qualified_name_hint": "CausalFlowPhysics.ket0_norm",
+          "line": 1196
+        },
+        {
+          "kind": "def",
+          "name": "ket0State",
+          "qualified_name_hint": "CausalFlowPhysics.ket0State",
+          "line": 1200
+        },
+        {
+          "kind": "def",
+          "name": "ket00State",
+          "qualified_name_hint": "CausalFlowPhysics.ket00State",
+          "line": 1204
+        },
+        {
+          "kind": "theorem",
+          "name": "bellDisentangleU_maps_bellPhiPlus_to_ket00",
+          "qualified_name_hint": "CausalFlowPhysics.bellDisentangleU_maps_bellPhiPlus_to_ket00",
+          "line": 1207
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_marginalS_eq_maxMixed",
+          "qualified_name_hint": "CausalFlowPhysics.bellPhiPlus_marginalS_eq_maxMixed",
+          "line": 1224
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_marginalE_eq_maxMixed",
+          "qualified_name_hint": "CausalFlowPhysics.bellPhiPlus_marginalE_eq_maxMixed",
+          "line": 1229
+        },
+        {
+          "kind": "theorem",
+          "name": "past_hypothesis_necessary_bell_countermodel",
+          "qualified_name_hint": "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel",
+          "line": 1240
+        },
+        {
+          "kind": "def",
+          "name": "swapU",
+          "qualified_name_hint": "CausalFlowPhysics.swapU",
+          "line": 1287
+        },
+        {
+          "kind": "theorem",
+          "name": "swapU_isUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.swapU_isUnitary",
+          "line": 1290
+        },
+        {
+          "kind": "theorem",
+          "name": "singular_bath_support_necessary_swap_countermodel",
+          "qualified_name_hint": "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel",
+          "line": 1298
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "theorem": 46
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "4f2a1d8f2bef7a617ee2d9b4fbe93c6a96a5061db967cfbd5f0bbe2d9125b39a": {
       "byte_size": 10466,
       "line_count": 237,
@@ -273047,6 +274099,193 @@
       "declaration_counts": {
         "def": 9,
         "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7": {
+      "byte_size": 29611,
+      "line_count": 539,
+      "imports": [
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "LayerJoins.Dephasing",
+        "OperationalSpace.CommutingBroadcast",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "Becoming.LeastLoss"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "pointerControlledUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.pointerControlledUnitary",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "pointerControlledUnitary_isUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.pointerControlledUnitary_isUnitary",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "decoherenceFactor",
+          "qualified_name_hint": "CausalFlowPhysics.decoherenceFactor",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "decoherenceFactor_diag",
+          "qualified_name_hint": "CausalFlowPhysics.decoherenceFactor_diag",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "pointer_decoherence_entry_law",
+          "qualified_name_hint": "CausalFlowPhysics.pointer_decoherence_entry_law",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "pointer_decoherence_diag_preserved",
+          "qualified_name_hint": "CausalFlowPhysics.pointer_decoherence_diag_preserved",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "OrthogonalEnvRecords",
+          "qualified_name_hint": "CausalFlowPhysics.OrthogonalEnvRecords",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_records_eq_pinch_apply",
+          "qualified_name_hint": "CausalFlowPhysics.orthogonal_records_eq_pinch_apply",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_records_eq_pinch",
+          "qualified_name_hint": "CausalFlowPhysics.orthogonal_records_eq_pinch",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_records_traceDist_eq_tvDist",
+          "qualified_name_hint": "CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_records_effects_joint_compatible",
+          "qualified_name_hint": "CausalFlowPhysics.orthogonal_records_effects_joint_compatible",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_records_states_broadcastable",
+          "qualified_name_hint": "CausalFlowPhysics.orthogonal_records_states_broadcastable",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "czFamily",
+          "qualified_name_hint": "CausalFlowPhysics.czFamily",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "czFamily_isUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.czFamily_isUnitary",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "czUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.czUnitary",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "czUnitary_isUnitary",
+          "qualified_name_hint": "CausalFlowPhysics.czUnitary_isUnitary",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "czFamily_decoherenceFactor_diag",
+          "qualified_name_hint": "CausalFlowPhysics.czFamily_decoherenceFactor_diag",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "maxMixed_fin2_eq_biasedHalf",
+          "qualified_name_hint": "CausalFlowPhysics.maxMixed_fin2_eq_biasedHalf",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "czFamily_orthogonal_on_maxMixed",
+          "qualified_name_hint": "CausalFlowPhysics.czFamily_orthogonal_on_maxMixed",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "ketPlus",
+          "qualified_name_hint": "CausalFlowPhysics.ketPlus",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "ketPlus_norm",
+          "qualified_name_hint": "CausalFlowPhysics.ketPlus_norm",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "ketPlusState",
+          "qualified_name_hint": "CausalFlowPhysics.ketPlusState",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "ketPlusState_mat_entry",
+          "qualified_name_hint": "CausalFlowPhysics.ketPlusState_mat_entry",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_einselection_entropy_and_classicality",
+          "qualified_name_hint": "CausalFlowPhysics.cz_einselection_entropy_and_classicality",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_partial_decoherence_wall",
+          "qualified_name_hint": "CausalFlowPhysics.cz_partial_decoherence_wall",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "lossless_global_compression_expands_environment",
+          "qualified_name_hint": "CausalFlowPhysics.lossless_global_compression_expands_environment",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "subalgebra_commutant_blindness_and_healing",
+          "qualified_name_hint": "CausalFlowPhysics.subalgebra_commutant_blindness_and_healing",
+          "line": 514
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 20
       },
       "textual_markers": {
         "sorry": [],
@@ -360429,6 +361668,28 @@
       },
       "print_axioms_commands": 0
     },
+    "7e89d05ee9e54d1208a4f9f10354212ef2f01d6f50150ff370174ce9f0765873": {
+      "byte_size": 229,
+      "line_count": 6,
+      "imports": [
+        "FrontierB.RevealedPreferenceCore",
+        "FrontierB.MarkovBasinStability",
+        "FrontierB.PostQuantumUniversality",
+        "FrontierB.ContinuousOntologyDiscovery",
+        "FrontierB.TrustWriteSeparation",
+        "FrontierB.Synthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7ee5f60b362c85a1e92a6508ce948277b1ca48803f1e53db4166aabbb6a093e9": {
       "byte_size": 6129,
       "line_count": 180,
@@ -378778,6 +380039,137 @@
         "def": 20,
         "inductive": 1,
         "theorem": 103
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5": {
+      "byte_size": 6454,
+      "line_count": 125,
+      "imports": [
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalFlowPhysics.CurieWeissSSB",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Continuity",
+        "Becoming.Presence",
+        "Becoming.Continuation"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "ObsTrace",
+          "qualified_name_hint": "CausalFlowPhysics.ObsTrace",
+          "line": 14
+        },
+        {
+          "kind": "def",
+          "name": "prefixOf",
+          "qualified_name_hint": "CausalFlowPhysics.prefixOf",
+          "line": 16
+        },
+        {
+          "kind": "def",
+          "name": "switchAfter",
+          "qualified_name_hint": "CausalFlowPhysics.switchAfter",
+          "line": 19
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixOf_switchAfter",
+          "qualified_name_hint": "CausalFlowPhysics.prefixOf_switchAfter",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysProductIsolated",
+          "qualified_name_hint": "CausalFlowPhysics.AlwaysProductIsolated",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "bellReleaseTrace",
+          "qualified_name_hint": "CausalFlowPhysics.bellReleaseTrace",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTrace_isolated",
+          "qualified_name_hint": "CausalFlowPhysics.mixedTrace_isolated",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "bellReleaseTrace_agrees",
+          "qualified_name_hint": "CausalFlowPhysics.bellReleaseTrace_agrees",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "bellReleaseTrace_not_isolated",
+          "qualified_name_hint": "CausalFlowPhysics.bellReleaseTrace_not_isolated",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "local_observation_prefix_cannot_certify_global_isolation",
+          "qualified_name_hint": "CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "local_sound_monitor_passes_bell_release",
+          "qualified_name_hint": "CausalFlowPhysics.local_sound_monitor_passes_bell_release",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_magnetization_prefix_cannot_certify_permanent_lock",
+          "qualified_name_hint": "CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "CausalFlowPhysicsSystem",
+          "qualified_name_hint": "CausalFlowPhysics.CausalFlowPhysicsSystem",
+          "line": 84
+        },
+        {
+          "kind": "structure",
+          "name": "PhysicsLaw",
+          "qualified_name_hint": "CausalFlowPhysics.PhysicsLaw",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "causalFlowPhysicsWitness",
+          "qualified_name_hint": "CausalFlowPhysics.causalFlowPhysicsWitness",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_flow_physics_firewall_not_entails",
+          "qualified_name_hint": "CausalFlowPhysics.causal_flow_physics_firewall_not_entails",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_flow_physics_cannot_entail_target",
+          "qualified_name_hint": "CausalFlowPhysics.causal_flow_physics_cannot_entail_target",
+          "line": 120
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 5,
+        "structure": 2,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -411724,6 +413116,346 @@
       },
       "print_axioms_commands": 0
     },
+    "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df": {
+      "byte_size": 23921,
+      "line_count": 416,
+      "imports": [
+        "Becoming.Commuting",
+        "Becoming.Viability",
+        "OperationalSpace.Base",
+        "OperationalSpace.RealScale",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cwMag",
+          "qualified_name_hint": "CausalFlowPhysics.cwMag",
+          "line": 18
+        },
+        {
+          "kind": "def",
+          "name": "cwWeight",
+          "qualified_name_hint": "CausalFlowPhysics.cwWeight",
+          "line": 20
+        },
+        {
+          "kind": "def",
+          "name": "cwPartition",
+          "qualified_name_hint": "CausalFlowPhysics.cwPartition",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "cwProb",
+          "qualified_name_hint": "CausalFlowPhysics.cwProb",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "cwExpectedMag",
+          "qualified_name_hint": "CausalFlowPhysics.cwExpectedMag",
+          "line": 27
+        },
+        {
+          "kind": "theorem",
+          "name": "cwPartition_pos",
+          "qualified_name_hint": "CausalFlowPhysics.cwPartition_pos",
+          "line": 29
+        },
+        {
+          "kind": "theorem",
+          "name": "cwProb_nonneg",
+          "qualified_name_hint": "CausalFlowPhysics.cwProb_nonneg",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "cwProb_sum_one",
+          "qualified_name_hint": "CausalFlowPhysics.cwProb_sum_one",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "cwWeight_zero_field_symm",
+          "qualified_name_hint": "CausalFlowPhysics.cwWeight_zero_field_symm",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "cwProb_zero_field_symm",
+          "qualified_name_hint": "CausalFlowPhysics.cwProb_zero_field_symm",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "cwExpectedMag_zero_field_eq_zero",
+          "qualified_name_hint": "CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "cwExpectedMag_tendsto_zero_field",
+          "qualified_name_hint": "CausalFlowPhysics.cwExpectedMag_tendsto_zero_field",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "cwMeanFieldStep",
+          "qualified_name_hint": "CausalFlowPhysics.cwMeanFieldStep",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMeanFieldStep_commutes_neg",
+          "qualified_name_hint": "CausalFlowPhysics.cwMeanFieldStep_commutes_neg",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMeanFieldStep_keeps_zero",
+          "qualified_name_hint": "CausalFlowPhysics.cwMeanFieldStep_keeps_zero",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "cwTanh_deriv",
+          "qualified_name_hint": "CausalFlowPhysics.cwTanh_deriv",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMeanFieldStep_bound",
+          "qualified_name_hint": "CausalFlowPhysics.cwMeanFieldStep_bound",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "cwParamagneticTube",
+          "qualified_name_hint": "CausalFlowPhysics.cwParamagneticTube",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "cwParamagnetic_certifies_kernel",
+          "qualified_name_hint": "CausalFlowPhysics.cwParamagnetic_certifies_kernel",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "cwParamagnetic_geometric_decay",
+          "qualified_name_hint": "CausalFlowPhysics.cwParamagnetic_geometric_decay",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "cwParamagnetic_tendsto_zero",
+          "qualified_name_hint": "CausalFlowPhysics.cwParamagnetic_tendsto_zero",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "cwPositiveSlope",
+          "qualified_name_hint": "CausalFlowPhysics.cwPositiveSlope",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "cwFerromagnetic_zero_unstable",
+          "qualified_name_hint": "CausalFlowPhysics.cwFerromagnetic_zero_unstable",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "cwFerromagnetic_broken_fixed_points",
+          "qualified_name_hint": "CausalFlowPhysics.cwFerromagnetic_broken_fixed_points",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "binEnt",
+          "qualified_name_hint": "CausalFlowPhysics.binEnt",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_eq",
+          "qualified_name_hint": "CausalFlowPhysics.binEnt_eq",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "cwBinTerm",
+          "qualified_name_hint": "CausalFlowPhysics.cwBinTerm",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "cwBinTerm_sum",
+          "qualified_name_hint": "CausalFlowPhysics.cwBinTerm_sum",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "cwBinTerm_mode",
+          "qualified_name_hint": "CausalFlowPhysics.cwBinTerm_mode",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "cwChoose_sandwich",
+          "qualified_name_hint": "CausalFlowPhysics.cwChoose_sandwich",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "choose_le_exp_binEnt",
+          "qualified_name_hint": "CausalFlowPhysics.choose_le_exp_binEnt",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_binEnt_div_le_choose",
+          "qualified_name_hint": "CausalFlowPhysics.exp_binEnt_div_le_choose",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "cwRate",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_continuous",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_continuous",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_zero",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_zero",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_even",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_even",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "cwRateSlope",
+          "qualified_name_hint": "CausalFlowPhysics.cwRateSlope",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_deriv",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_deriv",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_curvature_zero",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_curvature_zero",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "cwRate_positive_gap",
+          "qualified_name_hint": "CausalFlowPhysics.cwRate_positive_gap",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "cwTilt",
+          "qualified_name_hint": "CausalFlowPhysics.cwTilt",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "cwWeight_sandwich",
+          "qualified_name_hint": "CausalFlowPhysics.cwWeight_sandwich",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMag_mem",
+          "qualified_name_hint": "CausalFlowPhysics.cwMag_mem",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "cwLatticeIndex",
+          "qualified_name_hint": "CausalFlowPhysics.cwLatticeIndex",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "cwLatticeIndex_le",
+          "qualified_name_hint": "CausalFlowPhysics.cwLatticeIndex_le",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "cwLattice_tendsto",
+          "qualified_name_hint": "CausalFlowPhysics.cwLattice_tendsto",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "cwMass",
+          "qualified_name_hint": "CausalFlowPhysics.cwMass",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMass_bound",
+          "qualified_name_hint": "CausalFlowPhysics.cwMass_bound",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "cwMass_tendsto",
+          "qualified_name_hint": "CausalFlowPhysics.cwMass_tendsto",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "cw_equator_exponential_suppression",
+          "qualified_name_hint": "CausalFlowPhysics.cw_equator_exponential_suppression",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "cwExpectedMag_lower",
+          "qualified_name_hint": "CausalFlowPhysics.cwExpectedMag_lower",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "cw_noncommuting_thermodynamic_limits",
+          "qualified_name_hint": "CausalFlowPhysics.cw_noncommuting_thermodynamic_limits",
+          "line": 388
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f": {
       "byte_size": 27788,
       "line_count": 558,
@@ -417967,6 +419699,439 @@
         "inductive": 2,
         "structure": 1,
         "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "95d5654b17ab94f8371743348d5acf008a55a95fa19d39a7f9bdec84d60af468": {
+      "byte_size": 82087,
+      "line_count": 1436,
+      "imports": [
+        "OpenFrontier.BasinSelectionFirewall",
+        "OperationalSpace.DonskerVaradhan",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Clearing"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "kmrDriftUp",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDriftUp",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "kmrBirth",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrBirth",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "kmrDeath",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDeath",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "kmrTrans",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrTrans",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrBirth_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrBirth_pos",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrDeath_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDeath_pos",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrBirth_add_death_interior",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrBirth_add_death_interior",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrTrans_nonneg",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrTrans_nonneg",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_sum_eq_add_two",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.fin_sum_eq_add_two",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrTrans_sum_one",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrTrans_sum_one",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "kmrWeightNat",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "kmrWeight",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeight",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeightNat_zero",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat_zero",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeightNat_succ",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat_succ",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeightNat_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat_pos",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeight_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeight_pos",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeight_detailed_balance",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeight_detailed_balance",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "kmrNormalizer",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrNormalizer",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrNormalizer_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrNormalizer_pos",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "kmrStationary",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_pos",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_pos",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_sum_one",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_sum_one",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_detailed_balance",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_detailed_balance",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_is_stationary",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_is_stationary",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_flux_balance",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_flux_balance",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_eq_mul_weight",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_eq_mul_weight",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_unique",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_unique",
+          "line": 448
+        },
+        {
+          "kind": "def",
+          "name": "kmrThresholdIdx",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrThresholdIdx",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "kmrResistToCoop",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrResistToCoop",
+          "line": 487
+        },
+        {
+          "kind": "def",
+          "name": "kmrResistToDefect",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrResistToDefect",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrResistToCoop_eq_minMut",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrResistToCoop_eq_minMut",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrThresholdIdx_lt",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrThresholdIdx_lt",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrDriftUp_iff_gt_thresholdIdx",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDriftUp_iff_gt_thresholdIdx",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrRatio_lt_threshold",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrRatio_lt_threshold",
+          "line": 527
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrRatio_eq_threshold",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrRatio_eq_threshold",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrRatio_gt_threshold",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrRatio_gt_threshold",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeightNat_eq_pow_of_le",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat_eq_pow_of_le",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeightNat_mul_pow_of_gt",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeightNat_mul_pow_of_gt",
+          "line": 589
+        },
+        {
+          "kind": "def",
+          "name": "kmrCoopExcessExp",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrCoopExcessExp",
+          "line": 618
+        },
+        {
+          "kind": "def",
+          "name": "kmrDefectExcessExp",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDefectExcessExp",
+          "line": 627
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrCoopExcessExp_last",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrCoopExcessExp_last",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrCoopExcessExp_pos_of_ne_last",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrCoopExcessExp_pos_of_ne_last",
+          "line": 641
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrDefectExcessExp_zero",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDefectExcessExp_zero",
+          "line": 652
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrDefectExcessExp_pos_of_ne_zero",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrDefectExcessExp_pos_of_ne_zero",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeight_div_last_eq_pow",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeight_div_last_eq_pow",
+          "line": 666
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_eq_coop_ratio",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_eq_coop_ratio",
+          "line": 713
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrWeight_eq_defect_pow",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrWeight_eq_defect_pow",
+          "line": 729
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrStationary_eq_defect_ratio",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmrStationary_eq_defect_ratio",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_kmrOdds_zero",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.tendsto_kmrOdds_zero",
+          "line": 764
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_kmrOdds_pow_zero",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.tendsto_kmrOdds_pow_zero",
+          "line": 772
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingThreshold_lt_half_of_resistToCoop_lt",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.tippingThreshold_lt_half_of_resistToCoop_lt",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "kmr_markov_coop_stochastically_stable",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable",
+          "line": 797
+        },
+        {
+          "kind": "theorem",
+          "name": "kmr_markov_defect_stochastically_stable",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable",
+          "line": 865
+        },
+        {
+          "kind": "theorem",
+          "name": "kmr_markov_coop_stochastically_stable_eventually",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable_eventually",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "kmr_markov_defect_stochastically_stable_eventually",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable_eventually",
+          "line": 956
+        },
+        {
+          "kind": "theorem",
+          "name": "interface_knobs_flip_markov_stationary_limit",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.interface_knobs_flip_markov_stationary_limit",
+          "line": 995
+        },
+        {
+          "kind": "def",
+          "name": "MarkovSteersToCoop",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.MarkovSteersToCoop",
+          "line": 1062
+        },
+        {
+          "kind": "theorem",
+          "name": "markov_basin_flip_preserves_firewall2",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2",
+          "line": 1081
+        },
+        {
+          "kind": "def",
+          "name": "expectedRefluxBurden",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.expectedRefluxBurden",
+          "line": 1114
+        },
+        {
+          "kind": "def",
+          "name": "worstCaseRefluxBurden",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.worstCaseRefluxBurden",
+          "line": 1118
+        },
+        {
+          "kind": "theorem",
+          "name": "precautionary_exceeds_threshold_of_tail_scenario",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.precautionary_exceeds_threshold_of_tail_scenario",
+          "line": 1125
+        },
+        {
+          "kind": "def",
+          "name": "unrefutedScenarios",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.unrefutedScenarios",
+          "line": 1154
+        },
+        {
+          "kind": "theorem",
+          "name": "precautionary_minimax_widens_to_candidate_reflux",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.precautionary_minimax_widens_to_candidate_reflux",
+          "line": 1180
+        },
+        {
+          "kind": "def",
+          "name": "concretePrecautionaryTrace",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.concretePrecautionaryTrace",
+          "line": 1243
+        },
+        {
+          "kind": "theorem",
+          "name": "precautionary_widening_concrete_witness",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.precautionary_widening_concrete_witness",
+          "line": 1260
+        },
+        {
+          "kind": "theorem",
+          "name": "precautionary_invariance_on_uncoupled_dependent",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.precautionary_invariance_on_uncoupled_dependent",
+          "line": 1333
+        },
+        {
+          "kind": "def",
+          "name": "PrecautionaryMinimaxInvariant",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.PrecautionaryMinimaxInvariant",
+          "line": 1351
+        },
+        {
+          "kind": "theorem",
+          "name": "precautionary_prudence_stops_at_firewall2",
+          "qualified_name_hint": "FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2",
+          "line": 1378
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "theorem": 49
       },
       "textual_markers": {
         "sorry": [],
@@ -429223,6 +431388,747 @@
       },
       "print_axioms_commands": 0
     },
+    "9941446661db85bdfe7fbefe9c896e95d4375bd881cc209056a3d91c0c98b76f": {
+      "byte_size": 137508,
+      "line_count": 2553,
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.Analysis.Normed.Lp.lpSpace",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.ClassicalL2",
+        "OperationalSpace.Models.QuantumL3",
+        "OpenFrontier.InfiniteDimAndRecovery",
+        "PassThrough.OperationalDichotomy",
+        "UmegakiDPI.Core",
+        "UmegakiDPI.Corollaries"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cqSeqSubmodule",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSeqSubmodule",
+          "line": 120
+        },
+        {
+          "kind": "abbrev",
+          "name": "CQSeq",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.CQSeq",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "cqSeq_ext",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSeq_ext",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "cqSeq_summable_baseNorm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSeq_summable_baseNorm",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "cqSeq_summable_unit_abs",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSeq_summable_unit_abs",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "cqSeq_summable_unit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSeq_summable_unit",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "hermSpectral",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermSpectral",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "hermPosPart",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermPosPart",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "hermNegPart",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermNegPart",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "hermPosPart_psd",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermPosPart_psd",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "hermNegPart_psd",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermNegPart_psd",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "herm_eq_pos_sub_neg",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.herm_eq_pos_sub_neg",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "hermPosPart_unit_add_negPart_unit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermPosPart_unit_add_negPart_unit",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "hermPosPart_baseNorm_le",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermPosPart_baseNorm_le",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "hermNegPart_baseNorm_le",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.hermNegPart_baseNorm_le",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "cqPosPart",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqPosPart",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "cqNegPart",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqNegPart",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "cqInfUnit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInfUnit",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInfUnit_apply",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInfUnit_apply",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "cqInfBaseNormSpace",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInfBaseNormSpace",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_baseNorm_eq_tsum",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_baseNorm_eq_tsum",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_isSeparated",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_isSeparated",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "cqSingle",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSingle",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "cqSingle_apply",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqSingle_apply",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "cqBasisVec",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBasisVec",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBasisVec_linearIndependent",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBasisVec_linearIndependent",
+          "line": 331
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_infinite_dim",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_infinite_dim",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "cqGeometricState",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqGeometricState",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "cqGeometricState_infinite_support",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqGeometricState_infinite_support",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "cqBlockEffect",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBlockEffect",
+          "line": 402
+        },
+        {
+          "kind": "def",
+          "name": "cqBlockEmbedChannel",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBlockEmbedChannel",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBlockEffect_pullback_embed",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBlockEffect_pullback_embed",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_noncommutative_pauli_incompatible",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_noncommutative_pauli_incompatible",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "cqBlockwiseChannel",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqBlockwiseChannel",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "pauliYMat",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.pauliYMat",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliYMat_isHermitian",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.pauliYMat_isHermitian",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliYMat_sq",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.pauliYMat_sq",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_norm_le_abs_re_add_abs_im",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.complex_norm_le_abs_re_add_abs_im",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "herm_entry_norm_le_baseNorm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.herm_entry_norm_le_baseNorm",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkov_entry_summable",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkov_entry_summable",
+          "line": 565
+        },
+        {
+          "kind": "def",
+          "name": "cqMarkovMat",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovMat",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovMat_isHermitian",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovMat_isHermitian",
+          "line": 580
+        },
+        {
+          "kind": "def",
+          "name": "cqMarkovHerm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovHerm_add",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm_add",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovHerm_smul",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm_smul",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovHerm_sub",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm_sub",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovMat_psd",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovMat_psd",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovHerm_unit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm_unit",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "cqTraceSeq",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqTraceSeq",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "cqMarkovHerm_mem_cqSeq",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovHerm_mem_cqSeq",
+          "line": 702
+        },
+        {
+          "kind": "def",
+          "name": "cqMarkovMixChannel",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqMarkovMixChannel",
+          "line": 730
+        },
+        {
+          "kind": "def",
+          "name": "cqHybridChannel",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqHybridChannel",
+          "line": 749
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_cptp_channel_dpi",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_cptp_channel_dpi",
+          "line": 758
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_residual_stack_passthrough",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_residual_stack_passthrough",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_residual_stack_witness",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_residual_stack_witness",
+          "line": 796
+        },
+        {
+          "kind": "def",
+          "name": "drain1To2Kernel",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.drain1To2Kernel",
+          "line": 902
+        },
+        {
+          "kind": "theorem",
+          "name": "cqInf_commutant_drain_blindness",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.cqInf_commutant_drain_blindness",
+          "line": 920
+        },
+        {
+          "kind": "abbrev",
+          "name": "GbitVec",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.GbitVec",
+          "line": 1070
+        },
+        {
+          "kind": "def",
+          "name": "gbitUnit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitUnit",
+          "line": 1073
+        },
+        {
+          "kind": "def",
+          "name": "gbitBaseNormSpace",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBaseNormSpace",
+          "line": 1079
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_baseNorm_eq_sup",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_baseNorm_eq_sup",
+          "line": 1115
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_isSeparated",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_isSeparated",
+          "line": 1195
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_baseNorm_dpi",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_baseNorm_dpi",
+          "line": 1205
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_helstrom_bound",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_helstrom_bound",
+          "line": 1211
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_metaethical_firewall",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_metaethical_firewall",
+          "line": 1217
+        },
+        {
+          "kind": "def",
+          "name": "gbitEffX",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitEffX",
+          "line": 1241
+        },
+        {
+          "kind": "def",
+          "name": "gbitEffY",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitEffY",
+          "line": 1254
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitEffX_signedForm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitEffX_signedForm",
+          "line": 1266
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitEffY_signedForm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitEffY_signedForm",
+          "line": 1271
+        },
+        {
+          "kind": "def",
+          "name": "signOf",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.signOf",
+          "line": 1277
+        },
+        {
+          "kind": "theorem",
+          "name": "signOf_abs",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.signOf_abs",
+          "line": 1280
+        },
+        {
+          "kind": "theorem",
+          "name": "signOf_sq",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.signOf_sq",
+          "line": 1283
+        },
+        {
+          "kind": "def",
+          "name": "gbitVertex",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitVertex",
+          "line": 1287
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_xy_incompatible",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_xy_incompatible",
+          "line": 1295
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_effect_l1_le_t",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_effect_l1_le_t",
+          "line": 1341
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_effect_coord_abs_le_t",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_effect_coord_abs_le_t",
+          "line": 1371
+        },
+        {
+          "kind": "abbrev",
+          "name": "GbitBip",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.GbitBip",
+          "line": 1387
+        },
+        {
+          "kind": "def",
+          "name": "gbitProdForm",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitProdForm",
+          "line": 1390
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_apply",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitProdForm_apply",
+          "line": 1398
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_linear_expand",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_linear_expand",
+          "line": 1402
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipUnit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBipUnit",
+          "line": 1413
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_unit",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitProdForm_unit",
+          "line": 1418
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipPos",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBipPos",
+          "line": 1424
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipBaseNormSpace",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBipBaseNormSpace",
+          "line": 1429
+        },
+        {
+          "kind": "def",
+          "name": "gbitMargLeft",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitMargLeft",
+          "line": 1488
+        },
+        {
+          "kind": "def",
+          "name": "gbitMargRight",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitMargRight",
+          "line": 1505
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_outer",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitProdForm_outer",
+          "line": 1521
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipartiteComposite",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBipartiteComposite",
+          "line": 1530
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_isSeparated",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitBip_isSeparated",
+          "line": 1568
+        },
+        {
+          "kind": "def",
+          "name": "prBoxMat",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.prBoxMat",
+          "line": 1617
+        },
+        {
+          "kind": "def",
+          "name": "prBoxState",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.prBoxState",
+          "line": 1624
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_chsh_eq_four",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.prBox_chsh_eq_four",
+          "line": 1660
+        },
+        {
+          "kind": "theorem",
+          "name": "effect_signedForm_one_sub_sq_psd",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.effect_signedForm_one_sub_sq_psd",
+          "line": 1674
+        },
+        {
+          "kind": "theorem",
+          "name": "chshOp_tsirelson_upper",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.chshOp_tsirelson_upper",
+          "line": 1750
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_tsirelson_bound",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.quantum_tsirelson_bound",
+          "line": 1870
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_strictly_post_quantum",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.prBox_strictly_post_quantum",
+          "line": 1917
+        },
+        {
+          "kind": "def",
+          "name": "IsExtremeState",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.IsExtremeState",
+          "line": 1964
+        },
+        {
+          "kind": "theorem",
+          "name": "no_broadcast_of_non_simplicial_family",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.no_broadcast_of_non_simplicial_family",
+          "line": 1974
+        },
+        {
+          "kind": "theorem",
+          "name": "no_universal_broadcast_of_non_simplicial",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.no_universal_broadcast_of_non_simplicial",
+          "line": 2007
+        },
+        {
+          "kind": "def",
+          "name": "gbitAxisEffect",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitAxisEffect",
+          "line": 2025
+        },
+        {
+          "kind": "theorem",
+          "name": "signOf_not",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.signOf_not",
+          "line": 2029
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitAxisEffect_coord",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitAxisEffect_coord",
+          "line": 2032
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_axisEffect",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbitProdForm_axisEffect",
+          "line": 2041
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_bip_entry_eq_prod_of_extreme_marginals",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_bip_entry_eq_prod_of_extreme_marginals",
+          "line": 2050
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_extreme_unique_product_marginal",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_extreme_unique_product_marginal",
+          "line": 2075
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_no_universal_broadcast",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.gbit_no_universal_broadcast",
+          "line": 2127
+        },
+        {
+          "kind": "theorem",
+          "name": "three_regime_broadcast_separation",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.three_regime_broadcast_separation",
+          "line": 2150
+        },
+        {
+          "kind": "structure",
+          "name": "ContractiveDivergenceSystem",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.ContractiveDivergenceSystem",
+          "line": 2187
+        },
+        {
+          "kind": "theorem",
+          "name": "contractiveDivergence_drop_bounds",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.contractiveDivergence_drop_bounds",
+          "line": 2203
+        },
+        {
+          "kind": "theorem",
+          "name": "contractiveDivergence_baseDist_le_sqrt",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.contractiveDivergence_baseDist_le_sqrt",
+          "line": 2215
+        },
+        {
+          "kind": "theorem",
+          "name": "jrsww_of_classical_kl_recovery",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.jrsww_of_classical_kl_recovery",
+          "line": 2230
+        },
+        {
+          "kind": "theorem",
+          "name": "contractiveDivergence_epsilon_passthrough_stability",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.contractiveDivergence_epsilon_passthrough_stability",
+          "line": 2249
+        },
+        {
+          "kind": "theorem",
+          "name": "contractiveDivergence_exact_recovery_isometry",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.contractiveDivergence_exact_recovery_isometry",
+          "line": 2292
+        },
+        {
+          "kind": "theorem",
+          "name": "contractiveDivergence_firewall",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.contractiveDivergence_firewall",
+          "line": 2332
+        },
+        {
+          "kind": "def",
+          "name": "umegakiContractiveDivergenceSystem",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.umegakiContractiveDivergenceSystem",
+          "line": 2361
+        },
+        {
+          "kind": "def",
+          "name": "completeDepolarizingQubitFin4",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.completeDepolarizingQubitFin4",
+          "line": 2390
+        },
+        {
+          "kind": "theorem",
+          "name": "completeDepolarizingQubitFin4_applyDensity",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.completeDepolarizingQubitFin4_applyDensity",
+          "line": 2399
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiContractiveDivergence_qubit_witness",
+          "qualified_name_hint": "FrontierB.PostQuantumUniversality.umegakiContractiveDivergence_qubit_witness",
+          "line": 2413
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 40,
+        "structure": 1,
+        "theorem": 74
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "995c0419b33fbf490e3188ef168d0c1acd5e7812400c2fd6855658ccb8fb617a": {
       "byte_size": 906,
       "line_count": 23,
@@ -432729,6 +435635,54 @@
         "def": 4,
         "structure": 1,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9aedb39a1ec301917115c345e4257b45e6cee4cfa066ea3b788bf0dcb216ed91": {
+      "byte_size": 36783,
+      "line_count": 561,
+      "imports": [
+        "FrontierB.RevealedPreferenceCore",
+        "FrontierB.MarkovBasinStability",
+        "FrontierB.PostQuantumUniversality",
+        "FrontierB.ContinuousOntologyDiscovery",
+        "FrontierB.TrustWriteSeparation"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "fb1_open_item12_synthesis",
+          "qualified_name_hint": "FrontierB.Synthesis.fb1_open_item12_synthesis",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "fb2_cross_substrate_synthesis",
+          "qualified_name_hint": "FrontierB.Synthesis.fb2_cross_substrate_synthesis",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "fb3_fb4_neural_oversight_synthesis",
+          "qualified_name_hint": "FrontierB.Synthesis.fb3_fb4_neural_oversight_synthesis",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "frontier_b_unified_synthesis",
+          "qualified_name_hint": "FrontierB.Synthesis.frontier_b_unified_synthesis",
+          "line": 474
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 4
       },
       "textual_markers": {
         "sorry": [],
@@ -464576,6 +467530,476 @@
         "unsafe": []
       },
       "print_axioms_commands": 13
+    },
+    "a8c18ff4b215067ad1b66487da0479965e7e9dd07a3f6397263bcef308f31366": {
+      "byte_size": 71812,
+      "line_count": 1324,
+      "imports": [
+        "Becoming.Weightings",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Clearing",
+        "OpenFrontier.ConcernMorphogenesis"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ChoicePolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ChoicePolicy",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "MenuValid",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.MenuValid",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "BinaryOrderInvariant",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.BinaryOrderInvariant",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "ContractConsistent",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ContractConsistent",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "RevealedPref",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.RevealedPref",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "revealedPref_irrefl",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.revealedPref_irrefl",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "revealedPref_asymm",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.revealedPref_asymm",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "scorePolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "scorePolicy_menuValid",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy_menuValid",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "scorePolicy_binaryOrderInvariant",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy_binaryOrderInvariant",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "scorePolicy_contractConsistent",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy_contractConsistent",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "scorePolicy_revealedPref_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy_revealedPref_iff",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "scorePolicy_strictOrder",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.scorePolicy_strictOrder",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "netScorePolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.netScorePolicy",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "netScorePolicy_menuValid",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.netScorePolicy_menuValid",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "netScorePolicy_contractConsistent",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.netScorePolicy_contractConsistent",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "netScorePolicy_revealedPref_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.netScorePolicy_revealedPref_iff",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_right",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.nat_lt_of_add_lt_right",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_four_sum_swap",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.nat_four_sum_swap",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "netScorePolicy_strictOrder",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.netScorePolicy_strictOrder",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "admitOne",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.admitOne",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "ScoreDependsOn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ScoreDependsOn",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "ScoreNonDecreasingOn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ScoreNonDecreasingOn",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "ScoreRefluxSensitiveOn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ScoreRefluxSensitiveOn",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "patchOn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.patchOn",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "admitOne_eq_of_true",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.admitOne_eq_of_true",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "patchOn_preserves_true",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.patchOn_preserves_true",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "patchOn_true_of_mem",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.patchOn_true_of_mem",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "patchOn_false_of_both_false",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.patchOn_false_of_both_false",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "patchOn_agrees_on",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.patchOn_agrees_on",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_of_patchOn_flipped",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.mem_of_patchOn_flipped",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "contScore_le_patchOn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.contScore_le_patchOn",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "contScore_lt_patchOn_of_reflux",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.contScore_lt_patchOn_of_reflux",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "revealed_reflux_policy_induces_increasingInOwn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.revealed_reflux_policy_induces_increasingInOwn",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "adaptiveRefluxPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.adaptiveRefluxPolicy",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "adaptive_reflux_policy_joins_morphogenesis",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.adaptive_reflux_policy_joins_morphogenesis",
+          "line": 536
+        },
+        {
+          "kind": "def",
+          "name": "clearingEq",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingEq",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingEq_true_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingEq_true_iff",
+          "line": 581
+        },
+        {
+          "kind": "def",
+          "name": "clearingRefluxRel",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingRefluxRel",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingRefluxClosure_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingRefluxClosure_iff",
+          "line": 597
+        },
+        {
+          "kind": "def",
+          "name": "clearingSurvivalScore",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingSurvivalScore",
+          "line": 629
+        },
+        {
+          "kind": "def",
+          "name": "clearingOnlyClearer",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingOnlyClearer",
+          "line": 637
+        },
+        {
+          "kind": "def",
+          "name": "clearingOnlySource",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingOnlySource",
+          "line": 643
+        },
+        {
+          "kind": "theorem",
+          "name": "clearing_nonadditive_revealed_emergence_witness",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearing_nonadditive_revealed_emergence_witness",
+          "line": 658
+        },
+        {
+          "kind": "def",
+          "name": "clearingSourceDweller",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingSourceDweller",
+          "line": 727
+        },
+        {
+          "kind": "def",
+          "name": "clearingClearerDweller",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingClearerDweller",
+          "line": 733
+        },
+        {
+          "kind": "def",
+          "name": "synergy3Score",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.synergy3Score",
+          "line": 747
+        },
+        {
+          "kind": "theorem",
+          "name": "synergy3_ordinally_nonadditive_revealed_emergence_witness",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.synergy3_ordinally_nonadditive_revealed_emergence_witness",
+          "line": 768
+        },
+        {
+          "kind": "inductive",
+          "name": "CondorcetOption",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.CondorcetOption",
+          "line": 894
+        },
+        {
+          "kind": "def",
+          "name": "condorcetBeats",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.condorcetBeats",
+          "line": 904
+        },
+        {
+          "kind": "def",
+          "name": "condorcetPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.condorcetPolicy",
+          "line": 917
+        },
+        {
+          "kind": "theorem",
+          "name": "condorcetPolicy_menuValid",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.condorcetPolicy_menuValid",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "condorcetPolicy_binaryOrderInvariant",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.condorcetPolicy_binaryOrderInvariant",
+          "line": 923
+        },
+        {
+          "kind": "theorem",
+          "name": "condorcetPolicy_beats_revealedPref",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.condorcetPolicy_beats_revealedPref",
+          "line": 955
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_choice_refutes_transitivity",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.cyclic_choice_refutes_transitivity",
+          "line": 980
+        },
+        {
+          "kind": "inductive",
+          "name": "ProxyItem",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.ProxyItem",
+          "line": 1040
+        },
+        {
+          "kind": "def",
+          "name": "proxyItems",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyItems",
+          "line": 1044
+        },
+        {
+          "kind": "def",
+          "name": "proxyEq",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyEq",
+          "line": 1046
+        },
+        {
+          "kind": "theorem",
+          "name": "proxyEq_true_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyEq_true_iff",
+          "line": 1052
+        },
+        {
+          "kind": "def",
+          "name": "proxyRefluxRel",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyRefluxRel",
+          "line": 1059
+        },
+        {
+          "kind": "def",
+          "name": "proxyRefluxClosure",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyRefluxClosure",
+          "line": 1063
+        },
+        {
+          "kind": "theorem",
+          "name": "proxyRefluxClosure_iff",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyRefluxClosure_iff",
+          "line": 1067
+        },
+        {
+          "kind": "def",
+          "name": "myopicDrainCourse",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.myopicDrainCourse",
+          "line": 1078
+        },
+        {
+          "kind": "def",
+          "name": "sustainedCourse",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.sustainedCourse",
+          "line": 1083
+        },
+        {
+          "kind": "def",
+          "name": "myopicProxyScore",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.myopicProxyScore",
+          "line": 1089
+        },
+        {
+          "kind": "def",
+          "name": "delayedContinuationScore",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.delayedContinuationScore",
+          "line": 1094
+        },
+        {
+          "kind": "def",
+          "name": "proxyCapturedPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxyCapturedPolicy",
+          "line": 1102
+        },
+        {
+          "kind": "def",
+          "name": "delayedRefluxPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.delayedRefluxPolicy",
+          "line": 1106
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_captured_policy_inverts_increasingInOwn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.proxy_captured_policy_inverts_increasingInOwn",
+          "line": 1117
+        },
+        {
+          "kind": "def",
+          "name": "clearingDropDwellerPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingDropDwellerPolicy",
+          "line": 1188
+        },
+        {
+          "kind": "def",
+          "name": "clearingKeepDwellerPolicy",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingKeepDwellerPolicy",
+          "line": 1195
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingDropDwellerPolicy_increasingInOwn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingDropDwellerPolicy_increasingInOwn",
+          "line": 1199
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingKeepDwellerPolicy_increasingInOwn",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.clearingKeepDwellerPolicy_increasingInOwn",
+          "line": 1232
+        },
+        {
+          "kind": "theorem",
+          "name": "revealed_pref_respects_firewall2",
+          "qualified_name_hint": "FrontierB.RevealedPreferenceCore.revealed_pref_respects_firewall2",
+          "line": 1257
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "inductive": 2,
+        "structure": 1,
+        "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "a8cf8f8a9796e3bf44bb40076a10f554a9ed062a7bd2c0f7003472d99612144e": {
       "byte_size": 35090,
@@ -562659,6 +566083,23 @@
       },
       "print_axioms_commands": 32
     },
+    "c98e48790bc63ae2cf0df02d3033f97a9bc8ce2b8f8002c7deb179d12a2a63a4": {
+      "byte_size": 15916,
+      "line_count": 312,
+      "imports": [
+        "CausalFlowPhysics"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c991a006048ada729508efdfaf8ae02169bdc1bb6d156310373ed9c642a57011": {
       "byte_size": 40315,
       "line_count": 717,
@@ -591570,6 +595011,595 @@
       "declaration_counts": {
         "def": 9,
         "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d473f2d5f7f17cfab33fd168a08eaf959198dd7a4c48700b30c22bda9073b649": {
+      "byte_size": 90835,
+      "line_count": 1751,
+      "imports": [
+        "PassThrough.ContinualWeightFlow",
+        "OpenFrontier.NonMarkovRobustness",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.LinearAlgebra.LinearIndependent.Defs"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FeatureFrame",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.FeatureFrame",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "frameReadout",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameReadout",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "InFrameKernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.InFrameKernel",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "frameLinComb",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameLinComb",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "InFrameSpan",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.InFrameSpan",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "frameLinComb_eq_sum_smul",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameLinComb_eq_sum_smul",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_iff_sum_smul",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_iff_sum_smul",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_frameLinComb_left",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucDot_frameLinComb_left",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_sum_smul_left",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucDot_sum_smul_left",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_inFrameSpan_inFrameKernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucDot_inFrameSpan_inFrameKernel",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameKernel_smul",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameKernel_smul",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameKernel_add",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameKernel_add",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_zero",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_zero",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_add",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_add",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_sub",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_sub",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_smul",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_smul",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "inFrameSpan_feature",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.inFrameSpan_feature",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "frameReadout_add_kernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameReadout_add_kernel",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_readout_blind_to_kernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.proxy_readout_blind_to_kernel",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "proxyGradTraj",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.proxyGradTraj",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_gradient_trapped_in_feature_span",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.proxy_gradient_trapped_in_feature_span",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "proxyGradTraj_trapped_in_feature_span",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.proxyGradTraj_trapped_in_feature_span",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "IsOrthonormalFrame",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.IsOrthonormalFrame",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "frameProj",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "gramSchmidtResidual",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "frameProj_in_span",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj_in_span",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "frameProj_zero",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj_zero",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "gramSchmidtResidual_zero",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_zero",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "frameProj_of_inFrameKernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj_of_inFrameKernel",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "gramSchmidtResidual_of_inFrameKernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_of_inFrameKernel",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_feature_frameProj",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucDot_feature_frameProj",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "gramSchmidtResidual_in_kernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_in_kernel",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_frameProj_gramSchmidtResidual",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucDot_frameProj_gramSchmidtResidual",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "eucSqNorm_frameProj",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.eucSqNorm_frameProj",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "pythagorean_frame_decomp",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.pythagorean_frame_decomp",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "frameProj_sq_dist_decomp",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj_sq_dist_decomp",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "frameProj_minimizes_sq_dist",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.frameProj_minimizes_sq_dist",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "birthFeature",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.birthFeature",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "appendFeature",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.appendFeature",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "birthFeature_in_kernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.birthFeature_in_kernel",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "birthFeature_unit_norm",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.birthFeature_unit_norm",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "appendFeature_orthonormal",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.appendFeature_orthonormal",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "orthonormalFrame_linearIndependent",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_linearIndependent",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "orthonormalFrame_card_le_dim",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_le_dim",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "orthonormalFrame_card_lt_dim_of_residual_ne_zero",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_lt_dim_of_residual_ne_zero",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_birth_escapes_prior_span",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.endogenous_birth_escapes_prior_span",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_birth_eliminates_residual_error",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.endogenous_birth_eliminates_residual_error",
+          "line": 470
+        },
+        {
+          "kind": "def",
+          "name": "linearHeadReadout",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.linearHeadReadout",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "linearHeadReadout_append",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.linearHeadReadout_append",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "rank1ResidualBranch",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.rank1ResidualBranch",
+          "line": 527
+        },
+        {
+          "kind": "def",
+          "name": "birthResidualVecLayer",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.birthResidualVecLayer",
+          "line": 532
+        },
+        {
+          "kind": "def",
+          "name": "stackPassThroughGuard",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.stackPassThroughGuard",
+          "line": 568
+        },
+        {
+          "kind": "def",
+          "name": "boundedBirthStackProcess",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.boundedBirthStackProcess",
+          "line": 573
+        },
+        {
+          "kind": "theorem",
+          "name": "boundedBirthStack_certifies_kernel",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.boundedBirthStack_certifies_kernel",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_birth_zero_interference_on_prior_span",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.orthogonal_birth_zero_interference_on_prior_span",
+          "line": 637
+        },
+        {
+          "kind": "structure",
+          "name": "ViabilityConeState",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.ViabilityConeState",
+          "line": 701
+        },
+        {
+          "kind": "def",
+          "name": "ViabilityConeState.ofFrame",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.ViabilityConeState.ofFrame",
+          "line": 715
+        },
+        {
+          "kind": "def",
+          "name": "totalBurden",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.totalBurden",
+          "line": 729
+        },
+        {
+          "kind": "def",
+          "name": "viabilityHeadroom",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.viabilityHeadroom",
+          "line": 733
+        },
+        {
+          "kind": "def",
+          "name": "InViabilityCone",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.InViabilityCone",
+          "line": 737
+        },
+        {
+          "kind": "def",
+          "name": "noiseExpandStep",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.noiseExpandStep",
+          "line": 743
+        },
+        {
+          "kind": "theorem",
+          "name": "noiseExpandIter_fields",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.noiseExpandIter_fields",
+          "line": 749
+        },
+        {
+          "kind": "def",
+          "name": "breachNoiseSteps",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.breachNoiseSteps",
+          "line": 777
+        },
+        {
+          "kind": "theorem",
+          "name": "over_expansion_breaks_viability_cone",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.over_expansion_breaks_viability_cone",
+          "line": 792
+        },
+        {
+          "kind": "def",
+          "name": "gatedBirthStep",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gatedBirthStep",
+          "line": 901
+        },
+        {
+          "kind": "def",
+          "name": "gatedBirthProcess",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gatedBirthProcess",
+          "line": 917
+        },
+        {
+          "kind": "def",
+          "name": "clearingBirthProcess",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.clearingBirthProcess",
+          "line": 922
+        },
+        {
+          "kind": "theorem",
+          "name": "gatedBirthStep_burden_le",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gatedBirthStep_burden_le",
+          "line": 935
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBirth_trace_invariants",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.clearingBirth_trace_invariants",
+          "line": 945
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingBirth_finite_step_ceiling",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.clearingBirth_finite_step_ceiling",
+          "line": 977
+        },
+        {
+          "kind": "theorem",
+          "name": "gated_birth_strictly_improves_headroom",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.gated_birth_strictly_improves_headroom",
+          "line": 1020
+        },
+        {
+          "kind": "def",
+          "name": "villeBirthTriggered",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.villeBirthTriggered",
+          "line": 1175
+        },
+        {
+          "kind": "theorem",
+          "name": "ville_gated_birth_false_trigger_bound",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.ville_gated_birth_false_trigger_bound",
+          "line": 1192
+        },
+        {
+          "kind": "def",
+          "name": "witnessE0",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessE0",
+          "line": 1219
+        },
+        {
+          "kind": "def",
+          "name": "witnessE1",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessE1",
+          "line": 1223
+        },
+        {
+          "kind": "def",
+          "name": "witnessFrame0",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessFrame0",
+          "line": 1227
+        },
+        {
+          "kind": "def",
+          "name": "witnessHiddenR",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessHiddenR",
+          "line": 1231
+        },
+        {
+          "kind": "def",
+          "name": "witnessResPerp",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessResPerp",
+          "line": 1235
+        },
+        {
+          "kind": "theorem",
+          "name": "witnessFrame0_orthonormal",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessFrame0_orthonormal",
+          "line": 1238
+        },
+        {
+          "kind": "def",
+          "name": "witnessConeState",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witnessConeState",
+          "line": 1247
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_eucDot_e0_r",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_eucDot_e0_r",
+          "line": 1251
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_frameProj_eq",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_frameProj_eq",
+          "line": 1256
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_gramSchmidtResidual_eq",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_eq",
+          "line": 1261
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_gramSchmidtResidual_ne_zero",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_ne_zero",
+          "line": 1268
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_residual_sqNorm_eq",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_residual_sqNorm_eq",
+          "line": 1275
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_residual_norm_eq",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_residual_norm_eq",
+          "line": 1282
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_birthFeature_eq",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.witness_birthFeature_eq",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_d3_m1_to_m2_witness",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.concrete_d3_m1_to_m2_witness",
+          "line": 1312
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_ville_gated_birth_witness",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.concrete_ville_gated_birth_witness",
+          "line": 1481
+        },
+        {
+          "kind": "def",
+          "name": "ZeroHiddenResidualPremise",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.ZeroHiddenResidualPremise",
+          "line": 1579
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_discovery_no_green_light",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light",
+          "line": 1595
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_discovery_no_green_light_witness",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light_witness",
+          "line": 1671
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousDiscoveryLaw",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.ContinuousDiscoveryLaw",
+          "line": 1700
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_discovery_respects_firewall2",
+          "qualified_name_hint": "FrontierB.ContinuousOntologyDiscovery.continuous_discovery_respects_firewall2",
+          "line": 1715
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "structure": 1,
+        "theorem": 59
       },
       "textual_markers": {
         "sorry": [],

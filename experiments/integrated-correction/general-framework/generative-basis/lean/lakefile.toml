@@ -264,6 +264,11 @@ srcDir = "physics"
 roots = ["EntropyProduction"]
 
 [[lean_lib]]
+name = "CausalFlowPhysics"
+srcDir = "causal-flow-physics"
+roots = ["CausalFlowPhysics"]
+
+[[lean_lib]]
 name = "Representation"
 srcDir = "representation"
 roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive", "Representation.PerronIrreducible"]
@@ -318,3 +323,8 @@ roots = [
 name = "ProjectionAudit"
 srcDir = "projection-audit"
 roots = ["ProjectionAudit"]
+
+[[lean_lib]]
+name = "FrontierB"
+srcDir = "frontier-b"
+roots = ["FrontierB"]
