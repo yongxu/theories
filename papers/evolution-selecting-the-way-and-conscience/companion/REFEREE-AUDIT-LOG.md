@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate). The Round 9 decision (`e5f3336c69`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 10 decision (`2aed94a7b5`) was **REVISE** (0 Critical, 3 Moderate). The Round 11 decision (`f775e9a645`) was **REVISE** (0 Critical, 3 Moderate). The Round 12 decision (`b042df7414`) was **REVISE** (0 Critical, 1 Moderate, 0 Minor — CommonMark §2.4 ASCII-punctuation backslash-escape restriction in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 12 referee verdict and the fix prepared for Round 13; a Round 13 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+**Final verdict: ACCEPT** (`a1dfd0221dfe88a338b610eaae99b8ccef431dce`, Round 13, 0 Critical, 0 Moderate, 0 Minor — OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, read-only, log `/Users/ren/.cache/cx/runs/20261204-040851-1419`). Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -369,5 +369,17 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 13 — ACCEPT (`a1dfd0221d`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026, strictly read-only. Local run log `/Users/ren/.cache/cx/runs/20261204-040851-1419` contains the final **ACCEPT** decision in `last.md` (**0 Critical, 0 Moderate, 0 Minor**).
+
+Independently verified by the referee on `a1dfd0221dfe88a338b610eaae99b8ccef431dce`:
+
+- Round 12 finding closed: `ASCII_PUNCT` contains the exact 32 CommonMark ASCII punctuation characters; all three conflicting-digest destination-escape reproductions fail verification while legitimate escaped punctuation and literal backslashes pass.
+- Both citation gates (`--strict-lines` and `--gate`) pass: **36 anchors, 147 relative links**, `bare_asserts = 0`.
+- All **14** `-O` citation tests pass using in-memory/OS-temp fixtures without repository writes.
+- All **8** snapshot SHA-256 hashes and the 4-file AST check (`bare_asserts = 0`) match.
+- `EvolutionaryWayCore.lean`, `EvolutionaryWayDynamics.lean`, `evolutionary-way-verification.json`, `paper-zh.md`, `citations.json`, and `README.md` remain byte-identical to Round 4 (`573ca5f8ea`); post-`ACCEPT` edit is strictly this Round 13 verdict entry in `companion/REFEREE-AUDIT-LOG.md`.
 
 The delivery records the byte hash of this completed audit log.
