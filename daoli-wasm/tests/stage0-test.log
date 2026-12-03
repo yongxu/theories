@@ -1,0 +1,102 @@
+PASS stage0 valid, zero imports, compiler metadata
+PASS mvp arithmetic
+PASS mvp Chinese
+PASS mvp captured environment
+PASS mvp K-ATK-14 discarded False closure
+PASS mvp K-ATK-14 erased-only partial application
+PASS mvp K-ATK-14 forced erased-only thunk
+PASS mvp K-ATK-14 indirect source saturation
+PASS mvp K-ATK-14 captured thunk
+PASS mvp computational Sigma.snd
+PASS mvp erased Subtype.property
+PASS mvp normalized alias erasure
+PASS mvp Sort erasure
+PASS mvp Acc.rec invokes recursive callback
+PASS mvp Eq.rec saturated identity
+PASS mvp Fin bound checked before erasure
+PASS mvp Eq.rec first-class saturation
+PASS mvp dependent proposition binder erasure
+PASS mvp False.elim remains delayed
+PASS mvp ADT br_table typed join
+PASS mvp bytes get/set
+PASS mvp bytes slice/concat/eq
+PASS mvp bytes little endian
+PASS mvp bytes LEB128
+PASS mvp i32 wrapping
+PASS mvp i64 wrapping
+PASS mvp self tail loop
+PASS mvp mutual trampoline
+PASS mvp non-tail continuation frames depth 5000
+PASS mvp growing buffer builder
+PASS mvp promoted builder write lifetime
+PASS mvp forced worker really traps
+PASS mvp invalid ADT tag traps
+PASS mvp shared DAG depth 30 has exactly 31 reachable nodes after promotion
+PASS mvp memory.grow exhaustion returns static packet and resets
+PASS mvp partial result promotion rolls back to batch checkpoint
+PASS mvp 5000-deep syntax compiles and executes
+PASS mvp ABI input bytes round trip
+PASS mvp buffer builder bytes
+PASS tail-call arithmetic
+PASS tail-call Chinese
+PASS tail-call captured environment
+PASS tail-call K-ATK-14 discarded False closure
+PASS tail-call K-ATK-14 erased-only partial application
+PASS tail-call K-ATK-14 forced erased-only thunk
+PASS tail-call K-ATK-14 indirect source saturation
+PASS tail-call K-ATK-14 captured thunk
+PASS tail-call computational Sigma.snd
+PASS tail-call erased Subtype.property
+PASS tail-call normalized alias erasure
+PASS tail-call Sort erasure
+PASS tail-call Acc.rec invokes recursive callback
+PASS tail-call Eq.rec saturated identity
+PASS tail-call Fin bound checked before erasure
+PASS tail-call Eq.rec first-class saturation
+PASS tail-call dependent proposition binder erasure
+PASS tail-call False.elim remains delayed
+PASS tail-call ADT br_table typed join
+PASS tail-call bytes get/set
+PASS tail-call bytes slice/concat/eq
+PASS tail-call bytes little endian
+PASS tail-call bytes LEB128
+PASS tail-call i32 wrapping
+PASS tail-call i64 wrapping
+PASS tail-call self tail loop
+PASS tail-call mutual trampoline
+PASS tail-call non-tail continuation frames depth 5000
+PASS tail-call growing buffer builder
+PASS tail-call promoted builder write lifetime
+PASS tail-call forced worker really traps
+PASS tail-call invalid ADT tag traps
+PASS tail-call shared DAG depth 30 has exactly 31 reachable nodes after promotion
+PASS tail-call memory.grow exhaustion returns static packet and resets
+PASS tail-call partial result promotion rolls back to batch checkpoint
+PASS tail-call 5000-deep syntax compiles and executes
+PASS tail-call ABI input bytes round trip
+PASS tail-call buffer builder bytes
+PASS anf_eff dead let
+PASS anf_eff erased Prop argument
+PASS anf_eff closure capture
+PASS anf_eff clean S1
+PASS anf_eff callee propagation
+PASS reject Fin false bound
+PASS reject fake proof
+PASS reject proof used as integer
+PASS reject alias cycle
+PASS reject non-exhaustive match
+PASS reject overapplication
+PASS reject floating token
+PASS reject malformed JSON
+PASS Phase4B JSON de Bruijn scope and executable lowering
+PASS binder type effect survives erasure
+PASS bootstrap substrate: Wen compiler emits changed executable bytes from input
+PASS lexical shadowing avoids spurious capture taint
+PASS named Phase4B offer IDs retain a deterministic symbol map
+PASS Worker tab 1: live Tri-Surface roundtrip
+PASS Worker tab 2: real certificate + independent referee + Lean export
+PASS Worker tab 2: live PRC3 audit
+PASS Worker tab 3: FB4 four-observable monitor
+PASS Worker tab 4: compile, audit, instantiate, execute
+100/100 checks passed
+daoli_stage0_wasm.wasm: 274857 bytes, 0 imports, sha256 9ac6490119c20ab6b8b9f0b41100a9f380256ea6a8c99b5df26e96f1476fc45d

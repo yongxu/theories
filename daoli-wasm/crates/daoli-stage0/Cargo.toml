@@ -1,0 +1,8 @@
+[package]
+name = "daoli-stage0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+daoli-core = { path = "../daoli-core" }
+daoli-kernel = { path = "../daoli-kernel" }

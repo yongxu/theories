@@ -1,0 +1,15 @@
+{
+  "node": "v23.11.0",
+  "checks": 100,
+  "passed": 100,
+  "failures": [],
+  "stage0": {
+    "bytes": 274857,
+    "sha256": "9ac6490119c20ab6b8b9f0b41100a9f380256ea6a8c99b5df26e96f1476fc45d",
+    "imports": 0
+  },
+  "profiles": [
+    "mvp",
+    "tail-call"
+  ]
+}

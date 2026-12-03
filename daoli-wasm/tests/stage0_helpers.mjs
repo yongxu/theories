@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+export function load(name){const bytes=readFileSync(new URL(`../target/wasm32-unknown-unknown/release/${name}.wasm`,import.meta.url));assert.ok(WebAssembly.validate(bytes));const mod=new WebAssembly.Module(bytes);assert.deepEqual(WebAssembly.Module.imports(mod),[]);const e=new WebAssembly.Instance(mod).exports;return {bytes,e,call(op,input=''){e.daoli_reset();const b=typeof input==='string'?new TextEncoder().encode(input):input;const p=e.daoli_alloc(b.length)>>>0;new Uint8Array(e.memory.buffer,p,b.length).set(b);const r=BigInt.asUintN(64,e.daoli_invoke(op,p,b.length));return new Uint8Array(e.memory.buffer,Number(r>>32n),Number(r&0xffffffffn)).slice();}}}
+export const compiler=()=>load('daoli_stage0_wasm');
+export function compile(c,source,profile=1){const b=c.call(profile,source);if(b[0]!==0)throw new Error(new TextDecoder().decode(b));try {return {bytes:b,e:new WebAssembly.Instance(new WebAssembly.Module(b)).exports};}catch(e){throw new Error(e.message+' source: '+source.slice(0,250));}}

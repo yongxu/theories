@@ -26,3 +26,19 @@ version = "0.1.0"
 dependencies = [
  "daoli-kernel",
 ]
+
+[[package]]
+name = "daoli-stage0"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-stage0-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-stage0",
+]
