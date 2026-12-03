@@ -163,14 +163,14 @@
         "expected_core_receipt_utc": "20261202T164633.825741Z"
       },
       "tier_b": {
-        "expected_entries": 73,
+        "expected_entries": 74,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 68,
+        "expected_mathlib_entries": 69,
         "expected_non_mathlib_entries": 5,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 18,
-          "L1-L3-constructive": 15,
+          "L1-L3-constructive": 16,
           "L2-continuous": 15,
           "L3-operator": 3,
           "bridges-domain": 20,
@@ -204,7 +204,8 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/test_symbolic_flow_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/test_frontier_b_tampers.py"
         ]
       }
     },
