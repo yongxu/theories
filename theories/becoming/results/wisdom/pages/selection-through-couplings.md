@@ -34,8 +34,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/wisdom
 
-- <span lang="hbo-Hebr" dir="rtl">תָּם וְרָשָׁע, הוּא מְכַלֶּה.</span>  
-  Job, 9:22, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-job-destruction`, independent line 174
+- <span lang="hbo-Hebr" dir="rtl">תָּ֥ם וְ֝רָשָׁ֗ע ה֣וּא מְכַלֶּֽה׃</span>  
+  Job, 9:22, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-job-destruction`, independent line 174
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">He destroyeth the innocent and the wicked.</span>
   - **agreement**: Inferring guilt from an observed fate alone. — Job supplies morally different people with the same end. A rule reading only that end must return the same verdict on both. (read by WT-abrahamic (Codex astra ultra))
   - not read by a second reader

@@ -577,5 +577,92 @@ class ProcessCommands(unittest.TestCase):
             self.assertTrue((wdir / 'passes' / 'r-ws2-mohist' / 'read.json').is_file())
 
 
+class CuratedWisdomNodesStage3(unittest.TestCase):
+    """Row WS Stage 3: curated wisdoms/*.json checks (no dangling cases, computed standing, no copied laws, pages)."""
+
+    def _setup_repo(self, tmp):
+        root = Path(tmp)
+        rdir = root / 'theories' / 'becoming' / 'results' / 'records'
+        rdir.mkdir(parents=True)
+        (rdir / 'law-a.json').write_text(json.dumps({
+            'id': 'law-a',
+            'title': {'en': 'Law A'},
+            'statement': {'en': 'A bounded draw within renewal keeps the base alive.'},
+        }), encoding='utf-8')
+        wdir = root / 'theories' / 'becoming' / 'results' / 'wisdom'
+        (wdir / 'passes' / 'r-demo').mkdir(parents=True)
+        (wdir / 'wisdoms').mkdir(parents=True)
+        (wdir / 'passes' / 'r-demo' / 'read.json').write_text(json.dumps({
+            'id': 'r-demo', 'reader': 'WD', 'date': '2026-12-03', 'scope': 'demo', 'method': 'cited',
+            'absent': [], 'summary': {'en': 'demo', 'zh': '示例'},
+        }), encoding='utf-8')
+        jsonl(wdir / 'passes' / 'r-demo' / 'sayings.jsonl', [saying('s-chinese-demo')])
+        jsonl(wdir / 'passes' / 'r-demo' / 'links.jsonl', [{
+            'saying': 's-chinese-demo', 'wisdom': 'w-demo', 'cases': ['law-a'],
+            'relation': 'scope', 'part': 'p', 'note': 'n', 'read_by': 'WD', 'checked': True,
+        }])
+        return root, wdir
+
+    def test_standing_computed_never_typed_and_dangling_or_copied_laws_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, wdir = self._setup_repo(tmp)
+            wp = wdir / 'wisdoms' / 'w-demo.json'
+            # 1. Typed standing, dangling record, states without why, copied statement -> all errors
+            wp.write_text(json.dumps({
+                'id': 'w-demo',
+                'name': {'en': 'Demo', 'zh': '示例'},
+                'statement': {'en': 'A bounded draw within renewal keeps the base alive.', 'zh': '有界索取保本。'},
+                'standing': 'anchored',
+                'cases': [
+                    {'record': 'law-a', 'role': 'states', 'read': 'r-demo'},
+                    {'record': 'law-missing', 'role': 'case', 'read': 'r-demo'},
+                ],
+                'owner': 'WD',
+            }), encoding='utf-8')
+            rep = wisdom.Report()
+            wisdom.check_folders([str(wdir / 'passes' / 'r-demo')], [], REG, str(root), rep)
+            for expected in ('standing is computed, never typed', 'law-missing', 'states role requires non-empty why', 'laws are not copied'):
+                self.assertTrue(any(expected in e for e in rep.errors), f'missing error {expected!r} in {rep.errors}')
+
+            # 2. Unchecked states -> computed standing stays in-part (never anchored without second reader)
+            good_unchecked = {
+                'id': 'w-demo',
+                'name': {'en': 'Demo', 'zh': '示例'},
+                'statement': {'en': 'Keeping draws inside renewal preserves a finite base.', 'zh': '索取不逾再生则本存。'},
+                'cases': [{'record': 'law-a', 'role': 'states', 'read': 'r-demo', 'why': 'States the core bound.'}],
+                'owner': 'WD',
+            }
+            self.assertEqual(wisdom.wisdom_standing(good_unchecked), 'in-part')
+            self.assertEqual(wisdom.wisdom_standing({'cases': [], 'parts': []}), 'no-law')
+            wp.write_text(json.dumps(good_unchecked), encoding='utf-8')
+            rep2 = wisdom.Report()
+            wisdom.check_folders([str(wdir / 'passes' / 'r-demo')], [], REG, str(root), rep2)
+            self.assertEqual(rep2.errors, [])
+            self.assertEqual(rep2.warnings.get('wisdom is not a record id (a page or new node?)', 0), 0)
+            self.assertEqual(rep2.warnings.get('states case awaits second reader (checked_by) before standing becomes anchored', 0), 1)
+
+            # 3. With checked_by -> standing becomes anchored, indexed & rendered cleanly
+            good_checked = {**good_unchecked, 'checked_by': 'Independent second reader (test)'}
+            self.assertEqual(wisdom.wisdom_standing(good_checked), 'anchored')
+            wp.write_text(json.dumps(good_checked), encoding='utf-8')
+            rep3 = wisdom.Report()
+            rows_by = wisdom.check_folders([str(wdir / 'passes' / 'r-demo')], [], REG, str(root), rep3)
+            self.assertEqual(rep3.errors, [])
+            self.assertEqual(sum(rep3.warnings.values()), 0)
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-a'}, checks={}, maps={}, wisdoms=wisdom.load_wisdoms(str(root)))
+            got = conn.execute('SELECT id, standing FROM wisdom_node').fetchall()
+            self.assertEqual(got, [('w-demo', 'anchored')])
+            out = Path(tmp, 'pages')
+            n_pages = wisdom.write_pages(str(out), conn, str(root))
+            self.assertEqual(n_pages, 2)  # law-a.md + w-demo.md
+            w_md = (out / 'w-demo.md').read_text(encoding='utf-8')
+            self.assertIn('**Computed standing:** `anchored`', w_md)
+            self.assertIn('[Law A](../../records/law-a.md)', w_md)
+            readme_md = (out / 'README.md').read_text(encoding='utf-8')
+            self.assertIn('## Curated wisdoms (Stage 3)', readme_md)
+            self.assertIn('[Demo (示例)](w-demo.md)', readme_md)
+
+
 if __name__ == '__main__':
     unittest.main()

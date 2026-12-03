@@ -1,0 +1,38 @@
+{
+  "id": "dt-practical-wisdom",
+  "name": {
+    "en": "Practical wisdom: rule and weighing",
+    "zh": "经权与时中"
+  },
+  "statement": {
+    "en": "A fixed rule acting through a reading suffices only where every indistinguishable case shares a good act; when situations split or shift, practical adequacy requires finer reading, timely re-reading, or deferring to inquiry.",
+    "zh": "依读数而行的固定常则，仅在每一不可分情形皆有共同善行处足用；世事分殊或流转之际，唯赖细察、及时重读或暂缓以问方合时中。"
+  },
+  "cases": [
+    {
+      "record": "when-to-inquire-and-when-to-respond",
+      "role": "part",
+      "read": "r-dt-deeper-themes",
+      "why": "States the exact fiber-feasibility biconditional separating when a uniform rule on readings succeeds from when inquiry or finer discrimination is required (second-reader downgrade to part: Choice over readings yields the shared-good-act criterion, and supplied inquiries can resolve particular conflicts. Timely rereading under ongoing change is outside the general result.)"
+    },
+    {
+      "record": "what-holding-for-a-reading-is-worth",
+      "role": "case",
+      "read": "r-dt-deeper-themes",
+      "why": "Deferral case: characterizes exactly when holding an action for a distinguishing reading strictly gains over acting immediately."
+    },
+    {
+      "record": "the-cost-of-acting-on-old-readings",
+      "role": "case",
+      "read": "r-dt-deeper-themes",
+      "why": "Timeliness case: a once-fixed middle fails on every moving course with positive drift, requiring fresh readings within d*l <= b."
+    }
+  ],
+  "families": [],
+  "parts": [],
+  "aliases": [
+    "dt-3-practical-wisdom"
+  ],
+  "owner": "DT",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}

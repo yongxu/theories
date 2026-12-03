@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- <span lang="hbo-Hebr" dir="rtl">לֶעָנִי וְלַגֵּר תַּעֲזֹב אֹתָם</span>  
-  Leviticus, 19:9–10, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-lev-gleaning`, independent line 157
+- <span lang="hbo-Hebr" dir="rtl">לֶֽעָנִ֤י וְלַגֵּר֙ תַּעֲזֹ֣ב אֹתָ֔ם</span>  
+  Leviticus, 19:9–10, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-lev-gleaning`, independent line 157
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">thou shalt leave them for the poor and for the stranger</span>
   - **agreement**: A positive second share from one finite harvest. — If the owner takes the entire yield, a second positive draw exceeds it. Leviticus names the poor and the resident stranger, and gives them the opportunity to gather. (read by WT-abrahamic (Codex astra ultra))
   - not read by a second reader

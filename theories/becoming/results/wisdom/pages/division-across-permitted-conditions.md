@@ -23,8 +23,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/quran
 
-- <span lang="arb-Arab" dir="rtl">وَفِي ٱلرِّقَابِ وَٱلۡغَٰرِمِينَ</span>  
-  Qur’an, 9:60, early 7th century CE; cited; saying `s-abrahamic-q-recipients`, independent line 224
+- <span lang="arb-Arab" dir="rtl">وَفِى ٱلرِّقَابِ وَٱلْغَـٰرِمِينَ</span>  
+  Qur’an, 9:60, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-recipients`, independent line 224
   - **divergence**: The recipient list in Qur’an 9:60 restricts permissible uses of the alms fund, including freeing people from bondage and relieving debtors; permitted recipient–resource pairs are an input to the division theorem. — An allocation of a pool to named classes, as an obligation. Searched for laws of dividing a pool among claimants or of directing support to those below a floor (division-across-permitted-conditions, division-by-exclusive-footprints, non-possessive-support, optima-rebuild-a-depleted-base): none speaks to an allocation rule by class of recipient. Read in the stored Tanzil Arabic. Version 7 re-read r-ur3-04: The allocation result shows when permitted draws can jointly cover needs, whereas the verse supplies the rule of eligibility as an obligation from God. (read by UR-L04 (Claude Opus))
   - **checked** by a second reader
 
