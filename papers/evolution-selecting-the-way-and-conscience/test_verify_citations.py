@@ -130,6 +130,10 @@ class CitationTests(unittest.TestCase):
         relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
         html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
         indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
+        space_tab_code_block = raw.replace(stmt, f'\n\n \t{stmt}\n\n', 1)
+        bq_fenced_code_block = raw.replace(stmt, f'\n\n> ```\n> {stmt}\n> ```\n\n', 1)
+        multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
+        escaped_link_bracket = raw.replace(stmt, '\\' + stmt, 1)
         duplicate_conflict = raw.replace(stmt, f'{stmt}；另一版本：{bad_stmt}', 1)
         mixed_case_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"Ab" * 32}）', 1)
         cjk_adjacent_hex = raw.replace(stmt, f'{stmt}（冲突摘要{"f" * 64}）', 1)
@@ -142,6 +146,10 @@ class CitationTests(unittest.TestCase):
             ('relocated_to_indented_s1', relocated_indented, 'Paper §0 receipt SHA-256 mismatch'),
             ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
             ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('space_tab_code_block_in_s0', space_tab_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('blockquote_fenced_code_in_s0', bq_fenced_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('multiline_code_span_in_s0', multiline_code_span, 'Paper §0 receipt SHA-256 mismatch'),
+            ('escaped_link_bracket_in_s0', escaped_link_bracket, 'Paper §0 receipt SHA-256 mismatch'),
             ('conflicting_duplicate_in_s0', duplicate_conflict, 'Paper §0 receipt SHA-256 mismatch'),
             ('mixed_case_hex_in_s0', mixed_case_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('cjk_adjacent_hex_in_s0', cjk_adjacent_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
@@ -160,7 +168,9 @@ class CitationTests(unittest.TestCase):
                             vc.verify()
         for label, suffix in (
             ('fenced_literal_comment_opener', '\n```html\n<!-- literal\n```\n'),
+            ('indented_literal_comment_opener', '\n\n    <!-- literal\n'),
             ('inline_literal_comment_opener', '\n示例 `<!--` 文本。\n'),
+            ('multiline_inline_literal_comment_opener', '\n示例 `前\n<!--\n后` 文本。\n'),
         ):
             with self.subTest(case=label):
                 with tempfile.TemporaryDirectory() as td:

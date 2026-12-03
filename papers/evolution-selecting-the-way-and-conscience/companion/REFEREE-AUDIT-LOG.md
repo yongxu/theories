@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor — §0 extractor hardening only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 6 referee verdict and the §0 extractor hardening prepared for Round 7; a Round 7 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor — §0 inline/container parser hardening only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 7 referee verdict and the §0 parser hardening prepared for Round 8; a Round 8 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -218,6 +218,31 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
 | `test_verify_citations.py` | `8d8a8052f71de01d0d19a760977b59847c432da2bed69aaae28c58750cebb99b` |
 | `verify_citations.py` | `1c724f624c2c1f6d216f7228a2add3dbe4935b097a0c965db5049a9aebfb3080` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 7 — REVISE (`5d063d600a`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-033532-58338` contains the referee decision in `last.md`. Zero Critical findings; committed manuscript, subsection-heading and list+thematic-break regressions, all 104 relative links, and all eight snapshot hashes were verified. Two Moderate and one Minor finding remained in `verify_citations.py` / `test_verify_citations.py` and are closed for Round 8 (zero changes to `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, or `README.md`):
+
+### Findings closed for Round 8
+
+1. **Moderate 1 — Paragraph-level inline code spans and unescaped clickable Markdown link check.** `_scan_inline` ([verify_citations.py:L252-L306](../verify_citations.py#L252-L306)) now scans buffered multi-line paragraphs so inline code spans resolve across line breaks (both excluding multiline code-span receipts and permitting literal `<!--` inside multiline code spans). `_is_unescaped_link_start` ([verify_citations.py:L309-L325](../verify_citations.py#L309-L325), called at [verify_citations.py:L526](../verify_citations.py#L526)) rejects odd-backslash-escaped `\[` and image-prefixed `![` receipt links. All three outcomes (`multiline_code_span_in_s0`, `escaped_link_bracket_in_s0`, `multiline_inline_literal_comment_opener`) are covered in [test_verify_citations.py:L124-L181](../test_verify_citations.py#L124-L181).
+2. **Moderate 2 — CommonMark 4-column tab stops and blockquote container prefixes.** `_leading_columns` ([verify_citations.py:L213-L226](../verify_citations.py#L213-L226)) expands spaces and tabs to 4-column stops so ` \t` on a new block is classified as an indented code block, and `_strip_bq_prefixes` ([verify_citations.py:L229-L249](../verify_citations.py#L229-L249)) unwraps blockquote markers before fence/indented-code classification so fenced blocks inside blockquotes are excluded from receipt prose. Both `space_tab_code_block_in_s0` and `blockquote_fenced_code_in_s0` are covered in [test_verify_citations.py:L124-L181](../test_verify_citations.py#L124-L181).
+3. **Minor 1 — Indented literal `<!--` positive fixture added.** [test_verify_citations.py:L170-L181](../test_verify_citations.py#L170-L181) now explicitly tests all four positive literal `<!--` contexts (fenced, 4-space indented, single-line inline, and multiline inline code) alongside `unclosed_html_comment`.
+
+## Round 8 verification & SHA-256 snapshot
+
+All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `README.md` are byte-identical to Round 4 (`573ca5f8ea`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests, the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `fac54daa997863f52ae86a97865b752aa838592b9e049f86c87106b3935e4f58` |
+| `verify_citations.py` | `36fef79f7f4f8217c3c659dd4802cf5a969aa7a478a785b34856817a229495fa` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
