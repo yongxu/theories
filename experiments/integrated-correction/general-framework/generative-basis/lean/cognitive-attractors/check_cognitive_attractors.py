@@ -249,16 +249,28 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
     )
 
 
-def is_compiler_helper(name: str, kind: str, has_decl_range: bool,
-                       parent_is_induct: bool, parent_is_def: bool) -> bool:
-    """Only range-free kernel constructors/recursors and recognized same-module companions."""
+def is_compiler_helper(
+    name: str,
+    kind: str,
+    has_decl_range: bool,
+    parent_is_induct: bool,
+    parent_is_def: bool,
+    registered_eq_companion: bool = False,
+) -> bool:
+    """Only range-free kernel constructors/recursors, same-module inductive companions, and
+    kernel-registered equation lemmas (`Meta.getEqnsFor?` / `getUnfoldEqnFor?` / `Match.getEquationsFor`)."""
     if has_decl_range:
         return False
     if kind in ("ctor", "recursor"):
         return True
     if parent_is_induct and name.endswith(INDUCT_COMPILER_SUFFIXES):
         return True
-    return kind == "theorem" and parent_is_def and name.endswith(DEF_EQ_SUFFIXES)
+    return (
+        kind == "theorem"
+        and parent_is_def
+        and registered_eq_companion
+        and name.endswith(DEF_EQ_SUFFIXES)
+    )
 
 
 def compile_and_audit_module(
@@ -291,9 +303,11 @@ import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 import Lean.Compiler.ExternAttr
 import Lean.Compiler.ImplementedByAttr
+import Lean.Meta.Eqns
+import Lean.Meta.Match.MatchEqs
 import {mod_name}
 
-open Lean Elab Command in
+open Lean Elab Command Meta in
 #eval show CommandElabM Unit from do
   let env ← getEnv
   let some idx := env.getModuleIdx? `{mod_name} | throwError "missing module {mod_name}"
@@ -323,6 +337,19 @@ open Lean Elab Command in
           else
             IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
   if hmod : idx.toNat < env.header.moduleData.size then
+    let mut registeredEqs : Lean.NameHashSet := {{}}
+    for name in (env.header.moduleData[idx.toNat]'hmod).constNames do
+      if let some (.defnInfo d) := env.find? name then
+        if env.getModuleIdxFor? name == some idx && d.safety == .safe then
+          if let some eqns ← liftTermElabM <| Meta.getEqnsFor? name then
+            for e in eqns do registeredEqs := registeredEqs.insert e
+          if let some u ← liftTermElabM <| Meta.getUnfoldEqnFor? name then
+            registeredEqs := registeredEqs.insert u
+          if ← liftTermElabM <| Meta.isMatcher name then
+            let me ← liftTermElabM <| Meta.Match.getEquationsFor name
+            for e in me.eqnNames do
+              registeredEqs := registeredEqs.insert e
+              registeredEqs := registeredEqs.insert (Lean.privateToUserName e)
     for name in (env.header.moduleData[idx.toNat]'hmod).constNames do
       if let some cinfo := env.find? name then
         if env.getModuleIdxFor? name == some idx then
@@ -340,6 +367,7 @@ open Lean Elab Command in
             | some (.defnInfo _) => true
             | _ => false)
           let parentIsDef := isDefInMod parent || isDefInMod parentUser
+          let regEq := registeredEqs.contains name || registeredEqs.contains (Lean.privateToUserName name)
           let referencedByParent := parentIsDef && (match env.find? parent with
             | some (.defnInfo d) => d.value.getUsedConstants.contains name
             | _ => false)
@@ -356,7 +384,7 @@ open Lean Elab Command in
             | .axiomInfo _ => "axiom"
             | .opaqueInfo _ => "opaque"
             | .quotInfo _ => "quot"
-          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{axStr}}"
+          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{regEq}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{axStr}}"
 """,
             encoding="utf-8",
         )
@@ -399,20 +427,29 @@ open Lean Elab Command in
             if not line.startswith("AUDIT_CONST\t"):
                 continue
             parts = line.split("\t")
-            require(len(parts) == 11, f"Malformed AUDIT_CONST line: {line!r}")
-            (_, kind, name, has_dr_str, parent_ind_str, parent_def_str, referenced_str,
-             is_ext_str, is_impl_str, is_uns_str, ax_str) = parts
+            require(len(parts) == 12, f"Malformed AUDIT_CONST line: {line!r}")
+            (_, kind, name, has_dr_str, parent_ind_str, parent_def_str, reg_eq_str,
+             referenced_str, is_ext_str, is_impl_str, is_uns_str, ax_str) = parts
             total_env_constants += 1
-            require(all(flag in ("true", "false") for flag in parts[3:10]), f"Malformed audit flags: {line!r}")
+            require(all(flag in ("true", "false") for flag in parts[3:11]), f"Malformed audit flags: {line!r}")
             has_dr = has_dr_str == "true"
             parent_is_induct = parent_ind_str == "true"
+            parent_is_def = parent_def_str == "true"
+            registered_eq = reg_eq_str == "true"
             require(is_ext_str != "true", f"Forbidden @[extern] constant {name} in {source_path.name}")
             require(is_impl_str != "true", f"Forbidden @[implemented_by] constant {name} in {source_path.name}")
             require(is_uns_str != "true", f"Forbidden unsafe constant {name} in {source_path.name}")
             axs = sorted([a for a in ax_str.split(",") if a])
             require(kind not in ("axiom", "opaque"), f"Forbidden {kind} declaration {name} in {source_path.name}")
-            if is_compiler_helper(name, kind, has_dr, parent_is_induct, parent_def_str == "true"):
-                extra = set(axs) - set(allowed_compiler)
+            if is_compiler_helper(name, kind, has_dr, parent_is_induct, parent_is_def, registered_eq):
+                # Equation lemmas NEVER receive the compiler-only axiom allowance (e.g. propext in Core);
+                # only inductive constructor-injectivity helpers (`parent_is_induct` + `.mk.injEq`) do.
+                helper_allowed = (
+                    allowed_compiler
+                    if (parent_is_induct and name.endswith(".mk.injEq"))
+                    else allowed_authored
+                )
+                extra = set(axs) - set(helper_allowed)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
             else:

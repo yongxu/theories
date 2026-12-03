@@ -166,12 +166,13 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
         self.assertFalse(helper("T.mk.injEq", "theorem", True, True, False))
         self.assertFalse(helper("T.mk.injEq", "theorem", False, False, True))
         for suffix in checker.DEF_EQ_SUFFIXES:
-            self.assertTrue(helper("f" + suffix, "theorem", False, False, True))
-            self.assertFalse(helper("f" + suffix, "theorem", False, True, False))
-            self.assertFalse(helper("f" + suffix, "def", False, False, True))
-            self.assertFalse(helper("f" + suffix, "theorem", True, False, True))
+            self.assertTrue(helper("f" + suffix, "theorem", False, False, True, True))
+            self.assertFalse(helper("f" + suffix, "theorem", False, False, True, False))
+            self.assertFalse(helper("f" + suffix, "theorem", False, True, False, True))
+            self.assertFalse(helper("f" + suffix, "def", False, False, True, True))
+            self.assertFalse(helper("f" + suffix, "theorem", True, False, True, True))
         for suffix in ("._proof_1", "._match_1", "._simp_1", ".eq_10", ".eq_1.extra"):
-            self.assertFalse(helper("f" + suffix, "theorem", False, False, True))
+            self.assertFalse(helper("f" + suffix, "theorem", False, False, True, True))
 
     def test_11_rejects_programmatic_run_elab_proof_injection(self) -> None:
         name = "CognitiveAttractors.fake._proof_1"
@@ -204,6 +205,56 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
                 checker.compile_and_audit_module(
                     live_attack,
                     "LiveProgAttack",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset(),
+                )
+
+    def test_12_rejects_unregistered_eq_suffix_with_valid_same_module_def(self) -> None:
+        """Distinguishes a kernel-registered equation companion from an unregistered range-free
+        declaration sharing the exact `.eq_2` suffix and a real same-module `def` parent."""
+        with tempfile.TemporaryDirectory(prefix="_ea2_tamper_") as td:
+            live_eq_attack = Path(td) / "LiveEqSpoof.lean"
+            live_eq_attack.write_text(
+                "import Lean.Elab.Command\n"
+                "def realParent (n : Nat) : Nat := n\n"
+                "open Lean in\n"
+                "run_elab do\n"
+                "  let t := mkConst ``True\n"
+                "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                "  let pf := mkApp3 (mkConst ``propext) t t (mkApp (mkConst ``Iff.rfl) t)\n"
+                "  addDecl (.thmDecl { name := `realParent.eq_2, "
+                "levelParams := [], type := ty, value := pf })\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms.*propext.*realParent\.eq_2"):
+                checker.compile_and_audit_module(
+                    live_eq_attack,
+                    "LiveEqSpoof",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset(),
+                )
+            # Even with 0 axioms, unregistered `realParent.eq_2` must NOT hide as a compiler helper:
+            live_eq_zero = Path(td) / "LiveEqSpoofZero.lean"
+            live_eq_zero.write_text(
+                "import Lean.Elab.Command\n"
+                "def realParent (n : Nat) : Nat := n\n"
+                "open Lean in\n"
+                "run_elab do\n"
+                "  let t := mkConst ``True\n"
+                "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
+                "  addDecl (.thmDecl { name := `realParent.eq_2, "
+                "levelParams := [], type := ty, value := pf })\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_2"):
+                checker.compile_and_audit_module(
+                    live_eq_zero,
+                    "LiveEqSpoofZero",
                     allowed_authored=frozenset(),
                     allowed_compiler=frozenset({"propext"}),
                     forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,

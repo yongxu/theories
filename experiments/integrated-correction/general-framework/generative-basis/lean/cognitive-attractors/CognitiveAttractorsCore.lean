@@ -18,17 +18,17 @@ separately at Stratum 2):
 1. **Joy / Sufficiency (`够`) vs. Hedonic Neutral Trap vs. Craving Ratchet (`贪` / Six Desires) (§1):**
    - Single shared resource-conservation plant `SufficiencyState := { ref, res }` with three
      reference-update modes (`liveJoySufficiency`, `hedonicNeutralTrap`, `cravingRatchet`):
-     - `live_joy_sufficiency_stays_viable_with_headroom`: anchored baseline `rBase < renew`
+     - `live_joy_sufficiency_stays_viable_with_headroom`: under `floor ≤ r₀` and `rBase < renew`,
        preserves `Viability.Kernel` (`floor ≤ res`) AND `OpenFuture` for `headroomTarget floor margin`
        for ANY `margin : Nat`.
-     - `hedonic_neutral_trap_lacks_headroom`: immediate hedonic adaptation (`ref' = renew`) stays
+     - `hedonic_neutral_trap_lacks_headroom`: under `floor ≤ r₀` and `r₀ < floor + margin`, stays
        inside `Viability.Kernel` yet provably FAILS `OpenFuture` for `headroomTarget floor margin`
-       when `r₀ < floor + margin` (exact separation of flat survival vs. flourishing joy).
-     - `craving_ratchet_drains_any_finite_renewal`: upward-sticky escalation (`0 < stepUp`) outruns
+       (exact separation of flat survival vs. flourishing joy).
+     - `craving_ratchet_drains_any_finite_renewal`: under `0 < floor` and `0 < stepUp`, outruns
        ANY finite renewal `renew`, hitting `res = 0 < floor` at explicit `T = renew + (r₀ + renew * renew)`
        and refuting BOTH `Viability.Kernel` and `OpenFuture`.
      - `joy_vs_craving_ratchet_three_way_separation`: unified 3-way separation on the SAME initial
-       state `⟨rBase, r₀⟩`.
+       state `⟨rBase, r₀⟩` (see theorem docstring for exact hypotheses).
      - `desire_loop_locks_when_reading_craving_share`: direct join to `Becoming.ClosedCapture.lock_outlives_loss`
        and `turned_by_loss`.
 2. **Benign Emulation (`见贤思齐`) vs. Passive Resentment vs. Malicious Envy (`妒`) & Relative-Position Blindness (§2):**
@@ -36,8 +36,8 @@ separately at Stratum 2):
      `rise_needs_fall`, `keeps_add`, `Race.greatest_ends`, and `RaceWithin.same_positions_apart`.
    - `positional_score_prefers_sabotage_over_mutual_growth`: difference-free exact `Nat` positional
      preference `PosBetter` strictly prefers spiteful sabotage `(sA - cSelf, sB - cOther)` over
-     mutual growth `(sA + g, sB + g + 1)` whenever `cSelf < cOther`, even though joint reserve
-     strictly drops.
+     mutual growth `(sA + g, sB + g + 1)` under `cSelf < cOther`, `cSelf ≤ sA`, and `cOther ≤ sB`,
+     even though joint reserve strictly decreases.
    - Shared two-agent plant `EnvyState := { skillA, skillB, resA, resB }` with three modes
      (`benignEmulation`, `passiveResentment`, `maliciousEnvy`):
      - `benign_emulation_preserves_joint_viability_and_skill_catchup`,

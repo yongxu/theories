@@ -5,13 +5,13 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T124042.070355Z",
+  "utc": "20261203T125827.575913Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "CognitiveAttractorsCore": {
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
-      "sha256": "7f8cd58c769e9d42a209fbe467710b99dc07732d863eb78098e7c395b33e9c38",
+      "sha256": "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee",
       "axiom_policy": "zero-axiom-authored (Std transitive import; compiler .mk.injEq reported transparently; zero transitive Mathlib)",
       "header_imports": [
         "Becoming.ClosedCapture",
@@ -257,7 +257,7 @@
     },
     "CognitiveAttractorsPhaseTransitions": {
       "file": "cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
-      "sha256": "4d705d33cf3018efff8200e418af32811e3b4afb549ba54f46d4828490b91112",
+      "sha256": "b4b9aa98fbd2b5ae325e63418de984550f5b7c0d7a639a301577379e8ff1b5fa",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "ConstructiveSynthesis.VilleSupermartingale",

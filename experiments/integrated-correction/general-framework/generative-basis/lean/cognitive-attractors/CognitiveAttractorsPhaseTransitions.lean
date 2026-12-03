@@ -45,26 +45,26 @@ Lean axioms `{propext, Classical.choice, Quot.sound}`, `0` custom axioms, `0` `s
 3. **Coupled Theory-of-Mind Paranoia Spiral vs. Reality-Anchored Calibrated Mentalizing
    (`tom_paranoia_spiral_vs_damped_mentalizing_dichotomy`, `tomOrbit_error_closed_form`,
    `reality_anchored_tom_converges_to_true_intent`):**
-   - For two actually benign agents (`trueHostile = 0`), undamped mutual projection `γ₁ * γ₂ > 1`
-     escapes every finite positive-weight sublevel `R` in `2k` steps from ANY non-zero initial
-     misunderstanding `p₀ ≠ (0, 0)`; reality-damping `μ₁, μ₂ ≤ 1` compressing
-     `((1 - μ₁) * γ₁) * ((1 - μ₂) * γ₂) ≤ 1` restores eternal `Becoming.Viability.Kernel`, and
-     saturated deadband communication (`zhigeCoupledProcess`) bounds suspicion in
-     `[-cap₁, cap₁] × [-cap₂, cap₂]` while silencing deadband noise `|m| ≤ τ`.
+   - Under positive gains `γ₁, γ₂ > 0`, `γ₁ * γ₂ > 1`, positive weights, and non-zero `p₀ ≠ (0, 0)`,
+     undamped cross-feedback escapes every finite positive-weight sublevel `R` in `2k` steps; with
+     `μ₁, μ₂ ≤ 1`, `((1 - μ₁) * γ₁) * ((1 - μ₂) * γ₂) ≤ 1`, and initial damped storage `≤ R`,
+     `Becoming.Viability.Kernel` holds; with `0 ≤ cap₁, cap₂` and initial box membership
+     `|p₀.1| ≤ cap₁ ∧ |p₀.2| ≤ cap₂`, `zhigeCoupledProcess` keeps the box invariant and stays `(0, 0)`
+     inside the deadband (see theorem docstring for exact response bound).
    - Under reality-anchored belief updating `tomStep lam eta m w = m + eta * (1 - lam) * (w - m)`,
      self-sealed paranoia (`lam = 1`) freezes false suspicion `m₀ ≠ w_true` forever, whereas any
      live reality pass-through (`lam < 1`, `0 < eta`, `eta * (1 - lam) ≤ 1`) contracts error
-     geometrically (`|m_t - w_true| = ρ^t * |m₀ - w_true|`) and converges to true partner intent
-     `w_true` within every `ε > 0`, conjoined with `PassThrough.passthrough_preserves_dist_yet_unaligned_ignores`
-     to preserve the insufficiency firewall.
+     geometrically (`|m_t - w_true| = ρ^t * |m₀ - w_true|`) and converges to `w_true` within every
+     `ε > 0`, conjoined with `PassThrough.passthrough_preserves_dist_yet_unaligned_ignores` to
+     preserve the insufficiency firewall.
 4. **Social Clarifying Inquiry vs. Silent Projection & Unified L2 Master Synthesis
    (`clarifying_inquiry_vs_silent_projection_separation`,
    `cognitive_phase_transitions_master_synthesis`):**
-   - Joins `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` and
-     `ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid` (silent projection yields
-     `maxActionKL = 0` and `α + β = 1` across every test/horizon, whereas 1-step active clarifying
-     inquiry attains strictly positive KL separation and `α₁ = β₁ = 1/4` with anytime
-     conditional-null false-alarm bound `≤ α`), collected into one concrete L2 master witness.
+   - Conjoins two separate results: `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation`
+     (concrete passive `maxActionKL = 0`, `α + β = 1` vs. 1-step active clarifying probe `α₁ = β₁ = 1/4`)
+     and `ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid` (proved for any separately
+     supplied kernel `K` meeting the conditional null `(K h).w true ≤ p₀`, bounding false alarms
+     `≤ α` at every finite horizon `T`), with selected witnesses collected in the L2 master theorem.
 -/
 
 namespace CognitiveAttractorsDynamics
