@@ -351,7 +351,7 @@ theorem finset_stochastic_sublevel_exit_bound {Obs ι : Type*} [Fintype Obs] [Fi
 
 /-! ### A non-vacuous witness: the bound holds for the pair and not for a part
 
-On a fair coin, two components swap a unit of storage depending on the latest coin flip `o : Bool`:
+On a fair coin, two components exchange 2 units of storage (0 ↔ 2) depending on the latest coin flip `o : Bool`:
 initially at `[]` component 1 holds `0` and component 2 holds `2`; after `o :: _` component 1 holds
 `2` if `o = true` and `0` if `o = false`, while component 2 holds `0` if `o = true` and `2` if
 `o = false`. Thus each component's next storage genuinely depends on the coin flip (`pingV₁ [true] = 2 ≠ 0 = pingV₁ [false]`)

@@ -5552,10 +5552,11 @@
       ],
       "glyphs": [
         "拟",
+        "界",
         "同",
         "分"
       ],
-      "l2_display": "ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 同[live](s, t)"
+      "l2_display": "ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 界同[live](s, t)"
     },
     {
       "theorem": "l2_gfp_fixed",

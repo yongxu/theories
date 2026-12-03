@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261203T112325.228714Z",
+  "utc": "20261203T205205.212130Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L2-continuous",
   "package": "BecomingMath",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/moving-feature-cone-checks/20261203T112325.228714Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/moving-feature-cone-checks/20261203T205205.212130Z",
   "bridge_module": "MovingFeatureCone",
   "compile_order": [
     "Becoming.Prelude",
@@ -465,13 +465,13 @@
   },
   "checker_sha256": {
     "check_moving_feature_cone.py": "acb2625dfeeb3c79cc66d3a4e9896d76483dff070851a5015c23991b907a104c",
-    "module_checker.py": "6609b6223fa49d5f652d588f133189c17354fbc3c64c3330b8ba9e83b349ce40",
+    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "7a71cc865f6c421ef130f052db8905dc39fd806c133fdf7a7fb952d4aa6d90ee"
+    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3"
   },
-  "runner_sha256": "f266f05620e622230181ef85fd2fe989ef086b083b4c22a081097dee12b53170",
+  "runner_sha256": "1684e5db607d82613f2d3ec40dab0c5b6884b3d5d0834dbe29c67fca88dcbe96",
   "source_commit": {
-    "main": "6332bc9108e19abd30d920971a4abd11ae1fe5ee",
+    "main": "f5b49193f31e4e0bcc50bbda5d1d09c090c73240",
     "copied": [
       "Becoming.Kernel.Diagonal.lean",
       "Becoming.Kernel.Enriched.lean",
@@ -488,161 +488,609 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.Prelude.log",
-      "Becoming.Grammar.log",
-      "Becoming.GrammarMap.log",
-      "Becoming.GrammarLaws.log",
-      "GenerativeCore.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Frame.log",
-      "Becoming.Recurrence.log",
-      "RelationalRenewal.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Labelled.log",
-      "Becoming.Laws.log",
-      "Becoming.Joint.log",
-      "Becoming.Experiment.log",
-      "Becoming.Mechanism.log",
-      "Becoming.CoreHelpers.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "Becoming.Flow.log",
-      "Becoming.Change.log",
-      "Becoming.Evolution.log",
-      "Becoming.Population.log",
-      "Becoming.Dissipation.log",
-      "Becoming.Locality.log",
-      "Becoming.Roles.log",
-      "Becoming.Reserve.log",
-      "Becoming.InAmounts.log",
-      "Becoming.Space.log",
-      "Becoming.Unfolding.log",
-      "Becoming.PredicateIteration.log",
-      "Becoming.Attraction.log",
-      "Becoming.Capture.log",
-      "Becoming.Branching.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Diagonal.log",
-      "Becoming.Context.log",
-      "Becoming.LevelsRelated.log",
-      "Becoming.Admission.log",
-      "Becoming.Regions.log",
-      "Becoming.Retaining.log",
-      "Becoming.Continuation.log",
-      "Becoming.Clearing.log",
-      "Becoming.Interdependence.log",
-      "Becoming.Feedback.log",
-      "Becoming.Testing.log",
-      "Becoming.Selection.log",
-      "Becoming.FinitePrefixFirewall.log",
-      "Becoming.Learning.log",
-      "Becoming.Description.log",
-      "Becoming.Decidedness.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Refinement.log",
-      "Becoming.Identification.log",
-      "Becoming.PaceCore.log",
-      "Becoming.Pace.log",
-      "Becoming.Premises.log",
-      "Becoming.Sampling.log",
-      "Becoming.Histories.log",
-      "Becoming.Likeness.log",
-      "Becoming.Joining.log",
-      "Becoming.Segmentation.log",
-      "Becoming.Granularity.log",
-      "Becoming.CommonResponse.log",
-      "Becoming.Viability.log",
-      "InquirySufficiency.log",
-      "Becoming.Keeping.log",
-      "Becoming.JointKeeping.log",
-      "Becoming.Lasting.log",
-      "Becoming.Seeking.log",
-      "Becoming.SeekingRuns.log",
-      "Becoming.Enough.log",
-      "Becoming.Settling.log",
-      "Becoming.LastChange.log",
-      "Becoming.BandRest.log",
-      "Becoming.RegimeMargin.log",
-      "Becoming.WayStepCore.log",
-      "Becoming.MultiScaleViability.log",
-      "Becoming.PacedStock.log",
-      "Becoming.Weighted.log",
-      "Becoming.Typicality.log",
-      "Becoming.ConditionalWeights.log",
-      "Becoming.Blanket.log",
-      "Becoming.Inquiry.log",
-      "Becoming.Narrowing.log",
-      "Becoming.ShownOrder.log",
-      "Becoming.ReadingLoop.log",
-      "Becoming.Ideals.log",
-      "Becoming.RuleCapture.log",
-      "Becoming.LumpingCore.log",
-      "Becoming.ClosedCapture.log",
-      "Becoming.SelectionTerm.log",
-      "Becoming.Integers.log",
-      "Becoming.Reproduction.log",
-      "Becoming.SelectionLevels.log",
-      "Becoming.RuleShaping.log",
-      "Becoming.PoolFromCourse.log",
-      "Becoming.Response.log",
-      "Becoming.Counterfactual.log",
-      "Becoming.SelectionGap.log",
-      "Becoming.SelectionPoolCore.log",
-      "Becoming.SelectionPool.log",
-      "Becoming.Openness.log",
-      "Becoming.Resolution.log",
-      "Becoming.Entropy.log",
-      "Becoming.SelectionReach.log",
-      "Becoming.DrawnBeyond.log",
-      "Becoming.Lexical.log",
-      "Becoming.Frontier.log",
-      "Becoming.Optimum.log",
-      "Becoming.CoupledDrawers.log",
-      "Becoming.Horizon.log",
-      "Becoming.Distinguishing.log",
-      "Becoming.Parting.log",
-      "Becoming.Onward.log",
-      "Becoming.LawAlongRun.log",
-      "Becoming.Extension.log",
-      "Becoming.Bundles.log",
-      "Becoming.Identity.log",
-      "Becoming.Persistence.log",
-      "Becoming.ContinuedClasses.log",
-      "Becoming.EventualWidening.log",
-      "Becoming.ReachableRanges.log",
-      "Becoming.TimedResponse.log",
-      "Becoming.Undecided.log",
-      "Becoming.Junctures.log",
-      "Becoming.Learnable.log",
-      "Becoming.HistoryLanguages.log",
-      "Becoming.HistoryIdeals.log",
-      "Becoming.Verification.log",
-      "Becoming.LimitVerification.log",
-      "Becoming.LearnableRuns.log",
-      "Becoming.LearningRuns.log",
-      "Becoming.Commuting.log",
-      "Becoming.JointPlans.log",
-      "Becoming.Exclusion.log",
-      "Becoming.Propagation.log",
-      "Becoming.Regulation.log",
-      "Becoming.SetPointOptimum.log",
-      "Becoming.FreeEnergyGuarantees.log",
-      "Becoming.Composition.log",
-      "Becoming.OpenComposition.log",
-      "Becoming.AdaptiveLoops.log",
-      "AlignmentReals.log",
       "MovingFeatureCone.log",
       "MovingFeatureConeAxiomAudit.log",
       "MovingFeatureConeSignatures.log",
       "MovingFeatureConeEnvAudit.log"
     ],
-    "reused": {},
+    "reused": {
+      "Becoming.Prelude.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Grammar.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.GrammarMap.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "GenerativeCore.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Recurrence.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "RelationalRenewal.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Labelled.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Laws.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Joint.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Experiment.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Mechanism.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Change.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Evolution.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Population.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Dissipation.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Locality.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Roles.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Reserve.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.InAmounts.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Space.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Unfolding.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.PredicateIteration.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Attraction.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Capture.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Branching.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Diagonal.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Context.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.LevelsRelated.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Admission.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Regions.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Retaining.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Continuation.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Clearing.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Interdependence.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Feedback.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Testing.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Selection.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.FinitePrefixFirewall.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Learning.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Description.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Decidedness.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Refinement.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Identification.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.PaceCore.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Pace.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Premises.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Sampling.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Histories.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Likeness.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Joining.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Segmentation.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Granularity.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.CommonResponse.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Viability.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "InquirySufficiency.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Keeping.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.JointKeeping.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Lasting.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Seeking.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SeekingRuns.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Enough.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Settling.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.LastChange.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.BandRest.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.RegimeMargin.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.WayStepCore.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.MultiScaleViability.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.PacedStock.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Weighted.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Typicality.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.ConditionalWeights.log": {
+        "utc": "20261203T204422.149540Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261203T204422.149540Z"
+      },
+      "Becoming.Blanket.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Inquiry.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Narrowing.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.ShownOrder.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.ReadingLoop.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Ideals.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.RuleCapture.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.LumpingCore.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.ClosedCapture.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionTerm.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Integers.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Reproduction.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionLevels.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.RuleShaping.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.PoolFromCourse.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Response.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Counterfactual.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionGap.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionPoolCore.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionPool.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Openness.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Resolution.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Entropy.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.SelectionReach.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.DrawnBeyond.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Lexical.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Frontier.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Optimum.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.CoupledDrawers.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Horizon.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Distinguishing.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Parting.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Onward.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.LawAlongRun.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Extension.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Bundles.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Identity.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Persistence.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.ContinuedClasses.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.EventualWidening.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.ReachableRanges.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.TimedResponse.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Undecided.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Junctures.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Learnable.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.HistoryLanguages.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.HistoryIdeals.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.Verification.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.LimitVerification.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.LearnableRuns.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.LearningRuns.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Commuting.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.JointPlans.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Exclusion.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Propagation.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Regulation.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.SetPointOptimum.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.FreeEnergyGuarantees.log": {
+        "utc": "20261203T204531.022085Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261203T204531.022085Z"
+      },
+      "Becoming.Composition.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.OpenComposition.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "Becoming.AdaptiveLoops.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      },
+      "AlignmentReals.log": {
+        "utc": "20261203T204422.149314Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261203T204422.149314Z"
+      }
+    },
     "keys": {
       "Becoming.Prelude.log": "b597ed8d177f3156ed8b4f2818e3889a83031fcff120ac52a8a6e7717d0aa869",
       "Becoming.Grammar.log": "0718cfdcd9fa2befda7795e1c5368b56cb7b40077555f0e73b396d311e25f0e0",
@@ -799,162 +1247,13 @@
       "MovingFeatureConeEnvAudit.log": "95357d69fe9050be0e669f57e2df323bc736af8cbc0ff8232a51c2ebb008eba6"
     },
     "seconds": {
-      "version.log": 0.075,
-      "Becoming.Prelude.log": 1.649,
-      "Becoming.Grammar.log": 1.124,
-      "Becoming.GrammarMap.log": 0.897,
-      "Becoming.GrammarLaws.log": 2.505,
-      "GenerativeCore.log": 0.693,
-      "Becoming.Kernel.Modal.log": 0.775,
-      "Becoming.Frame.log": 0.73,
-      "Becoming.Recurrence.log": 0.991,
-      "RelationalRenewal.log": 1.127,
-      "Becoming.Amounts.log": 0.801,
-      "Becoming.Renewal.log": 0.923,
-      "Becoming.World.log": 1.409,
-      "Becoming.Witnesses.log": 0.749,
-      "Becoming.Dependence.log": 1.338,
-      "Becoming.Restoration.log": 0.613,
-      "Becoming.Arising.log": 0.872,
-      "Becoming.Labelled.log": 1.129,
-      "Becoming.Laws.log": 0.482,
-      "Becoming.Joint.log": 0.851,
-      "Becoming.Experiment.log": 0.552,
-      "Becoming.Mechanism.log": 0.576,
-      "Becoming.CoreHelpers.log": 0.82,
-      "Becoming.Kernel.DissipativeOpen.log": 1.972,
-      "Becoming.Flow.log": 1.24,
-      "Becoming.Change.log": 0.805,
-      "Becoming.Evolution.log": 1.154,
-      "Becoming.Population.log": 1.54,
-      "Becoming.Dissipation.log": 1.269,
-      "Becoming.Locality.log": 0.897,
-      "Becoming.Roles.log": 1.466,
-      "Becoming.Reserve.log": 1.143,
-      "Becoming.InAmounts.log": 1.235,
-      "Becoming.Space.log": 1.371,
-      "Becoming.Unfolding.log": 0.878,
-      "Becoming.PredicateIteration.log": 0.798,
-      "Becoming.Attraction.log": 0.741,
-      "Becoming.Capture.log": 0.553,
-      "Becoming.Branching.log": 1.63,
-      "Becoming.Kernel.Diagonal.log": 0.549,
-      "Becoming.Kernel.FiniteCounting.log": 0.58,
-      "Becoming.Diagonal.log": 1.247,
-      "Becoming.Context.log": 0.771,
-      "Becoming.LevelsRelated.log": 0.541,
-      "Becoming.Admission.log": 1.674,
-      "Becoming.Regions.log": 0.685,
-      "Becoming.Retaining.log": 1.437,
-      "Becoming.Continuation.log": 1.091,
-      "Becoming.Clearing.log": 0.878,
-      "Becoming.Interdependence.log": 5.477,
-      "Becoming.Feedback.log": 1.749,
-      "Becoming.Testing.log": 1.431,
-      "Becoming.Selection.log": 20.669,
-      "Becoming.FinitePrefixFirewall.log": 0.45,
-      "Becoming.Learning.log": 1.838,
-      "Becoming.Description.log": 0.735,
-      "Becoming.Decidedness.log": 1.971,
-      "Becoming.Kernel.Enriched.log": 1.036,
-      "Becoming.Refinement.log": 1.272,
-      "Becoming.Identification.log": 14.266,
-      "Becoming.PaceCore.log": 0.91,
-      "Becoming.Pace.log": 0.892,
-      "Becoming.Premises.log": 1.581,
-      "Becoming.Sampling.log": 0.976,
-      "Becoming.Histories.log": 1.547,
-      "Becoming.Likeness.log": 3.307,
-      "Becoming.Joining.log": 2.04,
-      "Becoming.Segmentation.log": 0.803,
-      "Becoming.Granularity.log": 2.342,
-      "Becoming.CommonResponse.log": 3.174,
-      "Becoming.Viability.log": 1.203,
-      "InquirySufficiency.log": 0.777,
-      "Becoming.Keeping.log": 1.183,
-      "Becoming.JointKeeping.log": 0.958,
-      "Becoming.Lasting.log": 1.363,
-      "Becoming.Seeking.log": 0.418,
-      "Becoming.SeekingRuns.log": 0.457,
-      "Becoming.Enough.log": 0.533,
-      "Becoming.Settling.log": 0.854,
-      "Becoming.LastChange.log": 0.808,
-      "Becoming.BandRest.log": 0.474,
-      "Becoming.RegimeMargin.log": 3.116,
-      "Becoming.WayStepCore.log": 1.814,
-      "Becoming.MultiScaleViability.log": 2.688,
-      "Becoming.PacedStock.log": 2.058,
-      "Becoming.Weighted.log": 2.531,
-      "Becoming.Typicality.log": 1.299,
-      "Becoming.ConditionalWeights.log": 0.993,
-      "Becoming.Blanket.log": 0.928,
-      "Becoming.Inquiry.log": 0.521,
-      "Becoming.Narrowing.log": 1.172,
-      "Becoming.ShownOrder.log": 0.834,
-      "Becoming.ReadingLoop.log": 1.771,
-      "Becoming.Ideals.log": 1.38,
-      "Becoming.RuleCapture.log": 14.455,
-      "Becoming.LumpingCore.log": 0.563,
-      "Becoming.ClosedCapture.log": 21.27,
-      "Becoming.SelectionTerm.log": 1.659,
-      "Becoming.Integers.log": 0.774,
-      "Becoming.Reproduction.log": 2.109,
-      "Becoming.SelectionLevels.log": 1.762,
-      "Becoming.RuleShaping.log": 1.535,
-      "Becoming.PoolFromCourse.log": 0.805,
-      "Becoming.Response.log": 0.939,
-      "Becoming.Counterfactual.log": 1.806,
-      "Becoming.SelectionGap.log": 0.731,
-      "Becoming.SelectionPoolCore.log": 0.528,
-      "Becoming.SelectionPool.log": 0.749,
-      "Becoming.Openness.log": 1.119,
-      "Becoming.Resolution.log": 1.924,
-      "Becoming.Entropy.log": 2.416,
-      "Becoming.SelectionReach.log": 1.072,
-      "Becoming.DrawnBeyond.log": 1.097,
-      "Becoming.Lexical.log": 19.209,
-      "Becoming.Frontier.log": 1.214,
-      "Becoming.Optimum.log": 9.082,
-      "Becoming.CoupledDrawers.log": 1.125,
-      "Becoming.Horizon.log": 0.67,
-      "Becoming.Distinguishing.log": 0.631,
-      "Becoming.Parting.log": 1.274,
-      "Becoming.Onward.log": 1.197,
-      "Becoming.LawAlongRun.log": 1.681,
-      "Becoming.Extension.log": 0.53,
-      "Becoming.Bundles.log": 1.038,
-      "Becoming.Identity.log": 2.516,
-      "Becoming.Persistence.log": 1.285,
-      "Becoming.ContinuedClasses.log": 1.54,
-      "Becoming.EventualWidening.log": 1.069,
-      "Becoming.ReachableRanges.log": 3.945,
-      "Becoming.TimedResponse.log": 1.046,
-      "Becoming.Undecided.log": 1.096,
-      "Becoming.Junctures.log": 1.181,
-      "Becoming.Learnable.log": 0.819,
-      "Becoming.HistoryLanguages.log": 0.685,
-      "Becoming.HistoryIdeals.log": 1.041,
-      "Becoming.Verification.log": 23.089,
-      "Becoming.LimitVerification.log": 1.311,
-      "Becoming.LearnableRuns.log": 0.802,
-      "Becoming.LearningRuns.log": 0.596,
-      "Becoming.Commuting.log": 0.841,
-      "Becoming.JointPlans.log": 0.625,
-      "Becoming.Exclusion.log": 0.961,
-      "Becoming.Propagation.log": 1.223,
-      "Becoming.Regulation.log": 2.769,
-      "Becoming.SetPointOptimum.log": 1.36,
-      "Becoming.FreeEnergyGuarantees.log": 1.196,
-      "Becoming.Composition.log": 1.218,
-      "Becoming.OpenComposition.log": 2.641,
-      "Becoming.AdaptiveLoops.log": 2.23,
-      "AlignmentReals.log": 26.346,
-      "MovingFeatureCone.log": 19.535,
-      "MovingFeatureConeAxiomAudit.log": 8.838,
-      "MovingFeatureConeSignatures.log": 16.544,
-      "MovingFeatureConeEnvAudit.log": 4.105
+      "version.log": 0.05,
+      "MovingFeatureCone.log": 12.692,
+      "MovingFeatureConeAxiomAudit.log": 3.317,
+      "MovingFeatureConeSignatures.log": 2.931,
+      "MovingFeatureConeEnvAudit.log": 3.652
     },
-    "wall_seconds": 216.614
+    "wall_seconds": 23.052
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -966,6 +1265,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1030,6 +1330,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1093,6 +1394,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1156,6 +1458,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1212,10 +1515,133 @@
       "warning/slowing-down-verification.json"
     ],
     "GenerativeCore": [
-      "conditional/renewal/renewal-bridge-verification.json"
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "multi-level-codes/multi-level-codes-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-frontier/open-frontier-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "umegaki-dpi/umegaki-dpi-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.Modal": [
-      "conditional/renewal/renewal-bridge-verification.json"
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "multi-level-codes/multi-level-codes-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-frontier/open-frontier-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "umegaki-dpi/umegaki-dpi-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Frame": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1225,6 +1651,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1288,6 +1715,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1348,6 +1776,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/relational-renewal-verification.json",
       "deeper/renewal-recovery-verification.json",
@@ -1455,6 +1884,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1521,6 +1951,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1587,6 +2018,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1653,6 +2085,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1715,6 +2148,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1781,6 +2215,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1847,6 +2282,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1912,6 +2348,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1971,6 +2408,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2027,6 +2465,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2086,6 +2525,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -2153,6 +2593,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2209,6 +2650,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2272,6 +2714,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2335,6 +2778,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2397,6 +2841,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2461,6 +2906,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -2535,6 +2981,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2599,6 +3046,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2663,6 +3111,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2727,6 +3176,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2791,6 +3241,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2855,6 +3306,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2915,6 +3367,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -2978,6 +3431,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3040,6 +3494,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3097,6 +3552,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3152,6 +3608,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -3220,6 +3677,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3276,7 +3734,57 @@
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.Diagonal": [
-      "conditional/renewal/renewal-bridge-verification.json"
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "multi-level-codes/multi-level-codes-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-frontier/open-frontier-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "umegaki-dpi/umegaki-dpi-verification.json",
+      "universal-kernel/universal-kernel-verification.json"
     ],
     "Becoming.Kernel.FiniteCounting": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3285,6 +3793,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3340,6 +3849,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3393,6 +3903,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3453,6 +3964,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3509,6 +4021,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -3577,6 +4090,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3637,6 +4151,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3693,6 +4208,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3749,6 +4265,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3809,6 +4326,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3869,6 +4387,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3925,6 +4444,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -3980,6 +4500,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -4045,6 +4566,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4098,6 +4620,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4151,6 +4674,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4203,6 +4727,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4251,7 +4776,61 @@
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.Enriched": [
-      "conditional/renewal/renewal-bridge-verification.json"
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "multi-level-codes/multi-level-codes-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-frontier/open-frontier-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "umegaki-dpi/umegaki-dpi-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Refinement": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4260,6 +4839,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4314,6 +4894,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4368,6 +4949,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4420,6 +5002,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4468,6 +5051,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4526,6 +5110,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4581,6 +5166,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4642,6 +5228,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4695,6 +5282,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4746,6 +5334,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4808,6 +5397,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4856,6 +5446,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4912,6 +5503,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -4968,6 +5560,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -5091,6 +5684,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5139,6 +5733,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5187,6 +5782,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5244,6 +5840,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5302,6 +5899,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5353,6 +5951,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5411,6 +6010,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5468,6 +6068,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5522,6 +6123,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5572,6 +6174,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5622,6 +6225,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5669,6 +6273,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5717,6 +6322,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5764,6 +6370,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5818,6 +6425,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -5872,6 +6480,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -5919,6 +6528,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -5968,6 +6578,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -6053,6 +6664,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6101,6 +6713,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -6151,6 +6764,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -6196,6 +6810,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -6250,6 +6865,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -6295,6 +6911,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -6341,6 +6958,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -6386,6 +7004,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -6435,6 +7054,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -6484,6 +7104,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6532,6 +7153,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -6576,6 +7198,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6621,6 +7244,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6667,6 +7291,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
@@ -6724,6 +7349,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "free-energy/cells-under-noise-verification.json",
@@ -6777,6 +7403,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261018T164220.815903Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261018T190110.587858Z/verification.json",
@@ -6830,6 +7457,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
@@ -6871,6 +7499,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
@@ -6913,6 +7542,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -6963,6 +7593,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -7012,6 +7643,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -7061,6 +7693,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -7112,6 +7745,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -7156,6 +7790,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7209,6 +7844,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -7260,6 +7896,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -7304,6 +7941,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -7350,6 +7988,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7397,6 +8036,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -7454,6 +8094,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -7504,6 +8145,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7550,6 +8192,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7596,6 +8239,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -7650,6 +8294,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7700,6 +8345,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -7753,6 +8399,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7803,6 +8450,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7849,6 +8497,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7899,6 +8548,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -7950,6 +8600,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
@@ -8000,6 +8651,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -8047,6 +8699,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -8097,6 +8750,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -8141,6 +8795,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -8192,6 +8847,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -8236,6 +8892,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -8280,6 +8937,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -8328,6 +8986,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -8379,6 +9038,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -8423,6 +9083,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -8474,6 +9135,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -8524,6 +9186,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -8572,6 +9235,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "free-energy/cells-under-noise-verification.json",
@@ -8622,6 +9286,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "free-energy/cells-under-noise-verification.json",
@@ -8670,6 +9335,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -8719,6 +9385,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -8767,6 +9434,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -8813,6 +9481,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -8857,6 +9526,7 @@
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
@@ -8897,6 +9567,7 @@
       "becoming-reals/becoming-reals-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "daoli-l2/daoli-native-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
@@ -9323,9 +9994,9 @@
     "MovingFeatureConeSignatures.lean": "e1883526efb4525ab32ad2004eb9f2728312dabcfa2c9c1fe660a6c3b12c9e5a",
     "MovingFeatureConeSignatures.log": "4a1b067a59471c5cc4a4b2b92b481186d2a001ef3150e13f9eb0e5d197f85008",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "audit_support.py": "7a71cc865f6c421ef130f052db8905dc39fd806c133fdf7a7fb952d4aa6d90ee",
+    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "6609b6223fa49d5f652d588f133189c17354fbc3c64c3330b8ba9e83b349ce40",
+    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

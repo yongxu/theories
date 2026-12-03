@@ -146,13 +146,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
       "role": "receipt",
-      "sha256": "1cc8b9e77cf6e850811d88d62f8d71a920a8b51f085b30cae363f1603580354f",
+      "sha256": "093f2d8df131a3e676f4cbce18183aecd9e12fc26e12e1e6fd60fcbc9f083a43",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "4d0d3bac8e8104c064500a2e773c9c21e9609078a370b71a3234a8fc3028df59",
+      "sha256": "c25c19dc5de7774b35829cbefa2793fd62c48ffa3392219f24c14ce414627be3",
       "declarations": []
     }
   ],

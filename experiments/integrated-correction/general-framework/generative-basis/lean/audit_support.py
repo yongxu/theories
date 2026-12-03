@@ -34,6 +34,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+CHAR_LIT_RE = re.compile(
+    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+)
+
+
+def _is_lean_ident_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "_'!?»."
+
+
 def code_only(source):
     output, i, depth, quoted = [], 0, 0, False
     n = len(source)
@@ -68,6 +77,12 @@ def code_only(source):
             end = n if end == -1 else end
             output.append(" " * (end - i))
             i = end
+        elif (
+            char == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
+            and (literal := CHAR_LIT_RE.match(source, i))
+        ):
+            output.append(" " * (literal.end() - i))
+            i = literal.end()
         elif char == '"':
             quoted = True
             output.append(" ")
@@ -85,9 +100,26 @@ SCOPE_OPEN = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section)\b\s*(\S*)
 MUTUAL_OPEN = re.compile(r"^\s*mutual\s*$")
 SCOPE_END = re.compile(r"^\s*end(?:\s+\S+)?\s*$")
 # A declaration at any indentation, after `open … in`, attributes (`@[simp]`) and modifiers.
+IN_PREFIX = r"(?:open|variable|universes?|include|omit|set_option)\b.*?\bin"
+MODIFIER = r"(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)"
+MODIFIER_LINE_RE = re.compile(rf"^\s*(?:(?:{IN_PREFIX})\s*)*((?:{MODIFIER}\s*)*)$")
+
+
+def has_private_modifier(lines: list[str], idx: int, modifiers: str) -> bool:
+    while True:
+        if re.search(r"\bprivate\b", re.sub(r"@\[[^\]]*\]", "", modifiers)):
+            return True
+        idx -= 1
+        if idx < 0:
+            return False
+        previous = MODIFIER_LINE_RE.fullmatch(lines[idx])
+        if previous is None:
+            return False
+        modifiers = previous[1]
+
+
 DECLARATION = re.compile(
-    r"^\s*(?:(?:open|variable|universe|include|omit)\b.*?\bin\s+)*"
-    r"((?:(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)\s*)*)"
+    rf"^\s*(?:{IN_PREFIX}\s+)*((?:{MODIFIER}\s*)*)"
     r"(theorem|lemma|def|abbrev|structure|inductive|class|instance)\b(.*)$"
 )
 # A declared name runs to the first space, colon or bracket (primes and `!`/`?` included).
@@ -115,7 +147,8 @@ def scan(source):
     imports = re.findall(r"^import\s+(.+)$", code, re.M)
     _require(all(item.strip() in {"Std", "GenerativeCore"} for item in imports), imports)
     scopes, named, private, unnamed = [], [], [], []
-    for number, line in enumerate(code.splitlines(), 1):
+    lines = code.splitlines()
+    for number, line in enumerate(lines, 1):
         scope = SCOPE_OPEN.match(line)
         if scope:
             scopes.append((scope[1], scope[2]))
@@ -144,7 +177,7 @@ def scan(source):
         else:
             prefix = ".".join(n for k, n in scopes if k == "namespace" and n)
             full = prefix + "." + name if prefix else name
-        (private if re.search(r"\bprivate\b", modifiers) else named).append({"kind": kind, "name": full})
+        (private if has_private_modifier(lines, number - 1, modifiers) else named).append({"kind": kind, "name": full})
     # A section may stay open to the end of the file; a namespace may not.
     _require(not [s for s in scopes if s[0] != "section"], scopes)
     _require(named, "No declarations found in source")

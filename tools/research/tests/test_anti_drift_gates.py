@@ -10,6 +10,7 @@ Enforces on every active Lean package (pure stdlib, `-O`-safe, no Lean invocatio
 """
 from __future__ import annotations
 
+import ast
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -34,15 +35,37 @@ LEGACY_SRC_DIRS = frozenset({
 SCOPE_OPEN_RE = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section)\b\s*(\S*)")
 MUTUAL_OPEN_RE = re.compile(r"^\s*mutual\s*$")
 SCOPE_END_RE = re.compile(r"^\s*end(?:\s+\S+)?\s*$")
+IN_PREFIX = r"(?:open|variable|universes?|include|omit|set_option)\b.*?\bin"
+MODIFIER = r"(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)"
+MODIFIER_LINE_RE = re.compile(rf"^\s*(?:(?:{IN_PREFIX})\s*)*((?:{MODIFIER}\s*)*)$")
+
+
+def has_private_modifier(lines: list[str], idx: int, modifiers: str) -> bool:
+    while True:
+        if re.search(r"\bprivate\b", re.sub(r"@\[[^\]]*\]", "", modifiers)):
+            return True
+        idx -= 1
+        if idx < 0:
+            return False
+        previous = MODIFIER_LINE_RE.fullmatch(lines[idx])
+        if previous is None:
+            return False
+        modifiers = previous[1]
+
+
 THEOREM_DECL_RE = re.compile(
-    r"^\s*(?:(?:open|variable|universe|include|omit)\b.*?\bin\s+)*"
-    r"((?:(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)\s*)*)"
-    r"(theorem|lemma)\s+([^\s:(\[{⦃]+)"
+    rf"^\s*(?:{IN_PREFIX}\s+)*((?:{MODIFIER}\s*)*)"
+    r"(theorem|lemma)(?:\s+([^\s:(\[{⦃]+)|\s*$)"
 )
 BODY_TACTIC_RE = re.compile(
     r"\b(?:have|let|rw|simp|calc|cases|induction|match|intro|fun|linarith|omega|nlinarith|positivity|ring|aesop|norm_num|ext|apply|refine)\b"
 )
 FW_NAME_RE = re.compile(r"(not_entails|never_entails|firewall)", re.I)
+IDENT_COMPONENT = r"(?:«[^»]+»|[^\W\d_][\w'!?]*)"
+IDENT_RE = re.compile(rf"(?:_root_\.)?{IDENT_COMPONENT}(?:\.{IDENT_COMPONENT})*")
+ETA_RE = re.compile(
+    r"\bfun\s+((?:[A-Za-z_][\w']*\s+)+)=>\s*([A-Za-z_][\w.']*)((?:\s+[A-Za-z_][\w']*)+)(?=\s*[,⟩)])"
+)
 PRIMITIVE_TYPES = frozenset({
     "Nat", "Bool", "Prop", "Unit", "Int", "String", "Type", "Sort",
     "True", "False", "PUnit", "Empty", "Fin", "Option", "List", "Prod", "Sum",
@@ -54,7 +77,7 @@ LEAN_SYNTAX_WORDS = frozenset({
     "decide", "show", "from", "have", "in", "where",
 })
 LIMITATION_RE = re.compile(
-    r"not proved|what is not proved|outside this|outside the|correspondence|empirical|not checked|"
+    r"not proved|what is not proved|outside this|outside the (?:proof|scope|model|frame|theorem|formalism)\b|correspondence|empirical|not checked|"
     r"failure|wall|countermodel|sharpness|no ethical|no physical|limitation|beyond this|"
     r"does not show|does not establish|does not apply|leave undecided|undecided",
     re.I,
@@ -65,15 +88,16 @@ LAYER_TAG_ONLY_RE = re.compile(r"^L[0-3](?:-L[0-3])?-[a-z-]+\s*\(.*\)\s*$", re.S
 GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("alignment-reals/AlignmentReals.lean", "Becoming.AlignmentReals.linear_fa_leakage_hysteresis"),
     ("alignment-reals/AlignmentReals.lean", "Becoming.AlignmentReals.reverse_markov_failure_bound"),
+    ("becoming/Becoming/ActiveInquiryLoop.lean", "Becoming.ActiveInquiryLoop.ActiveProbeWitness.gRegime_rises"),
     ("becoming/Becoming/ActiveInquiryLoop.lean", "Becoming.ActiveInquiryLoop.threshold_blind_open_collapse"),
     ("becoming/Becoming/AlignmentSpine.lean", "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_admits_rival"),
+    ("becoming/Becoming/AlignmentSpine.lean", "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witnessTolLifts"),
     ("becoming/Becoming/AlignmentSpine.lean", "Becoming.AlignmentSpine.ComposedSpine.spineContract_tol_lifts"),
     ("becoming/Becoming/CatalyticDiagonal.lean", "Becoming.CatalyticDiagonal.catalytic_load_step_far"),
     ("becoming/Becoming/Frame.lean", "Becoming.widening_heals_iff"),
     ("becoming/Becoming/HandoffOptionEntry.lean", "Becoming.HandoffOptionEntry.posMass_coarse_eq_fiber"),
     ("becoming/Becoming/HandoffOptionEntry.lean", "Becoming.HandoffOptionEntry.totMass_coarse_eq_fiber"),
     ("becoming/Becoming/MasterSpine.lean", "Becoming.MasterSpine.masterSpine_admits_rival"),
-    ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.line_envelope_upper"),
     ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.pace_margin_feasibility_window"),
     ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.pace_margin_feasibility_window_exact"),
     ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.spanAligned_of_uniform"),
@@ -103,6 +127,7 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_of_le_smul"),
 })
 
+# After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
 # Shrinking ratchet for existing pure tuple-conjunction (`n >= 4` `∧`) theorems (0 new allowed).
 GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("affective-attractors/AffectiveAttractorsCore.lean", "AffectiveAttractors.empathy_widening_via_standpoint_invariant"),
@@ -115,19 +140,14 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/Change.lean", "Becoming.Web.change_readings"),
     ("becoming/Becoming/ConditionalWeights.lean", "Becoming.ConditionalWeights.Witness.record_reverses"),
     ("becoming/Becoming/ConleyResolution.lean", "Becoming.ConleyResolution.Witness.zero_le_needed"),
-    ("becoming/Becoming/ContinuingRevision.lean", "Becoming.ContinuingRevision.all_cycles"),
     ("becoming/Becoming/ContinuingRevision.lean", "Becoming.ContinuingRevision.all_cycles_amounts"),
     ("becoming/Becoming/ControlKernel.lean", "Becoming.ControlKernel.Witness.between"),
     ("becoming/Becoming/Correlation.lean", "Becoming.Correlation.Witness.premises_needed"),
     ("becoming/Becoming/Descent.lean", "Becoming.Brood.descended"),
     ("becoming/Becoming/DownstreamConcernAndMediatedReturn.lean", "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness"),
-    ("becoming/Becoming/DrawnBeyond.lean", "Becoming.DrawnBeyond.WithinSlack.balances"),
     ("becoming/Becoming/DrawnBeyond.lean", "Becoming.DrawnBeyond.WithinSlack.within_slack"),
     ("becoming/Becoming/Drift.lean", "Becoming.Drift.Favoured.two_members"),
     ("becoming/Becoming/Drift.lean", "Becoming.Drift.TwoMembers.one_generation"),
-    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.linExact"),
-    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.linFounded"),
-    ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.linInactive"),
     ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.ScopeCoEvolutionWitness.AssortmentLineage.witness_holds"),
     ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.assorted_wide_scope_emerges"),
     ("becoming/Becoming/EndogenousOrder.lean", "Becoming.EndogenousOrder.unassorted_myopic_trap"),
@@ -138,30 +158,20 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/EventualWideningInstances.lean", "Becoming.OwnCondition.disagreement"),
     ("becoming/Becoming/EventualWideningInstances.lean", "Becoming.Saturated.reverses"),
     ("becoming/Becoming/Evolution.lean", "Becoming.Drawdown.drawdown"),
-    ("becoming/Becoming/Evolution.lean", "Becoming.Drawdown.same_unsupported"),
     ("becoming/Becoming/Evolution.lean", "Becoming.unselected"),
     ("becoming/Becoming/EvolutionaryDrawdown.lean", "Becoming.EvolutionaryDrawdown.MajorTransitionWitness.integ_steps_check"),
     ("becoming/Becoming/ExchangePremises.lean", "Becoming.ExchangeLaw.contingent"),
     ("becoming/Becoming/Exclusion.lean", "Becoming.Excluding.first_step"),
-    ("becoming/Becoming/FamilyLaxViability.lean", "Becoming.ModeMenuWitness.step_of_eq"),
     ("becoming/Becoming/FormedLoops.lean", "Becoming.FormedLoops.sparseWorld_course"),
     ("becoming/Becoming/Founding.lean", "Becoming.Founding.Germline.sequestered_rises"),
     ("becoming/Becoming/FreeEnergyGuarantees.lean", "Becoming.FreeEnergyGuarantees.SharedModels.heldPair_choices"),
     ("becoming/Becoming/GrammarCases.lean", "Becoming.Overlap.continues_each"),
-    ("becoming/Becoming/GrammarLaws.lean", "Becoming.\u00ab\u5b9a\u540e\u904d\u540e\u5219\u6838\u4e3a\u5176\u5185\u6700\u7c97\u540c\u884c\u4e4b\u7c7b\u00bb"),
+    ("becoming/Becoming/GrammarLaws.lean", "Becoming.«定后遍后则核为其内最粗同行之类»"),
     ("becoming/Becoming/GroupEnding.lean", "Becoming.GroupEnding.Assorted.kept"),
-    ("becoming/Becoming/GroupEnding.lean", "Becoming.GroupEnding.Assorted.uniform"),
-    ("becoming/Becoming/GroupEnding.lean", "Becoming.GroupEnding.Exhausted.alike"),
     ("becoming/Becoming/GroupEnding.lean", "Becoming.GroupEnding.Exhausted.first_step"),
     ("becoming/Becoming/GroupEnding.lean", "Becoming.GroupEnding.Exhausted.next_step"),
-    ("becoming/Becoming/GroupMixing.lean", "Becoming.GroupMixing.Diluted.after_returns"),
-    ("becoming/Becoming/GroupMixing.lean", "Becoming.GroupMixing.Diluted.after_sized"),
-    ("becoming/Becoming/GroupMixing.lean", "Becoming.GroupMixing.Diluted.before_returns"),
-    ("becoming/Becoming/GroupMixing.lean", "Becoming.GroupMixing.Diluted.before_sized"),
     ("becoming/Becoming/GroupMixing.lean", "Becoming.GroupMixing.Diluted.diluted"),
     ("becoming/Becoming/GroupReturns.lean", "Becoming.GroupReturns.Threshold.either_verdict"),
-    ("becoming/Becoming/GroupReturns.lean", "Becoming.GroupReturns.Threshold.few_returns"),
-    ("becoming/Becoming/GroupReturns.lean", "Becoming.GroupReturns.Threshold.more_returns"),
     ("becoming/Becoming/Handoff.lean", "Becoming.Handoff.changed_form_with_valid_handoff"),
     ("becoming/Becoming/HeldPossible.lean", "Becoming.Oscillating.returning_has_both"),
     ("becoming/Becoming/HeldPossible.lean", "Becoming.RaisedEveryOther.both"),
@@ -173,12 +183,9 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/HexagramSequences.lean", "Becoming.Hexagram.Trigram.searched"),
     ("becoming/Becoming/HexagramSequences.lean", "Becoming.Hexagram.bo_fu"),
     ("becoming/Becoming/HexagramSequences.lean", "Becoming.Hexagram.named_exchanges"),
-    ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.alternates_flip_bottom"),
-    ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.alternates_flip_top"),
     ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.answers_shown_along_run"),
     ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.ends_not_told"),
     ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.lv_sole"),
-    ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.sameBetween_flip_end"),
     ("becoming/Becoming/HexagramSites.lean", "Becoming.Hexagram.tuanWhole_six"),
     ("becoming/Becoming/Identity.lean", "Becoming.Web.rename_tenure"),
     ("becoming/Becoming/InAmounts.lean", "Becoming.Pass.endless_keeps_from_rest"),
@@ -194,6 +201,7 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/KeepingWidening.lean", "Becoming.OpeningChain.forms_independent"),
     ("becoming/Becoming/KeepingWidening.lean", "Becoming.OpeningChain.within_not_fixed_origin"),
     ("becoming/Becoming/KeepingWidening.lean", "Becoming.Saturated.reverses_within"),
+    ("becoming/Becoming/LearnableRuns.lean", "Becoming.LearnableRuns.Merge.learnable_not_identifies"),
     ("becoming/Becoming/LevelComparability.lean", "Becoming.LevelComparability.ordinal_rung_both_verdicts"),
     ("becoming/Becoming/Listing.lean", "Becoming.Flow.byOccurrence_alike"),
     ("becoming/Becoming/ListingValuation.lean", "Becoming.ListingValuation.Informing.informing_lowers"),
@@ -209,7 +217,6 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.SandwichWitness.feas_trace_values"),
     ("becoming/Becoming/PacedStock.lean", "Becoming.PacedStock.SlackShortWitness.witness_summary"),
     ("becoming/Becoming/PairFlow.lean", "Becoming.PairFlow.NeedsAtCapacity.at_capacity"),
-    ("becoming/Becoming/PairFlow.lean", "Becoming.PairFlow.NeedsAtCapacity.gainless"),
     ("becoming/Becoming/PersistingChoices.lean", "Becoming.PersistingChoices.Forgoing.persists_not_selfConcerned"),
     ("becoming/Becoming/PlaceTransitionNets.lean", "Becoming.Net.cycle_premises"),
     ("becoming/Becoming/PolyComposition.lean", "Becoming.PolyComposition.CoupledSmallGainWitness.nonzero_bidirectional_coupling"),
@@ -220,6 +227,7 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/Population.lean", "Becoming.Expansion.counted"),
     ("becoming/Becoming/PremiseRecognition.lean", "Becoming.PremiseRecognition.optVal_misspec_tight_witness"),
     ("becoming/Becoming/Premises.lean", "Becoming.World.independent"),
+    ("becoming/Becoming/PremisesTogether.lean", "Becoming.IdleStep.premises_hold"),
     ("becoming/Becoming/PremisesTogether.lean", "Becoming.ListedPaths.premises_hold"),
     ("becoming/Becoming/Presence.lean", "Becoming.Presence.SameFuture.together_different_pasts"),
     ("becoming/Becoming/PulseSiteCapDiscovery.lean", "Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal"),
@@ -249,7 +257,7 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/Revision.lean", "Becoming.Revising.controlled_revision"),
     ("becoming/Becoming/RingTurns.lean", "Becoming.RingTurns.pair_four"),
     ("becoming/Becoming/RoomNet.lean", "Becoming.Rooms.before_window_moves"),
-    ("becoming/Becoming/RuleRebuilding.lean", "Becoming.RuleRebuilding.\u00ab\u6539\u800c\u6210\u9699\u5219\u5c3d\u00bb"),
+    ("becoming/Becoming/RuleRebuilding.lean", "Becoming.RuleRebuilding.«改而成隙则尽»"),
     ("becoming/Becoming/SampledFixation.lean", "Becoming.SampledFixation.TwoCarriers.two_members"),
     ("becoming/Becoming/SampledFixation.lean", "Becoming.SampledFixation.TwoMutated.two_members"),
     ("becoming/Becoming/SampledFixation.lean", "Becoming.SampledFixation.TwoSelected.two_members"),
@@ -258,44 +266,16 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/ScoreRepresentation.lean", "Becoming.ScoreRepresentation.comparison_does_not_yield_priority"),
     ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.AmongWins.among_wins"),
     ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.ByMeans.by_means"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.ByMeans.common"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Founding.assorted_equal"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Founding.assorted_returns"),
     ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Founding.either_verdict"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Founding.mixed_equal"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Founding.mixed_returns"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Sized.apart_common"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Sized.apart_returns"),
     ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Sized.either_verdict"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Sized.together_common"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.Sized.together_returns"),
     ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.WithinWins.within_wins"),
-    ("becoming/Becoming/SelectionLevels.lean", "Becoming.SelectionLevels.equal"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.arise"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.capped"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.displacement"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.exact"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.premises"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.stands"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Displacement.unit"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.arise"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.capped"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.exact"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.fed"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.premises"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Fed.stands"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.ariseSecond"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.cappedFirst"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.cappedSecond"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.exactFirst"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.exactSecond"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.inherited"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.same_step_fails"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.standsFirst"),
-    ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Inherited.standsSecond"),
     ("becoming/Becoming/SelectionPace.lean", "Becoming.SelectionPace.Swap.swap"),
     ("becoming/Becoming/SelectionTerm.lean", "Becoming.SelectionTerm.Doubling.doubling"),
-    ("becoming/Becoming/SelectionTerm.lean", "Becoming.SelectionTerm.Rising.exact"),
     ("becoming/Becoming/SelectionTerm.lean", "Becoming.SelectionTerm.Rising.rising"),
     ("becoming/Becoming/Space.lean", "Becoming.World.contingent"),
     ("becoming/Becoming/Space.lean", "Becoming.World.living_crosses"),
@@ -315,23 +295,27 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/Weightings.lean", "Becoming.Weighting.mixed_either_way"),
     ("becoming/Becoming/WorldRepresentation.lean", "Becoming.World.amounts_decided"),
     ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean", "ConstructiveSynthesis.ReflectiveCapture.lawvere_self_refining_unfolding_never_closes"),
+    ("constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean", "ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness"),
     ("daoli-l2/WisdomFirewallBifurcation.lean", "WisdomFirewallBifurcation.ji_xiong_hui_lin_lattice"),
     ("generative-viability/GenerativeViability/HoldBeforeSteering.lean", "GenerativeViability.inhibitory_hold_joins_heldForReading"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.situational_awareness_competing_clocks_and_blindspot"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations"),
+    ("immanent-chain/ImmanentChainDynamics.lean", "«通链定量».«深层透传与退化崩塌二分»"),
     ("layer-joins/LayerJoins/ClosedCones.lean", "LayerJoins.boundedStates_needed"),
     ("multi-level-codes/MultiLevelCodes/Learning.lean", "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever"),
-    ("multi-level-codes/MultiLevelCodes/Learning.lean", "MultiLevelCodes.Learning.iteratedCompTrace_preserves_atom"),
     ("overlapping-boundaries/OverlappingBoundaries/Core.lean", "OverlappingBoundaries.relative_position_trap_vs_absolute_viability"),
+    ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis"),
     ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis"),
     ("symbolic-flow/SymbolicFlow/Core.lean", "SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift"),
+    ("symbolic-flow/SymbolicFlow/Core.lean", "SymbolicFlow.hijacked_symbol_severs_passthrough_and_drains"),
 })
 
 # Shrinking ratchet for pre-Dec-3 / M3-retired modules lacking a full admission card.
 # ZERO exemption for DaoliL2 or any new packages (FrontierB, CognitiveAttractors).
 GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "AffectiveAttractors",
+    "BecomingReals",
     "FiniteProbKrylov",
     "GenerativeViability",
     "ImmanentChain",
@@ -343,6 +327,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.ContextJoin",
     "LayerJoins.Dephasing",
     "LayerJoins.DiagonalImage",
+    "LayerJoins.DiscCone",
     "LayerJoins.DualClosed",
     "LayerJoins.FiniteSeparation",
     "LayerJoins.FinitelyGeneratedCones",
@@ -352,6 +337,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.PauliCompatibility",
     "LayerJoins.QuantumCone",
     "LayerJoins.SharpCompatibility",
+    "LayerJoins.SureSafety",
     "MovingFeatureCone",
     "OpenConcern",
     "OpenOntology",
@@ -359,6 +345,15 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "ResourceSpectrum",
     "ScaleIrreducibility",
 })
+
+
+CHAR_LIT_RE = re.compile(
+    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+)
+
+
+def _is_lean_ident_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "_'!?»."
 
 
 def strip_comments_and_strings(source: str) -> str:
@@ -396,11 +391,16 @@ def strip_comments_and_strings(source: str) -> str:
             end = n if end == -1 else end
             out.append(" " * (end - i))
             i = end
-        elif char := (ch == '"'):
-            if char:
-                quoted = True
-                out.append(" ")
-                i += 1
+        elif (
+            ch == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
+            and (literal := CHAR_LIT_RE.match(source, i))
+        ):
+            out.append(" " * (literal.end() - i))
+            i = literal.end()
+        elif ch == '"':
+            quoted = True
+            out.append(" ")
+            i += 1
         else:
             out.append(ch)
             i += 1
@@ -419,68 +419,94 @@ class TheoremInfo:
     body_clean: str
 
 
+def _top_level_chars(text: str):
+    depth = 0
+    for idx, char in enumerate(text):
+        if char in ")]}⦄":
+            depth -= 1
+        if depth == 0:
+            yield idx, char
+        if char in "([{⦃":
+            depth += 1
+
+
+def _binder_names(header: str) -> list[str]:
+    """Read names in binder groups and (for ∀) bare names before a type annotation."""
+    names = []
+    start = 0
+    for idx, char in _top_level_chars(header):
+        if char in "([{⦃:":
+            names.extend(header[start:idx].split())
+            if char == ":":
+                break
+            start = idx + 1
+        elif char in ")]}⦄":
+            group = header[start:idx]
+            if ":" in group:
+                names.extend(group.split(":", 1)[0].split())
+            start = idx + 1
+    else:
+        names.extend(header[start:].split())
+    return [name for name in names if len(name) > 1 and name.startswith("_") and name[1].isalpha()]
+
+
+def _split_forall(ret_type: str) -> tuple[str, str]:
+    if ret_type.startswith("∀"):
+        for idx, char in _top_level_chars(ret_type):
+            if char == ",":
+                return ret_type[1:idx], ret_type[idx + 1:].strip()
+    return "", ret_type
+
+
+def _strip_outer_parens(text: str) -> str:
+    text = text.strip()
+    while text.startswith("(") and text.endswith(")"):
+        close = next((idx for idx, ch in _top_level_chars(text) if ch == ")"), None)
+        if close != len(text) - 1:
+            break
+        text = text[1:-1].strip()
+    return text
+
+
 def _parse_sig_and_body(lines: list[str], start_idx: int, raw_token: str) -> tuple[tuple[str, ...], str, str, str]:
     sig_parts: list[str] = []
-    j = start_idx
-    while j < len(lines) and j < start_idx + 80:
-        ln = lines[j]
-        if ":=" in ln:
-            sig_parts.append(ln.split(":=", 1)[0])
+    body_lines: list[str] = []
+    depth = 0
+    for j in range(start_idx, len(lines)):
+        line = lines[j]
+        if j > start_idx and depth == 0 and re.match(r"^\s*(?:where\b|\|)", line):
+            body_lines.append(line)
             break
-        if re.match(r"^\s*where\b", ln):
-            break
-        sig_parts.append(ln)
-        j += 1
-    sig = " ".join(sig_parts)
-    pos = sig.find(raw_token) + len(raw_token)
-    sig_after_name = sig[pos:]
-
-    binders: list[str] = []
-    ret_type = ""
-    n = len(sig)
-    while pos < n:
-        ch = sig[pos]
-        if ch.isspace():
-            pos += 1
-            continue
-        if ch == ":":
-            ret_type = sig[pos + 1:].strip()
-            break
-        if ch in "([{⦃":
-            close = {"(": ")", "[": "]", "{": "}", "⦃": "⦄"}[ch]
-            depth = 1
-            inner_start = pos + 1
-            pos += 1
-            while pos < n and depth > 0:
-                if sig[pos] == ch:
-                    depth += 1
-                elif sig[pos] == close:
-                    depth -= 1
-                pos += 1
-            inner = sig[inner_start:pos - 1].strip()
-            d2, cpos = 0, -1
-            for k, c in enumerate(inner):
-                if c in "([{⦃":
-                    d2 += 1
-                elif c in ")]}⦄":
-                    d2 = max(0, d2 - 1)
-                elif c == ":" and d2 == 0:
-                    cpos = k
+        for token in re.finditer(r":=|[()\[\]{}⦃⦄]", line):
+            if token[0] == ":=":
+                if depth == 0:
+                    sig_parts.append(line[:token.start()])
+                    body_lines.append(line[token.end():])
                     break
-            if cpos != -1:
-                for tok in inner[:cpos].split():
-                    if tok.startswith("_") and len(tok) > 1 and tok[1].isalpha():
-                        binders.append(tok)
+            elif token[0] in "([{⦃":
+                depth += 1
+            else:
+                depth -= 1
         else:
-            break
+            sig_parts.append(line)
+            continue
+        break
+    sig = " ".join(sig_parts)
+    name = re.search(r"\b(?:theorem|lemma)\s+" + re.escape(raw_token) + r"(?=\s|[:(\[{⦃]|$)", sig)
+    if name is None:
+        raise ValueError(f"Cannot locate theorem name {raw_token!r} in {sig!r}")
+    sig_after_name = sig[name.end():]
+    colon = next((idx for idx, char in _top_level_chars(sig_after_name) if char == ":"), len(sig_after_name))
+    binders = _binder_names(sig_after_name[:colon])
+    ret_type = sig_after_name[colon + 1:].strip()
 
-    body_lines = [lines[j].split(":=", 1)[1] if j < len(lines) and ":=" in lines[j] else ""]
-    k = j + 1
-    while k < len(lines) and k < j + 80:
-        if lines[k] and not lines[k][0].isspace():
+    decl_indent = len(lines[start_idx]) - len(lines[start_idx].lstrip())
+    for k in range(j + 1, len(lines)):
+        following = lines[k].lstrip()
+        indent = len(lines[k]) - len(following)
+        if following and indent <= decl_indent and not following.startswith("|"):
             break
         body_lines.append(lines[k])
-        k += 1
     body_clean = re.sub(r"\s+", " ", " ".join(body_lines).strip())
     return tuple(binders), sig_after_name, ret_type, body_clean
 
@@ -507,7 +533,13 @@ def scan_theorems(files: list[tuple[str, str]]) -> list[TheoremInfo]:
             if not m:
                 continue
             modifiers, _, raw_token = m[1], m[2], m[3]
-            is_private = bool(re.search(r"\bprivate\b", modifiers))
+            if raw_token is None:
+                next_line = next((ln for ln in lines[idx + 1:] if ln.strip()), "")
+                name = re.match(r"\s*([^\s:(\[{⦃]+)", next_line)
+                if name is None:
+                    continue
+                raw_token = name[1]
+            is_private = has_private_modifier(lines, idx, modifiers)
             raw_name = raw_token.split(".{")[0].rstrip(".")
             if raw_name.startswith("_root_."):
                 full_name = raw_name[len("_root_."):]
@@ -551,14 +583,37 @@ def active_lean_files(lean_root: Path = LEAN_ROOT) -> list[tuple[str, str]]:
 
 
 def find_underscore_premises(theorems: list[TheoremInfo]) -> set[tuple[str, str]]:
-    return {
-        (t.rel_path, t.full_name)
-        for t in theorems
-        if not t.is_private and t.underscore_binders
-    }
+    hits = set()
+    for t in theorems:
+        if t.is_private:
+            continue
+        forall_hdr, ret_tail = _split_forall(t.ret_type)
+        binders = [*t.underscore_binders, *_binder_names(forall_hdr)]
+        if binders:
+            uses = ret_tail + " " + re.sub(r"\bfun\s+[^=>]+=>", " ", t.body_clean)
+            if any(not re.search(r"(?<![\w.'!?])" + re.escape(b) + r"(?![\w.'!?])", uses) for b in binders):
+                hits.add((t.rel_path, t.full_name))
+    return hits
 
 
-def is_empty_firewall2_signature(sig_after_name: str) -> bool:
+def trailing_conclusion(ret_type: str) -> str:
+    tail = _strip_outer_parens(ret_type)
+    while True:
+        header, rest = _split_forall(tail)
+        if header:
+            tail = _strip_outer_parens(rest)
+            continue
+        # An arrow inside the scope of an existential or a negated quantifier
+        # belongs to that proposition.
+        operator = next(((idx, ch) for idx, ch in _top_level_chars(tail) if ch in "→∀∃"), None)
+        if operator is None or operator[1] != "→":
+            return tail
+        tail = _strip_outer_parens(tail[operator[0] + 1:])
+
+
+def is_empty_firewall2_signature(sig_after_name: str, ret_type: str) -> bool:
+    if trailing_conclusion(ret_type) in ("True", "_root_.True"):
+        return True
     bound: set[str] = set()
     for bm in re.finditer(r"[\(\{\[⦃]\s*([^:()\[\]{}⦃⦄]+?)\s*:", sig_after_name):
         for tok in bm.group(1).split():
@@ -569,7 +624,7 @@ def is_empty_firewall2_signature(sig_after_name: str) -> bool:
             if re.match(r"^[^\s:()\[\]{}⦃⦄]+$", tok):
                 bound.add(tok)
     # Recognize Unicode identifiers (e.g. `独[law]`, `«...»`) as non-primitive structural predicates.
-    idents = set(re.findall(r"[^\W\d_][^\s:()\[\]{}⦃⦄,.]*", sig_after_name, re.UNICODE))
+    idents = {ident.removeprefix("_root_.") for ident in IDENT_RE.findall(sig_after_name)}
     for ident in idents:
         root = ident.split(".")[0]
         if ident in bound or root in bound:
@@ -577,8 +632,6 @@ def is_empty_firewall2_signature(sig_after_name: str) -> bool:
         if ident in PRIMITIVE_TYPES or root in PRIMITIVE_TYPES:
             continue
         if ident in LEAN_SYNTAX_WORDS or root in LEAN_SYNTAX_WORDS:
-            continue
-        if len(ident) == 1 and ident.isascii():
             continue
         return False
     return True
@@ -590,7 +643,7 @@ def find_empty_firewall2(theorems: list[TheoremInfo]) -> list[tuple[str, int, st
         if t.is_private:
             continue
         short_name = t.full_name.rsplit(".", 1)[-1]
-        if FW_NAME_RE.search(short_name) and is_empty_firewall2_signature(t.sig_after_name):
+        if FW_NAME_RE.search(short_name) and is_empty_firewall2_signature(t.sig_after_name, t.ret_type):
             hits.append((t.rel_path, t.line, t.full_name))
     return hits
 
@@ -598,12 +651,29 @@ def find_empty_firewall2(theorems: list[TheoremInfo]) -> list[tuple[str, int, st
 def find_tuple_conjunctions(theorems: list[TheoremInfo]) -> set[tuple[str, str]]:
     hits: set[tuple[str, str]] = set()
     for t in theorems:
-        if t.is_private:
+        if t.is_private or t.ret_type.count("∧") < 3:
             continue
-        if t.ret_type.count("∧") >= 3 and re.match(r"^(?:by\s+exact\s+|exact\s+)?⟨.*⟩$", t.body_clean):
-            if not BODY_TACTIC_RE.search(t.body_clean):
+        body = re.sub(r"^(?:by\s+)?(?:exact|refine)\s+", "", t.body_clean)
+        body = _strip_outer_parens(body)
+        if body.startswith("⟨") and body.endswith("⟩"):
+            body = ETA_RE.sub(lambda m: m[2] if m[1].split() == m[3].split() else m[0], body)
+            if not BODY_TACTIC_RE.search(body):
                 hits.add((t.rel_path, t.full_name))
     return hits
+
+
+def _checker_scope(path: Path) -> str:
+    if not path.is_file():
+        return ""
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    parts = [ast.get_docstring(tree) or ""]
+    for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if any(isinstance(t, ast.Name) and t.id == "SCOPE" for t in targets):
+                if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                    parts.append(node.value.value)
+    return "\n".join(parts)
 
 
 def find_missing_admission_cards(lean_root: Path = LEAN_ROOT) -> set[str]:
@@ -619,9 +689,8 @@ def find_missing_admission_cards(lean_root: Path = LEAN_ROOT) -> set[str]:
         rec = json.loads(rec_path.read_text(encoding="utf-8"))
         scope = (rec.get("scope") or "").strip()
         src_text = src_path.read_text(encoding="utf-8", errors="replace") if src_path.is_file() else ""
-        chk_text = chk_path.read_text(encoding="utf-8", errors="replace") if chk_path.is_file() else ""
         has_scope = len(scope) >= 80 and not LAYER_TAG_ONLY_RE.match(scope)
-        has_limit = bool(LIMITATION_RE.search(scope + "\n" + src_text[:4000] + "\n" + chk_text[:4000]))
+        has_limit = bool(LIMITATION_RE.search(scope + "\n" + src_text[:4000] + "\n" + _checker_scope(chk_path)))
         if not (has_scope and has_limit):
             failing.add(mod)
     return failing
@@ -687,6 +756,17 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
 
 
 class AntiDriftGateUnitTests(unittest.TestCase):
+    def test_char_literals_keep_subsequent_theorems_visible(self) -> None:
+        src = """def quote : Char := '"'
+def prime' : Char := '\\''
+theorem next' : True := trivial
+"""
+        stripped = strip_comments_and_strings(src)
+        self.assertEqual(len(stripped), len(src))
+        self.assertIn("def prime' : Char", stripped)
+        self.assertNotIn('"', stripped)
+        self.assertEqual([t.full_name for t in scan_theorems([("Demo.lean", src)])], ["next'"])
+
     def test_gate2_detects_unused_underscore_binders_and_ignores_valid_ones(self) -> None:
         src = (
             "namespace Demo\n"
@@ -696,6 +776,18 @@ class AntiDriftGateUnitTests(unittest.TestCase):
             "private theorem priv_ok (_hPriv : True) : True := trivial\n"
             "theorem ok_suffix (obsT'_detects : True) (factors_pm : True) : True := trivial\n"
             "theorem ok_anon (_ : True) : True := trivial\n"
+            "theorem h (_hUnused : True) : True := trivial\n"
+            "theorem\n  multiline_bad (_hUnused2 : True) : True := trivial\n"
+            "theorem used_underscore (_hyp : Nat) : _hyp = _hyp := rfl\n"
+            "theorem used_in_body (_hyp : True) : True := _hyp\n"
+            "theorem forall_bad : ∀ (_h : True), True := fun _h => trivial\n"
+            "theorem forall_bare : ∀ _site : Unit, True := fun _ => trivial\n"
+            "theorem forall_used : ∀ (_h : Nat), _h = _h := fun _ => rfl\n"
+            "theorem nested_forall : ¬ (∀ (_h : Unit), False) := by simp\n"
+            "set_option pp.universes true in private theorem hidden (_h : True) : True := trivial\n"
+            "private\n@[simp]\ntheorem split_private (_h : True) : True := trivial\n"
+            "theorem with_default (n : Nat := 0) (_h : True) : n = n := rfl\n"
+            "theorem equations (_h : True) : Nat → True\n  | 0 => _h\n  | _ => trivial\n"
             "end Demo\n"
         )
         hits = find_underscore_premises(scan_theorems([("Demo.lean", src)]))
@@ -705,6 +797,11 @@ class AntiDriftGateUnitTests(unittest.TestCase):
                 ("Demo.lean", "Demo.bad_h"),
                 ("Demo.lean", "Demo.bad_multi"),
                 ("Demo.lean", "Demo.bad_impl"),
+                ("Demo.lean", "Demo.h"),
+                ("Demo.lean", "Demo.multiline_bad"),
+                ("Demo.lean", "Demo.forall_bad"),
+                ("Demo.lean", "Demo.forall_bare"),
+                ("Demo.lean", "Demo.with_default"),
             },
         )
 
@@ -712,12 +809,29 @@ class AntiDriftGateUnitTests(unittest.TestCase):
         src = (
             "namespace FW\n"
             "theorem bad_firewall : ¬ (∀ (d : Nat) (b : Bool), (0 < d) → (b = true)) := sorry\n"
-            "theorem good_firewall {D V : Type} (law : D → V → Prop) (h : ParamIndep law) : True := trivial\n"
-            "theorem good_cjk_firewall {D V : Type} {law : D → V → Prop} (ind : 独[law]) : True := trivial\n"
+            "theorem good_firewall {D V : Type} (law : D → V → Prop) (h : ParamIndep law) : ¬ (∀ d v, law d v → False) := sorry\n"
+            "theorem good_cjk_firewall {D V : Type} {law : D → V → Prop} (ind : 独[law]) : ¬ (∀ d v, law d v → False) := sorry\n"
             "end FW\n"
         )
         hits = find_empty_firewall2(scan_theorems([("FW.lean", src)]))
         self.assertEqual(hits, [("FW.lean", 2, "FW.bad_firewall")])
+
+    def test_gate3a_identifier_boundaries_and_true_conclusions(self) -> None:
+        cases = (
+            ("(n : Nat) : ¬ (Nat.succ n = 0)", True),
+            ("{α : Type} : α=α", True),
+            ("(S : Type) : S = S", True),
+            ("(x : S) : x = x", False),
+            ("(h : «结构») : False", False),
+            ("(h : ParamIndep law) : True", True),
+            ("(h : ParamIndep law) : ∀ (n : Nat), n = 0 → (_root_.True)", True),
+            ("(h : ParamIndep law) : ¬ (∀ (n : Nat), n = 0 → True)", False),
+            ("(h : ParamIndep law) : ¬ ∀ (n : Nat), n = 0 → True", False),
+        )
+        for signature, empty in cases:
+            with self.subTest(signature=signature):
+                src = f"theorem test_firewall {signature} := sorry\n"
+                self.assertEqual(bool(find_empty_firewall2(scan_theorems([("FW.lean", src)]))), empty)
 
     def test_gate3b_detects_pure_tuple_conjunctions_and_allows_real_proofs(self) -> None:
         src = (
@@ -736,6 +850,19 @@ class AntiDriftGateUnitTests(unittest.TestCase):
         )
         hits = find_tuple_conjunctions(scan_theorems([("Conj.lean", src)]))
         self.assertEqual(hits, {("Conj.lean", "Conj.bad_bundle"), ("Conj.lean", "Conj.bad_exact")})
+
+    def test_gate3b_parentheses_refine_and_strict_eta(self) -> None:
+        cases = (
+            ("(⟨ha, hb, hc, hd⟩)", True),
+            ("by refine ((⟨ha, hb, hc, hd⟩))", True),
+            ("⟨fun hc T => f hc T, hb, hc, hd⟩", True),
+            ("⟨fun hc T => f T hc, hb, hc, hd⟩", False),
+            ("⟨fun hc T => f a hc T, hb, hc, hd⟩", False),
+        )
+        for proof, pure_tuple in cases:
+            with self.subTest(proof=proof):
+                src = f"theorem wrapped : a ∧ b ∧ c ∧ d := {proof}\n"
+                self.assertEqual(bool(find_tuple_conjunctions(scan_theorems([("Conj.lean", src)]))), pure_tuple)
 
     def test_gate4_admission_card_fixture_passes_and_rejects_empty_scope(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -761,6 +888,18 @@ class AntiDriftGateUnitTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(find_missing_admission_cards(root), {"Bad"})
+            (root / "bad/bad-verification.json").write_text(json.dumps({"scope":
+                "This package studies the behavior of composed state transitions across several observation scales."
+            }), encoding="utf-8")
+            checker = root / "bad/check_bad.py"
+            for source, missing in (
+                ('"""Write the receipt outside the repository."""\n# outside the model\nLOG = "wall"', {"Bad"}),
+                ('"""Events outside the model are unobserved."""', set()),
+                ('SCOPE = "Events outside the proof are unobserved."', set()),
+            ):
+                with self.subTest(source=source):
+                    checker.write_text(source, encoding="utf-8")
+                    self.assertEqual(find_missing_admission_cards(root), missing)
 
 
 if __name__ == "__main__":

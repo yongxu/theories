@@ -201,19 +201,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
       "role": "receipt",
-      "sha256": "5608283b43ad9f5fdd2acf5958ecfbcec3027598674afa441129bed99aabd231",
+      "sha256": "fc02c3b13d66fdf929c4efe31c8584f9ce02e003b880f6047f531b4adc079ff6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "2d8155eebc25a2bff66ce9917ddc82069d10ad762030a1cdc8b73bb0d118578f",
+      "sha256": "2315ef73d9f15cc93ade1bc71912e859d4f788c4db25a69cac3d98c19da209ac",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "8f624b15636cf747a7782ec3e43365c3720e58da2e283d7bd55b7f8ee8e3f052",
+      "sha256": "158b96c54b7af36a632b04be3fafcd1e943f055bbbe631ac54a7c69b2f7e287e",
       "declarations": []
     }
   ],

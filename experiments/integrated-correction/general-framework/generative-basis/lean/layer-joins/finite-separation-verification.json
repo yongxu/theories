@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261203T113730.593298Z",
+  "utc": "20261203T210005.914360Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L0-universal",
   "package": "BecomingUniversal",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/finite-separation-checks/20261203T113730.593298Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/finite-separation-checks/20261203T210005.914360Z",
   "bridge_module": "LayerJoins.FiniteSeparation",
   "compile_order": [
     "LayerJoins.PairwiseTables",
@@ -21,13 +21,13 @@
   },
   "checker_sha256": {
     "check_finite_separation.py": "2214487055ed5eb9cd96b9ce01b60424b3496ef05ae20386a94841a6dab80ecc",
-    "module_checker.py": "6609b6223fa49d5f652d588f133189c17354fbc3c64c3330b8ba9e83b349ce40",
+    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "7a71cc865f6c421ef130f052db8905dc39fd806c133fdf7a7fb952d4aa6d90ee"
+    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3"
   },
-  "runner_sha256": "f266f05620e622230181ef85fd2fe989ef086b083b4c22a081097dee12b53170",
+  "runner_sha256": "1684e5db607d82613f2d3ec40dab0c5b6884b3d5d0834dbe29c67fca88dcbe96",
   "source_commit": {
-    "main": "83461d8f44f9884bce8e6de74f773b1a85ed6c32",
+    "main": "e87c41c8bcccae4c53749dbe283968eeb7ab7229",
     "copied": [
       "LayerJoins.FiniteSeparation.lean",
       "LayerJoins.PairwiseTables.lean",
@@ -48,8 +48,8 @@
     ],
     "reused": {
       "LayerJoins.PairwiseTables.log": {
-        "utc": "20261203T113640.969887Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/pairwise-tables-checks/20261203T113640.969887Z"
+        "utc": "20261203T205931.820144Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/pairwise-tables-checks/20261203T205931.820144Z"
       }
     },
     "keys": {
@@ -59,16 +59,22 @@
       "LayerJoins.FiniteSeparationSignatures.log": "f58bb27cb77dbe6441ff984b8d79583ba9be957eeeff906c994d92a8a49f2824"
     },
     "seconds": {
-      "version.log": 0.148,
-      "LayerJoins.FiniteSeparation.log": 3.943,
-      "LayerJoins.FiniteSeparationAxiomAudit.log": 3.516,
-      "LayerJoins.FiniteSeparationSignatures.log": 3.551
+      "version.log": 0.05,
+      "LayerJoins.FiniteSeparation.log": 3.291,
+      "LayerJoins.FiniteSeparationAxiomAudit.log": 2.372,
+      "LayerJoins.FiniteSeparationSignatures.log": 2.831
     },
-    "wall_seconds": 7.659
+    "wall_seconds": 8.558
   },
   "inherited_receipts": {
     "LayerJoins.PairwiseTables": [
-      "layer-joins/pairwise-tables-verification.json"
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/pairwise-tables-verification.json",
+      "layer-joins/quantum-cone-verification.json"
     ]
   },
   "not_audited_by_name": {
@@ -226,9 +232,9 @@
     "LayerJoins.FiniteSeparationSignatures.log": "3ab41441010b2e2919deb20b88c5cec33cacf9657cef2067765b27dd5ea75cdf",
     "LayerJoins.PairwiseTables.lean": "ac0b28b14d026dba6fba83d8c7f47b446594d0401f9cf5cfaa8b6173044ccdde",
     "LayerJoins.PairwiseTables.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "audit_support.py": "7a71cc865f6c421ef130f052db8905dc39fd806c133fdf7a7fb952d4aa6d90ee",
+    "audit_support.py": "75cd6b1dc69c7210a133c67856d085ba29d90607b59c615116b846edb6ca64d3",
     "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "6609b6223fa49d5f652d588f133189c17354fbc3c64c3330b8ba9e83b349ce40",
+    "module_checker.py": "d8caf6387764576172a738f681d08aafd40d49cdd842c3d849177a6862478bc6",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

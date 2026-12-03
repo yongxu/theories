@@ -1,12 +1,14 @@
 """Regression tests for Wave 4 Lean checkers (`check_interface_bits`, `check_moving_feature_cone`)."""
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 
@@ -21,6 +23,7 @@ for folder in ("interface-bits", "moving-feature-cone"):
 
 import check_interface_bits as b4_chk  # noqa: E402
 import check_moving_feature_cone as b3_chk  # noqa: E402
+import module_checker as mc  # noqa: E402
 
 
 class Wave4CheckersRegressionTest(unittest.TestCase):
@@ -64,6 +67,51 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
             for src in bad_sources:
                 with self.assertRaises(ValueError):
                     mod.strict_scan(src)
+
+    @unittest.skipUnless(LEAN_BIN.is_file(), "Lean v4.30.0-rc2 binary not present")
+    def test_unreceipted_dependency_private_environment_audit(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="wave4-unreceipted-") as tmp:
+            root = Path(tmp)
+            for helper in ("becoming/check_becoming.py", "audit_support.py"):
+                path = root / helper
+                path.parent.mkdir(exist_ok=True)
+                path.symlink_to(LEAN_ROOT / helper)
+            dep_src = "private theorem depPriv : True := trivial\ntheorem depPub : True := depPriv\n"
+            (root / "DepMod.lean").write_text(dep_src, encoding="utf-8")
+            (root / "TargetMod.lean").write_text("import DepMod\ntheorem targetOk : True := depPub\n", encoding="utf-8")
+            receipt_path = root / "receipt.json"
+            with (
+                mock.patch.object(mc, "LEAN_ROOT", root),
+                mock.patch.multiple(mc.core, LEAN_ROOT=root, CORE=(), OUT=root, CACHE=root / "cache",
+                                    LOCKS=root / "locks", SLOTS=root / "slots"),
+                mock.patch.dict(os.environ, LEAN=str(LEAN_BIN)),
+            ):
+                mc.run_module_check(
+                    target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
+                    scope="Unreceipted private declaration fixture", caller_file=Path(__file__),
+                    mathlib=False, allowed_axioms=mc.ZERO_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                )
+
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            self.assertEqual(receipt["status"], "passed")
+            self.assertEqual(receipt["unreceipted_dependencies"], ["DepMod"])
+            self.assertEqual(receipt["not_audited_by_name"]["private"], [])
+            self.assertEqual(receipt["not_audited_by_name"]["unreceipted_private"], {"DepMod": ["depPriv"]})
+            summary = receipt["unreceipted_environment_audits"]["DepMod"]
+            self.assertEqual(summary["source_private_declarations"], 1)
+            target, dep = receipt["modules"]
+            self.assertNotIn("environment_audit", receipt)
+            self.assertNotIn("environment_constants", target)
+            self.assertEqual(dep["module"], "DepMod")
+            self.assertEqual(dep["environment_constants"], summary["module_constants"])
+            log = (root / receipt["retained_run"] / "DepModEnvAudit.log").read_text(encoding="utf-8")
+            public, private = mc.strict_scan_split(dep_src)
+            count = summary["module_constants"]
+            tampered = log.replace(f"ENV_AUDIT_DONE COUNT={count}",
+                                   "ENV_CONST\t_private.DepMod.0.sneaky\t[]\tfalse\ttrue\tfalse\n"
+                                   f"ENV_AUDIT_DONE COUNT={count + 1}")
+            with self.assertRaisesRegex(ValueError, r"unclassified private constant.*_private\.DepMod\.0\.sneaky"):
+                mc.audit_environment(tampered, public, target="DepMod", private_registry=private)
 
     def test_lean_kernel_env_audit_fixtures(self) -> None:
         if not LEAN_BIN.is_file():

@@ -182,7 +182,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
       "role": "receipt",
-      "sha256": "31a4749003ad68964a02efc6f2c97e063729f521534311be415cd381d336701d",
+      "sha256": "9dd0e4a8df364128c73964d13f5fa338ba3f96206692e769c3949f160ea89c24",
       "declarations": []
     }
   ],

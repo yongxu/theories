@@ -169,7 +169,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
       "role": "receipt",
-      "sha256": "f93706019625d24f775c8db74937f437a899bf8c1562742efad23c99fce8c32f",
+      "sha256": "9bd8fd61b73f891fd53cefa05cdfb4873a527d3365836db0883ddd2132eb65ee",
       "declarations": []
     }
   ],

@@ -306,7 +306,8 @@ TESTS = {
                                       BECOMING + '/Becoming/Viability.lean', BECOMING + '/Becoming/Frame.lean',
                                       LEAN + '/quantum-operator-layer/**'),
     'test_uses_pages': ('theories/becoming/USES*.md', 'theories/becoming/ONE-PAGE*.md', '_process/navigation/**'),
-    'test_wave4_checkers': (LEAN + '/interface-bits/**', LEAN + '/moving-feature-cone/**', LEAN + '/periphery-manifest.json'),
+    'test_wave4_checkers': (LEAN + '/interface-bits/**', LEAN + '/moving-feature-cone/**', LEAN + '/periphery-manifest.json',
+                            LEAN + '/module_checker.py', LEAN + '/audit_support.py', BECOMING + '/check_becoming.py'),
     'test_wisdom_ir': ('?' + DATA + 'wisdom-ir.json', DATA + 'tests.json', DATA + 'tests.zh.json',
                        'theories/becoming/WISDOM-KERNEL*.md', 'theories/becoming/DAOLI-ROSETTA*.md',
                        'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
@@ -315,7 +316,7 @@ TESTS = {
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
                                   LEAN + '/periphery-manifest.json',
                                   f'{TEST_DIR}/test_map_sheet.py', f'{TEST_DIR}/test_the_map.py',
-                                  LEAN + '/audit_support.py',
+                                  LEAN + '/audit_support.py', LEAN + '/universal-ethics/generative-capacity/check.py',
                                   'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),
 }
 TEST_DERIVED = {'test_featured_results': 'timed_paths', 'test_registry': 'registry_sources', 'test_schema2': 'draft_paths',

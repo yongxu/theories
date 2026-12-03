@@ -142,7 +142,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
       "role": "receipt",
-      "sha256": "7dcbb1f196bc8d6ec9857b94943705d45ef8396d58eca713af6074074fe6de20"
+      "sha256": "4e60a2d32cbc9cf6754b7b4bf3d403e3438ae6bf20e76e1fd0abe0e76ab96465"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
@@ -160,7 +160,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "7b08478db64b15c5202f23ae12bcaded90aafdda94e40797d339ea610e17817d"
+      "sha256": "e86d87eacb4a2cf177e42d8508e51e926e76ba310fefe2c8e957d71a2d96cc8b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
@@ -178,7 +178,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "c6f426f5f04930a4976445755fe420942418cfe162df66d8450d1e286eb4f6ca"
+      "sha256": "16e5efbf0ea5417a91c005282a3fc697d0fa9361f2dc2648fc33094f0f8c49b5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
@@ -197,7 +197,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "94a216354c5a71bd1c5239915b46f2ca4bd8ce16cc7dca0721acfc4b92276757"
+      "sha256": "fe2f5e69070c8344e695e38fb7ae8da2a652a99912bf8853ea9b417eda819fbe"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md",

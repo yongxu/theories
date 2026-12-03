@@ -51,6 +51,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import tomllib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -968,6 +969,36 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def local_dependencies(lean_bin: str, roots: dict[str, Path]) -> dict[str, Path]:
+    """Follow the same import headers Lake reads, without compiling the sources."""
+    with (LEAN_DIR / "lakefile.toml").open("rb") as config:
+        libraries = tomllib.load(config)["lean_lib"]
+    src_dirs = {LEAN_DIR / lib.get("srcDir", ".") for lib in libraries}
+    dependencies: dict[str, Path] = {}
+    pending = roots
+    while pending:
+        headers = subprocess.run(
+            [lean_bin, "--deps-json", *pending.values()], capture_output=True, text=True, check=True
+        )
+        next_batch = {}
+        for path, header in zip(pending.values(), json.loads(headers.stdout)["imports"], strict=True):
+            if header["errors"]:
+                raise ValueError(f"{path}: {'; '.join(header['errors'])}")
+            for entry in header["result"]["imports"]:
+                mod = entry["module"]
+                if mod.partition(".")[0] in {"Init", "Std", "Lean", "Mathlib"} or mod in dependencies:
+                    continue
+                rel = Path(*mod.split(".")).with_suffix(".lean")
+                matches = [src / rel for src in src_dirs if (src / rel).is_file()]
+                if len(matches) != 1:
+                    raise ValueError(f"{path}: expected one local source for {mod}, found {matches}")
+                dependencies[mod] = matches[0]
+                if mod not in roots:
+                    next_batch[mod] = matches[0]
+        pending = next_batch
+    return dependencies
+
+
 def _is_allowed_core_mod(mod: str) -> bool:
     for pref in ALLOWED_ZERO_AXIOM_CORE_IMPORTS:
         if pref.endswith("."):
@@ -1302,6 +1333,21 @@ def run_check(write_receipt: bool) -> int:
 
     lake_cwd = find_lake_cwd()
     lean_bin, lake_lean_path = resolve_lean_toolchain(lake_cwd)
+    roots = {Path(rel).stem: LEAN_DIR / rel for rel, *_ in FILE_SPECS}
+    try:
+        dependencies = local_dependencies(lean_bin, roots)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"FAILED to resolve local imports: {exc}")
+        return 1
+    stale = []
+    for mod, src in sorted(dependencies.items()):
+        olean = lake_cwd / ".lake/build/lib/lean" / Path(*mod.split(".")).with_suffix(".olean")
+        if not olean.is_file() or olean.stat().st_mtime_ns < src.stat().st_mtime_ns:
+            stale.append(f"+{mod}")
+    if stale:
+        print(f"FAILED: missing or stale local .olean files. Run in {lake_cwd}:")
+        print("lake build", *stale)
+        return 1
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
@@ -1348,16 +1394,12 @@ def run_check(write_receipt: bool) -> int:
 
     now_utc = datetime.now(timezone.utc)
     source_paths = {
-        "DaoliL2": "daoli-l2/DaoliNativeKernel.lean",
-        "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
-        "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
-        "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean",
+        mod: os.path.relpath(path, LEAN_DIR) for mod, path in sorted((dependencies | roots).items())
     }
+    source_paths["DaoliL2"] = source_paths["DaoliNativeKernel"]
     source_sha256 = {
-        "DaoliL2": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
-        "DaoliNativeKernel": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
-        "DaoliNativePeriphery": files_report["daoli-l2/DaoliNativePeriphery.lean"]["sha256"],
-        "DaoliNativeSynthesis": files_report["daoli-l2/DaoliNativeSynthesis.lean"]["sha256"],
+        mod: files_report[rel]["sha256"] if rel in files_report else sha256_file(LEAN_DIR / rel)
+        for mod, rel in source_paths.items()
     }
     module_entries: list[dict] = []
     all_decls: list[dict] = []
@@ -1401,7 +1443,8 @@ def run_check(write_receipt: bool) -> int:
             "DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum "
             "no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems "
             "in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, "
-            "moving-target SGD), each with 1:1 ASCII mirror and app_unexpander roundtrip. Not proved: "
+            "moving-target SGD), each with a 1:1 ASCII mirror (61/61), alongside 58 pinned glyph "
+            "abbreviations and 52 scoped-notation app_unexpander roundtrips (52/52). Not proved: "
             "no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative "
             "claims), and whether any physical, neural, or social system satisfies these theorem premises "
             "is an empirical correspondence, not checked."

@@ -286,6 +286,7 @@ def main() -> None:
         Path(__file__).resolve(),
         LEAN_ROOT / "module_checker.py",
         LEAN_ROOT / "becoming/check_becoming.py",
+        LEAN_ROOT / "audit_support.py",
     ]
     helpers = {p.name: p.read_bytes() for p in helper_paths}
     commit, held = core.held_in_main(

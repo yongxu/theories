@@ -432,13 +432,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "4b913a3b5ad5ce5e9254d6d33147cd07770247a79bc49cab9a8b6b48525e5eb8",
+      "sha256": "952f37e2714307f9b32821f793c9f5389582f7b19e1b86e615e5bf5dd3b94856",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "149344eec3be9be4e39e86e4a98d89ae59d821bfc9cd05e0a906a8952378835b",
+      "sha256": "a4ff000914f64cddddb1dc73788478381fa596c665af64b3239665e9066a9009",
       "declarations": []
     }
   ],

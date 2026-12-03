@@ -18146,7 +18146,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
-      "sha256": "724c5d4f87b6726569ea85194959d7098ff32a25479a380696ae05eed765d845",
+      "sha256": "02a12df27a45547809338aca569a54c8a8a647f4b70a17d21e04f7309b9c1d75",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -34772,6 +34772,283 @@
         "abbrev": 1,
         "def": 2,
         "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "02a12df27a45547809338aca569a54c8a8a647f4b70a17d21e04f7309b9c1d75": {
+      "byte_size": 28637,
+      "line_count": 511,
+      "imports": [
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "Becoming.Kernel.DissipativeOpen",
+        "OperationalSpace.RealScale"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ExpectedDissipative",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "stepExp_eq_treeExp_one",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stepExp_eq_treeExp_one",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "ExpectedDissipative.isNonnegSupermartingale",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_sublevel_exit_bound",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_sublevel_exit_bound_live",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_sublevel_exit_bound_alpha",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_stretch_balance",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_horizon_markov",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov",
+          "line": 127
+        },
+        {
+          "kind": "abbrev",
+          "name": "realOrderedScale",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "realOrderedScale_rightCancellative",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "SureDissipative",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.SureDissipative",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "SureDissipative.toExpected",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "historyComponent",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.historyComponent",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "sure_sublevel_invariant",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "sure_sublevel_step",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "sure_storage_le_initial",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "sure_crossing_prob_zero",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "ExpectedDissipative.add",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "ExpectedDissipative.smul",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "ExpectedDissipative.weighted",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_stochastic_sublevel_exit_bound",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_stochastic_sublevel_exit_bound",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "ExpectedDissipative.finsetSum",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.finsetSum",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "finset_stochastic_sublevel_exit_bound",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.finset_stochastic_sublevel_exit_bound",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "fairCoin",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin",
+          "line": 364
+        },
+        {
+          "kind": "def",
+          "name": "pingV₁",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingV₁",
+          "line": 368
+        },
+        {
+          "kind": "def",
+          "name": "pingV₂",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingV₂",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "pingDraw₁",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingDraw₁",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "pingSupply₁",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingSupply₁",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "pingDraw₂",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingDraw₂",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "pingSupply₂",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingSupply₂",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "fairCoin_stepExp_pingV₁",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₁",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "fairCoin_stepExp_pingV₂",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₂",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "ping₁_expectedDissipative",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "ping₂_expectedDissipative",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_pooled_neutral",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_depends_on_coin",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_depends_on_coin",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_parts_not_neutral",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral",
+          "line": 445
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_parts_not_supermartingale",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_pair_exit_bound",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "ping_part_exit_bound_fails",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_pair_nonvacuous_witness",
+          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness",
+          "line": 495
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 9,
+        "structure": 1,
+        "theorem": 31
       },
       "textual_markers": {
         "sorry": [],
@@ -327956,283 +328233,6 @@
         "inductive": 2,
         "structure": 1,
         "theorem": 15
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "724c5d4f87b6726569ea85194959d7098ff32a25479a380696ae05eed765d845": {
-      "byte_size": 28622,
-      "line_count": 511,
-      "imports": [
-        "ConstructiveSynthesis.VilleSupermartingale",
-        "Becoming.Kernel.DissipativeOpen",
-        "OperationalSpace.RealScale"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "ExpectedDissipative",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative",
-          "line": 49
-        },
-        {
-          "kind": "theorem",
-          "name": "stepExp_eq_treeExp_one",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stepExp_eq_treeExp_one",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "ExpectedDissipative.isNonnegSupermartingale",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
-          "line": 66
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_sublevel_exit_bound",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
-          "line": 78
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_sublevel_exit_bound_live",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_sublevel_exit_bound_alpha",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha",
-          "line": 102
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_stretch_balance",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
-          "line": 117
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_horizon_markov",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov",
-          "line": 127
-        },
-        {
-          "kind": "abbrev",
-          "name": "realOrderedScale",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale",
-          "line": 151
-        },
-        {
-          "kind": "theorem",
-          "name": "realOrderedScale_rightCancellative",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative",
-          "line": 154
-        },
-        {
-          "kind": "def",
-          "name": "SureDissipative",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.SureDissipative",
-          "line": 159
-        },
-        {
-          "kind": "theorem",
-          "name": "SureDissipative.toExpected",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
-          "line": 165
-        },
-        {
-          "kind": "def",
-          "name": "historyComponent",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.historyComponent",
-          "line": 181
-        },
-        {
-          "kind": "theorem",
-          "name": "sure_sublevel_invariant",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
-          "line": 192
-        },
-        {
-          "kind": "theorem",
-          "name": "sure_sublevel_step",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "sure_storage_le_initial",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
-          "line": 208
-        },
-        {
-          "kind": "theorem",
-          "name": "sure_crossing_prob_zero",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero",
-          "line": 217
-        },
-        {
-          "kind": "theorem",
-          "name": "ExpectedDissipative.add",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
-          "line": 249
-        },
-        {
-          "kind": "theorem",
-          "name": "ExpectedDissipative.smul",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
-          "line": 268
-        },
-        {
-          "kind": "theorem",
-          "name": "ExpectedDissipative.weighted",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
-          "line": 283
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_stochastic_sublevel_exit_bound",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
-          "line": 296
-        },
-        {
-          "kind": "theorem",
-          "name": "weighted_stochastic_sublevel_exit_bound",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound",
-          "line": 309
-        },
-        {
-          "kind": "theorem",
-          "name": "ExpectedDissipative.finsetSum",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.finsetSum",
-          "line": 324
-        },
-        {
-          "kind": "theorem",
-          "name": "finset_stochastic_sublevel_exit_bound",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.finset_stochastic_sublevel_exit_bound",
-          "line": 343
-        },
-        {
-          "kind": "def",
-          "name": "fairCoin",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin",
-          "line": 364
-        },
-        {
-          "kind": "def",
-          "name": "pingV₁",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingV₁",
-          "line": 368
-        },
-        {
-          "kind": "def",
-          "name": "pingV₂",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingV₂",
-          "line": 372
-        },
-        {
-          "kind": "def",
-          "name": "pingDraw₁",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingDraw₁",
-          "line": 376
-        },
-        {
-          "kind": "def",
-          "name": "pingSupply₁",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingSupply₁",
-          "line": 380
-        },
-        {
-          "kind": "def",
-          "name": "pingDraw₂",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingDraw₂",
-          "line": 384
-        },
-        {
-          "kind": "def",
-          "name": "pingSupply₂",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.pingSupply₂",
-          "line": 388
-        },
-        {
-          "kind": "theorem",
-          "name": "fairCoin_stepExp_pingV₁",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₁",
-          "line": 392
-        },
-        {
-          "kind": "theorem",
-          "name": "fairCoin_stepExp_pingV₂",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₂",
-          "line": 397
-        },
-        {
-          "kind": "theorem",
-          "name": "ping₁_expectedDissipative",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative",
-          "line": 402
-        },
-        {
-          "kind": "theorem",
-          "name": "ping₂_expectedDissipative",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative",
-          "line": 416
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_pooled_neutral",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral",
-          "line": 431
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_depends_on_coin",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_depends_on_coin",
-          "line": 439
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_parts_not_neutral",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral",
-          "line": 445
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_parts_not_supermartingale",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale",
-          "line": 450
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_pair_exit_bound",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound",
-          "line": 467
-        },
-        {
-          "kind": "theorem",
-          "name": "ping_part_exit_bound_fails",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails",
-          "line": 476
-        },
-        {
-          "kind": "theorem",
-          "name": "stochastic_pair_nonvacuous_witness",
-          "qualified_name_hint": "ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness",
-          "line": 495
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 9,
-        "structure": 1,
-        "theorem": 31
       },
       "textual_markers": {
         "sorry": [],

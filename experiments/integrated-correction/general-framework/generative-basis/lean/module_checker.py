@@ -62,7 +62,7 @@ SCOPE_OPEN = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section)\b\s*(\S*)
 MUTUAL_OPEN = re.compile(r"^\s*mutual\s*$")
 SCOPE_END = re.compile(r"^\s*end(?:\s+\S+)?\s*$")
 DECL_HDR = re.compile(
-    r"^\s*(?:(?:open|variable|universe|include|omit)\b.*?\bin\s+)*"
+    r"^\s*(?:(?:open|variable|universes?|include|omit|set_option)\b.*?\bin\s+)*"
     r"((?:(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)\s*)*)"
     r"(theorem|lemma|def|abbrev|structure|inductive|instance|opaque|class|axiom)\b(.*)$"
 )
@@ -89,6 +89,15 @@ def compiler_private_re(target: str) -> re.Pattern[str]:
     return re.compile(
         rf"^_private\.{re.escape(target)}\.0\.[\w.']+\.match_\d+\.(?:eq_\d+|splitter)$"
     )
+
+
+CHAR_LIT_RE = re.compile(
+    r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[^\n])|[^'\\\n])'"
+)
+
+
+def _is_lean_ident_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "_'!?»."
 
 
 def strict_code_only(source: str) -> str:
@@ -126,6 +135,12 @@ def strict_code_only(source: str) -> str:
             end = n if end == -1 else end
             out.append(" " * (end - i))
             i = end
+        elif (
+            ch == "'" and (i == 0 or not _is_lean_ident_char(source[i - 1]))
+            and (literal := CHAR_LIT_RE.match(source, i))
+        ):
+            out.append(" " * (literal.end() - i))
+            i = literal.end()
         elif ch == '"':
             quoted = True
             out.append(" ")
@@ -150,7 +165,8 @@ def strict_scan_split(source: str, target: str = "Module") -> tuple[list[dict[st
         require(iname is not None and not iname[0].startswith((".", ":=")),
                 ("Unnamed instance declaration in source", attr_stripped[im.start():im.start() + 60]))
     scopes, named, private_named = [], [], []
-    for number, line in enumerate(code.splitlines(), 1):
+    lines = code.splitlines()
+    for number, line in enumerate(lines, 1):
         scope = SCOPE_OPEN.match(line)
         if scope:
             scopes.append((scope[1], scope[2]))
@@ -177,7 +193,7 @@ def strict_scan_split(source: str, target: str = "Module") -> tuple[list[dict[st
         else:
             prefix = ".".join(nm for k, nm in scopes if k == "namespace" and nm)
             full = prefix + "." + raw_name if prefix else raw_name
-        (private_named if re.search(r"\bprivate\b", modifiers) else named).append({"kind": kind, "name": full})
+        (private_named if core.audit_support.has_private_modifier(lines, number - 1, modifiers) else named).append({"kind": kind, "name": full})
     require(not [s for s in scopes if s[0] != "section"], ("Unclosed namespace/mutual scope", scopes))
     require(bool(named), f"Scanned zero declarations in {target}")
     require(len({item["name"] for item in named}) == len(named), "Duplicate declaration names")
@@ -194,6 +210,21 @@ def strict_scan(source: str, target: str = "Module") -> list[dict[str, str]]:
 def normalized_legacy_scan(src_text: str) -> dict:
     """Consistent comparison against shared scanner (`audit_support.scan`)."""
     return core.scanned(strict_code_only(src_text).encode())
+
+
+PRIVATE_KW_RE = re.compile(r"(?<![\w.'«»])private(?![\w.'«»])")
+
+
+def env_audit_targets(
+    audited: list[str],
+    strict_env_audit: bool,
+    private_registries: dict[str, list[dict[str, str]]],
+    code_by_mod: dict[str, str],
+) -> list[str]:
+    return [
+        mod for mod in audited
+        if strict_env_audit or private_registries[mod] or PRIVATE_KW_RE.search(code_by_mod[mod])
+    ]
 
 
 def audit_environment(
@@ -304,7 +335,50 @@ def regression_self_test(target: str = "Module") -> None:
     require(normalized_legacy_scan(pub_inst_src)["declarations"] == decls_inst, "legacy/strict mismatch on public instance")
     audit_environment("ENV_CONST\tDemo.instDemoNat\t[]\ttrue\ttrue\tfalse\nENV_AUDIT_DONE COUNT=1\n", decls_inst, target=target)
 
-    # Positive syntax cases: lemma, private theorem/def, class, scoped & scoped[Ns] named instances.
+    char_src = """def c1 : Char := '"'
+def c2 : Char := '\\''
+def f' : Nat := 0
+theorem ok' : True := trivial
+"""
+    char_decls, char_private = strict_scan_split(char_src)
+    require([d["name"] for d in char_decls] == ["c1", "c2", "f'", "ok'"] and not char_private, char_decls)
+    require(normalized_legacy_scan(char_src)["declarations"] == char_decls, "legacy Char scan mismatch")
+    require(strict_code_only(char_src) == core.audit_support.code_only(char_src), "Char lexer mismatch")
+
+    hidden_axiom_src = """def c1 : Char := '"'
+axiom sneakyAx : False
+theorem sneakyThm : False := sneakyAx
+def c2 : Char :=
+'"'
+theorem ok : True := trivial
+"""
+    for scanner, error in ((strict_scan_split, ValueError), (normalized_legacy_scan, core.audit_support.VerificationError)):
+        try:
+            scanner(hidden_axiom_src)
+        except error:
+            continue
+        require(False, f"{scanner.__name__} missed axiom after Char literal")
+
+    private_src = (
+        "namespace Demo\n"
+        "set_option pp.universes true in private theorem hiddenPriv : True := trivial\n"
+        "open Nat in set_option pp.universes true in private def hiddenDef : Nat := 0\n"
+        "private\ntheorem nlPriv : True := trivial\n"
+        "theorem pub : True := trivial\nend Demo\n"
+    )
+    public, private = strict_scan_split(private_src)
+    require([d["name"] for d in public] == ["Demo.pub"], public)
+    require([d["name"] for d in private] == ["Demo.hiddenPriv", "Demo.hiddenDef", "Demo.nlPriv"], private)
+    legacy = normalized_legacy_scan(private_src)
+    require((legacy["declarations"], legacy["private"]) == (public, private), "legacy private scan mismatch")
+
+    audited = ["Module", "Dep"]
+    code = {"Module": "theorem ok := trivial", "Dep": "private theorem priv := trivial"}
+    for dep_registry in ([{"kind": "theorem", "name": "Dep.priv"}], []):
+        require(env_audit_targets(audited, False, {"Module": [], "Dep": dep_registry}, code) == ["Dep"],
+                "Missing environment audit for unreceipted private declaration")
+
+    # Positive syntax cases: lemma, private theorem/def, class, scoped and local named instances.
     modern_src = (
         "namespace Demo\n"
         "lemma myLemma : True := trivial\n"
@@ -312,7 +386,7 @@ def regression_self_test(target: str = "Module") -> None:
         "private def privDef : Nat := 0\n"
         "class MyClass (α : Type) where\n  val : α\n"
         "scoped instance instScopedNat : Inhabited Nat := ⟨0⟩\n"
-        "scoped[DemoNs] instance instNsNat : Inhabited Nat := ⟨0⟩\n"
+        "local instance instLocalBool : Inhabited Bool := ⟨true⟩\n"
         "end Demo\n"
     )
     pub_modern, priv_modern = strict_scan_split(modern_src, target=target)
@@ -321,7 +395,7 @@ def regression_self_test(target: str = "Module") -> None:
             {"kind": "lemma", "name": "Demo.myLemma"},
             {"kind": "class", "name": "Demo.MyClass"},
             {"kind": "instance", "name": "Demo.instScopedNat"},
-            {"kind": "instance", "name": "Demo.instNsNat"},
+            {"kind": "instance", "name": "Demo.instLocalBool"},
         ],
         pub_modern,
     )
@@ -346,7 +420,7 @@ def regression_self_test(target: str = "Module") -> None:
         "ENV_CONST\tDemo.MyClass.val\t[]\tfalse\ttrue\tfalse\n"
         "ENV_CONST\tDemo.MyClass._sizeOf_inst\t[]\ttrue\tfalse\tfalse\n"
         "ENV_CONST\tDemo.instScopedNat\t[]\ttrue\ttrue\tfalse\n"
-        "ENV_CONST\tDemo.instNsNat\t[]\ttrue\ttrue\tfalse\n"
+        "ENV_CONST\tDemo.instLocalBool\t[]\ttrue\ttrue\tfalse\n"
         f"ENV_CONST\t_private.{target}.0.Demo.privHelper\t[]\tfalse\ttrue\tfalse\n"
         f"ENV_CONST\t_private.{target}.0.Demo.privDef\t[]\tfalse\ttrue\tfalse\n"
         f"ENV_CONST\t_private.{target}.0.Demo.privDef._proof_1\t[]\tfalse\tfalse\tfalse\n"
@@ -568,8 +642,10 @@ def run_module_check(
         audited = [target] + unreceipted
         registries = {}
         private_registries = {}
+        code_by_mod = {}
         for mod in audited:
             src_text = sources[mod].decode("utf-8")
+            code_by_mod[mod] = strict_code_only(src_text)
             registry, private_registry = strict_scan_split(src_text, target=mod)
             legacy_scan = normalized_legacy_scan(src_text)
             require(
@@ -596,6 +672,12 @@ def run_module_check(
             "private": [item["name"] for item in private_registries[target]],
             "unnamed_instance_lines": [],
         }
+        unreceipted_private = {
+            mod: [item["name"] for item in private_registries[mod]]
+            for mod in unreceipted if private_registries[mod]
+        }
+        if unreceipted_private:
+            receipt["not_audited_by_name"]["unreceipted_private"] = unreceipted_private
         command, lean_bin, receipt["lean_resolution"] = core.resolve_lean(here, toolchain, DEFAULT_LEAN)
         receipt["lean_binary_sha256"] = digest(lean_bin.read_bytes())
         context = [toolchain, receipt["lean_binary_sha256"], *([mathlib_revision] if mathlib else [])]
@@ -694,13 +776,13 @@ def run_module_check(
                     )
                     sequence.append(mod + label + ".log")
 
-            run_env_audit = strict_env_audit or bool(private_registries[target])
-            if run_env_audit:
+            env_audited = env_audit_targets(audited, strict_env_audit, private_registries, code_by_mod)
+            for mod in env_audited:
                 env_audit_src = (
-                    f"import Lean\nimport {target}\nopen Lean Elab Command\n\n"
+                    f"import Lean\nimport {mod}\nopen Lean Elab Command\n\n"
                     f"#eval show CommandElabM Unit from do\n"
                     f"  let env ← getEnv\n"
-                    f"  let some idx := env.getModuleIdx? `{target} | throwError \"missing module\"\n"
+                    f"  let some idx := env.getModuleIdx? `{mod} | throwError \"missing module\"\n"
                     f"  let mut count : Nat := 0\n"
                     f"  for (n, _) in env.constants.map₁.toList do\n"
                     f"    if env.getModuleIdxFor? n == some idx then\n"
@@ -714,18 +796,18 @@ def run_module_check(
                     f"        IO.println s!\"ENV_STRUCT\\t{{n}}\\t{{si.fieldNames.toList}}\"\n"
                     f"  IO.println s!\"ENV_AUDIT_DONE COUNT={{count}}\"\n"
                 )
-                env_driver = target + "EnvAudit.lean"
+                env_driver = mod + "EnvAudit.lean"
                 (work / env_driver).write_text(env_audit_src, encoding="utf-8")
-                tasks["env_audit"] = (
-                    ["compile " + target],
-                    lambda: run(
-                        [env_driver],
-                        target + "EnvAudit.log",
-                        key=core.step_key(context, env_driver, env_audit_src.encode(), keys),
-                        driver=env_driver,
+                tasks[f"env_audit {mod}"] = (
+                    ["compile " + mod],
+                    lambda d=env_driver, m=mod, src=env_audit_src: run(
+                        [d],
+                        m + "EnvAudit.log",
+                        key=core.step_key(context, d, src.encode(), keys),
+                        driver=d,
                     ),
                 )
-                sequence.append(target + "EnvAudit.log")
+                sequence.append(mod + "EnvAudit.log")
 
             try:
                 results_map = core.run_graph(tasks)
@@ -750,16 +832,21 @@ def run_module_check(
                 dependencies[name] = axioms
             all_deps[mod] = dependencies
 
-        env_summary = None
-        if run_env_audit:
-            env_summary = audit_environment(
-                results_map["env_audit"],
-                registries[target],
-                target=target,
+        env_summaries = {
+            mod: audit_environment(
+                results_map[f"env_audit {mod}"],
+                registries[mod],
+                target=mod,
                 allowed_axioms=allowed_axioms,
-                private_registry=private_registries[target],
+                private_registry=private_registries[mod],
             )
-            receipt["environment_audit"] = env_summary
+            for mod in env_audited
+        }
+        if target in env_summaries:
+            receipt["environment_audit"] = env_summaries[target]
+        dep_summaries = {mod: env_summaries[mod] for mod in unreceipted if mod in env_summaries}
+        if dep_summaries:
+            receipt["unreceipted_environment_audits"] = dep_summaries
 
         receipt["source_unchanged_during_check"] = all(
             paths[name].read_bytes() == data for name, data in sources.items()
@@ -770,25 +857,15 @@ def run_module_check(
 
         receipt["modules"] = [
             {
-                "module": target,
-                "layer": layer,
-                "theorems": sum(d["kind"] in ("theorem", "lemma") for d in registries[target]),
-                "declarations": registries[target],
-                "axiom_dependencies": all_deps[target],
-                **({"environment_constants": env_summary["module_constants"]} if env_summary else {}),
+                "module": mod,
+                "layer": layer if mod == target else "unreceipted dependency (compiled and audited)",
+                "theorems": sum(d["kind"] in ("theorem", "lemma") for d in registries[mod]),
+                "declarations": registries[mod],
+                "axiom_dependencies": all_deps[mod],
+                **({"environment_constants": env_summaries[mod]["module_constants"]} if mod in env_summaries else {}),
                 "kernel_checked": True,
-            },
-            *[
-                {
-                    "module": mod,
-                    "layer": "unreceipted dependency (compiled and audited)",
-                    "theorems": sum(d["kind"] in ("theorem", "lemma") for d in registries[mod]),
-                    "declarations": registries[mod],
-                    "axiom_dependencies": all_deps[mod],
-                    "kernel_checked": True,
-                }
-                for mod in unreceipted
-            ],
+            }
+            for mod in audited
         ]
         receipt["artifact_sha256"] = {
             p.name: digest(p.read_bytes()) for p in sorted(retained.iterdir()) if p.is_file()
@@ -806,7 +883,7 @@ def run_module_check(
         "layer": layer,
         "theorems": receipt["modules"][0]["theorems"],
         "declaration_audits": len(registries[target]),
-        **({"environment_constants": env_summary["module_constants"]} if env_summary else {}),
+        **({"environment_constants": env_summaries[target]["module_constants"]} if target in env_summaries else {}),
         "axioms": sorted({a for deps in all_deps[target].values() for a in deps}),
         "inherited_modules": len(order) - 1,
         **({"unreceipted_audited": unreceipted} if allow_unreceipted_deps else {}),
