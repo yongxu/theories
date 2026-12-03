@@ -2,6 +2,8 @@
 
 On Node `v23.11.0`, the compiler written in 文 compiled its own 78,427-byte source bundle. Its output compiled that source again in a fresh instance and produced the same 75,925 bytes. Changing the instruction emitted for `xor` changed what a separately compiled program did. The bootstrap and both mutation assertions are executable in the [Phase 4B harness](tests/test_bootstrap_phase4b.mjs).
 
+The figures below record the Step 6A build. The integrated release adds native tail-call emission through Stage 2 op 4. [Final release sizes and hashes](STEP6B.md#certificates-and-release-artifacts)
+
 ## Bootstrap receipt
 
 The [bundler](wen-compiler/bundle.mjs) concatenates seven UTF-8 source files in a fixed order. The baseline source SHA-256 is `1d67b30860d41eeb98209c5407869ae8c19ae2c7700ddc7b9c96d91af80315fc`. Each row came from feeding source bytes to the preceding compiler's buffer ABI. Each binary passed WASM validation and exposed exactly `memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke`, and `run`, with zero imports and section IDs `1,3,4,5,6,7,9,10,11`.

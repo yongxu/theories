@@ -24,6 +24,20 @@ The finite certificate specializes replay to observed rows. Its seven constructo
 
 The Step 3 kernel accepted all 73 concrete byte images from the Lean finite emitter and rejected a neighboring goal for each. The seven-template matrix adds 42 cross-template mismatches. Two different CompetingClocks measurements reject each other's goals. Changing a Modal witness and recomputing the checksum reaches the independent type checker, which returns `E-KERNEL-TYPE-MISMATCH`. Core WASM op 6 also produces its own Modal certificates that bind an actual finite predicate and edge table. Three pass in kernel WASM and all six swapped model goals fail.
 
+## PRC5 five-plane audit closure
+
+| Finding | Kernel invariant exercised by the regression suite |
+|---|---|
+| A-1 | Normalized positivity checks extend and restore the local context under Π, λ and let binders. |
+| A-2 | Inductive applications preserve the identity of every universe and effect parameter. |
+| A-3 | Eta conversion checks the other term’s Π domain and effects. Conversion restores the caller’s context on budget exhaustion. |
+| A-4 | Lambda effects include the domain annotation. A let-bound local carries both domain and value effects. Closed checking scans the term and expected type and validates the caller’s effect bound. |
+| A-5 | Iota-generated induction hypotheses instantiate universe and effect parameters and carry the capture effect through the minor premise. |
+| A-6 | Lean export traverses terms and universe levels on heap frames under the request budget. Telescope normalization sees prior parameters. Two-pass name allocation reserves family names before ordinary declarations. |
+| A-7 | Both taint-ID sets must increase strictly on the wire. The caller supplies a closed root effect bound. The verifier binds the vocabulary, parameter counts, universe constraints and root type. |
+
+The twelve ported regressions include 5,000-deep export, a predicativity check for `Box : Type 0`, and proof irrelevance across distinct propositions. The exporter also exercises both application spines and a 5,000-deep level on a 64 KiB native stack. [PRC5 regressions](crates/daoli-kernel/tests/audit_a1_a7_regressions.rs) · [Kernel integration tests](crates/daoli-kernel/tests/k_atk_suite.rs)
+
 ## Certificates and release artifacts
 
 | Theorem certificate | Root ID | DCERT bytes | SHA-256 of the payload checked by op 1 |
@@ -32,25 +46,27 @@ The Step 3 kernel accepted all 73 concrete byte images from the Lean finite emit
 | Three-surface round trip | 337 | 157,147 | `f5d18a777f73932a62c0eca71237ec5e19bf8d0789b063e4937421dc9c69ec9c` |
 | Finite-witness soundness | 768 | 254,998 | `83b09e8aebbf4e3c38da96d8995ed41b3a96075981010b3c3c97afa226538538` |
 
-Kernel op 1 checks the goal vocabulary and the theorem environment independently, compares every trusted declaration and checks the root type and effect. The request arena reuses freed blocks within its 16 MiB live heap cap. Kernel verification and export each allow 32 MiB of cumulative allocation work across the request. The release gate requires fewer than 153,600 bytes (150 KiB) and zero module imports. [Verifier](crates/daoli-kernel/src/dcert.rs) · [Request arena](crates/daoli-kernel-wasm/src/lib.rs)
+Kernel op 1 checks the goal vocabulary and the theorem environment independently, compares every trusted declaration and checks the root type and effect. The request arena reuses freed blocks within its 16 MiB live heap cap. Kernel verification and export each allow 32 MiB of cumulative allocation work across the request. The release gate requires fewer than 524,288 bytes (512 KiB) and zero module imports. [Verifier](crates/daoli-kernel/src/dcert.rs) · [Request arena](crates/daoli-kernel-wasm/src/lib.rs)
 
 | Release WASM | Bytes | Imports | SHA-256 of the module |
 |---|---:|---:|---|
-| Kernel | 153,127 | 0 | `fce668129c5f2e81a84a9bb8cd1cf8327174e41e7d361ce8d632b04ce6a72868` |
-| Core | 557,524 | 0 | `691bd9945ac89a7044810fee55d39f8d36c4c97cb5f1671a6d14275839fac29e` |
-| Stage 0 | 482,958 | 0 | `633bc01404435879d590e33acb6826c1e6b34de4d972aaa8e2909c9b01e0e25d` |
-| Self-hosted stages 2 and 3 | 75,925 each | 0 | `05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc` |
+| Kernel | 155,753 | 0 | `ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa` |
+| Core | 558,324 | 0 | `ea1b11535f7f7ac3e4cdd5630002fa8c6075fe78f9c036e35c731a42a71381c7` |
+| Stage 0 | 483,758 | 0 | `1bca9a8708140faa8edaf2565a527ce80f94718da9cc5810c8f35f607555541b` |
+| Self-hosted stages 2 and 3 | 76,414 each | 0 | `bb9977ee8963552a24d748cc4a95db37e2dbadbe4906325d3a54251b9bfb2dce` |
 
 ## Reproduction
 
-From the repository root, run the full 12-stage verification with the pinned Lean toolchain and Node 23.11.0 installed.
+From the repository root, run the full 13-stage verification with the pinned Lean toolchain and Node 23.11.0 installed.
 
 ```sh
 export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
-node daoli-wasm/tests/run_all.mjs
+/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/run_all.mjs
 ```
 
-The recorded run exited 0 across all twelve stages. It passed 75 Rust tests, 278 differential checks and 159 Stage 0 WASM checks. All three exported theorem roots passed their independent Lean signatures with zero axiom dependencies. The board check reported 20 rows, 22 clauses and zero flags. [Command transcript](tests/step6b-verification.log)
+The integrated release passed 94 Rust tests, 280 differential checks and 159 Stage 0 WASM checks. PRC1 covered 50 main, 10 holdout and 7 Phase 3 fresh envelopes and all 14 manifest entries. PRC2 covered 132 frozen cases, PRC3 covered 15 landed cases and the FB4 Ville stream first crossed at index 17. All three theorem exports matched the independent Lean signatures with zero axiom dependencies. The Python 3.11 bridge passed ten optimized-mode tests across seven public functions and four binaries. [Differential inventory](tests/diff_results.json) · [Bridge tests](bridge/test_wasm_backend.py)
+
+The full runner executed all 13 stages and exited 1 with 12 passing. At merge base `36a628138a`, Stage 12 reported 28 board rows, 26 clauses and zero owner flags. The active HC-TRAIN-8 head holds the landing queue. The board checker returned exit 1 because the committed branch reaches strict, core run, shared laws, proof uses and render. The three Lean manifest checks passed. [Command transcript](tests/step6b-verification.log)
 
 The [verifier](scripts/verify_phase4b_proofs.py) checks each expected signature and each fully qualified axiom report under `-DwarningAsError=true`. Its negative controls replace a public theorem by `True` and inject wrappers using `propext`, `funext` and `Classical.choice`. The three wrappers type-check and exit 0 in Lean. The verifier rejects their dependency reports. Use `--standalone-only` to run the logical proof checks independently of the WASM gate. The [literal translation command](scripts/phase4b_translate_exact.py) also serializes the full rich Lean roots and their separately elaborated goal types for inspection.
 

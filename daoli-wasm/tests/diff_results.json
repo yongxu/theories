@@ -1,6 +1,12 @@
 {
-  "checks": 278,
+  "checks": 280,
   "prc1": 67,
+  "prc1Groups": {
+    "main": 50,
+    "holdout": 10,
+    "phase3_fresh": 7
+  },
+  "manifestEntries": 14,
   "prc2": 132,
   "prc3": 15,
   "failures": []

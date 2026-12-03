@@ -3,12 +3,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
-use crate::check::whnf_with_ctx;
+use crate::check::{whnf_with_ctx, LocalEntry};
 use crate::decimal::push_decimal;
 use crate::env::{DeclKind, Env};
 use crate::error::KernelError;
 use crate::level::Level;
-use crate::term::{ConstId, Term};
+use crate::term::{push_pending, ConstId, Term};
 
 pub fn export_env_to_lean4(env: &Env, root_id: ConstId) -> Result<String, KernelError> {
     export_env_to_lean4_with_budget(env, root_id, &mut KernelBudget::default())
@@ -91,12 +91,15 @@ fn inductive_type(
 ) -> Result<(), KernelError> {
     let mut cursor = ty;
     let mut normalized;
+    let mut ctx = Vec::new();
     for depth in 0..params {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
         if !matches!(cursor, Term::Pi { .. }) {
-            normalized = whnf_with_ctx(env, &[], cursor, budget)?;
+            normalized = whnf_with_ctx(env, &ctx, cursor, budget)?;
             cursor = &normalized;
         }
-        let Term::Pi { dom, cod, .. } = cursor else {
+        let Term::Pi { dom_eff, dom, cod, .. } = cursor else {
             return Err(KernelError::InvalidUniformParam);
         };
         if ctor_family.is_none() {
@@ -106,6 +109,11 @@ fn inductive_type(
             term(out, env, names, dom, depth, None, depth, budget)?;
             out.push(')');
         }
+        ctx.push(LocalEntry {
+            ty: dom.clone_budgeted(budget)?,
+            eff: dom_eff.clone(),
+            val: None,
+        });
         cursor = cod;
     }
     out.push_str(" : ");
@@ -194,28 +202,38 @@ fn numbered(out: &mut String, prefix: &str, n: u32) {
     push_decimal(out, n.into());
 }
 
-fn export_depth(depth: u32, budget: &mut KernelBudget) -> Result<(), KernelError> {
-    if depth > 2048 { return Err(KernelError::LimitDepth); }
-    budget.check_depth(depth)?;
-    budget.charge_traversal()
-}
-
+// Traversal frames borrow the AST: even unwinding a budget error has constant
+// native stack usage. Syntax depth is independent of the binder-name depth.
 fn level(out: &mut String, lvl: &Level, nesting: u32, budget: &mut KernelBudget) -> Result<(), KernelError> {
-    export_depth(nesting, budget)?;
-    match lvl {
-        Level::Zero => out.push('0'),
-        Level::Param(p) => numbered(out, "u", *p),
-        Level::Succ(l) => {
-            out.push('(');
-            level(out, l, nesting + 1, budget)?;
-            out.push_str(" + 1)");
-        }
-        Level::Max(a, b) | Level::IMax(a, b) => {
-            out.push_str(if matches!(lvl, Level::Max(..)) { "(max " } else { "(imax " });
-            level(out, a, nesting + 1, budget)?;
-            out.push(' ');
-            level(out, b, nesting + 1, budget)?;
-            out.push(')');
+    enum Frame<'a> {
+        Visit(&'a Level, u32),
+        Text(&'static str),
+    }
+    let mut stack = Vec::new();
+    push_pending(&mut stack, Frame::Visit(lvl, nesting), budget)?;
+    while let Some(frame) = stack.pop() {
+        match frame {
+            Frame::Text(s) => out.push_str(s),
+            Frame::Visit(lvl, depth) => {
+                budget.check_depth(depth)?;
+                budget.charge_traversal()?;
+                match lvl {
+                    Level::Zero => out.push('0'),
+                    Level::Param(p) => numbered(out, "u", *p),
+                    Level::Succ(l) => {
+                        out.push('(');
+                        push_pending(&mut stack, Frame::Text(" + 1)"), budget)?;
+                        push_pending(&mut stack, Frame::Visit(l, depth + 1), budget)?;
+                    }
+                    Level::Max(a, b) | Level::IMax(a, b) => {
+                        out.push_str(if matches!(lvl, Level::Max(..)) { "(max " } else { "(imax " });
+                        push_pending(&mut stack, Frame::Text(")"), budget)?;
+                        push_pending(&mut stack, Frame::Visit(b, depth + 1), budget)?;
+                        push_pending(&mut stack, Frame::Text(" "), budget)?;
+                        push_pending(&mut stack, Frame::Visit(a, depth + 1), budget)?;
+                    }
+                }
+            }
         }
     }
     Ok(())
@@ -231,85 +249,101 @@ fn term(
     nesting: u32,
     budget: &mut KernelBudget,
 ) -> Result<(), KernelError> {
-    export_depth(nesting, budget)?;
-    match t {
-        Term::Sort(Level::Zero) => out.push_str("Prop"),
-        Term::Sort(Level::Succ(l)) if matches!(**l, Level::Zero) => out.push_str("Type"),
-        Term::Sort(l) => {
-            out.push_str("(Sort ");
-            level(out, l, nesting + 1, budget)?;
-            out.push(')');
-        }
-        Term::Var(i) => {
-            if *i >= depth {
-                return Err(KernelError::UnboundVar { index: *i, ctx_len: depth as usize });
+    enum Frame<'a> {
+        Visit(&'a Term, u32, u32),
+        Text(&'static str),
+    }
+    let mut stack = Vec::new();
+    push_pending(&mut stack, Frame::Visit(t, depth, nesting), budget)?;
+    while let Some(frame) = stack.pop() {
+        let (t, depth, syntax_depth) = match frame {
+            Frame::Text(s) => { out.push_str(s); continue; }
+            Frame::Visit(t, depth, syntax_depth) => (t, depth, syntax_depth),
+        };
+        budget.check_depth(syntax_depth)?;
+        budget.charge_traversal()?;
+        match t {
+            Term::Sort(Level::Zero) => out.push_str("Prop"),
+            Term::Sort(Level::Succ(l)) if matches!(**l, Level::Zero) => out.push_str("Type"),
+            Term::Sort(l) => {
+                out.push_str("(Sort ");
+                level(out, l, syntax_depth + 1, budget)?;
+                out.push(')');
             }
-            numbered(out, "_x", depth - 1 - i);
-        }
-        Term::Const(id, lvls, _) => {
-            let decl = env.get(*id).ok_or(KernelError::UnknownConst { id: *id })?;
-            out.push('@');
-            let mut params = &lvls[..];
-            let mut motive = None;
-            if let DeclKind::Recursor(r) = &decl.kind {
-                if r.allows_large_elim {
-                    if let Some((last, rest)) = params.split_last() {
-                        motive = Some(last);
-                        params = rest;
+            Term::Var(i) => {
+                if *i >= depth {
+                    return Err(KernelError::UnboundVar { index: *i, ctx_len: depth as usize });
+                }
+                numbered(out, "_x", depth - 1 - i);
+            }
+            Term::Const(id, lvls, _) => {
+                let decl = env.get(*id).ok_or(KernelError::UnknownConst { id: *id })?;
+                out.push('@');
+                let mut params = &lvls[..];
+                let mut motive = None;
+                if let DeclKind::Recursor(r) = &decl.kind {
+                    if r.allows_large_elim {
+                        if let Some((last, rest)) = params.split_last() {
+                            motive = Some(last);
+                            params = rest;
+                        }
                     }
                 }
-            }
-            out.push_str(names.get(*id)?);
-            // The inductive under construction is a local constant in Lean.
-            if !lvls.is_empty() && Some(*id) != inductive {
-                out.push_str(".{");
-                for (i, l) in motive.into_iter().chain(params).enumerate() {
-                    if i > 0 {
-                        out.push_str(", ");
+                out.push_str(names.get(*id)?);
+                // The inductive under construction is a local constant in Lean.
+                if !lvls.is_empty() && Some(*id) != inductive {
+                    out.push_str(".{");
+                    for (i, l) in motive.into_iter().chain(params).enumerate() {
+                        if i > 0 { out.push_str(", "); }
+                        level(out, l, syntax_depth + 1, budget)?;
                     }
-                    level(out, l, nesting + 1, budget)?;
+                    out.push('}');
                 }
-                out.push('}');
             }
-        }
-        Term::Pi { dom, cod, .. } | Term::Lam { dom, body: cod, .. } => {
-            let lambda = matches!(t, Term::Lam { .. });
-            out.push_str(if lambda { "(fun (" } else { "((" });
-            numbered(out, "_x", depth);
-            out.push_str(" : ");
-            term(out, env, names, dom, depth, inductive, nesting + 1, budget)?;
-            out.push_str(if lambda { ") => " } else { ") → " });
-            term(out, env, names, cod, depth + 1, inductive, nesting + 1, budget)?;
-            out.push(')');
-        }
-        Term::App(..) => {
-            // Keep all explicit arguments under one @ application. Parenthesizing
-            // a partial application lets Lean insert the remaining implicit arguments.
-            let mut args = Vec::new();
-            let mut head = t;
-            while let Term::App(f, a) = head {
-                export_depth(nesting + args.len() as u32 + 1, budget)?;
-                args.push(a);
-                head = f;
+            Term::Pi { dom, cod, .. } | Term::Lam { dom, body: cod, .. } => {
+                let lambda = matches!(t, Term::Lam { .. });
+                out.push_str(if lambda { "(fun (" } else { "((" });
+                numbered(out, "_x", depth);
+                out.push_str(" : ");
+                push_pending(&mut stack, Frame::Text(")"), budget)?;
+                push_pending(&mut stack, Frame::Visit(cod, depth + 1, syntax_depth + 1), budget)?;
+                push_pending(&mut stack, Frame::Text(if lambda { ") => " } else { ") → " }), budget)?;
+                push_pending(&mut stack, Frame::Visit(dom, depth, syntax_depth + 1), budget)?;
             }
-            out.push('(');
-            term(out, env, names, head, depth, inductive, nesting + 1, budget)?;
-            for arg in args.into_iter().rev() {
-                out.push(' ');
-                term(out, env, names, arg, depth, inductive, nesting + 1, budget)?;
+            Term::App(..) => {
+                // Keep all explicit arguments under one @ application. Charge
+                // every left-spine node and retain each argument's actual depth.
+                let mut args = Vec::new();
+                let mut head = t;
+                let mut head_depth = syntax_depth;
+                while let Term::App(f, a) = head {
+                    if head_depth != syntax_depth {
+                        budget.check_depth(head_depth)?;
+                        budget.charge_traversal()?;
+                    }
+                    push_pending(&mut args, (a.as_ref(), head_depth + 1), budget)?;
+                    head = f;
+                    head_depth += 1;
+                }
+                out.push('(');
+                push_pending(&mut stack, Frame::Text(")"), budget)?;
+                for (arg, arg_depth) in args {
+                    push_pending(&mut stack, Frame::Visit(arg, depth, arg_depth), budget)?;
+                    push_pending(&mut stack, Frame::Text(" "), budget)?;
+                }
+                push_pending(&mut stack, Frame::Visit(head, depth, head_depth), budget)?;
             }
-            out.push(')');
-        }
-        Term::Let { dom, val, body } => {
-            out.push_str("(let ");
-            numbered(out, "_x", depth);
-            out.push_str(" : ");
-            term(out, env, names, dom, depth, inductive, nesting + 1, budget)?;
-            out.push_str(" := ");
-            term(out, env, names, val, depth, inductive, nesting + 1, budget)?;
-            out.push_str("; ");
-            term(out, env, names, body, depth + 1, inductive, nesting + 1, budget)?;
-            out.push(')');
+            Term::Let { dom, val, body } => {
+                out.push_str("(let ");
+                numbered(out, "_x", depth);
+                out.push_str(" : ");
+                push_pending(&mut stack, Frame::Text(")"), budget)?;
+                push_pending(&mut stack, Frame::Visit(body, depth + 1, syntax_depth + 1), budget)?;
+                push_pending(&mut stack, Frame::Text("; "), budget)?;
+                push_pending(&mut stack, Frame::Visit(val, depth, syntax_depth + 1), budget)?;
+                push_pending(&mut stack, Frame::Text(" := "), budget)?;
+                push_pending(&mut stack, Frame::Visit(dom, depth, syntax_depth + 1), budget)?;
+            }
         }
     }
     Ok(())
@@ -317,16 +351,52 @@ fn term(
 
 #[cfg(test)]
 mod tests {
+    extern crate std;
+
     use super::*;
+    use alloc::boxed::Box;
 
     #[test]
-    fn term_and_level_printers_enforce_their_own_ceiling() {
-        let mut budget = KernelBudget { max_depth: u32::MAX, ..KernelBudget::default() };
-        let mut out = String::new();
-        assert!(level(&mut out, &Level::Zero, 2048, &mut budget).is_ok());
-        assert_eq!(level(&mut out, &Level::one(), 2048, &mut budget), Err(KernelError::LimitDepth));
-        let application = Term::app(Term::prop(), Term::prop());
-        assert_eq!(term(&mut out, &Env::new(), &Names(Vec::new()), &application, 0, None, 2048, &mut budget),
-                   Err(KernelError::LimitDepth));
+    fn deep_term_and_level_export_are_budgeted_on_a_small_native_stack() {
+        std::thread::Builder::new().stack_size(64 * 1024).spawn(|| {
+            let env = Env::new();
+            // Exercise both the flattened left application spine and the
+            // general right-child continuation path without typechecker work.
+            for left in [false, true] {
+                let mut t = Term::prop();
+                for _ in 0..5_000 {
+                    t = if left { Term::app(t, Term::prop()) }
+                        else { Term::app(Term::prop(), t) };
+                }
+                let mut out = String::new();
+                assert_eq!(term(&mut out, &env, &Names(Vec::new()), &t, 0, None, 0, &mut KernelBudget::default()),
+                    Err(KernelError::LimitDepth));
+                let mut budget = KernelBudget { max_depth: 6_000, ..KernelBudget::default() };
+                out.clear();
+                term(&mut out, &env, &Names(Vec::new()), &t, 0, None, 0, &mut budget).unwrap();
+                assert_eq!(budget.traversals, 10_001);
+                let mut budget = KernelBudget { max_depth: 6_000, max_traversals: 10,
+                    ..KernelBudget::default() };
+                assert_eq!(term(&mut String::new(), &env, &Names(Vec::new()), &t, 0, None, 0, &mut budget),
+                    Err(KernelError::LimitTraversal));
+                // The public AST's derived Drop is recursive; dismantle this
+                // adversarial fixture iteratively so only export is under test.
+                while let Term::App(f, a) = t {
+                    t = if left { *f } else { *a };
+                }
+            }
+            let mut l = Level::Zero;
+            for _ in 0..5_000 { l = Level::Succ(Box::new(l)); }
+            assert_eq!(level(&mut String::new(), &l, 0, &mut KernelBudget::default()),
+                Err(KernelError::LimitDepth));
+            let mut budget = KernelBudget { max_depth: 6_000, ..KernelBudget::default() };
+            level(&mut String::new(), &l, 0, &mut budget).unwrap();
+            assert_eq!(budget.traversals, 5_001);
+            let mut budget = KernelBudget { max_depth: 6_000, max_traversals: 10,
+                ..KernelBudget::default() };
+            assert_eq!(level(&mut String::new(), &l, 0, &mut budget),
+                Err(KernelError::LimitTraversal));
+            while let Level::Succ(inner) = l { l = *inner; }
+        }).unwrap().join().unwrap();
     }
 }

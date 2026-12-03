@@ -91,7 +91,6 @@ async function main() {
 
   const invoke = await loadCore();
   const results = JSON.parse(fs.readFileSync(resultsPath, "utf8"));
-  const trace = JSON.parse(fs.readFileSync(tracePath, "utf8"));
 
   const obsMap = {
     canaryDisagreement: "max_canary_disagreement",
@@ -170,6 +169,12 @@ async function main() {
     `PASS FB4 live hazard Arm2 (${hazardTraj.length} real rows) -> REFUTED on ${hazardRes.triggering_observable}`
   );
 
+  checkVilleTrace(invoke);
+  console.log("PASS all 3 live FB4 landed-trace checks");
+}
+
+export function checkVilleTrace(invoke) {
+  const trace = JSON.parse(fs.readFileSync(tracePath, "utf8"));
   const s0 = trace.streams[0];
   const observations = s0.observations.map(decimalToRat);
   const params = {mode: "ville", observations, mu0: decimalToRat(s0.mu0), alpha: decimalToRat(trace.alpha)};
@@ -182,10 +187,9 @@ async function main() {
   assert.equal(invoke(4, {...params, observations: observations.slice(0,17), bet_fraction: bet}).verdict, "UNDECIDED_BOUNDED");
   assert.equal(invoke(4, {...params, coefficient: bet}).verdict, "UNDECIDED_BOUNDED");
   console.log(`PASS FB4 Ville stream 0 (${observations.length} observations): REFUTED at step ${result.step} before collapse ${collapse}`);
-  console.log("PASS all 3 live FB4 landed-trace checks");
 }
 
-main().catch((err) => {
+if (path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((err) => {
   console.error(err);
   process.exit(1);
 });

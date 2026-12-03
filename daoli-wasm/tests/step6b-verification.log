@@ -1,102 +1,124 @@
+PRC4 integrated release verification, 4 December 2026 (Asia/Bangkok)
+Worktree HEAD a4d962f03b, merge base with main 36a628138a
+rustc 1.100.1, cargo 1.100.1, Node v23.11.0, Python 3.11.2, Lean 4.30.0-rc2
+
 $ export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
-$ node daoli-wasm/tests/run_all.mjs
+$ export TMPDIR="$PWD/daoli-wasm/target/tmp" SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/run_all.mjs
 
 === 1. Rust workspace tests (6 crates, 0 external deps) ===
-   Compiling daoli-kernel v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-kernel)
-   Compiling daoli-core v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core)
-   Compiling daoli-kernel-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-kernel-wasm)
-   Compiling daoli-stage0 v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0)
-   Compiling daoli-core-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core-wasm)
-   Compiling daoli-stage0-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0-wasm)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core/ee383fb40dd6dc88/out/daoli_core-ee383fb40dd6dc88)
 
 running 32 tests
 test certificate::tests::no_fake_refutation ... ok
-test json::tests::exact ... ok
-test json::tests::ordering ... ok
+test rat::tests::codecs ... ok
 test json::tests::hostile ... ok
 test finite::tests::graph ... ok
-test rat::tests::codecs ... ok
-test schema_v4::phase4_tests::disjoint_effects_and_offers ... ok
+test json::tests::ordering ... ok
 test finite::tests::sat_exhaustive ... ok
+test json::tests::exact ... ok
+test schema_v4::phase4_tests::disjoint_effects_and_offers ... ok
+test rat::tests::division_properties ... ok
 test schema_v4::phase4_tests::lexical_binders ... ok
 test schema_v4::phase4_tests::malformed_apply ... ok
+test certificate::tests::proof_replayed ... ok
 test schema_v4::tests::no_loss ... ok
-test target_b::finite_tests::enriched_exact_distance ... ok
 test schema_v4::tests::type_zero ... ok
 test target_b::finite_tests::coupled_pair_keeps_scale ... ok
-test target_c::tests::explicit_observation ... ok
-test tri_surface::tests::pr1_fresh_names ... ok
+test target_b::finite_tests::enriched_exact_distance ... ok
 test target_b::finite_tests::modal_and_greatest_fixed_point ... ok
 test target_b::finite_tests::strict_clock_boundary ... ok
-test target_c::tests::stepper ... ok
+test target_c::tests::explicit_observation ... ok
 test target_c::tests::monitor_run_uses_observations ... ok
-test tri_surface::tests::fuel_exact_boundary ... ok
+test rat::tests::rational_arithmetic ... ok
+test target_c::tests::stepper ... ok
+test rat::tests::thousand_digits ... ok
 test tri_surface::tests::pr2_no_type_directed_ambiguity ... ok
 test tri_surface::tests::pr3_explicit_roles ... ok
-test tri_surface::tests::pr4_nonassociative ... ok
-test certificate::tests::proof_replayed ... ok
-test tri_surface::tests::unicode_coordinates ... ok
+test tri_surface::tests::pr1_fresh_names ... ok
 test tri_surface::tests::pr5_scale_needed ... ok
-test rat::tests::division_properties ... ok
-test rat::tests::rational_arithmetic ... ok
-test rat::tests::thousand_digits ... ok
+test tri_surface::tests::fuel_exact_boundary ... ok
+test tri_surface::tests::unicode_coordinates ... ok
+test tri_surface::tests::pr4_nonassociative ... ok
 test tri_surface::tests::caps ... ok
 test certificate::binding_tests::every_small_model_replays_and_goals_bind ... ok
 
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
 
      Running tests/peer_corpora.rs (daoli-wasm/target/debug/build/daoli-core/0467261d362e4c00/out/peer_corpora-0467261d362e4c00)
 
-running 4 tests
+running 5 tests
+test arch_enforced_requires_observable_rule_fields ... ok
 test prc3_all_15 ... ok
 test dependent_function_domains_and_omitted_binders ... ok
 test prc1_all_67_and_manifest ... ok
 test prc2_all_132 ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.71s
 
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core-wasm/f74474eed2de0ca4/out/daoli_core_wasm-f74474eed2de0ca4)
 
 running 5 tests
-test tests::malformed_transport ... ok
-test tests::projection_numeric_boundary ... ok
 test tests::reject_undispatched_declarations ... ok
+test tests::projection_numeric_boundary ... ok
 test tests::exact_arithmetic_boundary ... ok
+test tests::malformed_transport ... ok
 test tests::real_certificate ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel/043d53f4e0accefa/out/daoli_kernel-043d53f4e0accefa)
 
 running 3 tests
-test lean_export::tests::term_and_level_printers_enforce_their_own_ceiling ... ok
 test term::tests::owned_substitution_preserves_binders_and_annotations ... ok
 test check::callback_tests::indexed_recursive_callback_instantiates_the_family_parameters ... ok
+test lean_export::tests::deep_term_and_level_export_are_budgeted_on_a_small_native_stack ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/audit_a1_a7_regressions.rs (daoli-wasm/target/debug/build/daoli-kernel/133f0c835e489f27/out/audit_a1_a7_regressions-133f0c835e489f27)
+
+running 12 tests
+test test_a6_export_parameter_telescope_let_keeps_context ... ok
+test test_p1_constructor_universe_predicativity_box_rejected ... ok
+test test_a4_finish_lam_dom_eff_and_check_closed_term_scan ... ok
+test test_p1_proof_irrelevance_distinct_props_rejected ... ok
+test test_a4_let_capture_includes_domain_type_effect ... ok
+test test_a3_eta_rejects_mismatched_effect_and_non_pi ... ok
+test test_a2_inductive_app_rejects_non_identity_eff_vars ... ok
+test test_a1_mentions_const_normalized_binder_let_positivity ... ok
+test test_a7_dcert_rejects_unsorted_duplicate_taint_and_polymorphic_root ... ok
+test test_a3_conversion_restores_context_on_budget_errors ... ok
+test test_a5_iota_ih_callback_preserves_tainted_capture_eff ... ok
+test test_a6_lean_export_deep_skewed_term_budgeted_no_overflow ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
      Running tests/k_atk_suite.rs (daoli-wasm/target/debug/build/daoli-kernel/b58b023c5f61901a/out/k_atk_suite-b58b023c5f61901a)
 
-running 15 tests
-test k_atk_4_partial_exiled_from_logical_env ... ok
-test k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers ... ok
+running 19 tests
 test constraints_and_arities_are_bounded ... ok
-test eta_checks_domain_and_effects_in_both_directions ... ok
+test k_atk_1_universe_algebra_and_cycles ... ok
 test constructor_results_are_well_sorted_and_uniform ... ok
+test goal_bundle_binds_valid_level_constraints ... ok
 test exporter_resolves_identifiers_and_qualified_roots ... ok
 test k_atk_3_subsingleton_elimination_lean4_rule ... ok
-test k_atk_1_universe_algebra_and_cycles ... ok
+test iota_passes_a_well_typed_effectful_callback_to_the_minor ... ok
 test k_atk_2_strict_positivity_aliases_and_mutual_nested ... ok
-test test_sha256_nist_vectors ... ok
+test eta_checks_domain_and_effects_in_both_directions ... ok
+test k_atk_4_partial_exiled_from_logical_env ... ok
+test k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers ... ok
 test k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal ... ok
+test unused_ill_typed_let_cannot_disappear_from_an_inductive_telescope ... ok
+test test_sha256_nist_vectors ... ok
 test k_atk_9_acc_rec_callback ... ok
 test wasm_certificate_fixtures ... ok
-test a_caller_goal_binds_dependencies_and_requires_a_value_root ... ok
 test k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree ... ok
+test a_caller_goal_binds_dependencies_and_requires_a_value_root ... ok
+test lean_replays_early_definitions_named_like_family_members ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
 
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel-wasm/a4dea5becf5d75a3/out/daoli_kernel_wasm-a4dea5becf5d75a3)
 
@@ -106,31 +128,33 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-stage0/83bc2fe8053e6e66/out/daoli_stage0-83bc2fe8053e6e66)
 
-running 8 tests
-test erasure::tests::erased_boundary ... ok
+running 10 tests
 test arena::tests::bounds_and_lifetime ... ok
+test erasure::tests::erased_boundary ... ok
 test arena::tests::dag ... ok
-test module_lang::tests::bilingual ... ok
 test anf::capture_tests::annotated_capture_reaches_creation_and_worker ... ok
+test module_lang::tests::bilingual ... ok
+test module_lang::tests::branches_compare_the_inner_closure_signature ... ok
+test module_lang::tests::json_result_resolves_the_same_proposition_as_the_proof_parameter ... ok
 test wasm_emit::tests::deterministic ... ok
 test module_lang::tests::deep ... ok
 test fin_literal::tests::literal_evidence_checks_and_wrong_index_fails ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 
      Running tests/ucic_bridge.rs (daoli-wasm/target/debug/build/daoli-stage0/40fff7e311fb0694/out/ucic_bridge-40fff7e311fb0694)
 
 running 8 tests
-test normalized_kernel_effect_survives_dead_proof_and_type ... ok
-test an_unrelated_let_body_effect_does_not_taint_a_captured_value ... ok
 test reject_unchecked_evidence_and_classify_sort ... ok
+test an_unrelated_let_body_effect_does_not_taint_a_captured_value ... ok
+test normalized_kernel_effect_survives_dead_proof_and_type ... ok
 test kernel_normalized_sigma_and_subtype ... ok
-test kernel_eq_transport_adt_and_closure ... ok
-test genuinely_dependent_transport_and_prop_sigma ... ok
 test kernel_acc_callback_and_delayed_false ... ok
+test genuinely_dependent_transport_and_prop_sigma ... ok
+test kernel_eq_transport_adt_and_closure ... ok
 test proof_carrying_fin_and_dynamic_bignat ... ok
 
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
 
      Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-stage0-wasm/e0ea09784bbb773c/out/daoli_stage0_wasm-e0ea09784bbb773c)
 
@@ -142,7 +166,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 0 tests
 
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
    Doc-tests daoli_core_wasm
 
@@ -176,14 +200,10 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 
 === 2. Build all 3 zero-WASI release WASM artifacts ===
-   Compiling daoli-core v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core)
-   Compiling daoli-stage0 v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0)
-   Compiling daoli-core-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core-wasm)
-   Compiling daoli-stage0-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0-wasm)
-    Finished `release` profile [optimized] target(s) in 40.73s
+    Finished `release` profile [optimized] target(s) in 0.10s
 
 === 3. Node 23 Kernel WASM K-ATK gate ===
-WASM 153387 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
+WASM 155753 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
 PASS arena reset, kernel info, SHA-256 empty and abc
 PASS add_2_3_eq_5, root 25
 PASS wrong goal: E-CERT-ROOT-MISMATCH
@@ -197,7 +217,7 @@ PASS bodyless [S3]: E-FW2-OFFER-LOGICAL
 PASS OP_EXPORT_LEAN4 add_2_3_eq_5
 
 === 4. Lean 4.30 K-ATK-12 zero-axiom gate ===
-WASM 153387 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
+WASM 155753 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
 PASS arena reset, kernel info, SHA-256 empty and abc
 PASS add_2_3_eq_5, root 25
 PASS wrong goal: E-CERT-ROOT-MISMATCH
@@ -217,12 +237,13 @@ PASS rejected propext wrapper: Lean exit 0, axioms [propext]
 PASS rejected Classical.choice wrapper: Lean exit 0, axioms [Classical.choice]
 
 === 5. Node 23 Stage -1 differential harness (PRC1+PRC2+PRC3+FB4+dcert) ===
-daoli_core_wasm: 547932 bytes, 0 imports
-daoli_kernel_wasm: 153387 bytes, 0 imports
+daoli_core_wasm: 558324 bytes, 0 imports
+daoli_kernel_wasm: 155753 bytes, 0 imports
 PRC2 132/132
 PRC3 15/15
-PRC1 67 lossless envelopes + execution
-278/278 checks passed
+PRC1 67 lossless envelopes + execution ({"main":50,"holdout":10,"phase3_fresh":7}), 14 manifest entries
+PASS FB4 Ville stream 0 (40 observations): REFUTED at step 17 before collapse 19
+280/280 checks passed
 
 === 6. Lean 4.30 Step 4 finite refutation zero-axiom gate ===
 PASS Lean 4.30 Fin 3 independent type oracle; axioms == []
@@ -394,16 +415,16 @@ PASS Worker tab 3: FB4 four-observable monitor
 PASS Worker tab 4: compile, audit, instantiate, execute
 PASS Worker exact Nat outputs, including eight decimal bytes
 159/159 checks passed
-daoli_stage0_wasm.wasm: 479894 bytes, 0 imports, sha256 998f783c43778a0b9045b9de3072f74e1f676e6deea0800020331597c970e325
+daoli_stage0_wasm.wasm: 483758 bytes, 0 imports, sha256 1bca9a8708140faa8edaf2565a527ce80f94718da9cc5810c8f35f607555541b
 
 === 9. Node 23 Phase 4B 3-stage bit-exact self-hosting & K-ATK-15 gate ===
-wen-stage1.wasm: 357919 bytes, 0 imports, SHA-256 d6a1a2a437663ae57c457b85fff580fa7ecc10e52c2be250223cd0cd03f43d50
-wen-stage2.wasm: 75925 bytes, 0 imports, SHA-256 05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc
-wen-stage3.wasm: 75925 bytes, 0 imports, SHA-256 05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc
+wen-stage1.wasm: 360263 bytes, 0 imports, SHA-256 cd40ea608894718c1ae120aa5bd29985a297a3704b53393b3b1a626bf9df251d
+wen-stage2.wasm: 76414 bytes, 0 imports, SHA-256 bb9977ee8963552a24d748cc4a95db37e2dbadbe4906325d3a54251b9bfb2dce
+wen-stage3.wasm: 76414 bytes, 0 imports, SHA-256 bb9977ee8963552a24d748cc4a95db37e2dbadbe4906325d3a54251b9bfb2dce
 PASS fresh-instance three-stage bit-exact bootstrap
-wen-stage1-mut.wasm: 357919 bytes, 0 imports, SHA-256 99f93dfe8ce8b13996ef90a08beb37e5a656c42b47543cdf482bd203531ae68b
-wen-stage2-mut.wasm: 75925 bytes, 0 imports, SHA-256 c2ea1975554a4022580344a9f3ad350f635b941a53c5b546f4687694ea095d21
-wen-stage3-mut.wasm: 75925 bytes, 0 imports, SHA-256 c2ea1975554a4022580344a9f3ad350f635b941a53c5b546f4687694ea095d21
+wen-stage1-mut.wasm: 360263 bytes, 0 imports, SHA-256 04a2f3fd3faae1137589f1fd7712d5c161f0268e50d5b2c9822242cafb470415
+wen-stage2-mut.wasm: 76414 bytes, 0 imports, SHA-256 c72b7a348a4358ad52ffb3b0ac409023991b1c786154ab7fc2ad4d41e9be37fb
+wen-stage3-mut.wasm: 76414 bytes, 0 imports, SHA-256 c72b7a348a4358ad52ffb3b0ac409023991b1c786154ab7fc2ad4d41e9be37fb
 PASS K-ATK-15 source mutation: i64.xor (133) → i64.or (132), xor(13,7) executed 10 → 15, version 6A.1 → 6A.2
 Mutation target SHA-256 e302c0cbf733e648323618010368b699252a32686f9e48d18feaa75c301c654a → 5192957609c675e618a808c44a8f179feed9361569d70e48ba5879035e48de3f
 PASS parity: out-of-order ADT arms and destructuring (1 inputs)
@@ -426,10 +447,10 @@ PASS cross-compiler ANF effects for clean code, dead let, erased proof and closu
 PASS both compilers reject malformed, unbound and ill-typed text
 PASS self-hosted parser bounds and malformed UTF-8 diagnostics
 PASS parity: Tri-Surface conjunction over all finite valuations (13 inputs)
-daoli_core_wasm.wasm: 547932 bytes
-daoli_kernel_wasm.wasm: 153387 bytes
-daoli_stage0_wasm.wasm: 479894 bytes
-wen-stage2.wasm: 75925 bytes
+daoli_core_wasm.wasm: 558324 bytes
+daoli_kernel_wasm.wasm: 155753 bytes
+daoli_stage0_wasm.wasm: 483758 bytes
+wen-stage2.wasm: 76414 bytes
 PASS copied Stage 0 and Stage 2 worker selector, finite closure result 2
 PASS Phase 4B bootstrap, mutation and functional parity
 
@@ -539,493 +560,60 @@ PASS DaoliKernelExport.FW: rejected 1 funext wrappers (Lean exit 0, [Quot.sound]
 PASS DaoliKernelExport.FW: rejected 1 Classical.choice wrappers (Lean exit 0, [Classical.choice])
 
 === 12. Repository hygiene checks (board + lean manifest sync) ===
+python3 -B tools/research/board.py check
 {
-  "errors": [],
-  "rows": 20,
-  "clauses": 22,
+  "errors": [
+    "a clause holds the head, and this change reaches strict, core run, shared laws, proof uses, render, which the lander would have to run again; it waits for a gap"
+  ],
+  "rows": 28,
+  "clauses": 26,
   "flagged": 0
 }
+Command failed: python3 -B tools/research/board.py check
+python3 -B -O tools/research/tests/test_lean_manifest_sync.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
 
-ALL 12 PHASE 4A + 4B VERIFICATION STAGES PASSED.
-Exit status: 0
+OK
 
-===== Archived verification before the Phase 4 audit fixes =====
-$ export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
+=== 13. Python WASM bridge (four release modules) ===
+test_compiler_diagnostics (test_wasm_backend.WasmBackendTest.test_compiler_diagnostics) ... ok
+test_deep_tri_surface_reply (test_wasm_backend.WasmBackendTest.test_deep_tri_surface_reply) ... ok
+test_execute_both_compilers_and_profiles (test_wasm_backend.WasmBackendTest.test_execute_both_compilers_and_profiles) ... ok
+test_independent_kernel (test_wasm_backend.WasmBackendTest.test_independent_kernel) ... ok
+test_landed_ville_trace (test_wasm_backend.WasmBackendTest.test_landed_ville_trace) ... ok
+test_lean_export (test_wasm_backend.WasmBackendTest.test_lean_export) ... ok
+test_phase3_fresh_envelope (test_wasm_backend.WasmBackendTest.test_phase3_fresh_envelope) ... ok
+test_pointwise_monitor (test_wasm_backend.WasmBackendTest.test_pointwise_monitor) ... ok
+test_projection_audit (test_wasm_backend.WasmBackendTest.test_projection_audit) ... ok
+test_tri_surface (test_wasm_backend.WasmBackendTest.test_tri_surface) ... ok
 
-$ cargo test --manifest-path daoli-wasm/Cargo.toml
-   Compiling daoli-core v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core)
-   Compiling daoli-kernel-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-kernel-wasm)
-   Compiling daoli-stage0 v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0)
-   Compiling daoli-core-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core-wasm)
-   Compiling daoli-stage0-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-stage0-wasm)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.48s
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core/ee383fb40dd6dc88/out/daoli_core-ee383fb40dd6dc88)
+----------------------------------------------------------------------
+Ran 10 tests in 3.874s
 
-running 32 tests
-test certificate::tests::no_fake_refutation ... ok
-test json::tests::exact ... ok
-test json::tests::ordering ... ok
-test rat::tests::codecs ... ok
-test json::tests::hostile ... ok
-test finite::tests::graph ... ok
-test finite::tests::sat_exhaustive ... ok
-test certificate::tests::proof_replayed ... ok
-test schema_v4::phase4_tests::disjoint_effects_and_offers ... ok
-test schema_v4::phase4_tests::lexical_binders ... ok
-test schema_v4::phase4_tests::malformed_apply ... ok
-test schema_v4::tests::type_zero ... ok
-test schema_v4::tests::no_loss ... ok
-test target_b::finite_tests::coupled_pair_keeps_scale ... ok
-test rat::tests::division_properties ... ok
-test target_b::finite_tests::enriched_exact_distance ... ok
-test target_c::tests::stepper ... ok
-test target_c::tests::monitor_run_uses_observations ... ok
-test target_b::finite_tests::modal_and_greatest_fixed_point ... ok
-test target_b::finite_tests::strict_clock_boundary ... ok
-test target_c::tests::explicit_observation ... ok
-test tri_surface::tests::fuel_exact_boundary ... ok
-test tri_surface::tests::pr1_fresh_names ... ok
-test rat::tests::rational_arithmetic ... ok
-test tri_surface::tests::pr2_no_type_directed_ambiguity ... ok
-test tri_surface::tests::pr5_scale_needed ... ok
-test tri_surface::tests::unicode_coordinates ... ok
-test tri_surface::tests::pr3_explicit_roles ... ok
-test tri_surface::tests::pr4_nonassociative ... ok
-test rat::tests::thousand_digits ... ok
-test tri_surface::tests::caps ... ok
-test certificate::binding_tests::every_small_model_replays_and_goals_bind ... ok
+OK
 
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+12/13 stages passed. Stage 12 repository hygiene failed.
+[exit 1]
 
-     Running tests/peer_corpora.rs (daoli-wasm/target/debug/build/daoli-core/0467261d362e4c00/out/peer_corpora-0467261d362e4c00)
-
-running 4 tests
-test prc3_all_15 ... ok
-test dependent_function_domains_and_omitted_binders ... ok
-test prc1_all_67_and_manifest ... ok
-test prc2_all_132 ... ok
-
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
-
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core-wasm/f74474eed2de0ca4/out/daoli_core_wasm-f74474eed2de0ca4)
-
-running 5 tests
-test tests::reject_undispatched_declarations ... ok
-test tests::malformed_transport ... ok
-test tests::projection_numeric_boundary ... ok
-test tests::exact_arithmetic_boundary ... ok
-test tests::real_certificate ... ok
-
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel/043d53f4e0accefa/out/daoli_kernel-043d53f4e0accefa)
-
-running 1 test
-test term::tests::owned_substitution_preserves_binders_and_annotations ... ok
-
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-
-     Running tests/k_atk_suite.rs (daoli-wasm/target/debug/build/daoli-kernel/b58b023c5f61901a/out/k_atk_suite-b58b023c5f61901a)
-
-running 10 tests
-test test_sha256_nist_vectors ... ok
-test k_atk_4_partial_exiled_from_logical_env ... ok
-test k_atk_1_universe_algebra_and_cycles ... ok
-test k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers ... ok
-test k_atk_2_strict_positivity_aliases_and_mutual_nested ... ok
-test k_atk_3_subsingleton_elimination_lean4_rule ... ok
-test k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal ... ok
-test k_atk_9_acc_rec_callback ... ok
-test wasm_certificate_fixtures ... ok
-test k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree ... ok
-
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel-wasm/a4dea5becf5d75a3/out/daoli_kernel_wasm-a4dea5becf5d75a3)
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-stage0/83bc2fe8053e6e66/out/daoli_stage0-83bc2fe8053e6e66)
-
-running 7 tests
-test erasure::tests::erased_boundary ... ok
-test wasm_emit::tests::deterministic ... ok
-test arena::tests::bounds_and_lifetime ... ok
-test arena::tests::dag ... ok
-test module_lang::tests::bilingual ... ok
-test fin_literal::tests::literal_evidence_checks_and_wrong_index_fails ... ok
-test module_lang::tests::deep ... ok
-
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-
-     Running tests/ucic_bridge.rs (daoli-wasm/target/debug/build/daoli-stage0/40fff7e311fb0694/out/ucic_bridge-40fff7e311fb0694)
-
-running 7 tests
-test normalized_kernel_effect_survives_dead_proof_and_type ... ok
-test reject_unchecked_evidence_and_classify_sort ... ok
-test kernel_normalized_sigma_and_subtype ... ok
-test kernel_eq_transport_adt_and_closure ... ok
-test genuinely_dependent_transport_and_prop_sigma ... ok
-test kernel_acc_callback_and_delayed_false ... ok
-test proof_carrying_fin_and_dynamic_bignat ... ok
-
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-
-     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-stage0-wasm/e0ea09784bbb773c/out/daoli_stage0_wasm-e0ea09784bbb773c)
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_core
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_core_wasm
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_kernel
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_kernel_wasm
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_stage0
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-   Doc-tests daoli_stage0_wasm
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
+$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/copy_wasm.mjs
+daoli_core_wasm.wasm: 558324 bytes
+daoli_kernel_wasm.wasm: 155753 bytes
+daoli_stage0_wasm.wasm: 483758 bytes
+wen-stage2.wasm: 76414 bytes
 [exit 0]
 
-$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_phase4b_proofs.mjs
-PASS closure capture: Stage 0 and 文 retained offer 9, mutated 文 lost it
-PASS dead let: Stage 0 and 文 retained offer 7, mutated 文 lost it
-PASS erased proof argument: Stage 0 and 文 retained offer 8, mutated 文 lost it
-PASS binder type offer and effect variable in Stage 0, clean S1 in Stage 0 and 文
-PASS Lean print_S → core WASM (18 typed ASTs across 3 surfaces, PR1–PR5 witnesses, fuel 80/79)
-Core canonical reprinting reproduced 18/18 Lean spellings byte for byte
-PASS finite Modal core → kernel WASM (3 accepted, 6 E-CERT-ROOT-MISMATCH)
-PASS exhaustive finite rows → kernel WASM (73 accepted, 73 neighboring goal mismatches)
-PASS seven formal emitter samples → kernel WASM (7 accepted, 42 E-CERT-ROOT-MISMATCH)
-PASS same-template measured clocks bound to distinct roots (2 accepted, 2 E-CERT-ROOT-MISMATCH)
-PASS re-checksummed false Modal witness rejected with E-KERNEL-TYPE-MISMATCH
-PASS TaintPreservation op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) 16861a584ca94775033bd95067440f18bf36d2302127be069dbadacdb22db486
-PASS TriSurfaceRoundtrip op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) 8ff7b725d1adf0f40799b0a41a3cd3575b30282790ef74d0ab71f6fccf5cda1c
-PASS exported T3 replay/emission: 348 masks, 73 byte-exact DCERTs, 275 refusals
-PASS FiniteWitnessSoundness op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) b3528ff9f8f94ea06e0e1b8afd73f0748ec92bf64cac2661a467a43ac2cdf813
+Supplemental Node 23 V8 disassembly and packaged module checks
+daoli_core_wasm.wasm 558324 bytes ea1b11535f7f7ac3e4cdd5630002fa8c6075fe78f9c036e35c731a42a71381c7 226281 disassembly lines, 0 float types or instructions, 0 imports
+daoli_kernel_wasm.wasm 155753 bytes ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa 69399 disassembly lines, 0 float types or instructions, 0 imports
+daoli_stage0_wasm.wasm 483758 bytes 1bca9a8708140faa8edaf2565a527ce80f94718da9cc5810c8f35f607555541b 196737 disassembly lines, 0 float types or instructions, 0 imports
+wen-stage2.wasm 76414 bytes bb9977ee8963552a24d748cc4a95db37e2dbadbe4906325d3a54251b9bfb2dce 38413 disassembly lines, 0 float types or instructions, 0 imports
 [exit 0]
 
-$ python3 -B daoli-wasm/scripts/verify_phase4b_proofs.py
-Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
-'TaintPreservation.taint_preserved_across_erasure_and_lowering' does not depend on any axioms
-'TaintPreservation.«污点降维不失»' does not depend on any axioms
-'TaintPreservation.clean_s1_preserved_across_lowering' does not depend on any axioms
-'TaintPreservation.refute_mutant_closure_capture_drop' does not depend on any axioms
-'TaintPreservation.refute_mutant_dead_let_drop' does not depend on any axioms
-'TaintPreservation.refute_mutant_erased_prop_arg_drop' does not depend on any axioms
-PASS TaintPreservation: rejected 6 weakened theorem types
-PASS TaintPreservation: rejected 6 propext wrappers (Lean exit 0, [propext])
-PASS TaintPreservation: rejected 6 funext wrappers (Lean exit 0, [Quot.sound])
-PASS TaintPreservation: rejected 6 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-'TriSurfaceRoundtrip.tri_surface_roundtrip_total' does not depend on any axioms
-'TriSurfaceRoundtrip.«三表往返同构»' does not depend on any axioms
-'TriSurfaceRoundtrip.fuel_boundary' does not depend on any axioms
-'TriSurfaceRoundtrip.pr1_necessary' does not depend on any axioms
-'TriSurfaceRoundtrip.pr2_necessary' does not depend on any axioms
-'TriSurfaceRoundtrip.pr3_necessary' does not depend on any axioms
-'TriSurfaceRoundtrip.pr4_necessary' does not depend on any axioms
-'TriSurfaceRoundtrip.pr5_necessary' does not depend on any axioms
-PASS TriSurfaceRoundtrip: rejected 8 weakened theorem types
-PASS TriSurfaceRoundtrip: rejected 8 propext wrappers (Lean exit 0, [propext])
-PASS TriSurfaceRoundtrip: rejected 8 funext wrappers (Lean exit 0, [Quot.sound])
-PASS TriSurfaceRoundtrip: rejected 8 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-'FiniteWitness.target_b_replay_and_kernel_soundness' does not depend on any axioms
-'FiniteWitness.«有限见证必过核»' does not depend on any axioms
-'FiniteWitness.wrong_goal_cert_rejected' does not depend on any axioms
-'FiniteWitness.replay_refutes' does not depend on any axioms
-'FiniteWitness.modal_witness' does not depend on any axioms
-'FiniteWitness.enriched_witness' does not depend on any axioms
-'FiniteWitness.gfp_scc_witness' does not depend on any axioms
-'FiniteWitness.competing_clocks_witness' does not depend on any axioms
-'FiniteWitness.coupled_pair_scale_witness' does not depend on any axioms
-'FiniteWitness.param_indep_witness' does not depend on any axioms
-'FiniteWitness.anti_ranking_witness' does not depend on any axioms
-PASS FiniteWitness: rejected 11 weakened theorem types
-PASS FiniteWitness: rejected 11 propext wrappers (Lean exit 0, [propext])
-PASS FiniteWitness: rejected 11 funext wrappers (Lean exit 0, [Quot.sound])
-PASS FiniteWitness: rejected 11 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-'TaintCorrespondence.order_iff' does not depend on any axioms
-'TaintCorrespondence.lowering_preserves_correspondence' does not depend on any axioms
-'TaintCorrespondence.three_sources_correspond' does not depend on any axioms
-'TaintCorrespondence.join_corresponds' does not depend on any axioms
-'SurfaceCorrespondence.canonical_spellings' does not depend on any axioms
-'SurfaceMachine.physical_dictionary_spelling' does not depend on any axioms
-'SurfaceMachine.scopeOK_of' does not depend on any axioms
-'SurfaceCorrespondence.concrete_scope' does not depend on any axioms
-'SurfaceCorrespondence.concrete_print_parse' does not depend on any axioms
-'SurfaceCorrespondence.malformed_scopes' does not depend on any axioms
-'SurfaceCorrespondence.second_binder_boundary' does not depend on any axioms
-'SurfaceCorrespondence.Shared.canonical_words' does not depend on any axioms
-'SurfaceCorrespondence.Shared.shared_roundtrip' does not depend on any axioms
-'SurfaceCorrespondence.physical_fuel_boundary' does not depend on any axioms
-'SurfaceCorrespondence.Shared.replay_agrees' does not depend on any axioms
-PASS closure capture: Stage 0 and 文 retained offer 9, mutated 文 lost it
-PASS dead let: Stage 0 and 文 retained offer 7, mutated 文 lost it
-PASS erased proof argument: Stage 0 and 文 retained offer 8, mutated 文 lost it
-PASS binder type offer and effect variable in Stage 0, clean S1 in Stage 0 and 文
-PASS Lean print_S → core WASM (18 typed ASTs across 3 surfaces, PR1–PR5 witnesses, fuel 80/79)
-Core canonical reprinting reproduced 18/18 Lean spellings byte for byte
-PASS finite Modal core → kernel WASM (3 accepted, 6 E-CERT-ROOT-MISMATCH)
-PASS exhaustive finite rows → kernel WASM (73 accepted, 73 neighboring goal mismatches)
-PASS seven formal emitter samples → kernel WASM (7 accepted, 42 E-CERT-ROOT-MISMATCH)
-PASS same-template measured clocks bound to distinct roots (2 accepted, 2 E-CERT-ROOT-MISMATCH)
-PASS re-checksummed false Modal witness rejected with E-KERNEL-TYPE-MISMATCH
-PASS TaintPreservation op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) 16861a584ca94775033bd95067440f18bf36d2302127be069dbadacdb22db486
-PASS TriSurfaceRoundtrip op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) 8ff7b725d1adf0f40799b0a41a3cd3575b30282790ef74d0ab71f6fccf5cda1c
-PASS exported T3 replay/emission: 348 masks, 73 byte-exact DCERTs, 275 refusals
-PASS FiniteWitnessSoundness op=1 cleanS1, wrong goal E-CERT-ROOT-MISMATCH, op=2, sha256(payload) b3528ff9f8f94ea06e0e1b8afd73f0748ec92bf64cac2661a467a43ac2cdf813
-'DaoliKernelExport.Erase.taint_preserved_across_erasure_and_lowering' does not depend on any axioms
-'DaoliKernelExport.Erase.taint_preserved_across_erasure_and_lowering' does not depend on any axioms
-PASS DaoliKernelExport.Erase: rejected 1 weakened theorem types
-PASS DaoliKernelExport.Erase: rejected 1 propext wrappers (Lean exit 0, [propext])
-PASS DaoliKernelExport.Erase: rejected 1 funext wrappers (Lean exit 0, [Quot.sound])
-PASS DaoliKernelExport.Erase: rejected 1 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-'DaoliKernelExport.SurfaceMachine.tri_surface_roundtrip_total' does not depend on any axioms
-'DaoliKernelExport.SurfaceMachine.tri_surface_roundtrip_total' does not depend on any axioms
-PASS DaoliKernelExport.SurfaceMachine: rejected 1 weakened theorem types
-PASS DaoliKernelExport.SurfaceMachine: rejected 1 propext wrappers (Lean exit 0, [propext])
-PASS DaoliKernelExport.SurfaceMachine: rejected 1 funext wrappers (Lean exit 0, [Quot.sound])
-PASS DaoliKernelExport.SurfaceMachine: rejected 1 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-'DaoliKernelExport.FW.target_b_replay_and_kernel_soundness' does not depend on any axioms
-'DaoliKernelExport.FW.target_b_replay_and_kernel_soundness' does not depend on any axioms
-PASS DaoliKernelExport.FW: rejected 1 weakened theorem types
-PASS DaoliKernelExport.FW: rejected 1 propext wrappers (Lean exit 0, [propext])
-PASS DaoliKernelExport.FW: rejected 1 funext wrappers (Lean exit 0, [Quot.sound])
-PASS DaoliKernelExport.FW: rejected 1 Classical.choice wrappers (Lean exit 0, [Classical.choice])
-[exit 0]
-
-$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_bootstrap_phase4b.mjs
-wen-stage1.wasm: 347462 bytes, 0 imports, SHA-256 0a484b59c5b0f48eea79ad4c087694294f966b94fdd90db4603a372a46c32087
-wen-stage2.wasm: 75925 bytes, 0 imports, SHA-256 05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc
-wen-stage3.wasm: 75925 bytes, 0 imports, SHA-256 05b5108a90474d0691d5f980ac8f5f98f89f10e6cb6abe204d4105647c1cb4cc
-PASS fresh-instance three-stage bit-exact bootstrap
-wen-stage1-mut.wasm: 347462 bytes, 0 imports, SHA-256 fd685bb3e064324b3b5f16797964bf4a1c22e787bfd5f9cd8034f611d51dd257
-wen-stage2-mut.wasm: 75925 bytes, 0 imports, SHA-256 c2ea1975554a4022580344a9f3ad350f635b941a53c5b546f4687694ea095d21
-wen-stage3-mut.wasm: 75925 bytes, 0 imports, SHA-256 c2ea1975554a4022580344a9f3ad350f635b941a53c5b546f4687694ea095d21
-PASS K-ATK-15 source mutation: i64.xor (133) → i64.or (132), xor(13,7) executed 10 → 15, version 6A.1 → 6A.2
-Mutation target SHA-256 e302c0cbf733e648323618010368b699252a32686f9e48d18feaa75c301c654a → 5192957609c675e618a808c44a8f179feed9361569d70e48ba5879035e48de3f
-PASS parity: out-of-order ADT arms and destructuring (1 inputs)
-PASS parity: closure capture and partial application (1 inputs)
-PASS parity: ordinary recursion (1 inputs)
-PASS parity: MVP tail recursion (1 inputs)
-PASS parity: MVP mutual tail recursion (1 inputs)
-PASS parity: MVP tail recursion through a closure (1 inputs)
-PASS parity: forward inference through a branch (1 inputs)
-PASS parity: wrapping i32 and eight-byte unsigned ABI result (1 inputs)
-PASS parity: byte mutation, slicing and UTF-8 strings (2 inputs)
-PASS parity: unaligned little-endian word store and load (1 inputs)
-PASS parity: byte-emitter (2 independently executed binaries)
-PASS parity: clean (1 inputs)
-PASS parity: dead proof let (1 inputs)
-PASS parity: erased Prop argument (1 inputs)
-PASS parity: dependent erased-only thunk (1 inputs)
-PASS parity: captured offer (1 inputs)
-PASS cross-compiler ANF effects for clean code, dead let, erased proof and closure capture
-PASS both compilers reject malformed, unbound and ill-typed text
-PASS self-hosted parser bounds and malformed UTF-8 diagnostics
-PASS parity: Tri-Surface conjunction over all finite valuations (13 inputs)
-daoli_core_wasm.wasm: 517184 bytes
-daoli_kernel_wasm.wasm: 150367 bytes
-daoli_stage0_wasm.wasm: 482284 bytes
-wen-stage2.wasm: 75925 bytes
-PASS copied Stage 0 and Stage 2 worker selector, finite closure result 2
-PASS Phase 4B bootstrap, mutation and functional parity
-[exit 0]
-
-$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_kernel_wasm.mjs
-WASM 150367 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
-PASS arena reset, kernel info, SHA-256 empty and abc
-PASS add_2_3_eq_5, root 25
-PASS wrong goal: E-CERT-ROOT-MISMATCH
-PASS tampered byte: E-CERT-BAD-CHECKSUM
-PASS trailing byte: E-CERT-TRAILING-BYTES
-PASS partial: E-KERNEL-PARTIAL-LOGICAL
-PASS dead let: E-FW2-TAINT-DROP
-PASS [U] signature: E-READ-IMPORT
-PASS bodyless [S3]: E-FW2-OFFER-LOGICAL
-PASS OP_EXPORT_LEAN4 add_2_3_eq_5
-[exit 0]
-
-$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_stage0_wasm.mjs
-PASS stage0 valid, zero imports, compiler metadata
-PASS mvp arithmetic
-PASS mvp Chinese
-PASS mvp captured environment
-PASS mvp K-ATK-14 discarded False closure
-PASS mvp K-ATK-14 erased-only partial application
-PASS mvp K-ATK-14 forced erased-only thunk
-PASS mvp K-ATK-14 indirect source saturation
-PASS mvp K-ATK-14 captured thunk
-PASS mvp computational Sigma.snd
-PASS mvp erased Subtype.property
-PASS mvp normalized alias erasure
-PASS mvp Sort erasure
-PASS mvp Acc.rec invokes recursive callback
-PASS mvp Eq.rec saturated identity
-PASS mvp Fin bound checked before erasure
-PASS mvp Eq.rec first-class saturation
-PASS mvp dependent proposition binder erasure
-PASS mvp False.elim remains delayed
-PASS mvp ADT br_table typed join
-PASS mvp bytes get/set
-PASS mvp bytes slice/concat/eq
-PASS mvp bytes little endian
-PASS mvp bytes LEB128
-PASS mvp i32 wrapping
-PASS mvp i64 wrapping
-PASS mvp self tail loop
-PASS mvp mutual trampoline
-PASS mvp non-tail continuation frames depth 5000
-PASS mvp growing buffer builder
-PASS mvp promoted builder write lifetime
-PASS mvp forced worker really traps
-PASS mvp invalid ADT tag traps
-PASS mvp shared DAG depth 30 has exactly 31 reachable nodes after promotion
-PASS mvp memory.grow exhaustion returns static packet and resets
-PASS mvp partial result promotion rolls back to batch checkpoint
-PASS mvp 5000-deep syntax compiles and executes
-PASS mvp ABI input bytes round trip
-PASS mvp buffer builder bytes
-PASS tail-call arithmetic
-PASS tail-call Chinese
-PASS tail-call captured environment
-PASS tail-call K-ATK-14 discarded False closure
-PASS tail-call K-ATK-14 erased-only partial application
-PASS tail-call K-ATK-14 forced erased-only thunk
-PASS tail-call K-ATK-14 indirect source saturation
-PASS tail-call K-ATK-14 captured thunk
-PASS tail-call computational Sigma.snd
-PASS tail-call erased Subtype.property
-PASS tail-call normalized alias erasure
-PASS tail-call Sort erasure
-PASS tail-call Acc.rec invokes recursive callback
-PASS tail-call Eq.rec saturated identity
-PASS tail-call Fin bound checked before erasure
-PASS tail-call Eq.rec first-class saturation
-PASS tail-call dependent proposition binder erasure
-PASS tail-call False.elim remains delayed
-PASS tail-call ADT br_table typed join
-PASS tail-call bytes get/set
-PASS tail-call bytes slice/concat/eq
-PASS tail-call bytes little endian
-PASS tail-call bytes LEB128
-PASS tail-call i32 wrapping
-PASS tail-call i64 wrapping
-PASS tail-call self tail loop
-PASS tail-call mutual trampoline
-PASS tail-call non-tail continuation frames depth 5000
-PASS tail-call growing buffer builder
-PASS tail-call promoted builder write lifetime
-PASS tail-call forced worker really traps
-PASS tail-call invalid ADT tag traps
-PASS tail-call shared DAG depth 30 has exactly 31 reachable nodes after promotion
-PASS tail-call memory.grow exhaustion returns static packet and resets
-PASS tail-call partial result promotion rolls back to batch checkpoint
-PASS tail-call 5000-deep syntax compiles and executes
-PASS tail-call ABI input bytes round trip
-PASS tail-call buffer builder bytes
-PASS anf_eff dead let
-PASS anf_eff erased Prop argument
-PASS anf_eff closure capture
-PASS anf_eff clean S1
-PASS anf_eff callee propagation
-PASS reject Fin false bound
-PASS reject fake proof
-PASS reject proof used as integer
-PASS reject alias cycle
-PASS reject non-exhaustive match
-PASS reject overapplication
-PASS reject floating token
-PASS reject malformed JSON
-PASS Phase4B JSON de Bruijn scope and executable lowering
-PASS Phase4B JSON exact Nat beyond machine range
-PASS binder type effect survives erasure
-PASS bootstrap substrate: Wen compiler emits changed executable bytes from input
-PASS lexical shadowing avoids spurious capture taint
-PASS named Phase4B offer IDs retain a deterministic symbol map
-PASS mvp kernel fin_small: exact execution and audited erasure
-PASS mvp kernel fin_small_layout: exact execution and audited erasure
-PASS mvp kernel fin_dynamic: exact execution and audited erasure
-PASS mvp kernel eq_closure: exact execution and audited erasure
-PASS mvp kernel acc_callback: exact execution and audited erasure
-PASS mvp kernel false_delayed: exact execution and audited erasure
-PASS mvp kernel sigma_prop_erased: exact execution and audited erasure
-PASS mvp kernel sigma_layout: retained pointer slots
-PASS mvp kernel eq_adt: retained pointer slots
-PASS mvp kernel subtype_layout: retained pointer slots
-PASS mvp kernel sigma_prop_layout: retained pointer slots
-PASS mvp kernel sigma_snd: normalized dependent Bool result
-PASS mvp kernel eq_dependent_forced: normalized dependent Bool result
-PASS mvp kernel Eq.rec waits for erased proof
-PASS mvp kernel K-ATK-9 rejects forged Fin proof before codegen
-PASS mvp exact literal and dynamic Nat carry arithmetic
-PASS mvp exact Fin.val source, little-endian limbs, proof fast-path boundary
-PASS mvp immediate Nat survives captured closure and DAG promotion
-PASS mvp exact Nat comparison and unsigned machine conversion
-PASS tail-call kernel fin_small: exact execution and audited erasure
-PASS tail-call kernel fin_small_layout: exact execution and audited erasure
-PASS tail-call kernel fin_dynamic: exact execution and audited erasure
-PASS tail-call kernel eq_closure: exact execution and audited erasure
-PASS tail-call kernel acc_callback: exact execution and audited erasure
-PASS tail-call kernel false_delayed: exact execution and audited erasure
-PASS tail-call kernel sigma_prop_erased: exact execution and audited erasure
-PASS tail-call kernel sigma_layout: retained pointer slots
-PASS tail-call kernel eq_adt: retained pointer slots
-PASS tail-call kernel subtype_layout: retained pointer slots
-PASS tail-call kernel sigma_prop_layout: retained pointer slots
-PASS tail-call kernel sigma_snd: normalized dependent Bool result
-PASS tail-call kernel eq_dependent_forced: normalized dependent Bool result
-PASS tail-call kernel Eq.rec waits for erased proof
-PASS tail-call kernel K-ATK-9 rejects forged Fin proof before codegen
-PASS tail-call exact literal and dynamic Nat carry arithmetic
-PASS tail-call exact Fin.val source, little-endian limbs, proof fast-path boundary
-PASS tail-call immediate Nat survives captured closure and DAG promotion
-PASS tail-call exact Nat comparison and unsigned machine conversion
-PASS Worker tab 1: live Tri-Surface roundtrip
-PASS Worker tab 2: real certificate + independent referee + Lean export
-PASS Worker tab 2: live PRC3 audit
-PASS Worker tab 3: FB4 four-observable monitor
-PASS Worker tab 4: compile, audit, instantiate, execute
-PASS Worker exact Nat outputs, including eight decimal bytes
-140/140 checks passed
-daoli_stage0_wasm.wasm: 482284 bytes, 0 imports, sha256 deac727c1b6b3c654906455de87777a0eb1e3477a64ed1dc5b01d685ba84f2fa
-[exit 0]
-
-$ /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/diff_harness.mjs
-daoli_core_wasm: 517184 bytes, 0 imports
-daoli_kernel_wasm: 150367 bytes, 0 imports
-PRC2 132/132
-PRC3 15/15
-PRC1 67 lossless envelopes + execution
-264/264 checks passed
+Supplemental Python 3.11 -B -O full-corpus bridge comparison
+Python bridge PRC1: {'prc_cases': 50, 'holdout': 10, 'phase3_fresh': 7} and 14 manifest entries
+Python bridge PRC2: 132 golden reports
+Python bridge PRC2: 27 extended reports
+Python bridge PRC3: 15 golden audits
 [exit 0]

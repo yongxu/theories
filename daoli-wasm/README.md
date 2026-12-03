@@ -8,7 +8,7 @@
 1. **`crates/daoli-kernel`** (`#![no_std]`, `extern crate alloc`, `#![forbid(unsafe_code)]`, zero external crates):
    - Independent `Daoli-μCIC` micro-kernel (permanent dual-referee TCB, never replaced by self-hosting).
    - Complete symbolic universe level algebra (`0, succ, max, imax, param`), Firewall-2 taint lattice without `Ord` traps, strict normalized positivity, Lean-4-aligned `Prop` subsingleton elimination, total-only logical environment (`partial` exiled), explicit continuation-frame traversal/WHNF under shared `KernelBudget`, `"DCERT\x01"` root-bound binary certificates, and `0`-axiom `Init`-only Lean 4 export.
-2. **`crates/daoli-kernel-wasm`** (`cdylib`, pure `wasm32-unknown-unknown`, zero WASI imports, `<150 KiB`):
+2. **`crates/daoli-kernel-wasm`** (`cdylib`, pure `wasm32-unknown-unknown`, zero WASI imports, `<512 KiB`):
    - Zero-WASI buffer ABI (one `memory` export and three functions: `daoli_alloc`, `daoli_reset`, `daoli_invoke`).
 3. **`crates/daoli-core`** *(Phase 4A Step 4)*:
    - Exact base-$2^{30}$ `BigNat`/`Rat`, lossless Stage -1 v4 Role-Typed ADT envelope (`PRC1` + `PRC2` + `PRC3`), Tri-Surface `文` ⇄ Chinese Native Skeleton ⇄ `EN ASCII`, 3-valued Target B polynomial + CDCL SAT witness engine, Target C `行/监` + `FB4` 4-observable monitor.
@@ -20,16 +20,34 @@
 
 Step 4 implementation, ABI, wire additions and verification receipts: [STEP4.md](STEP4.md).
 
-## Local Verification Commands
+## Verify the release
 
-```bash
+From the repository root, run all 13 stages with Node 23.11.0, the local Rust WASM target, Python 3.11 and Lean 4.30.0-rc2. The differential stage reads the latest Phase 3 cases and import manifest from the sibling `prc1-compiler` worktree, the frozen `767fc52789` grammar from `prc2-zh-grammar`, and the landed projection and FB4 data from this repository.
+
+```sh
 export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
-cd daoli-wasm
-cargo test -p daoli-kernel -p daoli-kernel-wasm -p daoli-core -p daoli-core-wasm
-cargo build -p daoli-kernel-wasm -p daoli-core-wasm --target wasm32-unknown-unknown --release
-/opt/homebrew/Cellar/node/23.11.0/bin/node tests/diff_harness.mjs
+/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/run_all.mjs
 ```
 
-From the repository root, run all twelve verification stages with `node daoli-wasm/tests/run_all.mjs`.
+## Python WASM backend
+
+The single-shot bridge uses Python's standard library and Node 23's built-in WASM engine. After the release build and Stage 2 bootstrap, a Python caller with `daoli-wasm/` on its import path can use the seven functions below. The bridge resolves artifacts relative to its own location. [Python API](bridge/wasm_backend.py) · [End-to-end examples](bridge/test_wasm_backend.py)
+
+| Python call | Result |
+|---|---|
+| `check_tri_surface(case_dict)` | PRC2 elaboration report. Supply the resolved scope object. |
+| `run_prc1_envelope(envelope_dict)` | Lossless envelope and query result. |
+| `run_prc3_audit(case_dict)` | Projection-audit report. |
+| `run_fb4_monitor(request_dict)` | Pointwise or exact-rational Ville monitor report. |
+| `verify_dcert(cert_bytes, goal_bytes)` | Independent kernel verdict with `ok` and either verification evidence or a rejection code. |
+| `export_dcert_lean4(cert_bytes)` | Checked Lean source as a string. |
+| `compile_wen(source, compiler="stage0", profile="mvp")` | Executable WASM bytes. Both `stage0` and `stage2` support `mvp` and `tail-call`. |
+
+Compile and export diagnostics raise `ValueError`. The transport preserves UTF-8, binary certificates and integer precision. Stage 2 uses op 4 for native tail calls, op 1 for MVP output, op 2 for its ANF audit and op 3 for metadata.
+
+```sh
+PYTHONPATH=daoli-wasm python3 -B -O -c 'from bridge import compile_wen; print(len(compile_wen("函 main() -> i64 { 返 42; }", compiler="stage2")))'
+python3 -B -O -m unittest discover -s daoli-wasm/bridge -p 'test_*.py'
+```
 
 Core WASM op 4 accepts `mode: "ville"` with exact rational observations. For the landed FB4 trace, `bet_fraction` is the fraction of the maximum nonnegative stake, so the coefficient multiplying `x - mu0` is `bet_fraction / mu0`. Pass `coefficient` to specify that multiplier directly. The response reports wealth and the zero-based index of the first crossing.

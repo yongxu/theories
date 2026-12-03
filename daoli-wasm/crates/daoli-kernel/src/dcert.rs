@@ -349,25 +349,31 @@ fn decode_taint(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<TaintEf
     budget.charge_traversal()?;
     let s_byte = r.read_u8()?;
     let stratum = Stratum::from_u8(s_byte).ok_or(KernelError::CertInvalidTag { tag: s_byte })?;
-    let offer_len = r.read_u32()? as usize;
-    budget.charge_alloc(offer_len as u64 * 16)?;
-    let mut offers = BTreeSet::new();
-    for _ in 0..offer_len {
+    let offers = decode_taint_set(r, budget, s_byte)?;
+    let eff_vars = decode_taint_set(r, budget, s_byte)?;
+    Ok(TaintEffect { stratum, offers, eff_vars })
+}
+
+// Both wire sets have the same canonical representation. Sharing their decoder
+// also keeps the independent WASM verifier compact without relaxing checks.
+#[inline(never)]
+fn decode_taint_set(
+    r: &mut Reader<'_>, budget: &mut KernelBudget, tag: u8,
+) -> Result<BTreeSet<u32>, KernelError> {
+    let len = r.read_u32()? as usize;
+    budget.charge_alloc(len as u64 * 16)?;
+    let mut set = BTreeSet::new();
+    let mut prev = None;
+    for _ in 0..len {
         budget.charge_traversal()?;
-        offers.insert(r.read_u32()?);
+        let cur = r.read_u32()?;
+        if prev.is_some_and(|prev| prev >= cur) {
+            return Err(KernelError::CertInvalidTag { tag });
+        }
+        set.insert(cur);
+        prev = Some(cur);
     }
-    let eff_len = r.read_u32()? as usize;
-    budget.charge_alloc(eff_len as u64 * 16)?;
-    let mut eff_vars = BTreeSet::new();
-    for _ in 0..eff_len {
-        budget.charge_traversal()?;
-        eff_vars.insert(r.read_u32()?);
-    }
-    Ok(TaintEffect {
-        stratum,
-        offers,
-        eff_vars,
-    })
+    Ok(set)
 }
 
 fn decode_level(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<Level, KernelError> {
@@ -730,7 +736,7 @@ pub fn verify_dcert_against_goal_bundle(
                 if id == goal.root_id => {
                     if signature.is_some() { return Err(KernelError::DuplicateConstId { id }); }
                     crate::env::check_parameters(level_params, eff_params, &level_constraints, budget)?;
-                    declared_eff.validate(eff_params)?;
+                    declared_eff.validate(0)?;
                     declared_eff.forbid_reading_u()?;
                     signature = Some((ty, declared_eff, level_params, eff_params, level_constraints));
                 }

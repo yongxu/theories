@@ -3,13 +3,13 @@
   返 bytes.concat("{\"error\":{\"code\":\"",bytes.concat(code,"\"}}"));
 }
 函 compilerMetadata() -> Bytes {
-  返 "{\"stage\":\"self-hosted\",\"version\":\"6A.1\",\"profiles\":[\"mvp\"]}";
+  返 "{\"stage\":\"self-hosted\",\"version\":\"6A.1\",\"profiles\":[\"mvp\",\"tail-call\"]}";
 }
 函 compileChecked(op:i64, checked:Lowered) -> Bytes {
   返 配 checked {
     LowerError(code) => compilerError(code);
     Checked(entry,arity,result,workers,audit) =>
-      若(eq(op,2),audit,emitModule(entry,arity,result,workers));
+      若(eq(op,2),audit,emitModule(entry,arity,result,workers,eq(op,4)));
   };
 }
 函 compileParsed(op:i64, parsed:Parsed) -> Bytes {
@@ -20,6 +20,6 @@
 }
 函 main(op:i32, ptr:i32, len:i32) -> Bytes {
   返 若(eq(op,3),compilerMetadata(),
-      若(or(eq(op,1),eq(op,2)),compileParsed(op,parseModule(bytes.from_buffer(ptr,len))),
+      若(or(eq(op,4),or(eq(op,1),eq(op,2))),compileParsed(op,parseModule(bytes.from_buffer(ptr,len))),
       compilerError("E-ABI-UNKNOWN-OP")));
 }

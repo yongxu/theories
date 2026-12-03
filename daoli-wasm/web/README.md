@@ -15,7 +15,7 @@ cargo build --manifest-path daoli-wasm/Cargo.toml \
 To enable **Stage 2 (Self-Hosted 文)**, run the bootstrap harness after the Rust
 build and before `copy_wasm.mjs`. The copy step includes the compiler from
 `target/phase4b/wen-stage2.wasm` when available. Select the compiler on the
-Live compiler tab. Stage 2 compiles executable 文 text to MVP WASM and reports
+Live compiler tab. Stage 2 compiles executable 文 text to MVP or native tail-call WASM and reports
 its ANF effects. The finite closure example runs with either compiler.
 
 ```sh

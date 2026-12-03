@@ -1,11 +1,20 @@
 // Shared browser/Node handler. Every computation uses the live independent WASM modules.
 const utf8=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+export async function instantiateBufferModule(bytes) {
+ const mod=await WebAssembly.compile(bytes);
+ if(WebAssembly.Module.imports(mod).length)throw new Error('WASM imports forbidden');
+ const e=(await WebAssembly.instantiate(mod)).exports;
+ return (op,input)=>{
+  e.daoli_reset();
+  const b=input instanceof Uint8Array?input:utf8.encode(typeof input==='string'?input:JSON.stringify(input));
+  const ptr=e.daoli_alloc(b.length)>>>0;
+  new Uint8Array(e.memory.buffer,ptr,b.length).set(b);
+  const out=BigInt.asUintN(64,e.daoli_invoke(op,ptr,b.length));
+  return new Uint8Array(e.memory.buffer,Number(out>>32n),Number(out&0xffffffffn)).slice();
+ };
+}
 export async function createHandler(readBytes=async name=>{const r=await fetch(new URL(`./dist/${name}.wasm`,import.meta.url));if(!r.ok)throw new Error(`Missing ${name}.wasm. Run web/copy_wasm.mjs first.`);return new Uint8Array(await r.arrayBuffer());}){
- async function load(name){
-  const b=await readBytes(name);const mod=await WebAssembly.compile(b);if(WebAssembly.Module.imports(mod).length)throw new Error(`${name}: imports forbidden`);
-  const e=(await WebAssembly.instantiate(mod)).exports;
-  return (op,input)=>{e.daoli_reset();const b=input instanceof Uint8Array?input:utf8.encode(typeof input==='string'?input:JSON.stringify(input));const ptr=e.daoli_alloc(b.length)>>>0;new Uint8Array(e.memory.buffer,ptr,b.length).set(b);const out=BigInt.asUintN(64,e.daoli_invoke(op,ptr,b.length));return new Uint8Array(e.memory.buffer,Number(out>>32n),Number(out&0xffffffffn)).slice();};
- }
+ const load=async name=>instantiateBufferModule(await readBytes(name));
  const [core,kernel,stage0]=await Promise.all(['daoli_core_wasm','daoli_kernel_wasm','daoli_stage0_wasm'].map(load));
  let stage2;
  async function selectCompiler(compiler){
@@ -29,10 +38,10 @@ export async function createHandler(readBytes=async name=>{const r=await fetch(n
    case 'monitor':return json(core,4,input);
    case 'stage0':{
     const stage=await selectCompiler(compiler);
-    if(compiler==='stage2'&&profile!=='mvp')throw new Error('Stage 2 supports the MVP profile.');
+    if(!['mvp','tail-call'].includes(profile))throw new Error('Unknown compiler profile');
     const source=typeof input==='string'?input:JSON.stringify(input);
     const audit=json(stage,compiler==='stage2'?2:3,source);if(audit.error)return audit;
-    const bytes=stage(profile==='tail-call'?2:1,source);if(bytes[0]!==0)return JSON.parse(decoder.decode(bytes));
+    const bytes=stage(profile==='tail-call'?(compiler==='stage2'?4:2):1,source);if(bytes[0]!==0)return JSON.parse(decoder.decode(bytes));
     if(!WebAssembly.validate(bytes))throw new Error('Generated WASM validation failed');
     const mod=await WebAssembly.compile(bytes);const imports=WebAssembly.Module.imports(mod);if(imports.length)throw new Error('Generated module has imports');
     const result={compiler,profile,byteLength:bytes.length,imports:0,valid:true,audit,wasm:bytes};

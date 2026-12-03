@@ -14,7 +14,7 @@ const cargoBin = path.join(process.env.HOME || "", ".cargo/bin");
 const env = {
   ...process.env,
   PATH: `${cargoBin}:${process.env.PATH || ""}`,
-  CARGO_BUILD_JOBS: process.env.CARGO_BUILD_JOBS || "2",
+  CARGO_BUILD_JOBS: "2",
   PYTHONDONTWRITEBYTECODE: "1",
 };
 
@@ -74,10 +74,29 @@ run("11. Lean 4.30 Phase 4B 3-theorem zero-axiom & oracle verification", "python
   "-B",
   "daoli-wasm/scripts/verify_phase4b_proofs.py",
 ]);
-run("12. Repository hygiene checks (board + lean manifest sync)", "python3", [
-  "-B",
-  "tools/research/board.py",
-  "check",
+console.log("\n=== 12. Repository hygiene checks (board + lean manifest sync) ===");
+// Both checks are read-only. Preserve each verdict even when the landing queue is occupied.
+let hygienePassed = true;
+for (const args of [
+  ["-B", "tools/research/board.py", "check"],
+  ["-B", "-O", "tools/research/tests/test_lean_manifest_sync.py"],
+]) {
+  console.log("python3", ...args);
+  try {
+    execFileSync("python3", args, { cwd: repoRoot, env, stdio: "inherit" });
+  } catch (error) {
+    hygienePassed = false;
+    console.error(error.message);
+  }
+}
+
+run("13. Python WASM bridge (four release modules)", "python3", [
+  "-B", "-O", "-m", "unittest", "discover", "-s", "daoli-wasm/bridge", "-p", "test_*.py", "-v",
 ]);
 
-console.log("\nALL 12 PHASE 4A + 4B VERIFICATION STAGES PASSED.");
+if (hygienePassed) {
+  console.log("\nALL 13 PHASE 4A + 4B VERIFICATION STAGES PASSED.");
+} else {
+  console.error("\n12/13 stages passed. Stage 12 repository hygiene failed.");
+  process.exitCode = 1;
+}

@@ -59,7 +59,7 @@
 // A shared transfer area at address 32 suffices for *direct* calls because the
 // callee loads all arguments before it can make another call.
 型 Layout { Image(data:Vec,nullary:Bytes,literalBase:i64); }
-型 EmitFrame { WorkerFrame(image:Layout,selfId:i64,scratch:i64); }
+型 EmitFrame { WorkerFrame(image:Layout,selfId:i64,scratch:i64,nativeTail:i64); }
 
 函 emitRead(out:Vec,r:i64) -> Vec { 返 emitOp(out,32,add(r,1)); }
 函 emitWrite(out:Vec,r:i64) -> Vec { 返 emitOp(out,33,add(r,1)); }
@@ -134,8 +134,11 @@
 函 emitTailParams(out:Vec,count:i64) -> Vec {
   返 若(eq(count,0),out,emitTailParams(emitWrite(out,sub(count,1)),sub(count,1)));
 }
-函 emitDirect(out:Vec,dst:i64,fid:i64,args:Regs,tail:i64,selfId:i64,depth:i64) -> Vec {
-  返 若(and(tail,eq(fid,selfId)),
+函 emitDirect(out:Vec,dst:i64,fid:i64,args:Regs,tail:i64,selfId:i64,depth:i64,nativeTail:i64) -> Vec {
+  // Native workers take the same argument-vector pointer as trampoline workers.
+  返 若(and(tail,nativeTail),
+    emitOp(emitJ(emitStores(out,args,-1,0),32),18,add(runtimeCount(),fid)),
+    若(and(tail,eq(fid,selfId)),
     emitOp(emitTailParams(emitOperands(out,args),emitArgCount(args,0)),12,depth),
     {
       令 transfer = emitStores(out,args,-1,0);
@@ -145,7 +148,7 @@
         令 arguments = emitOp(emitI(schedule,32),36,2);
         返 vec.push(emitJ(arguments,0),15);
       },emitWrite(emitCall(emitJ(emitJ(transfer,fid),32),7),dst));
-    });
+    }));
 }
 函 emitCaseCount(arms:CasesIR,n:i64) -> i64 {
   返 配 arms { NoCases => n; CaseIR(tag,body,rest) => emitCaseCount(rest,add(n,1)); };
@@ -183,7 +186,7 @@
 }
 函 emitOps(out:Vec,frame:EmitFrame,ops:Ops,depth:i64) -> Vec {
   返 配 frame {
-    WorkerFrame(image,selfId,scratch) => 配 ops {
+    WorkerFrame(image,selfId,scratch,nativeTail) => 配 ops {
       Done => out;
       ConstI(dst,value,next) => emitOps(emitWrite(emitJ(out,value),dst),frame,next,depth);
       ConstB(dst,value,next) => emitOps(emitWrite(emitLiteral(out,image,value),dst),frame,next,depth);
@@ -208,11 +211,11 @@
         令 closure = emitCall(emitArgRecord(header,captures,scratch),1);
         返 emitOps(emitWrite(closure,dst),frame,next,depth);
       };
-      Direct(dst,fid,args,tail,next) => emitOps(emitDirect(out,dst,fid,args,tail,selfId,depth),frame,next,depth);
+      Direct(dst,fid,args,tail,next) => emitOps(emitDirect(out,dst,fid,args,tail,selfId,depth,nativeTail),frame,next,depth);
       Invoke(dst,callee,args,supplied,tail,next) => {
         令 header = emitJ(emitRead(out,callee),supplied);
         令 record = emitArgRecord(header,args,scratch);
-        令 call = 若(tail,vec.push(emitCall(record,tailApplyIndex()),15),
+        令 call = 若(tail,若(nativeTail,emitOp(record,18,tailApplyIndex()),vec.push(emitCall(record,tailApplyIndex()),15)),
           emitWrite(emitCall(record,2),dst));
         返 emitOps(call,frame,next,depth);
       };
@@ -233,7 +236,7 @@
     返 emitLoadParams(emitWrite(slot,index),add(index,1),count);
   });
 }
-函 emitWorkers(out:Vec,image:Layout,workers:Funcs) -> Vec {
+函 emitWorkers(out:Vec,image:Layout,workers:Funcs,nativeTail:i64) -> Vec {
   返 配 workers {
     NoFuncs => out;
     Worker(name,id,captures,params,registers,result,ops,value,rest) => {
@@ -241,9 +244,9 @@
       令 locals = vec.push(emitU(vec.push(vec.new(128),1),scratch),126);
       令 args = emitLoadParams(locals,0,add(captures,params));
       令 loop = vec.append(args,字节 [3,64]);
-      令 code = emitOps(loop,WorkerFrame(image,id,scratch),ops,0);
+      令 code = emitOps(loop,WorkerFrame(image,id,scratch,nativeTail),ops,0);
       令 end = vec.push(emitRead(vec.push(code,11),value),11);
-      返 emitWorkers(emitSized(out,vec.bytes(end)),image,rest);
+      返 emitWorkers(emitSized(out,vec.bytes(end)),image,rest,nativeTail);
     };
   };
 }
@@ -272,10 +275,10 @@
 函 emitRuntimeTypes(out:Vec,index:i64,count:i64) -> Vec {
   返 若(eq(index,count),out,emitRuntimeTypes(emitU(out,runtimeType(index)),add(index,1),count));
 }
-函 emitRuntimeBodies(out:Vec,index:i64,count:i64,base:i64,entry:i64,arity:i64,bytesResult:i64) -> Vec {
+函 emitRuntimeBodies(out:Vec,index:i64,count:i64,base:i64,entry:i64,arity:i64,bytesResult:i64,nativeTail:i64) -> Vec {
   返 若(eq(index,count),out,{
-    令 body = runtimeBody(index,base,entry,arity,bytesResult);
-    返 emitRuntimeBodies(emitSized(out,body),add(index,1),count,base,entry,arity,bytesResult);
+    令 body = runtimeBody(index,base,entry,arity,bytesResult,nativeTail);
+    返 emitRuntimeBodies(emitSized(out,body),add(index,1),count,base,entry,arity,bytesResult,nativeTail);
   });
 }
 函 emitExports() -> Vec {
@@ -284,17 +287,17 @@
   令 reset = emitExport(alloc,"daoli_reset",0,4);
   返 emitExport(emitExport(reset,"daoli_invoke",0,5),"run",0,6);
 }
-函 emitModule(entry:i64,entryArity:i64,result:Bytes,workers:Funcs) -> Bytes {
+函 emitModule(entry:i64,entryArity:i64,result:Bytes,workers:Funcs,nativeTail:i64) -> Bytes {
   令 count = emitWorkerCount(workers,0);
   令 runtime = runtimeCount();
   令 total = add(runtime,count);
   令 literalBase = add(32,emitTransferSize(workers,0));
   令 data = vec.new(256);
   令 layout = Image(data,bytes.alloc(16384),literalBase);
-  令 workerBodies = emitWorkers(vec.new(1024),layout,workers);
+  令 workerBodies = emitWorkers(vec.new(1024),layout,workers,nativeTail);
   令 heapBase = add(literalBase,vec.len(emitPad(data)));
   令 code = emitRuntimeBodies(emitU(vec.new(2048),total),0,runtime,heapBase,
-    add(runtime,entry),entryArity,bytes.eq(result,"Bytes"));
+    add(runtime,entry),entryArity,bytes.eq(result,"Bytes"),nativeTail);
   令 allCode = vec.append(code,vec.bytes(workerBodies));
   令 signatures = emitRuntimeTypes(emitU(vec.new(64),total),0,runtime);
   令 functions = emitRepeat(signatures,1,count);

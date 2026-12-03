@@ -851,38 +851,77 @@ fn mentions_const_normalized(
     target: ConstId,
     budget: &mut KernelBudget,
 ) -> Result<bool, KernelError> {
-    let mut stack: Vec<(Term, u32)> = vec![(term.clone_budgeted(budget)?, 0)];
-    while let Some((node, depth)) = stack.pop() {
-        budget.check_depth(depth)?;
-        budget.charge_traversal()?;
-        let norm = whnf_with_ctx(env, ctx, &node, budget)?;
-        match norm {
-            Term::Sort(_) | Term::Var(_) => {}
-            Term::Const(cid, _, _) => {
-                if cid == target {
-                    return Ok(true);
+    enum Frame {
+        Visit(Term, u32),
+        PushCtx(LocalEntry),
+        PopCtx,
+    }
+
+    let saved_ctx_len = ctx.len();
+    let result = (|| {
+        let mut stack = vec![Frame::Visit(term.clone_budgeted(budget)?, 0)];
+        while let Some(frame) = stack.pop() {
+            let (node, depth) = match frame {
+                Frame::PushCtx(entry) => {
+                    ctx.push(entry);
+                    continue;
+                }
+                Frame::PopCtx => {
+                    ctx.pop();
+                    continue;
+                }
+                Frame::Visit(node, depth) => (node, depth),
+            };
+            budget.check_depth(depth)?;
+            budget.charge_traversal()?;
+            let norm = whnf_with_ctx(env, ctx, &node, budget)?;
+            match norm {
+                Term::Sort(_) | Term::Var(_) => {}
+                Term::Const(cid, _, _) => {
+                    if cid == target {
+                        return Ok(true);
+                    }
+                }
+                Term::Pi { dom_eff, dom, cod, .. }
+                | Term::Lam {
+                    dom_eff, dom, body: cod, ..
+                } => {
+                    // The domain is outside the new binder; its body is inside.
+                    // Keep the exact local telescope when WHNF resolves de Bruijn indices.
+                    let entry = LocalEntry {
+                        ty: dom.clone_budgeted(budget)?,
+                        eff: dom_eff,
+                        val: None,
+                    };
+                    stack.push(Frame::PopCtx);
+                    stack.push(Frame::Visit(*cod, depth + 1));
+                    stack.push(Frame::PushCtx(entry));
+                    stack.push(Frame::Visit(*dom, depth + 1));
+                }
+                Term::App(f, a) => {
+                    stack.push(Frame::Visit(*a, depth + 1));
+                    stack.push(Frame::Visit(*f, depth + 1));
+                }
+                Term::Let { dom, val, body } => {
+                    let value = val.clone_budgeted(budget)?;
+                    let entry = LocalEntry {
+                        ty: dom.clone_budgeted(budget)?,
+                        eff: TaintEffect::clean_s1(),
+                        val: Some(*val),
+                    };
+                    stack.push(Frame::PopCtx);
+                    stack.push(Frame::Visit(*body, depth + 1));
+                    stack.push(Frame::PushCtx(entry));
+                    stack.push(Frame::Visit(value, depth + 1));
+                    stack.push(Frame::Visit(*dom, depth + 1));
                 }
             }
-            Term::Pi { dom, cod, .. } => {
-                stack.push((*cod, depth + 1));
-                stack.push((*dom, depth + 1));
-            }
-            Term::Lam { dom, body, .. } => {
-                stack.push((*body, depth + 1));
-                stack.push((*dom, depth + 1));
-            }
-            Term::App(f, a) => {
-                stack.push((*a, depth + 1));
-                stack.push((*f, depth + 1));
-            }
-            Term::Let { dom, val, body } => {
-                stack.push((*body, depth + 1));
-                stack.push((*val, depth + 1));
-                stack.push((*dom, depth + 1));
-            }
         }
-    }
-    Ok(false)
+        Ok(false)
+    })();
+    // Early matches and all budget/normalization errors must restore the caller's context.
+    ctx.truncate(saved_ctx_len);
+    result
 }
 
 /// Verify `term` is `Const(ind_id, [Param(0)..], [eff_var(0)..])` applied to `num_params`

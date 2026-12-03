@@ -434,152 +434,151 @@ fn is_def_eq_inner(
         PopCtx,
     }
     let saved_len = ctx.len();
-    let mut stack: Vec<EqFrame> = vec![EqFrame::Check(
-        a.clone_budgeted(budget)?,
-        b.clone_budgeted(budget)?,
-        base_depth,
-    )];
+    let result = (|| {
+        let mut stack: Vec<EqFrame> = vec![EqFrame::Check(
+            a.clone_budgeted(budget)?,
+            b.clone_budgeted(budget)?,
+            base_depth,
+        )];
 
-    while let Some(frame) = stack.pop() {
-        match frame {
-            EqFrame::PushCtx(entry) => ctx.push(entry),
-            EqFrame::PopCtx => {
-                ctx.pop();
-            }
-            EqFrame::Check(t1, t2, depth) => {
-                budget.check_depth(depth)?;
-                budget.charge_step()?;
-
-                if same_application(&t1, &t2, depth, budget)? {
-                    continue;
+        while let Some(frame) = stack.pop() {
+            match frame {
+                EqFrame::PushCtx(entry) => ctx.push(entry),
+                EqFrame::PopCtx => {
+                    ctx.pop();
                 }
-                // Distinct sorts cannot become equal by reduction.
-                if matches!((&t1, &t2), (Term::Sort(_), Term::Sort(_))) {
-                    ctx.truncate(saved_len);
-                    return Ok(false);
-                }
+                EqFrame::Check(t1, t2, depth) => {
+                    budget.check_depth(depth)?;
+                    budget.charge_step()?;
 
-                let n1 = whnf_owned(env, ctx, t1, depth, budget)?;
-                let n2 = whnf_owned(env, ctx, t2, depth, budget)?;
-
-                let matched = match (&n1, &n2) {
-                    (Term::Sort(l1), Term::Sort(l2)) => level_eq(l1, l2, budget)?,
-                    (Term::Var(i), Term::Var(j)) => i == j,
-                    (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
-                        if c1 != c2 || l1.len() != l2.len() || e1 != e2 {
-                            false
-                        } else {
-                            let mut all_eq = true;
-                            for (la, lb) in l1.iter().zip(l2.iter()) {
-                                if !level_eq(la, lb, budget)? {
-                                    all_eq = false;
-                                    break;
-                                }
-                            }
-                            all_eq
-                        }
+                    if same_application(&t1, &t2, depth, budget)? {
+                        continue;
                     }
-                    (
-                        Term::Pi { dom_eff: de1, latent_eff: le1, dom: d1, cod: c1, .. },
-                        Term::Pi { dom_eff: de2, latent_eff: le2, dom: d2, cod: c2, .. },
-                    )
-                    | (
-                        Term::Lam { dom_eff: de1, capture_eff: le1, dom: d1, body: c1, .. },
-                        Term::Lam { dom_eff: de2, capture_eff: le2, dom: d2, body: c2, .. },
-                    ) => {
-                        if de1 != de2 || le1 != le2 {
-                            false
-                        } else {
+                    // Distinct sorts cannot become equal by reduction.
+                    if matches!((&t1, &t2), (Term::Sort(_), Term::Sort(_))) {
+                        return Ok(false);
+                    }
+
+                    let n1 = whnf_owned(env, ctx, t1, depth, budget)?;
+                    let n2 = whnf_owned(env, ctx, t2, depth, budget)?;
+
+                    let matched = match (&n1, &n2) {
+                        (Term::Sort(l1), Term::Sort(l2)) => level_eq(l1, l2, budget)?,
+                        (Term::Var(i), Term::Var(j)) => i == j,
+                        (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
+                            if c1 != c2 || l1.len() != l2.len() || e1 != e2 {
+                                false
+                            } else {
+                                let mut all_eq = true;
+                                for (la, lb) in l1.iter().zip(l2.iter()) {
+                                    if !level_eq(la, lb, budget)? {
+                                        all_eq = false;
+                                        break;
+                                    }
+                                }
+                                all_eq
+                            }
+                        }
+                        (
+                            Term::Pi { dom_eff: de1, latent_eff: le1, dom: d1, cod: c1, .. },
+                            Term::Pi { dom_eff: de2, latent_eff: le2, dom: d2, cod: c2, .. },
+                        )
+                        | (
+                            Term::Lam { dom_eff: de1, capture_eff: le1, dom: d1, body: c1, .. },
+                            Term::Lam { dom_eff: de2, capture_eff: le2, dom: d2, body: c2, .. },
+                        ) => {
+                            if de1 != de2 || le1 != le2 {
+                                false
+                            } else {
+                                stack.push(EqFrame::PopCtx);
+                                stack.push(EqFrame::Check(c1.clone_budgeted(budget)?, c2.clone_budgeted(budget)?, depth + 1));
+                                stack.push(EqFrame::PushCtx(LocalEntry {
+                                    ty: d1.clone_budgeted(budget)?,
+                                    eff: de1.clone(),
+                                    val: None,
+                                }));
+                                stack.push(EqFrame::Check(d1.clone_budgeted(budget)?, d2.clone_budgeted(budget)?, depth + 1));
+                                true
+                            }
+                        }
+                        // Eta compares the lambda body and the other term applied
+                        // to the fresh bound variable, in their original order.
+                        (Term::Lam { dom_eff, capture_eff, dom, body, .. }, other)
+                        | (other, Term::Lam { dom_eff, capture_eff, dom, body, .. }) => {
+                            let (other_ty, _) = infer_type_inner(env, ctx, other, depth + 1, budget)?;
+                            let other_ty = whnf_inner(env, ctx, &other_ty, depth + 1, budget)?;
+                            let Term::Pi { dom_eff: de, latent_eff: le, dom: other_dom, .. } = other_ty else {
+                                return Ok(false);
+                            };
+                            if &de != dom_eff || &le != capture_eff || !is_def_eq_inner(env, ctx, dom, &other_dom, depth + 1, budget)? {
+                                return Ok(false);
+                            }
+                            let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
+                            let body = body.clone_budgeted(budget)?;
+                            let (left, right) = if matches!(n1, Term::Lam { .. }) {
+                                (body, applied)
+                            } else {
+                                (applied, body)
+                            };
                             stack.push(EqFrame::PopCtx);
-                            stack.push(EqFrame::Check(c1.clone_budgeted(budget)?, c2.clone_budgeted(budget)?, depth + 1));
+                            stack.push(EqFrame::Check(left, right, depth + 1));
                             stack.push(EqFrame::PushCtx(LocalEntry {
-                                ty: d1.clone_budgeted(budget)?,
-                                eff: de1.clone(),
+                                ty: dom.clone_budgeted(budget)?,
+                                eff: dom_eff.clone(),
                                 val: None,
                             }));
-                            stack.push(EqFrame::Check(d1.clone_budgeted(budget)?, d2.clone_budgeted(budget)?, depth + 1));
                             true
                         }
-                    }
-                    // Eta compares the lambda body and the other term applied
-                    // to the fresh bound variable, in their original order.
-                    (Term::Lam { dom_eff, capture_eff, dom, body, .. }, other)
-                    | (other, Term::Lam { dom_eff, capture_eff, dom, body, .. }) => {
-                        let (other_ty, _) = infer_type_inner(env, ctx, other, depth + 1, budget)?;
-                        let other_ty = whnf_inner(env, ctx, &other_ty, depth + 1, budget)?;
-                        let Term::Pi { dom_eff: de, latent_eff: le, dom: other_dom, .. } = other_ty else {
-                            ctx.truncate(saved_len);
-                            return Ok(false);
-                        };
-                        if &de != dom_eff || &le != capture_eff || !is_def_eq_inner(env, ctx, dom, &other_dom, depth + 1, budget)? {
-                            ctx.truncate(saved_len);
-                            return Ok(false);
-                        }
-                        let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
-                        let body = body.clone_budgeted(budget)?;
-                        let (left, right) = if matches!(n1, Term::Lam { .. }) {
-                            (body, applied)
-                        } else {
-                            (applied, body)
-                        };
-                        stack.push(EqFrame::PopCtx);
-                        stack.push(EqFrame::Check(left, right, depth + 1));
-                        stack.push(EqFrame::PushCtx(LocalEntry {
-                            ty: dom.clone_budgeted(budget)?,
-                            eff: dom_eff.clone(),
-                            val: None,
-                        }));
-                        true
-                    }
-                    (Term::App(_, _), Term::App(_, _)) => {
-                        let (h1, a1s) = n1.unfold_apps(budget)?;
-                        let (h2, a2s) = n2.unfold_apps(budget)?;
-                        if a1s.len() != a2s.len() {
-                            false
-                        } else {
-                            for (x, y) in a1s.into_iter().zip(a2s.into_iter()).rev() {
+                        (Term::App(_, _), Term::App(_, _)) => {
+                            let (h1, a1s) = n1.unfold_apps(budget)?;
+                            let (h2, a2s) = n2.unfold_apps(budget)?;
+                            if a1s.len() != a2s.len() {
+                                false
+                            } else {
+                                for (x, y) in a1s.into_iter().zip(a2s.into_iter()).rev() {
+                                    stack.push(EqFrame::Check(
+                                        x.clone_budgeted(budget)?,
+                                        y.clone_budgeted(budget)?,
+                                        depth + 1,
+                                    ));
+                                }
                                 stack.push(EqFrame::Check(
-                                    x.clone_budgeted(budget)?,
-                                    y.clone_budgeted(budget)?,
+                                    h1.clone_budgeted(budget)?,
+                                    h2.clone_budgeted(budget)?,
                                     depth + 1,
                                 ));
+                                true
                             }
-                            stack.push(EqFrame::Check(
-                                h1.clone_budgeted(budget)?,
-                                h2.clone_budgeted(budget)?,
-                                depth + 1,
-                            ));
-                            true
                         }
-                    }
-                    _ => false,
-                };
+                        _ => false,
+                    };
 
-                if !matched {
-                    // Directional proof irrelevance: ONLY if `n1` and `n2` share a common `Prop` type!
-                    if depth + 2 <= budget.max_depth {
-                        if let (Ok((ty1, _)), Ok((ty2, _))) = (
-                            infer_type_inner(env, ctx, &n1, depth + 1, budget),
-                            infer_type_inner(env, ctx, &n2, depth + 1, budget),
-                        ) {
-                            if let Ok(sort_lvl) = check_term_is_sort_inner(env, ctx, &ty1, depth + 1, budget) {
-                                if level_is_always_zero(&sort_lvl, budget)?
-                                    && is_def_eq_inner(env, ctx, &ty1, &ty2, depth + 1, budget)?
-                                {
-                                    continue;
+                    if !matched {
+                        // Directional proof irrelevance: ONLY if `n1` and `n2` share a common `Prop` type!
+                        if depth + 2 <= budget.max_depth {
+                            if let (Ok((ty1, _)), Ok((ty2, _))) = (
+                                infer_type_inner(env, ctx, &n1, depth + 1, budget),
+                                infer_type_inner(env, ctx, &n2, depth + 1, budget),
+                            ) {
+                                if let Ok(sort_lvl) = check_term_is_sort_inner(env, ctx, &ty1, depth + 1, budget) {
+                                    if level_is_always_zero(&sort_lvl, budget)?
+                                        && is_def_eq_inner(env, ctx, &ty1, &ty2, depth + 1, budget)?
+                                    {
+                                        continue;
+                                    }
                                 }
                             }
                         }
+                        return Ok(false);
                     }
-                    ctx.truncate(saved_len);
-                    return Ok(false);
                 }
             }
         }
-    }
 
+        Ok(true)
+    })();
     ctx.truncate(saved_len);
-    Ok(true)
+    result
 }
 
 /// Check that `term` has type `Sort(l)` and return `l`.
@@ -883,7 +882,7 @@ fn infer_type_inner(
                     if !outer_capture_eff.le_taint(capture_eff) || !body_eff.le_taint(capture_eff) {
                         return Err(KernelError::CaptureEffMismatch);
                     }
-                    let lam_eff = dom_infer_eff.join(capture_eff)?;
+                    let lam_eff = dom_infer_eff.join(dom_eff)?.join(capture_eff)?;
                     let pi_ty = Term::Pi {
                         role,
                         dom_eff: dom_eff.clone(),
@@ -951,10 +950,10 @@ fn infer_type_inner(
                         return Err(KernelError::TypeMismatch);
                     }
                     let prefix_eff = dom_infer_eff.join(&val_eff)?;
-                    results.push((Term::prop(), prefix_eff));
+                    results.push((Term::prop(), prefix_eff.clone()));
                     ctx.push(LocalEntry {
                         ty: dom.clone_budgeted(budget)?,
-                        eff: val_eff,
+                        eff: prefix_eff,
                         val: Some(val.clone_budgeted(budget)?),
                     });
                     stack.push(Frame::FinishLet { val });
@@ -987,7 +986,16 @@ pub fn check_closed_term(
     expected_eff: &TaintEffect,
     budget: &mut KernelBudget,
 ) -> Result<TaintEffect, KernelError> {
+    expected_eff.validate(0)?;
+    expected_eff.forbid_reading_u()?;
+    let scan_eff = scan_term_taint_and_scope(env, term, u32::MAX, 0, 0, None, budget)?;
+    let expected_scan_eff =
+        scan_term_taint_and_scope(env, expected_ty, u32::MAX, 0, 0, None, budget)?;
+    if !scan_eff.le_taint(expected_eff) || !expected_scan_eff.le_taint(expected_eff) {
+        return Err(KernelError::TaintDrop);
+    }
     let mut ctx = Vec::new();
+    check_term_is_sort(env, &mut ctx, expected_ty, budget)?;
     let (ty, eff) = infer_type_with_ctx(env, &mut ctx, term, budget)?;
     if !is_def_eq_with_ctx(env, &mut ctx, &ty, expected_ty, budget)? {
         return Err(KernelError::TypeMismatch);

@@ -14,8 +14,6 @@ document.querySelectorAll('[role=tab]').forEach((b,i,all)=>{b.onclick=()=>select
 function syncCompiler(){
  const selfHosted=$('#compiler').value==='stage2';
  $('#engine').textContent=selfHosted?'wen-stage2.wasm':'daoli-stage0.wasm';
- $('#profile').disabled=selfHosted;
- if(selfHosted)$('#profile').value='mvp';
  const picker=$('#example');
  const previous=picker.value;
  for(const option of picker.options)option.disabled=selfHosted&&stage0OnlyExamples.has(option.value);

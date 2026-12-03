@@ -134,7 +134,7 @@
 }
 
 // Partial application tracks source saturation independently of retained argument count.
-函 rtApply(tail:i64) -> Vec {
+函 rtApply(tail:i64,nativeTail:i64) -> Vec {
   令 gathered = rtCode(rtLocals(5,126), "get@0 wrap ld64@8 set@3 get@1 get@3 gt64 if trap end
     get@0 wrap ld64@16 j@8 mul64 set@4 get@2 wrap ld64@0 j@8 mul64 set@5
     get@4 get@5 add64 j@8 add64 call@0 set@6
@@ -143,8 +143,11 @@
     get@6 j@8 add64 get@4 add64 get@2 j@8 add64 get@5 call@8 drop
     get@0 wrap ld64@0 set@7 get@1 get@3 lt64 if
       get@7 get@3 get@1 sub64 get@6 call@1 ret end");
-  返 若(tail,rtCode(gathered,"get@7 wrap gs@1 get@6 j@8 add64 wrap gs@2 j@0"),
-      rtCode(gathered,"get@7 get@6 j@8 add64 call@7"));
+  // return_call_indirect selects the worker signature (type 1) and table 0.
+  返 若(and(tail,nativeTail),
+      vec.append(rtCode(gathered,"get@6 j@8 add64 get@7 wrap"),字节 [19,1,0]),
+      若(tail,rtCode(gathered,"get@7 wrap gs@1 get@6 j@8 add64 wrap gs@2 j@0"),
+      rtCode(gathered,"get@7 get@6 j@8 add64 call@7")));
 }
 
 // Workers schedule a mutual tail call by publishing the table index and argument address in globals 1 and 2.
@@ -297,7 +300,7 @@
 }
 
 函 rtInternal(i:i64) -> Vec {
-  返 若(eq(i,0),rtAlloc(),若(eq(i,1),rtClosure(),若(eq(i,2),rtApply(0),
+  返 若(eq(i,0),rtAlloc(),若(eq(i,1),rtClosure(),若(eq(i,2),rtApply(0,0),
       若(eq(i,7),rtTrampoline(),若(eq(i,8),rtCopy(),若(eq(i,9),rtRange(),
       若(eq(i,10),rtVecRoom(),rtSnapshot())))))));
 }
@@ -311,9 +314,9 @@
   返 若(eq(i,48),rtVecNew(),若(eq(i,49),rtVecLen(),若(eq(i,50),rtVecBytes(),
       若(eq(i,51),rtVecPush(),rtVecAppend()))));
 }
-函 runtimeBody(i:i64, heap:i64, entryIndex:i64, arity:i64, byteResult:i64) -> Bytes {
+函 runtimeBody(i:i64, heap:i64, entryIndex:i64, arity:i64, byteResult:i64, nativeTail:i64) -> Bytes {
   令 body = 若(and(le(3,i),le(i,6)),rtABI(i,heap,entryIndex,arity,byteResult),
       若(lt(i,12),rtInternal(i),若(lt(i,37),rtArithmetic(i),
-      若(lt(i,48),rtByteBody(i),若(lt(i,tailApplyIndex()),rtVectorBody(i),rtApply(1))))));
+      若(lt(i,48),rtByteBody(i),若(lt(i,tailApplyIndex()),rtVectorBody(i),rtApply(1,nativeTail))))));
   返 vec.bytes(vec.push(body,11));
 }
