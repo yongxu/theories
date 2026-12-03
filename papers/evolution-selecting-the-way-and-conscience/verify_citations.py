@@ -265,7 +265,7 @@ def _consume_one_list(line: str, start_col: int = 0) -> tuple[bool, int, str, in
     rel_col, after = _leading_columns(line, start_col)
     if rel_col > 3:
         return False, 0, line, start_col
-    m = re.match(r'^([-+*]|\d{1,9}[.)])([ \t]+|$)', after)
+    m = re.match(r'^([-+*]|[0-9]{1,9}[.)])([ \t]+|$)', after)
     if not m:
         return False, 0, line, start_col
     marker = m.group(1)
@@ -306,7 +306,7 @@ INLINE_HTML_TAG = re.compile(
 )
 
 
-def _scan_inline(text: str) -> tuple[str, list[tuple[int, int]], bool]:
+def _scan_inline(text: str) -> tuple[str, str, list[tuple[int, int]], bool]:
     out: list[str] = []
     spans: list[tuple[int, int]] = []
     out_len = 0
@@ -349,7 +349,11 @@ def _scan_inline(text: str) -> tuple[str, list[tuple[int, int]], bool]:
         if text.startswith('<!--', i):
             end = text.find('-->', i + 4)
             if end == -1:
-                return ''.join(out), spans, True
+                prose_vis = ''.join(out)
+                # Preserve the unmatched tail in visible text so conflicting digests after
+                # an unmatched inline '<!--' remain visible to hex64_pat even if a later
+                # paragraph contains '-->', while excluding the tail from receipt prose.
+                return prose_vis, prose_vis + text[i:], spans, True
             # Replace comment with a non-empty boundary sentinel so deleting a comment
             # can never splice adjacent tokens into a valid Markdown link or hex digest.
             out.append('\x00')
@@ -368,7 +372,8 @@ def _scan_inline(text: str) -> tuple[str, list[tuple[int, int]], bool]:
         out.append(text[i])
         out_len += 1
         i += 1
-    return ''.join(out), spans, False
+    vis = ''.join(out)
+    return vis, vis, spans, False
 
 
 def _is_unescaped_link_start(text: str, pos: int) -> bool:
@@ -391,7 +396,6 @@ def _is_unescaped_link_start(text: str, pos: int) -> bool:
 
 
 THEMATIC_BREAK_RE = re.compile(r'^(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$')
-LINK_REF_DEF_RE = re.compile(r'^\[[^\]\n]+\]:[ \t]*\S')
 
 
 def _is_thematic_break(stripped: str) -> bool:
@@ -401,8 +405,146 @@ def _is_thematic_break(stripped: str) -> bool:
 def _list_marker_can_interrupt(stripped: str) -> bool:
     if re.match(r'^[-+*][ \t]+\S', stripped):
         return True
-    m = re.match(r'^(\d{1,9})[.)][ \t]+\S', stripped)
+    m = re.match(r'^([0-9]{1,9})[.)][ \t]+\S', stripped)
     return m is not None and int(m.group(1)) == 1
+
+
+def _match_one_link_ref_def(text: str, pos: int) -> int:
+    """CommonMark §4.7 link reference definition starting at pos; returns end index or -1."""
+    n = len(text)
+    i = pos
+    spaces = 0
+    while i < n and text[i] == ' ' and spaces < 3:
+        i += 1
+        spaces += 1
+    if i >= n or text[i] != '[':
+        return -1
+    i += 1
+    label_start = i
+    label_chars = 0
+    has_non_ws = False
+    while i < n and label_chars <= 999:
+        ch = text[i]
+        if ch == '\\' and i + 1 < n:
+            has_non_ws = True
+            i += 2
+            label_chars += 2
+            continue
+        if ch == '[':
+            return -1
+        if ch == ']':
+            break
+        if ch not in (' ', '\t', '\n'):
+            has_non_ws = True
+        i += 1
+        label_chars += 1
+    if i >= n or text[i] != ']' or i == label_start or not has_non_ws or label_chars > 999:
+        return -1
+    i += 1
+    if i >= n or text[i] != ':':
+        return -1
+    i += 1
+    # Optional whitespace including at most one newline
+    while i < n and text[i] in (' ', '\t'):
+        i += 1
+    if i < n and text[i] == '\n':
+        i += 1
+        while i < n and text[i] in (' ', '\t'):
+            i += 1
+    if i >= n:
+        return -1
+    # Link destination
+    if text[i] == '<':
+        i += 1
+        while i < n and text[i] != '>':
+            if text[i] in ('<', '\n'):
+                return -1
+            if text[i] == '\\' and i + 1 < n:
+                i += 2
+                continue
+            i += 1
+        if i >= n or text[i] != '>':
+            return -1
+        i += 1
+    else:
+        dest_start = i
+        parens = 0
+        while i < n:
+            ch = text[i]
+            if ord(ch) <= 0x20 or ord(ch) == 0x7F:
+                break
+            if ch == '\\' and i + 1 < n:
+                i += 2
+                continue
+            if ch == '(':
+                parens += 1
+                if parens > 32:
+                    return -1
+            elif ch == ')':
+                if parens == 0:
+                    return -1
+                parens -= 1
+            i += 1
+        if i == dest_start or parens != 0:
+            return -1
+    after_dest = i
+    # Check whether end of line immediately follows destination (valid def without title)
+    ws_i = after_dest
+    while ws_i < n and text[ws_i] in (' ', '\t'):
+        ws_i += 1
+    dest_only_end = -1
+    if ws_i == n:
+        dest_only_end = n
+    elif text[ws_i] == '\n':
+        dest_only_end = ws_i + 1
+    # Try optional title if separated by spaces/tabs (possibly with one newline)
+    t_i = after_dest
+    saw_sep = False
+    while t_i < n and text[t_i] in (' ', '\t'):
+        t_i += 1
+        saw_sep = True
+    if t_i < n and text[t_i] == '\n':
+        t_i += 1
+        saw_sep = True
+        while t_i < n and text[t_i] in (' ', '\t'):
+            t_i += 1
+    if saw_sep and t_i < n and text[t_i] in ('"', "'", '('):
+        opener = text[t_i]
+        closer = ')' if opener == '(' else opener
+        j = t_i + 1
+        ok_title = False
+        while j < n:
+            ch = text[j]
+            if ch == '\\' and j + 1 < n:
+                j += 2
+                continue
+            if opener == '(' and ch == '(':
+                break
+            if ch == closer:
+                j += 1
+                ok_title = True
+                break
+            if ch == '\n' and j + 1 < n and text[j + 1] == '\n':
+                break
+            j += 1
+        if ok_title:
+            while j < n and text[j] in (' ', '\t'):
+                j += 1
+            if j == n:
+                return n
+            if text[j] == '\n':
+                return j + 1
+    return dest_only_end
+
+
+def _strip_link_ref_defs(raw_para: str) -> str:
+    pos = 0
+    while pos < len(raw_para):
+        nxt = _match_one_link_ref_def(raw_para, pos)
+        if nxt == -1:
+            break
+        pos = nxt
+    return raw_para[pos:]
 
 
 def _starts_paragraph_interrupt(rest: str, start_col: int) -> bool:
@@ -458,14 +600,18 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
         raw_para = '\n'.join(para_lines)
         para_lines = []
         para_can_be_setext = False
-        vis, spans, unclosed = _scan_inline(raw_para)
+        rem_para = _strip_link_ref_defs(raw_para)
+        if not rem_para.strip():
+            return
+        prose_vis, full_vis, spans, unclosed = _scan_inline(rem_para)
         if unclosed:
             raw_unclosed_comment = True
         else:
-            close_raw_comment_if_present(vis)
-        if in_s0 and vis.strip():
-            s0_all_lines.append(vis)
-            s0_prose_blocks.append((vis, spans))
+            close_raw_comment_if_present(full_vis)
+        if in_s0 and full_vis.strip():
+            s0_all_lines.append(full_vis)
+        if in_s0 and prose_vis.strip():
+            s0_prose_blocks.append((prose_vis, spans))
 
     for raw_line in lines:
         if in_type2_comment:
@@ -552,26 +698,30 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             containers = containers[:matched]
 
         # CommonMark §4.3: eligible Setext heading underlines take precedence over thematic breaks
-        # and list items (including a single '-' underline).
+        # and list items (including a single '-' underline), unless the paragraph consists solely
+        # of link reference definitions.
         pre_col, pre_stripped = _leading_columns(rest, cur_col)
         if not containers and para_lines and para_can_be_setext and pre_col <= 3 and re.fullmatch(r'(?:=+|-+)[ \t]*', pre_stripped):
-            raw_title = '\n'.join(para_lines)
+            raw_title = _strip_link_ref_defs('\n'.join(para_lines))
+            if raw_title.strip():
+                para_lines = []
+                para_can_be_setext = False
+                _, full_title, _, unclosed = _scan_inline(raw_title)
+                if unclosed:
+                    raw_unclosed_comment = True
+                else:
+                    close_raw_comment_if_present(full_title)
+                level = 1 if pre_stripped.startswith('=') else 2
+                title = ' '.join(full_title.split())
+                if level == 2 and title.startswith('0.'):
+                    found_s0 += 1
+                    in_s0 = True
+                    s0_all_lines.append(title)
+                elif in_s0 and level <= 2:
+                    in_s0 = False
+                continue
             para_lines = []
             para_can_be_setext = False
-            vis_title, _, unclosed = _scan_inline(raw_title)
-            if unclosed:
-                raw_unclosed_comment = True
-            else:
-                close_raw_comment_if_present(vis_title)
-            level = 1 if pre_stripped.startswith('=') else 2
-            title = ' '.join(vis_title.split())
-            if level == 2 and title.startswith('0.'):
-                found_s0 += 1
-                in_s0 = True
-                s0_all_lines.append(title)
-            elif in_s0 and level <= 2:
-                in_s0 = False
-            continue
 
         # Open any new containers (blockquotes / list items) on this line.
         # CommonMark §4.1: thematic breaks ('- - -', '* * *', etc.) take precedence over list items.
@@ -666,7 +816,7 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             m_atx = re.match(r'^(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', stripped)
             if m_atx:
                 flush_para()
-                vis_head, _, unclosed = _scan_inline(stripped)
+                _, vis_head, _, unclosed = _scan_inline(stripped)
                 if unclosed:
                     raw_unclosed_comment = True
                 else:
@@ -685,12 +835,6 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
                         s0_all_lines.append(vis_head)
                 elif in_s0:
                     s0_all_lines.append(vis_head)
-                continue
-
-            # CommonMark §4.7 link reference definitions render no visible link.
-            if not para_lines and LINK_REF_DEF_RE.match(stripped):
-                if in_s0:
-                    s0_all_lines.append(rest)
                 continue
 
         if not para_lines:

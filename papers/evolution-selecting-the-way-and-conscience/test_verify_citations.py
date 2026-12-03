@@ -131,6 +131,7 @@ class CitationTests(unittest.TestCase):
         relocated_single_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n-\n\n{stmt}\n\n## 1. ', 1)
         relocated_multi_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n---\n\n{stmt}\n\n## 1. ', 1)
         relocated_after_comment_h2 = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'text <!-- note\n## 下一节 -->\n\n{stmt}\n\n## 1. ', 1)
+        relocated_fullwidth_marker_h2 = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'前文一行\n１. 示例\n   ## 新节\n\n{stmt}\n\n## 1. ', 1)
         html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
         indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
         spaced_dash_hr_indented = raw.replace(stmt, f'\n\n- - -\n    {stmt}\n\n', 1)
@@ -142,6 +143,9 @@ class CitationTests(unittest.TestCase):
         ordered_01_dot_fence = raw.replace(stmt, f'\n\n前文一行\n01. ~~~\n    {stmt}\n    ~~~\n\n', 1)
         ordered_01_paren_fence = raw.replace(stmt, f'\n\n前文一行\n01) ~~~\n    {stmt}\n    ~~~\n\n', 1)
         link_ref_def_receipt = raw.replace(stmt, f'\n\n[ref]: /url "{stmt}"\n\n', 1)
+        multiline_link_ref_title = raw.replace(stmt, f'\n\n[ref]: citations.json\n"{stmt}"\n\n', 1)
+        multiline_link_ref_dest_title = raw.replace(stmt, f'\n\n[ref]:\ncitations.json\n"{stmt}"\n\n', 1)
+        unmatched_inline_comment_hex = raw.replace('## 1. ', f'核验 <!-- {"e" * 64}\n\n完成 -->\n\n## 1. ', 1)
         bq_lazy_code_span = raw.replace(stmt, f'\n\n> ``前缀\n{stmt}\n后缀``\n\n', 1)
         list_lazy_code_span = raw.replace(stmt, f'\n\n- ``前缀\n{stmt}\n后缀``\n\n', 1)
         multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
@@ -168,6 +172,7 @@ class CitationTests(unittest.TestCase):
             ('relocated_after_single_hyphen_setext', relocated_single_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_after_multi_hyphen_setext', relocated_multi_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_after_inline_comment_h2', relocated_after_comment_h2, 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_fullwidth_marker_h2', relocated_fullwidth_marker_h2, 'Paper §0 receipt SHA-256 mismatch'),
             ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
             ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('spaced_dash_hr_then_indented_code_in_s0', spaced_dash_hr_indented, 'Paper §0 receipt SHA-256 mismatch'),
@@ -179,6 +184,9 @@ class CitationTests(unittest.TestCase):
             ('ordered_01_dot_fenced_code_in_s0', ordered_01_dot_fence, 'Paper §0 receipt SHA-256 mismatch'),
             ('ordered_01_paren_fenced_code_in_s0', ordered_01_paren_fence, 'Paper §0 receipt SHA-256 mismatch'),
             ('link_ref_def_receipt_in_s0', link_ref_def_receipt, 'Paper §0 receipt SHA-256 mismatch'),
+            ('multiline_link_ref_title_in_s0', multiline_link_ref_title, 'Paper §0 receipt SHA-256 mismatch'),
+            ('multiline_link_ref_dest_title_in_s0', multiline_link_ref_dest_title, 'Paper §0 receipt SHA-256 mismatch'),
+            ('unmatched_inline_comment_hex_in_s0', unmatched_inline_comment_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('blockquote_lazy_multiline_code_span_in_s0', bq_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('list_lazy_multiline_code_span_in_s0', list_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_code_span_in_s0', multiline_code_span, 'Paper §0 receipt SHA-256 mismatch'),
@@ -212,13 +220,15 @@ class CitationTests(unittest.TestCase):
             ('multiline_inline_literal_comment_opener', '\n示例 `前\n文字 <!--\n后` 文本。\n'),
             ('comment_closed_on_heading_line', '\n\ntext <!-- note\n# -->\n'),
             ('ordinary_list_in_s0', ''),
+            ('link_ref_trailing_prose_is_clickable', ''),
         ):
             with self.subTest(case=label):
-                content = (
-                    raw.replace('## 1. ', '- 普通列表项\n\n## 1. ', 1)
-                    if label == 'ordinary_list_in_s0'
-                    else raw + suffix
-                )
+                if label == 'ordinary_list_in_s0':
+                    content = raw.replace('## 1. ', '- 普通列表项\n\n## 1. ', 1)
+                elif label == 'link_ref_trailing_prose_is_clickable':
+                    content = raw.replace(stmt, f'\n\n[ref]: citations.json {stmt}\n\n', 1)
+                else:
+                    content = raw + suffix
                 with tempfile.TemporaryDirectory() as td:
                     path = Path(td) / 'paper.md'
                     path.write_text(content)
