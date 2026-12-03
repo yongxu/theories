@@ -15,9 +15,9 @@ core formalizing explicit models and upstream kernel joins for **interconnected 
 `无我` / `稳定而又不断变化，就像跳舞一样` / `生生不息`), directly joining `Becoming.Interdependence`,
 `Becoming.Boundaries`, `Becoming.BoundedSignificance`, `Becoming.DownstreamConcernAndMediatedReturn`,
 `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, and
-`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` (transitive imports restricted to `Init`,
-`Std`, `Becoming`, `ConstructiveSynthesis`, `GenerativeCore`, `InquirySufficiency`, and
-`RelationalRenewal`; zero transitive `Mathlib`, `QuantumOperatorLayer`, or `UniversalKernel`):
+`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` (enforced denylist: zero transitive
+`Mathlib`, `QuantumOperatorLayer`, or `UniversalKernel`; observed transitive root namespaces
+recorded in `interconnected-becoming-verification.json`):
 
 1. **Non-Self & Cognitive Boundary Geometry (§1):**
    - `non_self_boundary_relativity_and_whole_collapse`: joins `Boundary.closure`, `Boundary.whole`,
@@ -78,18 +78,19 @@ core formalizing explicit models and upstream kernel joins for **interconnected 
      protecting ego's own floor) collapse BOTH reserves to `0`; `nonselfMutualCare` (matching
      `WithinFeeding.refl`) preserves both initially viable reserves.
 
-5. **3-Way Exhaustive Causal Partition, Orthogonal Epistemic Axis (Firewall 1), & Exact Seat of `生生` (Firewall 2) (§5):**
+5. **3-Way Causal Partition, Orthogonal Epistemic Axis (Firewall 1), & Exact Seat of `生生` (Firewall 2) (§5):**
    - `causal_dependence_three_way_exhaustive_partition`: for ANY `Flow`/`Web` and ANY pair `(ego, other)`,
-     classifies `other` into three pairwise-disjoint, jointly exhaustive causal-dependence classes
-     (`IsPersistentFeeder`, `IsRetiredFeeder`, `IsNeverFeeder`).
+     proves unconditional pairwise disjointness of (`IsPersistentFeeder`, `IsRetiredFeeder`,
+     `IsNeverFeeder`) and conditional exhaustiveness given decidability of both `L.WithinFeeding W ego other`
+     and `∀ t, L.WithinFeedingFrom W t ego other`.
    - `regime3_uncoupled_and_retired_feeder_limit`: proves `OwnLivingDanceLaw` is `ParamIndep` and
-     `not_entails` downstream viability, and exports direct upstream joins to
-     `Clearing.within_closure_yet_loses`, `Flow.feedingFrom_parts`, and
-     `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`.
+     `not_entails` downstream viability, directly exports `Flow.feedingFrom_parts` and
+     `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`, and uses
+     `Clearing.within_closure_yet_loses` to export its two retention conclusions.
    - `regime4_finite_uncoupling_never_certifies_irrelevance`: orthogonal Firewall 1 witness with
-     explicit counterfactual recipient survival (`egoResIfHKept` vs `egoResIfHDestroyed`): no sound
-     finite monitor on `0..T` can certify `PermanentlyUncoupled`, even though destroying `h` during
-     `0..T` crashes `egoResIfHDestroyed` to `0 < floor` after `T + 1` in `trVital`.
+     explicit stipulated counterfactual reserve fields (`egoResIfHKept` vs `egoResIfHDestroyed`):
+     no sound finite monitor on `0..T` can certify `PermanentlyUncoupled`, even though the
+     stipulated counterfactual branch `egoResIfHDestroyed` drops to `0 < floor` from `T + 1` onward in `trVital`.
    - `exact_seat_of_shengsheng_boundary_invariance`: joins `Boundaries.unrestricted_iff_presupposed_along`,
      `Boundaries.unrestricted_iff_presupposed_of_whole`, and `Boundaries.boundaryInvariant_iff_standpointInvariant`
      with all premises explicit (`SubTrue` at every standpoint + coverage for `StandpointInvariant`).
@@ -1368,7 +1369,9 @@ def IsPersistentFeeder {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F)
   ∀ t : Nat, L.WithinFeedingFrom W t ego other
 
 /-- Causal-dependence Class 2 (Retired Feeder): `other` lies in `ego`'s overall feeding closure
-(`L.WithinFeeding W ego other`), yet ceases to feed `ego` after some horizon (`¬ ∀ t, WithinFeedingFrom`). -/
+(`L.WithinFeeding W ego other`), yet does not remain in `ego`'s feeding closure from every step `t`
+onward (`¬ ∀ t, WithinFeedingFrom W t ego other`); quitting permanently from an explicit horizon `T`
+(as in `Flow.feedingFrom_parts`) is a stronger premise. -/
 def IsRetiredFeeder {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F) : Prop :=
   L.WithinFeeding W ego other ∧ ¬ (∀ t : Nat, L.WithinFeedingFrom W t ego other)
 
@@ -1448,11 +1451,12 @@ Honest mathematical ceiling of self-based interconnectedness (Class 2 `IsRetired
    is `ParamIndep` over `DownstreamPolicy` and **NEVER entails** `IncludesDownstreamCare`
    (`EvaluativeIndependence.Independent.not_entails`): `drainDownstream` keeps ego+partner dancing
    forever while draining the uncoupled downstream party to `0 < floor`;
-2. Directly exports three upstream kernel theorems:
+2. Directly joins three upstream kernel theorems:
    - `Becoming.BoundedSignificance.Flow.feedingFrom_parts` (conditional on `Unrestricted sig`,
      quitting from `T`, differing admissions restricted to `h` from `T`, and an actual lost admission);
-   - `Becoming.BoundedSignificance.Clearing.within_closure_yet_loses` (uncoupled dweller lost while
-     feeding-bounded significance retains);
+   - uses `Becoming.BoundedSignificance.Clearing.within_closure_yet_loses` and exports its two
+     retention conclusions (uncoupled dweller lost while feeding-bounded significance retains; omits
+     the third `web.Adds` conjunct);
    - `Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked` (epistemic
      harm detection + self-concerned return leave `cFull` and `cSafe` unranked at every step). -/
 theorem regime3_uncoupled_and_retired_feeder_limit
@@ -1622,9 +1626,9 @@ ecological traces `trIrrel` and `trVital` such that:
 1. On EVERY tick `0..T`, `trIrrel t = trVital t`, `hGives = 0`, and `egoResIfHKept = egoResIfHDestroyed = r₀`
    (formation `h` looks completely uncoupled and makes zero observable difference across `0..T`);
 2. `trIrrel` satisfies `PermanentlyUncoupled floor` forever (`egoResIfHDestroyed = r₀ ≥ floor`);
-3. In `trVital`, an unprecedented shock arrives at `T + 1` where `h` gives `1 > 0`, keeping `h`
-   preserves `egoResIfHKept = r₀ ≥ floor`, while destroying `h` drops **`egoResIfHDestroyed = 0 < floor`**
-   (refuting `PermanentlyUncoupled floor`);
+3. In `trVital`, an unprecedented shock arrives at `T + 1` where `h` gives `1 > 0`, the stipulated
+   kept branch maintains `floor ≤ egoResIfHKept` (in fact `r₀`), while the stipulated counterfactual
+   destroyed branch drops to **`egoResIfHDestroyed = 0 < floor`** (refuting `PermanentlyUncoupled floor`);
 4. EVERY sound finite monitor `m` for `PermanentlyUncoupled floor` outputs `.u` (`Undecided`) on
    `trVital` throughout `0..T` — no finite observation certifies permanent causal irrelevance!
    (Translating this epistemic undecidability into a precautionary policy is a separate Stratum 2–3 step.)

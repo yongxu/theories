@@ -5,14 +5,14 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T173637.383639Z",
+  "utc": "20261203T182232.342426Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "InterconnectedBecomingCore": {
       "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
-      "sha256": "b90ece3c67b86663c4c92129e62948725baff507d2ca624fd5bc1a71921b3dd9",
-      "axiom_policy": "zero-axiom-authored (transitive imports restricted to Init/Std/Becoming/ConstructiveSynthesis/GenerativeCore/InquirySufficiency/RelationalRenewal; compiler .mk.injEq reported transparently; zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel)",
+      "sha256": "f42b5b101d1d34428ea7e72b5d469de39ab2b9cc471e34990aae7bad75980716",
+      "axiom_policy": "zero-axiom-authored (enforced denylist: zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel; observed transitive_root_namespaces recorded in receipt; compiler .mk.injEq reported transparently)",
       "header_imports": [
         "Becoming.Boundaries",
         "Becoming.BoundedSignificance",
@@ -25,6 +25,15 @@
         "Init"
       ],
       "transitive_import_count": 1268,
+      "transitive_root_namespaces": [
+        "Becoming",
+        "ConstructiveSynthesis",
+        "GenerativeCore",
+        "Init",
+        "InquirySufficiency",
+        "RelationalRenewal",
+        "Std"
+      ],
       "total_env_constants": 305,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 81,
@@ -250,7 +259,7 @@
     },
     "InterconnectedBecomingPhaseTransitions": {
       "file": "interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
-      "sha256": "61a26886dd1d92c1f6f8303bb745486a7748d825e8ae9a8f2b7aee9d0ee501c1",
+      "sha256": "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930",
       "axiom_policy": "standard-mathlib (upper-bound subset of {Classical.choice, Quot.sound, propext}; zero transitive QuantumOperatorLayer)",
       "header_imports": [
         "Becoming.EvaluativeIndependence",
@@ -261,6 +270,21 @@
         "Mathlib.Tactic.Ring"
       ],
       "transitive_import_count": 3009,
+      "transitive_root_namespaces": [
+        "Aesop",
+        "Batteries",
+        "Becoming",
+        "GenerativeCore",
+        "ImportGraph",
+        "Init",
+        "Lean",
+        "LeanSearchClient",
+        "Mathlib",
+        "Plausible",
+        "ProofWidgets",
+        "Qq",
+        "Std"
+      ],
       "total_env_constants": 58,
       "authored_theorem_count": 10,
       "authored_def_and_type_count": 13,

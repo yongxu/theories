@@ -662,6 +662,7 @@ private def encodeExpr : Expr → String
         return {
             "header_imports": sorted(header_imports),
             "transitive_import_count": len(transitive_imports),
+            "transitive_root_namespaces": sorted({m.split(".")[0] for m in transitive_imports}),
             "total_env_constants": total_env_constants,
             "authored_theorem_count": len(authored_theorems),
             "authored_def_and_type_count": len(authored_defs),
@@ -796,7 +797,7 @@ def main() -> int:
         "InterconnectedBecomingCore": {
             "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
             "sha256": sha256_file(core_path),
-            "axiom_policy": "zero-axiom-authored (transitive imports restricted to Init/Std/Becoming/ConstructiveSynthesis/GenerativeCore/InquirySufficiency/RelationalRenewal; compiler .mk.injEq reported transparently; zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel)",
+            "axiom_policy": "zero-axiom-authored (enforced denylist: zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel; observed transitive_root_namespaces recorded in receipt; compiler .mk.injEq reported transparently)",
             **core_audit,
         },
         "InterconnectedBecomingPhaseTransitions": {

@@ -258,7 +258,7 @@ theorem diverse_dance_closed_form_and_headroom
     nlinarith
 
 /-- **Theorem 2.3 (`monoculture_vs_diverse_dance_phase_transition`):**
-Exact continuous phase transition separating monoculture extinction (`g_hi + g_lo < 2 * upkeep`)
+Sufficient drift comparison separating monoculture collapse (`g_hi + g_lo < 2 * upkeep`)
 from responsive diverse dance persistence (`u_div < g_hi`) on the same initial reserve `r₀ ≥ floor`. -/
 theorem monoculture_vs_diverse_dance_phase_transition
     (g_hi g_lo upkeep u_div r₀ floor : ℝ)
@@ -391,9 +391,10 @@ def ContinuousDownstreamSafe (g_hi u_div r₀ rDown₀ floor : ℝ) (d_down : �
 
 /-- **Theorem 4.1 (`continuous_downstream_firewall_not_entails`):**
 L2 Firewall 2 (`ParamIndep` + `EvaluativeIndependence.Independent.not_entails`):
-Under `u_div < g_hi`, `floor ≤ r₀`, `floor ≤ rDown₀`, continuous own `LivingDance` holds for EVERY
-downstream drain parameter `d_down : ℝ`, is `ParamIndep`, holds safely at `d_down = 0`, fails at
-`d_down = 1` (breaching `r_down < floor`), and NEVER entails `ContinuousDownstreamSafe`. -/
+Under `u_div < g_hi`, `floor ≤ r₀`, `floor ≤ rDown₀`, `ContinuousOwnDanceLaw` holds for EVERY
+downstream drain parameter `d_down : ℝ` and is `ParamIndep`, while `ContinuousDownstreamSafe` holds
+at `d_down = 0`, fails at `d_down = 1` (breaching `r_down < floor`), and is NEVER entailed by
+`ContinuousOwnDanceLaw`. -/
 theorem continuous_downstream_firewall_not_entails
     (g_hi u_div r₀ rDown₀ floor : ℝ) (hPos : u_div < g_hi) (hR : floor ≤ r₀) (hDown : floor ≤ rDown₀) :
     (∀ d_down : ℝ, ContinuousOwnDanceLaw g_hi u_div r₀ rDown₀ floor () d_down) ∧
@@ -440,15 +441,16 @@ theorem continuous_downstream_firewall_not_entails
   exact EvaluativeIndependence.Independent.not_entails hInd hEnt hNotSafe1 (hLawAll 0)
 
 /-- **Theorem 4.2 (`interconnected_becoming_phase_transitions_master_synthesis`):**
-Concrete real-valued master synthesis uniting all four L2 continuous phase transitions:
+Concrete discrete-time real-valued (`ℝ`) master synthesis uniting all four L2 regimes:
 1. Coupled extraction overshoot (`floor=2, upkeep=1, extract=1, r₀A=3, r₀B=3`): initial profit `4 > 3`,
-   then finite-time breach of both partner and ego below `2`; cooperation (`extract = 0`) stays viable forever;
-2. Monoculture extinction (`g_hi=3, g_lo=0, upkeep=2`, cycle drift `-1 < 0`) vs. responsive diverse
+   then finite-time breach of both partner and ego below `2`; zero-extraction cooperation (`extract = 0`)
+   preserves joint viability forever;
+2. Monoculture collapse (`g_hi=3, g_lo=0, upkeep=2`, cycle drift `-1 < 0`) vs. responsive diverse
    dance (`g_hi=3, u_div=2`, step margin `+1 > 0` with oscillating mode);
-3. Exact horizon-discount phase boundary `β_crit = 1/2` (`v_coop=2, v_post=1, bonus=1`):
-   myopic `β = 1/4 < 1/2` chooses extraction (`pvCoop < pvExtract`), patient `β = 3/4 > 1/2`
-   chooses the living dance (`pvExtract < pvCoop`), exact indifference at `β = 1/2`;
-4. Continuous one-way downstream Firewall 2 (`not_entails`). -/
+3. Exact horizon-discount algebraic threshold `β_crit = 1/2` (`v_coop=2, v_post=1, bonus=1`):
+   at `β = 1/4 < 1/2`, `pvCoop < pvExtract`; at `β = 3/4 > 1/2`, `pvExtract < pvCoop`; exact
+   equality `pvCoop = pvExtract` at `β = 1/2`;
+4. Discrete-time real-valued one-way downstream Firewall 2 (`not_entails`). -/
 theorem interconnected_becoming_phase_transitions_master_synthesis :
     ((∀ t : ℕ, 2 ≤ (coupledRealOrbit 2 1 0 3 3 t).1 ∧ 2 ≤ (coupledRealOrbit 2 1 0 3 3 t).2) ∧
      (coupledRealOrbit 2 1 1 3 3 1).1 = 4 ∧
