@@ -286,6 +286,7 @@ def _consume_one_list(line: str, start_col: int = 0) -> tuple[bool, int, str, in
     return True, req, rest, c
 
 
+ASCII_PUNCT = frozenset('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 HTML_BLOCK_TYPE1_OPEN = re.compile(r'^<(?:pre|script|style|textarea)(?:[\s>]|$)', re.I)
 HTML_BLOCK_TYPE1_CLOSE = re.compile(r'</(?:pre|script|style|textarea)>', re.I)
 HTML_BLOCK_TYPE6_OPEN = re.compile(
@@ -313,7 +314,7 @@ def _scan_inline(text: str) -> tuple[str, str, list[tuple[int, int]], bool]:
     i = 0
     n = len(text)
     while i < n:
-        if text[i] == '\\' and i + 1 < n:
+        if text[i] == '\\' and i + 1 < n and text[i + 1] in ASCII_PUNCT:
             chunk = text[i:i + 2]
             out.append(chunk)
             out_len += 2
@@ -425,7 +426,7 @@ def _match_one_link_ref_def(text: str, pos: int) -> int:
     has_non_ws = False
     while i < n and label_chars <= 999:
         ch = text[i]
-        if ch == '\\' and i + 1 < n:
+        if ch == '\\' and i + 1 < n and text[i + 1] in ASCII_PUNCT:
             has_non_ws = True
             i += 2
             label_chars += 2
@@ -453,13 +454,13 @@ def _match_one_link_ref_def(text: str, pos: int) -> int:
             i += 1
     if i >= n:
         return -1
-    # Link destination
+    # Link destination (CommonMark §2.4: backslash escapes only ASCII_PUNCT, never space/newline)
     if text[i] == '<':
         i += 1
         while i < n and text[i] != '>':
             if text[i] in ('<', '\n'):
                 return -1
-            if text[i] == '\\' and i + 1 < n:
+            if text[i] == '\\' and i + 1 < n and text[i + 1] in ASCII_PUNCT:
                 i += 2
                 continue
             i += 1
@@ -473,7 +474,7 @@ def _match_one_link_ref_def(text: str, pos: int) -> int:
             ch = text[i]
             if ord(ch) <= 0x20 or ord(ch) == 0x7F:
                 break
-            if ch == '\\' and i + 1 < n:
+            if ch == '\\' and i + 1 < n and text[i + 1] in ASCII_PUNCT:
                 i += 2
                 continue
             if ch == '(':
@@ -515,7 +516,7 @@ def _match_one_link_ref_def(text: str, pos: int) -> int:
         ok_title = False
         while j < n:
             ch = text[j]
-            if ch == '\\' and j + 1 < n:
+            if ch == '\\' and j + 1 < n and text[j + 1] in ASCII_PUNCT:
                 j += 2
                 continue
             if opener == '(' and ch == '(':

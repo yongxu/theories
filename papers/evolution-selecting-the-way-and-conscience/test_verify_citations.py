@@ -145,6 +145,9 @@ class CitationTests(unittest.TestCase):
         link_ref_def_receipt = raw.replace(stmt, f'\n\n[ref]: /url "{stmt}"\n\n', 1)
         multiline_link_ref_title = raw.replace(stmt, f'\n\n[ref]: citations.json\n"{stmt}"\n\n', 1)
         multiline_link_ref_dest_title = raw.replace(stmt, f'\n\n[ref]:\ncitations.json\n"{stmt}"\n\n', 1)
+        link_ref_bs_space_hex = raw.replace('## 1. ', f'[ref]: https://example.org/\\ {"e" * 64}\n\n## 1. ', 1)
+        link_ref_bs_nl_hex = raw.replace('## 1. ', f'[ref]: https://example.org/\\\n{"d" * 64}\n\n## 1. ', 1)
+        link_ref_angle_bs_nl_hex = raw.replace('## 1. ', f'[ref]: <https://example.org/\\\n{"c" * 64}>\n\n## 1. ', 1)
         unmatched_inline_comment_hex = raw.replace('## 1. ', f'核验 <!-- {"e" * 64}\n\n完成 -->\n\n## 1. ', 1)
         bq_lazy_code_span = raw.replace(stmt, f'\n\n> ``前缀\n{stmt}\n后缀``\n\n', 1)
         list_lazy_code_span = raw.replace(stmt, f'\n\n- ``前缀\n{stmt}\n后缀``\n\n', 1)
@@ -186,6 +189,9 @@ class CitationTests(unittest.TestCase):
             ('link_ref_def_receipt_in_s0', link_ref_def_receipt, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_link_ref_title_in_s0', multiline_link_ref_title, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_link_ref_dest_title_in_s0', multiline_link_ref_dest_title, 'Paper §0 receipt SHA-256 mismatch'),
+            ('link_ref_backslash_space_hex_in_s0', link_ref_bs_space_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('link_ref_backslash_newline_hex_in_s0', link_ref_bs_nl_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('link_ref_angle_backslash_newline_hex_in_s0', link_ref_angle_bs_nl_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('unmatched_inline_comment_hex_in_s0', unmatched_inline_comment_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('blockquote_lazy_multiline_code_span_in_s0', bq_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('list_lazy_multiline_code_span_in_s0', list_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),

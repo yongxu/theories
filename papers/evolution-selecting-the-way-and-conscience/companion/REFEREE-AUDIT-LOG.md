@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate). The Round 9 decision (`e5f3336c69`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 10 decision (`2aed94a7b5`) was **REVISE** (0 Critical, 3 Moderate). The Round 11 decision (`f775e9a645`) was **REVISE** (0 Critical, 3 Moderate — CommonMark §4.7 multiline link-reference definitions, unmatched inline-comment tail preservation, and ASCII-only list digits in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 11 referee verdict and the fixes prepared for Round 12; a Round 12 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate). The Round 9 decision (`e5f3336c69`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 10 decision (`2aed94a7b5`) was **REVISE** (0 Critical, 3 Moderate). The Round 11 decision (`f775e9a645`) was **REVISE** (0 Critical, 3 Moderate). The Round 12 decision (`b042df7414`) was **REVISE** (0 Critical, 1 Moderate, 0 Minor — CommonMark §2.4 ASCII-punctuation backslash-escape restriction in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 12 referee verdict and the fix prepared for Round 13; a Round 13 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -343,6 +343,29 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
 | `test_verify_citations.py` | `7d015842a6231012ec90863f71c982dd150e012fbc2191a59fd96f884be070ca` |
 | `verify_citations.py` | `588c5fe04a227df6b782bc5486b690fded5b246e61f4e2109ff5e27e29b0880a` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 12 — REVISE (`b042df7414`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-040235-86932` contains the referee decision in `last.md`. Zero Critical, one Moderate, and zero Minor findings remained (all Round 11 regressions, 140 relative links, 14 citation tests, and all eight snapshot hashes passed). Closed for Round 13 (zero changes to `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, or `README.md`):
+
+### Finding closed for Round 13
+
+1. **Moderate 1 — CommonMark §2.4 ASCII-punctuation-only backslash escapes.** `ASCII_PUNCT` ([verify_citations.py:L289](../verify_citations.py#L289)) restricts backslash escaping to the 32 CommonMark ASCII punctuation characters across `_scan_inline` ([L317](../verify_citations.py#L317)) and `_match_one_link_ref_def` (label [L429](../verify_citations.py#L429), angle destination [L463](../verify_citations.py#L463), bare destination [L477](../verify_citations.py#L477), title [L519](../verify_citations.py#L519)), so backslash-space and backslash-newline never bypass destination restrictions or hide visible conflicting digests. All three full-verifier rejection cases (`link_ref_backslash_space_hex_in_s0`, `link_ref_backslash_newline_hex_in_s0`, `link_ref_angle_backslash_newline_hex_in_s0`) are added in [test_verify_citations.py:L148-L197](../test_verify_citations.py#L148-L197).
+
+## Round 13 verification & SHA-256 snapshot
+
+All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `README.md` are byte-identical to Round 4 (`573ca5f8ea`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests (covering 39 negative and 8 positive §0 cases), the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `3a62c824fac97cfc6befa778e617acdacc3fd699602e33a3dbb5d376baf43ac1` |
+| `verify_citations.py` | `20be0f98169d38658a7290a8d652cade12659ac7314dab909ee9d275abc54ea2` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
