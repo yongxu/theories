@@ -4961,6 +4961,17 @@
         "theories/becoming/chapters/08-METHOD.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md": {
+      "title": "CausalFlowPhysics (CFP1)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md": {
       "title": "Stage 1 Adversarial Paper Attack & Verified Contract: Concern-Order Emergence Across Open Ontologies & Scales (`#26 OpenConcern`)",
       "local_links": [
@@ -7324,6 +7335,7 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
@@ -7486,6 +7498,7 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/DAOLI-ROSETTA.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/KERNEL.md",
@@ -7532,6 +7545,7 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/KERNEL.zh.md",
@@ -7655,6 +7669,7 @@
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
