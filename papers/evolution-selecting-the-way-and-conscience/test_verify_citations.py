@@ -127,13 +127,19 @@ class CitationTests(unittest.TestCase):
         bad_stmt = f'[既有机检收据](../../{vc.RECEIPT_REL})，文件 SHA-256 为 `{"0" * 64}`'
         self.assertIn(stmt, raw)
         relocated = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'## 1. \n\n{stmt}\n\n', 1)
+        relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
+        html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
         duplicate_conflict = raw.replace(stmt, f'{stmt}；另一版本：{bad_stmt}', 1)
-        stray_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"f" * 64}）', 1)
+        mixed_case_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"Ab" * 32}）', 1)
+        cjk_adjacent_hex = raw.replace(stmt, f'{stmt}（冲突摘要{"f" * 64}）', 1)
         cases = (
             ('substituted', raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1), 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_to_s1', relocated, 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_to_indented_s1', relocated_indented, 'Paper §0 receipt SHA-256 mismatch'),
+            ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
             ('conflicting_duplicate_in_s0', duplicate_conflict, 'Paper §0 receipt SHA-256 mismatch'),
-            ('stray_hex_in_s0', stray_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('mixed_case_hex_in_s0', mixed_case_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('cjk_adjacent_hex_in_s0', cjk_adjacent_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
         )
         for label, changed, message in cases:
             with self.subTest(case=label):
@@ -157,6 +163,9 @@ class CitationTests(unittest.TestCase):
                 for bad, msg in (
                     ('#L1-L999999', 'Bad line range link'),
                     ('#L3-L1', 'Bad line range link'),
+                    ('#%4C999999', 'Bad line link'),
+                    ('#L1-%4C999999', 'Bad line range link'),
+                    ('#%4C-L3', 'Malformed line fragment'),
                     ('#L-L3', 'Malformed line fragment'),
                     ('#L1-L', 'Malformed line fragment'),
                     ('#L1-3', 'Malformed line fragment'),

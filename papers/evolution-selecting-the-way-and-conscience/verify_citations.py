@@ -193,8 +193,9 @@ def verify_markdown_links(path: Path) -> int:
         require(target.is_relative_to(REPO_ROOT), f'Link outside repository: {dest}')
         require(target.is_file(), f'Broken relative link in {path.name}: {dest}')
         if parts.fragment:
-            m_single = re.fullmatch(r'L(\d+)', parts.fragment)
-            m_range = re.fullmatch(r'L(\d+)-L(\d+)', parts.fragment)
+            frag = unquote(parts.fragment)
+            m_single = re.fullmatch(r'L(\d+)', frag)
+            m_range = re.fullmatch(r'L(\d+)-L(\d+)', frag)
             if m_single:
                 line_n = int(m_single.group(1))
                 line_count = len(target.read_text().splitlines())
@@ -203,10 +204,63 @@ def verify_markdown_links(path: Path) -> int:
                 start_n, end_n = int(m_range.group(1)), int(m_range.group(2))
                 line_count = len(target.read_text().splitlines())
                 require(1 <= start_n <= end_n <= line_count, f'Bad line range link: {dest}')
-            elif re.match(r'^L(?:\d|-|$)', parts.fragment) or re.search(r'-L(?:\d|-|$)', parts.fragment):
+            elif re.match(r'^L(?:\d|-|$)', frag) or re.search(r'-L(?:\d|-|$)', frag):
                 require(False, f'Malformed line fragment: {dest}')
         count += 1
     return count
+
+
+def extract_visible_section_0(markdown_text: str) -> tuple[str, str]:
+    visible = re.sub(r'<!--.*?-->', '', markdown_text, flags=re.S)
+    require('<!--' not in visible, 'Unclosed HTML comment in manuscript')
+    lines = visible.splitlines()
+    s0_all_lines: list[str] = []
+    s0_prose_lines: list[str] = []
+    in_s0 = False
+    found_s0 = 0
+    fence_char = ''
+    fence_len = 0
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m_fence = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if fence_char:
+            if re.match(rf'^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$', line):
+                fence_char, fence_len = '', 0
+            if in_s0:
+                s0_all_lines.append(line)
+            i += 1
+            continue
+        if m_fence:
+            fence_char, fence_len = m_fence.group(1)[0], len(m_fence.group(1))
+            if in_s0:
+                s0_all_lines.append(line)
+            i += 1
+            continue
+        m_atx = re.match(r'^ {0,3}(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', line)
+        is_setext = (
+            bool(line.strip())
+            and i + 1 < len(lines)
+            and re.match(r'^ {0,3}(?:=+|-+)[ \t]*$', lines[i + 1]) is not None
+        )
+        if m_atx or is_setext:
+            level = len(m_atx.group(1)) if m_atx else (1 if lines[i + 1].lstrip().startswith('=') else 2)
+            title = (m_atx.group(2) or '').strip() if m_atx else line.strip()
+            if level == 2 and title.startswith('0.'):
+                found_s0 += 1
+                in_s0 = True
+                i += 2 if is_setext else 1
+                continue
+            if in_s0 and level <= 2:
+                in_s0 = False
+            i += 2 if is_setext else 1
+            continue
+        if in_s0:
+            s0_all_lines.append(line)
+            s0_prose_lines.append(line)
+        i += 1
+    require(found_s0 == 1, 'Paper §0 section missing or duplicated')
+    return '\n'.join(s0_prose_lines), '\n'.join(s0_all_lines)
 
 
 def verify() -> dict:
@@ -249,15 +303,14 @@ def verify() -> dict:
     names = [a['full_name'] for a in anchors]
     require(len(names) == len(set(names)), 'Duplicate theorem in manifest')
     paper_text = PAPER_PATH.read_text()
-    s0_sec = re.search(r'(?m)^## 0\.[^\n]*\n(.*?)(?=^## |\Z)', paper_text, re.S)
-    require(s0_sec is not None, 'Paper §0 section missing')
-    s0_body = s0_sec.group(1)
+    s0_prose, s0_visible = extract_visible_section_0(paper_text)
     receipt_pat = re.compile(
         r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([^`\n]+)`'
     )
-    s0_matches = receipt_pat.findall(s0_body)
+    s0_matches = receipt_pat.findall(s0_prose)
     require(len(s0_matches) == 1 and s0_matches[0] == RECEIPT_SHA256, 'Paper §0 receipt SHA-256 mismatch')
-    require(re.findall(r'\b[0-9a-f]{64}\b', s0_body) == [RECEIPT_SHA256],
+    hex64_pat = re.compile(r'(?<![0-9A-Fa-f])[0-9A-Fa-f]{64}(?![0-9A-Fa-f])')
+    require(hex64_pat.findall(s0_visible) == [RECEIPT_SHA256],
             'Unexpected or conflicting SHA-256 digest in Paper §0')
     rows = parse_paper_audit_table(paper_text)
     require(set(rows) == set(ids), 'Section 8 and manifest must match 1-to-1')
