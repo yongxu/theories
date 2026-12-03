@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/historical-thought/wang-fuzhi
 
 - <span lang="lzh-Hant">勢之所趨，豈非理而能然哉？</span>  
-  讀通鑒論, 卷一 秦始皇一, on the establishment of counties, 17th century CE; stored, verbatim; saying `s-chinese-wang-fuzhi-tendency-and-principle`, independent line 393
+  讀通鑒論, 卷一 秦始皇一, on the establishment of counties, 17th century CE; stored, verbatim; saying `s-chinese-wang-fuzhi-tendency-and-principle`, independent line s-chinese-wang-fuzhi-tendency-and-principle
   - **divergence**: Wang Fuzhi invokes the long persistence and acceptance of county government to ask how its historical tendency could arise apart from principle. — The law proves only that persisting is consistent with some order on the occasions met, and its does_not_show says this does not show that any order is held, nor anything off the occasions met. Wang Fuzhi reads persistence as showing accord with 理, a ground the dynamics do not include, and his next lines let 理 change with the tendency itself. which-readings-persist bears on the same matter: persistence tells readings apart only by what their acts do within the coupling closure. That the county system is such a persisting line is a recognition, recorded here. Version 7 re-read r-ur3-10: Consistency with some order on the choices a line actually met neither identifies the principle Wang calls 理 nor explains why a particular institution endured. (read by UR-L11 (Claude Opus))
   - not read by a second reader

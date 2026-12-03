@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/syncretic/lushi-chunqiu
 
 - <span lang="lzh-Hant">今水已變而益多矣，荊人尚猶循表而導之，此其所以敗也。</span>  
-  呂氏春秋, 慎大覽, 察今, 卷十五, the ford of the Yong, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-changed-ford`, independent line 347
+  呂氏春秋, 慎大覽, 察今, 卷十五, the ford of the Yong, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-changed-ford`, independent line s-chinese-lushi-changed-ford
   - **agreement**: Correct old markers remain in place after a material change. — The river rises while the marks persist. The theorem constructs a possible case where an accurate old survey and a new observation disagree. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader
 - <span lang="lzh-Hant">凡先王之法，有要於時也，時不與法俱至。</span>  
-  呂氏春秋, 慎大覽, 察今, 卷十五, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-laws-and-time`, independent line 346
+  呂氏春秋, 慎大覽, 察今, 卷十五, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-laws-and-time`, independent line s-chinese-lushi-laws-and-time
   - **scope**: A law suited to earlier circumstances can outlive them. — A checked example preserves a truthful old reading in memory while the world changes. The text asks legislators to rediscover the purpose of the earlier law. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader

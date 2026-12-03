@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/abhidharma/vaibhasika
 
 - <span lang="san-Latn">sabhāgahetuḥ sadṛśāḥ svanikāyabhuvaḥ agrajāḥ</span>  
-  Vasubandhu, Abhidharmakośa, II.52, c. 4th–5th century CE; cited; saying `s-buddhist-earlier-like-causes`, independent line 306
+  Vasubandhu, Abhidharmakośa, II.52, c. 4th–5th century CE; cited; saying `s-buddhist-earlier-like-causes`, independent line s-buddhist-earlier-like-causes
   - **scope**: Temporal priority of a like cause. — The Kośa distinguishes these causes from simultaneous ones. If a numerical labelling increases on each edge, the theorem carries the strict ordering along paths. (read by WT-buddhist (Codex astra ultra))
   - second reader reads it as **divergence** (disagree): The sutra defines the like cause by similarity of class and prior birth; the law's content (precedence as the reach of its links, the need to decide what lies between) is not stated, and the likeness condition fits continuation-relative-to-a-class better.

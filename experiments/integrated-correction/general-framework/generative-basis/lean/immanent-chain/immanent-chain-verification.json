@@ -1,13 +1,24 @@
 {
   "schema_version": 2,
   "package": "ImmanentChain",
+  "bridge_module": "ImmanentChain",
   "row": "JD2",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261202T224648.780836Z",
+  "utc": "20261203T071823.825369Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
+  "source_paths": {
+    "ImmanentChain": "immanent-chain/ImmanentChainCore.lean",
+    "ImmanentChainCore": "immanent-chain/ImmanentChainCore.lean",
+    "ImmanentChainDynamics": "immanent-chain/ImmanentChainDynamics.lean"
+  },
+  "source_sha256": {
+    "ImmanentChain": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
+    "ImmanentChainCore": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
+    "ImmanentChainDynamics": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9"
+  },
   "modules": {
     "ImmanentChainCore": {
       "file": "immanent-chain/ImmanentChainCore.lean",

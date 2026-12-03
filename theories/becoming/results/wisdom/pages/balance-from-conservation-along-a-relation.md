@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### southeast-asian/thai/muang-fai
 
 - *the original is withheld (copyright)*  
-  Ounvichit et al., Participatory Management Structure of Large-Scale People’s Irrigation System: The Case of the Soprong Muang Fai System, Northern Thailand, pp. 155–156, shortage rotation and sharing a lateral canal, 2008; withheld (copyright), Soprong field study, Southeast Asian Studies 46(1); saying `s-southeast-asian-soprong-shared-lateral`, independent line 766
+  Ounvichit et al., Participatory Management Structure of Large-Scale People’s Irrigation System: The Case of the Soprong Muang Fai System, Northern Thailand, pp. 155–156, shortage rotation and sharing a lateral canal, 2008; withheld (copyright), Soprong field study, Southeast Asian Studies 46(1); saying `s-southeast-asian-soprong-shared-lateral`, independent line s-southeast-asian-soprong-shared-lateral
   - **scope**: Routing water to users of a common lateral. — The existing theorem constructs uncapacitated transfers. Soprong’s shared branch motivates a separate capacity condition and records the rotation in use. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
@@ -30,7 +30,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/statecraft/qingzhong
 
 - <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>  
-  管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line 334
+  管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line s-chinese-guanzi-held-grain
   - **scope**: Reachable stocks and the difference between a path and delivery by a deadline. — The record allows pairing within a closure and gives a case where closure counts do not supply direct matches. The passage brings the unmet meal into view. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader
 
@@ -41,7 +41,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/presocratic/heraclitean
 
 - <span lang="grc-Grek">τροπαὶ</span>  
-  Heraclitus, Fragments, DK 22 B31 (transformations of fire), c. 500 BCE; cited; saying `s-greek-heraclitus-b31`, independent line 398
+  Heraclitus, Fragments, DK 22 B31 (transformations of fire), c. 500 BCE; cited; saying `s-greek-heraclitus-b31`, independent line s-greek-heraclitus-b31
   - **divergence**: DK B31 introduces the transformations of fire, beginning with the sea and its specified division. — The saying asserts that through each turning the measure is kept (measured to the same amount as before). In the record conservation on closed families is the condition of an iff: it holds exactly where balancing transfers along the relation exist. Asserted alone, conservation is what the record takes on one side of its equivalence, not a consequence. The record adds that conservation of the whole total does not give balance along a relation that does not join where the amount moves; the saying adds an order of transformations (fire, sea, earth) the record does not state. Version 7 re-read r-ur3-07: Conservation on each closed family characterizes the existence of balancing transfers, leaving their particular substances, sequence and proportions unspecified. (read by UR-L07 (Claude Opus))
   - not read by a second reader
 
@@ -50,6 +50,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### roman/epicurean
 
 - <span lang="lat-Latn">haud igitur possunt ad nilum quaeque reverti</span>  
-  Lucretius, De rerum natura, I.146–264, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-seeds`, independent line 489
+  Lucretius, De rerum natura, I.146–264, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-seeds`, independent line s-roman-lucretius-seeds
   - **divergence**: Things therefore cannot return to nothing, read of their constituent matter in dissolution. — The saying concludes that nothing is annihilated, which in the map is balance, a correspondence premise, not a consequence. Its ground stands outside the quoted words and meets the record closely: where arising depletes finitely many conditions, unceasing arising needs net rises that recur (law 2), and a closed cycle with constant total sustains it (law 5). Lucretius takes the continued renewal of kinds as observed (a recognition) and infers the imperishable seeds; the record proves the conditional and gives no seeds. Version 7 re-read r-ur3-07: A matched standing unit persists or is accounted for as taken at the next step, but accounting for it there does not establish the physical indestructibility of its material constituents that the Latin conclusion invokes. Blind read: The cited Latin distinguishes the dissolution of compounds from annihilation of their material. For transfers balancing a step, Becoming.Continuity.conserved_of_balancing preserves the amount in each closed family, so a positive material total cannot become zero there. In Teleport.balanced_together one unit moves between two relata related by the full relation and the whole's total survives. This quantitative reading covers only the quoted inference's conclusion; application to physical matter is a recognition. The record gives no proof of Lucretius's surrounding account of eternal atoms. Decision: The Latin permits a reading about conserved quantity under dissolution and a stronger reading about physically indestructible constituents. Closed-family balance covers the first under its premises. It neither establishes those premises for matter nor proves the stronger claim. (read by UR-L07 (Claude Opus))
   - second reader reads it as **scope** (disagree): The cited Latin distinguishes the dissolution of compounds from annihilation of their material. For transfers balancing a step, Becoming.Continuity.conserved_of_balancing preserves the amount in each closed family, so a positive material total cannot become zero there. In Teleport.balanced_together one unit moves between two relata related by the full relation and the whole's total survives. This quantitative reading covers only the quoted inference's conclusion; application to physical matter is a recognition. The record gives no proof of Lucretius's surrounding account of eternal atoms.

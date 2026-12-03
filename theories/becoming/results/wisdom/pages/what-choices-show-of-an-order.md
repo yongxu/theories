@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/platonic
 
 - <span lang="grc-Grek">ἆρα ὡς ὄντων τινῶν οἳ τῶν κακῶν ἐπιθυμοῦσιν, ἑτέρων δὲ οἳ τῶν ἀγαθῶν;</span>  
-  Plato, Meno, 77b–78b, 4th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-plato-wishing-harm`, independent line 434
+  Plato, Meno, 77b–78b, 4th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-plato-wishing-harm`, independent line s-greek-plato-wishing-harm
   - rendering (eng, Benjamin Jowett): <span lang="eng">There are some who desire evil?</span>
   - **divergence**: Socrates leads Meno to agree that no one wants bad things if no one wants to be miserable, distinguishing what the desirer believes good from what actually harms him. — The law takes as a hypothesis that choices come from some strict order and proves what they then show; its record says it does not show that a chooser chooses by one order at all. The source asserts that every desire is for what the desirer takes to be good, which, set aside its terms good and bad, is the law's premise read of all choosers: what the law assumes and never shows, so divergence. Its claims about misery and harm add values the law does not carry. Version 7 re-read r-ur3-06: The no-cycle equivalence concerns strict orders compatible with observed choices and establishes neither a belief about the good behind a choice nor the desire or aversion on which Socrates' conditional turns. (read by UR-L06 (Claude Opus))
   - not read by a second reader

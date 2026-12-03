@@ -3725,6 +3725,41 @@
       "region": "life",
       "base": "old-base",
       "note": "MovingWholes (EV29, chapter 04)"
+    },
+    "affective-attractors-and-moral-alignment": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "row EA1 / Paper 9 (P7): AffectiveAttractors 37 theorems (27 L1 0-axiom + 10 L2 Mathlib) on multi-modal affective routing, guilt pullback vs. shame immune rejection, bistable trauma, 止戈 damping, and Firewall 1/2"
+    },
+    "daoli-native-glyph-math-spine": {
+      "region": "method",
+      "base": "periphery",
+      "note": "row DL6 (P7): DaoliL2 61 native glyph×math theorems (41 0-axiom kernel + 20 Std 3 periphery/synthesis) closing the 12-pillar Rosetta spine and four-shield verification"
+    },
+    "human-ai-colearning-and-shared-codes": {
+      "region": "collective",
+      "base": "general",
+      "note": "rows ED1/ED2 (P7): 0-axiom HumanAICoLearning 12 theorems on shared-code co-learning, anti-capture feedback, and Firewall 1/2 boundaries"
+    },
+    "immanent-causal-chain-and-pass-through": {
+      "region": "map",
+      "base": "periphery",
+      "note": "row JD2 (P7): ImmanentChain 24 theorems (18 L1 0-axiom + 6 L2 Dynamics) joining seven-link immanent causal pass-through, revocable handoff, and Firewall 1/2"
+    },
+    "open-frontier-morphogenesis-and-asymmetric-zhige": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "rows OF1-OF6 (P7): OpenFrontier 167 theorems across endogenous concern morphogenesis, non-Markov drift robustness, evolving certificates, and asymmetric 止戈 horizons"
+    },
+    "seeing-the-way-cross-species-convergence": {
+      "region": "knowing",
+      "base": "general",
+      "note": "rows JD1/PP5 (P7): 0-axiom SeeingTheWay 78 theorems on recursive ToM vs. Gfp 共见, label-swap invariance, environmental selection lifting blindness, and plural-sight convergence"
+    },
+    "symbolic-flow-and-live-duality": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "rows SF1/SF2 (P7): SymbolicFlow 57 theorems on quotient collapse vs. residual pass-through, live symbolic duality, and Firewall 1/2 walls"
     }
   },
   "modules": {

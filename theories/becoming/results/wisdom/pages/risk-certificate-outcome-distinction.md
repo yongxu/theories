@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/historiography/zuo-zhuan
 
 - <span lang="lzh-Hans">火胜金．故弗克．</span>  
-  春秋左氏傳, 昭公三十一年, Shi Mo’s prediction (P07:590), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-fire-metal`, independent line 361
+  春秋左氏傳, 昭公三十一年, Shi Mo’s prediction (P07:590), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-fire-metal`, independent line s-chinese-zuozhuan-fire-metal
   - **divergence**: Shi Mo takes the relation between fire and metal as a sign that Wu will ultimately fail to prevail. — A prediction of a war's outcome from the overcoming order of the five phases, read off the day and the sun's portent. The saying asserts no norm, so the evaluative-independence law does not meet it, and no law of the map is about the phases' overcoming or about predicting an event from a portent. The stored text has 胜 in its simplified transcription. Version 7 re-read r-ur3-10: A result can be determined by a reading across comparable cases only if cases giving the same reading agree in outcome, while Shi Mo grounds his particular forecast in the phases without establishing that correspondence. (read by UR-L11 (Claude Opus))
   - **checked** by a second reader

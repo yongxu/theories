@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">πᾶς ὁ περὶ τῶν πρακτῶν λόγος τύπῳ καὶ οὐκ ἀκριβῶς ὀφείλει λέγεσθαι</span>  
-  Aristotle, Nicomachean Ethics, II.2, 1103b–1104a, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-outline`, independent line 451
+  Aristotle, Nicomachean Ethics, II.2, 1103b–1104a, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-outline`, independent line s-greek-aristotle-practical-outline
   - rendering (eng, W. D. Ross): <span lang="eng">matters of conduct must be given in outline</span>
   - **divergence**: Aristotle requires accounts of conduct to be given in outline because agents must determine what suits the occasion. — The law speaks to the saying's matter, whether a fixed general rule can carry what each case needs, and proves in witnesses that one need not; its limit says it does not show that every task lacks such a reading. Aristotle demands a kind of account (in outline) and a practice (looking to the occasion); the ground he gives, that what is expedient has nothing fixed, is a plain general claim of which the law proves only cases. Version 7 re-read r-ur3-05: The band witness needs different moves at adjacent levels and has an exact rule that distinguishes them, so the need to attend to particulars supplies no general requirement about how precisely ethics should be written. (read by UR-L05 (Claude Opus))
   - not read by a second reader

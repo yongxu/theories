@@ -8,7 +8,7 @@ Design: _process/research/2026-10-05-generative-foundation-review/root-foundatio
 
     python3 -B tools/research/wisdom.py check [<folder> ...] [--with <folder> ...]
         every pass in the store, or the folders given (a row's draft), each against all the others;
-    python3 -B tools/research/wisdom.py pages --out <dir>
+    python3 -B tools/research/wisdom.py pages [--out <dir>]
         one page per wisdom with a law, written by the train, never committed by a writer;
     python3 -B tools/research/wisdom.py index --db <file>
         the wisdom tables alone; atlas_index.py adds the same tables to the map's one index;
@@ -30,6 +30,8 @@ Standard library only; check and index read files and write nothing in the repos
 """
 import argparse, collections, datetime, functools, hashlib, html as _html, json, math, os, random, re, shutil, sqlite3, sys, tempfile, unicodedata
 import xml.etree.ElementTree as _ET
+from itertools import combinations
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STORE = os.path.join(ROOT, 'theories', 'becoming', 'results', 'wisdom')
@@ -56,6 +58,12 @@ COMPAT = re.compile('([\uF900-\uFAFF\U0002F800-\U0002FA1F])')
 def canon(s):
     """Text up to canonical equivalence (Greek oxia and tonos alike), with CJK compatibility ideographs kept as written."""
     return ''.join(p if COMPAT.fullmatch(p) else unicodedata.normalize('NFC', p) for p in COMPAT.split(s))
+
+
+def passage_key(text):
+    """Candidate evidence, not identity: canon with even whitespace and optional final sentence punctuation."""
+    text = ' '.join(canon(text).split())
+    return text.rstrip('。.!?！？') or text or None
 
 
 class Report:
@@ -958,6 +966,9 @@ def check_terms(rows, reg, recs, rep):
         for f in d.get('forms') or []:
             if not isinstance(f, dict) or not f.get('text'):
                 rep.err(where, 'a form needs text (the surface form as a saying has it) and, where known, saying')
+        variants = d.get('variants', [])
+        if not isinstance(variants, list) or any(not isinstance(v, str) or not v.strip() for v in variants):
+            rep.err(where, 'variants must be a list of nonempty headword spellings')
         check_lang_script(where, d, reg, rep, need_script=False)
         check_system(where, d, reg, rep)
         sense = d.get('sense')
@@ -1070,7 +1081,7 @@ CREATE TABLE wisdom_lang (code TEXT PRIMARY KEY, name TEXT);
 CREATE TABLE wisdom_saying (id TEXT PRIMARY KEY, pass TEXT, text TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, scheme TEXT,
   form TEXT NOT NULL DEFAULT 'text' CHECK (form IN ({forms})), system TEXT NOT NULL, work TEXT, locator TEXT, period TEXT,
   basis TEXT NOT NULL CHECK (basis IN ({bases})), withheld TEXT CHECK (withheld IS NULL OR withheld IN ({withheld})),
-  edition TEXT, url TEXT, path TEXT, sha256 TEXT, decoder TEXT, match TEXT, line_id INTEGER, origin TEXT NOT NULL,
+  edition TEXT, url TEXT, path TEXT, sha256 TEXT, decoder TEXT, match TEXT, line_id TEXT, origin TEXT NOT NULL, text_key TEXT,
   CHECK (withheld IS NULL OR text = ''));
 CREATE TABLE wisdom_rendering (saying TEXT NOT NULL, lang TEXT, text TEXT, translator TEXT, source TEXT);
 CREATE TABLE wisdom_derivation (saying TEXT NOT NULL, from_saying TEXT, from_work TEXT, kind TEXT NOT NULL CHECK (kind IN ({kinds})));
@@ -1092,12 +1103,17 @@ CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass 
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_term_notion (term TEXT NOT NULL, notion TEXT NOT NULL, relation TEXT NOT NULL CHECK (relation IN ({nrel})));
+CREATE TABLE wisdom_term_form (term TEXT NOT NULL, text TEXT NOT NULL, saying TEXT);
+CREATE TABLE wisdom_term_match (word TEXT NOT NULL, other_word TEXT NOT NULL, term TEXT NOT NULL,
+  PRIMARY KEY (word, other_word, term));
 CREATE TABLE wisdom_node (id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_zh TEXT NOT NULL, statement_en TEXT NOT NULL,
   statement_zh TEXT NOT NULL, standing TEXT NOT NULL CHECK (standing IN ('anchored', 'in-part', 'no-law')),
   owner TEXT, checked_by TEXT, crest TEXT, families TEXT, parts TEXT, aliases TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_node_case (wisdom TEXT NOT NULL, record TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('states', 'case', 'part')),
   read TEXT, why TEXT, PRIMARY KEY (wisdom, record));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
+CREATE INDEX wisdom_text_key ON wisdom_saying(text_key) WHERE text_key IS NOT NULL;
+CREATE INDEX wisdom_passage ON wisdom_saying(work, locator);
 CREATE INDEX wisdom_link_wisdom ON wisdom_link(wisdom, relation);
 CREATE INDEX wisdom_link_case_record ON wisdom_link_case(record);
 CREATE VIRTUAL TABLE wisdom_text USING fts5(id UNINDEXED, text, renderings, folded, tokenize='trigram');
@@ -1117,7 +1133,17 @@ CREATE VIEW wisdom_gaps AS
   UNION ALL SELECT 'text-owed', id, lang, system, work FROM wisdom_saying WHERE text = '' AND withheld IS NULL AND form = 'text'
   UNION ALL SELECT 'withheld-' || withheld, id, lang, system, work FROM wisdom_saying WHERE withheld IS NOT NULL;
 CREATE VIEW wisdom_word_senses AS
-  SELECT word, COUNT(*) AS terms, GROUP_CONCAT(lang || ':' || system, ' | ') AS systems FROM wisdom_term GROUP BY word HAVING COUNT(*) > 1;
+  SELECT m.word, COUNT(*) AS terms, GROUP_CONCAT(t.lang || ':' || t.system, ' | ') AS systems, t.lang, m.other_word
+  FROM wisdom_term_match m JOIN wisdom_term t ON t.id = m.term GROUP BY t.lang, m.word, m.other_word HAVING COUNT(*) > 1;
+CREATE VIEW probable_duplicates AS
+  WITH candidates AS (
+    SELECT a.id AS saying, b.id AS other_saying FROM wisdom_saying a JOIN wisdom_saying b
+      ON a.text_key = b.text_key AND a.id < b.id
+    UNION SELECT a.id, b.id FROM wisdom_saying a JOIN wisdom_saying b
+      ON a.work = b.work AND a.locator = b.locator AND a.work != '' AND a.locator != '' AND a.id < b.id
+  ) SELECT * FROM candidates c WHERE NOT EXISTS (
+    SELECT 1 FROM wisdom_derivation d WHERE d.kind IN ('translation', 'variant', 'parallel', 'same-passage') AND
+      ((d.saying = c.saying AND d.from_saying = c.other_saying) OR (d.saying = c.other_saying AND d.from_saying = c.saying)));
 CREATE VIEW wisdom_law_link AS
   SELECT l.wisdom AS law, NULL AS via, l.link_id, l.saying, l.pass, l.relation, l.part, l.note, l.read_by, l.second,
          l.second_relation, l.second_reason FROM wisdom_link l WHERE l.is_record = 1
@@ -1136,7 +1162,7 @@ CREATE VIEW wisdom_contrary AS
 
 
 def lines_of(sayings, derivations):
-    """Independent lines: sayings joined by derives_from (any kind) fall in one line."""
+    """Independent lines: each derives_from component is named by its least saying ID, irrespective of pass order."""
     parent = {x: x for x in sayings}
 
     def find(x):
@@ -1146,9 +1172,9 @@ def lines_of(sayings, derivations):
         return x
     for a, b in derivations:
         if a in parent and b in parent:
-            parent[find(a)] = find(b)
-    roots = {}
-    return {x: roots.setdefault(find(x), len(roots) + 1) for x in sayings}
+            left, right = find(a), find(b)
+            parent[max(left, right)] = min(left, right)
+    return {sid: find(sid) for sid in parent}
 
 
 def second_reads(store=STORE):
@@ -1205,6 +1231,7 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
     langs = set()
     link_id = 0
     said, derivs = [], []
+    headwords = collections.defaultdict(list)
     for folder, rows in rows_by.items():
         pid = pass_id(folder)
         meta = {}
@@ -1222,11 +1249,12 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
                 continue
             src = d.get('source') if isinstance(d.get('source'), dict) else {}
             conn.execute('INSERT OR IGNORE INTO wisdom_saying (id,pass,text,lang,script,scheme,form,system,work,locator,period,basis,withheld,'
-                         'edition,url,path,sha256,decoder,match,origin) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                         'edition,url,path,sha256,decoder,match,origin,text_key) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                          (d['id'], pid, d.get('text') or '', d.get('lang'), d.get('script'), d.get('scheme'), d.get('form', 'text'),
                           d.get('system'), d.get('work'), d.get('locator'), d.get('period'), d.get('basis'), d.get('withheld'),
                           d.get('edition') or src.get('edition'), d.get('url') or src.get('url'), d.get('path') or src.get('path'),
-                          d.get('sha256') or src.get('sha256'), src.get('decoder'), src.get('match'), os.path.relpath(where, ROOT)))
+                          d.get('sha256') or src.get('sha256'), src.get('decoder'), src.get('match'), os.path.relpath(where, ROOT),
+                          passage_key(d.get('text') or '')))
             said.append(d['id'])
             langs.add(d.get('lang'))
             texts = []
@@ -1287,6 +1315,13 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
             for n in d.get('notions') or []:
                 if isinstance(n, dict) and n.get('relation') in reg['notion_relations']:
                     conn.execute('INSERT INTO wisdom_term_notion VALUES (?,?,?)', (d['id'], n.get('notion'), n['relation']))
+            conn.executemany('INSERT INTO wisdom_term_form VALUES (?,?,?)',
+                             ((d['id'], form['text'], form.get('saying')) for form in d.get('forms') or []
+                              if isinstance(form, dict) and form.get('text')))
+            spellings = d.get('variants') or []
+            variants = {headword_key(d['lang'], v) for v in spellings if isinstance(v, str)} if isinstance(spellings, list) else set()
+            headwords[d['lang']].append((d['id'], headword_key(d['lang'], d['word']), variants))
+    conn.executemany('INSERT INTO wisdom_term_match VALUES (?,?,?)', term_matches(headwords))
     for c in sorted(x for x in langs if x):
         conn.execute('INSERT OR IGNORE INTO wisdom_lang VALUES (?,?)', (c, (reg.get('iso639') or {}).get(c)))
     for sid, lid in lines_of(said, derivs).items():
@@ -1299,10 +1334,14 @@ def _en_zh(v):
 
 
 def index_store(conn, root=ROOT):
-    """Fill the wisdom tables from every pass in the store into an open connection (the map's index, full mode)."""
+    """Index every pass for JOINS or the full database; `wisdom.py check` separately verifies the source evidence."""
     reg = load_registry()
-    rows_by = check_folders(store_passes(), [], reg, root, Report())
-    index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
+    store = os.path.join(root, os.path.relpath(STORE, ROOT))
+    report = Report()
+    rows_by = {folder: gather(folder, report) for folder in store_passes(os.path.join(store, 'passes'))}
+    if report.errors:
+        raise ValueError(report.errors[0])
+    index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store), maps=load_maps(root), wisdoms=load_wisdoms(root))
 
 
 SEMITIC_MARKS = re.compile('[\u0591-\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
@@ -1313,6 +1352,70 @@ def fold(text):
     """For matching only, never stored as a saying: Arabic and Hebrew vowel, cantillation and Qur'anic marks and tatweel
     dropped, the Arabic alef forms (ٱ أ إ آ) taken as ا, and case folded. Latin diacritics (IAST, ISO 15919) are kept."""
     return SEMITIC_MARKS.sub('', canon(text)).translate(ALEF).casefold()
+
+
+DEVA_CONSONANTS = dict(zip('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ',
+                          'k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḻ'.split()))
+DEVA_SIGNS = dict(zip('ािीुूृॄॢॣेैोौ', 'ā i ī u ū ṛ ṝ ḷ ḹ e ai o au'.split()))
+DEVA_SIGNS['्'] = ''
+DEVA_LETTERS = dict(zip('अआइईउऊऋॠऌॡएऐओऔंःँऽ', 'a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au ṃ ḥ m̐ ’'.split()))
+
+
+def headword_key(lang, word):
+    """Dictionary spelling for comparison within a language; never rewrite the source word or its surface forms."""
+    key = fold(word.strip())
+    if lang in ARABIC and key.startswith('ال') and key not in LEXICALIZED:
+        return key[2:]
+    if lang not in ('san', 'pli'):
+        return key
+    result = []
+    inherent = False
+    for char in key:
+        if inherent and char not in DEVA_SIGNS:
+            result.append('a')
+        result.append(DEVA_CONSONANTS.get(char, DEVA_SIGNS.get(char, DEVA_LETTERS.get(char, char))))
+        inherent = char in DEVA_CONSONANTS
+    if inherent:
+        result.append('a')
+    key = ''.join(result)
+    for source, target in (('r̥̄', 'ṝ'), ('l̥̄', 'ḹ'), ('r̥', 'ṛ'), ('l̥', 'ḷ'), ('ē', 'e'), ('ō', 'o'), ('ṁ', 'ṃ')):
+        key = key.replace(source, target)
+    return key
+
+
+@functools.lru_cache(maxsize=1)
+def unihan_pairs():
+    """Only immediate glyph and traditional/simplified edges, in either direction."""
+    pairs = set()
+    with open(os.path.join(STANDARDS, 'Unihan_Variants.txt'), encoding='utf-8') as source:
+        for line in source:
+            if not line.startswith('U+'):
+                continue
+            point, field, targets = line.split('\t')
+            if field in ('kZVariant', 'kSimplifiedVariant', 'kTraditionalVariant'):
+                left = chr(int(point[2:], 16))
+                for target in targets.split():
+                    right = chr(int(target.partition('<')[0][2:], 16))
+                    pairs.update(((left, right), (right, left)))
+    return pairs
+
+
+def term_matches(headwords):
+    """Membership by one spelling or one direct spelling pair, never by connected component."""
+    pairs = unihan_pairs()
+    for terms in headwords.values():
+        groups = collections.defaultdict(set)
+        for tid, word, _ in terms:
+            groups[word, word].add(tid)
+        for (left, word, variants), (right, other, aliases) in combinations(terms, 2):
+            if word == other:
+                continue
+            if (other in variants or word in aliases or
+                    (len(word) == len(other) and all(a == b or (a, b) in pairs for a, b in zip(word, other)))):
+                groups[tuple(sorted((word, other)))].update((left, right))
+        for (word, other), members in groups.items():
+            for tid in sorted(members):
+                yield word, other, tid
 
 
 def search(conn, query, limit=50):
@@ -1629,7 +1732,8 @@ def curated_wisdom_page(conn, wid, root=ROOT):
     if families:
         out += [f'*Law families:* {families}', '']
     if parts:
-        plinks = ', '.join(f'[{p.strip()}]({p.strip()}.md)' for p in parts.split(',') if p.strip())
+        targets = {key for key, in conn.execute('SELECT id FROM wisdom_node UNION SELECT law FROM wisdom_law_reach')}
+        plinks = ', '.join(_page_ref(part.strip(), targets) for part in parts.split(',') if part.strip())
         out += [f'*Narrower wisdom parts:* {plinks}', '']
     cases = conn.execute(
         "SELECT record, role, read, why FROM wisdom_node_case WHERE wisdom = ? "
@@ -1692,9 +1796,154 @@ def curated_wisdom_page(conn, wid, root=ROOT):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def _table_row(*cells):
+    return '| ' + ' | '.join(str(cell).replace('|', '&#124;').replace('\r\n', '\n').replace('\r', '\n').replace('\n', '<br>')
+                            for cell in cells) + ' |'
+
+
+def _table(*heads):
+    return [_table_row(*heads), _table_row(*(['---'] * len(heads)))]
+
+
+def _group(items, key):
+    groups = collections.defaultdict(list)
+    for item in items:
+        groups[item[key]].append(item)
+    return groups
+
+
+def _browse_header(title):
+    return [GENERATED, '', '# ' + title, '', '[Wisdom index](README.md)', '']
+
+
+def _page_ref(key, written, prefix='', label=None):
+    label = label or key
+    return f'[{label}]({prefix}{key}.md)' if key in written else label
+
+
+def _stats(items):
+    return tuple(len({item[field] for item in items if item[field] is not None})
+                 for field in ('system', 'lang', 'line_id', 'id', 'wisdom', 'link_id'))
+
+
+def _saying_blocks(items, facet, languages, families, wisdoms):
+    out = []
+    for sid, readings in _group(items, 'id').items():
+        saying = readings[0]
+        context = (_page_ref(saying['family'], families, '../by-system/', saying['system']) if facet == 'lang'
+                   else _page_ref(saying['lang'], languages, '../by-language/'))
+        quote = _span(saying['text'], saying['lang'], saying['script']) if saying['text'] else (
+            f"Original withheld ({saying['withheld']})" if saying['withheld'] else
+            'Original text owed' if saying['form'] == 'text' else saying['form'])
+        out += [quote, '', f"- `{sid}` · independent line `{saying['line_id']}` · {context}",
+                '- Source: ' + ', '.join(filter(None, (saying['work'], saying['locator'], saying['edition'])))]
+        for reading in readings:
+            if reading['relation']:
+                target = _page_ref(reading['wisdom'], wisdoms, '../') if reading['wisdom'] else 'No counterpart'
+                out.append(f"- {target} · **{reading['relation']}** · {_second(reading, reading['relation'])}"
+                           + (f" — {reading['part']}" if reading['part'] else ''))
+        out.append('')
+    return out
+
+
+def _facet_pages(groups, facet, names, languages, families, wisdoms):
+    by_language = facet == 'lang'
+    index, folder = ('languages', 'by-language') if by_language else ('systems', 'by-system')
+    listing = _browse_header('By language' if by_language else 'By system family')
+    listing += (_table('Language (ISO 639-3)', 'Independent lines', 'Sayings', 'Systems', 'Wisdoms', 'Links') if by_language
+                else _table('System family', 'Sub-systems', 'Languages', 'Independent lines', 'Sayings', 'Wisdoms', 'Links'))
+    for key, items in sorted(groups.items(), key=lambda pair: (-_stats(pair[1])[2], pair[0])):
+        systems, langs, lines, sayings, targets, links = _stats(items)
+        title = f'{names.get(key) or key} ({key})' if by_language else key
+        label = _page_ref(key, groups, folder + '/', title)
+        metrics = (lines, sayings, systems, targets, links) if by_language else (systems, langs, lines, sayings, targets, links)
+        listing.append(_table_row(label, *metrics))
+        out = [GENERATED, '', '# ' + title, '', f'[Wisdom index](../README.md) · [All {index}](../{index}.md)', '',
+               '## Systems' if by_language else '## Sub-systems', ''] + _table('System', 'Independent lines', 'Sayings', 'Links')
+        for system, members in sorted(_group(items, 'system').items()):
+            _, _, count, total, _, edges = _stats(members)
+            out.append(_table_row(_page_ref(members[0]['family'], families, '../by-system/', system) if by_language else system,
+                                  count, total, edges))
+        sections = _group(items, 'wisdom' if by_language else 'system')
+        for section in sorted(sections, key=lambda value: (value is None, value or '')):
+            heading = (_page_ref(section, wisdoms, '../') if section else 'Unlinked or no counterpart') if by_language else section
+            out += ['', '## ' + heading, ''] + _saying_blocks(sections[section], facet, languages, families, wisdoms)
+        yield f'{folder}/{key}.md', out
+    yield index + '.md', listing
+
+
+def _words(conn, languages, families, names):
+    forms = collections.defaultdict(list)
+    notions = collections.defaultdict(list)
+    for term, text, saying in conn.execute('SELECT term, text, saying FROM wisdom_term_form ORDER BY rowid'):
+        forms[term].append((text, saying))
+    for term, notion, relation in conn.execute('SELECT * FROM wisdom_term_notion ORDER BY term, notion, relation'):
+        notions[term].append(f'{notion} ({relation})')
+    rows, by_language = {}, collections.defaultdict(list)
+    for term, word, lang, script, system, en, zh in conn.execute(
+            'SELECT id, word, lang, script, system, sense_en, sense_zh FROM wisdom_term ORDER BY lang, word, system, id'):
+        rows[term] = _table_row(_span(word, lang, script) + f' (`{term}`)', _page_ref(system.split('/')[0], families, 'by-system/', system),
+                                '; '.join(_span(text, lang, script) + (f' (`{sid}`)' if sid else '') for text, sid in forms[term]) or '—',
+                                '<br>'.join(filter(None, (en, zh))) or '—', '; '.join(notions[term]) or '—')
+        by_language[lang].append(rows[term])
+    header = _table('Headword', 'System', 'Forms in use', 'Sense', 'Notion (relation)')
+    out = _browse_header('By word') + ["## Where one word's senses part", '', 'Compare the readings of a shared spelling or a directly matched pair.', '']
+    clusters = conn.execute('SELECT lang, word, other_word FROM wisdom_word_senses ORDER BY lang, word, other_word')
+    for lang, word, other in clusters:
+        out += [f'### {lang}: {word}' + (f' / {other}' if other != word else ''), ''] + header
+        out += [rows[term] for term, in conn.execute('SELECT m.term FROM wisdom_term_match m JOIN wisdom_term t ON t.id=m.term '
+                    'WHERE t.lang=? AND m.word=? AND m.other_word=? ORDER BY t.system, m.term', (lang, word, other))] + ['']
+    out += ['## All tracked terms by language', '']
+    for lang, terms in by_language.items():
+        out += ['### ' + _page_ref(lang, languages, 'by-language/', f'{names.get(lang) or lang} ({lang})'), ''] + header + terms + ['']
+    return out
+
+
+def _matrix(conn, readings, families, laws, curated, wisdoms):
+    ordered = sorted(families)
+    cells = collections.defaultdict(set)
+    for item in readings:
+        if item['line_id'] is not None:
+            cells[item['wisdom'], item['family']].add(item['line_id'])
+    out = _browse_header('Coverage matrix') + ['## Curated wisdoms (Stage 3) × system families', '',
+           'Each cell counts distinct independent lines, not readings or translations. A dash means no line is mapped.', '']
+    out += _table('Wisdom', *[_page_ref(key, families, 'by-system/') for key in ordered])
+    for wid, name, *_ in curated:
+        out.append(_table_row(_page_ref(wid, wisdoms, label=name), *(len(cells[wid, key]) or '—' for key in ordered)))
+    relations = ('agreement', 'scope', 'divergence', 'contrary-reading', 'situational')
+    counts = {(law, relation): total for law, relation, total in conn.execute(
+        'SELECT law, relation, count(*) FROM wisdom_law_link GROUP BY law, relation')}
+    out += ['', '## Top law wisdoms by independent lines', '', 'All reachable laws, most independent lines first. Relation columns count readings.', '']
+    out += _table('Law', 'Independent lines', 'Languages', 'Systems', 'Links', *relations)
+    for law, lines, langs, systems, links in laws:
+        out.append(_table_row(_page_ref(law, wisdoms), lines, langs, systems, links, *(counts.get((law, rel), 0) for rel in relations)))
+    systems, langs, lines, sayings, _, links = _stats(readings)
+    out += ['', '## Coverage and gaps', '', f'{sayings} sayings on {lines} independent lines; {links} readings. '
+            f'Browse [{langs} languages](languages.md) or [{systems} systems in {len(families)} families](systems.md).', '',
+            '[Frontier](frontier.md) · [Contrary readings](contrary.md)', ''] + _table('Gap', 'Items')
+    gaps = dict(conn.execute('SELECT kind, COUNT(DISTINCT item) FROM wisdom_gaps GROUP BY kind'))
+    out += [_table_row(kind, gaps.get(kind, 0)) for kind in sorted({'no-counterpart', 'text-owed'} | gaps.keys())]
+    return out
+
+
+def _browse_pages(conn, laws, curated, wisdoms):
+    query = conn.execute('SELECT s.id, s.text, s.lang, s.script, s.system, s.work, s.locator, s.edition, s.line_id, s.form, s.withheld, '
+                         'l.link_id, l.wisdom, l.relation, l.part, l.second, l.second_reason, l.second_relation '
+                         'FROM wisdom_saying s LEFT JOIN wisdom_link l ON s.id=l.saying ORDER BY s.id, l.link_id')
+    keys = [column[0] for column in query.description]
+    readings = [dict(zip(keys, row)) for row in query]
+    for item in readings:
+        item['family'] = item['system'].split('/')[0]
+    languages, families = _group(readings, 'lang'), _group(readings, 'family')
+    names = dict(conn.execute('SELECT code, name FROM wisdom_lang'))
+    for groups, facet in ((languages, 'lang'), (families, 'family')):
+        yield from _facet_pages(groups, facet, names, languages, families, wisdoms)
+    yield 'words.md', _words(conn, languages, families, names)
+    yield 'matrix.md', _matrix(conn, readings, families, laws, curated, wisdoms)
+
+
 def write_pages(out_dir, conn, root=ROOT):
-    """Write one page per wisdom that is a result record and has at least one link, one page per curated wisdom node
-    (Stage 3), the page of contrary readings, the frontier page, and a list of them."""
+    """Write all views; return the count of wisdom pages (laws and curated nodes only)."""
     os.makedirs(out_dir, exist_ok=True)
     rows = conn.execute('SELECT r.law, r.lines, r.languages, r.systems, r.links FROM wisdom_law_reach r '
                         'ORDER BY r.lines DESC, r.languages DESC, r.law').fetchall()
@@ -1707,6 +1956,8 @@ def write_pages(out_dir, conn, root=ROOT):
         'LEFT JOIN wisdom_saying s ON s.id = l.saying '
         'GROUP BY n.id ORDER BY 6 DESC, n.id').fetchall()
     listing = [GENERATED, '', '# Wisdoms with their sayings', '',
+               '[By language](languages.md) · [By system](systems.md) · [By word](words.md) · [Matrix](matrix.md) · '
+               '[Contrary readings](contrary.md) · [Frontier](frontier.md)', '',
                'One page per law that sayings in some language and system of thought bear on, most independent lines first. '
                'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md); where the laws '
                'stop short of the wisdom, across the whole store, on [another](frontier.md).', '']
@@ -1719,7 +1970,7 @@ def write_pages(out_dir, conn, root=ROOT):
         for wid, nm_en, nm_zh, standing, n_cases, n_lines, n_langs, n_links in curated:
             with open(os.path.join(out_dir, wid + '.md'), 'w', encoding='utf-8') as fh:
                 fh.write(curated_wisdom_page(conn, wid, root))
-            listing.append(f'| [{nm_en} ({nm_zh})]({wid}.md) | `{standing}` | {n_cases} | {n_lines} | {n_langs} | {n_links} |')
+            listing.append(_table_row(f'[{nm_en} ({nm_zh})]({wid}.md)', f'`{standing}`', n_cases, n_lines, n_langs, n_links))
         listing += ['', '## Wisdoms by law', '']
     listing += ['| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
     with open(os.path.join(out_dir, 'contrary.md'), 'w', encoding='utf-8') as fh:
@@ -1730,13 +1981,23 @@ def write_pages(out_dir, conn, root=ROOT):
         rec = _json(os.path.join(root, 'theories', 'becoming', 'results', 'records', wisdom + '.json'))
         with open(os.path.join(out_dir, wisdom + '.md'), 'w', encoding='utf-8') as fh:
             fh.write(page(conn, wisdom, rec))
-        listing.append(f"| [{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md) | {lines} | {langs} | {systems} | {links} |")
+        listing.append(_table_row(f"[{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md)", lines, langs, systems, links))
     with open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(listing) + '\n')
-    written = {w + '.md' for w, *_ in rows} | {c[0] + '.md' for c in curated} | {'README.md', 'contrary.md', 'frontier.md'}
-    for f in os.listdir(out_dir):                     # the folder is the writer's: a page no law reaches now goes
-        if f.endswith('.md') and f not in written:
-            os.remove(os.path.join(out_dir, f))
+    wisdoms = {row[0] for row in rows} | {node[0] for node in curated}
+    written = {wid + '.md' for wid in wisdoms} | {'README.md', 'contrary.md', 'frontier.md'}
+    for name, content in _browse_pages(conn, rows, curated, wisdoms):
+        target = Path(out_dir, name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text('\n'.join(content).rstrip() + '\n', encoding='utf-8')
+        written.add(name)
+    for directory, _, files in os.walk(out_dir, topdown=False):
+        for name in files:
+            path = Path(directory, name)
+            if name.endswith('.md') and path.relative_to(out_dir).as_posix() not in written:
+                path.unlink()
+        if Path(directory) != Path(out_dir) and not os.listdir(directory):
+            os.rmdir(directory)
     return len(rows) + len(curated)
 
 
@@ -1744,9 +2005,10 @@ def pages_behind(conn, pages_dir, root=ROOT):
     """The page files that differ from what write_pages writes now, or are missing, or are left over."""
     with tempfile.TemporaryDirectory() as tmp:
         write_pages(tmp, conn, root)
-        want = {f: _bytes(os.path.join(tmp, f)) for f in os.listdir(tmp)}
-    have = {f: _bytes(os.path.join(pages_dir, f)) for f in os.listdir(pages_dir) if f.endswith('.md')}
-    return sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
+        want, have = ({p.relative_to(base).as_posix(): p for p in Path(base).rglob('*.md') if p.is_file()}
+                      for base in (tmp, pages_dir))
+        return sorted(name for name in want.keys() | have.keys()
+                      if name not in want or name not in have or want[name].read_bytes() != have[name].read_bytes())
 
 
 DECL_KINDS = ('theorem', 'lemma', 'def', 'abbrev', 'structure', 'class', 'inductive', 'instance', 'example', 'axiom', 'opaque')
@@ -2128,6 +2390,8 @@ def main(argv=None):
         conn = sqlite3.connect(target)
         index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
         if a.command == 'pages':
+            if not a.out and not a.folders and not a.repo and a.registry == REGISTRY:
+                a.out = PAGES
             if not a.out:
                 ap.error('pages needs --out')
             n = write_pages(a.out, conn, root)

@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/medicine/neijing
 
 - <span lang="lzh-Hant">正氣存內，邪不可干</span>  
-  Huangdi neijing Suwen yipian, Cifa lun, second part, first text leaf, exchange about epidemic illness, Medieval supplement, transmitted in the Ming Daozang; cited; saying `s-chinese-suwen-yipian-preserved-qi`, independent line 717
+  Huangdi neijing Suwen yipian, Cifa lun, second part, first text leaf, exchange about epidemic illness, Medieval supplement, transmitted in the Ming Daozang; cited; saying `s-chinese-suwen-yipian-preserved-qi`, independent line s-chinese-suwen-yipian-preserved-qi
   - **scope**: The supplemental chapter couples preserved internal qi with an instruction to avoid exposure. — The theorem states when a marked encounter is necessary on a course into illness. Showing that unmarked encounters preserve health remains an empirical task. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 - <span lang="lzh-Hant">兩虛相得，乃客其形</span>  
-  Huangdi neijing, Lingshu, Juan 10, ch. 66, Baibing shisheng, Han-period material in a later received recension; stored, verbatim; saying `s-chinese-lingshu-two-vulnerabilities`, independent line 716
+  Huangdi neijing, Lingshu, Juan 10, ch. 66, Baibing shisheng, Han-period material in a later received recension; stored, verbatim; saying `s-chinese-lingshu-two-vulnerabilities`, independent line s-chinese-lingshu-two-vulnerabilities
   - **scope**: A vulnerable body and an external influence coincide as an illness takes hold. — If every other encounter preserves health, the theorem gives a marked encounter on every course that loses health. The text proposes what to mark. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader

@@ -196,10 +196,19 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
     }
     periph_entries = []
     idx = 0
+    non_mathlib_target = int(tier_b_cfg.get("expected_non_mathlib_entries", 2))
+    legacy_count = int(expected_layers.get("bridges-legacy", 0))
+    extra_non_mathlib_remaining = max(0, non_mathlib_target - legacy_count)
     for layer, count in expected_layers.items():
         pkg = pkg_for_layer.get(layer, "BecomingMath")
-        is_mathlib = layer != "bridges-legacy"
         for _ in range(int(count)):
+            if layer == "bridges-legacy":
+                is_mathlib = False
+            elif layer == "L1-L3-constructive" and extra_non_mathlib_remaining > 0:
+                is_mathlib = False
+                extra_non_mathlib_remaining -= 1
+            else:
+                is_mathlib = True
             i = idx
             idx += 1
             mod = f"PeriphMod{i:02d}"
@@ -325,8 +334,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 65)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 65)
+        self.assertEqual(report["tier_b_periphery"]["total"], 75)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 75)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])
@@ -2534,6 +2543,47 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_kern["base_invariants_ok"])
             self.assertFalse(rep_kern["tier_a_core"]["kernel_closed"])
             self.assertTrue(any("L0 kernel" in e for e in rep_kern["base_errors"]))
+
+    def test_dict_keyed_modules_receipt_acceptance_and_rejection(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="freeze-dict-mods-") as tmp:
+            root = Path(tmp)
+            spec = _build_synthetic_repo(root, post_surgery_clean=True)
+            manifest_path = root / spec["paths"]["periphery_manifest"]
+            lean_root = manifest_path.parent
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            entry = manifest["modules"][0]
+            mod_name = entry["module"]
+            receipt_path = lean_root / entry["receipt"]
+            orig_receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+
+            # 1. Valid dict-keyed modules receipt (AffectiveAttractors/ImmanentChain style) passes.
+            dict_receipt = copy.deepcopy(orig_receipt)
+            dict_receipt["package"] = mod_name
+            dict_receipt["modules"] = {
+                f"{mod_name}Core": {
+                    "authored_theorems": {f"{mod_name}.clean_witness": []},
+                    "authored_defs": {},
+                }
+            }
+            _write_json(receipt_path, dict_receipt)
+            rep_ok = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertTrue(rep_ok["base_invariants_ok"], rep_ok["base_errors"])
+
+            # 2. Dict-keyed modules with wrong package and missing module key is rejected.
+            wrong_pkg = copy.deepcopy(dict_receipt)
+            wrong_pkg["package"] = "WrongPackage"
+            _write_json(receipt_path, wrong_pkg)
+            rep_wrong = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_wrong["base_invariants_ok"])
+            self.assertIn(mod_name, rep_wrong["tier_b_periphery"]["stale"])
+
+            # 3. Empty dict-keyed modules is rejected.
+            empty_dict = copy.deepcopy(dict_receipt)
+            empty_dict["modules"] = {}
+            _write_json(receipt_path, empty_dict)
+            rep_empty = cff.evaluate_freeze(root, strict_post_surgery=False)
+            self.assertFalse(rep_empty["base_invariants_ok"])
+            self.assertIn(mod_name, rep_empty["tier_b_periphery"]["stale"])
 
 
 if __name__ == "__main__":

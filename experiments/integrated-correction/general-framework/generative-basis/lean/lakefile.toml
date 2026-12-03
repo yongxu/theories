@@ -232,6 +232,21 @@ srcDir = "open-frontier"
 roots = ["OpenFrontier"]
 
 [[lean_lib]]
+name = "AffectiveAttractors"
+srcDir = "affective-attractors"
+roots = ["AffectiveAttractorsCore", "AffectiveAttractorsPhaseTransitions"]
+
+[[lean_lib]]
+name = "ImmanentChain"
+srcDir = "immanent-chain"
+roots = ["ImmanentChainCore", "ImmanentChainDynamics"]
+
+[[lean_lib]]
+name = "DaoliL2"
+srcDir = "daoli-l2"
+roots = ["DaoliNativeKernel", "DaoliNativePeriphery", "DaoliNativeSynthesis"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]
@@ -247,6 +262,11 @@ roots = ["FreeEnergyReals", "ExpectedFreeEnergyReals", "CellsUnderNoise", "Linea
 name = "EntropyProduction"
 srcDir = "physics"
 roots = ["EntropyProduction"]
+
+[[lean_lib]]
+name = "CausalFlowPhysics"
+srcDir = "causal-flow-physics"
+roots = ["CausalFlowPhysics"]
 
 [[lean_lib]]
 name = "Representation"
@@ -298,3 +318,13 @@ roots = [
   "RenewalConfigurations",
   "RenewalBridge",
 ]
+
+[[lean_lib]]
+name = "ProjectionAudit"
+srcDir = "projection-audit"
+roots = ["ProjectionAudit"]
+
+[[lean_lib]]
+name = "FrontierB"
+srcDir = "frontier-b"
+roots = ["FrontierB"]

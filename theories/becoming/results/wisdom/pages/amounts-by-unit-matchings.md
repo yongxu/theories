@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/presocratic/heraclitean
 
 - <span lang="grc-Grek">ἀνταμοιβὴ</span>  
-  Heraclitus, Fragments, DK 22 B90 (exchange of all things for fire), c. 500 BCE; cited; saying `s-greek-heraclitus-b90`, independent line 399
+  Heraclitus, Fragments, DK 22 B90 (exchange of all things for fire), c. 500 BCE; cited; saying `s-greek-heraclitus-b90`, independent line s-greek-heraclitus-b90
   - **divergence**: DK B90, all things exchange for fire and fire for all things, by comparison with gold and goods. — The saying asserts one universal medium of exchange for all things. The record takes its unit as supplied and represents balance by unit matchings, not derived; a common unit is what it assumes, so the saying's claim is not a consequence. The record adds that the matchings force equal counts and counts of crossing and residual units at a formation's exchange; the saying adds that the medium is fire. Version 7 re-read r-ur3-07: A choice of one-to-one unit matchings represents balance in a supplied common measure, whereas the fragment posits fire as what everything can actually exchange for. (read by UR-L07 (Claude Opus))
   - not read by a second reader

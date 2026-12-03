@@ -17,7 +17,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### science/medicine/clinical-trials
 
 - *the original is withheld (copyright)*  
-  D. S. Echt et al., Mortality and Morbidity in Patients Receiving Encainide, Flecainide, or Placebo, Results, table 2, arrhythmic death or resuscitated cardiac arrest, 1991 CE; withheld (copyright), New England Journal of Medicine 324 (1991), pp. 781–788; saying `s-science-cast-ectopy-and-mortality`, independent line 739
+  D. S. Echt et al., Mortality and Morbidity in Patients Receiving Encainide, Flecainide, or Placebo, Results, table 2, arrhythmic death or resuscitated cardiac arrest, 1991 CE; withheld (copyright), New England Journal of Medicine 324 (1991), pp. 781–788; saying `s-science-cast-ectopy-and-mortality`, independent line s-science-cast-ectopy-and-mortality
   - **scope**: Suppression of ectopy and patient survival can respond differently to treatment. — CAST counted arrhythmic deaths or resuscitated arrests in randomized groups. The finite witness shows how an intervention can break an underlying safeguard while its observable indicator still passes. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 
@@ -26,6 +26,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/medicine/neijing
 
 - <span lang="lzh-Hant">此皆粗之所敗，工之所失</span>  
-  Huangdi neijing, Lingshu, Juan 10, ch. 67, Xing zhen, worsening after repeated needling, Han-period material in a later received recension; stored, verbatim; saying `s-chinese-lingshu-harm-from-needling`, independent line 740
+  Huangdi neijing, Lingshu, Juan 10, ch. 67, Xing zhen, worsening after repeated needling, Han-period material in a later received recension; stored, verbatim; saying `s-chinese-lingshu-harm-from-needling`, independent line s-chinese-lingshu-harm-from-needling
   - **scope**: Care worsening a patient's condition after repeated interventions. — The Lingshu attributes the deterioration to the practitioner. The formal witness supplies a possible discrepancy between an indicator and a protected outcome. The passage specifies no such indicator. (read by WT-medicine (Codex astra ultra))
   - second reader reads it as **divergence** (disagree): The line blames deterioration on the crude practitioner's error; it names no indicator that commutes passively and fails under intervention, so the causal-Goodhart law is not matched, as the link's own note concedes.

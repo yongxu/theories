@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 5514,
+  "laws": 5542,
   "no_declarations": 10,
-  "outside": 641,
+  "outside": 669,
   "grammar": 1376,
   "balance, represented": 683,
   "anchor, not reached": 114,
@@ -8043,6 +8043,92 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "affective-attractors-and-moral-alignment": [
+   {
+    "law": 1,
+    "declarations": [
+     "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+     "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+     "AffectiveAttractors.affective_mode_bank_sweet_spot",
+     "AffectiveAttractors.affect_router_preserves_gfp_core",
+     "AffectiveAttractors.coarse_affect_blinds_viability_core"
+    ],
+    "outside": [
+     "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+     "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+     "AffectiveAttractors.affective_mode_bank_sweet_spot",
+     "AffectiveAttractors.affect_router_preserves_gfp_core",
+     "AffectiveAttractors.coarse_affect_blinds_viability_core"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+     "AffectiveAttractors.affective_competing_clocks_exact_iff",
+     "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss",
+     "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+     "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+     "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+     "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation"
+    ],
+    "outside": [
+     "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+     "AffectiveAttractors.affective_competing_clocks_exact_iff",
+     "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss",
+     "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+     "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+     "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+     "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "AffectiveAttractors.empathy_widening_via_standpoint_invariant",
+     "AffectiveAttractors.cold_neutrality_lacks_care",
+     "AffectiveAttractors.parochial_empathy_lacks_unrestricted",
+     "AffectiveAttractors.affective_conflict_three_way_zhige_separation",
+     "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies",
+     "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care",
+     "AffectiveAttractors.affective_core_master_theorem"
+    ],
+    "outside": [
+     "AffectiveAttractors.empathy_widening_via_standpoint_invariant",
+     "AffectiveAttractors.cold_neutrality_lacks_care",
+     "AffectiveAttractors.parochial_empathy_lacks_unrestricted",
+     "AffectiveAttractors.affective_conflict_three_way_zhige_separation",
+     "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies",
+     "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care",
+     "AffectiveAttractors.affective_core_master_theorem"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+     "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+     "AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound",
+     "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+     "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+     "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+     "AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation",
+     "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
+     "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis"
+    ],
+    "outside": [
+     "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+     "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+     "AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound",
+     "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+     "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+     "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+     "AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation",
+     "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
+     "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis"
+    ]
    }
   ],
   "alignment-approaches-under-the-selection-laws": [
@@ -19002,6 +19088,93 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "daoli-native-glyph-math-spine": [
+   {
+    "law": 1,
+    "declarations": [
+     "Daoli.Native.«闭之及»",
+     "Daoli.Native.«核即自守»",
+     "Daoli.Native.«核为至大守»",
+     "Daoli.Native.«闭不推»",
+     "Daoli.Native.«同盲不可两全»",
+     "Daoli.Native.«闭核合一»",
+     "Daoli.Native.«窗验不证全»",
+     "Daoli.Native.«独不推义»",
+     "Daoli.Native.«四盲合一»",
+     "Daoli.Native.«验独并锁»",
+     "Daoli.Native.«码易律不异»",
+     "Daoli.Native.«无实皆可推»",
+     "Daoli.Native.«通而不封»",
+     "Daoli.Native.«四盾判真伪»"
+    ],
+    "outside": [
+     "Daoli.Native.«闭之及»",
+     "Daoli.Native.«核即自守»",
+     "Daoli.Native.«核为至大守»",
+     "Daoli.Native.«闭不推»",
+     "Daoli.Native.«同盲不可两全»",
+     "Daoli.Native.«闭核合一»",
+     "Daoli.Native.«窗验不证全»",
+     "Daoli.Native.«独不推义»",
+     "Daoli.Native.«四盲合一»",
+     "Daoli.Native.«验独并锁»",
+     "Daoli.Native.«码易律不异»",
+     "Daoli.Native.«无实皆可推»",
+     "Daoli.Native.«通而不封»",
+     "Daoli.Native.«四盾判真伪»"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Daoli.NativePeriphery.«正渠不增距»",
+     "Daoli.NativePeriphery.«非易孤不可传»",
+     "Daoli.NativePeriphery.«对易即相通»",
+     "Daoli.NativePeriphery.«无差确可挽»",
+     "Daoli.NativePeriphery.«险差即熵»",
+     "Daoli.NativePeriphery.«潜即熵差»",
+     "Daoli.NativePeriphery.«趋拐缓升»",
+     "Daoli.NativePeriphery.«小耦环守核»",
+     "Daoli.NativePeriphery.«逾耦环必逸»"
+    ],
+    "outside": [
+     "Daoli.NativePeriphery.«正渠不增距»",
+     "Daoli.NativePeriphery.«非易孤不可传»",
+     "Daoli.NativePeriphery.«对易即相通»",
+     "Daoli.NativePeriphery.«无差确可挽»",
+     "Daoli.NativePeriphery.«险差即熵»",
+     "Daoli.NativePeriphery.«潜即熵差»",
+     "Daoli.NativePeriphery.«趋拐缓升»",
+     "Daoli.NativePeriphery.«小耦环守核»",
+     "Daoli.NativePeriphery.«逾耦环必逸»"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Daoli.NativeSynthesis.«守信即有策»",
+     "Daoli.NativeSynthesis.«余足探乃守»",
+     "Daoli.NativeSynthesis.«自复即共衡»",
+     "Daoli.NativeSynthesis.«折足自协»",
+     "Daoli.NativeSynthesis.«正鞅随限误»",
+     "Daoli.NativeSynthesis.«止时下界熵»",
+     "Daoli.NativeSynthesis.«势障限穿率»",
+     "Daoli.NativeSynthesis.«协步界守核»",
+     "Daoli.NativeSynthesis.«逾步必逸»"
+    ],
+    "outside": [
+     "Daoli.NativeSynthesis.«守信即有策»",
+     "Daoli.NativeSynthesis.«余足探乃守»",
+     "Daoli.NativeSynthesis.«自复即共衡»",
+     "Daoli.NativeSynthesis.«折足自协»",
+     "Daoli.NativeSynthesis.«正鞅随限误»",
+     "Daoli.NativeSynthesis.«止时下界熵»",
+     "Daoli.NativeSynthesis.«势障限穿率»",
+     "Daoli.NativeSynthesis.«协步界守核»",
+     "Daoli.NativeSynthesis.«逾步必逸»"
+    ]
    }
   ],
   "data-processing-as-dissipation": [
@@ -31620,6 +31793,58 @@
     "dependence": "balance, represented"
    }
   ],
+  "human-ai-colearning-and-shared-codes": [
+   {
+    "law": 1,
+    "declarations": [
+     "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations",
+     "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task",
+     "HumanAICoLearning.Core.protocol_bifurcation_blinds_human_oversight",
+     "HumanAICoLearning.Core.protocol_bifurcation_concrete_witness"
+    ],
+    "outside": [
+     "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations",
+     "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task",
+     "HumanAICoLearning.Core.protocol_bifurcation_blinds_human_oversight",
+     "HumanAICoLearning.Core.protocol_bifurcation_concrete_witness"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "HumanAICoLearning.Core.self_feeding_atrophy_and_headroom_wall",
+     "HumanAICoLearning.Core.situational_awareness_competing_clocks_and_blindspot"
+    ],
+    "outside": [
+     "HumanAICoLearning.Core.self_feeding_atrophy_and_headroom_wall",
+     "HumanAICoLearning.Core.situational_awareness_competing_clocks_and_blindspot"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "HumanAICoLearning.Core.revocable_scaffold_preserves_autonomy_and_open_future",
+     "HumanAICoLearning.Core.scaffold_dichotomy_witness",
+     "HumanAICoLearning.Core.bidirectional_colearning_escapes_alienation"
+    ],
+    "outside": [
+     "HumanAICoLearning.Core.revocable_scaffold_preserves_autonomy_and_open_future",
+     "HumanAICoLearning.Core.scaffold_dichotomy_witness",
+     "HumanAICoLearning.Core.bidirectional_colearning_escapes_alienation"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "HumanAICoLearning.Core.colearning_mechanics_never_entail_normative_ends",
+     "HumanAICoLearning.Core.revocable_scaffold_never_entails_normative_ends"
+    ],
+    "outside": [
+     "HumanAICoLearning.Core.colearning_mechanics_never_entail_normative_ends",
+     "HumanAICoLearning.Core.revocable_scaffold_never_entails_normative_ends"
+    ]
+   }
+  ],
   "identical-cells-under-a-descent-treating-them-alike": [
    {
     "law": 1,
@@ -32821,6 +33046,67 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "immanent-causal-chain-and-pass-through": [
+   {
+    "law": 1,
+    "declarations": [
+     "«通链».«道不动»",
+     "«通链».«道自闭»",
+     "«通链».«保道单调»",
+     "«通链».«道贯文法»",
+     "«通链».«三态道判»",
+     "«通链».«三态过程保投影升迁»",
+     "«通链».«共流同道联结定理»"
+    ],
+    "outside": [
+     "«通链».«道不动»",
+     "«通链».«道自闭»",
+     "«通链».«保道单调»",
+     "«通链».«道贯文法»",
+     "«通链».«三态道判»",
+     "«通链».«三态过程保投影升迁»",
+     "«通链».«共流同道联结定理»"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "«通链».«生灵不可一维排序»",
+     "«通链».«互补共群不可单标量判定»",
+     "«通链».«智高仍陷自蔽与择盲»",
+     "«通链».«有感无言与满言无感之分离»",
+     "«通链».«单向不对称与无彼我关切之源»",
+     "«通链».«内在因果通链总定理»"
+    ],
+    "outside": [
+     "«通链».«生灵不可一维排序»",
+     "«通链».«互补共群不可单标量判定»",
+     "«通链».«智高仍陷自蔽与择盲»",
+     "«通链».«有感无言与满言无感之分离»",
+     "«通链».«单向不对称与无彼我关切之源»",
+     "«通链».«内在因果通链总定理»"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "«通链定量».«深层透传与退化崩塌二分»",
+     "«通链定量».«语境切换与主动私探定量分离»",
+     "«通链定量».«短视不可共济»",
+     "«通链定量».«长视共济与分岔并存»",
+     "«通链定量».«高阶对称收敛与分岔律»",
+     "«通链定量».«定量内在因果通链总纲»"
+    ],
+    "outside": [
+     "«通链定量».«深层透传与退化崩塌二分»",
+     "«通链定量».«语境切换与主动私探定量分离»",
+     "«通链定量».«短视不可共济»",
+     "«通链定量».«长视共济与分岔并存»",
+     "«通链定量».«高阶对称收敛与分岔律»",
+     "«通链定量».«定量内在因果通链总纲»"
+    ]
    }
   ],
   "imposing-a-code-breaks-the-symmetry": [
@@ -44655,6 +44941,116 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "open-frontier-morphogenesis-and-asymmetric-zhige": [
+   {
+    "law": 1,
+    "declarations": [
+     "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+     "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+     "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+     "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+     "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower"
+    ],
+    "outside": [
+     "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+     "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+     "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+     "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+     "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
+     "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+     "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+     "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge",
+     "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach",
+     "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
+     "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin"
+    ],
+    "outside": [
+     "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
+     "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+     "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+     "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge",
+     "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach",
+     "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
+     "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+     "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+     "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+     "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
+     "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+     "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+    ],
+    "outside": [
+     "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+     "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+     "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+     "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
+     "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+     "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+     "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
+     "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+     "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
+    ],
+    "outside": [
+     "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+     "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
+     "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+     "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
+     "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
+     "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
+     "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+     "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
+    ],
+    "outside": [
+     "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
+     "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
+     "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
+     "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+     "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock",
+     "OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall",
+     "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
+     "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2",
+     "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
+     "OpenFrontier.Synthesis.open_frontier_six_questions_witness"
+    ],
+    "outside": [
+     "OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock",
+     "OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall",
+     "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
+     "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2",
+     "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
+     "OpenFrontier.Synthesis.open_frontier_six_questions_witness"
+    ]
    }
   ],
   "open-interface-composition-and-replacement": [
@@ -57784,6 +58180,68 @@
     "dependence": "grammar"
    }
   ],
+  "seeing-the-way-cross-species-convergence": [
+   {
+    "law": 1,
+    "declarations": [
+     "«见道».«道贯文法»",
+     "«见道».«耗散入道»",
+     "«见道».«容阶与见道双分离»",
+     "«见道».«共见当且仅当全阶重测»"
+    ],
+    "outside": [
+     "«见道».«道贯文法»",
+     "«见道».«耗散入道»",
+     "«见道».«容阶与见道双分离»",
+     "«见道».«共见当且仅当全阶重测»"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "«见道».«自蔽重写永失见道»",
+     "«见道».«迁择开明定理»"
+    ],
+    "outside": [
+     "«见道».«自蔽重写永失见道»",
+     "«见道».«迁择开明定理»"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "«见道».«同见即道»",
+     "«见道».«痛痒穿透则识道»",
+     "«见道».«跨种同道收敛»",
+     "«见道».«关切之源»"
+    ],
+    "outside": [
+     "«见道».«同见即道»",
+     "«见道».«痛痒穿透则识道»",
+     "«见道».«跨种同道收敛»",
+     "«见道».«关切之源»"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "«见道».«人机正见证»",
+     "«见道».«异径同道见证»",
+     "«见道».«单拉智轴不生良知»",
+     "«见道».«火墙一_有限不封永道»",
+     "«见道».«火墙二_裸力学不推无彼我»",
+     "«见道».«见道总纲»"
+    ],
+    "outside": [
+     "«见道».«人机正见证»",
+     "«见道».«异径同道见证»",
+     "«见道».«单拉智轴不生良知»",
+     "«见道».«火墙一_有限不封永道»",
+     "«见道».«火墙二_裸力学不推无彼我»",
+     "«见道».«见道总纲»"
+    ]
+   }
+  ],
   "seeking-boundary": [
    {
     "law": 1,
@@ -63732,6 +64190,78 @@
     "outside": [
      "ProbabilisticLearning.Agnostic.uniform_error_le",
      "ProbabilisticLearning.Agnostic.erm_excess_probability_le"
+    ]
+   }
+  ],
+  "symbolic-flow-and-live-duality": [
+   {
+    "law": 1,
+    "declarations": [
+     "SymbolicFlow.symbolic_flow_enters_viability_cone",
+     "SymbolicFlow.trust_drain_collapses_symbolic_flow",
+     "SymbolicFlow.hijacked_symbol_severs_passthrough_and_drains",
+     "SymbolicFlow.endogenous_judgment_capture_locks_and_blinds",
+     "SymbolicFlow.benevolent_closed_flow_drifts_without_alarm",
+     "SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift",
+     "SymbolicFlow.symbolic_flow_mechanics_never_entail_normative_valence"
+    ],
+    "outside": [
+     "SymbolicFlow.symbolic_flow_enters_viability_cone",
+     "SymbolicFlow.trust_drain_collapses_symbolic_flow",
+     "SymbolicFlow.hijacked_symbol_severs_passthrough_and_drains",
+     "SymbolicFlow.endogenous_judgment_capture_locks_and_blinds",
+     "SymbolicFlow.benevolent_closed_flow_drifts_without_alarm",
+     "SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift",
+     "SymbolicFlow.symbolic_flow_mechanics_never_entail_normative_valence"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "SymbolicFlow.active_immune_rejection_blocks_correction_and_drains",
+     "SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse",
+     "SymbolicFlow.live_duality_recalibration_survives_context_shift",
+     "SymbolicFlow.echo_chamber_anchored_breaks_unanimity",
+     "SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening"
+    ],
+    "outside": [
+     "SymbolicFlow.active_immune_rejection_blocks_correction_and_drains",
+     "SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse",
+     "SymbolicFlow.live_duality_recalibration_survives_context_shift",
+     "SymbolicFlow.echo_chamber_anchored_breaks_unanimity",
+     "SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "SymbolicFlow.write_access_separation_lowers_trust_threshold",
+     "SymbolicFlow.trust_flow_phase_flip_under_separation",
+     "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+     "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
+    ],
+    "outside": [
+     "SymbolicFlow.write_access_separation_lowers_trust_threshold",
+     "SymbolicFlow.trust_flow_phase_flip_under_separation",
+     "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+     "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "SymbolicFlow.write_access_ceiling_sharp_dichotomy",
+     "SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy",
+     "SymbolicFlow.pure_self_refit_freezes_judgment_under_drift",
+     "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
+     "SymbolicFlow.zhi_guan_damping_and_recalibration_stability"
+    ],
+    "outside": [
+     "SymbolicFlow.write_access_ceiling_sharp_dichotomy",
+     "SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy",
+     "SymbolicFlow.pure_self_refit_freezes_judgment_under_drift",
+     "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
+     "SymbolicFlow.zhi_guan_damping_and_recalibration_stability"
     ]
    }
   ],

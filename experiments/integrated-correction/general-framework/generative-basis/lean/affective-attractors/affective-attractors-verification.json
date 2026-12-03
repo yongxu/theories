@@ -1,13 +1,24 @@
 {
   "schema_version": 3,
   "package": "AffectiveAttractors",
+  "bridge_module": "AffectiveAttractors",
   "row": "EA1",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T011009.849544Z",
+  "utc": "20261203T070744.645387Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
+  "source_paths": {
+    "AffectiveAttractors": "affective-attractors/AffectiveAttractorsCore.lean",
+    "AffectiveAttractorsCore": "affective-attractors/AffectiveAttractorsCore.lean",
+    "AffectiveAttractorsPhaseTransitions": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean"
+  },
+  "source_sha256": {
+    "AffectiveAttractors": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
+    "AffectiveAttractorsCore": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
+    "AffectiveAttractorsPhaseTransitions": "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2"
+  },
   "modules": {
     "AffectiveAttractorsCore": {
       "file": "affective-attractors/AffectiveAttractorsCore.lean",

@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/islamic/quran
 
 - <span lang="arb-Arab" dir="rtl">ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ</span>  
-  Qur’an, 41:34, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-repel`, independent line 226
+  Qur’an, 41:34, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-repel`, independent line s-abrahamic-q-repel
   - **divergence**: Repel the bad with what is better; where the response takes the form of an unsolicited gift, giving first is a case covered by the restoration law. — The quoted words are a command; the clause after them gives its purpose and result: then the one between whom and you is enmity will be as a devoted friend, and 41:35 says only the patient and the greatly fortunate are granted it. The law proves restoration only under its chain condition and proves that a clear loop is never restored and that with memory no step restores giving, so the result is not entailed as the verse gives it; the command is the saying's own. The verse speaks of enmity and friendship, which the law reads only as withholding and giving. Read in the stored Tanzil Arabic. Version 7 re-read r-ur3-04: The command leaves the better response open, and the following comparison with a close friend goes beyond the theorem's conclusion about renewed giving. (read by UR-L04 (Claude Opus))
   - not read by a second reader

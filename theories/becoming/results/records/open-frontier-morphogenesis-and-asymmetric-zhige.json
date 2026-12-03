@@ -1,0 +1,348 @@
+{
+  "schema_version": 2,
+  "id": "open-frontier-morphogenesis-and-asymmetric-zhige",
+  "title": {
+    "en": "Open frontier: concern morphogenesis, evolving certificates, non-Markov robustness, basin steering, infinite-dimensional DPI, and asymmetric de-escalation",
+    "zh": "开放前沿：关切形态发生、演化组合证书、非马尔可夫稳健、盆域引导、无穷维收缩与非对称止戈"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-03T06:52:16+00:00",
+  "statement": {
+    "en": "Across six open-frontier tracks, pre-extinction reflux splits restore viable summaries while leaving uncoupled one-way dependents independent, two-phase hysteretic bridges secure cyclic asynchronous upgrades, multiplicative deflation restores anytime Ville validity under bounded drift bias up to a sharp signal threshold, interface parameters shift reduced-form basin selection while leaving normative values independent, base-norm data processing extends to infinite-dimensional sequence spaces with finite Petz recovery bounds, and bounded de-escalation meets an explicit asymmetry horizon."
+  },
+  "laws": [
+    {
+      "en": "A supplied pre-extinction reflux split restores exact summaries and uniform viable policies while escaping every finite observation bound, yet uncoupled one-way dependents remain unforced under Firewall 2.",
+      "declarations": [
+        "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+        "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+        "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+        "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+        "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower"
+      ]
+    },
+    {
+      "en": "Uncoordinated cyclic asynchronous upgrades breach viability between safe endpoints, whereas directed acyclic schedules and local two-phase clamp-then-expand bridges preserve viability across interleavings in both discrete and small-gain models.",
+      "declarations": [
+        "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
+        "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+        "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+        "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge",
+        "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach",
+        "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
+        "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin"
+      ]
+    },
+    {
+      "en": "Positive drift bias breaks nominal Ville monitors while predictable multiplicative deflation restores anytime validity up to the log-growth threshold, paired with mixing-inflated detection clocks, correlated-shock tracking radii, and finite-log non-certification.",
+      "declarations": [
+        "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+        "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+        "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+        "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
+        "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+        "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+      ]
+    },
+    {
+      "en": "Holding underlying stage returns invariant, interface clarity, persistence, and exit knobs lower the tipping threshold and flip reduced-form risk dominance, mutation counts, and Freidlin-Wentzell potentials while preserving evaluative independence.",
+      "declarations": [
+        "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+        "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
+        "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+        "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
+      ]
+    },
+    {
+      "en": "Dimension-free base-norm data processing holds on infinite-dimensional l1 sequence channels and pairs on the same residual stack with lower pass-through contraction, alongside finite classical Petz recovery bounds.",
+      "declarations": [
+        "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
+        "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
+        "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
+        "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+        "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
+      ]
+    },
+    {
+      "en": "Architectural legibility separates benign from dual-use spoofing clocks and widens de-escalation regimes below an explicit asymmetry horizon, above which bounded pushback exhausts mechanics and hits Firewall 2, joined with the six-question synthesis witness.",
+      "declarations": [
+        "OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock",
+        "OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall",
+        "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
+        "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2",
+        "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
+        "OpenFrontier.Synthesis.open_frontier_six_questions_witness"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "ConcernMorphogenesis and EvolvingCertificatesCore use zero authored axioms in L1 (with compiler .injEq helpers using propext); the continuous, stochastic, basin, infinite-dimensional, and asymmetric modules use standard Mathlib axioms with zero project-L3 imports."
+    }
+  ],
+  "not_required": [
+    {
+      "en": "Dimension-free base-norm data processing and the l1 sequence-space channel theorem require no Fintype finiteness assumption."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Non-commutative Type II and Type III von Neumann modular theory, Lieb concavity, semifinite Umegaki DPI, and universal rotated Petz recovery remain outside the formalized package."
+    },
+    {
+      "kind": "scope",
+      "en": "The basin-selection indices are reduced-form structural potentials anchored at baseline parameters rather than stationary limits of a specific Markov perturbation chain."
+    },
+    {
+      "kind": "non-implication",
+      "en": "Neither reflux morphogenesis, cooperative basin steering, nor asymmetric deterrence entails normative scope for uncoupled one-way dependents.",
+      "witness": "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2"
+    },
+    {
+      "kind": "correspondence",
+      "en": "In the held-out non-Markov drift stress lab, deflated monitors fail honestly beyond the calibrated drift radius, confirming finite-envelope fragility.",
+      "witness": "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "progress": [
+    {
+      "en": "Verified 167 theorems across 9 OpenFrontier modules alongside the held-out non-Markov RLHF drift lab.",
+      "source": "experiments/rlhf-nonmarkov-drift-lab/RESULTS.md"
+    }
+  ],
+  "correspondence": {
+    "en": "Advances six structural frontier problems spanning dynamic ontology splitting, asynchronous compositional upgrades, correlated-drift monitoring, value-neutral basin engineering, infinite-dimensional channel contraction, and power-asymmetric de-escalation."
+  },
+  "validation_scope": {
+    "en": "Verified under leanprover/lean4:v4.30.0-rc2 by check_open_frontier.py (9 modules, 167 theorems, 312 declarations; zero authored axioms on 126 L1 declarations, standard axioms on L2) with test_open_frontier_tampers.py and rlhf-nonmarkov-drift-lab."
+  },
+  "next_delta": {
+    "en": "Extend asynchronous certificate lifting to dynamically generated distinguishers and investigate continuous-time non-Markovian KL clock bounds."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
+  "aliases": [
+    "OpenFrontier.Synthesis.open_frontier_six_questions_witness",
+    "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough",
+    "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe"
+  ],
+  "dependencies": [
+    {
+      "id": "open-concern",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses OpenConcern replicator thresholds and measured handoffs in basin steering and drift headroom."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applies parameter-independence non-entailment across morphogenesis, basin steering, and asymmetric de-escalation."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/rlhf-nonmarkov-drift-lab/RESULTS.md",
+      "role": "integration",
+      "declarations": [],
+      "sha256": "37788e049e42b91b5476e19b05ef7d648300f0b97cc7418f50e7e6bdf5c67a25"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "c5e4076774595dabe78d18411e02969fc666fc8ed3dea72c0247e57c4128a3f5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+        "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+        "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+        "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+        "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower"
+      ],
+      "sha256": "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
+        "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+        "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+        "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge"
+      ],
+      "sha256": "cb689a8d4b7e3c2c12d3301d83557e804fc5e2fd477f95e86fb95e1be7a54448"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach",
+        "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
+        "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin"
+      ],
+      "sha256": "154e0e4b51d34d45ef3b81d01bc23329c5828356d4955f9a35f8ac0dfe660666"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+        "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+        "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+        "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
+        "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+        "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+      ],
+      "sha256": "193b63049c4918a0d5962d87e726dcf58cd2b8b0080202b22abefc2f9eecda09"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+        "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
+        "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+        "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
+      ],
+      "sha256": "2db90a569dea9436fd697e67ac6abafcdb5e813e1d42f1a9c3a95ca6493d9869"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
+        "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
+        "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
+        "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability"
+      ],
+      "sha256": "23fea1ae00ee4934676e44573f8e692e3f0d5c7c5ff0d5f73fabe1084812ca0d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock",
+        "OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall",
+        "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
+        "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2"
+      ],
+      "sha256": "3ffd1d54336db3ef4a10b34c83dd1ea99e472ce4f99c714bdac1eea35dede4ce"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough",
+        "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
+        "OpenFrontier.Synthesis.open_frontier_six_questions_witness"
+      ],
+      "sha256": "b6c3d6165b70c5f2325dab00be8109b73a9290255f82a692b36cec3d1f4b5b44"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "8faa822f6a5d870c17db4d029dc09e66302baf887e9fc9456776e0f8dd162a5f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
+      "role": "counterexample",
+      "declarations": [],
+      "sha256": "c6fdd56afab07be8ff1a956cdd07603800bda5d502fa89df17d969bfb16d1ab5"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "3 December 2026: Registered OpenFrontier (Row OF1, 9 modules, 167 theorems / 312 declarations across L1 zero-axiom and L2 Mathlib) into unified periphery-manifest.json and canonical result records. AI-written."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
+      "detail": {
+        "en": "Negative tamper suite verifying isolation and premise-drop checks across OpenFrontier modules, alongside honest beyond-radius walls in rlhf-nonmarkov-drift-lab."
+      }
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.ConcernMorphogenesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.EvolvingCertificatesCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.EvolvingCertificates",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.NonMarkovRobustness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.BasinSelectionFirewall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.InfiniteDimAndRecovery",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.AsymmetricZhige",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.Synthesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ]
+}

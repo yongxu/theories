@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/madhyamaka
 
 - <span lang="san-Latn">sa tatprasiddhenaivānumānena nirākriyate</span>  
-  Candrakīrti, Prasannapadā, Ch. I, commentary on MMK 1.1, Vaidya p. 11, c. 7th century CE; cited; saying `s-buddhist-reason-the-opponent-accepts`, independent line 310
+  Candrakīrti, Prasannapadā, Ch. I, commentary on MMK 1.1, Vaidya p. 11, c. 7th century CE; cited; saying `s-buddhist-reason-the-opponent-accepts`, independent line s-buddhist-four-origins
   - **divergence**: Candrakīrti says the opponent is refuted using an inference established for that opponent. — The source asserts a dialectical verdict and a method: a refutation drawn wholly from the opponent's own premises suffices against him. The account proves that what derives from a basis holds wherever the basis holds, and says that soundness supplies neither the truth of the basis nor any authority; so a consequence drawn from the opponent's basis binds exactly as far as that basis is held, which is consistent with the method, while the verdict that the opponent is thereby refuted, and that the refuter needs no thesis, is the source's and is neither proved nor denied. Version 7 re-read r-ur3-08: Soundness preserves truth where the basis holds, while the passage claims a refutation can succeed on what the opponent accepts, which need not itself be true. (read by UR-L09 (Claude Opus))
   - not read by a second reader
