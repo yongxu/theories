@@ -24,11 +24,11 @@ Restructuring is sequenced by live dependency gates so it never collides with ac
 - **A3 (`papers/` registration & sprawl guardrails):** Register `papers/**` in `tools/research/gate.py` `AREAS`, `_process/research-config.json`, and `_process/REPOSITORY-LAYOUT.md`; publish the active layout contract below.
 
 ### Window B — Structural Consolidation Pause (Rows `RS-B1`–`RS-B4`)
-*Trigger:* Both **`HC-TRAIN-6` (`PRC1`)** and **`HC-TRAIN-7` (`FB1–FB4`)** are merged onto `main`.
+*Trigger:* Both **`HC-TRAIN-6` (`PRC1` + `PRC2`)** and **`HC-TRAIN-7` (`FB1–FB4`)** are merged onto `main`.
 *Protocol:* Hold new frontier feature claims for a short consolidation pause (~1–2 days) and land four sequential, gate-verified sub-trains:
-1. **`RS-B1` — Promote the Executable Runtime (`daoli/`):** Promote `experiments/guarded-alignment-runtime/guarded_alignment/` + `tools/daoli.py` + `PRC1`'s compiler/DSL into a first-class top-level `daoli/` Python package (`pyproject.toml`, `0` record references affected), keeping `tools/daoli.py` as a thin compatibility shim.
+1. **`RS-B1` — Promote the Executable Runtime (`daoli/`):** Promote `experiments/guarded-alignment-runtime/guarded_alignment/` + `tools/daoli.py` + `PRC1`'s compiler/DSL + `PRC2`'s Chinese-native combinatorial grammar (`zh_grammar.py` + `zh_grammar_golden_v1.json`) into a first-class top-level `daoli/` Python package (`pyproject.toml`, `0` record references affected), keeping `tools/daoli.py` as a thin compatibility shim and reserving a clean sibling layout for a future Phase 4A Rust→`wasm32` browser-native compiler (`daoli-wasm/` or `compiler/`) to avoid a second migration.
 2. **`RS-B2` — Re-tier Human Fronts & Slim Root (absorbs row `FD`):** Partition the `39` unpinned top-level `.md` files in `theories/becoming/` into `entry` (4 doors), `topics/`, and `daoli/`; leave the `3` record-pinned files (`OPENING.md`, `FREE-ENERGY-PRINCIPLE.md`, `THE-THEORY-OF-BECOMING.md`) in place or migrate via `research.py move`; slim root `README.md` to a concise 1-screen door; move `250–330 KB` generated ledger dumps out of root; retire dated root `_process/` snapshots to `_process/history/`.
-3. **`RS-B3` — Collapse the Four Overlapping Wisdom Stores (absorbs rows `WS` + `WT`):** Consolidate `atlas/crosswalk`, `wisdom-ir.json`, `results/wisdom/`, and `DAOLI-GLYPH-ATLAS` onto one canonical structured store with generated views and retire duplicate renderers in `tools/research/`.
+3. **`RS-B3` — Collapse the Four Overlapping Wisdom Stores (absorbs rows `WS` + `WT`):** Consolidate `atlas/crosswalk`, `wisdom-ir.json`, `results/wisdom/`, and `DAOLI-GLYPH-ATLAS` onto one canonical structured store with generated views (explicitly preserving `PRC2`'s 5-combinator / directional role-slot metadata and Check 20 invariants in `daoli-glyph-dag.json`) and retire duplicate renderers in `tools/research/`.
 4. **`RS-B4` — Unify Lean Verification & Trim `experiments/`:** Replace bespoke per-package `check_*.py` scripts for active packages with a single generic Lake-backed verifier, derive `check_becoming.py`'s module graph from `lakefile.toml` + `Becoming.lean` imports instead of hardcoded lists, and move retired October prototypes in `experiments/` to `experiments/history/`. Exit bar: `make gate FULL=1 FRESH=1`.
 
 ### Window C — External-Release Shape (Pre-Publication, Rule 7 Lift)
@@ -39,7 +39,7 @@ Restructuring is sequenced by live dependency gates so it never collides with ac
 
 ## Layout Contract for Active Sessions (Effective Immediately)
 
-Until Window B completes, every active session (`PRC1`, `FB1–FB4`, and subsequent rows) follows four lightweight rules:
+Until Window B completes, every active session (`PRC1`, `PRC2`, `FB1–FB4`, and subsequent rows) follows four lightweight rules:
 1. **No new top-level `.md` files in `theories/becoming/`:** Place new domain/frontier essays under `theories/becoming/topics/` or `papers/`, and new bilingual/Classical-Chinese lexicon specs under `theories/becoming/daoli/`.
 2. **No unregistered Lean packages:** Any new Lean package under `lean/` registers in `lakefile.toml`, `lean-architecture.json`, and `periphery-manifest.json` in the same landing (enforced by `test_lean_manifest_sync.py`).
 3. **Standard receipt fields:** Every new Lean verifier emits `status`, `toolchain`, `utc`, `source_paths`, and `source_sha256` so `check_periphery.py --check-stale` audits it natively (or uses a shared generic checker once Window B lands).
