@@ -242,6 +242,16 @@ srcDir = "cognitive-attractors"
 roots = ["CognitiveAttractorsCore", "CognitiveAttractorsPhaseTransitions"]
 
 [[lean_lib]]
+name = "InterconnectedBecoming"
+srcDir = "interconnected-becoming"
+roots = ["InterconnectedBecomingCore", "InterconnectedBecomingPhaseTransitions"]
+
+[[lean_lib]]
+name = "SocietalAllostasis"
+srcDir = "societal-allostasis"
+roots = ["SocietalAllostasisCore", "SocietalAllostasisDynamics"]
+
+[[lean_lib]]
 name = "ImmanentChain"
 srcDir = "immanent-chain"
 roots = ["ImmanentChainCore", "ImmanentChainDynamics"]

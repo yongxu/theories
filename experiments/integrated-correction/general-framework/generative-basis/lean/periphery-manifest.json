@@ -1013,6 +1013,32 @@
       "checker": "cognitive-attractors/check_cognitive_attractors.py"
     },
     {
+      "module": "InterconnectedBecoming",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "interconnected-becoming",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "interconnected-becoming/InterconnectedBecomingCore.lean",
+      "receipt": "interconnected-becoming/interconnected-becoming-verification.json",
+      "checker": "interconnected-becoming/check_interconnected_becoming.py"
+    },
+    {
+      "module": "SocietalAllostasis",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "societal-allostasis",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "societal-allostasis/SocietalAllostasisCore.lean",
+      "receipt": "societal-allostasis/societal-allostasis-verification.json",
+      "checker": "societal-allostasis/check_societal_allostasis.py"
+    },
+    {
       "module": "ImmanentChain",
       "region": "way",
       "layer": "L1-L3-constructive",

@@ -31,6 +31,12 @@
    "chinese": "dd64689d9957b0bb42becc01dd87934e9a34f7de9993d77681a323c66ee6fcb3",
    "english_commit": "5a792da3ad"
   },
+  "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
+   "revised": "2026-12-04",
+   "english": "213cc247c1c64dae6ce4a47d6f0fb291353be8008e527f8d14f3f5cca90ee8e0",
+   "chinese": "d0b3536b1cb6e49c90e41d52f1916e1f0d92c94935d0a4a6b31d07a13ac423a0",
+   "english_commit": "d79f6a3395"
+  },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-03",
    "english": "a5af642ebf2b5850ebbb57ce73e5fa32a57a4fb884ee6c1fb406f4c2cc78c752",
@@ -48,6 +54,12 @@
    "english": "b460efbf0cceb3f7e2d23d74c6841aea96be30818130ef98fda7876687bf1f02",
    "chinese": "74bdc0f252ae8cbf6b8bc8998f212276596d9d32dfe1c2b0320bc2534855e459",
    "english_commit": "0f11b3bbb"
+  },
+  "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md": {
+   "revised": "2026-12-04",
+   "english": "62776fed2abfc97b49cb915c7ee8aef2402819e0771bd85d27c13aa72553a44c",
+   "chinese": "bbb21e24af2a8cf8817c58a040ea1e34445060d9a9e91615d89d82e6d03336c1",
+   "english_commit": "75b0863008"
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-12-03",
