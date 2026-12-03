@@ -387,7 +387,7 @@ def build_lean_decl_index(
 _MD_ATX_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 _MD_SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
 _MD_THEMATIC_RE = re.compile(r"^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$")
-_MD_LIST_RE = re.compile(r"^([ \t]*)((?:[-*+]|\d{1,9}[.)]))([ \t]+|$)")
+_MD_LIST_RE = re.compile(r"^([ \t]*)((?:[-*+]|[0-9]{1,9}[.)]))([ \t]+|$)")
 _MD_FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 # CommonMark §4.6 HTML Block Types 1–7
@@ -413,7 +413,7 @@ _INLINE_HTML_TAG_RE = re.compile(
     rf"<!--.*?-->|{_HTML_CLOSE_TAG_RE}|{_HTML_OPEN_TAG_RE}",
     re.S,
 )
-_HTML_ENTITY_RE = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,31}|#\d{1,7}|#[xX][0-9A-Fa-f]{1,6});")
+_HTML_ENTITY_RE = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]{1,31}|#[0-9]{1,7}|#[xX][0-9A-Fa-f]{1,6});")
 _ASCII_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
 _GFM_DELIM_CELL_RE = re.compile(r"^:?-{1,}:?$")
 
@@ -541,6 +541,37 @@ def _split_gfm_row(line: str) -> list[str] | None:
     return cells if cells else None
 
 
+def _split_gfm_raw_cells(line: str) -> list[str] | None:
+    """Split a GFM §4.10 table row on unescaped `|` while preserving `\\|` verbatim inside each
+    cell (ASCII space/tab trimming ONLY) so strict canonical validation checks every cell
+    independently without letting code spans cross cell boundaries."""
+    s = line.strip(" \t")
+    if "|" not in s:
+        return None
+    cells: list[str] = []
+    buf: list[str] = []
+    i, n = 0, len(s)
+    while i < n:
+        ch = s[i]
+        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
+            buf.append(r"\|")
+            i += 2
+            continue
+        if ch == "|":
+            cells.append("".join(buf).strip(" \t"))
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip(" \t"))
+    if s.startswith("|") and cells and cells[0] == "":
+        cells = cells[1:]
+    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
+        cells = cells[:-1]
+    return cells if cells else None
+
+
 def _is_gfm_delimiter_row(line: str, expected_cols: int) -> bool:
     if _leading_columns(line) > 3:
         return False
@@ -592,7 +623,7 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
     found_colon = False
     while idx < len(lines):
         cur = lines[idx]
-        if idx > start and not cur.strip():
+        if idx > start and _is_ascii_blank(cur):
             return None
         i = pos
         while i < len(cur):
@@ -619,14 +650,14 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
     if not found_colon:
         return None
     raw_label = "".join(lbl_parts)
-    if not raw_label.strip():
+    if _is_ascii_blank(raw_label):
         return None
 
     # Optional spaces/tabs, optional single newline before destination.
     rest = lines[idx][pos:].lstrip(" \t")
     dest_line_idx = idx
     if not rest:
-        if idx + 1 >= len(lines) or not lines[idx + 1].strip():
+        if idx + 1 >= len(lines) or _is_ascii_blank(lines[idx + 1]):
             return None
         dest_line_idx = idx + 1
         rest = lines[dest_line_idx].lstrip(" \t")
@@ -673,7 +704,7 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
         cur_idx = t_start_idx
         cur_s = t[1:]
         while cur_idx < len(lines):
-            if cur_idx > t_start_idx and not lines[cur_idx].strip():
+            if cur_idx > t_start_idx and _is_ascii_blank(lines[cur_idx]):
                 return None
             pos_t = 0
             while pos_t < len(cur_s):
@@ -684,7 +715,7 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
                 if open_c == "(" and ch_t == "(":
                     return None
                 if ch_t == close_c:
-                    if cur_s[pos_t + 1 :].strip():
+                    if not _is_ascii_blank(cur_s[pos_t + 1 :]):
                         return None
                     return cur_idx
                 pos_t += 1
@@ -695,14 +726,14 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
 
     # Validate optional single- or multi-line title on same line (or next line).
     next_idx = dest_line_idx + 1
-    if after_dest.strip():
-        if not after_dest[0].isspace():
+    if not _is_ascii_blank(after_dest):
+        if after_dest[0] not in " \t":
             return None
         end_t = scan_title(dest_line_idx, after_dest)
         if end_t is None:
             return None
         next_idx = end_t + 1
-    elif next_idx < len(lines) and lines[next_idx].strip():
+    elif next_idx < len(lines) and not _is_ascii_blank(lines[next_idx]):
         end_t = scan_title(next_idx, lines[next_idx])
         if end_t is not None:
             next_idx = end_t + 1
@@ -733,7 +764,7 @@ def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
             return True
         lm = _MD_LIST_RE.match(line)
         if lm is not None and (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")):
-            if line[lm.end() :].strip():
+            if not _is_ascii_blank(line[lm.end() :]):
                 return True
         if idx + 1 < len(lines):
             hdr = _split_gfm_row(line)
@@ -817,7 +848,7 @@ def _parse_blocks(
             else:
                 blocks.append({"kind": "html_opaque", "text": raw_joined})
                 m_end = end_re.search(lines[k])
-                if m_end is not None and lines[k][m_end.end() :].strip():
+                if m_end is not None and not _is_ascii_blank(lines[k][m_end.end() :]):
                     blocks.append({"kind": "html_raw", "text": lines[k][m_end.end() :]})
             i = k + 1
             continue
@@ -987,7 +1018,7 @@ def _parse_blocks(
             para_lines.append(cur)
             k += 1
         if setext_level is not None:
-            blocks.append({"kind": "heading", "level": setext_level, "text": " ".join(x.strip() for x in para_lines)})
+            blocks.append({"kind": "heading", "level": setext_level, "text": " ".join(x.strip(" \t") for x in para_lines)})
         else:
             blocks.append({"kind": "paragraph", "text": "\n".join(para_lines)})
         i = k
@@ -1540,7 +1571,8 @@ def _check_canonical_inline(chunk: str, doc_name: str) -> None:
             require(False, f"Disallowed Markdown backslash escape {chunk[i : i + 2]!r} in {doc_name}")
         if chunk[i : i + 2] == "](":
             # In canonical subset, inline link destinations MUST be bare paths/URLs with NO `<dest>`,
-            # NO link titles, NO whitespace, NO quotes, and NO backticks inside `](...)`!
+            # NO link titles, NO whitespace (ASCII or Unicode), NO backslashes, NO quotes, NO control
+            # chars, and NO backticks inside `](...)`!
             k = i + 2
             pdepth = 0
             while k < n:
@@ -1551,10 +1583,16 @@ def _check_canonical_inline(chunk: str, doc_name: str) -> None:
                     if pdepth == 0:
                         break
                     pdepth -= 1
-                elif c_dest in " \t\n<>\"'`":
+                elif (
+                    c_dest in _DISALLOWED_UNICODE_WS
+                    or c_dest.isspace()
+                    or c_dest in "<>\"'`\\"
+                    or ord(c_dest) < 0x20
+                    or ord(c_dest) == 0x7F
+                ):
                     require(
                         False,
-                        f"Disallowed link title, angle-bracket destination, or backtick in link target in {doc_name}: {chunk[i : min(n, i + 40)]!r}",
+                        f"Disallowed link title, whitespace, escape, angle-bracket destination, or backtick in link target in {doc_name}: {chunk[i : min(n, i + 40)]!r}",
                     )
                 k += 1
             outside_parts.append(chunk[i : min(n, k + 1)])
@@ -1614,6 +1652,10 @@ def parse_markdown_document(
     When `strict_canonical=True` (default for Paper 11's 5 controlled documents), enforces the
     unambiguous canonical inline-Markdown subset outside fenced and inline code spans."""
     lines = _split_source_lines(md_text)
+    if strict_canonical and lines:
+        first_trimmed = lines[0].rstrip(" \t")
+        if first_trimmed in ("---", "+++"):
+            require(False, f"Disallowed YAML/TOML front matter / leading {first_trimmed!r} in {doc_name}")
     ref_defs: dict[str, str] = {}
     blocks = _parse_blocks(lines, ref_defs, top_level=True, allow_front_matter=not strict_canonical)
 
@@ -1669,15 +1711,26 @@ def parse_markdown_document(
         elif kind == "gfm_table":
             if strict_canonical:
                 for raw_ln in blk.get("raw_lines", []):
-                    _check_canonical_inline(raw_ln, doc_name)
+                    for ch in raw_ln:
+                        if ch in _DISALLOWED_UNICODE_WS:
+                            require(False, f"Disallowed Unicode whitespace {ch!r} in GFM table in {doc_name}")
+                    require(r"\|" not in raw_ln, f"Disallowed Markdown backslash escape '\\\\|' in GFM table in {doc_name}")
+                    raw_cells = _split_gfm_raw_cells(raw_ln)
+                    require(raw_cells is not None, f"Malformed GFM table row in {doc_name}: {raw_ln!r}")
+                    for raw_cell in raw_cells:
+                        _check_canonical_inline(raw_cell, doc_name)
             parsed_rows: list[list[tuple[str, list[tuple[str, str]]]]] = []
             for hcell in blk["header"]:
+                if strict_canonical:
+                    _check_canonical_inline(hcell, doc_name)
                 c_links, c_ids = _extract_inline_links_and_ids(hcell, ref_defs)
                 links.extend(c_links)
                 anchors |= c_ids
             for row in blk["rows"]:
                 parsed_row: list[tuple[str, list[tuple[str, str]]]] = []
                 for cell in row:
+                    if strict_canonical:
+                        _check_canonical_inline(cell, doc_name)
                     c_links, c_ids = _extract_inline_links_and_ids(cell, ref_defs)
                     links.extend(c_links)
                     anchors |= c_ids
@@ -1711,14 +1764,14 @@ def parse_paper_audit_table(
         else parse_markdown_document(paper_text, strict_canonical=strict_canonical, doc_name="paper-zh.md")
     )
     sec8_exists = any(
-        lvl == 2 and re.match(r"^8\.\s+.*Audit Table", htext) is not None
+        lvl == 2 and re.match(r"^8\.[ \t]+.*Audit Table", htext) is not None
         for lvl, htext in doc["headings"]
     )
     require(sec8_exists, "Missing visible paper section 8 Audit Table")
     tables = [
         tbl
         for tbl in doc["section_tables"]
-        if tbl["section_h2"] is not None and re.match(r"^8\.\s+.*Audit Table", tbl["section_h2"]) is not None
+        if tbl["section_h2"] is not None and re.match(r"^8\.[ \t]+.*Audit Table", tbl["section_h2"]) is not None
     ]
     require(bool(tables), "Missing rendered GFM table in section 8 Audit Table")
 
@@ -1728,7 +1781,7 @@ def parse_paper_audit_table(
             if len(parsed_row) != 6:
                 continue
             cid = _rendered_label(parsed_row[0][0])
-            if not re.fullmatch(r"S\d+\.\d+", cid):
+            if not re.fullmatch(r"S[0-9]+\.[0-9]+", cid):
                 continue
             pkg = _rendered_label(parsed_row[1][0])
             require(
@@ -1749,18 +1802,42 @@ def parse_paper_audit_table(
             summary = _rendered_label(parsed_row[5][0])
             require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
             require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
-            line_m = re.search(r"#L(\d+)$", link_href)
-            require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
+            require("#" in link_href, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
+            _rel_part, frag_part = link_href.split("#", 1)
+            line_m = re.fullmatch(r"L([1-9][0-9]*)", frag_part)
+            require(line_m is not None, f"Malformed #L<line> anchor in §8 row {cid}: {link_href}")
             rows[cid] = {
                 "package": pkg,
                 "full_name": full_name,
                 "ax_label": ax_label,
                 "link_text": link_text,
                 "link_href": link_href,
+                "frag": frag_part,
                 "line": int(line_m.group(1)),
                 "summary": summary.strip(),
             }
     return rows
+
+
+def _resolve_repo_relative_path(base_dir: Path, rel: str, repo_root: Path, context: str) -> Path:
+    """Resolve a repository-relative link path while forbidding absolute paths (`/Users/...`),
+    scheme-relative paths (`//...`), home-relative paths (`~`), URI schemes (`file://...`),
+    backslashes, query strings, percent-encoded paths, and escapes outside `repo_root`."""
+    require(bool(rel), f"Empty relative path in {context}")
+    require(not rel.startswith("/"), f"Absolute or root-relative path disallowed in {context}: {rel!r}")
+    require(not rel.startswith("~"), f"Home-relative path disallowed in {context}: {rel!r}")
+    require("\\" not in rel, f"Backslash disallowed in relative path in {context}: {rel!r}")
+    require(":" not in rel, f"URI scheme or colon disallowed in relative path in {context}: {rel!r}")
+    require("?" not in rel, f"Query string disallowed in relative path in {context}: {rel!r}")
+    require("%" not in rel, f"Percent-encoding disallowed in relative path in {context}: {rel!r}")
+    require(not Path(rel).is_absolute(), f"Absolute path disallowed in {context}: {rel!r}")
+    target = (base_dir / rel).resolve()
+    root_resolved = repo_root.resolve()
+    require(
+        target == root_resolved or root_resolved in target.parents,
+        f"Relative link escapes repository root in {context}: {rel!r} -> {target}",
+    )
+    return target
 
 
 def verify_markdown_links(
@@ -1772,6 +1849,7 @@ def verify_markdown_links(
     min_lean_links: int = 0,
     parsed_doc: dict | None = None,
     strict_canonical: bool = True,
+    repo_root: Path | None = None,
 ) -> int:
     """Verify every rendered hyperlink node in `md_path` using the single-parse canonical
     CommonMark+GFM AST."""
@@ -1782,9 +1860,19 @@ def verify_markdown_links(
         if parsed_doc is not None
         else parse_markdown_document(text, strict_canonical=strict_canonical, doc_name=md_path.name)
     )
+    resolved_md = md_path.resolve()
+    if repo_root is not None:
+        eff_repo_root = repo_root.resolve()
+    else:
+        default_root = REPO_ROOT.resolve()
+        eff_repo_root = (
+            default_root
+            if (resolved_md == default_root or default_root in resolved_md.parents)
+            else resolved_md.parent
+        )
 
     md_cache: dict[Path, tuple[set[str], int]] = {
-        md_path.resolve(): (doc["anchors"], doc["total_lines"])
+        resolved_md: (doc["anchors"], doc["total_lines"])
     }
     lean_decl_cache: dict[Path, tuple[int, dict[int, tuple[str, str]]]] = {}
     known_decls: dict[str, set[tuple[Path, int]]] = {}
@@ -1818,7 +1906,7 @@ def verify_markdown_links(
             )
             md_cache[resolved] = (target_doc["anchors"], target_doc["total_lines"])
         anchors, total_lines = md_cache[resolved]
-        line_m = re.fullmatch(r"L(\d+)(?:-L(\d+))?", wanted)
+        line_m = re.fullmatch(r"L([1-9][0-9]*)(?:-L([1-9][0-9]*))?", raw_frag)
         if line_m is not None:
             start_ln = int(line_m.group(1))
             end_ln = int(line_m.group(2)) if line_m.group(2) is not None else start_ln
@@ -1831,8 +1919,8 @@ def verify_markdown_links(
     validated_lean_decl_links = 0
     for label, raw_href in doc["links"]:
         rendered = _rendered_label(label)
-        is_cid_label = bool(re.fullmatch(r"S\d+\.\d+", rendered))
-        is_file_line_label = bool(re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L\d+", rendered))
+        is_cid_label = bool(re.fullmatch(r"S[0-9]+\.[0-9]+", rendered))
+        is_file_line_label = bool(re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L[1-9][0-9]*", rendered))
         is_ident_label = bool(
             not is_cid_label
             and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", rendered)
@@ -1872,7 +1960,7 @@ def verify_markdown_links(
             rel, frag = raw_href.split("#", 1)
         else:
             rel, frag = raw_href, ""
-        target = (md_path.parent / rel).resolve()
+        target = _resolve_repo_relative_path(md_path.parent, rel, eff_repo_root, f"{md_path.name} ({raw_href})")
         require(target.exists(), f"Broken relative link in {md_path.name}: {raw_href}")
         checked += 1
 
@@ -1902,7 +1990,7 @@ def verify_markdown_links(
                 )
             else:
                 require(
-                    re.fullmatch(r"L\d+", frag) is not None,
+                    re.fullmatch(r"L[1-9][0-9]*", frag) is not None,
                     f"Malformed Lean line fragment in {md_path.name}: {raw_href}",
                 )
                 ln = int(frag[1:])
@@ -1924,13 +2012,13 @@ def verify_markdown_links(
                                 f"Citation link {rendered} in {md_path.name} points to wrong file {target} != {expected_target}",
                             )
                         require(
-                            ln == int(entry["line"]),
-                            f"Citation link {rendered} in {md_path.name} points to wrong line L{ln} != L{entry['line']}",
+                            frag == f"L{entry['line']}" and ln == int(entry["line"]),
+                            f"Citation link {rendered} in {md_path.name} points to wrong line {frag} != L{entry['line']}",
                         )
                     validated_lean_decl_links += 1
                 elif is_file_line_label:
                     require(
-                        rendered == f"{target.name}#L{ln}",
+                        rendered == f"{target.name}#{frag}" and frag == f"L{ln}",
                         f"Lean file-line link [{label}]({raw_href}) in {md_path.name} mismatches {target.name}#L{ln}",
                     )
                     validated_lean_decl_links += 1
@@ -2139,7 +2227,10 @@ def main(argv: list[str] | None = None) -> int:
         mod_info = receipts_data[entry["package"]]["modules"][entry["module"]]
         require(row["package"] == entry["package"], f"§8 package mismatch for {cid}")
         require(row["full_name"] == entry["full_name"], f"§8 name mismatch for {cid}")
-        require(row["line"] == int(entry["line"]), f"§8 line mismatch for {cid}: {row['line']} != {entry['line']}")
+        require(
+            row["frag"] == f"L{entry['line']}" and row["line"] == int(entry["line"]),
+            f"§8 line mismatch for {cid}: #{row['frag']} != #L{entry['line']}",
+        )
         expected_ax_tag = axiom_tag_for(entry["axioms"])
         require(row["ax_label"] == expected_ax_tag, f"§8 axiom label mismatch for {cid}: {row['ax_label']} != {expected_ax_tag}")
         require(
@@ -2147,7 +2238,7 @@ def main(argv: list[str] | None = None) -> int:
             f"§8 source label mismatch for {cid}",
         )
         rel_target = row["link_href"].split("#", 1)[0]
-        resolved_target = (HERE / rel_target).resolve()
+        resolved_target = _resolve_repo_relative_path(HERE, rel_target, REPO_ROOT, f"§8 {cid} ({row['link_href']})")
         expected_target = (LEAN_ROOT / mod_info["file"]).resolve()
         require(resolved_target.exists(), f"§8 link target does not exist for {cid}: {resolved_target}")
         require(
@@ -2157,11 +2248,11 @@ def main(argv: list[str] | None = None) -> int:
 
     decl_index = build_lean_decl_index(sources, receipts_data, LEAN_ROOT)
     links_checked = {
-        "paper_zh": verify_markdown_links(PAPER_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=38, parsed_doc=paper_doc),
-        "readme": verify_markdown_links(HERE / "README.md", by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index),
-        "audit_log": verify_markdown_links(AUDIT_LOG_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index),
-        "overview_zh": verify_markdown_links(OVERVIEW_ZH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=20),
-        "overview_en": verify_markdown_links(OVERVIEW_EN, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=20),
+        "paper_zh": verify_markdown_links(PAPER_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=38, parsed_doc=paper_doc, repo_root=REPO_ROOT),
+        "readme": verify_markdown_links(HERE / "README.md", by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, repo_root=REPO_ROOT),
+        "audit_log": verify_markdown_links(AUDIT_LOG_PATH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, repo_root=REPO_ROOT),
+        "overview_zh": verify_markdown_links(OVERVIEW_ZH, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=20, repo_root=REPO_ROOT),
+        "overview_en": verify_markdown_links(OVERVIEW_EN, by_id=by_id, lean_root=LEAN_ROOT, decl_index=decl_index, min_lean_links=20, repo_root=REPO_ROOT),
     }
 
     print(json.dumps({

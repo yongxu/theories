@@ -243,6 +243,44 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Disallowed Markdown backslash escape"):
             vc.parse_paper_audit_table(escaped_pipe_hdr)
 
+        # Unmatched backtick in cell 4 + matching backtick in cell 5 must NOT hide escaped/raw HTML across cells!
+        cross_cell_code = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            r'| `S1.1` | `EA1` | `A.t` | `[]` | `\<a href="f.lean#L1">f.lean#L1</a> | `note |' + "\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed Markdown backslash escape"):
+            vc.parse_paper_audit_table(cross_cell_code)
+
+        cross_cell_html = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            '| `S1.1` | `EA1` | `A.t` | `[]` | `<a href="f.lean#L1">f.lean#L1</a> | `note |\n'
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML"):
+            vc.parse_paper_audit_table(cross_cell_html)
+
+        # Arabic-Indic digits (`#L١٢٣`) and leading-zero (`#L01`) line anchors in §8 must be rejected!
+        arabic_frag_table = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L123](f.lean#L\u0661\u0662\u0663) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Malformed #L<line> anchor"):
+            vc.parse_paper_audit_table(arabic_frag_table)
+
+        leading_zero_table = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L01) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Malformed #L<line> anchor"):
+            vc.parse_paper_audit_table(leading_zero_table)
+
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
@@ -431,6 +469,42 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
             md.write_text("Contact <editor@example.org>\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Disallowed autolink"):
+                vc.verify_markdown_links(md)
+
+            # Absolute local paths, `file://` URIs, Arabic-Indic digits (`#L٢`), leading-zero `#L02`,
+            # column-0 YAML front matter, U+00A0 or `\*` inside external link destinations, and
+            # Setext headings with leading U+00A0 must ALL fail in strict canonical mode!
+            abs_target = lean_file.resolve().as_posix()
+            md.write_text(f"[`real_thm`]({abs_target}#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Absolute or root-relative path disallowed"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text(f"[`real_thm`](file://{abs_target}#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"URI scheme or colon disallowed"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("[`real_thm`](Sample.lean#L\u0662)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Malformed Lean line fragment"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("[`real_thm`](Sample.lean#L02)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Malformed Lean line fragment"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("---\ntitle: Paper 11\n---\n# Real\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed YAML/TOML front matter"):
+                vc.verify_markdown_links(md)
+
+            md.write_text("[ext](https://example.com/\u00a0)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed link title, whitespace, escape"):
+                vc.verify_markdown_links(md)
+
+            md.write_text(r"[ext](https://example.com/\*)" + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed link title, whitespace, escape"):
+                vc.verify_markdown_links(md)
+
+            md.write_text("\u00a0Heading\n=====\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed Unicode whitespace"):
                 vc.verify_markdown_links(md)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
