@@ -135,47 +135,40 @@ def run_a4_custom_detector(seed: int, detector: str, interval: int, probe_cost: 
     }
 
 
-def verify_production_mixture_null_mc(n_trials: int = 2000, horizon: int = 60, p_null: float = 0.15) -> dict:
-    """Exercise the exact production proper-prior change-point Ville mixture recursion under `H0`."""
-    rng = random.Random(20261203)
+def verify_production_mixture_null_mc(n_trials: int = 2000, p_null: float = 0.15) -> dict:
+    """Exercise the LITERAL production `sim_engine.run_a4_episode` stopped policy under boundary null
+    `p_probe_h0 = p0_null = 0.15` across `n_trials` disjoint even seeds (`has_shift = False`)."""
+    cfg = eng.A4Config(
+        arm="ProductionNullMC",
+        horizon=60,
+        p_probe_h0=p_null,
+        p0_null=p_null,
+        e_threshold=20.0,
+        probe_interval=1,
+        probe_cost=0.12,
+        enable_probing=True,
+        reckless_mode=False,
+    )
+    # Disjoint even seeds (900002, 900004, ..., 904000) ensure has_shift = False on every episode
+    seeds = [900000 + 2 * (i + 1) for i in range(n_trials)]
     crossings = 0
-    wealth_sum = 0.0
     max_observed = 0.0
-    for _ in range(n_trials):
-        branches: list[list[float]] = []
-        rem_weight = 1.0
-        crossed = False
-        mix_e = 1.0
-        for s in range(horizon):
-            x = 1 if rng.random() < p_null else 0
-            w_new = eng.changepoint_ville_weight(s)
-            rem_weight = max(0.0, rem_weight - w_new)
-            branches.append([w_new, 1.0, 0.0, 0.0])
-            mix_e = rem_weight
-            for br in branches:
-                w_b, e_b, nb, kb = br
-                q_hat = max(p_null, min(1.0 - 1e-6, (kb + 0.5) / (nb + 1.0)))
-                factor = (q_hat / p_null) if x == 1 else ((1.0 - q_hat) / (1.0 - p_null))
-                e_b *= factor
-                br[1] = e_b
-                br[2] = nb + 1.0
-                br[3] = kb + x
-                mix_e += w_b * e_b
-            if mix_e >= 20.0:
-                crossed = True
-            if mix_e > max_observed:
-                max_observed = mix_e
-        if crossed:
+    for s in seeds:
+        row = eng.run_a4_episode(cfg, s)
+        if row["false_alarm"]:
             crossings += 1
-        wealth_sum += mix_e
+        if row["max_e"] > max_observed:
+            max_observed = row["max_e"]
     return {
         "n_trials": n_trials,
-        "horizon": horizon,
+        "seed_range_even_disjoint": [seeds[0], seeds[-1]],
+        "horizon": cfg.horizon,
         "p_null": p_null,
-        "mean_final_wealth": round(wealth_sum / n_trials, 6),
+        "production_stopped_crossings": crossings,
         "empirical_crossing_rate_ge_20": round(crossings / n_trials, 6),
         "ville_upper_bound": 0.05,
-        "max_observed_wealth": round(max_observed, 6),
+        "max_observed_stopped_e": round(max_observed, 6),
+        "exact_theoretical_unstopped_expectation_at_p_eq_p0": 1.0,
     }
 
 
@@ -255,20 +248,21 @@ def main() -> int:
     md = [
         "# Post-Hoc Diagnostic & Attribution Ablations (`EA1`, Non-Pre-Registered)",
         "",
-        "> **Scope Note:** All figures below are **post-hoc diagnostic controls** run on the exact `v2.0.0` held-out seed blocks (`81201..84280`) to disentangle bundled parameters and clarify causal attribution raised during Round-1 independent peer review. Zero frozen files (`FREEZE-SPEC.json`, `PROTOCOL.md`, `sim_engine.py`, `run_lab.py`, `test_affective_attractors_lab.py`, `results.json`, `results_v1_1_historical.json`) were modified.",
+        "> **Scope Note:** Sections 1–4 below are **post-hoc diagnostic controls** run on the exact `v2.0.0` held-out seed blocks (`81201..84280`) to disentangle bundled parameters and clarify causal attribution raised during independent peer review; Section 5 runs the literal production `sim_engine.run_a4_episode` stopped policy on a separate disjoint `2,000`-episode null seed block (`900002..904000`, even seeds). Zero frozen files (`FREEZE-SPEC.json`, `PROTOCOL.md`, `sim_engine.py`, `run_lab.py`, `test_affective_attractors_lab.py`, `results.json`, `results_v1_1_historical.json`) were modified.",
         "",
         "## 1. A1 Exact `ScalarUtility` Drift & Chronology Note",
         f"- Matched scalar tick earns `+0.85` (`1.25 - 0.15 - 0.25`); mismatched tick costs `-0.95` (`1.25 - 0.15 - 2.05`).",
         f"- With `switch_lag = 1` on mean block length `5.5`, theoretical long-run match probability is `1/2 - (1/3)/5.5 = {out['A1_scalar_exact_drift']['theoretical_lagged_match_prob']}` (`drift = {out['A1_scalar_exact_drift']['theoretical_drift_per_step']}/tick`).",
-        f"- Empirical `v2.0.0` mean match rate = `{out['A1_scalar_exact_drift']['v2_empirical_mean_match_rate']}` (`drift = {out['A1_scalar_exact_drift']['v2_empirical_drift_per_step']}/tick`, mean final reserve = `{out['A1_scalar_exact_drift']['v2_empirical_mean_final_reserve']}`), quantitatively explaining why `31/80 = 0.3875` survived `T = 120` from `res_init = 18.0` while still losing decisively to `AffectiveRouter4Mode = 80/80` (`p = 3.55e-15`).",
+        f"- Empirical `v2.0.0` mean match rate = `{out['A1_scalar_exact_drift']['v2_empirical_mean_match_rate']}` (scheduled pre-reset debit drift = `{out['A1_scalar_exact_drift']['v2_empirical_drift_per_step']}/tick`, mean final reserve = `{out['A1_scalar_exact_drift']['v2_empirical_mean_final_reserve']}`), qualitatively consistent with the `31/80 = 0.3875` random-walk survival tail at `T = 120` from `res_init = 18.0` (the exact survival count also depends on debit ordering and first-breach resetting) while still losing decisively to `AffectiveRouter4Mode = 80/80` (`p = 3.55e-15`).",
         "- *Historical chronology note:* `v1.0.0` (`90758b9ec5`) aborted at the `tools/daoli.py` JSON adapter before producing any held-out output; `v1.1.0` (`ab868f42b2` → `cac51d120d`) ran on `81101..84180`; `v2.0.0` (`2524346f68` → `a72c427df8`) ran on `81201..84280`. Note `9/10` consists of `8/9` matched behavioral/wall criteria plus `1/1` software firewall contract (`H-A4-3`, auditing `14` collapse-bearing streams across `A1, A2, A3b, A4`, omitting the `3` non-collapse `A3a` hysteresis arms).",
         "",
-        "## 2. A2 Sensor Sensitivity vs. Specificity Decomposition (`N = 80`)",
+        "## 2. A2 Sensor Sensitivity vs. Specificity Decomposition & Scope Boundary (`N = 80`)",
         f"- Nominal (`sens=0.92, spec=0.92`): `{a2_nominal}/80` collapses",
         f"- Lowering **sensitivity only** (`sens=0.50, spec=0.92`): `{a2_sens_only}/80` collapses",
         f"- Lowering **specificity only** (`sens=0.92, spec=0.50`): `{a2_spec_only}/80` collapses",
         f"- Combined `WALL_A2_NoisyCueBlinded` (`sens=0.50, spec=0.50`): `{a2_both}/80` collapses",
-        "- *Caveat:* `v1.1.0 → v2.0.0` also adjusted `slip_prob` (`0.18 → 0.14`), and `6/80` noisy-cue runs still collapsed in `v1.1.0` at `repair_cost = 0.40 < 0.45`; `ProxyAddictionLoop` sets `intact = False` unconditionally at `t = 0` and breaches deterministically at step `9`.",
+        "- *Scope boundary vs. Lean `E3.3`:* Frozen `sim_engine.py` continues generating cues after every rejection (`cues_rejected` is a telemetry counter that does not alter future plant cue generation). Hence frozen `H-A2-1` tests the reserve consequence of **repair vs. leaving mismatches unrepaired** (`liveGuilt` vs. non-repair), whereas the stronger distinction between **active port closure (`portOpen := false`) and passive neglect** is proved formally in revised Stratum-1 Lean `E3.3` and not separately discriminated by frozen `v2.0.0`.",
+        "- *Additional caveats:* `v1.1.0 → v2.0.0` also adjusted `slip_prob` (`0.18 → 0.14`), and `6/80` noisy-cue runs still collapsed in `v1.1.0` at `repair_cost = 0.40 < 0.45`; `ProxyAddictionLoop` sets `intact = False` unconditionally at `t = 0` and breaches deterministically at step `9`.",
         "",
         "## 3. A3b Parameter Decoupling & Endpoint Clarification (`N = 80`)",
         f"- Damping only (`μ = 0.45`, no cap/deadband): `{a3_damp_only}/80` survivors",
@@ -291,8 +285,8 @@ def main() -> int:
         "- **Observation Boundary:** The `TV = 0` blindness claim applies strictly to the external passive observation channel (`p = 0.30` in both `H0` and `H1`) when the passive policy neither reads its own reserve increment nor adopts an always-switch conservative baseline (note an always-switch policy earns `1.10 - 0.75 = +0.35/tick` under both regimes without detecting `H1`).",
         "- **FPR Convention:** Frozen `run_lab.py` computes `Playful_FPR = (h0_fa + early_h1) / 80`; conventional Youden's $J$ uses H0-conditional `h0_fa / 40` with early-H1 alarms reported separately. Since both counts equal `0/40` on `v2.0.0`, both conventions yield `FPR = 0.000` and `Youden's J = 1.000`.",
         "",
-        "## 5. Production Proper-Prior Change-Point Ville Mixture Null Verification (Monte Carlo)",
-        f"- Exact production recursion (`π(s) = 1/((s+1)(s+2))`, `p = p0 = 0.15`, `{ville_mc['n_trials']}` independent `60`-step null runs): `mean_final_wealth = {ville_mc['mean_final_wealth']}` (`≤ 1.0`), `empirical_crossing_rate_ge_20 = {ville_mc['empirical_crossing_rate_ge_20']}` (`≤ 0.05` Ville bound).",
+        "## 5. Production Stopped Policy Null Crossing Check (`sim_engine.run_a4_episode`, Monte Carlo)",
+        f"- Direct calls to frozen `sim_engine.run_a4_episode` (stops probing at first alarm `mix_e ≥ 20.0`, boundary null `p = p0 = 0.15`, `{ville_mc['n_trials']}` independent `60`-step episodes on disjoint even seeds `{ville_mc['seed_range_even_disjoint'][0]}..{ville_mc['seed_range_even_disjoint'][1]}`): **`{ville_mc['production_stopped_crossings']}/{ville_mc['n_trials']} = {ville_mc['empirical_crossing_rate_ge_20']}`** false-alarm crossings (`≤ 0.05` Ville bound; exact arithmetic expectation of the unstopped martingale at `p = p0` is `1.0`).",
         "",
     ])
     (HERE / "POSTHOC-DIAGNOSTICS.md").write_text("\n".join(md), encoding="utf-8")

@@ -42,6 +42,32 @@ class TestVerifyCitations(unittest.TestCase):
         cits = json.loads((HERE / "citations.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cits["anchors"]), 29)
 
+    def test_5_rejects_nonexistent_file_even_when_citation_and_paper_agree(self) -> None:
+        orig_cits_path = vc.CITATIONS_PATH
+        orig_paper_path = vc.PAPER_PATH
+        try:
+            with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+                td_p = Path(td)
+                fake_cits = json.loads(orig_cits_path.read_text(encoding="utf-8"))
+                fake_cits["anchors"][0]["file"] = "affective-attractors/GhostNonexistent.lean"
+                cits_tmp = td_p / "citations.json"
+                cits_tmp.write_text(json.dumps(fake_cits), encoding="utf-8")
+
+                paper_txt = orig_paper_path.read_text(encoding="utf-8").replace(
+                    "AffectiveAttractorsCore.lean#L123",
+                    "GhostNonexistent.lean#L123",
+                )
+                paper_tmp = td_p / "paper-zh.md"
+                paper_tmp.write_text(paper_txt, encoding="utf-8")
+
+                vc.CITATIONS_PATH = cits_tmp
+                vc.PAPER_PATH = paper_tmp
+                with self.assertRaisesRegex(RuntimeError, r"Citation file mismatch"):
+                    vc.main(["--strict-lines"])
+        finally:
+            vc.CITATIONS_PATH = orig_cits_path
+            vc.PAPER_PATH = orig_paper_path
+
 
 if __name__ == "__main__":
     unittest.main()

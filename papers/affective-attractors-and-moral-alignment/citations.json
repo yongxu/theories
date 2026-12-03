@@ -3,7 +3,7 @@
   "paper": "affective-attractors-and-moral-alignment",
   "row": "EA1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
-  "receipt_sha256": "2cf7919879288b4287856083227a6c7eb17c490fb26f562fa963517889f6f9f0",
+  "receipt_sha256": "3fc05b718c9113ac4f84f7e20da0a993e297b2cbbdb80481d188b9b01fdf0f6b",
   "total_authored_theorems_in_package": 37,
   "anchors": [
     {

@@ -60,11 +60,16 @@
   ],
   "A4_production_ville_mixture_H0_mc": {
     "n_trials": 2000,
+    "seed_range_even_disjoint": [
+      900002,
+      904000
+    ],
     "horizon": 60,
     "p_null": 0.15,
-    "mean_final_wealth": 0.385761,
-    "empirical_crossing_rate_ge_20": 0.018,
+    "production_stopped_crossings": 39,
+    "empirical_crossing_rate_ge_20": 0.0195,
     "ville_upper_bound": 0.05,
-    "max_observed_wealth": 1719.218107
+    "max_observed_stopped_e": 70.353048,
+    "exact_theoretical_unstopped_expectation_at_p_eq_p0": 1.0
   }
 }

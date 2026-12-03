@@ -140,8 +140,11 @@ class TestAffectiveAttractorsTampers(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Unclosed block comment"):
                 checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
 
-    def test_10_compiler_helper_not_granted_solely_by_missing_decl_range(self) -> None:
+    def test_10_compiler_helper_requires_both_no_decl_range_and_known_pattern(self) -> None:
         self.assertFalse(checker.is_compiler_helper("AffectiveAttractors.sneakyDecl", "theorem", False, False))
+        # Source-authored theorem (has_decl_range=True) must NEVER be granted helper allowance even under inductive prefix + suffix
+        self.assertFalse(checker.is_compiler_helper("AffectiveAttractors.AffectRouter.mk.injEq", "theorem", True, True))
+        self.assertFalse(checker.is_compiler_helper("AffectiveAttractors.foo._proof_1", "theorem", True, False))
         self.assertTrue(checker.is_compiler_helper("AffectiveAttractors.AffectRouter.mk.injEq", "theorem", False, True))
 
 

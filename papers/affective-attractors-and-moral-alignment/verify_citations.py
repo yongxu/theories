@@ -243,6 +243,10 @@ def main(argv: list[str] | None = None) -> int:
         by_id[cid] = entry
 
         mod_info = receipt["modules"][mod_key]
+        require(
+            entry["file"] == mod_info["file"],
+            f"Citation file mismatch for {cid}: entry has {entry['file']!r}, receipt {mod_key} has {mod_info['file']!r}",
+        )
         require(full_name in mod_info["authored_theorems"], f"{full_name} missing from receipt {mod_key}")
         receipt_axs = mod_info["authored_theorems"][full_name]
         require(entry["axioms"] == receipt_axs, f"Axiom mismatch for {cid} ({full_name})")
@@ -271,13 +275,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     for cid, entry in by_id.items():
         row = table_rows[cid]
+        mod_info = receipt["modules"][entry["module"]]
         require(row["full_name"] == entry["full_name"], f"§8 name mismatch for {cid}")
         require(row["line"] == int(entry["line"]), f"§8 line mismatch for {cid}: {row['line']} != {entry['line']}")
         expected_ax_tag = "[]" if entry["axioms"] == [] else "Std 3"
         require(row["ax_label"] == expected_ax_tag, f"§8 axiom label mismatch for {cid}: {row['ax_label']} != {expected_ax_tag}")
         rel_target = row["link_href"].split("#", 1)[0]
         resolved_target = (HERE / rel_target).resolve()
-        expected_target = (LEAN_DIR / Path(entry["file"]).name).resolve()
+        expected_target = (LEAN_DIR / Path(mod_info["file"]).name).resolve()
+        require(resolved_target.exists(), f"§8 link target does not exist for {cid}: {resolved_target}")
         require(
             resolved_target == expected_target,
             f"§8 target file mismatch for {cid}: {resolved_target} != {expected_target}",

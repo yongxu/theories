@@ -9,10 +9,11 @@ Audits:
    `implemented_by`, `extern`, `native_decide`, `skipKernelTC`, `opaque`, `partial`).
 3. Unmodified `.olean` compilation under `leanprover/lean4:v4.30.0-rc2` (0 errors, 0 warnings).
 4. Full Lean kernel `Environment` audit via `Lean.collectAxioms`, `env.getModuleIdxFor?`,
-   **transitive** `env.header.moduleData` BFS check (forbidding `Mathlib`/`QuantumOperatorLayer`/
+   **transitive** `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
    `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
-   `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict inductive-parent / internal-splitter
-   compiler-helper classification (never granting helper allowance solely from missing decl range).
+   `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
+   internal-splitter compiler-helper classification (never granting helper allowance to any
+   source-ranged declaration or solely from missing decl range).
 5. Frozen-path integrity check against `main` (handling git rename lines cleanly).
 6. Execution of `test_affective_attractors_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
@@ -230,12 +231,15 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
 
 
 def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_induct: bool) -> bool:
-    """Strict compiler-helper classification: NEVER grants allowance solely from missing decl range."""
+    """Strict compiler-helper classification: NEVER grants allowance to any source-authored
+    declaration (`has_decl_range=True`) and NEVER grants allowance solely from missing decl range."""
     if kind in ("ctor", "recursor"):
         return True
+    if has_decl_range:
+        return False
     if parent_is_induct and any(name.endswith(sfx) for sfx in COMPILER_SUFFIXES):
         return True
-    if (not has_decl_range) and any(mark in name for mark in INTERNAL_SPLITTER_MARKERS):
+    if any(mark in name for mark in INTERNAL_SPLITTER_MARKERS):
         return True
     return False
 
