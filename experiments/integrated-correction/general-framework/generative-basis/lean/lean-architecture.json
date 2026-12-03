@@ -208,7 +208,10 @@
         "SeeingTheWay",
         "HumanAICoLearning",
         "OpenFrontier",
-        "SymbolicFlow"
+        "SymbolicFlow",
+        "AffectiveAttractors",
+        "ImmanentChain",
+        "DaoliL2"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",

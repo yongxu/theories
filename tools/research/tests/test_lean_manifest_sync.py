@@ -45,27 +45,10 @@ FROZEN_LEGACY_RECEIPT_DIRS = frozenset({
     "universal-ethics",
 })
 
-# Exact 7 recently landed packages actively being registered into lean-architecture.json &
-# periphery-manifest.json by the concurrent `p7-periphery-sync` session.
-# Once p7-periphery-sync lands on main, clear this set to empty; NEVER add new packages here.
-PENDING_P7_LEDGER_SYNC_LIBS = frozenset({
-    "HumanAICoLearning",
-    "SymbolicFlow",
-    "SeeingTheWay",
-    "OpenFrontier",
-    "AffectiveAttractors",
-    "ImmanentChain",
-    "DaoliL2",
-})
-PENDING_P7_LEDGER_SYNC_DIRS = frozenset({
-    "human-ai-colearning",
-    "symbolic-flow",
-    "seeing-the-way",
-    "open-frontier",
-    "affective-attractors",
-    "immanent-chain",
-    "daoli-l2",
-})
+# Cleared to empty in HC-TRAIN-6A once P7 (8983883962) and SH1 Window A (0bca5966e3)
+# landed together on main. Zero exemptions remain; NEVER add new packages here.
+PENDING_P7_LEDGER_SYNC_LIBS: frozenset[str] = frozenset()
+PENDING_P7_LEDGER_SYNC_DIRS: frozenset[str] = frozenset()
 
 
 def _parse_lake_libs(text: str) -> list[tuple[str, str]]:
