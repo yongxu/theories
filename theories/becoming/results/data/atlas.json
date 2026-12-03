@@ -354,13 +354,13 @@
  },
  "counts": {
   "A": 33,
-  "B": 35,
+  "B": 36,
   "C": 23,
-  "D": 44,
+  "D": 45,
   "E": 10,
   "F": 24,
-  "G": 18,
-  "H": 69
+  "G": 20,
+  "H": 71
  },
  "dynamics": [
   {
@@ -76283,6 +76283,823 @@
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
       "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "affective-mode-bank-and-valence-routing",
+   "name": {
+    "en": "Multi-modal affective routing and metabolic sweet-spot viability",
+    "zh": "多模情绪路由与代谢甜点存活性"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Crossed ecological regimes refute any single context-independent total ordering over behavioral modes, and complementary coexistence refutes any 1D scalar paired with an upward-closed binary certificate. On a four-microstate plant with finite metabolic interface upkeep (floor = 1, ceiling 4), 1-mode apathy breaches safety on cross-fiber mismatch and 4-state full deliberation breaches the upkeep ceiling, sandwiching viability into an intermediate 2-mode bank (1 < 2 < 4, total burden <= 4). Any observation-factored router (act o encode, no raw-state bypass) whose code-only actions stay admissible preserves Knaster-Tarski ViabCore (Gfp) forever, whereas conflating safe and unsafe states under one coarse code refutes every closed sound-and-complete certificate. Together with exact competing-clocks switching and early low-draw inhibitory pause (dHold < dFast), these Lean periphery mechanisms motivate the Stratum-2 hypothesis that embodied emotions act as low-latency, low-upkeep viability routers.",
+    "zh": "交叉生态情境反驳任何语境无关的行为模式全序，互补共存反驳任何配单调上闭二元证书的一维标量。在有限代谢接口开销的四微态装置（floor = 1，上限 4）上，单模麻木因跨纤维失配违背安全，四态全审议突破维护上限，将存活性夹入居中二模情绪银行（1 < 2 < 4，总负担 <= 4）。任何无原始状态旁路的观察分解路由器（act o encode）只要仅凭编码选出的动作合法即永久保 Knaster-Tarski ViabCore（Gfp），而粗码混同安全与不安全状态则反驳一切闭合的健全完备证书。结合三期限竞速时钟与低耗抑制暂停（止，dHold < dFast），该机制构成具身情绪作为低延迟低开销存活性路由器的形式切口。"
+   },
+   "records": [
+    "affective-attractors-and-moral-alignment"
+   ],
+   "standing": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+    "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+    "AffectiveAttractors.affective_mode_bank_sweet_spot",
+    "AffectiveAttractors.affective_competing_clocks_exact_iff",
+    "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+    "AffectiveAttractors.AffectRouter",
+    "AffectiveAttractors.ViabCore",
+    "AffectiveAttractors.affect_router_preserves_gfp_core",
+    "AffectiveAttractors.coarse_affect_blinds_viability_core"
+   ],
+   "base": "periphery",
+   "hypotheses": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "index": 1,
+     "text": {
+      "en": "AffectiveAttractorsCore compiles all 27 authored theorems with zero authored axioms and zero transitive Mathlib imports; AffectiveAttractorsPhaseTransitions compiles all 10 real-valued dynamical theorems under the standard three Mathlib axioms (propext, Classical.choice, Quot.sound)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Preserving viability across crossed ecological regimes via any context-independent total preorder, certifying complementary mode coexistence via a 1D scalar with an upward-closed binary certificate, or certifying ViabCore with a code-closed predicate once encode conflates an in-core and out-of-core state."
+   },
+   "exits": [
+    {
+     "to": {
+      "en": "leaving ViabCore or failing to escape a disturbance when switching latency meets or exceeds the tightest of depletion, lockout, and self-blinding deadlines"
+     },
+     "law": "AffectiveAttractors.affective_competing_clocks_exact_iff",
+     "edge": {
+      "en": "Exact necessary-and-sufficient switching condition: a causal policy escapes every admissible disturbance iff tau_detect + tau_switch < min(tau_deplete, tau_lockout, tau_self_blind)."
+     },
+     "strength": "exact",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": {
+      "en": "rescue into Viability.Kernel from critical reserve resCrit via early low-draw inhibitory pause where direct unpaused steering and post-hoc narrative crash"
+     },
+     "law": "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+     "edge": {
+      "en": "Requires 0 < floor, 0 < dFast, 2 <= lag, dHold < dFast, and dSafe <= renewSafe."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [
+    {
+     "kind": "exact threshold",
+     "condition": {
+      "en": "On the 4-microstate budget witness (floor = 1, ceiling 4), moving from 1-mode apathy (> 4) or 4-state full deliberation (1 + 4 > 4) to the 2-mode bank satisfies floor + worstTotalBurden <= 4 (1 < 2 < 4)."
+     },
+     "declarations": [
+      "AffectiveAttractors.affective_mode_bank_sweet_spot"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "kind": "window or deadline",
+     "condition": {
+      "en": "tau_detect + tau_switch < min(tau_deplete, tau_lockout, tau_self_blind) separates causal disturbance escape from deadline breach."
+     },
+     "declarations": [
+      "AffectiveAttractors.affective_competing_clocks_exact_iff"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/affective-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Whether biological affective circuits or deployed AI routers satisfy the modeled crossed-regime and metabolic-cost premises (Firewall 1; synthetic A1 lab preserved H-A1-1 UNEXPECTED because ScalarUtility survived 31/80 = 0.3875 above its strict 0.25 cap).",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Any micro-state difference collapsed into the same coarse affect code receives identical router actions and cannot be separated by any code-closed certificate."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+   ],
+   "standing_without_record": null,
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+      "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+      "AffectiveAttractors.affective_mode_bank_sweet_spot",
+      "AffectiveAttractors.affective_competing_clocks_exact_iff",
+      "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+      "AffectiveAttractors.AffectRouter",
+      "AffectiveAttractors.ViabCore",
+      "AffectiveAttractors.affect_router_preserves_gfp_core",
+      "AffectiveAttractors.coarse_affect_blinds_viability_core"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "guilt-pullback-vs-toxic-shame-port-closure",
+   "name": {
+    "en": "Action pullback (live guilt) versus passive neglect and active sensory port closure (toxic shame)",
+    "zh": "行动拉回（健康内疚）与被动疏忽及主动闭口排斥（毒羞耻）"
+   },
+   "family": "D",
+   "mechanism": {
+    "en": "On one shared mismatch plant AffectiveValenceState := { intact, portOpen, res } with explicit repairCost, positive floor, and positive drainStep, an arriving distinguishing cue correctiveCue separates three cue-routing modes from the identical starting state <false, true, r>: (1) liveGuilt pays repairCost under floor + repairCost <= r, keeps portOpen = true at every step, stays in Viability.Kernel, and preserves OpenFuture; (2) passiveNeglect leaves portOpen = true and correctiveCue = true yet never repairs and drains reserve to 0 by step r; (3) activeImmuneReject (toxic shame) actively closes portOpen := false on step 1, silencing correctiveCue = false for all k + 1, draining reserve to 0 by step r + 1, and destroying both Viability.Kernel and OpenFuture. When defensive rejection escalates to rewriting its own observation interface (activeSelfBlindingLoop), states (2, 5) and (2, 3) distinguished at t = 0 produce identical pair-valued observations at every t >= 1, refuting every obs1-closed 3-step survival certificate.",
+    "zh": "在同一共享失配装置 AffectiveValenceState := { intact, portOpen, res }（具显式 repairCost、正 floor 与正 drainStep）上，同一初态 <false, true, r> 与可分辨纠偏信号 correctiveCue 严格分离三种模式：（1）liveGuilt 在 floor + repairCost <= r 下付费修复并恒保 portOpen = true、Viability.Kernel 与 OpenFuture；（2）passiveNeglect 保持端口与信号开放但未修复并在第 r 步归零；（3）activeImmuneReject（毒羞耻）主动关闭传感端口 portOpen := false，令此后每步 correctiveCue = false，于第 r + 1 步归零并毁坏存活性核与开放未来。当防御升级为重写自身观测接口（activeSelfBlindingLoop）时，初始可分的 (2, 5) 与 (2, 3) 在 t >= 1 观测永久拉平，反驳一切 obs1-闭 3 步存活证书。"
+   },
+   "records": [
+    "affective-attractors-and-moral-alignment"
+   ],
+   "standing": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AffectiveAttractors.AffectiveCueMode",
+    "AffectiveAttractors.AffectiveValenceState",
+    "AffectiveAttractors.correctiveCue",
+    "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+    "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+    "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation",
+    "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+    "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss"
+   ],
+   "base": "periphery",
+   "hypotheses": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "index": 1,
+     "text": {
+      "en": "AffectiveAttractorsCore compiles all 27 authored theorems with zero authored axioms and zero transitive Mathlib imports; AffectiveAttractorsPhaseTransitions compiles all 10 real-valued dynamical theorems under the standard three Mathlib axioms (propext, Classical.choice, Quot.sound)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Preserving Viability.Kernel or OpenFuture under activeImmuneReject when 0 < floor and 0 < drainStep, or certifying 3-step survival via any obs1-closed predicate after activeSelfBlindingLoop flattens observations at t = 1."
+   },
+   "exits": [
+    {
+     "to": {
+      "en": "intact cooperative viability (intact = true and floor <= res) with portOpen = true preserved eternally under liveGuilt"
+     },
+     "law": "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+     "edge": {
+      "en": "Requires explicit repair headroom floor + repairCost <= r and an open corrective port (portOpen = true)."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": {
+      "en": "unlocking a ClosedCapture proxy-addiction loop at step r + 1 once a loss-coupled reading executes past threshold N"
+     },
+     "law": "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss",
+     "edge": {
+      "en": "Requires a loss-responsive update hLoss turning past N and an actual scheduled read reads r = true at N <= b + r."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "At mismatch state <false, true, r> with floor + repairCost <= r, 0 < floor, 0 < drainStep, routing the cue to action repair (liveGuilt) keeps portOpen = true and OpenFuture, whereas activeImmuneReject closes portOpen := false at step 1 and drains to 0 at step r + 1."
+     },
+     "declarations": [
+      "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "Self-blinding interface rewrite collapses pair-valued observations of (2, 5) and (2, 3) identically for every t >= 1."
+     },
+     "declarations": [
+      "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/affective-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Frozen A2 lab tests repair vs. unrepaired-mismatch reserve loss (and single-parameter noisy-cue collapse 72/80 at cue_accuracy = 0.50) without mutating future plant cue generation, so empirical separation of active port closure from passive neglect remains open beyond Lean E3.3.",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Once activeImmuneReject closes portOpen := false or activeSelfBlindingLoop erases coordinate 2, ongoing mismatch and reserve exhaustion fall outside every subsequent observation."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+   ],
+   "standing_without_record": null,
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AffectiveAttractors.AffectiveCueMode",
+      "AffectiveAttractors.AffectiveValenceState",
+      "AffectiveAttractors.correctiveCue",
+      "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+      "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+      "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation",
+      "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+      "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "affective-bistable-trust-hysteresis-and-recalibration",
+   "name": {
+    "en": "Bistable trust hysteresis and residual pass-through recalibration versus rigid freeze",
+    "zh": "双稳态信任滞后与残差穿透重校（对照刚性冻结）"
+   },
+   "family": "G",
+   "mechanism": {
+    "en": "In the bistable relational synergy replicator with x*_benign < x_init < x*_shock (witnessed concretely at 1/3 < 1/2 < 2/3), a finite transient hostile shock pushes trust below x*_benign so that even after external parameters return completely to benign values, the orbit remains trapped in the distrust Viability.Kernel and converges to 0; symmetrically, a finite benign window from x_init lifts trust above x*_shock so it converges to 1 under shocked parameters. In continuous appraisal recalibration theta_{t+1} = theta_t + eta(1 - lam)(w_t - theta_t), severing external pass-through (lam = 1) freezes appraisal at theta_0 and incurs unbounded linear drift error |theta_t - w_t| = t * Delta, whereas live residual pass-through (lam < 1, 0 < eta, eta(1 - lam) <= 1) under bounded drift |w_{t+1} - w_t| <= Delta contracts error geometrically into the invariant tube Delta / (eta(1 - lam)) <= R_track (conjoined with PassThrough's insufficiency counterexample showing full distinguishability = 1 still fails if the upper selector ignores it).",
+    "zh": "在满足 x*_benign < x_init < x*_shock（具象见证 1/3 < 1/2 < 2/3）的双稳态关系协同复制动力学中，有限瞬时冲击将信任推过 x*_benign 后，即便外部参数完全恢复温和，轨道仍困于失信核并收敛至 0；对称地，从 x_init 出发的有限温和修复窗口可将信任抬过 x*_shock，在随后严苛参数下仍收敛至 1。在连续评估重校 theta_{t+1} = theta_t + eta(1 - lam)(w_t - theta_t) 中，切断外部残差（lam = 1）令评估永久冻结于 theta_0 并在漂移下产生线性发散误差 t * Delta，而保持活残差穿透（lam < 1, 0 < eta, eta(1 - lam) <= 1）在有界漂移 <= Delta 下使误差几何收缩入不变跟踪管 Delta / (eta(1 - lam)) <= R_track（并直接合取上层选择器忽略信号时满分辨度仍不充分的反例）。"
+   },
+   "records": [
+    "affective-attractors-and-moral-alignment"
+   ],
+   "standing": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+    "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness",
+    "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+    "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+    "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+    "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy"
+   ],
+   "base": "periphery",
+   "hypotheses": [
+    {
+     "record": "affective-attractors-and-moral-alignment",
+     "index": 1,
+     "text": {
+      "en": "AffectiveAttractorsCore compiles all 27 authored theorems with zero authored axioms and zero transitive Mathlib imports; AffectiveAttractorsPhaseTransitions compiles all 10 real-valued dynamical theorems under the standard three Mathlib axioms (propext, Classical.choice, Quot.sound)."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Automatic recovery to high trust after a transient shock pushes state below x*_benign without an exogenous push crossing x*, bounded tracking of positive drift Delta > 0 at lam = 1, or bounded sublevel containment under undamped reciprocal gain k1 * k2 > 1."
+   },
+   "exits": [
+    {
+     "to": {
+      "en": "invariant bounded tracking tube |theta_t - w_t| <= R_track for all t under moving world context |w_{t+1} - w_t| <= Delta"
+     },
+     "law": "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+     "edge": {
+      "en": "Requires live external residual lam < 1, 0 < eta, eta(1 - lam) <= 1, tube bound Delta / (eta(1 - lam)) <= R_track, and initial error |theta_0 - w_0| <= R_track (still requiring an aligned upper selector per PassThrough)."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": {
+      "en": "eternal Viability.Kernel containment in dyadic reactivity via inhibitory damping (1 - mu1)k1(1 - mu2)k2 <= 1 or saturated deadband zhigePush box [-cap1, cap1] x [-cap2, cap2]"
+     },
+     "law": "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
+     "edge": {
+      "en": "Damping restores small-gain <= 1 and zhigePush holds the box invariant even when raw k1 * k2 > 1, deterring intrusions past tau1 up to min(k1*|x|, cap1)."
+     },
+     "strength": "sufficient",
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "transitions": [
+    {
+     "kind": "tipping in a parameter",
+     "condition": {
+      "en": "Transient parameter shift with tippingPoint S_benign < x_init < tippingPoint S_shock (1/3 < 1/2 < 2/3) drives state across tippingPoint S_benign, locking the distrust basin after benign return."
+     },
+     "declarations": [
+      "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+      "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "kind": "exact threshold",
+     "condition": {
+      "en": "lam = 1 gives linear divergence t * Delta, whereas lam < 1 with 0 < eta and eta(1 - lam) <= 1 yields geometric contraction rho = 1 - eta(1 - lam) in [0, 1) into radius Delta / (eta(1 - lam))."
+     },
+     "declarations": [
+      "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy"
+     ],
+     "records": [
+      "affective-attractors-and-moral-alignment"
+     ],
+     "standing": [
+      {
+       "record": "affective-attractors-and-moral-alignment",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/affective-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "In Lean E7.1, both orbits start at x_init; escaping an already-trapped low-trust basin via an exogenous bilateral repair pulse crossing x* is tested in synthetic Lab A3a (80/80 recovered vs. 80/80 trapped) and awaits real-world empirical testing (Firewall 1).",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Under lam = 1 freeze, real world drift w_t continues uncoupled outside the frozen appraisal; in bistable distrust hysteresis, a benign partner's return remains unreached unless an exogenous repair pulse crosses x*."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+   ],
+   "standing_without_record": null,
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+      "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness",
+      "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+      "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+      "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+      "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "joy-sufficiency-vs-craving-ratchet",
+   "name": {
+    "en": "Joy and sufficiency versus the craving ratchet",
+    "zh": "知足之乐与欲望棘轮"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Fixed consumption below renewal builds reserve and keeps headroom reachable; spending exactly the renewal can preserve the floor without opening headroom. Repeatedly raising the consumption reference eventually defeats any finite constant renewal. C1.4 separates these three modes from the same initial state; C6.3 gives the real-valued reserve dichotomy. C1.5 separately shows how rereading only the favoured share sustains a lock while loss accrues."
+   },
+   "records": [],
+   "standing": [],
+   "declarations": [
+    "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
+    "CognitiveAttractors.desire_loop_locks_when_reading_craving_share",
+    "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "In these models, survival at a floor does not imply reachable headroom, and finite early reserve growth does not imply that a positive reference ratchet can be sustained."
+   },
+   "exits": [
+    {
+     "to": {
+      "en": "a rule that no longer favours the locked craving option"
+     },
+     "law": "CognitiveAttractors.desire_loop_locks_when_reading_craving_share",
+     "edge": {
+      "en": "C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability."
+     },
+     "strength": "sufficient",
+     "records": [],
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "standing": []
+    }
+   ],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "C1.4: 0 < floor <= r0 < floor + margin, rBase < renew and 0 < stepUp separate fixed-reference joy, neutral spending and craving. C6.3: ref0 <= renew and floor <= r0 preserve the fixed-consumption kernel; strict surplus gives unbounded headroom, while delta > 0 eventually drives the ratchet below the floor."
+     },
+     "declarations": [
+      "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
+      "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy"
+     ],
+     "records": [],
+     "standing": []
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/cognitive-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models.",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
+   ],
+   "standing_without_record": "argued",
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
+      "CognitiveAttractors.desire_loop_locks_when_reading_craving_share",
+      "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "benign-emulation-vs-malicious-envy-red-queen",
+   "name": {
+    "en": "Benign emulation versus malicious envy and the Red Queen race",
+    "zh": "良性效法、恶性嫉妒与红皇后竞赛"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Affordable emulation catches up in skill while preserving both reserves. Positive repeated sabotage costs exhaust both reserves; passive resentment does not catch up. Separately, positional utility has the unique dominant effort e* = (1 + beta) / c: equal effort preserves the rank tie while rank weight can push joint consumption beyond renewal. C2.5 and C7.2 distinguish capability growth from positional expenditure."
+   },
+   "records": [],
+   "standing": [],
+   "declarations": [
+    "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth",
+    "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation",
+    "CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium",
+    "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy",
+    "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Neither an improved relative position nor a symmetric best-response equilibrium certifies joint viability; emulation itself needs learning-cost headroom."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "C2.5: 0 < floor, floor + learnCost <= rA, floor <= rB and sA < sB permit viable catch-up; positive self and other sabotage costs force both reserves to zero by rA + rB. Passive resentment preserves both floors only in the stated zero-drain case."
+     },
+     "declarations": [
+      "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation"
+     ],
+     "records": [],
+     "standing": []
+    },
+    {
+     "kind": "exact threshold",
+     "condition": {
+      "en": "C7.2: for beta >= 0 and c > 0, beta <= betaCrit c renew with both initial reserves >= floor preserves the pair kernel; beta > betaCrit c renew eventually places both reserves permanently below any given floor. This compares fixed-parameter orbits and does not prove an adaptive switch."
+     },
+     "declarations": [
+      "CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium",
+      "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy",
+      "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness"
+     ],
+     "records": [],
+     "standing": []
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/cognitive-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "H-C2-1 distinguishes emulation, sabotage and the positional race in the synthetic plant; WALL_C2 shows that unbounded learning effort also collapses. Transfer to human rank incentives and adaptive changes of beta remains open.",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "A positional score can prefer damage to both parties because it reads their difference; equal rank can persist throughout joint depletion."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
+   ],
+   "standing_without_record": "argued",
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth",
+      "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation",
+      "CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium",
+      "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy",
+      "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "recursive-tom-paranoia-and-machiavellian-firewall",
+   "name": {
+    "en": "Recursive theory of mind, sealed paranoia and the Machiavellian firewall",
+    "zh": "递归心智理论、自封猜疑与马基雅维利防火墙"
+   },
+   "family": "G",
+   "mechanism": {
+    "en": "Reading a partner can resolve coordination ambiguity, but excessive observation depth costs reserve. In C4.3, affordable inquiry clears false suspicion, passive suspicion leaves the port open without acting, and sealed paranoia closes it; the latter two drain. C8.1 bounds a damped mutual-projection loop, and C8.2 contracts error toward fixed true intent under reality coupling. Separately, C4.4 constructs two equally accurate, ego-viable policies: cooperation preserves the partner while extraction depletes it. Accuracy and ego survival therefore do not entail mutual care."
+   },
+   "records": [],
+   "standing": [],
+   "declarations": [
+    "CognitiveAttractors.tom_nesting_depth_sweet_spot",
+    "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation",
+    "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care",
+    "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
+    "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent",
+    "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "More nesting need not fit the reserve budget; an open port without corrective action need not save it; accurate theory of mind alone does not entail care for the partner."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "C4.3 compares modes from a benign, suspicious, inquiry-open initial state under 0 < floor, floor + probeCost <= reserve and positive drain. Active inquiry preserves the reserve kernel and access to cleared suspicion; passive and sealed modes lose both, with only the sealed mode closing the port."
+     },
+     "declarations": [
+      "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation"
+     ],
+     "records": [],
+     "standing": []
+    },
+    {
+     "kind": "exact threshold",
+     "condition": {
+      "en": "C8.1: positive gains with gamma1 * gamma2 > 1 and a nonzero initial state in a nonnegative cap box escape any finite positive-weight undamped storage sublevel at an even step. For mu_i <= 1 and effective gain product <= 1, an initially bounded damped storage remains bounded. C8.2 additionally assumes fixed true intent, lambda < 1, eta > 0 and eta(1 - lambda) <= 1 for geometric error contraction; lambda = 1 freezes belief."
+     },
+     "declarations": [
+      "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
+      "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent"
+     ],
+     "records": [],
+     "standing": []
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/cognitive-attractors-lab/RESULTS.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "H-C3/H-C4 test the synthetic mechanisms. WALL_C3 defeats reliance on deceptive partner signals; WALL_C4 records reserve exhaustion under reckless interrogation even with monitoring. Real-world identification, adequate probe budgets and care incentives remain empirical questions.",
+     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Sealed inquiry removes the evidence that could correct suspicion. Accurate extraction can instead read the partner perfectly while treating its depleted reserve as irrelevant to the selector."
+   },
+   "sources": [
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
+   ],
+   "standing_without_record": "argued",
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "CognitiveAttractors.tom_nesting_depth_sweet_spot",
+      "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation",
+      "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care",
+      "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
+      "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent",
+      "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation"
      ]
     },
     "no_row": {

@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-35 of the atlas's 256 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+36 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -49,6 +49,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Scale irreducibility, contextual anti-ranking (k >= 2), and constructive recursive scale-lift hierarchy across L1-L3](#scale-irreducibility-hierarchy) | [scale-irreducibility-hierarchy](../../records/scale-irreducibility-hierarchy.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Open-stage contravariant handoffs, diagonal escape beyond fixed carriers, and endogenous scale condensation across L1–L3](#open-ontology-and-scale-condensation) | [open-ontology-and-scale-condensation](../../records/open-ontology-and-scale-condensation.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Endogenous concern-order emergence, harm-aware scale condensation, continuous phase thresholds, and native L3 operator concern](#concern-emergence-open-ontology-phases) | [open-concern](../../records/open-concern.md) | any type | recorded-checked (theorem) | 0 | 1 |
+| [Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)](#joy-sufficiency-vs-craving-ratchet) | — | periphery | argued, no record | 1 | 1 |
 
 <a id="own-count-misses-joint-excess"></a>
 ### Own count misses joint excess
@@ -1658,6 +1659,27 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - Held-out concern-emergence-lab (v1.1.1, fresh seeds 9201..9240, 1,360 episodes across 240 immutable CRN tapes, 19/19 -O tests) supports CE1–CE3 while confirming three sharp failure walls upfront: CE4 greedy 1-step coordination trap (40/40 defeat vs 40/40 CF & 40/40 2-step lookahead), CE5 aggregation minority-erasure/upkeep ceiling (40/40 defeat vs 40/40 CF & 38/40 zero-upkeep causal ablation), and CE6 one-way downstream indifference (40/40 self alive + 40/40 downstream collapse at r = 0 vs 40/40 CF at r = 0.85 & 40/40 normative diagnostic); continuous neural open-representation emergence remains Track C. ([RESULTS.md#does-not-show-rule-2-empirical-scope-boundaries](../../../../../experiments/concern-emergence-lab/RESULTS.md#does-not-show-rule-2-empirical-scope-boundaries))
 - **Beyond its couplings.** Tier B #26 constructive core package unifying open-ontology concern handoffs, harm-aware Moore condensation, L2 continuous phase thresholds with exact 1/8 leakage sharpness, native L3 QuantumConcernStage operator safety, and mutually coupled zero-free-side-parameter L1-L3 synthesis under 4-dimension evaluative independence.
 - **Sources.** [README.md#plain-language-overview](../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md#plain-language-overview)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="joy-sufficiency-vs-craving-ratchet"></a>
+### Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)
+
+- **Mechanism.** Fixed consumption below renewal builds reserve and keeps headroom reachable; spending exactly the renewal can preserve the floor without opening headroom. Repeatedly raising the consumption reference eventually defeats any finite constant renewal. C1.4 separates these three modes from the same initial state; C6.3 gives the real-valued reserve dichotomy. C1.5 separately shows how rereading only the favoured share sustains a lock while loss accrues.
+- **Base.** periphery
+- **How far seen.** argued, with no record
+- **Declarations.** `CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`
+- **Hypotheses, quoted from the records.** None.
+- **Forbids.** In these models, survival at a floor does not imply reachable headroom, and finite early reserve growth does not imply that a positive reference ratchet can be sustained.
+- **Exits.**
+  - To a state, in words: “a rule that no longer favours the locked craving option”: sufficient, by `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`. Its edge: C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability.. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
+- **Transitions.**
+  - juncture: C1.4: 0 < floor <= r0 < floor + margin, rBase < renew and 0 < stepUp separate fixed-reference joy, neutral spending and craving. C6.3: ref0 <= renew and floor <= r0 preserve the fixed-consumption kernel; strict surplus gives unbounded headroom, while delta > 0 eventually drives the ratchet below the floor. (`CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`).
+- **Tests.**
+  - [experiments/cognitive-attractors-lab/RESULTS.md](../../../../../experiments/cognitive-attractors-lab/RESULTS.md): None, run
+- **Open.**
+  - H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
+- **Beyond its couplings.** A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading.
+- **Sources.** [AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map), [AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems](../../../AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems), [paper-zh.md#audit-ea2](../../../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), **B**, [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), [H](h.md).
