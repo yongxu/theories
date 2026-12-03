@@ -77,12 +77,12 @@
 | # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
-| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态` |
+| 2 | `«不对易混态不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态` |
 | 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `易[A, B] ↔ A * B = B * A` |
 | 4 | `«非易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬易[pauliX, pauliZ]` |
 | 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `ΔKL(p, q; K) = 0 → p = 挽[q, K](K p)` |
 | 6 | `«险差即熵»` | `dv_gap_eq_kl` | `backend_bridge` | `K6` | `险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ])` |
-| 7 | `«潜即熵差»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
+| 7 | `«自由能即相对熵»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
 | 8 | `«趋拐缓升»` | `stationary_variance_tendsto` | `backend_bridge` | `K10` | `0 < s → Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (< 1)) atTop` |
 | 9 | `«小耦环守核»` | `quadratic_small_gain_certifies_kernel` | `backend_bridge` | `K2` | `γ₁ * γ₂ ≤ 1 → 耦储[C₁, C₂, γ₁, γ₂](x) ≤ R → 维[交耦[C₁, C₂], guard] x` |
 | 10 | `«逾耦环必逸»` | `small_gain_gt_one_escapes` | `backend_bridge` | `K2` | `1 < γ₁ * γ₂ → x₀ ≠ 0 → (∃ k, 超界 R) ∧ ¬维[交耦[gainComp γ₁, gainComp γ₂], 储≤R] x₀` |
@@ -97,7 +97,7 @@
 | 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
 | 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
-| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
+| 7 | `«止时不低于熵率»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
 | 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `0<β ∧ 满支 ∧ 每步 DV_β ≤ 0 → ∀ T, 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
 | 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s` |
 | 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖` |

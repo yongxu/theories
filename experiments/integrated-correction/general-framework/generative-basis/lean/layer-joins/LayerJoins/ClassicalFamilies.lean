@@ -293,9 +293,3 @@ theorem unsharp_joint_without_commuting :
     unsharpX_mul_unsharpZ_ne
 
 end LayerJoins
-
-#print axioms LayerJoins.diagonal_effects_joint
-#print axioms LayerJoins.joint_with_basis_iff_diagonal
-#print axioms LayerJoins.family_with_basis_pairwise_iff_diagonal
-#print axioms LayerJoins.all_pairs_joint_iff_subsingleton
-#print axioms LayerJoins.unsharp_joint_without_commuting

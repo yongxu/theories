@@ -5,8 +5,9 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "utc": "20261203T072912.393219Z",
-  "verified_utc": "2026-12-03T07:29:12Z",
+  "utc": "20261203T110552.874509Z",
+  "verified_utc": "2026-12-03T11:05:52Z",
+  "scope": "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, moving-target SGD), each with 1:1 ASCII mirror and app_unexpander roundtrip. Not proved: no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative claims), and whether any physical, neural, or social system satisfies these theorem premises is an empirical correspondence, not checked.",
   "source_paths": {
     "DaoliL2": "daoli-l2/DaoliNativeKernel.lean",
     "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
@@ -16,8 +17,8 @@
   "source_sha256": {
     "DaoliL2": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
     "DaoliNativeKernel": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
-    "DaoliNativePeriphery": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
-    "DaoliNativeSynthesis": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008"
+    "DaoliNativePeriphery": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107",
+    "DaoliNativeSynthesis": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4"
   },
   "modules": [
     {
@@ -288,7 +289,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«非易孤不可传»",
+          "name": "Daoli.NativePeriphery.«不对易混态不可传»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -333,7 +334,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«潜即熵差»",
+          "name": "Daoli.NativePeriphery.«自由能即相对熵»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -375,7 +376,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«非易孤不可传»": [
+        "Daoli.NativePeriphery.«不对易混态不可传»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -400,7 +401,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«潜即熵差»": [
+        "Daoli.NativePeriphery.«自由能即相对熵»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -481,7 +482,7 @@
           ]
         },
         {
-          "name": "Daoli.NativeSynthesis.«止时下界熵»",
+          "name": "Daoli.NativeSynthesis.«止时不低于熵率»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -548,7 +549,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativeSynthesis.«止时下界熵»": [
+        "Daoli.NativeSynthesis.«止时不低于熵率»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -789,7 +790,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«非易孤不可传»",
+          "name": "Daoli.NativePeriphery.«不对易混态不可传»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -834,7 +835,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«潜即熵差»",
+          "name": "Daoli.NativePeriphery.«自由能即相对熵»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -924,7 +925,7 @@
           ]
         },
         {
-          "name": "Daoli.NativeSynthesis.«止时下界熵»",
+          "name": "Daoli.NativeSynthesis.«止时不低于熵率»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -1007,7 +1008,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«非易孤不可传»": [
+        "Daoli.NativePeriphery.«不对易混态不可传»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1032,7 +1033,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«潜即熵差»": [
+        "Daoli.NativePeriphery.«自由能即相对熵»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1082,7 +1083,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativeSynthesis.«止时下界熵»": [
+        "Daoli.NativeSynthesis.«止时不低于熵率»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1154,7 +1155,7 @@
       "theorems_type_pinned": 14,
       "mirrors_verified": 41,
       "unexpanders_roundtripped": 27,
-      "env_modules_count": 1215,
+      "env_modules_count": 772,
       "env_decls_audited": 227,
       "authored_defs_closed": true,
       "separate_input_olean_audit": true,
@@ -1207,7 +1208,7 @@
       }
     },
     "daoli-l2/DaoliNativePeriphery.lean": {
-      "sha256": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
+      "sha256": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107",
       "namespace": "Daoli.NativePeriphery",
       "expected_axiom_profile": "standard",
       "theorem_count": 10,
@@ -1244,7 +1245,7 @@
           "Quot.sound",
           "propext"
         ],
-        "非易孤不可传": [
+        "不对易混态不可传": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1269,7 +1270,7 @@
           "Quot.sound",
           "propext"
         ],
-        "潜即熵差": [
+        "自由能即相对熵": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1292,7 +1293,7 @@
       }
     },
     "daoli-l2/DaoliNativeSynthesis.lean": {
-      "sha256": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008",
+      "sha256": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4",
       "namespace": "Daoli.NativeSynthesis",
       "expected_axiom_profile": "standard",
       "theorem_count": 10,
@@ -1353,7 +1354,7 @@
           "Quot.sound",
           "propext"
         ],
-        "止时下界熵": [
+        "止时不低于熵率": [
           "Classical.choice",
           "Quot.sound",
           "propext"

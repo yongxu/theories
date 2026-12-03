@@ -1,5 +1,4 @@
 import Becoming.Prelude
-import Becoming.CoreHelpers
 import GenerativeCore
 import Becoming.Kernel.Modal
 import Becoming.Kernel.DissipativeOpen

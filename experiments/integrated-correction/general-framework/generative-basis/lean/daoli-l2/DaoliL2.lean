@@ -23,7 +23,7 @@ L3-operator (`QuantumOperatorLayer`), `GenerativeViability`, Firewall 1, and Fir
 
 ## Canonical L2-Lean Notation Contract
 - `闭[R] P`           := `Becoming.Kernel.Modal.Closed R P`
-- `同[live] s t`      := `Becoming.Kernel.Modal.ContextEq live s t`
+- `界同[live] s t`    := `Becoming.Kernel.Modal.ContextEq live s t`
 - `独[law]`           := `Becoming.Kernel.Modal.ParamIndep law`
 - `核[F] x`           := `Becoming.Kernel.Modal.Gfp F x`
 - `遗[f, ψ]`          := `Becoming.Kernel.Diagonal.gap f ψ`
@@ -65,7 +65,7 @@ abbrev dissDraw {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V
   D.draw u y
 
 scoped notation:70 "闭[" R "] " P:max => Becoming.Kernel.Modal.Closed R P
-scoped notation:70 "同[" live "] " s:max t:max => Becoming.Kernel.Modal.ContextEq live s t
+scoped notation:70 "界同[" live "] " s:max t:max => Becoming.Kernel.Modal.ContextEq live s t
 scoped notation:70 "独[" law "]" => Becoming.Kernel.Modal.ParamIndep law
 scoped notation:70 "核[" F "] " x:max => Becoming.Kernel.Modal.Gfp F x
 scoped notation:75 "遗[" f ", " ψ "]" => Becoming.Kernel.Diagonal.gap f ψ
@@ -108,7 +108,7 @@ theorem l2_widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U �
 
 theorem l2_exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) :
-    Becoming.Kernel.Modal.ExactSummary live q ↔ ∀ s t, q s = q t → 同[live] s t :=
+    Becoming.Kernel.Modal.ExactSummary live q ↔ ∀ s t, q s = q t → 界同[live] s t :=
   Becoming.Kernel.Modal.exactSummary_iff_fibers live q
 
 theorem l2_gfp_fixed {S : Type u} {F : (S → Prop) → (S → Prop)}

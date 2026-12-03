@@ -245,11 +245,3 @@ theorem support_forgets_amounts :
   cases s <;> cases t <;> norm_num [halfKernel, quarterKernel, biasedBool]
 
 end LayerJoins
-
-#print axioms LayerJoins.support_iterKernel
-#print axioms LayerJoins.support_iterKernel_law
-#print axioms LayerJoins.sure_iff_kernel
-#print axioms LayerJoins.sure_from_law
-#print axioms LayerJoins.certificate_gives_sure
-#print axioms LayerJoins.same_support_same_sure
-#print axioms LayerJoins.support_forgets_amounts

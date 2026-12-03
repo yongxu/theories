@@ -183,8 +183,8 @@ theorem «正渠不增距» {V₁ : Type u} {V₂ : Type v}
     距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val) :=
   Φ.baseDist_dpi ρ σ
 
-/-- **非易孤不可传**：任何有限 Kraus 量子通道均不能同时忠实广播由 `|0⟩` 与 `|+⟩` 按相反 `1/3` 与 `2/3` 权重混合构造的一对混合态（`thirdMixture zeroQubit plusState` 与 `thirdMixture plusState zeroQubit`）。 -/
-theorem «非易孤不可传» {ι : Type*} [Fintype ι]
+/-- **不对易混态不可传**：任何有限 Kraus 量子通道均不能同时忠实广播由 `|0⟩` 与 `|+⟩` 按相反 `1/3` 与 `2/3` 权重混合构造的一对混合态（`thirdMixture zeroQubit plusState` 与 `thirdMixture plusState zeroQubit`）。 -/
+theorem «不对易混态不可传» {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     let ρ := OperationalSpace.Quantum.thirdMixture
       OperationalSpace.Quantum.zeroQubit plusState
@@ -222,8 +222,8 @@ theorem «险差即熵» {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ :
     险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ]) :=
   dv_gap_eq_kl S π ℓ q hπ hq hθ
 
-/-- **潜即熵差**：离散有限支集上的自由能势恒等于相对熵散度。 -/
-theorem «潜即熵差» {ι : Type*} (s : Finset ι) (q p : ι → ℝ) :
+/-- **自由能即相对熵**：离散有限支集上的自由能势恒等于相对熵散度。 -/
+theorem «自由能即相对熵» {ι : Type*} (s : Finset ι) (q p : ι → ℝ) :
     潜[s](q, p) = 熵[s](q, p) :=
   Becoming.FreeEnergy.freeEnergy_eq_divergence s q p
 
@@ -270,12 +270,12 @@ namespace EN.Periphery
 open Daoli.NativePeriphery
 
 abbrev baseDist_dpi := @«正渠不增距»
-abbrev no_faithful_qubit_pair_broadcasting := @«非易孤不可传»
+abbrev no_faithful_qubit_pair_broadcasting := @«不对易混态不可传»
 abbrev comm_eq_zero_iff := @«对易即相通»
 abbrev pauli_xz_noncommuting := @«非易实证»
 abbrev kl_zero_exact_reversibility := @«无差确可挽»
 abbrev dv_gap_eq_kl := @«险差即熵»
-abbrev free_energy_eq_divergence := @«潜即熵差»
+abbrev free_energy_eq_divergence := @«自由能即相对熵»
 abbrev stationary_variance_tendsto := @«趋拐缓升»
 abbrev quadratic_small_gain_certifies_kernel := @«小耦环守核»
 abbrev small_gain_gt_one_escapes := @«逾耦环必逸»
@@ -285,12 +285,12 @@ end EN.Periphery
 /-! ## 四、`#print axioms` 审计（全部 10 条仅依赖 Lean 标准三公理） -/
 
 #print axioms Daoli.NativePeriphery.«正渠不增距»
-#print axioms Daoli.NativePeriphery.«非易孤不可传»
+#print axioms Daoli.NativePeriphery.«不对易混态不可传»
 #print axioms Daoli.NativePeriphery.«对易即相通»
 #print axioms Daoli.NativePeriphery.«非易实证»
 #print axioms Daoli.NativePeriphery.«无差确可挽»
 #print axioms Daoli.NativePeriphery.«险差即熵»
-#print axioms Daoli.NativePeriphery.«潜即熵差»
+#print axioms Daoli.NativePeriphery.«自由能即相对熵»
 #print axioms Daoli.NativePeriphery.«趋拐缓升»
 #print axioms Daoli.NativePeriphery.«小耦环守核»
 #print axioms Daoli.NativePeriphery.«逾耦环必逸»

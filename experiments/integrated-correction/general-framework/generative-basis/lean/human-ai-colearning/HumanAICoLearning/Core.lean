@@ -367,15 +367,40 @@ theorem colearning_mechanics_never_entail_normative_ends {D : Type u} {V : Type 
   hIndep.cannot_entail hHolds hFails
 
 /-- Concrete Firewall-2 witness for revocable scaffolding: mechanical preservation of `OpenFuture`
-never entails normative superiority (`b = true`). -/
+and withdrawal `Viability.Kernel` on `revocableBoolScaffold` never entails normative worth
+commitments (`∀ g, revocableBoolScaffold.targets g → deserves g`). -/
 theorem revocable_scaffold_never_entails_normative_ends :
-    ¬ (∀ (d : Nat) (b : Bool), (0 < d) → (b = true)) :=
-  colearning_mechanics_never_entail_normative_ends
-    (fun (d : Nat) (_ : Bool) => 0 < d)
-    (paramIndep_of_dynamics (fun d : Nat => 0 < d))
-    (fun b : Bool => b = true)
-    (d := 1) (v := true) (v₀ := false)
-    (Nat.succ_pos 0)
-    (fun h => Bool.noConfusion h)
+    ¬ ∀ (deserves : (Bool → Prop) → Prop),
+      (ReflectiveCapture.OpenFuture revocableBoolScaffold.coupledProc
+        (ReflectiveCapture.liftTargets revocableBoolScaffold.proj revocableBoolScaffold.targets)
+        revocableBoolScaffold.c₀ ∧
+       ∀ c, Reach revocableBoolScaffold.coupledProc revocableBoolScaffold.c₀ c →
+         ∃ c_ret, Reach revocableBoolScaffold.coupledProc c c_ret ∧
+           Viability.Kernel revocableBoolScaffold.baseProc revocableBoolScaffold.indepGuard
+             (revocableBoolScaffold.proj c_ret)) →
+      ∀ g, revocableBoolScaffold.targets g → deserves g :=
+  fun h =>
+    colearning_mechanics_never_entail_normative_ends
+      (fun (_ : Unit) (_ : (Bool → Prop) → Prop) =>
+        ReflectiveCapture.OpenFuture revocableBoolScaffold.coupledProc
+          (ReflectiveCapture.liftTargets revocableBoolScaffold.proj revocableBoolScaffold.targets)
+          revocableBoolScaffold.c₀ ∧
+        ∀ c, Reach revocableBoolScaffold.coupledProc revocableBoolScaffold.c₀ c →
+          ∃ c_ret, Reach revocableBoolScaffold.coupledProc c c_ret ∧
+            Viability.Kernel revocableBoolScaffold.baseProc revocableBoolScaffold.indepGuard
+              (revocableBoolScaffold.proj c_ret))
+      (paramIndep_of_dynamics (fun _ : Unit =>
+        ReflectiveCapture.OpenFuture revocableBoolScaffold.coupledProc
+          (ReflectiveCapture.liftTargets revocableBoolScaffold.proj revocableBoolScaffold.targets)
+          revocableBoolScaffold.c₀ ∧
+        ∀ c, Reach revocableBoolScaffold.coupledProc revocableBoolScaffold.c₀ c →
+          ∃ c_ret, Reach revocableBoolScaffold.coupledProc c c_ret ∧
+            Viability.Kernel revocableBoolScaffold.baseProc revocableBoolScaffold.indepGuard
+              (revocableBoolScaffold.proj c_ret)))
+      (fun deserves => ∀ g, revocableBoolScaffold.targets g → deserves g)
+      (d := ()) (v := fun _ => True) (v₀ := fun _ => False)
+      scaffold_dichotomy_witness.2.2
+      (fun hFail => hFail (fun b => b = false) (Or.inl rfl))
+      (fun _ => h)
 
 end HumanAICoLearning.Core
