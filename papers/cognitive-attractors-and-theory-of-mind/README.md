@@ -17,7 +17,8 @@ lab_dir=experiments/cognitive-attractors-lab
 python3 -B -O "$lean_dir/check_cognitive_attractors.py" --check-only
 python3 -B -O "$paper_dir/verify_citations.py" --strict-lines
 python3 -B -O -m unittest "$paper_dir/test_verify_citations.py" -v
-python3 -B -O "$lab_dir/run_lab.py" --verify-freeze
+python3 -B -O "$lab_dir/verify_freeze_manifest.py"
+python3 -B -O -m unittest "$lab_dir/test_verify_freeze_manifest.py" -v
 ```
 
 To rerun the eight lab tests, held-out simulation and post-hoc sweeps while preserving dated outputs, use a local scratch copy. The scripts resolve the repository's trajectory auditor through the `tools` link. Results are written under the printed scratch path.

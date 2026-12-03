@@ -1,6 +1,6 @@
 # Cross-Model Peer Review Audit Log — Row `EA2` / Paper 10
 
-Local working draft, 3 December 2026. Prepared by Astra for pre-review self-audit. Independent review is pending coordinator entry. Project credit: [COMMONS.md](../../../COMMONS.md).
+Local working draft, 3 December 2026. The pre-review receipts are historical. Round 1 and the subsequent local rechecks appear below. Project credit: [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-review scope
 
@@ -47,7 +47,7 @@ Receipt: [cognitive-attractors-verification.json](../../../experiments/integrate
 
 SHA-256: `1236a299ea8b4c1ec91ff1c7f22faa9c1205c249c159cc7969a7c85aa909538e`
 
-The receipt reports `status == passed`, `python_optimize == true`, `frozen_paths_checked_untouched == true`, and `tampers_checked == true`; Core authored union axioms are `[]`, and PhaseTransitions authored union axioms are the standard three. Both live source hashes match:
+The receipt reports `status == passed`, `python_optimize == true`, `frozen_paths_checked_untouched == true`, and `tampers_checked == true`; Core authored union axioms are `[]`, and PhaseTransitions authored union axioms are the standard three. At pre-review time both source hashes matched the receipt:
 
 | Module | SHA-256 |
 |---|---|
@@ -73,13 +73,39 @@ Atlas declaration resolution consults the core receipt and tracked live Lean sou
 
 Only the six assigned files were changed. Generated pages, Lean sources, receipts, experiments, catalog and manifests were left for their owning workflows; no generated page was written by the in-memory render.
 
-## Round 1 — Independent cross-model peer review
+## Round 1 — REVISE
 
-Pending coordinator entry:
+On 3 December 2026, OpenAI Codex `gpt-6-astra/high` reviewed `8ec856e681` read-only in session `01a23b9a-2b53-7213-ba38-818d99a3e50b`. The referee compiled all 38 theorem declarations, reported 26 Core theorems with zero axioms and 12 PhaseTransitions theorems with the standard three, and reproduced the frozen outcomes. The requested revisions concern verification, attribution, exposition and integration. Local run log: `/Users/ren/.cache/cx/runs/20261203-181128-32059`.
 
-- Audited commit or file hashes and review date.
-- Reviewer identity, model and session/tool provenance.
-- Verdict and severity-ranked findings with source anchors.
-- Remediation and recheck results where applicable.
+### Critical findings
 
-The automated results above are pre-review self-audit evidence, not an independent referee verdict.
+1. The verifier rejects all nine declaration-generating tokens listed by the referee. Helper classification requires absence of a direct declaration range and either a constructor/recursor kind or an allowed suffix with a same-module parent of the required kind (stripping `_private.<Mod>.0.` via `Lean.privateToUserName` for same-module `defnInfo` matchers like `sufficiencyReserveOrbit.match_1.eq_{1,2}`). Equation lemmas additionally require theorem kind. The old substring exemption is gone. The previously recorded PhaseTransitions auxiliary `positionalUtility._proof_1` goes through the authored axiom policy and, when its same-module parent definition references the range-free theorem, into its own named receipt entry. Test 11 checks the scanner, classifier, AND compiles & audits a **live Lean 4.30 `run_elab` + `addDecl` programmatic-declaration injection** (`CognitiveAttractors.fake._proof_1` with `propext`, bypassing `scan_source`), verifying `compile_and_audit_module` rejects it (`11/11` live tamper tests passed under `-O`).
+2. The external validator pins historical manifest bytes, each source digest, the field schema and types, the four disjoint 80-seed blocks, their separation from seeds 1–5, all ten ordered criterion strings, and the results-to-manifest binding. Six optimized tests exercise the live release and independent semantic, file and byte-level tampering. [Validator](../../../experiments/cognitive-attractors-lab/verify_freeze_manifest.py) · [Tests](../../../experiments/cognitive-attractors-lab/test_verify_freeze_manifest.py)
+
+### Moderate findings
+
+1. Frozen H-C4-1 combines probing, damping and shrinkage. On the same 80 H0 seeds, all open episodes survived with 3,200 probes or with zero probes. All closed episodes failed. With hostility from tick 20 and matched pre-alarm dynamics, informative probes detected 80/80 onsets, uninformative and disabled probes each detected 0/80. Survival after informative detection was 10/80. [Generated comparison](../../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
+2. C4b stipulates exact partner belief and branches on ground-truth false belief. The correction to frozen audit lines 602–607 identifies the jointly equal sample observations as accuracy 1 and ego survival. Care/exploitation ego reserves at seed 94101, tick 0, were 10.304523/10.904523. Terminal reserves at diagnostic seed 236 were 24.991062/25.0. The paired empirical equality gives no population TV bound. Paper §6 and both affective maps carry the qualification.
+3. C3 measures sensitivity to the assigned exponential cost at fixed positive-depth prediction. Proposed F9 scores one-minute blocks, specifies mutually exclusive errors/timeouts and weights, and pairs social trials with nonsocial rule trees of identical depth and branching. Stage 2 includes equally informative yoked evidence and specifies the extra contrast required for a social-specific interpretation. [Paper §§5–6](../paper-zh.md)
+4. The three Lean docstrings now state affordability and the joint decrease, selected core memberships and open/sealed conclusions, and the initial sublevel/box, gain and response hypotheses. A line-by-line comparison with comments stripped preserved all 38 declarations, proofs and source lines. Host `check_cognitive_attractors.py` recompiled both modules, ran all `11/11` live tamper tests (`tampers_checked: true`), and refreshed `cognitive-attractors-verification.json` (`receipt_sha256: 57d217be48601206a3306dddb65d5c4c9f397cfbb625e8f283e5517f8ce4b9cb`); `citations.json` was refreshed and re-verified (`31/31` in both `--strict-lines` and `--gate`, `5/5` tests OK).
+5. Both wisdom maps state `ParamIndep law`, `law d v` and a counter-valuation at the same dynamics in both passages. The reading-time fixed points are 23–30 minutes (EN) and 23–29 (ZH); the matching Chinese edition stamp is recorded via `zh_fronts.py --revised theories/becoming/THE-MAP-OF-WISDOM.zh.md` immediately upon committing the English revision.
+6. The English and Chinese TESTS renderers and the atlas renderer produced 15 changed views via the repository’s generated-manifest writer. These are both TESTS pages, ATLAS, CROSSWALK, TERRAIN, family pages A–H, terrain.svg and atlas.json. The writer updated their 15 hashes. Both TESTS comparisons matched. Atlas verification returned `differs: []`, 262 dynamics and 1,187 correspondences.
+7. HC1 owns coordinated registration in all three shared files (`lakefile.toml`, `periphery-manifest.json`, `lean-architecture.json`, plus `papers/CATALOG.json`) before landing; exact registration handoff belongs in [board row EA2](../../../_process/board/rows/EA2.md) and the final queue clause once Round 2 passes. The test and the shared files retain their original contents with zero exemptions added.
+
+### Minor findings
+
+1. The C2 erratum preserves the protocol’s 0.846 and gives the mean-field calculation 0.86988 at matched skill 1.45.
+2. The C2 table uses `abs(e_A - e_B)`. Its header and rows each parse into nine columns.
+3. The C3 sweep reports negative expected drift at depths 3 and 4 alongside observed finite-horizon survival of 20% and 0%.
+4. The stopped open policy has at most 40 probes per episode, with 40 in non-alarmed episodes. The boundary-null rates remain 30/2,000 and 39/2,000.
+5. Paper 10 expands all 20 bibliography entries with full untruncated titles, chapter editors, publishers, exact print page ranges (including verified Diener et al. 2006 pp. 305–314, Lucas 2007 pp. 717–730, and Kulke et al. 2018 pp. 888–900), and persistent identifiers.
+
+### Recheck before Round 2
+
+Host verification under `python3 -B -O` passed end-to-end:
+- `check_cognitive_attractors.py`: `status: passed`, `python_optimize: true`, `frozen_paths_checked_untouched: true`, `tampers_checked: true` (`11/11` live tamper tests including live Lean 4.30 `run_elab` + `addDecl` injection), `26` zero-axiom `[]` Core theorems + `12` Std 3 PhaseTransitions theorems = `38` total (`receipt_sha256: 57d217be48601206a3306dddb65d5c4c9f397cfbb625e8f283e5517f8ce4b9cb`);
+- `verify_citations.py --strict-lines` & `--gate`: `31/31` verified (`21` zero-axiom + `10` Std 3), `test_verify_citations.py`: `5/5` OK;
+- `verify_freeze_manifest.py`: verified (`dc1f38206fe62bd47fa502a986fafac3166dc07446beaecbc3926515d58472dd`), `test_verify_freeze_manifest.py` + `test_cognitive_attractors_lab.py`: `14/14` OK (`6/6` + `8/8`), all 8 protected historical v1.0.0 lab files byte-identical to commit `7c7b7dad0d`;
+- `atlas.py --check`, `zh_fronts.py`, `tests_page.py`, and all 6 research test suites run unrestricted in host shell (committed below) prior to submitting for Round 2.
+
+Round 2 verdict is pending independent re-audit by OpenAI Codex (`session 01a23b9a-2b53-7213-ba38-818d99a3e50b`).

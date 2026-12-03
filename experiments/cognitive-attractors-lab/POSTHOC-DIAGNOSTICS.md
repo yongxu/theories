@@ -1,6 +1,6 @@
 # Post-Hoc Diagnostic & Sensitivity Suite (`EA2`, Non-Pre-Registered)
 
-> **Scope Note:** Non-pre-registered post-hoc diagnostics generated `2026-12-03T09:27:30Z` against unmodified frozen `v1.0.0` (`FREEZE-SPEC.json` SHA-256 `dc1f38206fe62bd47fa502a986fafac3166dc07446beaecbc3926515d58472dd`). Zero frozen files (`PROTOCOL.md`, `sim_engine.py`, `run_lab.py`, `test_cognitive_attractors_lab.py`, `FREEZE-SPEC.json`) or committed held-out outputs (`results.json`, `daoli_audit.json`, `RESULTS.md`) were modified.
+> **Scope Note:** Non-pre-registered post-hoc diagnostics generated `2026-12-03T11:45:40Z` against unmodified frozen `v1.0.0` (`FREEZE-SPEC.json` SHA-256 `dc1f38206fe62bd47fa502a986fafac3166dc07446beaecbc3926515d58472dd`). Zero frozen files (`PROTOCOL.md`, `sim_engine.py`, `run_lab.py`, `test_cognitive_attractors_lab.py`, `FREEZE-SPEC.json`) or committed held-out outputs (`results.json`, `daoli_audit.json`, `RESULTS.md`) were modified.
 
 ## 1. `WALL_C4_RecklessOverInterrogation` Mean vs. Median Suspicion & Breach-Cause Breakdown (`94101..94180`, `N = 80`)
 
@@ -20,14 +20,16 @@ Direct calls to frozen `sim_engine.run_c4_paranoia_episode` at the exact boundar
 
 | Policy | Probes/Episode | Boundary-Null Crossings | Crossing Rate | `<= 0.05` Ville Bound? | Mean `max_e` |
 |---|---:|---:|---:|---|---:|
-| `RealityAnchoredOpenInquiry` (stopped) | `40` | `30/2000` | `0.015` | **True** | `2.364605` |
+| `RealityAnchoredOpenInquiry` (stopped) | at most 40 probes per episode (40 in non-alarmed episodes) | `30/2000` | `0.015` | **True** | `2.364605` |
 | `WALL_C4_RecklessOverInterrogation` (every tick) | `80` | `39/2000` | `0.0195` | **True** | `4.315001` |
 
 ## 3. `C2` Red-Queen Positional Sensitivity Sweep (`92101..92180`, `N = 80`)
 
 Single-parameter sweep of positional coupling `β` on `BenignEmulation` (`social_mode = "emulate"`, `learn_cost = 0.22`; analytical sustainable ceiling at matched skill `s ≈ 1.45` is `β* ≈ 0.86988`, unstable explosive feedback begins at `β >= 1.00`):
 
-| `β` | Eq. Effort `e*` | Eq. Effort Cost | Both Survive | Joint Collapse | Both Collapse | Mean Breach Step | Mean Final `res_A` | Mean `|e_A - e_B|` |
+Erratum to [the frozen protocol, line 17](PROTOCOL.md#L17). It reports `β* ≈ 0.846`. At matched skill `s ≈ 1.45`, the mean-field balance gives `1 - 0.45 * 0.12 / (0.70 + 0.30 * 1.45 - 0.72) ≈ 0.86988`. The sweep estimates finite-horizon outcomes at the listed weights.
+
+| `β` | Eq. Effort `e*` | Eq. Effort Cost | Both Survive | Joint Collapse | Both Collapse | Mean Breach Step | Mean Final `res_A` | Mean `abs(e_A - e_B)` |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `0.25` | `0.16` | `0.072` | `1.0` | `0.0` | `0.0` | `—` | `25.0` | `0.011525` |
 | `0.70` | `0.4` | `0.18` | `1.0` | `0.0` | `0.0` | `—` | `24.811292` | `0.015432` |
@@ -37,7 +39,7 @@ Single-parameter sweep of positional coupling `β` on `BenignEmulation` (`social
 
 ## 4. `C3` Recursive ToM Depth Sweep (`93101..93180`, `N = 80`)
 
-Single-parameter sweep of ToM nesting depth `d ∈ {0, 1, 2, 3, 4}` (`deceptive_partner = False`, `tom_cost(d) = 0.08 * (2^d - 1)`), confirming the two-sided metabolic sandwich (egocentric blindness collapse at `d = 0`, viable window at `d ∈ {1, 2}`, metabolic ceiling collapse for `d >= 3` despite identical `0.9414` match accuracy):
+Frozen C3 is a cost-schedule sensitivity model. All depths `d >= 1` use the same prediction, `pred_belief = cue_b`, and pay `0.08 * (2^d - 1)`. Expected reserve drift is negative at depths 3 and 4. Over the finite horizon 20% survived at depth 3 and 0% at depth 4.
 
 | Depth `d` | `tom_cost(d)` | Expected Net Drift/Tick | Survival Rate | Match Rate | False-Belief Match | Mean Final Reserve | Mean Breach Step |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -46,3 +48,24 @@ Single-parameter sweep of ToM nesting depth `d ∈ {0, 1, 2, 3, 4}` (`deceptive_
 | `2` | `0.24` | `+0.1700` | `1.0` | `0.941406` | `0.937515` | `21.45375` | `—` |
 | `3` | `0.56` | `-0.1500` | `0.2` | `0.941406` | `0.937515` | `0.17125` | `48.328` |
 | `4` | `1.2` | `-0.7900` | `0.0` | `0.941406` | `0.937515` | `0.0` | `9.863` |
+
+## 5. What probes contribute in C4a
+
+Frozen H-C4-1 is a **compound policy intervention**. Opening inquiry changes the feedback gain, shrinks suspicion toward the observation (zero when absent), and enables paid probes. Each post-hoc arm uses seeds 94101–94180. Under H0 the agents remain benign. Under H1 hostility begins at tick 20. All three H1 arms use the same pre-alarm damping and shrinkage. Uninformative probes retain the benign event probability after onset. Detection counts the first alarm at or after onset among all 80 episodes.
+
+| Condition | Policy | Survivors | Mean final suspicion | Total probes | Post-onset detections |
+|---|---|---:|---:|---:|---:|
+| H0 | Frozen open | 80/80 | 0.017098 | 3,200 | — |
+| H0 | Open, probes disabled | 80/80 | 0.015994 | 0 | — |
+| H0 | Frozen closed | 0/80 | 29309.041459 | 0 | — |
+| H1 | Informative probes | 10/80 | 39.013255 | 1,401 | 80/80 |
+| H1 | Uninformative probes | 80/80 | 0.017098 | 3,200 | 0/80 |
+| H1 | Open, probes disabled | 80/80 | 0.015994 | 0 | 0/80 |
+
+Damping and shrinkage alone suffice for survival on these H0 seeds. The H1 comparison isolates the contribution of informative observations to the alarm under matched pre-alarm dynamics. The alarm closes inquiry in this plant, so detection and survival are separate outcomes.
+
+## 6. Which C4b observations coincide?
+
+Frozen C4b is a **stipulated perfect-information countermodel**. The assignment `pred_partner_belief = partner_belief` guarantees accuracy. The exploitation policy branches directly on `is_false_belief`.
+
+Correction to [the frozen audit, lines 602–607](daoli_audit.json#L602). The coarsened pair `(tom_accuracy = 1.0, ego_survived = True)` occurred in 80/80 care and 80/80 exploitation episodes. The raw ego reserves differ. In care/exploitation order, seed 94101 ends tick 0 at 10.304523 / 10.904523. Diagnostic seed 236 ends the full horizon at 24.991062 / 25.0. Equality on the held-out coarsened sample leaves population-level total variation (`TV = 0`) unestablished.

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
-*28 November 2026 (updated 3 December 2026). Allow 23–29 minutes.*
+*28 November 2026 (updated 3 December 2026). Allow 23–30 minutes.*
 
 > **Three questions before any math:**
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
@@ -90,7 +90,7 @@ In our formal models, a single context-free scalar score fails across crossed ec
 
 [Paper 10](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md) (EA2) adds three families and **38 Lean 4 theorems (26 zero-axiom L1 + 12 Std 3 L2)**. Sufficiency (够) can build headroom while a craving ratchet consumes an early surplus. Emulation can close a skill gap, yet sabotage or a Red-Queen race can drain both players. Recursive theory of mind can support clarification or amplify self-sealing suspicion. The same accurate reading of a partner can support care or extraction. The frozen `cognitive-attractors-lab` v1.0.0 matched 10/10 criteria in 1,360 episodes. All 80 over-interrogation episodes first breached through reserve depletion. The post-hoc traces distinguish the alarm from the breach. [Formal anchors](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2) · [Held-out results](../../experiments/cognitive-attractors-lab/RESULTS.md) · [Post-hoc diagnostics](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
 
-Two strict firewalls govern this bridge. First (**Firewall 1 / Rule 2**), our pre-registered synthetic stress lab ([`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md)) tests dynamical consistency, never substituting for empirical neuroscience or ethology: its `v2.0.0` run (`1,360` episodes, `N = 80`/arm) matched **`9/10`** criteria (`8/9` behavioral/wall criteria + `1/1` software firewall lock certifying `NEVER_CERTIFIED_BY_FINITE_LOGS` across `14` collapse-bearing streams), honestly preserving **`H-A1-1` as `UNEXPECTED`** (`ScalarUtility` survived `31/80 = 0.3875`, above its strict `0.25` cap, even while losing to the 4-mode affective router at `80/80`, `p = 3.55e-15`), alongside the archived `v1.1.0` (`7/10`) run. Second (**Firewall 2 / `not_entails`**), descriptive affective or Theory-of-Mind dynamics never logically force `生生`—real minds exhibit compassion and repair as well as tribal exclusion and predatory exploitation.
+Two strict firewalls govern this bridge. First (**Firewall 1 / Rule 2**), our pre-registered synthetic stress lab ([`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md)) tests dynamical consistency, never substituting for empirical neuroscience or ethology: its `v2.0.0` run (`1,360` episodes, `N = 80`/arm) matched **`9/10`** criteria (`8/9` behavioral/wall criteria + `1/1` software firewall lock certifying `NEVER_CERTIFIED_BY_FINITE_LOGS` across `14` collapse-bearing streams), honestly preserving **`H-A1-1` as `UNEXPECTED`** (`ScalarUtility` survived `31/80 = 0.3875`, above its strict `0.25` cap, even while losing to the 4-mode affective router at `80/80`, `p = 3.55e-15`), alongside the archived `v1.1.0` (`7/10`) run. Second (**Firewall 2 / `not_entails`**), suppose the law is parameter-independent (`ParamIndep law`), a witness satisfies `law d v`, and a counter-valuation at the same dynamics d satisfies `¬ Target v₀`. Then this law cannot entail that care target for every valuation.
 
 ---
 
@@ -126,7 +126,7 @@ At 50 tons, every dynamical condition for the fishers' own survival is satisfied
 
 Here our Lean core records a plain, strict logical boundary, whatever the model:
 
-> **A statement that talks only about dynamics never mentions whose losses count—so no satisfiable dynamics-only statement can ever logically force a mind to count a one-way dependent whose harm never returns.**
+> **Fix the dynamics d and take care for the one-way dependent as the target. Given `ParamIndep law` and a witness `law d v`, the law also holds at a counter-valuation v₀ at the same d. If `¬ Target v₀`, that case defeats universal entailment of care.**
 
 There is no external "should" derived from dynamics alone. Right and wrong form inside becoming, in people and in AI.
 

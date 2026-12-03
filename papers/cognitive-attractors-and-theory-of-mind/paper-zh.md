@@ -114,9 +114,9 @@ M2 预期，在资源有限且行动会改变下次观察的任务中，只要�
 
 ### F9 · 多想一层的成本，以及追问能否纠错
 
-第一阶段，个体等概率分配到短时限加双任务或宽时限单任务组，组内随机交叉呈现要求 0 至 4 层视角报告的块。伙伴脚本、错误信念比例、显示字数与动作次数配对，加入等长非社会记忆题估计一般负荷。各题亮度一致，记录相对题前 500 毫秒基线的瞳孔扩张作为独立的次要努力指标。分别测正确率、反应时间、超时率、双任务损失及每分钟净得分。预测受限时 1–2 层的净得分均值分别高于 0 层和 3–4 层均值，即使高层仍能答对。若任一侧的预定对比在 ±0.20 标准差内等效或反向，撤回该任务的倒 U 预测。瞳孔、时间与副任务干扰都是成本代理，不能当成脑能耗的直接测量。
+第一阶段，个体等概率分配到单题 3 秒加双任务或单题 8 秒单任务组，组内随机交叉呈现要求 0 至 4 层视角报告的块。伙伴脚本、错误信念比例、显示字数与动作次数配对，每个深度另配非社会递归规则题，用同构规则树替换人物信念，逐题匹配嵌套层数、分支数、工作记忆项数、线索可靠性及动作数。各题亮度一致，记录相对题前 500 毫秒基线的瞳孔扩张作为独立的次要努力指标。每块固定 60 秒，连续出题。净分按 `net_score = correct_coords - λ_err * errors - λ_to * timeouts` 计，预设 λ_err = λ_to = 1。时限内首次响应正确加一，错误扣一；到单题或块末截止仍未答的已呈现题记一次超时并扣一，忽略迟答，未呈现题不计。三种结局互斥。另报正确率、反应时间、超时率、双任务损失。受限时预定两个对比为 (S₁+S₂)/2 − S₀ 与 (S₁+S₂)/2 − (S₃+S₄)/2，其中 S 为该深度平均净分，两者均预期为正。对同深非社会题计算相同对比，分别以社会减非社会的对比差估计社会特有负荷。若任一侧的预定对比在 ±0.20 标准差内等效或反向，撤回该任务的倒 U 预测。瞳孔、时间与副任务干扰都是成本代理，不能当成脑能耗的直接测量。
 
-第二阶段独立随机化，给出含糊行为后，一组可获取来自伙伴的可核验澄清，另一组等时重读自己的推断，再用配对的无信息回复控制社交接触。按预先平衡的善意与敌意脚本，逐轮记录威胁概率及事实校正后的修订。预测善意试次中澄清相对反刍减少错误怀疑，对真实敌意的漏判率不恶化超过 5 个百分点。若善意条件的差异等效（±0.20 标准差）或反向，或真实敌意漏判可靠地增加超过该界，撤回这一校准解释。对人体实验中的分流只作有限时域解释。
+第二阶段独立随机化，给出含糊行为后，一组可获取来自伙伴的可核验澄清，另一组等时重读自己的推断，另设等时无信息伙伴回复以控制社交接触，并设配对的非社会记录臂，逐试次呈现与伙伴澄清相同的事实、可靠度、获取时点和成本。按预先平衡的善意与敌意脚本，逐轮记录威胁概率及事实校正后的修订。预测善意试次中澄清相对反刍减少错误怀疑，对真实敌意的漏判率不恶化超过 5 个百分点。若善意条件的差异等效（±0.20 标准差）或反向，或真实敌意漏判可靠地增加超过该界，撤回这一校准解释。只有伙伴澄清在等信息非社会对照上进一步降低善意试次的错误怀疑（预定差值的 95% 置信区间全低于零），并通过同一漏判非劣界，才支持社会澄清的额外作用。仅优于重读或无信息回复时，解释限于证据获取。
 
 ### F10 · 同样读准时，谁得到保护
 
@@ -129,6 +129,8 @@ M2 预期，在资源有限且行动会改变下次观察的任务中，只要�
 ### 6.1 冻结顺序与检验单位
 
 `cognitive-attractors-lab v1.0.0` 先在 `dfd9f63e17` 冻结协议、程序、测试与种子，后在 `7c7b7dad0d` 记录留出结果。`FREEZE-SPEC.json` 的 SHA-256 为 `dc1f38206fe62bd47fa502a986fafac3166dc07446beaecbc3926515d58472dd`。四个种子块分别为 91101–91180、92101–92180、93101–93180、94101–94180。每个机制内各臂共用随机数以便配对比较，17 臂各 80 幕，共 1,360 幕。10/10 表示四项分离、四面预期失败墙、一项同准确度双策略见证、一项软件合约均达冻结判据。[协议](../../experiments/cognitive-attractors-lab/PROTOCOL.md) · [冻结清单](../../experiments/cognitive-attractors-lab/FREEZE-SPEC.json)
+
+复现前可逐项核对 v1.0.0 清单、冻结源码及结果哈希绑定。[外部清单核验器](../../experiments/cognitive-attractors-lab/verify_freeze_manifest.py)
 
 ### 6.2 十项留出结果
 
@@ -149,13 +151,17 @@ M2 预期，在资源有限且行动会改变下次观察的任务中，只要�
 
 ### 6.3 未预注册的事后诊断
 
+**开放策略改变了什么。** 冻结的 H-C4-1 是同时启用阻尼、向观测收缩和付费询问的复合策略干预。在同一组 94101–94180 种子上，H0 开放臂共探测 3,200 次，存活 80/80，终疑均值 0.017098；保留阻尼和收缩、以 `reserve_gate = 1e9` 禁用探针仍存活 80/80，均值 0.015994。关闭询问同时关闭阻尼，存活 0/80，均值 29309.041459。H1 在第 20 步引入敌意。警前阻尼相同时，有信息探针在发作后检出 80/80，单次成本相同的无信息探针及禁用探针各检出 0/80。有信息臂报警后切换动力学，最终仅 10/80 存活。报警与存活是两个结局。
+
+**C4b 盲信道勘误。** 这是预设完美信息的反模型。`pred_partner_belief = partner_belief` 保证预测正确，攫取策略直接读取 `is_false_belief`。冻结审计第 602–607 行所称的自身储备信道过宽。按关切／攫取顺序，种子 94101 第 0 步储备为 10.304523／10.904523，诊断种子 236 的终储备为 24.991062／25.0。80 个留出种子上相同的粗粒度观测为 `tom_accuracy = 1.0` 和 `ego_survived = True`。样本相同不足以推出总体分布的 TV = 0。[冻结审计](../../experiments/cognitive-attractors-lab/daoli_audit.json#L602) · [事后消融与逐项核对](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
+
 **过问为何失败。** 在 WALL_C4 中，80/80 的首个失效原因为 `reserve_depletion`，0/80 为 `suspicion_rupture`。首破发生在第 18–19 步，彼时怀疑最大值仅 0.905136，低于阈值 8。唯一越过 Ville 阈值 20 的良性种子 94115（1/80）在第 3 步报警，第 18 步耗竭。模拟器在失效后继续记录，至 t=79 该种子的怀疑达 4610.101989（约 4610.10）。它单独给全组终疑均值贡献 57.626，约占 99.97%。故全组均值达 57.644461（约 57.64），中位数仅 0.015449。这里必须分别记录报警、首破与终点，才能读对失败原因。
 
-**边界零假设。** 在独立偶数种子 960002–964000 上直接调用冻结生产函数，令每次良性摩擦概率恰为 p₀=0.15。阈值 20 对应 α=0.05。每策略 2,000 幕，有闸询问（每幕 40 次）越界 30/2000 = 0.015，每步过问（80 次）越界 39/2000 = 0.0195。两者均 ≤0.05。这些是频率估计；§2 的 Ville 界依赖逐历史的条件零假设，实验室使用变点混合，§8 的形式声明使用单起点 KT。
+**边界零假设。** 在独立偶数种子 960002–964000 上直接调用冻结生产函数，令每次良性摩擦概率恰为 p₀=0.15。阈值 20 对应 α=0.05。每策略 2,000 幕，有闸询问（每幕至多 40 次，未报警幕为 40 次）越界 30/2000 = 0.015，每步过问（80 次）越界 39/2000 = 0.0195。两者均 ≤0.05。这些是频率估计；§2 的 Ville 界依赖逐历史的条件零假设，实验室使用变点混合，§8 的形式声明使用单起点 KT。
 
-**C2 位次敏感性。** 固定效法和学习成本 0.22，在技能约 1.45 时模拟器的可持续边界估算 β*≈0.86988。β 取 0.25、0.70、0.85 时双人存活率均为 1.0，A 的平均终储备却已从 25.0 经 24.811292 降至 13.010684。β 取 1.00、1.22 时努力达上限 2.50，双方均崩塌，平均首破步为 23.062、15.213。扫描没有在 0.87 精确采点。此处的随机互相出价与截断规则不同于 §2.7 的二次效用，数值阈值不能互换。
+**C2 位次敏感性。** 固定效法和学习成本 0.22，冻结协议第 17 行写作 β*≈0.846。按匹配技能 s≈1.45 代入均场收支式，得 β* = 1 − 0.45 × 0.12 / (0.70 + 0.30 × 1.45 − 0.72) ≈ 0.86988。β 取 0.25、0.70、0.85 时双人存活率均为 1.0，A 的平均终储备却已从 25.0 经 24.811292 降至 13.010684。β 取 1.00、1.22 时努力达上限 2.50，双方均崩塌，平均首破步为 23.062、15.213。扫描没有在 0.87 精确采点。此处的随机互相出价与截断规则不同于 §2.7 的二次效用，数值阈值不能互换。
 
-**C3 嵌套深度。** 固定非欺骗伙伴及成本 `0.08(2ᵈ−1)`，逐一改变 d。窗口两侧失效原因不同；一边缺信息，另一边已读准但付不起。
+**C3 嵌套深度。** 冻结 C3 是成本表敏感性模型。所有 d≥1 执行同一预测 `pred_belief = cue_b`，深度仅改变预设开支 `0.08(2ᵈ−1)`。三层和四层期望净漂移均为负，在有限时域内分别仍有 20% 和 0% 存活。
 
 | d | 每步成本 | 预期净漂移 | 匹配率 | 存活率 |
 |---:|---:|---:|---:|---:|
@@ -165,7 +171,7 @@ M2 预期，在资源有限且行动会改变下次观察的任务中，只要�
 | 3 | 0.56 | −0.1500 | 0.941406 | 0.2 |
 | 4 | 1.20 | −0.7900 | 0.941406 | 0.0 |
 
-扫描沿用各机制的 80 个配对种子，属于冻结后解释；C3 的三层仍有 20% 存活。上述诊断均未计入 10 项预注册判据。[事后诊断与逐种子明细](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
+扫描沿用各机制的 80 个配对种子，属于冻结后解释。上述诊断均未计入 10 项预注册判据。[事后诊断与逐种子明细](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
 
 ## 7. AI 对齐的架构推论与规范边界
 
@@ -221,25 +227,32 @@ M2 预期，在资源有限且行动会改变下次观察的任务中，只要�
 | `C8.3` | `CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation` | `Std 3` | [CognitiveAttractorsPhaseTransitions.lean#L750](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L750) | 具象被动两信道 maxActionKL=0，任意检验及时域两类错误之和为 1。主动一步的 KL>0，两错各 1/4，期望停时 1 达下界。另在 0<p₀<1、0<α、每个历史下 K 的 true 条件概率 ≤p₀ 时，单起点 KT 过程截至任意 T 越过 1/α 的概率 ≤α。 |
 | `C8.4` | `CognitiveAttractorsDynamics.cognitive_phase_transitions_master_synthesis` | `Std 3` | [CognitiveAttractorsPhaseTransitions.lean#L788](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L788) | 选定实例合取固定消费保核与棘轮第 7 步破线、红皇后第 6 步双破线、阻尼储能与饱和盒不变、冻结误差 4 与锚定误差趋零、被动/主动信道分离，以及 p₀=1/4 时任意 T 的 KT 越界概率 ≤1/10。 |
 
+从仓库根目录先核验冻结执行参数和四份源码，再执行清单的负向测试。Lean 回执和 31 个锚点的命令见 [复现说明](README.md)。
+
+```sh
+python3 -B -O experiments/cognitive-attractors-lab/verify_freeze_manifest.py
+python3 -B -O -m unittest experiments/cognitive-attractors-lab/test_verify_freeze_manifest.py -v
+```
+
 ## 参考文献
 
-- Brickman, P. & Campbell, D. T. (1971). Hedonic relativism and planning the good society. In *Adaptation-Level Theory*.
-- Frederick, S. & Loewenstein, G. (1999). Hedonic adaptation. In *Well-Being: The Foundations of Hedonic Psychology*.
-- Diener, E., Lucas, R. E. & Scollon, C. N. (2006). Beyond the hedonic treadmill. *American Psychologist*.
-- Lucas, R. E. (2007). Long-term disability is associated with lasting changes in subjective well-being. *Journal of Personality and Social Psychology*.
-- Clark, A. E., D’Ambrosio, C. & Ghislandi, S. (2016). Adaptation to poverty in long-run panel data. *Review of Economics and Statistics*.
-- Ryff, C. D. (1989). Happiness is everything, or is it? Explorations on the meaning of psychological well-being. *Journal of Personality and Social Psychology*.
-- Frank, R. H. (1985). *Choosing the Right Pond: Human Behavior and the Quest for Status*. Oxford University Press.
-- Solnick, S. J. & Hemenway, D. (1998). Is more always better? A survey on positional concerns. *Journal of Economic Behavior & Organization*.
-- Van de Ven, N., Zeelenberg, M. & Pieters, R. (2009). Leveling up and down. *Emotion*.
-- Premack, D. & Woodruff, G. (1978). Does the chimpanzee have a theory of mind? *Behavioral and Brain Sciences*.
-- Wimmer, H. & Perner, J. (1983). Beliefs about beliefs. *Cognition*.
-- Apperly, I. A. & Butterfill, S. A. (2009). Do humans have two systems to track beliefs and belief-like states? *Psychological Review*.
-- Schurz, M. et al. (2014). Fractionating theory of mind. *Neuroscience & Biobehavioral Reviews*.
-- Kulke, L. et al. (2018). Is implicit theory of mind a real and robust phenomenon? Results from a systematic replication study. *Psychological Science*.
-- Freeman, D. (2007). Suspicious minds: The psychology of persecutory delusions. *Clinical Psychology Review*.
-- Freeman, D. et al. (2016). Virtual reality in the treatment of persecutory delusions. *British Journal of Psychiatry*.
-- Jones, D. N. & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3). *Assessment*.
-- Bereczkei, T. (2018). *Machiavellianism: The Psychology of Manipulation*. Routledge.
-- Kajonius, P. J. & Björkman, T. (2020). Individuals with dark traits have the ability but not the disposition to empathize. *Personality and Individual Differences*.
-- Blötner, C., Steinmayr, R. & Bergold, S. (2021). Malicious mind readers? A meta-analysis on Machiavellianism and cognitive and affective empathy. *Personality and Individual Differences*.
+- Brickman, P., & Campbell, D. T. (1971). Hedonic relativism and planning the good society. In M. H. Appley (Ed.), *Adaptation-Level Theory: A Symposium* (pp. 287–302). Academic Press. [World Database of Happiness, record 244](https://worlddatabaseofhappiness.eur.nl/publications/hedonic-relativism-and-planning-the-good-society-244/)
+- Frederick, S., & Loewenstein, G. (1999). Hedonic adaptation. In D. Kahneman, E. Diener, & N. Schwarz (Eds.), *Well-Being: The Foundations of Hedonic Psychology* (pp. 302–329). Russell Sage Foundation. [Author’s chapter copy](https://www.cmu.edu/dietrich/sds/docs/loewenstein/HedonicAdaptation.pdf)
+- Diener, E., Lucas, R. E., & Scollon, C. N. (2006). Beyond the hedonic treadmill: Revising the adaptation theory of well-being. *American Psychologist, 61*(4), 305–314. [PMID 16719675](https://pubmed.ncbi.nlm.nih.gov/16719675/)
+- Lucas, R. E. (2007). Long-term disability is associated with lasting changes in subjective well-being: Evidence from two nationally representative longitudinal studies. *Journal of Personality and Social Psychology, 92*(4), 717–730. [PMID 17469954](https://pubmed.ncbi.nlm.nih.gov/17469954/)
+- Clark, A. E., D’Ambrosio, C., & Ghislandi, S. (2016). Adaptation to poverty in long-run panel data. *The Review of Economics and Statistics, 98*(3), 591–600. [PMCID PMC5501298](https://pmc.ncbi.nlm.nih.gov/articles/PMC5501298/)
+- Ryff, C. D. (1989). Happiness is everything, or is it? Explorations on the meaning of psychological well-being. *Journal of Personality and Social Psychology, 57*(6), 1069–1081. [DOI](https://doi.org/10.1037/0022-3514.57.6.1069)
+- Frank, R. H. (1985). *Choosing the Right Pond: Human Behavior and the Quest for Status*. Oxford University Press. ISBN 0-19-503520-8. [British National Bibliography](https://obnb.uk/p11946735-choosing-the-right-pond-human-behavior-and-the-quest-for-status)
+- Solnick, S. J., & Hemenway, D. (1998). Is more always better? A survey on positional concerns. *Journal of Economic Behavior & Organization, 37*(3), 373–383. [DOI](https://doi.org/10.1016/S0167-2681%2898%2900089-4)
+- van de Ven, N., Zeelenberg, M., & Pieters, R. (2009). Leveling up and down: The experiences of benign and malicious envy. *Emotion, 9*(3), 419–429. [DOI](https://doi.org/10.1037/a0015669)
+- Premack, D., & Woodruff, G. (1978). Does the chimpanzee have a theory of mind? *Behavioral and Brain Sciences, 1*(4), 515–526. [DOI](https://doi.org/10.1017/S0140525X00076512)
+- Wimmer, H., & Perner, J. (1983). Beliefs about beliefs: Representation and constraining function of wrong beliefs in young children’s understanding of deception. *Cognition, 13*(1), 103–128. [DOI](https://doi.org/10.1016/0010-0277%2883%2990004-5)
+- Apperly, I. A., & Butterfill, S. A. (2009). Do humans have two systems to track beliefs and belief-like states? *Psychological Review, 116*(4), 953–970. [DOI](https://doi.org/10.1037/a0016923)
+- Schurz, M., Radua, J., Aichhorn, M., Richlan, F., & Perner, J. (2014). Fractionating theory of mind: A meta-analysis of functional brain imaging studies. *Neuroscience & Biobehavioral Reviews, 42*, 9–34. [DOI](https://doi.org/10.1016/j.neubiorev.2014.01.009)
+- Kulke, L., von Duhn, B., Schneider, D., & Rakoczy, H. (2018). Is implicit theory of mind a real and robust phenomenon? Results from a systematic replication study. *Psychological Science, 29*(6), 888–900. [DOI](https://doi.org/10.1177/0956797617747090)
+- Freeman, D. (2007). Suspicious minds: The psychology of persecutory delusions. *Clinical Psychology Review, 27*(4), 425–457. [DOI](https://doi.org/10.1016/j.cpr.2006.10.004)
+- Freeman, D., Bradley, J., Antley, A., Bourke, E., DeWeever, N., Evans, N., Černis, E., Sheaves, B., Waite, F., Dunn, G., Slater, M., & Clark, D. M. (2016). Virtual reality in the treatment of persecutory delusions: Randomised controlled experimental study testing how to reduce delusional conviction. *The British Journal of Psychiatry, 209*(1), 62–67. [DOI](https://doi.org/10.1192/bjp.bp.115.176438)
+- Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. *Assessment, 21*(1), 28–41. [DOI](https://doi.org/10.1177/1073191113514105)
+- Bereczkei, T. (2018). *Machiavellianism: The Psychology of Manipulation*. Routledge. [DOI](https://doi.org/10.4324/9781315106922)
+- Kajonius, P. J., & Björkman, T. (2020). Individuals with dark traits have the ability but not the disposition to empathize. *Personality and Individual Differences, 155*, article 109716. [DOI](https://doi.org/10.1016/j.paid.2019.109716)
+- Blötner, C., Steinmayr, R., & Bergold, S. (2021). Malicious mind readers? A meta-analysis on Machiavellianism and cognitive and affective empathy. *Personality and Individual Differences, 181*, article 111023. [DOI](https://doi.org/10.1016/j.paid.2021.111023)

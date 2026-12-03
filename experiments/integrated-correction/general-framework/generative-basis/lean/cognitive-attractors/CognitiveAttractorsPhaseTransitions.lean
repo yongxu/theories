@@ -571,17 +571,17 @@ noncomputable def tomOrbit (lam eta w_true m₀ : ℝ) : ℕ → ℝ
   | t + 1 => tomStep lam eta (tomOrbit lam eta w_true m₀ t) w_true
 
 /-- **Theorem 3.1 (`tom_paranoia_spiral_vs_damped_mentalizing_dichotomy`):**
-Coupled Theory-of-Mind paranoia phase dichotomy on two actually benign agents (`trueHostile = 0`,
-true benign equilibrium `(0, 0)`) joining `OperationalSpace.Willems` and
-`OverlappingBoundaries.StoppingConflictDynamics`:
-1. When mutual projection/attribution gains satisfy `γ₁ * γ₂ > 1`, ANY arbitrarily small non-zero
-   initial misunderstanding `p₀ ≠ (0, 0)` escapes EVERY finite positive-weight benign sublevel `R`
-   in `2k` steps (`¬ Becoming.Viability.Kernel`);
-2. Introducing reality-damping `μ₁, μ₂ ≤ 1` compressing `((1 - μ₁) * γ₁) * ((1 - μ₂) * γ₂) ≤ 1`
-   restores eternal `Becoming.Viability.Kernel`;
-3. Saturated deadband communication (`zhigeCoupledProcess`) keeps mutual suspicion inside
-   `[-cap₁, cap₁] × [-cap₂, cap₂]` forever, outputs `(0, 0)` inside the misunderstanding deadband
-   `|p.2| ≤ τ₁ ∧ |p.1| ≤ τ₂`, and still registers genuine hostility exceeding `τ₁`. -/
+For coupled projection dynamics with equilibrium `(0, 0)`, assume positive gains
+`γ₁, γ₂`, positive weights `w₁, w₂`, and a nonzero initial pair `p₀`.
+1. When `γ₁ * γ₂ > 1`, the undamped trajectory exceeds the weighted storage threshold
+   `R` at some even step `2k` and lies outside the corresponding viability kernel initially.
+2. For `μ₁, μ₂ ≤ 1` and `((1 - μ₁) * γ₁) * ((1 - μ₂) * γ₂) ≤ 1`,
+   initial membership in the damped storage sublevel at `R` gives its invariance.
+3. With nonnegative caps and initial box membership, the saturated process preserves
+   `[-cap₁, cap₁] × [-cap₂, cap₂]`. Both outputs vanish in the deadband
+   `|p.2| ≤ τ₁ ∧ |p.1| ≤ τ₂`. For an input with `τ₁ < |x|`,
+   if `deter ≤ γ₁ * |x|` and `deter ≤ cap₁`, its first response satisfies
+   `deter ≤ |zhigePush cap₁ τ₁ γ₁ x|`. -/
 theorem tom_paranoia_spiral_vs_damped_mentalizing_dichotomy
     {γ₁ γ₂ μ₁ μ₂ cap₁ cap₂ τ₁ τ₂ R : ℝ}
     (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hEsc : 1 < γ₁ * γ₂)

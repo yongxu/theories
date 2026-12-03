@@ -3,7 +3,7 @@
   "paper": "cognitive-attractors-and-theory-of-mind",
   "row": "EA2",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-  "receipt_sha256": "1236a299ea8b4c1ec91ff1c7f22faa9c1205c249c159cc7969a7c85aa909538e",
+  "receipt_sha256": "57d217be48601206a3306dddb65d5c4c9f397cfbb625e8f283e5517f8ce4b9cb",
   "total_authored_theorems_in_package": 38,
   "anchors": [
     {

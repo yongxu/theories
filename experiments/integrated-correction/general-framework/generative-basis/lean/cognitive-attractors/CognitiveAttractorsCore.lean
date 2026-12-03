@@ -513,10 +513,10 @@ def PosBetter (a₁ b₁ a₂ b₂ : Nat) : Prop :=
   a₁ + b₂ > a₂ + b₁
 
 /-- **Theorem 2.2 (`positional_score_prefers_sabotage_over_mutual_growth`):**
-Whenever sabotage costs the actor strictly less than it harms the peer (`cSelf < cOther`),
+With affordable losses `cSelf ≤ sA` and `cOther ≤ sB`, and greater harm to the peer (`cSelf < cOther`),
 pure relative-position optimization (`PosBetter`) strictly prefers destructive sabotage
 `(sA - cSelf, sB - cOther)` over mutually beneficial growth `(sA + g, sB + g + 1)`, EVEN THOUGH
-joint reserve strictly collapses `(sA - cSelf) + (sB - cOther) < sA + sB < (sA + g) + (sB + g + 1)`. -/
+joint reserve strictly decreases `(sA - cSelf) + (sB - cOther) < sA + sB < (sA + g) + (sB + g + 1)`. -/
 theorem positional_score_prefers_sabotage_over_mutual_growth
     (sA sB cSelf cOther g : Nat)
     (hCost : cSelf < cOther) (hLeA : cSelf ≤ sA) (hLeB : cOther ≤ sB) :
@@ -1550,11 +1550,11 @@ theorem cognitive_firewall2_dynamics_never_entail_normative_care
 /-- **Theorem 4.3 (`cognitive_core_master_theorem`):**
 Unified L1 zero-axiom master witness collecting all four structural pillars and both Firewalls:
 1. Joy / Sufficiency vs. Hedonic Neutral Trap vs. Craving Ratchet 3-way separation on `⟨1, 2⟩`;
-2. Positional sabotage dominance (`PosBetter 4 3 6 7` with joint collapse), `RelativePosition`
+2. Positional sabotage dominance (`PosBetter 4 3 6 7` with a joint decrease), `RelativePosition`
    same-position fate split, and 3-way `EnvyMode` separation on `⟨1, 3, 3, 3⟩`;
-3. 0th-order egocentric ToM blindness + 1st-order `Gfp` preservation, ToM nesting-depth metabolic
-   sweet spot (`1 < 2 < 4` with middle burden `≤ 4`), 3-way `openInquiryToM` vs. `passiveSuspicion`
-   vs. `sealedParanoia` (`疑心生暗鬼`), and Machiavellian ToM accuracy firewall witness;
+3. Selected aligned/misaligned core membership and nonmembership, ordered partition sizes
+   and the middle burden bound, open inquiry viability and attainable trust, sealed inquiry
+   closure and loss of both properties, and the Machiavellian ToM accuracy witness;
 4. Firewall 1 (`PremiseRecognition`) AND Firewall 2 (`EvaluativeIndependence.Independent.not_entails`). -/
 theorem cognitive_core_master_theorem :
     ((Viability.Kernel (desireProcess .liveJoySufficiency 2 1 1) (fun s => 2 ≤ s.res) ⟨1, 2⟩ ∧

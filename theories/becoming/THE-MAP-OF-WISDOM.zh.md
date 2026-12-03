@@ -2,7 +2,7 @@
 
 [English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
 
-*2026 年 11 月 28 日版（2026 年 12 月 3 日更新），约需 22–29 分钟读完。*
+*2026 年 11 月 28 日版（2026 年 12 月 3 日更新），约需 23–29 分钟读完。*
 
 > **在碰任何数学之前，先问三个问题：**
 > **是什么维系它继续下去？哪些变化能到达它的决策？它们何时还来得及改变走向？**
@@ -90,7 +90,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 [Paper 10](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md)（EA2）补上三族，形式包共 **38 条 Lean 4 定理（26 条零公理 L1 + 12 条 Std 3 L2）**。知足（够）能积出余裕，贪求棘轮则吃光起初的盈余。见贤思齐能缩小技能差距，恶意妒忌和红皇后争位却可耗尽双方。递归心智理论能帮助澄清误会，也可能因自封而加深猜疑。同样读准伙伴，行动仍可分为关切与攫取。冻结合成实验 `cognitive-attractors-lab` v1.0.0 共 1,360 幕，10/10 项判据吻合。过度询问的 80 幕全因储备耗竭而首破，逐步追踪才分清报警与首破的先后。[形式锚点](../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2) · [留出结果](../../experiments/cognitive-attractors-lab/RESULTS.md) · [事后诊断](../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
 
-两道严格的防火墙守住这座桥梁。其一（**防火墙一／规则 2**），预注册的合成压力实验室（[`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md)）只检验动力学模型一致性，从不替代真实神经科学或动物行为学实测：其 `v2.0.0` 留出运行（`1,360` 幕，`N = 80`/臂）匹配 **`9/10`** 项预注册判据（`8/9` 行为／壁垒判据 + `1/1` 软件防火墙锁，在 `14` 条含崩塌指标流上锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），诚实保留 **`H-A1-1` 为 `UNEXPECTED`**（`ScalarUtility` 存活 `31/80 = 0.3875`，高于严格的 `0.25` 上限，尽管仍显著败给四模情绪路由器的 `80/80`，`p = 3.55e-15`），并原样封存历史 `v1.1.0`（`7/10`）结果。其二（**防火墙二／`not_entails`**），任何对情绪或心智理论的描述性动力学都永不逻辑强推「生生」——真实心智既长出恻隐与修补，也长出部落排斥与掠夺算计。
+两道严格的防火墙守住这座桥梁。其一（**防火墙一／规则 2**），预注册的合成压力实验室（[`affective-attractors-lab`](../../experiments/affective-attractors-lab/RESULTS.md)）只检验动力学模型一致性，从不替代真实神经科学或动物行为学实测：其 `v2.0.0` 留出运行（`1,360` 幕，`N = 80`/臂）匹配 **`9/10`** 项预注册判据（`8/9` 行为／壁垒判据 + `1/1` 软件防火墙锁，在 `14` 条含崩塌指标流上锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），诚实保留 **`H-A1-1` 为 `UNEXPECTED`**（`ScalarUtility` 存活 `31/80 = 0.3875`，高于严格的 `0.25` 上限，尽管仍显著败给四模情绪路由器的 `80/80`，`p = 3.55e-15`），并原样封存历史 `v1.1.0`（`7/10`）结果。其二（**防火墙二／`not_entails`**），若描述律满足参数独立性 `ParamIndep law`，在动力学 d 上有见证 `law d v`，且同一 d 上存在使 `¬ Target v₀` 成立的反赋值 v₀，则该律不能普遍推出这一关切目标。
 
 ---
 
@@ -126,7 +126,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 恰恰就在这里，我们的 Lean 核心立下一道朴素而严格的逻辑边界，不论模型是哪一种：
 
-> **一条只谈动力学的定律从不提及「谁的损失算数」——因此没有任何可满足的纯动力学律，能在逻辑上迫使一个主体去在乎那些「伤害了也永不反噬回来」的单向依存者。**
+> **固定同一动力学 d。若关切单向依存者是目标，描述律满足 `ParamIndep law` 且有见证 `law d v`，而反赋值 v₀ 满足 `¬ Target v₀`，则在 v₀ 上描述律仍成立，关切目标却落空。**
 
 仅靠动力学推不出悬空的「应该」。是非在演化之中形成，形成于人，也形成于 AI。
 

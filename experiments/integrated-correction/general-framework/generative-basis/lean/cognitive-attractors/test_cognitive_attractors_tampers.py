@@ -9,9 +9,11 @@ PhaseTransitions (L2) policies plus escape tokens (`unsafe`, `@[extern]`, `@[imp
 from __future__ import annotations
 
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
@@ -156,17 +158,57 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
                 checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
 
     def test_10_compiler_helper_requires_both_no_decl_range_and_known_pattern(self) -> None:
-        for kind in ("theorem", "def", "inductive"):
-            with self.subTest(kind=kind):
-                self.assertFalse(checker.is_compiler_helper("CognitiveAttractors.sneakyDecl", kind, False, False))
-                self.assertFalse(checker.is_compiler_helper("CognitiveAttractors.ToMRouter.mk.injEq", kind, True, True))
-                self.assertFalse(checker.is_compiler_helper("CognitiveAttractors.foo._proof_1", kind, True, False))
-                self.assertFalse(checker.is_compiler_helper("CognitiveAttractors.fake.mk.injEq", kind, False, False))
-                self.assertFalse(checker.is_compiler_helper("CognitiveAttractors.ToMRouter.unknown", kind, False, True))
+        helper = checker.is_compiler_helper
         for kind in ("ctor", "recursor"):
-            self.assertTrue(checker.is_compiler_helper("CognitiveAttractors.ToMRouter.mk", kind, True, True))
-        self.assertTrue(checker.is_compiler_helper("CognitiveAttractors.ToMRouter.mk.injEq", "theorem", False, True))
-        self.assertTrue(checker.is_compiler_helper("CognitiveAttractors.foo._proof_1", "theorem", False, False))
+            self.assertTrue(helper("T.mk", kind, False, True, False))
+            self.assertFalse(helper("T.mk", kind, True, True, False))
+        self.assertTrue(helper("T.mk.injEq", "theorem", False, True, False))
+        self.assertFalse(helper("T.mk.injEq", "theorem", True, True, False))
+        self.assertFalse(helper("T.mk.injEq", "theorem", False, False, True))
+        for suffix in checker.DEF_EQ_SUFFIXES:
+            self.assertTrue(helper("f" + suffix, "theorem", False, False, True))
+            self.assertFalse(helper("f" + suffix, "theorem", False, True, False))
+            self.assertFalse(helper("f" + suffix, "def", False, False, True))
+            self.assertFalse(helper("f" + suffix, "theorem", True, False, True))
+        for suffix in ("._proof_1", "._match_1", "._simp_1", ".eq_10", ".eq_1.extra"):
+            self.assertFalse(helper("f" + suffix, "theorem", False, False, True))
+
+    def test_11_rejects_programmatic_run_elab_proof_injection(self) -> None:
+        name = "CognitiveAttractors.fake._proof_1"
+        self.assertFalse(checker.is_compiler_helper(name, "theorem", False, False, False))
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "AuditFixture.lean"
+            for token in ("run_elab", "addDecl", "run_cmd", "addAndCompile", "macro_rules",
+                          "macro", "elab_rules", "elab", "syntax"):
+                with self.subTest(token=token):
+                    path.write_text(token + "\n")
+                    with self.assertRaisesRegex(RuntimeError, "Forbidden token.*" + token):
+                        checker.scan_source(path, checker.CORE_FORBIDDEN_IMPORTS)
+
+            # Live Lean 4 programmatic-declaration injection test (referee's exact attack):
+            # bypasses scan_source and verifies compile_and_audit_module rejects the injected
+            # range-free `CognitiveAttractors.fake._proof_1` with `[propext]`.
+            live_attack = Path(td) / "LiveProgAttack.lean"
+            live_attack.write_text(
+                "import Lean.Elab.Command\n"
+                "open Lean in\n"
+                "run_elab do\n"
+                "  let t := mkConst ``True\n"
+                "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                "  let pf := mkApp3 (mkConst ``propext) t t (mkApp (mkConst ``Iff.rfl) t)\n"
+                "  addDecl (.thmDecl { name := `CognitiveAttractors.fake._proof_1, "
+                "levelParams := [], type := ty, value := pf })\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms.*propext.*fake\._proof_1"):
+                checker.compile_and_audit_module(
+                    live_attack,
+                    "LiveProgAttack",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset(),
+                )
 
 
 if __name__ == "__main__":

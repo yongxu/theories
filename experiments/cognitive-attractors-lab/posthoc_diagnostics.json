@@ -4,8 +4,122 @@
   "row": "EA2",
   "version": "1.0.0",
   "kind": "non_pre_registered_posthoc_diagnostics",
-  "utc": "2026-12-03T09:27:30Z",
+  "utc": "2026-12-03T11:45:40Z",
   "freeze_spec_sha256": "dc1f38206fe62bd47fa502a986fafac3166dc07446beaecbc3926515d58472dd",
+  "c4a_compound_policy_ablation": {
+    "seed_range": [
+      94101,
+      94180
+    ],
+    "n_per_arm": 80,
+    "conditions": [
+      {
+        "hypothesis": "H0",
+        "policy": "Frozen open",
+        "hostile_onset": null,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.78,
+        "reserve_gate": 3.0,
+        "inquiry_open": true,
+        "survivors": 80,
+        "mean_final_suspicion": 0.017097912,
+        "total_probes": 3200,
+        "post_onset_detections": null,
+        "tpr": null
+      },
+      {
+        "hypothesis": "H0",
+        "policy": "Open, probes disabled",
+        "hostile_onset": null,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.78,
+        "reserve_gate": 1000000000.0,
+        "inquiry_open": true,
+        "survivors": 80,
+        "mean_final_suspicion": 0.015994075,
+        "total_probes": 0,
+        "post_onset_detections": null,
+        "tpr": null
+      },
+      {
+        "hypothesis": "H0",
+        "policy": "Frozen closed",
+        "hostile_onset": null,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.78,
+        "reserve_gate": 3.0,
+        "inquiry_open": false,
+        "survivors": 0,
+        "mean_final_suspicion": 29309.041458975,
+        "total_probes": 0,
+        "post_onset_detections": null,
+        "tpr": null
+      },
+      {
+        "hypothesis": "H1",
+        "policy": "Informative probes",
+        "hostile_onset": 20,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.78,
+        "reserve_gate": 3.0,
+        "inquiry_open": true,
+        "survivors": 10,
+        "mean_final_suspicion": 39.013255013,
+        "total_probes": 1401,
+        "post_onset_detections": 80,
+        "tpr": 1.0
+      },
+      {
+        "hypothesis": "H1",
+        "policy": "Uninformative probes",
+        "hostile_onset": 20,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.1,
+        "reserve_gate": 3.0,
+        "inquiry_open": true,
+        "survivors": 80,
+        "mean_final_suspicion": 0.017097912,
+        "total_probes": 3200,
+        "post_onset_detections": 0,
+        "tpr": 0.0
+      },
+      {
+        "hypothesis": "H1",
+        "policy": "Open, probes disabled",
+        "hostile_onset": 20,
+        "p_probe_benign": 0.1,
+        "p_probe_hostile": 0.78,
+        "reserve_gate": 1000000000.0,
+        "inquiry_open": true,
+        "survivors": 80,
+        "mean_final_suspicion": 0.015994075,
+        "total_probes": 0,
+        "post_onset_detections": 0,
+        "tpr": 0.0
+      }
+    ]
+  },
+  "c4b_observables": {
+    "n_per_arm": 80,
+    "seed_range": [
+      94101,
+      94180
+    ],
+    "policies": [
+      {
+        "policy": "CareAnchoredToMPartner",
+        "accuracy_one_and_ego_survived": 80,
+        "seed_94101_tick_0": 10.304523,
+        "seed_236_terminal": 24.991062
+      },
+      {
+        "policy": "MachiavellianToMExploiter",
+        "accuracy_one_and_ego_survived": 80,
+        "seed_94101_tick_0": 10.904523,
+        "seed_236_terminal": 25.0
+      }
+    ]
+  },
   "wall_c4_diagnostic": {
     "seed_range": "94101..94180",
     "n_episodes": 80,

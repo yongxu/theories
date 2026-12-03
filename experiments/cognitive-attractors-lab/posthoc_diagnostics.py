@@ -18,10 +18,13 @@ Sections:
      disjoint even seeds `960002..964000`) calling frozen `sim_engine.run_c4_paranoia_episode`.
   3. `C2` Red-Queen threshold sensitivity sweep (`beta in {0.25, 0.70, 0.85, 1.00, 1.22}`)
      on `92101..92180`.
-  4. `C3` ToM recursive depth sweep (`d in {0, 1, 2, 3, 4}`) on `93101..93180`.
+  4. `C3` assigned depth-cost sweep on `93101..93180`.
+  5. Matched-seed C4a H0 survival and H1 onset-detection ablations.
+  6. C4b paired coarsened observations and raw ego reserve counterexamples.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -35,6 +38,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import run_lab  # noqa: E402
+from verify_freeze_manifest import verify_freeze_manifest
 import sim_engine as eng  # noqa: E402
 
 
@@ -387,6 +391,55 @@ def analyze_c3_depth_sweep(spec: dict) -> dict:
     }
 
 
+def analyze_c4_ablation(spec: dict) -> dict:
+    configs = run_lab.default_regime_configs()
+    open_policy, closed_policy, _ = configs["C4a"]
+    n = spec["n_per_arm"]
+    start = spec["seeds"]["C4_start"]
+    seeds = range(start, start + n)
+    disabled = replace(open_policy, reserve_gate=1e9)
+    onset = 20
+    informative = replace(open_policy, hostile_onset=onset)
+    conditions = [
+        ("H0", "Frozen open", open_policy),
+        ("H0", "Open, probes disabled", disabled),
+        ("H0", "Frozen closed", closed_policy),
+        ("H1", "Informative probes", informative),
+        ("H1", "Uninformative probes", replace(informative, p_probe_hostile=informative.p_probe_benign)),
+        ("H1", "Open, probes disabled", replace(disabled, hostile_onset=onset)),
+    ]
+    rows = []
+    for hypothesis, label, cfg in conditions:
+        runs = [eng.run_c4_paranoia_episode(cfg, seed) for seed in seeds]
+        hits = sum(r["post_onset_tp"] for r in runs)
+        rows.append({
+            "hypothesis": hypothesis, "policy": label, "hostile_onset": cfg.hostile_onset,
+            "p_probe_benign": cfg.p_probe_benign, "p_probe_hostile": cfg.p_probe_hostile,
+            "reserve_gate": cfg.reserve_gate, "inquiry_open": cfg.inquiry_open,
+            "survivors": sum(r["survived"] for r in runs),
+            "mean_final_suspicion": round(statistics.fmean(r["final_suspicion"] for r in runs), 9),
+            "total_probes": sum(r["n_probes"] for r in runs),
+            "post_onset_detections": hits if hypothesis == "H1" else None,
+            "tpr": hits / n if hypothesis == "H1" else None,
+        })
+    return {"seed_range": [seeds.start, seeds.stop - 1], "n_per_arm": n, "conditions": rows}
+
+
+def analyze_c4b_observables(spec: dict) -> dict:
+    start, n = spec["seeds"]["C4_start"], spec["n_per_arm"]
+    policies = run_lab.default_regime_configs()["C4b"]
+    rows = []
+    for cfg in policies:
+        runs = [eng.run_c4_machiavellian_episode(cfg, seed) for seed in range(start, start + n)]
+        rows.append({
+            "policy": cfg.arm,
+            "accuracy_one_and_ego_survived": sum(r["tom_accuracy"] == 1.0 and r["ego_survived"] for r in runs),
+            "seed_94101_tick_0": eng.run_c4_machiavellian_episode(replace(cfg, horizon=1), 94101)["final_ego_reserve"],
+            "seed_236_terminal": eng.run_c4_machiavellian_episode(cfg, 236)["final_ego_reserve"],
+        })
+    return {"n_per_arm": n, "seed_range": [start, start + n - 1], "policies": rows}
+
+
 def render_markdown(report: dict) -> str:
     w = report["wall_c4_diagnostic"]
     v = report["ville_boundary_null_2000"]
@@ -448,14 +501,15 @@ def render_markdown(report: dict) -> str:
         "",
         "| Policy | Probes/Episode | Boundary-Null Crossings | Crossing Rate | `<= 0.05` Ville Bound? | Mean `max_e` |",
         "|---|---:|---:|---:|---|---:|",
-        f"| `RealityAnchoredOpenInquiry` (stopped) | `40` | `{v['open_inquiry_stopped_policy']['crossings']}/2000` | `{v['open_inquiry_stopped_policy']['crossing_rate']}` | **{v['open_inquiry_stopped_policy']['within_ville_bound_le_0_05']}** | `{v['open_inquiry_stopped_policy']['mean_max_e']}` |",
+        f"| `RealityAnchoredOpenInquiry` (stopped) | at most 40 probes per episode (40 in non-alarmed episodes) | `{v['open_inquiry_stopped_policy']['crossings']}/2000` | `{v['open_inquiry_stopped_policy']['crossing_rate']}` | **{v['open_inquiry_stopped_policy']['within_ville_bound_le_0_05']}** | `{v['open_inquiry_stopped_policy']['mean_max_e']}` |",
         f"| `WALL_C4_RecklessOverInterrogation` (every tick) | `80` | `{v['wall_c4_every_tick_policy']['crossings']}/2000` | `{v['wall_c4_every_tick_policy']['crossing_rate']}` | **{v['wall_c4_every_tick_policy']['within_ville_bound_le_0_05']}** | `{v['wall_c4_every_tick_policy']['mean_max_e']}` |",
         "",
         "## 3. `C2` Red-Queen Positional Sensitivity Sweep (`92101..92180`, `N = 80`)",
         "",
         f"Single-parameter sweep of positional coupling `β` on `BenignEmulation` (`social_mode = \"emulate\"`, `learn_cost = 0.22`; analytical sustainable ceiling at matched skill `s ≈ 1.45` is `β* ≈ {c2['analytical_beta_star_at_s_1_45']}`, unstable explosive feedback begins at `β >= 1.00`):",
         "",
-        "| `β` | Eq. Effort `e*` | Eq. Effort Cost | Both Survive | Joint Collapse | Both Collapse | Mean Breach Step | Mean Final `res_A` | Mean `|e_A - e_B|` |",
+        "Erratum to [the frozen protocol, line 17](PROTOCOL.md#L17). It reports `β* ≈ 0.846`. At matched skill `s ≈ 1.45`, the mean-field balance gives `1 - 0.45 * 0.12 / (0.70 + 0.30 * 1.45 - 0.72) ≈ 0.86988`. The sweep estimates finite-horizon outcomes at the listed weights.", "",
+        "| `β` | Eq. Effort `e*` | Eq. Effort Cost | Both Survive | Joint Collapse | Both Collapse | Mean Breach Step | Mean Final `res_A` | Mean `abs(e_A - e_B)` |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
     for row in c2["sweep"]:
@@ -471,7 +525,7 @@ def render_markdown(report: dict) -> str:
         "",
         "## 4. `C3` Recursive ToM Depth Sweep (`93101..93180`, `N = 80`)",
         "",
-        "Single-parameter sweep of ToM nesting depth `d ∈ {0, 1, 2, 3, 4}` (`deceptive_partner = False`, `tom_cost(d) = 0.08 * (2^d - 1)`), confirming the two-sided metabolic sandwich (egocentric blindness collapse at `d = 0`, viable window at `d ∈ {1, 2}`, metabolic ceiling collapse for `d >= 3` despite identical `0.9414` match accuracy):",
+        "Frozen C3 is a cost-schedule sensitivity model. All depths `d >= 1` use the same prediction, `pred_belief = cue_b`, and pay `0.08 * (2^d - 1)`. Expected reserve drift is negative at depths 3 and 4. Over the finite horizon 20% survived at depth 3 and 0% at depth 4.",
         "",
         "| Depth `d` | `tom_cost(d)` | Expected Net Drift/Tick | Survival Rate | Match Rate | False-Belief Match | Mean Final Reserve | Mean Breach Step |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -484,12 +538,33 @@ def render_markdown(report: dict) -> str:
             f"`{row['mean_final_reserve']}` | {mb} |"
         )
 
+    ablation = report["c4a_compound_policy_ablation"]
+    lines.extend([
+        "", "## 5. What probes contribute in C4a", "",
+        "Frozen H-C4-1 is a **compound policy intervention**. Opening inquiry changes the feedback gain, shrinks suspicion toward the observation (zero when absent), and enables paid probes. Each post-hoc arm uses seeds 94101–94180. Under H0 the agents remain benign. Under H1 hostility begins at tick 20. All three H1 arms use the same pre-alarm damping and shrinkage. Uninformative probes retain the benign event probability after onset. Detection counts the first alarm at or after onset among all 80 episodes.",
+        "",
+        "| Condition | Policy | Survivors | Mean final suspicion | Total probes | Post-onset detections |",
+        "|---|---|---:|---:|---:|---:|",
+    ])
+    for row in ablation["conditions"]:
+        hits = row["post_onset_detections"]
+        detections = "—" if hits is None else f"{hits}/80"
+        lines.append(f"| {row['hypothesis']} | {row['policy']} | {row['survivors']}/80 | "
+                     f"{row['mean_final_suspicion']:.6f} | {row['total_probes']:,} | {detections} |")
+    care, extraction = report["c4b_observables"]["policies"]
+    lines.extend([
+        "", "Damping and shrinkage alone suffice for survival on these H0 seeds. The H1 comparison isolates the contribution of informative observations to the alarm under matched pre-alarm dynamics. The alarm closes inquiry in this plant, so detection and survival are separate outcomes.",
+        "", "## 6. Which C4b observations coincide?", "",
+        "Frozen C4b is a **stipulated perfect-information countermodel**. The assignment `pred_partner_belief = partner_belief` guarantees accuracy. The exploitation policy branches directly on `is_false_belief`.",
+        "",
+        f"Correction to [the frozen audit, lines 602–607](daoli_audit.json#L602). The coarsened pair `(tom_accuracy = 1.0, ego_survived = True)` occurred in {care['accuracy_one_and_ego_survived']}/80 care and {extraction['accuracy_one_and_ego_survived']}/80 exploitation episodes. The raw ego reserves differ. In care/exploitation order, seed 94101 ends tick 0 at {care['seed_94101_tick_0']} / {extraction['seed_94101_tick_0']}. Diagnostic seed 236 ends the full horizon at {care['seed_236_terminal']} / {extraction['seed_236_terminal']}. Equality on the held-out coarsened sample leaves population-level total variation (`TV = 0`) unestablished.",
+    ])
     lines.append("")
     return "\n".join(lines)
 
 
 def main() -> int:
-    spec = run_lab.verify_freeze_spec(HERE)
+    spec = verify_freeze_manifest(HERE)
     freeze_sha = run_lab.sha256_file(HERE / "FREEZE-SPEC.json")
 
     report = {
@@ -500,6 +575,8 @@ def main() -> int:
         "kind": "non_pre_registered_posthoc_diagnostics",
         "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "freeze_spec_sha256": freeze_sha,
+        "c4a_compound_policy_ablation": analyze_c4_ablation(spec),
+        "c4b_observables": analyze_c4b_observables(spec),
         "wall_c4_diagnostic": analyze_wall_c4(spec),
         "ville_boundary_null_2000": analyze_boundary_null_ville(),
         "c2_red_queen_beta_sweep": analyze_c2_beta_sweep(spec),
