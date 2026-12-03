@@ -11,6 +11,42 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Generative core and relational structure, part 2 of 2
 
+<a id="module-c9449a4a2cad"></a>
+
+<details>
+<summary>ExplanatoryJoiningRegisters.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean`
+
+Imports: `ExplanatoryJoiningAnchors`, `ExplanatoryJoiningBranches`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningRegisters.finite_outcomes_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L26) | 26 |
+| [Generative.ExplanatoryJoiningRegisters.retained_pair_result_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L53) | 53 |
+| [Generative.ExplanatoryJoiningRegisters.step_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L64) | 64 |
+| [Generative.ExplanatoryJoiningRegisters.trace_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L69) | 69 |
+| [Generative.ExplanatoryJoiningRegisters.trace_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L78) | 78 |
+| [Generative.ExplanatoryJoiningRegisters.retained_history_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L88) | 88 |
+| [Generative.ExplanatoryJoiningRegisters.singleton_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L101) | 101 |
+| [Generative.ExplanatoryJoiningRegisters.retained_question_corrects_coarse_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L113) | 113 |
+| [Generative.ExplanatoryJoiningRegisters.coarse_failure_not_related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L122) | 122 |
+| [Generative.ExplanatoryJoiningRegisters.idle_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L129) | 129 |
+| [Generative.ExplanatoryJoiningRegisters.every_exact_account_retains_real_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L136) | 136 |
+
+Definitions and types:
+
+- `abbrev` [Generative.ExplanatoryJoiningRegisters.Command](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L15) (L15)
+- `def` [Generative.ExplanatoryJoiningRegisters.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L17) (L17)
+- `def` [Generative.ExplanatoryJoiningRegisters.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L20) (L20)
+- `def` [Generative.ExplanatoryJoiningRegisters.Related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L24) (L24)
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 <a id="module-940320426d91"></a>
 
 <details>

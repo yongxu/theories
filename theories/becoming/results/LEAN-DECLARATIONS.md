@@ -23,7 +23,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Abstraction, applicability and constitution](lean-declarations/abstraction.md) | 45 | 981 |
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
-| [Generative core and relational structure](lean-declarations/core.md) | 182 | 2,538 |
+| [Generative core and relational structure](lean-declarations/core.md) | 184 | 2,575 |
 | [Other formal studies](lean-declarations/other.md) | 53 | 1,059 |
 
 <a id="按名称查找--find-by-name"></a>
@@ -70,6 +70,8 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Admission.lean](lean-declarations/abstraction.md#module-d133a5ed4253) | Abstraction, applicability and constitution |
 | [AdmissionRevision.lean](lean-declarations/other.md#module-5db887ac5876) | Other formal studies |
 | [AffectedPartyVerification.lean](lean-declarations/becoming-core-part-1.md#module-d2e41a4ba2c3) | Becoming pure core |
+| [AffectiveAttractorsCore.lean](lean-declarations/core-part-1.md#module-89e0a7f51c46) | Generative core and relational structure |
+| [AffectiveAttractorsPhaseTransitions.lean](lean-declarations/core-part-1.md#module-4fbf527e7f1a) | Generative core and relational structure |
 | [AggregationContext.lean](lean-declarations/ethics-part-1.md#module-dd5b30c26cf2) | The ethics and the generative direction |
 | [Agnostic.lean](lean-declarations/becoming-periphery-part-2.md#module-041ba36a8a76) | Becoming active periphery |
 | [AlignmentContinuityCases.lean](lean-declarations/ethics-part-1.md#module-8d8f2a3044e4) | The ethics and the generative direction |
@@ -437,7 +439,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ExplanatoryJoiningContexts.lean](lean-declarations/core-part-1.md#module-769a5201bf7b) | Generative core and relational structure |
 | [ExplanatoryJoiningIncidence.lean](lean-declarations/core-part-1.md#module-18f2f6c6cd8b) | Generative core and relational structure |
 | [ExplanatoryJoiningRefinement.lean](lean-declarations/core-part-1.md#module-265da669f721) | Generative core and relational structure |
-| [ExplanatoryJoiningRegisters.lean](lean-declarations/core-part-1.md#module-c9449a4a2cad) | Generative core and relational structure |
+| [ExplanatoryJoiningRegisters.lean](lean-declarations/core-part-2.md#module-c9449a4a2cad) | Generative core and relational structure |
 | [ExplanatoryJointness.lean](lean-declarations/core-part-2.md#module-940320426d91) | Generative core and relational structure |
 | [ExplanatoryLeaseDynamics.lean](lean-declarations/core-part-2.md#module-fd2e261c798f) | Generative core and relational structure |
 | [ExplanatoryLocalUnits.lean](lean-declarations/core-part-2.md#module-2235ab0cf564) | Generative core and relational structure |

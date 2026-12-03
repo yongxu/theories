@@ -7159,6 +7159,66 @@
         "experiments/wenli-reading-transfer/two-round-policies.json"
       ]
     },
+    "theories/becoming/AFFECTIVE-ATTRACTORS.md": {
+      "title": "Structural Dynamics Map of Emotional and Behavioral Attractors (`AFFECTIVE-ATTRACTORS` · Row `EA1`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/affective-attractors-lab/POSTHOC-DIAGNOSTICS.md",
+        "experiments/affective-attractors-lab/RESULTS-v1.1-historical.md",
+        "experiments/affective-attractors-lab/RESULTS.md",
+        "experiments/affective-attractors-lab/daoli_audit.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/check_affective_attractors.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
+        "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md",
+        "sources/15-codex-theory-conversations/2026-12-03-affective-attractors-and-moral-alignment.md",
+        "sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-ROSETTA.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md": {
+      "title": "情绪与行为吸引子的结构动力学地图（`AFFECTIVE-ATTRACTORS` · Row `EA1`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/affective-attractors-lab/POSTHOC-DIAGNOSTICS.md",
+        "experiments/affective-attractors-lab/RESULTS-v1.1-historical.md",
+        "experiments/affective-attractors-lab/RESULTS.md",
+        "experiments/affective-attractors-lab/daoli_audit.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/check_affective_attractors.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/test_affective_attractors_tampers.py",
+        "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md",
+        "sources/15-codex-theory-conversations/2026-12-03-affective-attractors-and-moral-alignment.md",
+        "sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
       "title": "Compositional AI Alignment: Structural Architecture & Diagnostic Grammar",
       "local_links": [

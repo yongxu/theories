@@ -1008,6 +1008,112 @@ Contains 32 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-89e0a7f51c46"></a>
+
+<details>
+<summary>AffectiveAttractorsCore.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.ClosedCapture`, `Becoming.Boundaries`, `Becoming.Significance`, `Becoming.Continuation`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `GenerativeViability.HoldBeforeSteering`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `OverlappingBoundaries.StoppingConflictCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L123) | 123 |
+| [AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L135) | 135 |
+| [AffectiveAttractors.affective_mode_bank_sweet_spot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L206) | 206 |
+| [AffectiveAttractors.affective_competing_clocks_exact_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L244) | 244 |
+| [AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L255) | 255 |
+| [AffectiveAttractors.affect_router_preserves_gfp_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L301) | 301 |
+| [AffectiveAttractors.coarse_affect_blinds_viability_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L327) | 327 |
+| [AffectiveAttractors.valence_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L400) | 400 |
+| [AffectiveAttractors.reach_valence_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L408) | 408 |
+| [AffectiveAttractors.live_guilt_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L431) | 431 |
+| [AffectiveAttractors.passive_neglect_orbit_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L442) | 442 |
+| [AffectiveAttractors.toxic_shame_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L458) | 458 |
+| [AffectiveAttractors.le_sub_of_add_le_constructive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L474) | 474 |
+| [AffectiveAttractors.live_guilt_pullback_stays_viable_and_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L492) | 492 |
+| [AffectiveAttractors.sub_eq_zero_of_le_constructive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L531) | 531 |
+| [AffectiveAttractors.sub_mul_eq_zero_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L539) | 539 |
+| [AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L552) | 552 |
+| [AffectiveAttractors.guilt_vs_toxic_shame_exact_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L604) | 604 |
+| [AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L634) | 634 |
+| [AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L671) | 671 |
+| [AffectiveAttractors.affective_conflict_three_way_zhige_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L709) | 709 |
+| [AffectiveAttractors.parochial_empathy_lacks_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L757) | 757 |
+| [AffectiveAttractors.cold_neutrality_lacks_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L785) | 785 |
+| [AffectiveAttractors.empathy_widening_via_standpoint_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L798) | 798 |
+| [AffectiveAttractors.affective_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L819) | 819 |
+| [AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L844) | 844 |
+| [AffectiveAttractors.affective_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L860) | 860 |
+
+Definitions and types:
+
+- `inductive` [AffectiveAttractors.EcoRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L91) (L91)
+- `inductive` [AffectiveAttractors.AffectMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L98) (L98)
+- `def` [AffectiveAttractors.regimeViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L105) (L105)
+- `def` [AffectiveAttractors.complementaryModeViab](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L113) (L113)
+- `inductive` [AffectiveAttractors.EcoState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L145) (L145)
+- `inductive` [AffectiveAttractors.EcoAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L152) (L152)
+- `def` [AffectiveAttractors.ecoStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L157) (L157)
+- `def` [AffectiveAttractors.ecoActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L161) (L161)
+- `def` [AffectiveAttractors.ecoStepDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L166) (L166)
+- `def` [AffectiveAttractors.apathyPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L177) (L177)
+- `def` [AffectiveAttractors.affectBankPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L181) (L181)
+- `def` [AffectiveAttractors.fullDelibPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L189) (L189)
+- `def` [AffectiveAttractors.metabolicIfaceDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L197) (L197)
+- `structure` [AffectiveAttractors.AffectRouter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L281) (L281)
+- `def` [AffectiveAttractors.ViabCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L286) (L286)
+- `def` [AffectiveAttractors.routerOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L291) (L291)
+- `inductive` [AffectiveAttractors.AffectiveCueMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L345) (L345)
+- `structure` [AffectiveAttractors.AffectiveValenceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L353) (L353)
+- `def` [AffectiveAttractors.correctiveCue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L359) (L359)
+- `def` [AffectiveAttractors.valenceGatedAffectStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L365) (L365)
+- `def` [AffectiveAttractors.valenceGatedAffectProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L383) (L383)
+- `def` [AffectiveAttractors.valenceGatedAffectOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L388) (L388)
+- `def` [AffectiveAttractors.intactViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L396) (L396)
+- `inductive` [AffectiveAttractors.SocialGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L735) (L735)
+- `def` [AffectiveAttractors.parochialRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L740) (L740)
+- `def` [AffectiveAttractors.parochialCareSig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L747) (L747)
+- `def` [AffectiveAttractors.coldNeutralSig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean#L751) (L751)
+
+</details>
+
+<a id="module-4fbf527e7f1a"></a>
+
+<details>
+<summary>AffectiveAttractorsPhaseTransitions.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean`
+
+Imports: `OpenConcern.ReplicatorThresholds`, `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L104) | 104 |
+| [AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L124) | 124 |
+| [AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L157) | 157 |
+| [AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L202) | 202 |
+| [AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L228) | 228 |
+| [AffectiveAttractorsDynamics.residual_affect_tracks_moving_context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L253) | 253 |
+| [AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L333) | 333 |
+| [AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L374) | 374 |
+| [AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L391) | 391 |
+| [AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L410) | 410 |
+
+Definitions and types:
+
+- `def` [AffectiveAttractorsDynamics.benignTrustRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L73) (L73)
+- `def` [AffectiveAttractorsDynamics.shockedTrustRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L86) (L86)
+- `def` [AffectiveAttractorsDynamics.appraisalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L216) (L216)
+- `def` [AffectiveAttractorsDynamics.appraisalOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean#L220) (L220)
+
+</details>
+
 <a id="module-22b0bc85b6fc"></a>
 
 <details>
@@ -3912,42 +4018,6 @@ Definitions and types:
 - `def` [Generative.ExplanatoryJoiningRefinement.mapOccurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L28) (L28)
 - `def` [Generative.ExplanatoryJoiningRefinement.mapPosition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L37) (L37)
 - `def` [Generative.ExplanatoryJoiningRefinement.commonFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L102) (L102)
-
-Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-c9449a4a2cad"></a>
-
-<details>
-<summary>ExplanatoryJoiningRegisters.lean — 15 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean`
-
-Imports: `ExplanatoryJoiningAnchors`, `ExplanatoryJoiningBranches`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryJoiningRegisters.finite_outcomes_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L26) | 26 |
-| [Generative.ExplanatoryJoiningRegisters.retained_pair_result_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L53) | 53 |
-| [Generative.ExplanatoryJoiningRegisters.step_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L64) | 64 |
-| [Generative.ExplanatoryJoiningRegisters.trace_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L69) | 69 |
-| [Generative.ExplanatoryJoiningRegisters.trace_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L78) | 78 |
-| [Generative.ExplanatoryJoiningRegisters.retained_history_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L88) | 88 |
-| [Generative.ExplanatoryJoiningRegisters.singleton_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L101) | 101 |
-| [Generative.ExplanatoryJoiningRegisters.retained_question_corrects_coarse_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L113) | 113 |
-| [Generative.ExplanatoryJoiningRegisters.coarse_failure_not_related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L122) | 122 |
-| [Generative.ExplanatoryJoiningRegisters.idle_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L129) | 129 |
-| [Generative.ExplanatoryJoiningRegisters.every_exact_account_retains_real_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L136) | 136 |
-
-Definitions and types:
-
-- `abbrev` [Generative.ExplanatoryJoiningRegisters.Command](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L15) (L15)
-- `def` [Generative.ExplanatoryJoiningRegisters.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L17) (L17)
-- `def` [Generative.ExplanatoryJoiningRegisters.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L20) (L20)
-- `def` [Generative.ExplanatoryJoiningRegisters.Related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L24) (L24)
 
 Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
 

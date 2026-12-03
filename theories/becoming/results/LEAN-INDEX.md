@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,576 `.lean` paths and 2,194 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,578 `.lean` paths and 2,196 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,576 `.lean` paths and 2,194 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,387 |
+| Working source | 1,389 |
 
-The working-source and audit entries contain **44,335 explicit theorem/lemma occurrences** and 66,079 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **44,372 explicit theorem/lemma occurrences** and 66,147 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -51,7 +51,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 182 |
+| [Generative core and relational structure](#group-core) | 184 |
 | [Other formal studies](#group-other) | 53 |
 
 <a id="group-becoming-core"></a>
@@ -1390,6 +1390,8 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [OutcomeContinuation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/OutcomeContinuation.lean) · [Names](lean-declarations/core-part-1.md#module-c48ee824a0b3) | 14 | 4 | [Theory](../history/FORMAL-CORE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [RecipientContinuationProjection](../../../experiments/integrated-correction/general-framework/generative-basis/lean/RecipientContinuationProjection.lean) · [Names](lean-declarations/core-part-1.md#module-6f0c8dfb5b4b) | 11 | 1 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [RootRealization](../../../experiments/integrated-correction/general-framework/generative-basis/lean/RootRealization.lean) · [Names](lean-declarations/core-part-1.md#module-62ba3600c9f2) | 25 | 10 | [Theory](../history/GENERATIVE-CORE-LEAN.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [AffectiveAttractorsCore](../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Names](lean-declarations/core-part-1.md#module-89e0a7f51c46) | 27 | 27 | [Theory](../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [AffectiveAttractorsPhaseTransitions](../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean) · [Names](lean-declarations/core-part-1.md#module-4fbf527e7f1a) | 10 | 4 | [Theory](../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Challenge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Challenge.lean) · [Names](lean-declarations/core-part-1.md#module-22b0bc85b6fc) | 26 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [Solution](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec-check/Solution.lean) · [Names](lean-declarations/core-part-1.md#module-09cd04ea32a6) | 79 | 24 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [EntryTargets](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-spec/BecomingSpec/Extensions/EntryTargets.lean) · [Names](lean-declarations/core-part-1.md#module-c6db878f66d3) | 0 | 18 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
@@ -1454,7 +1456,7 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [ExplanatoryJoiningContexts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean) · [Names](lean-declarations/core-part-1.md#module-769a5201bf7b) | 16 | 6 | [Theory](../history/ARGUMENTS-A-L-2026-10-08.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
 | [ExplanatoryJoiningIncidence](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean) · [Names](lean-declarations/core-part-1.md#module-18f2f6c6cd8b) | 9 | 14 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
 | [ExplanatoryJoiningRefinement](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean) · [Names](lean-declarations/core-part-1.md#module-265da669f721) | 11 | 4 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
-| [ExplanatoryJoiningRegisters](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean) · [Names](lean-declarations/core-part-1.md#module-c9449a4a2cad) | 11 | 4 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
+| [ExplanatoryJoiningRegisters](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean) · [Names](lean-declarations/core-part-2.md#module-c9449a4a2cad) | 11 | 4 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
 | [ExplanatoryJointness](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJointness.lean) · [Names](lean-declarations/core-part-2.md#module-940320426d91) | 20 | 16 | [Theory](../history/ARGUMENTS-A-L-2026-10-08.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
 | [ExplanatoryLeaseDynamics](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryLeaseDynamics.lean) · [Names](lean-declarations/core-part-2.md#module-fd2e261c798f) | 11 | 9 | [Theory](../history/GENERATED-LOGIC.zh.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |
 | [ExplanatoryLocalUnits](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryLocalUnits.lean) · [Names](lean-declarations/core-part-2.md#module-2235ab0cf564) | 31 | 14 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md) |

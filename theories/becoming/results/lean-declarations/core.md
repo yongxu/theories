@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 182 modules are listed on 2 parts of about equal size, the largest 463,318 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 184 modules are listed on 2 parts of about equal size, the largest 468,278 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 96, from AcquiredPerspective.lean to ExplanatoryJoiningRegisters.lean | 1,258 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 86, from ExplanatoryJointness.lean to Tripartite.lean | 1,280 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 97, from AcquiredPerspective.lean to ExplanatoryJoiningRefinement.lean | 1,284 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 87, from ExplanatoryJoiningRegisters.lean to Tripartite.lean | 1,291 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -52,6 +52,8 @@ This group's 182 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-c48ee824a0b3"></a>[OutcomeContinuation.lean](../lean-declarations/core-part-1.md#module-c48ee824a0b3) | part 1 | 14 |
 | <a id="module-6f0c8dfb5b4b"></a>[RecipientContinuationProjection.lean](../lean-declarations/core-part-1.md#module-6f0c8dfb5b4b) | part 1 | 11 |
 | <a id="module-62ba3600c9f2"></a>[RootRealization.lean](../lean-declarations/core-part-1.md#module-62ba3600c9f2) | part 1 | 25 |
+| <a id="module-89e0a7f51c46"></a>[AffectiveAttractorsCore.lean](../lean-declarations/core-part-1.md#module-89e0a7f51c46) | part 1 | 27 |
+| <a id="module-4fbf527e7f1a"></a>[AffectiveAttractorsPhaseTransitions.lean](../lean-declarations/core-part-1.md#module-4fbf527e7f1a) | part 1 | 10 |
 | <a id="module-22b0bc85b6fc"></a>[Challenge.lean](../lean-declarations/core-part-1.md#module-22b0bc85b6fc) | part 1 | 26 |
 | <a id="module-09cd04ea32a6"></a>[Solution.lean](../lean-declarations/core-part-1.md#module-09cd04ea32a6) | part 1 | 79 |
 | <a id="module-c6db878f66d3"></a>[EntryTargets.lean](../lean-declarations/core-part-1.md#module-c6db878f66d3) | part 1 | 0 |
@@ -116,7 +118,7 @@ This group's 182 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-769a5201bf7b"></a>[ExplanatoryJoiningContexts.lean](../lean-declarations/core-part-1.md#module-769a5201bf7b) | part 1 | 16 |
 | <a id="module-18f2f6c6cd8b"></a>[ExplanatoryJoiningIncidence.lean](../lean-declarations/core-part-1.md#module-18f2f6c6cd8b) | part 1 | 9 |
 | <a id="module-265da669f721"></a>[ExplanatoryJoiningRefinement.lean](../lean-declarations/core-part-1.md#module-265da669f721) | part 1 | 11 |
-| <a id="module-c9449a4a2cad"></a>[ExplanatoryJoiningRegisters.lean](../lean-declarations/core-part-1.md#module-c9449a4a2cad) | part 1 | 11 |
+| <a id="module-c9449a4a2cad"></a>[ExplanatoryJoiningRegisters.lean](../lean-declarations/core-part-2.md#module-c9449a4a2cad) | part 2 | 11 |
 | <a id="module-940320426d91"></a>[ExplanatoryJointness.lean](../lean-declarations/core-part-2.md#module-940320426d91) | part 2 | 20 |
 | <a id="module-fd2e261c798f"></a>[ExplanatoryLeaseDynamics.lean](../lean-declarations/core-part-2.md#module-fd2e261c798f) | part 2 | 11 |
 | <a id="module-2235ab0cf564"></a>[ExplanatoryLocalUnits.lean](../lean-declarations/core-part-2.md#module-2235ab0cf564) | part 2 | 31 |

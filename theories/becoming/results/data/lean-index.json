@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2576,
-    "distinct_byte_contents": 2194,
+    "lean_paths": 2578,
+    "distinct_byte_contents": 2196,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1387
+      "working-source": 1389
     },
-    "working_named_theorem_lemma_occurrences": 44335,
-    "working_explicit_named_declaration_occurrences": 66079,
+    "working_named_theorem_lemma_occurrences": 44372,
+    "working_explicit_named_declaration_occurrences": 66147,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
       "becoming-periphery": 142,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 182,
+      "core": 184,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -7839,6 +7839,30 @@
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
         "theories/becoming/history/GENERATIVE-CORE-LEAN.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+      "sha256": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+      "sha256": "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -272436,6 +272460,120 @@
         "inductive": 1,
         "structure": 2,
         "theorem": 70
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2": {
+      "byte_size": 26001,
+      "line_count": 454,
+      "imports": [
+        "OpenConcern.ReplicatorThresholds",
+        "OperationalSpace.WillemsDissipative",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "PassThrough.OperationalDichotomy",
+        "PassThrough.WaldChernoffBridge",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "benignTrustRegime",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.benignTrustRegime",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "shockedTrustRegime",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.shockedTrustRegime",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_bistable_trust_hysteresis",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_trust_hysteresis_witness",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_escalation_vs_damped_zhige_dichotomy",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "forgiving_reconciliation_ppe_bifurcation",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "appraisalStep",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.appraisalStep",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "appraisalOrbit",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.appraisalOrbit",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "rigid_affect_freezes_under_context_drift",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_affect_tracks_moving_context",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_recalibration_sharp_dichotomy",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "play_curiosity_probing_vs_passive_blindness",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "anytime_affective_alarm_false_positive_bound",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_phase_transitions_master_synthesis",
+          "qualified_name_hint": "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis",
+          "line": 410
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
@@ -611546,6 +611684,364 @@
         "def": 20,
         "inductive": 5,
         "theorem": 74
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba": {
+      "byte_size": 48668,
+      "line_count": 908,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.ClosedCapture",
+        "Becoming.Boundaries",
+        "Becoming.Significance",
+        "Becoming.Continuation",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core",
+        "GenerativeViability.HoldBeforeSteering",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "OverlappingBoundaries.StoppingConflictCore"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "EcoRegime",
+          "qualified_name_hint": "AffectiveAttractors.EcoRegime",
+          "line": 91
+        },
+        {
+          "kind": "inductive",
+          "name": "AffectMode",
+          "qualified_name_hint": "AffectiveAttractors.AffectMode",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "regimeViable",
+          "qualified_name_hint": "AffectiveAttractors.regimeViable",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "complementaryModeViab",
+          "qualified_name_hint": "AffectiveAttractors.complementaryModeViab",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "scalar_valence_insufficient_for_crossed_regimes",
+          "qualified_name_hint": "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "complementary_affect_pair_refutes_monotone_scalar",
+          "qualified_name_hint": "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+          "line": 135
+        },
+        {
+          "kind": "inductive",
+          "name": "EcoState",
+          "qualified_name_hint": "AffectiveAttractors.EcoState",
+          "line": 145
+        },
+        {
+          "kind": "inductive",
+          "name": "EcoAct",
+          "qualified_name_hint": "AffectiveAttractors.EcoAct",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "ecoStates",
+          "qualified_name_hint": "AffectiveAttractors.ecoStates",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "ecoActs",
+          "qualified_name_hint": "AffectiveAttractors.ecoActs",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "ecoStepDebit",
+          "qualified_name_hint": "AffectiveAttractors.ecoStepDebit",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "apathyPartition",
+          "qualified_name_hint": "AffectiveAttractors.apathyPartition",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "affectBankPartition",
+          "qualified_name_hint": "AffectiveAttractors.affectBankPartition",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "fullDelibPartition",
+          "qualified_name_hint": "AffectiveAttractors.fullDelibPartition",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "metabolicIfaceDraw",
+          "qualified_name_hint": "AffectiveAttractors.metabolicIfaceDraw",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_mode_bank_sweet_spot",
+          "qualified_name_hint": "AffectiveAttractors.affective_mode_bank_sweet_spot",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_competing_clocks_exact_iff",
+          "qualified_name_hint": "AffectiveAttractors.affective_competing_clocks_exact_iff",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "inhibitory_affect_pause_rescues_where_reflex_crashes",
+          "qualified_name_hint": "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+          "line": 255
+        },
+        {
+          "kind": "structure",
+          "name": "AffectRouter",
+          "qualified_name_hint": "AffectiveAttractors.AffectRouter",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "ViabCore",
+          "qualified_name_hint": "AffectiveAttractors.ViabCore",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "routerOrbit",
+          "qualified_name_hint": "AffectiveAttractors.routerOrbit",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "affect_router_preserves_gfp_core",
+          "qualified_name_hint": "AffectiveAttractors.affect_router_preserves_gfp_core",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_affect_blinds_viability_core",
+          "qualified_name_hint": "AffectiveAttractors.coarse_affect_blinds_viability_core",
+          "line": 327
+        },
+        {
+          "kind": "inductive",
+          "name": "AffectiveCueMode",
+          "qualified_name_hint": "AffectiveAttractors.AffectiveCueMode",
+          "line": 345
+        },
+        {
+          "kind": "structure",
+          "name": "AffectiveValenceState",
+          "qualified_name_hint": "AffectiveAttractors.AffectiveValenceState",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "correctiveCue",
+          "qualified_name_hint": "AffectiveAttractors.correctiveCue",
+          "line": 359
+        },
+        {
+          "kind": "def",
+          "name": "valenceGatedAffectStep",
+          "qualified_name_hint": "AffectiveAttractors.valenceGatedAffectStep",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "valenceGatedAffectProcess",
+          "qualified_name_hint": "AffectiveAttractors.valenceGatedAffectProcess",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "valenceGatedAffectOrbit",
+          "qualified_name_hint": "AffectiveAttractors.valenceGatedAffectOrbit",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "intactViableTarget",
+          "qualified_name_hint": "AffectiveAttractors.intactViableTarget",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "valence_orbit_shift",
+          "qualified_name_hint": "AffectiveAttractors.valence_orbit_shift",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_valence_iff_orbit",
+          "qualified_name_hint": "AffectiveAttractors.reach_valence_iff_orbit",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "live_guilt_orbit_succ",
+          "qualified_name_hint": "AffectiveAttractors.live_guilt_orbit_succ",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "passive_neglect_orbit_false",
+          "qualified_name_hint": "AffectiveAttractors.passive_neglect_orbit_false",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "toxic_shame_orbit_succ",
+          "qualified_name_hint": "AffectiveAttractors.toxic_shame_orbit_succ",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "le_sub_of_add_le_constructive",
+          "qualified_name_hint": "AffectiveAttractors.le_sub_of_add_le_constructive",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "live_guilt_pullback_stays_viable_and_open",
+          "qualified_name_hint": "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_eq_zero_of_le_constructive",
+          "qualified_name_hint": "AffectiveAttractors.sub_eq_zero_of_le_constructive",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_mul_eq_zero_of_pos",
+          "qualified_name_hint": "AffectiveAttractors.sub_mul_eq_zero_of_pos",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "toxic_shame_immune_rejection_drains_to_zero",
+          "qualified_name_hint": "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "guilt_vs_toxic_shame_exact_separation",
+          "qualified_name_hint": "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "toxic_shame_self_blinding_rewrite_wall",
+          "qualified_name_hint": "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_proxy_addiction_locks_outliving_loss",
+          "qualified_name_hint": "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_conflict_three_way_zhige_separation",
+          "qualified_name_hint": "AffectiveAttractors.affective_conflict_three_way_zhige_separation",
+          "line": 709
+        },
+        {
+          "kind": "inductive",
+          "name": "SocialGroup",
+          "qualified_name_hint": "AffectiveAttractors.SocialGroup",
+          "line": 735
+        },
+        {
+          "kind": "def",
+          "name": "parochialRel",
+          "qualified_name_hint": "AffectiveAttractors.parochialRel",
+          "line": 740
+        },
+        {
+          "kind": "def",
+          "name": "parochialCareSig",
+          "qualified_name_hint": "AffectiveAttractors.parochialCareSig",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "coldNeutralSig",
+          "qualified_name_hint": "AffectiveAttractors.coldNeutralSig",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "parochial_empathy_lacks_unrestricted",
+          "qualified_name_hint": "AffectiveAttractors.parochial_empathy_lacks_unrestricted",
+          "line": 757
+        },
+        {
+          "kind": "theorem",
+          "name": "cold_neutrality_lacks_care",
+          "qualified_name_hint": "AffectiveAttractors.cold_neutrality_lacks_care",
+          "line": 785
+        },
+        {
+          "kind": "theorem",
+          "name": "empathy_widening_via_standpoint_invariant",
+          "qualified_name_hint": "AffectiveAttractors.empathy_widening_via_standpoint_invariant",
+          "line": 798
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_firewall1_finite_calm_never_certifies",
+          "qualified_name_hint": "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies",
+          "line": 819
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_firewall2_dynamics_never_entail_normative_care",
+          "qualified_name_hint": "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care",
+          "line": 844
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_core_master_theorem",
+          "qualified_name_hint": "AffectiveAttractors.affective_core_master_theorem",
+          "line": 860
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "inductive": 6,
+        "structure": 2,
+        "theorem": 27
       },
       "textual_markers": {
         "sorry": [],
