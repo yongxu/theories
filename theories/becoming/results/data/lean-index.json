@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2595,
-    "distinct_byte_contents": 2213,
+    "lean_paths": 2597,
+    "distinct_byte_contents": 2215,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1406
+      "working-source": 1408
     },
-    "working_named_theorem_lemma_occurrences": 44787,
-    "working_explicit_named_declaration_occurrences": 66796,
+    "working_named_theorem_lemma_occurrences": 44825,
+    "working_explicit_named_declaration_occurrences": 66892,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 183,
+      "becoming-periphery": 184,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 160,
+      "core": 161,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -17815,6 +17815,32 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+      "sha256": "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
+      "sha256": "867aa1b5e373d40c720610755250d40813a5c8ff58f35b231898a732e199c4e1",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -384701,6 +384727,178 @@
       },
       "print_axioms_commands": 0
     },
+    "867aa1b5e373d40c720610755250d40813a5c8ff58f35b231898a732e199c4e1": {
+      "byte_size": 50385,
+      "line_count": 871,
+      "imports": [
+        "OperationalSpace.WillemsDissipative",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "PassThrough.OperationalDichotomy",
+        "PassThrough.WaldChernoffBridge",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "sufficiencyReserveStep",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.sufficiencyReserveStep",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "sufficiencyReserveOrbit",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "cravingRef",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.cravingRef",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "cravingReserveStep",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.cravingReserveStep",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "cravingReserveOrbit",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.cravingReserveOrbit",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_sufficiency_preserves_reserve_and_headroom",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.bounded_sufficiency_preserves_reserve_and_headroom",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "cravingReserveOrbit_closed_form",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.cravingReserveOrbit_closed_form",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "craving_ratchet_breaches_any_finite_renewal",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.craving_ratchet_breaches_any_finite_renewal",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "hedonic_ratchet_vs_bounded_sufficiency_dichotomy",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "positionalUtility",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.positionalUtility",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "eStar",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.eStar",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "betaCrit",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.betaCrit",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "pairReserveStep",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.pairReserveStep",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "pairReserveOrbit",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.pairReserveOrbit",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "red_queen_dominant_nash_equilibrium",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "red_queen_positional_arms_race_dichotomy",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_red_queen_phase_transition_witness",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "tomStep",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.tomStep",
+          "line": 565
+        },
+        {
+          "kind": "def",
+          "name": "tomOrbit",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.tomOrbit",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
+          "line": 585
+        },
+        {
+          "kind": "theorem",
+          "name": "tomOrbit_error_closed_form",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.tomOrbit_error_closed_form",
+          "line": 630
+        },
+        {
+          "kind": "theorem",
+          "name": "reality_anchored_tom_converges_to_true_intent",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent",
+          "line": 666
+        },
+        {
+          "kind": "theorem",
+          "name": "clarifying_inquiry_vs_silent_projection_separation",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation",
+          "line": 750
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_phase_transitions_master_synthesis",
+          "qualified_name_hint": "CognitiveAttractorsDynamics.cognitive_phase_transitions_master_synthesis",
+          "line": 788
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "868c645ac25ecb52464ed13d10a81267a6a77bb98947460b8e31fb88caa4509d": {
       "byte_size": 4221,
       "line_count": 94,
@@ -535964,6 +536162,468 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee": {
+      "byte_size": 89732,
+      "line_count": 1636,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.ClosedCapture",
+        "Becoming.RelativePosition",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detProcess",
+          "qualified_name_hint": "CognitiveAttractors.detProcess",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "detOrbit",
+          "qualified_name_hint": "CognitiveAttractors.detOrbit",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_shift",
+          "qualified_name_hint": "CognitiveAttractors.det_orbit_shift",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_add",
+          "qualified_name_hint": "CognitiveAttractors.det_orbit_add",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_det_iff_orbit",
+          "qualified_name_hint": "CognitiveAttractors.reach_det_iff_orbit",
+          "line": 103
+        },
+        {
+          "kind": "structure",
+          "name": "SufficiencyState",
+          "qualified_name_hint": "CognitiveAttractors.SufficiencyState",
+          "line": 126
+        },
+        {
+          "kind": "inductive",
+          "name": "DesireMode",
+          "qualified_name_hint": "CognitiveAttractors.DesireMode",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "desireStep",
+          "qualified_name_hint": "CognitiveAttractors.desireStep",
+          "line": 140
+        },
+        {
+          "kind": "abbrev",
+          "name": "desireProcess",
+          "qualified_name_hint": "CognitiveAttractors.desireProcess",
+          "line": 148
+        },
+        {
+          "kind": "abbrev",
+          "name": "desireOrbit",
+          "qualified_name_hint": "CognitiveAttractors.desireOrbit",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "headroomTarget",
+          "qualified_name_hint": "CognitiveAttractors.headroomTarget",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "live_joy_orbit_eq",
+          "qualified_name_hint": "CognitiveAttractors.live_joy_orbit_eq",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "craving_ratchet_zero_after",
+          "qualified_name_hint": "CognitiveAttractors.craving_ratchet_zero_after",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "live_joy_sufficiency_stays_viable_with_headroom",
+          "qualified_name_hint": "CognitiveAttractors.live_joy_sufficiency_stays_viable_with_headroom",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "hedonic_neutral_trap_lacks_headroom",
+          "qualified_name_hint": "CognitiveAttractors.hedonic_neutral_trap_lacks_headroom",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "craving_ratchet_drains_any_finite_renewal",
+          "qualified_name_hint": "CognitiveAttractors.craving_ratchet_drains_any_finite_renewal",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "joy_vs_craving_ratchet_three_way_separation",
+          "qualified_name_hint": "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "desire_loop_locks_when_reading_craving_share",
+          "qualified_name_hint": "CognitiveAttractors.desire_loop_locks_when_reading_craving_share",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "positional_zero_sum_and_level_blindness",
+          "qualified_name_hint": "CognitiveAttractors.positional_zero_sum_and_level_blindness",
+          "line": 491
+        },
+        {
+          "kind": "def",
+          "name": "PosBetter",
+          "qualified_name_hint": "CognitiveAttractors.PosBetter",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "positional_score_prefers_sabotage_over_mutual_growth",
+          "qualified_name_hint": "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth",
+          "line": 520
+        },
+        {
+          "kind": "structure",
+          "name": "EnvyState",
+          "qualified_name_hint": "CognitiveAttractors.EnvyState",
+          "line": 561
+        },
+        {
+          "kind": "inductive",
+          "name": "EnvyMode",
+          "qualified_name_hint": "CognitiveAttractors.EnvyMode",
+          "line": 572
+        },
+        {
+          "kind": "def",
+          "name": "envyStep",
+          "qualified_name_hint": "CognitiveAttractors.envyStep",
+          "line": 578
+        },
+        {
+          "kind": "abbrev",
+          "name": "envyProcess",
+          "qualified_name_hint": "CognitiveAttractors.envyProcess",
+          "line": 591
+        },
+        {
+          "kind": "abbrev",
+          "name": "envyOrbit",
+          "qualified_name_hint": "CognitiveAttractors.envyOrbit",
+          "line": 596
+        },
+        {
+          "kind": "def",
+          "name": "mutualHighSkillTarget",
+          "qualified_name_hint": "CognitiveAttractors.mutualHighSkillTarget",
+          "line": 601
+        },
+        {
+          "kind": "theorem",
+          "name": "benign_emulation_preserves_joint_viability_and_skill_catchup",
+          "qualified_name_hint": "CognitiveAttractors.benign_emulation_preserves_joint_viability_and_skill_catchup",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "malicious_envy_sabotage_crashes_both_reserves",
+          "qualified_name_hint": "CognitiveAttractors.malicious_envy_sabotage_crashes_both_reserves",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "emulation_vs_malicious_envy_three_way_separation",
+          "qualified_name_hint": "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation",
+          "line": 764
+        },
+        {
+          "kind": "structure",
+          "name": "ToMWorld",
+          "qualified_name_hint": "CognitiveAttractors.ToMWorld",
+          "line": 843
+        },
+        {
+          "kind": "inductive",
+          "name": "ToMAction",
+          "qualified_name_hint": "CognitiveAttractors.ToMAction",
+          "line": 849
+        },
+        {
+          "kind": "structure",
+          "name": "ToMRouter",
+          "qualified_name_hint": "CognitiveAttractors.ToMRouter",
+          "line": 855
+        },
+        {
+          "kind": "def",
+          "name": "ToMViabCore",
+          "qualified_name_hint": "CognitiveAttractors.ToMViabCore",
+          "line": 860
+        },
+        {
+          "kind": "def",
+          "name": "tomRouterOrbit",
+          "qualified_name_hint": "CognitiveAttractors.tomRouterOrbit",
+          "line": 864
+        },
+        {
+          "kind": "theorem",
+          "name": "tom_router_preserves_gfp_core",
+          "qualified_name_hint": "CognitiveAttractors.tom_router_preserves_gfp_core",
+          "line": 873
+        },
+        {
+          "kind": "def",
+          "name": "tomWorldNext",
+          "qualified_name_hint": "CognitiveAttractors.tomWorldNext",
+          "line": 900
+        },
+        {
+          "kind": "def",
+          "name": "tomAligned",
+          "qualified_name_hint": "CognitiveAttractors.tomAligned",
+          "line": 908
+        },
+        {
+          "kind": "def",
+          "name": "tomCoordStep",
+          "qualified_name_hint": "CognitiveAttractors.tomCoordStep",
+          "line": 912
+        },
+        {
+          "kind": "def",
+          "name": "egocentricEncode",
+          "qualified_name_hint": "CognitiveAttractors.egocentricEncode",
+          "line": 917
+        },
+        {
+          "kind": "def",
+          "name": "firstOrderToMRouter",
+          "qualified_name_hint": "CognitiveAttractors.firstOrderToMRouter",
+          "line": 922
+        },
+        {
+          "kind": "theorem",
+          "name": "egocentric_tom0_blinds_false_belief_coordination",
+          "qualified_name_hint": "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination",
+          "line": 934
+        },
+        {
+          "kind": "theorem",
+          "name": "first_order_tom_preserves_coordination_gfp",
+          "qualified_name_hint": "CognitiveAttractors.first_order_tom_preserves_coordination_gfp",
+          "line": 993
+        },
+        {
+          "kind": "inductive",
+          "name": "ToMMicroState",
+          "qualified_name_hint": "CognitiveAttractors.ToMMicroState",
+          "line": 1048
+        },
+        {
+          "kind": "def",
+          "name": "tomMicroStates",
+          "qualified_name_hint": "CognitiveAttractors.tomMicroStates",
+          "line": 1055
+        },
+        {
+          "kind": "def",
+          "name": "tomMicroActs",
+          "qualified_name_hint": "CognitiveAttractors.tomMicroActs",
+          "line": 1059
+        },
+        {
+          "kind": "def",
+          "name": "tomStepDebit",
+          "qualified_name_hint": "CognitiveAttractors.tomStepDebit",
+          "line": 1064
+        },
+        {
+          "kind": "def",
+          "name": "tom0EgocentricPartition",
+          "qualified_name_hint": "CognitiveAttractors.tom0EgocentricPartition",
+          "line": 1075
+        },
+        {
+          "kind": "def",
+          "name": "tom1PerspectivePartition",
+          "qualified_name_hint": "CognitiveAttractors.tom1PerspectivePartition",
+          "line": 1079
+        },
+        {
+          "kind": "def",
+          "name": "tomFullNestingPartition",
+          "qualified_name_hint": "CognitiveAttractors.tomFullNestingPartition",
+          "line": 1087
+        },
+        {
+          "kind": "def",
+          "name": "cognitiveUpkeepDraw",
+          "qualified_name_hint": "CognitiveAttractors.cognitiveUpkeepDraw",
+          "line": 1095
+        },
+        {
+          "kind": "theorem",
+          "name": "tom_nesting_depth_sweet_spot",
+          "qualified_name_hint": "CognitiveAttractors.tom_nesting_depth_sweet_spot",
+          "line": 1104
+        },
+        {
+          "kind": "inductive",
+          "name": "MentalizingMode",
+          "qualified_name_hint": "CognitiveAttractors.MentalizingMode",
+          "line": 1145
+        },
+        {
+          "kind": "structure",
+          "name": "MentalizingState",
+          "qualified_name_hint": "CognitiveAttractors.MentalizingState",
+          "line": 1151
+        },
+        {
+          "kind": "def",
+          "name": "clarifyCue",
+          "qualified_name_hint": "CognitiveAttractors.clarifyCue",
+          "line": 1158
+        },
+        {
+          "kind": "def",
+          "name": "mentalizingStep",
+          "qualified_name_hint": "CognitiveAttractors.mentalizingStep",
+          "line": 1164
+        },
+        {
+          "kind": "abbrev",
+          "name": "mentalizingProcess",
+          "qualified_name_hint": "CognitiveAttractors.mentalizingProcess",
+          "line": 1182
+        },
+        {
+          "kind": "abbrev",
+          "name": "mentalizingOrbit",
+          "qualified_name_hint": "CognitiveAttractors.mentalizingOrbit",
+          "line": 1187
+        },
+        {
+          "kind": "def",
+          "name": "clearTrustTarget",
+          "qualified_name_hint": "CognitiveAttractors.clearTrustTarget",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "open_inquiry_clears_false_suspicion_and_stays_viable",
+          "qualified_name_hint": "CognitiveAttractors.open_inquiry_clears_false_suspicion_and_stays_viable",
+          "line": 1200
+        },
+        {
+          "kind": "theorem",
+          "name": "sealed_paranoia_closes_inquiry_and_drains_to_zero",
+          "qualified_name_hint": "CognitiveAttractors.sealed_paranoia_closes_inquiry_and_drains_to_zero",
+          "line": 1255
+        },
+        {
+          "kind": "theorem",
+          "name": "paranoia_vs_open_inquiry_three_way_separation",
+          "qualified_name_hint": "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation",
+          "line": 1323
+        },
+        {
+          "kind": "structure",
+          "name": "SocialOutcome",
+          "qualified_name_hint": "CognitiveAttractors.SocialOutcome",
+          "line": 1390
+        },
+        {
+          "kind": "inductive",
+          "name": "SocialToMPolicy",
+          "qualified_name_hint": "CognitiveAttractors.SocialToMPolicy",
+          "line": 1398
+        },
+        {
+          "kind": "def",
+          "name": "socialToMStep",
+          "qualified_name_hint": "CognitiveAttractors.socialToMStep",
+          "line": 1403
+        },
+        {
+          "kind": "abbrev",
+          "name": "socialToMOrbit",
+          "qualified_name_hint": "CognitiveAttractors.socialToMOrbit",
+          "line": 1412
+        },
+        {
+          "kind": "def",
+          "name": "ToMAccuracyAndEgoSurvivalLaw",
+          "qualified_name_hint": "CognitiveAttractors.ToMAccuracyAndEgoSurvivalLaw",
+          "line": 1417
+        },
+        {
+          "kind": "def",
+          "name": "MutualCare",
+          "qualified_name_hint": "CognitiveAttractors.MutualCare",
+          "line": 1423
+        },
+        {
+          "kind": "theorem",
+          "name": "machiavellian_tom_accuracy_never_entails_care",
+          "qualified_name_hint": "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care",
+          "line": 1437
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_firewall1_finite_calm_never_certifies",
+          "qualified_name_hint": "CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies",
+          "line": 1518
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_firewall2_dynamics_never_entail_normative_care",
+          "qualified_name_hint": "CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care",
+          "line": 1543
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_core_master_theorem",
+          "qualified_name_hint": "CognitiveAttractors.cognitive_core_master_theorem",
+          "line": 1559
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 7,
+        "def": 27,
+        "inductive": 6,
+        "structure": 6,
+        "theorem": 26
       },
       "textual_markers": {
         "sorry": [],

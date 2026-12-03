@@ -1433,6 +1433,49 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-22a062c95633"></a>
+
+<details>
+<summary>CognitiveAttractorsPhaseTransitions.lean — 24 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean`
+
+Imports: `OperationalSpace.WillemsDissipative`, `OverlappingBoundaries.StoppingConflictDynamics`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveAttractorsDynamics.bounded_sufficiency_preserves_reserve_and_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L112) | 112 |
+| [CognitiveAttractorsDynamics.cravingReserveOrbit_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L168) | 168 |
+| [CognitiveAttractorsDynamics.craving_ratchet_breaches_any_finite_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L200) | 200 |
+| [CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L250) | 250 |
+| [CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L324) | 324 |
+| [CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L390) | 390 |
+| [CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L518) | 518 |
+| [CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L585) | 585 |
+| [CognitiveAttractorsDynamics.tomOrbit_error_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L630) | 630 |
+| [CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L666) | 666 |
+| [CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L750) | 750 |
+| [CognitiveAttractorsDynamics.cognitive_phase_transitions_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L788) | 788 |
+
+Definitions and types:
+
+- `def` [CognitiveAttractorsDynamics.sufficiencyReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L82) (L82)
+- `def` [CognitiveAttractorsDynamics.sufficiencyReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L86) (L86)
+- `def` [CognitiveAttractorsDynamics.cravingRef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L92) (L92)
+- `def` [CognitiveAttractorsDynamics.cravingReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L96) (L96)
+- `def` [CognitiveAttractorsDynamics.cravingReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L101) (L101)
+- `def` [CognitiveAttractorsDynamics.positionalUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L294) (L294)
+- `def` [CognitiveAttractorsDynamics.eStar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L298) (L298)
+- `def` [CognitiveAttractorsDynamics.betaCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L303) (L303)
+- `def` [CognitiveAttractorsDynamics.pairReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L308) (L308)
+- `def` [CognitiveAttractorsDynamics.pairReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L312) (L312)
+- `def` [CognitiveAttractorsDynamics.tomStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L565) (L565)
+- `def` [CognitiveAttractorsDynamics.tomOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean#L569) (L569)
+
+</details>
+
 <a id="module-cb48109db1d1"></a>
 
 <details>

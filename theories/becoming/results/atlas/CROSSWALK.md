@@ -18,7 +18,16 @@ The crosswalk compares 1187 claims in 28 [groups](#the-groups). The tables count
 
 The relations sum to 1,067: the other 120 entries have none (103 not-carried, 17 history-only). 3 history-only entries have one, which [the connection map](map.html) draws as a short end, not a thread, though its group counts include them.
 
-<!-- start here: the thickest threads, written by connection_map.py -->
+**Start here.** The five largest dots in the picture below that the account takes up (states, or says otherwise; none proposed here), and any that tie with the fifth: a folder or domain, the part of the account its claims are read against, the relation and how many claims. Each folder's page gives its claims one by one.
+
+| Folder or domain | Read against | Relation | Claims |
+|---|---|---|---:|
+| [間 and 文言 as formal language](crosswalk/jian-and-wenyan-as-formal-language.md) | [06 The classical texts (in Chinese)](../../chapters/06-CLASSICAL-TEXTS.md) | divergence | 24 |
+| [The selfishness spiral and narrative-value frames](crosswalk/selfishness-spiral-and-narrative-value-frames.md) | [05 Joint activity and selection](../../chapters/05-COLLECTIVES.md) | scope | 19 |
+| [Memories and working style](crosswalk/memories-and-working-style.md) | [08 Method and the formal core](../../chapters/08-METHOD.md) | agreement | 16 |
+| [Alignment as selection on cognition](crosswalk/alignment-selection-on-cognition.md) | [05 Joint activity and selection](../../chapters/05-COLLECTIVES.md) | scope | 14 |
+| [Wamotopia and the Wamo Protocol](crosswalk/wamotopia-and-the-wamo-protocol.md) | [05 Joint activity and selection](../../chapters/05-COLLECTIVES.md) | scope | 14 |
+| [智善: intelligence must be good](crosswalk/zhishan-intelligence-must-be-good.md) | [07 Significance, ethics, alignment](../../chapters/07-SIGNIFICANCE.md) | divergence | 14 |
 
 ![How the earlier folders and the domains of thought meet the live account](connections.svg)
 
