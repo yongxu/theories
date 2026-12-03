@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** with all three Critical findings closed, zero critical defects, and 2 Moderate + 2 Minor findings remaining. This log records the Round 2 referee verdict and the revisions prepared for Round 3; a Round 3 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor; Lean results, pinned types, ecological docstrings, and E4 interface all verified). This log records the Round 3 referee verdict and the revisions prepared for Round 4; a Round 4 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -118,6 +118,31 @@ Both `check_evolutionary_way.py` (write-receipt + 14/14 tampers) and `check_evol
 | `paper-zh.md` | `38b6028cc53d0fdef9205f8c0556e40afacdd40b6707e44a1fbb817ae007a5a1` |
 | `test_verify_citations.py` | `443aed6131b14f716589040073c59d75662cb53b9a530c6d06374160ccaae349` |
 | `verify_citations.py` | `1d1c57628c0d161d9ab7dd5b0149f534c452160927641f0d28593d5925a9c9e0` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 3 — REVISE (`0e8d91139b`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-024709-90298` contains the referee decision in `last.md`. Zero Critical findings; Lean elaboration, exact axiom sets, all 16 structural pins, revised ecological docstrings, and the E4 common evaluation interface were independently verified. Two Moderate and one Minor finding remained and are closed for Round 4 (leaving both `.lean` files, `evolutionary-way-verification.json`, `citations.json`, and `README.md` byte-identical):
+
+### Findings closed for Round 4
+
+1. **Moderate 1 — §0 receipt SHA-256 synchronized and gated.** [paper-zh.md §0](../paper-zh.md#L17) now prints the live Round 3/4 receipt SHA-256 `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`. [verify_citations.py](../verify_citations.py#L251) now validates the §0 digest against `RECEIPT_SHA256`, and [test_verify_citations.py](../test_verify_citations.py) adds `test_paper_s0_receipt_digest_tamper` mutating only that §0 digest.
+2. **Moderate 2 — Direct source declaration range enforced on authored theorems.** [check_evolutionary_way.py:L636-L668](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/check_evolutionary_way.py#L636-L668) now requires `has_dr` (`findDeclarationRanges?` present) on every expected authored theorem counted toward `total_source_associated_env_constants`. [test_evolutionary_way_tampers.py:L438-L444](../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/test_evolutionary_way_tampers.py#L438-L444) adds the negative `has_range=False` theorem test for both modules inside `test_13`.
+3. **Minor 1 — Line-range fragment validation.** [verify_citations.py:L195-L210](../verify_citations.py#L195-L210) now validates single-line `#L<n>`, range `#L<start>-L<end>` (`1 <= start <= end <= line_count`), and rejects malformed `#L...` fragments; [test_verify_citations.py](../test_verify_citations.py) adds `test_line_range_link_bounds`.
+
+## Round 4 verification & SHA-256 snapshot
+
+`check_evolutionary_way.py --check-only` (including all 14 live tampers with the new `test_13` negative case) passed under `python3 -B -O` preserving `evolutionary-way-verification.json` byte-for-byte (`receipt_preserved: true`, `receipt_sha256: 78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests, the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `8205ba18394a3c28d1225fb5272175bf36de75264e9992d363728f5f993ca0f7` |
+| `verify_citations.py` | `6f0427625658800aeaf40bfa9ae20c5715c91d88f5e2e026dfaaa6435ab46a50` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |

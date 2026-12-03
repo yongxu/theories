@@ -121,6 +121,33 @@ class CitationTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'Broken relative link'):
                     vc.verify_markdown_links(path)
 
+    def test_paper_s0_receipt_digest_tamper(self):
+        raw = vc.PAPER_PATH.read_text()
+        changed = raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1)
+        self.assertNotEqual(changed, raw)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / 'paper.md'
+            path.write_text(changed)
+            with patch.object(vc, 'PAPER_PATH', path):
+                with self.assertRaisesRegex(RuntimeError, 'Paper §0 receipt SHA-256 mismatch'):
+                    vc.verify()
+
+    def test_line_range_link_bounds(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            target = root / 'target.md'
+            target.write_text('line1\nline2\nline3\n')
+            links = root / 'links.md'
+            with patch.object(vc, 'REPO_ROOT', root):
+                links.write_text('[ok](target.md#L1-L3)\n')
+                self.assertEqual(vc.verify_markdown_links(links), 1)
+                links.write_text('[oob](target.md#L1-L999999)\n')
+                with self.assertRaisesRegex(RuntimeError, 'Bad line range link'):
+                    vc.verify_markdown_links(links)
+                links.write_text('[rev](target.md#L3-L1)\n')
+                with self.assertRaisesRegex(RuntimeError, 'Bad line range link'):
+                    vc.verify_markdown_links(links)
+
 
 if __name__ == '__main__':
     unittest.main()

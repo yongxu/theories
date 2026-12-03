@@ -14,7 +14,7 @@
 
 本文从同一因果展开内部建模：神经系统、群体、训练机制及其评价不是站在自然之外的裁判，而是依赖自然与社会条件才能持续的过程。此立场遵循项目的[形式核](../../theories/becoming/KERNEL.md)、[规范地图](../../theories/becoming/CANONICAL-MAP.md)、[一页说明](../../theories/becoming/ONE-PAGE.md)与[方法](../../theories/becoming/chapters/08-METHOD.md)。它不给任何观察者全知地位，也不把“相互联系”当作所有生命已经受到照顾的证据。
 
-**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json)，文件 SHA-256 为 `68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
+**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json)，文件 SHA-256 为 `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
 
 **【展示 / Demonstration】** 有两个不同证据层次。其一是 Lean 中有具体数值、可居住前提的形式见证，说明模型不是空前提下的真命题；其二是 §5 的生态学、动物行为和制度研究，说明机制在何种观察中有对应，也保留相反结果及替代解释。前者属于数学；后者属于 Stratum 2 的经验材料，不能因并列而获得数学必然性。
 

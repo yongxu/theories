@@ -192,8 +192,19 @@ def verify_markdown_links(path: Path) -> int:
         target = (path.parent / unquote(parts.path)).resolve() if parts.path else path.resolve()
         require(target.is_relative_to(REPO_ROOT), f'Link outside repository: {dest}')
         require(target.is_file(), f'Broken relative link in {path.name}: {dest}')
-        if parts.fragment.startswith('L') and parts.fragment[1:].isdigit():
-            require(1 <= int(parts.fragment[1:]) <= len(target.read_text().splitlines()), f'Bad line link: {dest}')
+        if parts.fragment:
+            m_single = re.fullmatch(r'L(\d+)', parts.fragment)
+            m_range = re.fullmatch(r'L(\d+)-L(\d+)', parts.fragment)
+            if m_single:
+                line_n = int(m_single.group(1))
+                line_count = len(target.read_text().splitlines())
+                require(1 <= line_n <= line_count, f'Bad line link: {dest}')
+            elif m_range:
+                start_n, end_n = int(m_range.group(1)), int(m_range.group(2))
+                line_count = len(target.read_text().splitlines())
+                require(1 <= start_n <= end_n <= line_count, f'Bad line range link: {dest}')
+            elif re.match(r'L\d', parts.fragment):
+                require(False, f'Malformed line fragment: {dest}')
         count += 1
     return count
 
@@ -237,7 +248,13 @@ def verify() -> dict:
     require(set(ids) == set(EXPECTED_IDS), 'Exact 36 anchor IDs required')
     names = [a['full_name'] for a in anchors]
     require(len(names) == len(set(names)), 'Duplicate theorem in manifest')
-    rows = parse_paper_audit_table(PAPER_PATH.read_text())
+    paper_text = PAPER_PATH.read_text()
+    s0_match = re.search(
+        r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([0-9a-f]{64})`',
+        paper_text,
+    )
+    require(s0_match is not None and s0_match.group(1) == RECEIPT_SHA256, 'Paper §0 receipt SHA-256 mismatch')
+    rows = parse_paper_audit_table(paper_text)
     require(set(rows) == set(ids), 'Section 8 and manifest must match 1-to-1')
     zero, std3 = 0, 0
     for a in anchors:

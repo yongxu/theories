@@ -435,6 +435,13 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
                         message = f"Pinned {family} mismatch in {module}.lean: missing={[name]}"
                         with self.assertRaisesRegex(RuntimeError, re.escape(message)):
                             mock_audit(module, incomplete, **policy)
+            missing_dr_rows = dict(rows)
+            missing_dr_rows["t"] = audit_const("t", theorem_pin, has_range=False)
+            with self.assertRaisesRegex(
+                RuntimeError,
+                rf"Authored theorem\(s\) in {re.escape(module)}\.lean missing direct source declaration range: \['t'\]",
+            ):
+                mock_audit(module, missing_dr_rows.values(), **policy)
             if module == DYNAMICS:
                 rows["t"] = audit_const("t", (*theorem_pin[:4], []), has_range=True)
                 with self.assertRaisesRegex(RuntimeError, r"Theorem axiom mismatch for t: expected .*propext.*got \[\]"):

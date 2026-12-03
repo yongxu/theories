@@ -545,6 +545,7 @@ private def encodeExpr : Expr → String
         header_imports: list[str] = []
         transitive_imports: set[str] = set()
         authored_theorems: dict[str, list[str]] = {}
+        missing_dr_theorems: set[str] = set()
         source_associated_defs_and_types: dict[str, list[str]] = {}
         generated_non_helper_constants: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
@@ -633,6 +634,8 @@ private def encodeExpr : Expr → String
             ):
                 observed_aux_proofs[name] = axs
             elif kind == "theorem":
+                if not has_dr:
+                    missing_dr_theorems.add(name)
                 if expected_theorem_axioms is not None:
                     require(set(axs) == expected_theorem_axioms,
                             f"Theorem axiom mismatch for {name}: expected {sorted(expected_theorem_axioms)}, got {axs}")
@@ -658,6 +661,11 @@ private def encodeExpr : Expr → String
         require(not missing, f"Expected theorems missing from environment in {source_path.name}: {sorted(missing)}")
         unexpected = set(authored_theorems) - expected_theorems
         require(not unexpected, f"Unexpected authored theorems in {source_path.name}: {sorted(unexpected)}")
+        require(
+            not missing_dr_theorems,
+            f"Authored theorem(s) in {source_path.name} missing direct source declaration range: "
+            f"{sorted(missing_dr_theorems)}",
+        )
 
         public_theorems = (
             {k: v for k, v in authored_theorems.items() if k in expected_public_theorems}
