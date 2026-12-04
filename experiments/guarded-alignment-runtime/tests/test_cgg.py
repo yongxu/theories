@@ -18,6 +18,7 @@ from guarded_alignment.cgg_reference import (
     parse_surface,
     print_surface,
     resolve_ab_compound,
+    revise_context,
 )
 
 WORKTREE = Path(__file__).resolve().parents[3]
@@ -86,6 +87,8 @@ class CGGDifferentialTests(unittest.TestCase):
                 requests.append(
                     {"id": c["id"], "op": 3, "payload": {"surface": c["surface"], "source": c["source"]}}
                 )
+            elif kind == "live_ctx":
+                requests.append({"id": c["id"], "op": 6, "payload": c["payload"]})
 
         proc = subprocess.run(
             [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
@@ -111,7 +114,7 @@ class CGGDifferentialTests(unittest.TestCase):
             self.assertEqual(axs, [], f"Theorem {thm} has non-empty axioms: {axs}")
 
     def test_differential_python_vs_wasm_all_cases(self) -> None:
-        self.assertGreaterEqual(len(self.cases), 50)
+        self.assertGreaterEqual(len(self.cases), 72)
         for c in self.cases:
             cid = c["id"]
             kind = c["kind"]
@@ -128,6 +131,11 @@ class CGGDifferentialTests(unittest.TestCase):
                 self.assertEqual(py_rep["order_level"], wrep["order_level"], cid)
                 self.assertEqual(py_rep["taint"], wrep["taint"], cid)
                 self.assertEqual(py_rep["loss"], wrep["loss"], cid)
+                self.assertEqual(py_rep["fiber"], wrep["fiber"], cid)
+                self.assertEqual(py_rep["phase_flags"], wrep["phase_flags"], cid)
+                self.assertEqual(py_rep["stage"], wrep["stage"], cid)
+                self.assertEqual(py_rep["provenance"], wrep["provenance"], cid)
+                self.assertEqual(py_rep["obligations"], wrep["obligations"], cid)
                 self.assertEqual(
                     [e["code"] for e in py_rep["errors"]],
                     [e["code"] for e in wrep["errors"]],
@@ -142,6 +150,16 @@ class CGGDifferentialTests(unittest.TestCase):
                     self.assertEqual(py_rep["taint"]["stratum"], c["expected_stratum"], cid)
                     self.assertEqual(py_rep["loss"]["kind"], c["expected_loss"], cid)
                     self.assertEqual(len(py_rep["blindness_obligations"]), c["expected_blindness"], cid)
+                    if "expected_fiber" in c:
+                        self.assertEqual(py_rep["fiber"], c["expected_fiber"], cid)
+                    if "expected_stage" in c:
+                        self.assertEqual(py_rep["stage"], c["expected_stage"], cid)
+                    if "expected_reentry" in c:
+                        self.assertEqual(py_rep["provenance"]["reentry_write_access"], c["expected_reentry"], cid)
+                    if "expected_obligations" in c:
+                        self.assertEqual(py_rep["obligations"], c["expected_obligations"], cid)
+                    if "expected_phase_flags" in c:
+                        self.assertEqual(py_rep["phase_flags"], c["expected_phase_flags"], cid)
 
                     # Tri-surface parity between Python printer and WASM printer
                     for lang in (SurfaceLang.ZH, SurfaceLang.MATH, SurfaceLang.ASCII):
@@ -179,6 +197,38 @@ class CGGDifferentialTests(unittest.TestCase):
                 self.assertGreater(wres["dcert_len"], 100, cid)
                 self.assertEqual(len(wres["sha256"]), 64, cid)
                 self.assertIn("theorem reify_unfold_id", wres["lean4_source"], cid)
+
+            elif kind == "live_ctx":
+                py_res = revise_context(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(wres["ok"], c["expected_ok"], cid)
+                if c["expected_ok"]:
+                    self.assertEqual(py_res, wres, cid)
+                    self.assertEqual(wres["context"]["merged_pairs"], c["expected_merged"], cid)
+                    self.assertEqual(wres["context"]["separated_pairs"], c["expected_separated"], cid)
+                    self.assertEqual(wres["obligations"], c["expected_obligations"], cid)
+                    self.assertEqual(wres["discharged_obligations"], c["expected_discharged"], cid)
+                    if c.get("test_rollback"):
+                        rb_req = {"action": "rollback", "token": wres["rollback_token"]}
+                        py_rb = revise_context(rb_req)
+                        proc = subprocess.run(
+                            [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
+                            input=json.dumps([{"id": f"{cid}_rb", "op": 6, "payload": rb_req}]),
+                            text=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            check=True,
+                        )
+                        w_rb = json.loads(proc.stdout)["results"][0]["res"]
+                        self.assertEqual(py_rb, w_rb, f"{cid} rollback parity")
+                        self.assertTrue(w_rb["restored"], cid)
+                        prior_in = c["payload"]["context"]
+                        self.assertEqual(w_rb["context"]["summary_id"], prior_in["summary_id"], cid)
+                        self.assertEqual(w_rb["context"]["merged_pairs"], prior_in["merged_pairs"], cid)
+                        self.assertEqual(w_rb["context"]["obligations"], prior_in["obligations"], cid)
+                else:
+                    self.assertEqual(py_res["error"]["code"], c["expected_error"], cid)
+                    self.assertEqual(wres["error"]["code"], c["expected_error"], cid)
 
 
 if __name__ == "__main__":

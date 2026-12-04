@@ -1,5 +1,5 @@
 //! Tri-Surface (`Zh` / `Math` / `Ascii`) lossless lexer, parser, and pretty-printer
-//! for `CGG-IR v1`.
+//! for `CGG-IR v2`.
 //!
 //! Round-trip invariant: for every supported expression `e` and surface `lang`,
 //! `parse(lang, print(lang, e)) == Ok(e)`.
@@ -10,8 +10,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::ir::{
-    CGGExpr, Diagnostic, RedupMode, RoleSlot, Stratum, SurfaceLang, Taint, MAX_AST_DEPTH,
-    MAX_SURFACE_BYTES,
+    CGGExpr, Diagnostic, FiberKind, RedupMode, RoleSlot, Stratum, SurfaceLang, Taint,
+    MAX_AST_DEPTH, MAX_SURFACE_BYTES,
 };
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -419,6 +419,29 @@ impl Parser {
         Ok((a, b))
     }
 
+    fn parse_paren3(&mut self, depth: usize) -> Result<(CGGExpr, CGGExpr, CGGExpr), Diagnostic> {
+        self.expect(&TokKind::LParen)?;
+        let a = self.parse_expr(depth + 1)?;
+        self.expect(&TokKind::Comma)?;
+        let b = self.parse_expr(depth + 1)?;
+        self.expect(&TokKind::Comma)?;
+        let c = self.parse_expr(depth + 1)?;
+        self.expect(&TokKind::RParen)?;
+        Ok((a, b, c))
+    }
+
+    fn parse_bool_flag(&mut self) -> Result<bool, Diagnostic> {
+        let s = self.expect_ident()?;
+        match s.as_str() {
+            "true" | "rw" | "clean" => Ok(true),
+            "false" | "ro" | "locked" => Ok(false),
+            _ => Err(Diagnostic::err(
+                "E-CGG-SYNTAX",
+                format!("Expected boolean write_access flag (true/false), got `{s}`"),
+            )),
+        }
+    }
+
     fn parse_taint_bracket(&mut self) -> Result<Taint, Diagnostic> {
         self.expect(&TokKind::LBracket)?;
         let s = self.expect_ident()?;
@@ -789,6 +812,131 @@ impl Parser {
                     self.expect(&TokKind::RBracket)?;
                     Ok(CGGExpr::EternalCertClaim { mon, horizon })
                 }
+                "clock_gate" | "ClockGate" | "几" => {
+                    let (obs, switch, fail) = self.parse_paren3(depth)?;
+                    Ok(CGGExpr::ClockGate {
+                        obs: Box::new(obs),
+                        switch: Box::new(switch),
+                        fail: Box::new(fail),
+                    })
+                }
+                "inf_often" | "InfOften" | "屡" => {
+                    let e = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::InfOften(Box::new(e)))
+                }
+                "catalytic_stride" | "CatalyticStride" | "Stride" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let stride = self.expect_u32()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::CatalyticStride {
+                        stride,
+                        inner: Box::new(inner),
+                    })
+                }
+                "步步" if *self.peek() == TokKind::LBracket => {
+                    self.expect(&TokKind::LBracket)?;
+                    let stride = self.expect_u32()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::CatalyticStride {
+                        stride,
+                        inner: Box::new(inner),
+                    })
+                }
+                "fresh_read" | "FreshRead" | "序读" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let ctx = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::FreshRead {
+                        ctx,
+                        inner: Box::new(inner),
+                    })
+                }
+                "stale_read" | "StaleRead" | "陈读" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let ctx = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::StaleRead {
+                        ctx,
+                        inner: Box::new(inner),
+                    })
+                }
+                "witness" | "Witness" | "见证" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let tag = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::WitnessTag {
+                        tag,
+                        inner: Box::new(inner),
+                    })
+                }
+                "telescope" | "Telescope" | "显束" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let var = self.expect_ident()?;
+                    self.expect(&TokKind::Colon)?;
+                    let dom = self.parse_expr(depth + 1)?;
+                    self.expect(&TokKind::RBracket)?;
+                    let body = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::TelescopePack {
+                        var,
+                        dom: Box::new(dom),
+                        body: Box::new(body),
+                    })
+                }
+                "meta_bundle" | "MetaBundle" | "合包" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let label = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let (left, right) = self.parse_paren2(depth)?;
+                    Ok(CGGExpr::MetaBundle {
+                        label,
+                        left: Box::new(left),
+                        right: Box::new(right),
+                    })
+                }
+                "live_handle" | "LiveHandle" | "活柄" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let ctx = self.expect_ident()?;
+                    self.expect(&TokKind::Comma)?;
+                    let write_access = self.parse_bool_flag()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::LiveHandle {
+                        ctx,
+                        write_access,
+                        inner: Box::new(inner),
+                    })
+                }
+                "frozen_symbol" | "FrozenSymbol" | "冻符" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let label = self.expect_ident()?;
+                    self.expect(&TokKind::Comma)?;
+                    let write_access = self.parse_bool_flag()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::FrozenSymbol {
+                        label,
+                        write_access,
+                        inner: Box::new(inner),
+                    })
+                }
+                "fiber" | "Fiber" | "纤" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let f_str = self.expect_ident()?;
+                    let fiber = FiberKind::from_str(&f_str).ok_or_else(|| {
+                        Diagnostic::err("E-CGG-SYNTAX", format!("Unknown fiber `{f_str}`"))
+                    })?;
+                    self.expect(&TokKind::RBracket)?;
+                    let inner = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::FiberCast {
+                        fiber,
+                        inner: Box::new(inner),
+                    })
+                }
                 _ => {
                     let base = if self.lang == SurfaceLang::Zh {
                         self.expand_zh_morphology(&kw).unwrap_or_else(|| CGGExpr::Root {
@@ -1109,6 +1257,96 @@ pub fn print(lang: SurfaceLang, expr: &CGGExpr) -> String {
         }
         (SurfaceLang::Zh, CGGExpr::EternalCertClaim { mon, horizon }) => {
             format!("永证[{mon}, {horizon}]")
+        }
+        (_, CGGExpr::ClockGate { obs, switch, fail }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "clock_gate",
+                SurfaceLang::Math => "ClockGate",
+                SurfaceLang::Zh => "几",
+            };
+            format!("{kw}({}, {}, {})", print(lang, obs), print(lang, switch), print(lang, fail))
+        }
+        (_, CGGExpr::InfOften(inner)) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "inf_often",
+                SurfaceLang::Math => "InfOften",
+                SurfaceLang::Zh => "屡",
+            };
+            format!("{kw}({})", print(lang, inner))
+        }
+        (_, CGGExpr::CatalyticStride { stride, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "catalytic_stride",
+                SurfaceLang::Math => "CatalyticStride",
+                SurfaceLang::Zh => "步步",
+            };
+            format!("{kw}[{stride}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::FreshRead { ctx, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "fresh_read",
+                SurfaceLang::Math => "FreshRead",
+                SurfaceLang::Zh => "序读",
+            };
+            format!("{kw}[{ctx}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::StaleRead { ctx, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "stale_read",
+                SurfaceLang::Math => "StaleRead",
+                SurfaceLang::Zh => "陈读",
+            };
+            format!("{kw}[{ctx}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::WitnessTag { tag, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "witness",
+                SurfaceLang::Math => "Witness",
+                SurfaceLang::Zh => "见证",
+            };
+            format!("{kw}[{tag}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::TelescopePack { var, dom, body }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "telescope",
+                SurfaceLang::Math => "Telescope",
+                SurfaceLang::Zh => "显束",
+            };
+            format!("{kw}[{var} : {}]({})", print(lang, dom), print(lang, body))
+        }
+        (_, CGGExpr::MetaBundle { label, left, right }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "meta_bundle",
+                SurfaceLang::Math => "MetaBundle",
+                SurfaceLang::Zh => "合包",
+            };
+            format!("{kw}[{label}]({}, {})", print(lang, left), print(lang, right))
+        }
+        (_, CGGExpr::LiveHandle { ctx, write_access, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "live_handle",
+                SurfaceLang::Math => "LiveHandle",
+                SurfaceLang::Zh => "活柄",
+            };
+            let flag = if *write_access { "true" } else { "false" };
+            format!("{kw}[{ctx}, {flag}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::FrozenSymbol { label, write_access, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "frozen_symbol",
+                SurfaceLang::Math => "FrozenSymbol",
+                SurfaceLang::Zh => "冻符",
+            };
+            let flag = if *write_access { "true" } else { "false" };
+            format!("{kw}[{label}, {flag}]({})", print(lang, inner))
+        }
+        (_, CGGExpr::FiberCast { fiber, inner }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "fiber",
+                SurfaceLang::Math => "Fiber",
+                SurfaceLang::Zh => "纤",
+            };
+            format!("{kw}[{}]({})", fiber.as_str(), print(lang, inner))
         }
     }
 }
