@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,686 `.lean` paths and 2,305 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,690 `.lean` paths and 2,309 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,686 `.lean` paths and 2,305 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,492 |
+| Working source | 1,496 |
 
-The working-source and audit entries contain **47,051 explicit theorem/lemma occurrences** and 71,119 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **47,135 explicit theorem/lemma occurrences** and 71,256 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 189 |
-| [Other formal studies](#group-other) | 94 |
+| [Other formal studies](#group-other) | 98 |
 
 <a id="group-becoming-core"></a>
 
@@ -1657,10 +1657,14 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [EmpiricalWalls](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean) · [Names](lean-declarations/other.md#module-937bc5e0422a) | 10 | 16 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
 | [Firewalls](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean) · [Names](lean-declarations/other.md#module-6af892ca6f9f) | 7 | 8 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
 | [SymbolicFlow](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean) · [Names](lean-declarations/other.md#module-d6940879bafb) | 11 | 15 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [HostBridge](../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean) · [Names](lean-declarations/other.md#module-c3441d63d280) | 10 | 4 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [KernelUnification](../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean) · [Names](lean-declarations/other.md#module-eac5f9e24b22) | 25 | 13 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [CognitiveSubstrate](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean) · [Names](lean-declarations/other.md#module-ef720f043b75) | 0 | 0 | [Theory](../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [ComputationFiber](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean) · [Names](lean-declarations/other.md#module-af5213bcb8bf) | 18 | 19 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [LiveCognition](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean) · [Names](lean-declarations/other.md#module-8a227c79cfa1) | 6 | 7 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [PhaseSplits](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean) · [Names](lean-declarations/other.md#module-548ce5e39abb) | 15 | 0 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [Pragmatics](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean) · [Names](lean-declarations/other.md#module-10d1e303a00a) | 9 | 10 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [SemiringFieldFiber](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean) · [Names](lean-declarations/other.md#module-78d09d83ec20) | 31 | 17 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [UniversalCombinators](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean) · [Names](lean-declarations/other.md#module-280279e435d4) | 13 | 13 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [ValueBase](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean) · [Names](lean-declarations/other.md#module-bde9ba53948d) | 24 | 32 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [Export](../../../experiments/continuation-after-handoff/lean/Export.lean) · [Names](lean-declarations/other.md#module-6c1fd9e1dba5) | 0 | 7 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |

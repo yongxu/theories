@@ -1583,6 +1583,96 @@ Definitions and types:
 
 </details>
 
+<a id="module-c3441d63d280"></a>
+
+<details>
+<summary>HostBridge.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean`
+
+Imports: `OperationalSpace.RealScale`, `FiniteProbKrylov`, `KolmogorovCodes`, `CognitiveSubstrate`, `KernelUnification`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [HostBridge.realValueBase_to_kernel_eq](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L34) | 34 |
+| [HostBridge.realValueBase_rightCancellative](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L38) | 38 |
+| [HostBridge.real_not_idempotent](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L74) | 74 |
+| [HostBridge.real_field_eliminate_coef](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L77) | 77 |
+| [HostBridge.pushforward_satisfies_cgg_vdpi](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L90) | 90 |
+| [HostBridge.kolmogorov_fuel_monotone](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L103) | 103 |
+| [HostBridge.kolmogorov_universal_in_cgg_fiber](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L108) | 108 |
+| [HostBridge.discharge_finite_prob_krylov](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L118) | 118 |
+| [HostBridge.host_bridge_preserves_firewall2](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L135) | 135 |
+| [HostBridge.real_field_firewall2_witness](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L144) | 144 |
+
+Definitions and types:
+
+- `def` [HostBridge.realValueBase](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L31) (L31)
+- `def` [HostBridge.realFieldFiber](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L44) (L44)
+- `def` [HostBridge.finDist_tvDist_is_cgg_quasiMetric](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L84) (L84)
+- `def` [HostBridge.kolmogorov_codeRun_embeds_fuelFamily](../../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean#L100) (L100)
+
+</details>
+
+<a id="module-eac5f9e24b22"></a>
+
+<details>
+<summary>KernelUnification.lean — 38 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `CognitiveSubstrate`, `CognitiveGrammar`, `CognitiveGrammarAlignment`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KernelUnification.cgg2_kernel_roundtrip](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L58) | 58 |
+| [KernelUnification.kernel_cgg2_roundtrip](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L62) | 62 |
+| [KernelUnification.cgg1_kernel_roundtrip](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L92) | 92 |
+| [KernelUnification.kernel_cgg1_roundtrip](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L96) | 96 |
+| [KernelUnification.cgg1_cgg2_factor_through_kernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L106) | 106 |
+| [KernelUnification.cgg2ToKernel_rightCancellative_iff](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L112) | 112 |
+| [KernelUnification.cgg2ToKernel_interchange_iff](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L117) | 117 |
+| [KernelUnification.cgg1ToKernel_rightCancellative_iff](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L122) | 122 |
+| [KernelUnification.cgg1ToKernel_interchange_iff](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L127) | 127 |
+| [KernelUnification.cgg2_natAdd_eq_kernel_natOrderedScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L133) | 133 |
+| [KernelUnification.cgg2_natEq_aligned_kernel_natEqScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L139) | 139 |
+| [KernelUnification.cgg1_natAdd_aligned_kernel_natOrderedScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L146) | 146 |
+| [KernelUnification.cgg1_costFiber_pooled_le](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L158) | 158 |
+| [KernelUnification.cgg1_dpi_comp_from_kernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L204) | 204 |
+| [KernelUnification.cgg2_dpi_comp_from_kernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L219) | 219 |
+| [KernelUnification.crossed_contexts_from_kernel_enriched](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L233) | 233 |
+| [KernelUnification.field_add_is_cancellative_kernel_scale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L251) | 251 |
+| [KernelUnification.cgg1_cgg3_stage_leftInv](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L272) | 272 |
+| [KernelUnification.cgg1_cgg3_stage_rightInv](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L279) | 279 |
+| [KernelUnification.cgg1_cgg3_lossless_aligned](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L286) | 286 |
+| [KernelUnification.cgg1_firewall2_from_kernel_modal](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L295) | 295 |
+| [KernelUnification.cgg2_firewall2_from_kernel_modal](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L304) | 304 |
+| [KernelUnification.cgg3_firewall2_from_kernel_modal](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L313) | 313 |
+| [KernelUnification.cgg3_machiavellian_via_kernel_modal](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L323) | 323 |
+| [KernelUnification.unified_substrate_synthesis](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L338) | 338 |
+
+Definitions and types:
+
+- `def` [KernelUnification.cgg2ToKernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L35) (L35)
+- `def` [KernelUnification.kernelToCgg2](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L47) (L47)
+- `def` [KernelUnification.cgg1ToKernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L69) (L69)
+- `def` [KernelUnification.kernelToCgg1](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L81) (L81)
+- `def` [KernelUnification.cgg1ToCgg2](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L102) (L102)
+- `def` [KernelUnification.cgg1LossTagScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L177) (L177)
+- `def` [KernelUnification.cgg1StratumScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L180) (L180)
+- `def` [KernelUnification.cgg1ProjectionStageScale](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L183) (L183)
+- `def` [KernelUnification.cgg1QuasiToKernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L188) (L188)
+- `def` [KernelUnification.cgg2QuasiToKernel](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L196) (L196)
+- `def` [KernelUnification.semiringToKernelScales](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L245) (L245)
+- `def` [KernelUnification.cgg1StageToCgg3](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L258) (L258)
+- `def` [KernelUnification.cgg3StageToCgg1](../../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean#L265) (L265)
+
+</details>
+
 <a id="module-ef720f043b75"></a>
 
 <details>
@@ -1592,9 +1682,65 @@ Definitions and types:
 
 `experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean`
 
-Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.UniversalCombinators`, `CognitiveSubstrate.LiveCognition`, `CognitiveSubstrate.Pragmatics`
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.UniversalCombinators`, `CognitiveSubstrate.LiveCognition`, `CognitiveSubstrate.Pragmatics`, `CognitiveSubstrate.SemiringFieldFiber`, `CognitiveSubstrate.ComputationFiber`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-af5213bcb8bf"></a>
+
+<details>
+<summary>ComputationFiber.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.SemiringFieldFiber`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.fuelMonotone_add](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L34) | 34 |
+| [CognitiveSubstrate.computes_unique](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L42) | 42 |
+| [CognitiveSubstrate.universal_invariance](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L65) | 65 |
+| [CognitiveSubstrate.chaitin_sound_certifier_wall](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L80) | 80 |
+| [CognitiveSubstrate.inList_nil](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L100) | 100 |
+| [CognitiveSubstrate.inList_append_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L104) | 104 |
+| [CognitiveSubstrate.natEqb_true_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L135) | 135 |
+| [CognitiveSubstrate.natEqb_false_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L143) | 143 |
+| [CognitiveSubstrate.memNat_true_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L156) | 156 |
+| [CognitiveSubstrate.memNat_false_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L172) | 172 |
+| [CognitiveSubstrate.distinct_dedupNat](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L187) | 187 |
+| [CognitiveSubstrate.distinct_append](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L198) | 198 |
+| [CognitiveSubstrate.inList_listFlatMap_iff](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L214) | 214 |
+| [CognitiveSubstrate.distinct_append_flatMap](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L236) | 236 |
+| [CognitiveSubstrate.rstar_trans](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L262) | 262 |
+| [CognitiveSubstrate.rstar_single](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L268) | 268 |
+| [CognitiveSubstrate.newman_confluence](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L281) | 281 |
+| [CognitiveSubstrate.catalytic_branching_power_le](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L306) | 306 |
+
+Definitions and types:
+
+- `def` [CognitiveSubstrate.FuelFamily](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L29) (L29)
+- `def` [CognitiveSubstrate.FuelMonotone](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L31) (L31)
+- `def` [CognitiveSubstrate.Computes](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L39) (L39)
+- `def` [CognitiveSubstrate.UniversalEval](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L53) (L53)
+- `def` [CognitiveSubstrate.PairingOverhead](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L57) (L57)
+- `def` [CognitiveSubstrate.DescribedWithin](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L60) (L60)
+- `def` [CognitiveSubstrate.SoundComplexityCertifier](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L75) (L75)
+- `inductive` [CognitiveSubstrate.InList](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L96) (L96)
+- `inductive` [CognitiveSubstrate.ListDistinct](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L125) (L125)
+- `def` [CognitiveSubstrate.natEqb](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L129) (L129)
+- `def` [CognitiveSubstrate.memNat](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L152) (L152)
+- `def` [CognitiveSubstrate.dedupNat](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L180) (L180)
+- `def` [CognitiveSubstrate.DisjointLists](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L195) (L195)
+- `def` [CognitiveSubstrate.listFlatMap](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L210) (L210)
+- `inductive` [CognitiveSubstrate.RStar](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L258) (L258)
+- `def` [CognitiveSubstrate.Joinable](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L271) (L271)
+- `def` [CognitiveSubstrate.LocallyConfluent](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L274) (L274)
+- `def` [CognitiveSubstrate.ConfluentAt](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L277) (L277)
+- `def` [CognitiveSubstrate.natPow](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean#L301) (L301)
 
 </details>
 
@@ -1696,6 +1842,73 @@ Definitions and types:
 - `def` [CognitiveSubstrate.privateChallengeAudit](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L107) (L107)
 - `structure` [CognitiveSubstrate.MetricConcept](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L119) (L119)
 - `def` [CognitiveSubstrate.MetricConcept.mem](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L124) (L124)
+
+</details>
+
+<a id="module-78d09d83ec20"></a>
+
+<details>
+<summary>SemiringFieldFiber.lean — 48 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.nat_zero_add](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L33) | 33 |
+| [CognitiveSubstrate.nat_add_succ_left](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L37) | 37 |
+| [CognitiveSubstrate.nat_add_comm](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L41) | 41 |
+| [CognitiveSubstrate.nat_add_left_cancel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L45) | 45 |
+| [CognitiveSubstrate.nat_zero_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L49) | 49 |
+| [CognitiveSubstrate.nat_succ_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L53) | 53 |
+| [CognitiveSubstrate.nat_mul_comm](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L61) | 61 |
+| [CognitiveSubstrate.nat_one_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L65) | 65 |
+| [CognitiveSubstrate.nat_right_distrib](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L68) | 68 |
+| [CognitiveSubstrate.nat_left_distrib](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L76) | 76 |
+| [CognitiveSubstrate.nat_mul_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L81) | 81 |
+| [CognitiveSubstrate.nat_trichotomy](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L87) | 87 |
+| [CognitiveSubstrate.nat_le_of_mul_le_mul_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L97) | 97 |
+| [CognitiveSubstrate.nat_eq_of_mul_eq_mul_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L106) | 106 |
+| [CognitiveSubstrate.natSemiringFiber_comm_add](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L157) | 157 |
+| [CognitiveSubstrate.natSemiringFiber_comm_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L160) | 160 |
+| [CognitiveSubstrate.FieldFiber.add_cancel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L209) | 209 |
+| [CognitiveSubstrate.FieldFiber.inv_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L220) | 220 |
+| [CognitiveSubstrate.idempotent_base_cannot_be_field](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L226) | 226 |
+| [CognitiveSubstrate.FieldFiber.listSum_add](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L250) | 250 |
+| [CognitiveSubstrate.FieldFiber.listSum_scale](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L260) | 260 |
+| [CognitiveSubstrate.fieldFiber_value_comb](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L273) | 273 |
+| [CognitiveSubstrate.fieldFiber_eliminate_coef](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L292) | 292 |
+| [CognitiveSubstrate.shareLe_refl](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L330) | 330 |
+| [CognitiveSubstrate.shareLe_trans](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L333) | 333 |
+| [CognitiveSubstrate.paced_margin_rises_strictly](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L356) | 356 |
+| [CognitiveSubstrate.tri_twice](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L375) | 375 |
+| [CognitiveSubstrate.tri_mono](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L381) | 381 |
+| [CognitiveSubstrate.tri_lt_step](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L387) | 387 |
+| [CognitiveSubstrate.pairCode_lt_of_sum_lt](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L397) | 397 |
+| [CognitiveSubstrate.pairCode_inj](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L407) | 407 |
+
+Definitions and types:
+
+- `structure` [CognitiveSubstrate.SemiringFiber](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L114) (L114)
+- `def` [CognitiveSubstrate.SemiringFiber.toAddBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L128) (L128)
+- `def` [CognitiveSubstrate.SemiringFiber.toMulBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L132) (L132)
+- `def` [CognitiveSubstrate.natSemiringFiber](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L143) (L143)
+- `structure` [CognitiveSubstrate.FieldFiber](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L164) (L164)
+- `def` [CognitiveSubstrate.gf2Field](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L176) (L176)
+- `structure` [CognitiveSubstrate.FieldRow](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L237) (L237)
+- `def` [CognitiveSubstrate.FieldFiber.rowComb](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L241) (L241)
+- `def` [CognitiveSubstrate.FieldFiber.listSum](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L246) (L246)
+- `def` [CognitiveSubstrate.FieldFiber.rowValue](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L268) (L268)
+- `def` [CognitiveSubstrate.FieldFiber.rowEliminate](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L287) (L287)
+- `structure` [CognitiveSubstrate.SharePair](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L319) (L319)
+- `def` [CognitiveSubstrate.shareLe](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L324) (L324)
+- `def` [CognitiveSubstrate.shareLt](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L327) (L327)
+- `def` [CognitiveSubstrate.selectStep](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L350) (L350)
+- `def` [CognitiveSubstrate.tri](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L371) (L371)
+- `def` [CognitiveSubstrate.pairCode](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean#L394) (L394)
 
 </details>
 

@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2686,
-    "distinct_byte_contents": 2305,
+    "lean_paths": 2690,
+    "distinct_byte_contents": 2309,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1492
+      "working-source": 1496
     },
-    "working_named_theorem_lemma_occurrences": 47051,
-    "working_explicit_named_declaration_occurrences": 71119,
+    "working_named_theorem_lemma_occurrences": 47135,
+    "working_explicit_named_declaration_occurrences": 71256,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 94,
+      "other": 98,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -7589,18 +7589,61 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-      "sha256": "daf7b97b6ca1d70eec386b09d5af5ad2327213a4c4a4d19806dd53492fa4b0f5",
+      "path": "experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean",
+      "sha256": "208b715c139c252fbaa86f72508681e59bc93a49c6857748ea977ec4a96baa46",
       "role": "working-source",
       "group": "other",
       "package_readme": "experiments/cognitive-grammar-dissection/README.md",
       "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean",
+      "sha256": "96a2463d4ca0d11ed3a6ad6149c18bcdf02db05192c76684037136407fc70322",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/cognitive-grammar-dissection/README.md",
+      "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+      "sha256": "3182b78d38445da6a2da599a928f806bcc1968bbc0ad600cb66c23d06784a9a0",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/cognitive-grammar-dissection/README.md",
+      "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
         "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
         "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.md",
         "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.zh.md",
         "experiments/cognitive-grammar-dissection/README.md",
         "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md",
         "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean",
+      "sha256": "274e21097bf66b38b66536a2fa9a401b63d299275cb75e1fb73e0a944ef13e0a",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/cognitive-grammar-dissection/README.md",
+      "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -7639,6 +7682,19 @@
       "direct_documentation_links_from": [
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean",
+      "sha256": "fb57095104ea95436a17dbbde0851fe965324068a920cf32cfc01762d6bf1e14",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/cognitive-grammar-dissection/README.md",
+      "direct_documentation_links_from": [
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md",
+        "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -117133,6 +117189,115 @@
       },
       "print_axioms_commands": 10
     },
+    "208b715c139c252fbaa86f72508681e59bc93a49c6857748ea977ec4a96baa46": {
+      "byte_size": 7059,
+      "line_count": 155,
+      "imports": [
+        "OperationalSpace.RealScale",
+        "FiniteProbKrylov",
+        "KolmogorovCodes",
+        "CognitiveSubstrate",
+        "KernelUnification"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "realValueBase",
+          "qualified_name_hint": "HostBridge.realValueBase",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "realValueBase_to_kernel_eq",
+          "qualified_name_hint": "HostBridge.realValueBase_to_kernel_eq",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "realValueBase_rightCancellative",
+          "qualified_name_hint": "HostBridge.realValueBase_rightCancellative",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "realFieldFiber",
+          "qualified_name_hint": "HostBridge.realFieldFiber",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "real_not_idempotent",
+          "qualified_name_hint": "HostBridge.real_not_idempotent",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "real_field_eliminate_coef",
+          "qualified_name_hint": "HostBridge.real_field_eliminate_coef",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "finDist_tvDist_is_cgg_quasiMetric",
+          "qualified_name_hint": "HostBridge.finDist_tvDist_is_cgg_quasiMetric",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_satisfies_cgg_vdpi",
+          "qualified_name_hint": "HostBridge.pushforward_satisfies_cgg_vdpi",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "kolmogorov_codeRun_embeds_fuelFamily",
+          "qualified_name_hint": "HostBridge.kolmogorov_codeRun_embeds_fuelFamily",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "kolmogorov_fuel_monotone",
+          "qualified_name_hint": "HostBridge.kolmogorov_fuel_monotone",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "kolmogorov_universal_in_cgg_fiber",
+          "qualified_name_hint": "HostBridge.kolmogorov_universal_in_cgg_fiber",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "discharge_finite_prob_krylov",
+          "qualified_name_hint": "HostBridge.discharge_finite_prob_krylov",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "host_bridge_preserves_firewall2",
+          "qualified_name_hint": "HostBridge.host_bridge_preserves_firewall2",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "real_field_firewall2_witness",
+          "qualified_name_hint": "HostBridge.real_field_firewall2_witness",
+          "line": 144
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "209a9e161b5aacd740582e16da474df1fb4f4792b9315c6f307d25a3d1d9e020": {
       "byte_size": 5781,
       "line_count": 156,
@@ -135545,6 +135710,252 @@
         "def": 27,
         "inductive": 5,
         "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "274e21097bf66b38b66536a2fa9a401b63d299275cb75e1fb73e0a944ef13e0a": {
+      "byte_size": 13932,
+      "line_count": 320,
+      "imports": [
+        "CognitiveSubstrate.ValueBase",
+        "CognitiveSubstrate.PhaseSplits",
+        "CognitiveSubstrate.SemiringFieldFiber"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FuelFamily",
+          "qualified_name_hint": "CognitiveSubstrate.FuelFamily",
+          "line": 29
+        },
+        {
+          "kind": "def",
+          "name": "FuelMonotone",
+          "qualified_name_hint": "CognitiveSubstrate.FuelMonotone",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "fuelMonotone_add",
+          "qualified_name_hint": "CognitiveSubstrate.fuelMonotone_add",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "Computes",
+          "qualified_name_hint": "CognitiveSubstrate.Computes",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "computes_unique",
+          "qualified_name_hint": "CognitiveSubstrate.computes_unique",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "UniversalEval",
+          "qualified_name_hint": "CognitiveSubstrate.UniversalEval",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "PairingOverhead",
+          "qualified_name_hint": "CognitiveSubstrate.PairingOverhead",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "DescribedWithin",
+          "qualified_name_hint": "CognitiveSubstrate.DescribedWithin",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "universal_invariance",
+          "qualified_name_hint": "CognitiveSubstrate.universal_invariance",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "SoundComplexityCertifier",
+          "qualified_name_hint": "CognitiveSubstrate.SoundComplexityCertifier",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "chaitin_sound_certifier_wall",
+          "qualified_name_hint": "CognitiveSubstrate.chaitin_sound_certifier_wall",
+          "line": 80
+        },
+        {
+          "kind": "inductive",
+          "name": "InList",
+          "qualified_name_hint": "CognitiveSubstrate.InList",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "inList_nil",
+          "qualified_name_hint": "CognitiveSubstrate.inList_nil",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "inList_append_iff",
+          "qualified_name_hint": "CognitiveSubstrate.inList_append_iff",
+          "line": 104
+        },
+        {
+          "kind": "inductive",
+          "name": "ListDistinct",
+          "qualified_name_hint": "CognitiveSubstrate.ListDistinct",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "natEqb",
+          "qualified_name_hint": "CognitiveSubstrate.natEqb",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_true_iff",
+          "qualified_name_hint": "CognitiveSubstrate.natEqb_true_iff",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_false_iff",
+          "qualified_name_hint": "CognitiveSubstrate.natEqb_false_iff",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "memNat",
+          "qualified_name_hint": "CognitiveSubstrate.memNat",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "memNat_true_iff",
+          "qualified_name_hint": "CognitiveSubstrate.memNat_true_iff",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "memNat_false_iff",
+          "qualified_name_hint": "CognitiveSubstrate.memNat_false_iff",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "dedupNat",
+          "qualified_name_hint": "CognitiveSubstrate.dedupNat",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_dedupNat",
+          "qualified_name_hint": "CognitiveSubstrate.distinct_dedupNat",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "DisjointLists",
+          "qualified_name_hint": "CognitiveSubstrate.DisjointLists",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_append",
+          "qualified_name_hint": "CognitiveSubstrate.distinct_append",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "listFlatMap",
+          "qualified_name_hint": "CognitiveSubstrate.listFlatMap",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "inList_listFlatMap_iff",
+          "qualified_name_hint": "CognitiveSubstrate.inList_listFlatMap_iff",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_append_flatMap",
+          "qualified_name_hint": "CognitiveSubstrate.distinct_append_flatMap",
+          "line": 236
+        },
+        {
+          "kind": "inductive",
+          "name": "RStar",
+          "qualified_name_hint": "CognitiveSubstrate.RStar",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "rstar_trans",
+          "qualified_name_hint": "CognitiveSubstrate.rstar_trans",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "rstar_single",
+          "qualified_name_hint": "CognitiveSubstrate.rstar_single",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "Joinable",
+          "qualified_name_hint": "CognitiveSubstrate.Joinable",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "LocallyConfluent",
+          "qualified_name_hint": "CognitiveSubstrate.LocallyConfluent",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "ConfluentAt",
+          "qualified_name_hint": "CognitiveSubstrate.ConfluentAt",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "newman_confluence",
+          "qualified_name_hint": "CognitiveSubstrate.newman_confluence",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "natPow",
+          "qualified_name_hint": "CognitiveSubstrate.natPow",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_branching_power_le",
+          "qualified_name_hint": "CognitiveSubstrate.catalytic_branching_power_le",
+          "line": 306
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 3,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -157417,6 +157828,29 @@
         "unsafe": []
       },
       "print_axioms_commands": 8
+    },
+    "3182b78d38445da6a2da599a928f806bcc1968bbc0ad600cb66c23d06784a9a0": {
+      "byte_size": 586,
+      "line_count": 16,
+      "imports": [
+        "CognitiveSubstrate.ValueBase",
+        "CognitiveSubstrate.PhaseSplits",
+        "CognitiveSubstrate.UniversalCombinators",
+        "CognitiveSubstrate.LiveCognition",
+        "CognitiveSubstrate.Pragmatics",
+        "CognitiveSubstrate.SemiringFieldFiber",
+        "CognitiveSubstrate.ComputationFiber"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "31837d1865eb799fe2984710cf36cf121f4ff45f88a9040c8c5b238c2f017c10": {
       "byte_size": 65184,
@@ -443695,6 +444129,262 @@
       },
       "print_axioms_commands": 0
     },
+    "96a2463d4ca0d11ed3a6ad6149c18bcdf02db05192c76684037136407fc70322": {
+      "byte_size": 15644,
+      "line_count": 351,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "CognitiveSubstrate",
+        "CognitiveGrammar",
+        "CognitiveGrammarAlignment"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cgg2ToKernel",
+          "qualified_name_hint": "KernelUnification.cgg2ToKernel",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "kernelToCgg2",
+          "qualified_name_hint": "KernelUnification.kernelToCgg2",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2_kernel_roundtrip",
+          "qualified_name_hint": "KernelUnification.cgg2_kernel_roundtrip",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_cgg2_roundtrip",
+          "qualified_name_hint": "KernelUnification.kernel_cgg2_roundtrip",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "cgg1ToKernel",
+          "qualified_name_hint": "KernelUnification.cgg1ToKernel",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "kernelToCgg1",
+          "qualified_name_hint": "KernelUnification.kernelToCgg1",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_kernel_roundtrip",
+          "qualified_name_hint": "KernelUnification.cgg1_kernel_roundtrip",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_cgg1_roundtrip",
+          "qualified_name_hint": "KernelUnification.kernel_cgg1_roundtrip",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "cgg1ToCgg2",
+          "qualified_name_hint": "KernelUnification.cgg1ToCgg2",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_cgg2_factor_through_kernel",
+          "qualified_name_hint": "KernelUnification.cgg1_cgg2_factor_through_kernel",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2ToKernel_rightCancellative_iff",
+          "qualified_name_hint": "KernelUnification.cgg2ToKernel_rightCancellative_iff",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2ToKernel_interchange_iff",
+          "qualified_name_hint": "KernelUnification.cgg2ToKernel_interchange_iff",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1ToKernel_rightCancellative_iff",
+          "qualified_name_hint": "KernelUnification.cgg1ToKernel_rightCancellative_iff",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1ToKernel_interchange_iff",
+          "qualified_name_hint": "KernelUnification.cgg1ToKernel_interchange_iff",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2_natAdd_eq_kernel_natOrderedScale",
+          "qualified_name_hint": "KernelUnification.cgg2_natAdd_eq_kernel_natOrderedScale",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2_natEq_aligned_kernel_natEqScale",
+          "qualified_name_hint": "KernelUnification.cgg2_natEq_aligned_kernel_natEqScale",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_natAdd_aligned_kernel_natOrderedScale",
+          "qualified_name_hint": "KernelUnification.cgg1_natAdd_aligned_kernel_natOrderedScale",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_costFiber_pooled_le",
+          "qualified_name_hint": "KernelUnification.cgg1_costFiber_pooled_le",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "cgg1LossTagScale",
+          "qualified_name_hint": "KernelUnification.cgg1LossTagScale",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "cgg1StratumScale",
+          "qualified_name_hint": "KernelUnification.cgg1StratumScale",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "cgg1ProjectionStageScale",
+          "qualified_name_hint": "KernelUnification.cgg1ProjectionStageScale",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "cgg1QuasiToKernel",
+          "qualified_name_hint": "KernelUnification.cgg1QuasiToKernel",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "cgg2QuasiToKernel",
+          "qualified_name_hint": "KernelUnification.cgg2QuasiToKernel",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_dpi_comp_from_kernel",
+          "qualified_name_hint": "KernelUnification.cgg1_dpi_comp_from_kernel",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2_dpi_comp_from_kernel",
+          "qualified_name_hint": "KernelUnification.cgg2_dpi_comp_from_kernel",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_contexts_from_kernel_enriched",
+          "qualified_name_hint": "KernelUnification.crossed_contexts_from_kernel_enriched",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "semiringToKernelScales",
+          "qualified_name_hint": "KernelUnification.semiringToKernelScales",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "field_add_is_cancellative_kernel_scale",
+          "qualified_name_hint": "KernelUnification.field_add_is_cancellative_kernel_scale",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "cgg1StageToCgg3",
+          "qualified_name_hint": "KernelUnification.cgg1StageToCgg3",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "cgg3StageToCgg1",
+          "qualified_name_hint": "KernelUnification.cgg3StageToCgg1",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_cgg3_stage_leftInv",
+          "qualified_name_hint": "KernelUnification.cgg1_cgg3_stage_leftInv",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_cgg3_stage_rightInv",
+          "qualified_name_hint": "KernelUnification.cgg1_cgg3_stage_rightInv",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_cgg3_lossless_aligned",
+          "qualified_name_hint": "KernelUnification.cgg1_cgg3_lossless_aligned",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg1_firewall2_from_kernel_modal",
+          "qualified_name_hint": "KernelUnification.cgg1_firewall2_from_kernel_modal",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg2_firewall2_from_kernel_modal",
+          "qualified_name_hint": "KernelUnification.cgg2_firewall2_from_kernel_modal",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg3_firewall2_from_kernel_modal",
+          "qualified_name_hint": "KernelUnification.cgg3_firewall2_from_kernel_modal",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "cgg3_machiavellian_via_kernel_modal",
+          "qualified_name_hint": "KernelUnification.cgg3_machiavellian_via_kernel_modal",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_substrate_synthesis",
+          "qualified_name_hint": "KernelUnification.unified_substrate_synthesis",
+          "line": 338
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "96b639c0cdba04c347573dfafff81b4f89200356699edeef6cbf4c6f0831876c": {
       "byte_size": 47647,
       "line_count": 797,
@@ -635721,27 +636411,6 @@
       },
       "print_axioms_commands": 0
     },
-    "daf7b97b6ca1d70eec386b09d5af5ad2327213a4c4a4d19806dd53492fa4b0f5": {
-      "byte_size": 412,
-      "line_count": 13,
-      "imports": [
-        "CognitiveSubstrate.ValueBase",
-        "CognitiveSubstrate.PhaseSplits",
-        "CognitiveSubstrate.UniversalCombinators",
-        "CognitiveSubstrate.LiveCognition",
-        "CognitiveSubstrate.Pragmatics"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "db53b5c86df61f6e6fe146044540ee99c6cbc37580f3b5bb8c139c16aeb33827": {
       "byte_size": 3539,
       "line_count": 73,
@@ -725297,6 +725966,316 @@
         "inductive": 4,
         "structure": 2,
         "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "fb57095104ea95436a17dbbde0851fe965324068a920cf32cfc01762d6bf1e14": {
+      "byte_size": 18476,
+      "line_count": 425,
+      "imports": [
+        "CognitiveSubstrate.ValueBase"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_zero_add",
+          "qualified_name_hint": "CognitiveSubstrate.nat_zero_add",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_succ_left",
+          "qualified_name_hint": "CognitiveSubstrate.nat_add_succ_left",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_comm",
+          "qualified_name_hint": "CognitiveSubstrate.nat_add_comm",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_left_cancel",
+          "qualified_name_hint": "CognitiveSubstrate.nat_add_left_cancel",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_zero_mul",
+          "qualified_name_hint": "CognitiveSubstrate.nat_zero_mul",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_mul",
+          "qualified_name_hint": "CognitiveSubstrate.nat_succ_mul",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_comm",
+          "qualified_name_hint": "CognitiveSubstrate.nat_mul_comm",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_one_mul",
+          "qualified_name_hint": "CognitiveSubstrate.nat_one_mul",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_right_distrib",
+          "qualified_name_hint": "CognitiveSubstrate.nat_right_distrib",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_left_distrib",
+          "qualified_name_hint": "CognitiveSubstrate.nat_left_distrib",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_assoc",
+          "qualified_name_hint": "CognitiveSubstrate.nat_mul_assoc",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_trichotomy",
+          "qualified_name_hint": "CognitiveSubstrate.nat_trichotomy",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_mul_le_mul_right",
+          "qualified_name_hint": "CognitiveSubstrate.nat_le_of_mul_le_mul_right",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_of_mul_eq_mul_right",
+          "qualified_name_hint": "CognitiveSubstrate.nat_eq_of_mul_eq_mul_right",
+          "line": 106
+        },
+        {
+          "kind": "structure",
+          "name": "SemiringFiber",
+          "qualified_name_hint": "CognitiveSubstrate.SemiringFiber",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "SemiringFiber.toAddBase",
+          "qualified_name_hint": "CognitiveSubstrate.SemiringFiber.toAddBase",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "SemiringFiber.toMulBase",
+          "qualified_name_hint": "CognitiveSubstrate.SemiringFiber.toMulBase",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "natSemiringFiber",
+          "qualified_name_hint": "CognitiveSubstrate.natSemiringFiber",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "natSemiringFiber_comm_add",
+          "qualified_name_hint": "CognitiveSubstrate.natSemiringFiber_comm_add",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "natSemiringFiber_comm_mul",
+          "qualified_name_hint": "CognitiveSubstrate.natSemiringFiber_comm_mul",
+          "line": 160
+        },
+        {
+          "kind": "structure",
+          "name": "FieldFiber",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "gf2Field",
+          "qualified_name_hint": "CognitiveSubstrate.gf2Field",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "FieldFiber.add_cancel",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.add_cancel",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "FieldFiber.inv_mul",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.inv_mul",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "idempotent_base_cannot_be_field",
+          "qualified_name_hint": "CognitiveSubstrate.idempotent_base_cannot_be_field",
+          "line": 226
+        },
+        {
+          "kind": "structure",
+          "name": "FieldRow",
+          "qualified_name_hint": "CognitiveSubstrate.FieldRow",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "FieldFiber.rowComb",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.rowComb",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "FieldFiber.listSum",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.listSum",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "FieldFiber.listSum_add",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.listSum_add",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "FieldFiber.listSum_scale",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.listSum_scale",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "FieldFiber.rowValue",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.rowValue",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "fieldFiber_value_comb",
+          "qualified_name_hint": "CognitiveSubstrate.fieldFiber_value_comb",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "FieldFiber.rowEliminate",
+          "qualified_name_hint": "CognitiveSubstrate.FieldFiber.rowEliminate",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "fieldFiber_eliminate_coef",
+          "qualified_name_hint": "CognitiveSubstrate.fieldFiber_eliminate_coef",
+          "line": 292
+        },
+        {
+          "kind": "structure",
+          "name": "SharePair",
+          "qualified_name_hint": "CognitiveSubstrate.SharePair",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "shareLe",
+          "qualified_name_hint": "CognitiveSubstrate.shareLe",
+          "line": 324
+        },
+        {
+          "kind": "def",
+          "name": "shareLt",
+          "qualified_name_hint": "CognitiveSubstrate.shareLt",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "shareLe_refl",
+          "qualified_name_hint": "CognitiveSubstrate.shareLe_refl",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "shareLe_trans",
+          "qualified_name_hint": "CognitiveSubstrate.shareLe_trans",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "selectStep",
+          "qualified_name_hint": "CognitiveSubstrate.selectStep",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "paced_margin_rises_strictly",
+          "qualified_name_hint": "CognitiveSubstrate.paced_margin_rises_strictly",
+          "line": 356
+        },
+        {
+          "kind": "def",
+          "name": "tri",
+          "qualified_name_hint": "CognitiveSubstrate.tri",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_twice",
+          "qualified_name_hint": "CognitiveSubstrate.tri_twice",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_mono",
+          "qualified_name_hint": "CognitiveSubstrate.tri_mono",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_lt_step",
+          "qualified_name_hint": "CognitiveSubstrate.tri_lt_step",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "pairCode",
+          "qualified_name_hint": "CognitiveSubstrate.pairCode",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "pairCode_lt_of_sum_lt",
+          "qualified_name_hint": "CognitiveSubstrate.pairCode_lt_of_sum_lt",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "pairCode_inj",
+          "qualified_name_hint": "CognitiveSubstrate.pairCode_inj",
+          "line": 407
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 4,
+        "theorem": 31
       },
       "textual_markers": {
         "sorry": [],
