@@ -3,6 +3,7 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Tactic
 import Becoming.Frame
 import Becoming.Viability
@@ -688,5 +689,110 @@ theorem OperationalChannel.baseDist_dpi {V₁ : Type u} {V₂ : Type v}
     (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) :
     B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val :=
   PositiveUnitMap.baseDist_dpi Φ ρ σ
+
+/-! ## Section 6: Hahn–Banach Dual Attainment & Abstract Helstrom Duality -/
+
+/-- **Hahn–Banach Base-Seminorm Dual Attainment (`BaseNormSpace.exists_unit_dual_attaining_baseSeminorm`):**
+In any (finite- or infinite-dimensional, un-topologized) `BaseNormSpace`, for every vector `x₀ : V`
+there exists a linear functional `φ : V →ₗ[ℝ] ℝ` dominated in absolute value by `B.baseSeminorm`
+everywhere and attaining `φ x₀ = B.baseSeminorm x₀`. -/
+theorem BaseNormSpace.exists_unit_dual_attaining_baseSeminorm {V : Type u}
+    [AddCommGroup V] [Module ℝ V] (B : BaseNormSpace V) (x₀ : V) :
+    ∃ φ : V →ₗ[ℝ] ℝ, φ x₀ = B.baseSeminorm x₀ ∧ ∀ y : V, |φ y| ≤ B.baseSeminorm y := by
+  let f : V →ₗ.[ℝ] ℝ :=
+    LinearPMap.mkSpanSingleton' x₀ (B.baseSeminorm x₀) fun c hc => by
+      have h0 : |c| * B.baseSeminorm x₀ = 0 := by
+        rw [← B.baseSeminorm_smul c x₀, hc, B.baseSeminorm_zero]
+      rcases mul_eq_zero.mp h0 with h | h
+      · simp [abs_eq_zero.mp h]
+      · simp [h]
+  have hf : ∀ x : f.domain, f x ≤ B.baseSeminorm x := by
+    rintro ⟨x, hx⟩
+    rcases Submodule.mem_span_singleton.mp hx with ⟨c, rfl⟩
+    have hfx : f ⟨c • x₀, hx⟩ = c * B.baseSeminorm x₀ :=
+      LinearPMap.mkSpanSingleton'_apply _ _ _ c hx
+    change f ⟨c • x₀, hx⟩ ≤ B.baseSeminorm (c • x₀)
+    rw [hfx, B.baseSeminorm_smul]
+    exact mul_le_mul_of_nonneg_right (le_abs_self c) (B.baseSeminorm_nonneg x₀)
+  obtain ⟨φ, hφ_ext, hφ_le⟩ :=
+    exists_extension_of_le_sublinear f B.baseSeminorm
+      (fun c hc x => B.baseSeminorm_smul_nonneg (le_of_lt hc) x)
+      B.baseSeminorm_add_le hf
+  refine ⟨φ, ?_, ?_⟩
+  · have hx₀ : x₀ ∈ f.domain := Submodule.mem_span_singleton_self x₀
+    exact (hφ_ext ⟨x₀, hx₀⟩).trans (LinearPMap.mkSpanSingleton'_apply_self _ _ _ hx₀)
+  · intro y
+    refine abs_le.mpr ⟨?_, hφ_le y⟩
+    have hneg : φ (-y) ≤ B.baseSeminorm (-y) := hφ_le (-y)
+    rw [map_neg, B.baseSeminorm_neg] at hneg
+    linarith
+
+/-- Abstract order-interval effect predicate on a `BaseNormSpace`: linear functionals
+`e : V →ₗ[ℝ] ℝ` satisfying `0 ≤ e p ≤ B.trace p` on the positive cone `B.cone`. -/
+def BaseNormSpace.IsAbstractEffect {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) (e : V →ₗ[ℝ] ℝ) : Prop :=
+  ∀ p : V, B.cone p → 0 ≤ e p ∧ e p ≤ B.trace p
+
+/-- **Abstract Helstrom Upper Bound (`abs_two_mul_effect_sub_trace_le_baseSeminorm`):**
+For any abstract effect `e` (`0 ≤ e ≤ trace` on `cone`) and any `x : V`,
+`|2 * e x - B.trace x| ≤ B.baseSeminorm x`. -/
+theorem abs_two_mul_effect_sub_trace_le_baseSeminorm {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} (e : V →ₗ[ℝ] ℝ) (he : B.IsAbstractEffect e) (x : V) :
+    |2 * e x - B.trace x| ≤ B.baseSeminorm x := by
+  refine B.le_baseSeminorm fun p q hp hq hEq => ?_
+  have hp_le : |2 * e p - B.trace p| ≤ B.trace p :=
+    abs_le.mpr ⟨by linarith [(he p hp).1], by linarith [(he p hp).2]⟩
+  have hq_le : |2 * e q - B.trace q| ≤ B.trace q :=
+    abs_le.mpr ⟨by linarith [(he q hq).1], by linarith [(he q hq).2]⟩
+  have hsub : 2 * e x - B.trace x = (2 * e p - B.trace p) - (2 * e q - B.trace q) := by
+    rw [hEq, map_sub, map_sub]
+    ring
+  rw [hsub]
+  exact (abs_sub _ _).trans (add_le_add hp_le hq_le)
+
+/-- **Abstract Helstrom Witness Attainment (`exists_abstractEffect_attaining_baseSeminorm`):**
+In any (finite- or infinite-dimensional) `BaseNormSpace`, for every `x₀ : V` there exists an
+abstract effect `e` (`B.IsAbstractEffect e`) attaining `|2 * e x₀ - B.trace x₀| = B.baseSeminorm x₀`. -/
+theorem exists_abstractEffect_attaining_baseSeminorm {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) (x₀ : V) :
+    ∃ e : V →ₗ[ℝ] ℝ, B.IsAbstractEffect e ∧ |2 * e x₀ - B.trace x₀| = B.baseSeminorm x₀ := by
+  obtain ⟨φ, hφ_x₀, hφ_le⟩ := B.exists_unit_dual_attaining_baseSeminorm x₀
+  let e : V →ₗ[ℝ] ℝ := (1 / 2 : ℝ) • (φ + B.trace)
+  refine ⟨e, ?_, ?_⟩
+  · intro p hp
+    have hφp : |φ p| ≤ B.trace p := by
+      simpa [B.baseSeminorm_of_cone hp] using hφ_le p
+    have hbounds := abs_le.mp hφp
+    have he_p : e p = (1 / 2 : ℝ) * (φ p + B.trace p) := by
+      simp [e]
+      ring
+    rw [he_p]
+    exact ⟨by linarith, by linarith⟩
+  · have he_x₀ : e x₀ = (1 / 2 : ℝ) * (φ x₀ + B.trace x₀) := by
+      simp [e]
+      ring
+    rw [he_x₀, hφ_x₀]
+    have hcancel : 2 * ((1 / 2 : ℝ) * (B.baseSeminorm x₀ + B.trace x₀)) - B.trace x₀ =
+        B.baseSeminorm x₀ := by ring
+    rw [hcancel, abs_of_nonneg (B.baseSeminorm_nonneg x₀)]
+
+/-- **Exact Abstract Helstrom / Order-Unit Duality (`helstrom_baseSeminorm_eq_sSup`):**
+In any `BaseNormSpace`, the base seminorm of any `x₀ : V` equals the supremum of
+`|2 * e x₀ - B.trace x₀|` over all abstract effects `e` (`0 ≤ e ≤ trace` on `cone`). -/
+theorem helstrom_baseSeminorm_eq_sSup {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) (x₀ : V) :
+    sSup { r : ℝ | ∃ e : V →ₗ[ℝ] ℝ, B.IsAbstractEffect e ∧ r = |2 * e x₀ - B.trace x₀| } =
+      B.baseSeminorm x₀ := by
+  obtain ⟨e₀, he₀, hAtt⟩ := exists_abstractEffect_attaining_baseSeminorm B x₀
+  have hBdd : BddAbove
+      { r : ℝ | ∃ e : V →ₗ[ℝ] ℝ, B.IsAbstractEffect e ∧ r = |2 * e x₀ - B.trace x₀| } :=
+    ⟨B.baseSeminorm x₀, fun _ ⟨e, he, hr⟩ =>
+      hr ▸ abs_two_mul_effect_sub_trace_le_baseSeminorm e he x₀⟩
+  apply le_antisymm
+  · refine csSup_le ⟨|2 * e₀ x₀ - B.trace x₀|, e₀, he₀, rfl⟩ ?_
+    rintro _ ⟨e, he, rfl⟩
+    exact abs_two_mul_effect_sub_trace_le_baseSeminorm e he x₀
+  · rw [← hAtt]
+    exact le_csSup hBdd ⟨e₀, he₀, rfl⟩
 
 end OperationalSpace

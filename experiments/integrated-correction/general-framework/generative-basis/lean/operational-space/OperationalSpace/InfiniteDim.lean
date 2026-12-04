@@ -224,6 +224,60 @@ theorem abs_pullback_diff_le_baseDist {V₁ : Type u} {V₂ : Type v}
     _ ≤ a.orderUnitNorm * B₁.baseSeminorm (x - y) := h2
     _ = 2 * a.orderUnitNorm * B₁.baseDist x y := by rw [hbd]; ring
 
+/-- Order-unit identity element `u := B.trace` in the dual order-unit space. -/
+def OrderUnitElement.unit {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) : OrderUnitElement B where
+  form := B.trace
+  bound := 1
+  bound_nonneg := zero_le_one
+  abs_le_bound := fun {x} hx => by
+    rw [one_mul, abs_of_nonneg (B.trace_nonneg hx)]
+
+/-- Embed any `B.IsAbstractEffect` linear functional into `OrderUnitElement B` with bound `1`. -/
+def OrderUnitElement.ofAbstractEffect {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} (e : V →ₗ[ℝ] ℝ) (he : B.IsAbstractEffect e) :
+    OrderUnitElement B where
+  form := e
+  bound := 1
+  bound_nonneg := zero_le_one
+  abs_le_bound := fun {x} hx => by
+    rw [one_mul, abs_of_nonneg (he x hx).1]
+    exact (he x hx).2
+
+/-- **Order-Unit Helstrom Attainment Corollary (`exists_orderUnitEffect_attaining_baseSeminorm`):**
+Packages the Hahn–Banach attaining abstract effect from `OperationalSpace.Base` as an
+`e : OrderUnitElement B` with `e.orderUnitNorm ≤ 1`, `B.IsAbstractEffect e.form`, and
+`|((2 : ℝ) • e.form - u.form) x₀| = B.baseSeminorm x₀` (where `u := OrderUnitElement.unit B`). -/
+theorem exists_orderUnitEffect_attaining_baseSeminorm {V : Type u}
+    [AddCommGroup V] [Module ℝ V] (B : BaseNormSpace V) (x₀ : V) :
+    ∃ e : OrderUnitElement B,
+      e.orderUnitNorm ≤ 1 ∧
+      B.IsAbstractEffect e.form ∧
+      |((2 : ℝ) • e.form - (OrderUnitElement.unit B).form) x₀| = B.baseSeminorm x₀ := by
+  obtain ⟨e₀, he₀, hAtt⟩ := exists_abstractEffect_attaining_baseSeminorm B x₀
+  let e : OrderUnitElement B := OrderUnitElement.ofAbstractEffect e₀ he₀
+  refine ⟨e, e.orderUnitNorm_le zero_le_one e.abs_le_bound, he₀, ?_⟩
+  simpa [e, OrderUnitElement.ofAbstractEffect, OrderUnitElement.unit] using hAtt
+
+/-- **Order-Unit Dual Norm Attainment (`exists_orderUnit_attaining_baseSeminorm`):**
+Shows that the dual pairing inequality `abs_eval_le_orderUnitNorm_baseSeminorm` is sharp at every
+vector `x₀ : V`: there exists `a : OrderUnitElement B` with `a.orderUnitNorm ≤ 1` and
+`a.form x₀ = B.baseSeminorm x₀`. -/
+theorem exists_orderUnit_attaining_baseSeminorm {V : Type u}
+    [AddCommGroup V] [Module ℝ V] (B : BaseNormSpace V) (x₀ : V) :
+    ∃ a : OrderUnitElement B,
+      a.orderUnitNorm ≤ 1 ∧
+      a.form x₀ = B.baseSeminorm x₀ := by
+  obtain ⟨φ, hφ_x₀, hφ_le⟩ := B.exists_unit_dual_attaining_baseSeminorm x₀
+  let a : OrderUnitElement B :=
+    { form := φ
+      bound := 1
+      bound_nonneg := zero_le_one
+      abs_le_bound := fun {x} hx => by
+        rw [one_mul, ← B.baseSeminorm_of_cone hx]
+        exact hφ_le x }
+  exact ⟨a, a.orderUnitNorm_le zero_le_one a.abs_le_bound, hφ_x₀⟩
+
 /-! ## Section 2: Concrete Infinite-Dimensional `ℓ¹(ℕ)` Operational Space & Markov DPI -/
 
 /-- Summable real sequence space `ℓ¹(ℕ, ℝ)` via Mathlib's `lp` (all `f : ℕ → ℝ` with
