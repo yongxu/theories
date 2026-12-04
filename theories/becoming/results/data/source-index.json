@@ -3511,6 +3511,230 @@
         "theories/becoming/review/ALIGNMENT.md"
       ]
     },
+    "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.md": {
+      "title": "Self-Contained Sibling Session Handoff Packets (`CGG4` → Option A / Tier-3 Rosetta / Option B Part 1)",
+      "local_links": [
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md",
+        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean"
+      ]
+    },
+    "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.zh.md": {
+      "title": "兄弟 Session 并行交接包（`CGG4` → 选项 A / 古汉语多元字典 / 选项 B 一期会师）",
+      "local_links": [
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md",
+        "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json",
+        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean",
+        "experiments/cgg-empirical-falsification/run_bf1_nl_wall_hunt.py"
+      ]
+    },
+    "experiments/cgg-empirical-falsification/README.md": {
+      "title": "`CGG4` — Real-World Empirical & Adversarial Falsification (`Option C`)",
+      "local_links": [
+        "experiments/cgg-empirical-falsification/FREEZE-SPEC.json",
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md",
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md",
+        "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.md",
+        "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.zh.md",
+        "experiments/cgg-empirical-falsification/PRE-REGISTERED-PROTOCOL.md",
+        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean",
+        "experiments/cgg-empirical-falsification/lean/verify_empirical_foundations.py"
+      ]
+    },
+    "experiments/cognitive-grammar-alignment/README.md": {
+      "title": "Cognitive Grammar Alignment (`CGG3` / Track C)",
+      "local_links": [
+        "_process/board/rows/CGG3.md",
+        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md",
+        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.zh.md",
+        "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md"
+      ]
+    },
+    "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md": {
+      "title": "Cognitive Grammar Reconstructing AI Alignment, Symbolic Flow, and Conceptual Blindness (`CGG3` / Track C)",
+      "local_links": [
+        "AGENTS.md",
+        "THEWAY.md",
+        "_process/board/rows/CGG3.md",
+        "_process/board/rows/CGG4.md",
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md",
+        "experiments/cognitive-grammar-alignment/README.md",
+        "experiments/cognitive-grammar-alignment/auditor/AUDIT-COMPARISON.md",
+        "experiments/cognitive-grammar-alignment/auditor/audit_comparison.json",
+        "experiments/cognitive-grammar-alignment/auditor/test_v2_extensions.py",
+        "experiments/cognitive-grammar-alignment/auditor/v2_extensions.py",
+        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.zh.md",
+        "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
+        "experiments/cognitive-grammar-alignment/lab/FREEZE-SPEC.json",
+        "experiments/cognitive-grammar-alignment/lab/results.json",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
+        "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
+        "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+      ]
+    },
+    "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.zh.md": {
+      "title": "认知文法如何重构 AI 对齐、符号流与概念盲区（`CGG3` / Track C）",
+      "local_links": [
+        "AGENTS.md",
+        "THEWAY.md",
+        "_process/board/rows/CGG3.md",
+        "_process/board/rows/CGG4.md",
+        "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md",
+        "experiments/cognitive-grammar-alignment/README.md",
+        "experiments/cognitive-grammar-alignment/auditor/AUDIT-COMPARISON.md",
+        "experiments/cognitive-grammar-alignment/auditor/audit_comparison.json",
+        "experiments/cognitive-grammar-alignment/auditor/test_v2_extensions.py",
+        "experiments/cognitive-grammar-alignment/auditor/v2_extensions.py",
+        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md",
+        "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
+        "experiments/cognitive-grammar-alignment/lab/FREEZE-SPEC.json",
+        "experiments/cognitive-grammar-alignment/lab/results.json",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
+        "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
+        "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md": {
+      "title": "Complete Cognitive-Generative Grammar `CGG v3.0`: Unified Substrate, Live Cognition, Pragmatics & Full-Set Falsification",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-FALSIFICATION-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "experiments/cognitive-grammar-dissection/verify_full_set_125.py"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md": {
+      "title": "完整认知生成文法 `CGG v3.0`：统一底核、活认知、语用与全图证伪总成",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md": {
+      "title": "Cross-Session Cross-Pollination & Handoff Contract (`CGG2` on `main`)",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection",
+        "experiments/cognitive-grammar-dissection/CGG-NORTH-STAR-OBJECTIVES.md",
+        "experiments/cognitive-grammar-dissection/CGG-NORTH-STAR-OBJECTIVES.zh.md",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.md",
+        "experiments/cognitive-grammar-dissection/HARMONIZATION-CONTRACT.md",
+        "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
+        "experiments/cognitive-grammar-dissection/glue_74_anatomy.json",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.md": {
+      "title": "Priority #1 Breakthrough: Inevitable Structure & Deep Unity Beneath the Layers (`CognitiveSubstrate`)",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.md",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
+        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
+        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.zh.md": {
+      "title": "第一优先级突破：必然长出来的结构与分层之下的本质统一（`CognitiveSubstrate`）",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.zh.md",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
+        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
+        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/README.md": {
+      "title": "`CGG2`: Cognitive Grammar Spec v1/v1.1, 74-Glue Anatomy, 61-Theorem Dissection & `CGG v2.0` Full-Picture Synthesis",
+      "local_links": [
+        "_process/board/rows/CGG2.md",
+        "experiments/cognitive-grammar-dissection/CGG-NORTH-STAR-OBJECTIVES.md",
+        "experiments/cognitive-grammar-dissection/CGG-NORTH-STAR-OBJECTIVES.zh.md",
+        "experiments/cognitive-grammar-dissection/COGNITIVE-GRAMMAR-SPEC-V1.md",
+        "experiments/cognitive-grammar-dissection/COGNITIVE-GRAMMAR-SPEC-V1.zh.md",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md",
+        "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
+        "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.md",
+        "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.zh.md",
+        "experiments/cognitive-grammar-dissection/FULL-SET-125-FALSIFICATION-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/GLUE-74-ANATOMY.zh.md",
+        "experiments/cognitive-grammar-dissection/HARMONIZATION-CONTRACT.md",
+        "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.md",
+        "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.zh.md",
+        "experiments/cognitive-grammar-dissection/SPEC-V1-SCHEMA.json",
+        "experiments/cognitive-grammar-dissection/THEOREMS-61-DISSECTION-REPORT.zh.md",
+        "experiments/cognitive-grammar-dissection/dissection-verification-receipt.json",
+        "experiments/cognitive-grammar-dissection/dissection_61_theorems.json",
+        "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
+        "experiments/cognitive-grammar-dissection/full_set_125_verification_receipt.json",
+        "experiments/cognitive-grammar-dissection/glue_74_anatomy.json",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
+        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab_results.json",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_verification_results.json",
+        "experiments/cognitive-grammar-dissection/test_cgg_dissection.py",
+        "experiments/cognitive-grammar-dissection/test_live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/test_pragmatics_engine.py",
+        "experiments/cognitive-grammar-dissection/verify_cgg_dissection.py",
+        "experiments/cognitive-grammar-dissection/verify_full_set_125.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
+      ]
+    },
+    "experiments/cognitive-grammar-dissection/THEOREMS-61-DISSECTION-REPORT.zh.md": {
+      "title": "61 条 `DaoliNative` 原生定理实证解剖报告（Track B）：压缩收益、撞墙图谱与 Spec v1.1 反向迭代",
+      "local_links": [
+        "experiments/cognitive-grammar-dissection/dissection_61_theorems.json",
+        "experiments/cognitive-grammar-dissection/verify_cgg_dissection.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean"
+      ]
+    },
     "experiments/continuation-after-handoff/RESULTS.md": {
       "title": "第一次修复成功以后，接手者还来得及做什么？",
       "local_links": [
@@ -7662,6 +7886,66 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/history/results-map-2026-11-23/README.md",
         "tools/daoli.py"
+      ]
+    },
+    "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md": {
+      "title": "Unified Cognitive-Generative Grammar (`CGG v3.0`)",
+      "local_links": [
+        "daoli-wasm/cgg/INTEGRATION-CONTRACT.md",
+        "daoli-wasm/cgg/daoli-cgg/src/ir.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/lib.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs",
+        "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
+        "daoli-wasm/cgg/test_cgg_wasm.mjs",
+        "experiments/cognitive-grammar-alignment/README.md",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
+        "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
+        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
+        "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
+        "experiments/guarded-alignment-runtime/tests/test_cgg.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
+        "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/01-ROOT.md"
+      ]
+    },
+    "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md": {
+      "title": "认知生成文法统一版（`CGG v3.0` — Cognitive-Generative Grammar）",
+      "local_links": [
+        "daoli-wasm/cgg/INTEGRATION-CONTRACT.md",
+        "daoli-wasm/cgg/daoli-cgg/src/ir.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/lib.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs",
+        "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs",
+        "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
+        "daoli-wasm/cgg/test_cgg_wasm.mjs",
+        "experiments/cognitive-grammar-alignment/README.md",
+        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
+        "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md",
+        "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
+        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
+        "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
+        "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
+        "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
+        "experiments/guarded-alignment-runtime/tests/test_cgg.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
+        "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/01-ROOT.md"
       ]
     },
     "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md": {

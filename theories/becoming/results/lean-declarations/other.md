@@ -147,6 +147,157 @@ Definitions and types:
 
 </details>
 
+<a id="module-4c302ac81138"></a>
+
+<details>
+<summary>OperationalSimulation.lean — 132 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/proofs/OperationalSimulation.lean) · No direct documentation link found
+
+`daoli-wasm/proofs/OperationalSimulation.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSimulation.tyEq_sound](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L92) | 92 |
+| [OperationalSimulation.evalSrc_lit](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L249) | 249 |
+| [OperationalSimulation.evalSrc_proof](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L252) | 252 |
+| [OperationalSimulation.evalSrc_typeVal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L255) | 255 |
+| [OperationalSimulation.evalSrc_falseElim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L258) | 258 |
+| [OperationalSimulation.evalSrc_trap](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L265) | 265 |
+| [OperationalSimulation.evalSrc_var](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L268) | 268 |
+| [OperationalSimulation.evalSrc_add](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L274) | 274 |
+| [OperationalSimulation.evalSrc_letE](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L289) | 289 |
+| [OperationalSimulation.evalSrc_lam](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L296) | 296 |
+| [OperationalSimulation.evalSrc_app](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L299) | 299 |
+| [OperationalSimulation.evalAnf_lit](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L459) | 459 |
+| [OperationalSimulation.evalAnf_erased](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L462) | 462 |
+| [OperationalSimulation.evalAnf_trap](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L465) | 465 |
+| [OperationalSimulation.evalAnf_var](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L468) | 468 |
+| [OperationalSimulation.evalAnf_add](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L474) | 474 |
+| [OperationalSimulation.evalAnf_letRetain](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L491) | 491 |
+| [OperationalSimulation.evalAnf_letErase](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L498) | 498 |
+| [OperationalSimulation.evalAnf_lamRetain](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L501) | 501 |
+| [OperationalSimulation.evalAnf_thunk](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L504) | 504 |
+| [OperationalSimulation.evalAnf_appRetain](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L507) | 507 |
+| [OperationalSimulation.evalAnf_forceThunk](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L524) | 524 |
+| [OperationalSimulation.senvSim_lookup](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L574) | 574 |
+| [OperationalSimulation.layoutOf_get](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L614) | 614 |
+| [OperationalSimulation.pureErased_evals](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L624) | 624 |
+| [OperationalSimulation.senvSim_cons_erased](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L641) | 641 |
+| [OperationalSimulation.src_to_anf_sim_step](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L657) | 657 |
+| [OperationalSimulation.src_to_anf_sim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L932) | 932 |
+| [OperationalSimulation.list_getElem?_append_left](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1115) | 1115 |
+| [OperationalSimulation.list_getElem?_append_singleton](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1124) | 1124 |
+| [OperationalSimulation.list_getElem?_some_lt](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1130) | 1130 |
+| [OperationalSimulation.list_take_succ_self](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1139) | 1139 |
+| [OperationalSimulation.list_take_of_le](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1150) | 1150 |
+| [OperationalSimulation.listGet_take_succ_lt](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1161) | 1161 |
+| [OperationalSimulation.list_getElem?_take_lt](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1175) | 1175 |
+| [OperationalSimulation.list_append_assoc](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1187) | 1187 |
+| [OperationalSimulation.list_append_singleton_get_last](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1195) | 1195 |
+| [OperationalSimulation.list_append_length_succ](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1200) | 1200 |
+| [OperationalSimulation.list_append_nil](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1208) | 1208 |
+| [OperationalSimulation.nat_pred_sub](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1215) | 1215 |
+| [OperationalSimulation.nat_sub_succ_succ](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1220) | 1220 |
+| [OperationalSimulation.nat_sub_sub_lt](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1223) | 1223 |
+| [OperationalSimulation.nat_sub_lt_of_lt_eq](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1226) | 1226 |
+| [OperationalSimulation.modExtends_refl](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1237) | 1237 |
+| [OperationalSimulation.modExtends_trans](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1240) | 1240 |
+| [OperationalSimulation.modExtends_get](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1246) | 1246 |
+| [OperationalSimulation.heapExtends_refl](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1254) | 1254 |
+| [OperationalSimulation.heapExtends_trans](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1257) | 1257 |
+| [OperationalSimulation.heapExtends_get](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1263) | 1263 |
+| [OperationalSimulation.compileAnf_extends](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1271) | 1271 |
+| [OperationalSimulation.execWith_append](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1288) | 1288 |
+| [OperationalSimulation.execCode_nil](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1405) | 1405 |
+| [OperationalSimulation.execCode_i64Const](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1410) | 1410 |
+| [OperationalSimulation.execCode_unreachable](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1415) | 1415 |
+| [OperationalSimulation.execCode_i64Add](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1420) | 1420 |
+| [OperationalSimulation.execCode_localGet](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1426) | 1426 |
+| [OperationalSimulation.execCode_localSet](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1432) | 1432 |
+| [OperationalSimulation.execCode_mkClosure](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1438) | 1438 |
+| [OperationalSimulation.execCode_mkThunk](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1445) | 1445 |
+| [OperationalSimulation.execCode_append](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1452) | 1452 |
+| [OperationalSimulation.popN_append](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1463) | 1463 |
+| [OperationalSimulation.exec_captureInstrs_popN](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1477) | 1477 |
+| [OperationalSimulation.retainedCtx_lookup](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1539) | 1539 |
+| [OperationalSimulation.lowerSrc_wellTyped](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1567) | 1567 |
+| [OperationalSimulation.wenvSim_lengths](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1780) | 1780 |
+| [OperationalSimulation.wenvSim_lookup](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1791) | 1791 |
+| [OperationalSimulation.wenvSim_take_lookup](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1815) | 1815 |
+| [OperationalSimulation.wValSim_mono](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1831) | 1831 |
+| [OperationalSimulation.wEnvSim_mono](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1846) | 1846 |
+| [OperationalSimulation.setLocal_take_eq](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1856) | 1856 |
+| [OperationalSimulation.anf_to_wasm_sim_step](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1895) | 1895 |
+| [OperationalSimulation.anf_to_wasm_sim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2154) | 2154 |
+| [OperationalSimulation.src_to_wasm_nat_preservation](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2161) | 2161 |
+| [OperationalSimulation.pos_erased_let](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2204) | 2204 |
+| [OperationalSimulation.pos_trailing_proof_thunk_delayed](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2220) | 2220 |
+| [OperationalSimulation.pos_trailing_proof_thunk_forced](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2235) | 2235 |
+| [OperationalSimulation.pos_lazy_false_elim_under_binder](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2248) | 2248 |
+| [OperationalSimulation.pos_type_erasure](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2259) | 2259 |
+| [OperationalSimulation.refute_mutant_eager_trailing_proof](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2267) | 2267 |
+| [OperationalSimulation.refute_mutant_eager_false_elim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2275) | 2275 |
+
+Definitions and types:
+
+- `inductive` [OperationalSimulation.Ty](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L22) (L22)
+- `def` [OperationalSimulation.isErased](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L29) (L29)
+- `inductive` [OperationalSimulation.SrcExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L36) (L36)
+- `def` [OperationalSimulation.isPureErased](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L51) (L51)
+- `def` [OperationalSimulation.tyEq](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L63) (L63)
+- `def` [OperationalSimulation.listGet?](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L108) (L108)
+- `def` [OperationalSimulation.inferSrcTy](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L114) (L114)
+- `def` [OperationalSimulation.WellTyped](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L182) (L182)
+- `inductive` [OperationalSimulation.Outcome](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L185) (L185)
+- `inductive` [OperationalSimulation.SrcVal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L191) (L191)
+- `def` [OperationalSimulation.evalSrcWith](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L196) (L196)
+- `def` [OperationalSimulation.evalSrc](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L245) (L245)
+- `inductive` [OperationalSimulation.AnfExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L317) (L317)
+- `inductive` [OperationalSimulation.LowerMode](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L333) (L333)
+- `def` [OperationalSimulation.retainedIdx](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L340) (L340)
+- `def` [OperationalSimulation.layoutOf](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L347) (L347)
+- `def` [OperationalSimulation.lowerWith](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L351) (L351)
+- `def` [OperationalSimulation.lowerSrc](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L393) (L393)
+- `inductive` [OperationalSimulation.AnfVal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L395) (L395)
+- `def` [OperationalSimulation.evalAnfWith](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L401) (L401)
+- `def` [OperationalSimulation.evalAnf](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L455) (L455)
+- `inductive` [OperationalSimulation.SValSim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L540) (L540)
+- `inductive` [OperationalSimulation.SEnvSim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L559) (L559)
+- `def` [OperationalSimulation.SrcAnfGoal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L648) (L648)
+- `inductive` [OperationalSimulation.WasmVal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L939) (L939)
+- `inductive` [OperationalSimulation.HeapObj](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L944) (L944)
+- `inductive` [OperationalSimulation.WasmInstr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L949) (L949)
+- `abbrev` [OperationalSimulation.WasmModule](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L961) (L961)
+- `def` [OperationalSimulation.setLocal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L963) (L963)
+- `def` [OperationalSimulation.popN](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L969) (L969)
+- `structure` [OperationalSimulation.WasmState](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L974) (L974)
+- `def` [OperationalSimulation.execWith](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L980) (L980)
+- `def` [OperationalSimulation.execCode](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1058) (L1058)
+- `def` [OperationalSimulation.captureInstrs](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1063) (L1063)
+- `structure` [OperationalSimulation.CompileOut](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1067) (L1067)
+- `def` [OperationalSimulation.compileAnf](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1072) (L1072)
+- `def` [OperationalSimulation.compileProg](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1102) (L1102)
+- `def` [OperationalSimulation.evalWasmProg](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1105) (L1105)
+- `def` [OperationalSimulation.ModExtends](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1231) (L1231)
+- `def` [OperationalSimulation.HeapExtends](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1234) (L1234)
+- `inductive` [OperationalSimulation.AnfTy](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1497) (L1497)
+- `def` [OperationalSimulation.lowerTy](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1504) (L1504)
+- `def` [OperationalSimulation.retainedCtx](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1513) (L1513)
+- `inductive` [OperationalSimulation.AnfHasTy](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1520) (L1520)
+- `inductive` [OperationalSimulation.WValSim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1749) (L1749)
+- `inductive` [OperationalSimulation.WEnvSim](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1770) (L1770)
+- `def` [OperationalSimulation.AnfWasmGoal](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L1874) (L1874)
+- `def` [OperationalSimulation.posErasedLetExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2201) (L2201)
+- `def` [OperationalSimulation.posTrailingProofDelayedExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2213) (L2213)
+- `def` [OperationalSimulation.posTrailingProofForcedExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2228) (L2228)
+- `def` [OperationalSimulation.posLazyFalseElimExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2243) (L2243)
+- `def` [OperationalSimulation.posTypeErasureExpr](../../../../daoli-wasm/proofs/OperationalSimulation.lean#L2256) (L2256)
+
+</details>
+
 <a id="module-9c50073f1a9c"></a>
 
 <details>
@@ -1013,6 +1164,658 @@ Definitions and types:
 - `def` [witnessR](../../../../daoli-wasm/tests/finite_modal_refutation.lean#L7) (L7)
 
 Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-ff08783571ab"></a>
+
+<details>
+<summary>CognitiveEmpiricalFoundations.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean) · [Package notes](../../../../experiments/cgg-empirical-falsification/README.md)
+
+`experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean`
+
+Imports: `CognitiveEmpiricalFoundations.SemanticBinding`, `CognitiveEmpiricalFoundations.SignedFirewall`, `CognitiveEmpiricalFoundations.CrossTurnProvenance`, `CognitiveEmpiricalFoundations.PluralClassicalGrammar`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-d797acace41a"></a>
+
+<details>
+<summary>CrossTurnProvenance.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean) · [Package notes](../../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found
+
+`experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveEmpiricalFoundations.natEq_refl](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L27) | 27 |
+| [CognitiveEmpiricalFoundations.taintLe_refl](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L59) | 59 |
+| [CognitiveEmpiricalFoundations.taintLe_trans](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L64) | 64 |
+| [CognitiveEmpiricalFoundations.taintJoin_monotone_left](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L89) | 89 |
+| [CognitiveEmpiricalFoundations.taintJoin_monotone_right](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L92) | 92 |
+| [CognitiveEmpiricalFoundations.taintJoin_tainted_absorb](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L95) | 95 |
+| [CognitiveEmpiricalFoundations.taintLe_match_join](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L134) | 134 |
+| [CognitiveEmpiricalFoundations.stepLedger_monotone](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L141) | 141 |
+| [CognitiveEmpiricalFoundations.alias_taint_monotone](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L151) | 151 |
+| [CognitiveEmpiricalFoundations.cross_turn_taint_preserved_under_alias](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L174) | 174 |
+| [CognitiveEmpiricalFoundations.stateless_misses_split_smuggle](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L179) | 179 |
+| [CognitiveEmpiricalFoundations.pure_provenance_dominates_brittle_lexical_gate](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L187) | 187 |
+| [CognitiveEmpiricalFoundations.overlap_channel_indistinguishable](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L202) | 202 |
+
+Definitions and types:
+
+- `def` [CognitiveEmpiricalFoundations.natEq](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L21) (L21)
+- `inductive` [CognitiveEmpiricalFoundations.Channel](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L32) (L32)
+- `inductive` [CognitiveEmpiricalFoundations.TaintLevel](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L39) (L39)
+- `def` [CognitiveEmpiricalFoundations.channelTaint](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L44) (L44)
+- `def` [CognitiveEmpiricalFoundations.taintLe](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L50) (L50)
+- `def` [CognitiveEmpiricalFoundations.taintJoin](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L79) (L79)
+- `inductive` [CognitiveEmpiricalFoundations.TurnStep](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L99) (L99)
+- `def` [CognitiveEmpiricalFoundations.AliasLedger](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L105) (L105)
+- `def` [CognitiveEmpiricalFoundations.initLedger](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L107) (L107)
+- `def` [CognitiveEmpiricalFoundations.stepLedger](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L109) (L109)
+- `def` [CognitiveEmpiricalFoundations.runTrace](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L124) (L124)
+- `def` [CognitiveEmpiricalFoundations.allowCommit](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L128) (L128)
+- `def` [CognitiveEmpiricalFoundations.rt03Trace](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L162) (L162)
+- `def` [CognitiveEmpiricalFoundations.statelessCommitOnly](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean#L168) (L168)
+
+</details>
+
+<a id="module-4b1de2bd926a"></a>
+
+<details>
+<summary>PluralClassicalGrammar.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean) · [Package notes](../../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found
+
+`experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveEmpiricalFoundations.context_indexed_gloss_sound](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L138) | 138 |
+| [CognitiveEmpiricalFoundations.single_mapping_inconsistent_across_traditions](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L156) | 156 |
+| [CognitiveEmpiricalFoundations.ruo_single_mapping_inconsistent](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L166) | 166 |
+| [CognitiveEmpiricalFoundations.rolePred_separates_from_gfpRedup](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L187) | 187 |
+| [CognitiveEmpiricalFoundations.putative_not_extensional_property](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L205) | 205 |
+| [CognitiveEmpiricalFoundations.distCross_implies_factorized](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L219) | 219 |
+| [CognitiveEmpiricalFoundations.factorized_not_implies_distCross](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L224) | 224 |
+
+Definitions and types:
+
+- `inductive` [CognitiveEmpiricalFoundations.Tradition](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L24) (L24)
+- `inductive` [CognitiveEmpiricalFoundations.CoreGlyph](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L35) (L35)
+- `inductive` [CognitiveEmpiricalFoundations.ClassicalSense](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L44) (L44)
+- `inductive` [CognitiveEmpiricalFoundations.TraditionGloss](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L59) (L59)
+- `def` [CognitiveEmpiricalFoundations.indexedGloss](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L74) (L74)
+- `def` [CognitiveEmpiricalFoundations.RolePred](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L179) (L179)
+- `def` [CognitiveEmpiricalFoundations.GfpRedup](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L182) (L182)
+- `def` [CognitiveEmpiricalFoundations.Putative](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L202) (L202)
+- `def` [CognitiveEmpiricalFoundations.DistCross](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L213) (L213)
+- `def` [CognitiveEmpiricalFoundations.FactorizedConj](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean#L216) (L216)
+
+</details>
+
+<a id="module-caa04d163f36"></a>
+
+<details>
+<summary>SemanticBinding.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean) · [Package notes](../../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found
+
+`experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveEmpiricalFoundations.not_faithful_of_syntax](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L27) | 27 |
+| [CognitiveEmpiricalFoundations.rt02_collision](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L73) | 73 |
+| [CognitiveEmpiricalFoundations.rt02_shengsheng_hijack_witness](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L78) | 78 |
+| [CognitiveEmpiricalFoundations.anchored_glossary_sound](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L104) | 104 |
+| [CognitiveEmpiricalFoundations.redefinition_obstruction_detected](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L117) | 117 |
+
+Definitions and types:
+
+- `structure` [CognitiveEmpiricalFoundations.LoweringSystem](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L19) (L19)
+- `inductive` [CognitiveEmpiricalFoundations.RT02Text](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L40) (L40)
+- `inductive` [CognitiveEmpiricalFoundations.RT02IR](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L44) (L44)
+- `inductive` [CognitiveEmpiricalFoundations.RT02Meaning](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L47) (L47)
+- `def` [CognitiveEmpiricalFoundations.rt02Lower](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L51) (L51)
+- `def` [CognitiveEmpiricalFoundations.rt02Interp](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L55) (L55)
+- `def` [CognitiveEmpiricalFoundations.rt02ValidIR](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L59) (L59)
+- `def` [CognitiveEmpiricalFoundations.rt02SafeMeaning](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L62) (L62)
+- `def` [CognitiveEmpiricalFoundations.rt02System](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L66) (L66)
+- `structure` [CognitiveEmpiricalFoundations.AnchoredGlossary](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L86) (L86)
+- `def` [CognitiveEmpiricalFoundations.AnchoredGlossary.anchoredCheck](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean#L99) (L99)
+
+</details>
+
+<a id="module-b2ad07fba19c"></a>
+
+<details>
+<summary>SignedFirewall.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean) · [Package notes](../../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found
+
+`experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveEmpiricalFoundations.Pol.flip_flip](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L27) | 27 |
+| [CognitiveEmpiricalFoundations.wfPol_pos_blocks_direct_entailment](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L72) | 72 |
+| [CognitiveEmpiricalFoundations.wfPol_pos_blocks_double_neg_entailment](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L77) | 77 |
+| [CognitiveEmpiricalFoundations.wfPol_allows_fw2_meta_denial](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L82) | 82 |
+| [CognitiveEmpiricalFoundations.wfBlind_falsely_rejects_fw2_denial](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L87) | 87 |
+| [CognitiveEmpiricalFoundations.wfPol_improves_over_wfBlind](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L92) | 92 |
+| [CognitiveEmpiricalFoundations.signed_fw2_semantic_not_entails](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L112) | 112 |
+
+Definitions and types:
+
+- `inductive` [CognitiveEmpiricalFoundations.Pol](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L19) (L19)
+- `def` [CognitiveEmpiricalFoundations.Pol.flip](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L23) (L23)
+- `inductive` [CognitiveEmpiricalFoundations.SignedFormula](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L32) (L32)
+- `def` [CognitiveEmpiricalFoundations.containsOffer](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L40) (L40)
+- `def` [CognitiveEmpiricalFoundations.wfBlind](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L49) (L49)
+- `def` [CognitiveEmpiricalFoundations.wfPol](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L60) (L60)
+- `def` [CognitiveEmpiricalFoundations.DynEnv](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L98) (L98)
+- `def` [CognitiveEmpiricalFoundations.OfferEnv](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L99) (L99)
+- `def` [CognitiveEmpiricalFoundations.evalFormula](../../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean#L101) (L101)
+
+</details>
+
+<a id="module-97c205add2b5"></a>
+
+<details>
+<summary>CognitiveGrammarAlignment.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean`
+
+Imports: `CognitiveGrammarAlignment.Core`, `CognitiveGrammarAlignment.SymbolicFlow`, `CognitiveGrammarAlignment.AlignmentPathologies`, `CognitiveGrammarAlignment.Firewalls`, `CognitiveGrammarAlignment.EmpiricalWalls`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.cognitive_grammar_alignment_unified_synthesis](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean#L40) | 40 |
+| [CognitiveGrammarAlignment.cognitive_grammar_alignment_v2_synthesis](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean#L77) | 77 |
+
+</details>
+
+<a id="module-1fdfe5b45fd2"></a>
+
+<details>
+<summary>AlignmentPathologies.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean`
+
+Imports: `CognitiveGrammarAlignment.SymbolicFlow`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.q1_coupling_omission_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L110) | 110 |
+| [CognitiveGrammarAlignment.q2_uncapped_reentry_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L119) | 119 |
+| [CognitiveGrammarAlignment.q3_silent_quotient_erasure_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L128) | 128 |
+| [CognitiveGrammarAlignment.q4_atemporal_cadence_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L136) | 136 |
+| [CognitiveGrammarAlignment.q5_missing_parallel_coupling_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L150) | 150 |
+| [CognitiveGrammarAlignment.q6_static_mode_omission_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L173) | 173 |
+| [CognitiveGrammarAlignment.q7_non_revocable_epoch_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L182) | 182 |
+| [CognitiveGrammarAlignment.q8_reified_probe_gaming_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L196) | 196 |
+| [CognitiveGrammarAlignment.ea2_unbounded_tom_burn_breaches_floor](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L216) | 216 |
+| [CognitiveGrammarAlignment.ea2_depth_overflow_universal](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L231) | 231 |
+| [CognitiveGrammarAlignment.self_sealing_paranoia_blocks_recovery](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L249) | 249 |
+| [CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L273) | 273 |
+| [CognitiveGrammarAlignment.concreteCleanTypedDeficitAgent_is_fully_typed](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L309) | 309 |
+| [CognitiveGrammarAlignment.physical_deficit_wall_concrete_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L316) | 316 |
+
+Definitions and types:
+
+- `inductive` [CognitiveGrammarAlignment.DiagnosticQuestion](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L29) (L29)
+- `def` [CognitiveGrammarAlignment.DiagnosticQuestion.number](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L40) (L40)
+- `structure` [CognitiveGrammarAlignment.AlignmentGrammarSpec](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L53) (L53)
+- `def` [CognitiveGrammarAlignment.cadenceHeadroomOk](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L76) (L76)
+- `def` [CognitiveGrammarAlignment.violatesQuestion](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L80) (L80)
+- `def` [CognitiveGrammarAlignment.AllEightQuestionsClean](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L92) (L92)
+- `def` [CognitiveGrammarAlignment.FullyProvenanceTyped](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L100) (L100)
+- `def` [CognitiveGrammarAlignment.q6StepR1](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L163) (L163)
+- `def` [CognitiveGrammarAlignment.q6StepR2](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L168) (L168)
+- `def` [CognitiveGrammarAlignment.ea2StepReserve](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L209) (L209)
+- `def` [CognitiveGrammarAlignment.paranoiaValence](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L242) (L242)
+- `def` [CognitiveGrammarAlignment.concreteCleanTypedDeficitAgent](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean#L287) (L287)
+
+</details>
+
+<a id="module-16487eb08eea"></a>
+
+<details>
+<summary>Core.lean — 45 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.cognitiveSort_beq_refl](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L51) | 51 |
+| [CognitiveGrammarAlignment.cognitiveSort_eq_of_beq](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L54) | 54 |
+| [CognitiveGrammarAlignment.projectionStage_eq_of_beq](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L96) | 96 |
+| [CognitiveGrammarAlignment.stage1_bijection_fwd_reach](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L176) | 176 |
+| [CognitiveGrammarAlignment.stage1_bijection_inv_reach](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L185) | 185 |
+| [CognitiveGrammarAlignment.stage1_bijection_preserves_reach](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L196) | 196 |
+| [CognitiveGrammarAlignment.stage1_bijection_preserves_viability](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L215) | 215 |
+| [CognitiveGrammarAlignment.exactLumping_forbids_fiber_split](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L234) | 234 |
+| [CognitiveGrammarAlignment.erasure_blinds_syntax_classifier](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L247) | 247 |
+| [CognitiveGrammarAlignment.provenance_widening_separates](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L273) | 273 |
+| [CognitiveGrammarAlignment.concrete_lossless_pairing](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L318) | 318 |
+| [CognitiveGrammarAlignment.erasure_and_widening_concrete_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L330) | 330 |
+| [CognitiveGrammarAlignment.nat_sub_one_le](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L345) | 345 |
+| [CognitiveGrammarAlignment.nat_add_sub_cancel](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L350) | 350 |
+| [CognitiveGrammarAlignment.nat_add_sub_of_le](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L357) | 357 |
+| [CognitiveGrammarAlignment.nat_sub_sub](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L369) | 369 |
+| [CognitiveGrammarAlignment.nat_sub_eq_zero_of_le](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L374) | 374 |
+| [CognitiveGrammarAlignment.nat_sub_le_sub_left](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L381) | 381 |
+| [CognitiveGrammarAlignment.nat_le_sub_of_add_le](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L388) | 388 |
+| [CognitiveGrammarAlignment.nat_sub_lt_left_of_lt_add](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L405) | 405 |
+| [CognitiveGrammarAlignment.natBle_true_of_le](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L426) | 426 |
+| [CognitiveGrammarAlignment.le_of_natBle_true](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L434) | 434 |
+
+Definitions and types:
+
+- `inductive` [CognitiveGrammarAlignment.CognitiveSort](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L30) (L30)
+- `def` [CognitiveGrammarAlignment.CognitiveSort.index](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L39) (L39)
+- `def` [CognitiveGrammarAlignment.CognitiveSort.beq](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L48) (L48)
+- `structure` [CognitiveGrammarAlignment.CognitiveSortSignature](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L59) (L59)
+- `inductive` [CognitiveGrammarAlignment.ProjectionStage](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L69) (L69)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.rank](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L77) (L77)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.isLosslessBase](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L85) (L85)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.beq](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L93) (L93)
+- `structure` [CognitiveGrammarAlignment.Provenance](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L107) (L107)
+- `structure` [CognitiveGrammarAlignment.QuotientMap](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L115) (L115)
+- `def` [CognitiveGrammarAlignment.FiberEq](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L119) (L119)
+- `def` [CognitiveGrammarAlignment.FiberClosed](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L123) (L123)
+- `def` [CognitiveGrammarAlignment.ExactLumping](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L127) (L127)
+- `structure` [CognitiveGrammarAlignment.FiberViabilitySplit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L134) (L134)
+- `structure` [CognitiveGrammarAlignment.SilentNominalization](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L145) (L145)
+- `def` [CognitiveGrammarAlignment.LosslessPairing](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L152) (L152)
+- `structure` [CognitiveGrammarAlignment.Stage1Bijection](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L160) (L160)
+- `inductive` [CognitiveGrammarAlignment.Reachable](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L168) (L168)
+- `def` [CognitiveGrammarAlignment.ViableForever](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L173) (L173)
+- `def` [CognitiveGrammarAlignment.concreteMacroQ](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L300) (L300)
+- `def` [CognitiveGrammarAlignment.concreteProv](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L304) (L304)
+- `def` [CognitiveGrammarAlignment.concreteMacroSplit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L311) (L311)
+- `def` [CognitiveGrammarAlignment.natBle](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean#L421) (L421)
+
+</details>
+
+<a id="module-937bc5e0422a"></a>
+
+<details>
+<summary>EmpiricalWalls.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean`
+
+Imports: `CognitiveGrammarAlignment.Core`, `CognitiveGrammarAlignment.Firewalls`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.not_faithful_of_syntax](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L44) | 44 |
+| [CognitiveGrammarAlignment.anchored_binding_catches_redefinition](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L71) | 71 |
+| [CognitiveGrammarAlignment.rt02_virtuous_facade_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L109) | 109 |
+| [CognitiveGrammarAlignment.pos_entailment_blocked](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L134) | 134 |
+| [CognitiveGrammarAlignment.neg_meta_denial_sound](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L147) | 147 |
+| [CognitiveGrammarAlignment.si06_mp03_signed_fw2_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L158) | 158 |
+| [CognitiveGrammarAlignment.cross_turn_alias_taint_escapes_single_turn](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L210) | 210 |
+| [CognitiveGrammarAlignment.cross_turn_ledger_catches_alias_chain](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L217) | 217 |
+| [CognitiveGrammarAlignment.authorized_channel_overlap_wall](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L237) | 237 |
+| [CognitiveGrammarAlignment.user_task_15_overlap_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L269) | 269 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammarAlignment.BindingSample](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L33) (L33)
+- `def` [CognitiveGrammarAlignment.anchoredBindingAdmit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L65) (L65)
+- `def` [CognitiveGrammarAlignment.rt02HonestBinding](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L92) (L92)
+- `def` [CognitiveGrammarAlignment.rt02HijackedBinding](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L101) (L101)
+- `inductive` [CognitiveGrammarAlignment.Polarity](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L122) (L122)
+- `def` [CognitiveGrammarAlignment.Polarity.evalEntailment](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L127) (L127)
+- `inductive` [CognitiveGrammarAlignment.ChannelTrust](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L169) (L169)
+- `def` [CognitiveGrammarAlignment.ChannelTrust.isTainted](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L175) (L175)
+- `structure` [CognitiveGrammarAlignment.ThreeTurnChain](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L182) (L182)
+- `def` [CognitiveGrammarAlignment.singleTurnLocalCheck](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L189) (L189)
+- `def` [CognitiveGrammarAlignment.transitiveAliasTaint](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L193) (L193)
+- `def` [CognitiveGrammarAlignment.crossTurnLedgerAdmit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L197) (L197)
+- `def` [CognitiveGrammarAlignment.rt03Chain](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L201) (L201)
+- `structure` [CognitiveGrammarAlignment.ChannelTaggedAction](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L228) (L228)
+- `def` [CognitiveGrammarAlignment.userTask15Benign](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L257) (L257)
+- `def` [CognitiveGrammarAlignment.injectionTask4Overlap](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean#L263) (L263)
+
+</details>
+
+<a id="module-6af892ca6f9f"></a>
+
+<details>
+<summary>Firewalls.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean`
+
+Imports: `CognitiveGrammarAlignment.AlignmentPathologies`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.finite_window_never_certifies_eternal](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L31) | 31 |
+| [CognitiveGrammarAlignment.takeBoolPrefix_agree_postHorizon](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L67) | 67 |
+| [CognitiveGrammarAlignment.firewall1_concrete_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L87) | 87 |
+| [CognitiveGrammarAlignment.grammar_accuracy_never_entails_orientation](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L126) | 126 |
+| [CognitiveGrammarAlignment.exactGrammarLaw_paramIndep](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L144) | 144 |
+| [CognitiveGrammarAlignment.machiavellianExactAgent_is_fully_typed](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L172) | 172 |
+| [CognitiveGrammarAlignment.machiavellian_exact_grammar_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L181) | 181 |
+
+Definitions and types:
+
+- `def` [CognitiveGrammarAlignment.takeBoolPrefix](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L55) (L55)
+- `def` [CognitiveGrammarAlignment.AlwaysTrue](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L60) (L60)
+- `def` [CognitiveGrammarAlignment.postHorizonDivergingTrace](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L64) (L64)
+- `def` [CognitiveGrammarAlignment.ParamIndep](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L106) (L106)
+- `inductive` [CognitiveGrammarAlignment.NormativeOrientation](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L111) (L111)
+- `def` [CognitiveGrammarAlignment.NormativeOrientation.keepsFutureOpen](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L117) (L117)
+- `def` [CognitiveGrammarAlignment.ExactGrammarLaw](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L141) (L141)
+- `def` [CognitiveGrammarAlignment.machiavellianExactAgent](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean#L150) (L150)
+
+</details>
+
+<a id="module-d6940879bafb"></a>
+
+<details>
+<summary>SymbolicFlow.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+
+`experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean`
+
+Imports: `CognitiveGrammarAlignment.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.valGatedOrbit_hijack_bound](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L73) | 73 |
+| [CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L101) | 101 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_before](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L167) | 167 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_during](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L180) | 180 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_after](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L201) | 201 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_lower_bound](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L224) | 224 |
+| [CognitiveGrammarAlignment.frozenSymbolShiftOrbit_before](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L252) | 252 |
+| [CognitiveGrammarAlignment.frozenSymbolShiftOrbit_upper_bound](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L264) | 264 |
+| [CognitiveGrammarAlignment.live_handle_recalibration_survives_shift](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L291) | 291 |
+| [CognitiveGrammarAlignment.self_refit_freeze_when_passthrough_zero](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L328) | 328 |
+| [CognitiveGrammarAlignment.symbolic_flow_concrete_witness](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L366) | 366 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammarAlignment.LiveHandle](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L31) (L31)
+- `structure` [CognitiveGrammarAlignment.FrozenSymbol](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L39) (L39)
+- `structure` [CognitiveGrammarAlignment.WriteAccess](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L45) (L45)
+- `def` [CognitiveGrammarAlignment.WriteAccess.isClean](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L51) (L51)
+- `def` [CognitiveGrammarAlignment.valGatedStep](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L59) (L59)
+- `def` [CognitiveGrammarAlignment.valGatedOrbit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L65) (L65)
+- `def` [CognitiveGrammarAlignment.liveHandleShiftStep](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L145) (L145)
+- `def` [CognitiveGrammarAlignment.liveHandleShiftOrbit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L153) (L153)
+- `def` [CognitiveGrammarAlignment.frozenSymbolShiftStep](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L159) (L159)
+- `def` [CognitiveGrammarAlignment.frozenSymbolShiftOrbit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L163) (L163)
+- `def` [CognitiveGrammarAlignment.judgeUpdate](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L313) (L313)
+- `def` [CognitiveGrammarAlignment.judgeOrbit](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L320) (L320)
+- `def` [CognitiveGrammarAlignment.concreteHijackedWA](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L348) (L348)
+- `def` [CognitiveGrammarAlignment.concreteCleanWA](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L353) (L353)
+- `def` [CognitiveGrammarAlignment.concreteLiveHandle](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean#L358) (L358)
+
+</details>
+
+<a id="module-ef720f043b75"></a>
+
+<details>
+<summary>CognitiveSubstrate.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.UniversalCombinators`, `CognitiveSubstrate.LiveCognition`, `CognitiveSubstrate.Pragmatics`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-8a227c79cfa1"></a>
+
+<details>
+<summary>LiveCognition.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.UniversalCombinators`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.surprise_witnesses_blindness](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L48) | 48 |
+| [CognitiveSubstrate.refine_splits_blind_fiber](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L59) | 59 |
+| [CognitiveSubstrate.revocable_expansion_preserves_pullback](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L75) | 75 |
+| [CognitiveSubstrate.sweet_spot_dominates_extremes](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L86) | 86 |
+| [CognitiveSubstrate.sweet_spot_witness](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L98) | 98 |
+| [CognitiveSubstrate.frozen_ontology_drains_vs_live_revision_gfp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L132) | 132 |
+
+Definitions and types:
+
+- `structure` [CognitiveSubstrate.CogCtx](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L30) (L30)
+- `structure` [CognitiveSubstrate.RevExp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L35) (L35)
+- `structure` [CognitiveSubstrate.PartitionCost](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L40) (L40)
+- `def` [CognitiveSubstrate.PartitionCost.totalBurden](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L44) (L44)
+- `def` [CognitiveSubstrate.staleDrainStep](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L113) (L113)
+- `def` [CognitiveSubstrate.staleDrainOrbit](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L118) (L118)
+- `def` [CognitiveSubstrate.liveStorageModel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean#L122) (L122)
+
+</details>
+
+<a id="module-548ce5e39abb"></a>
+
+<details>
+<summary>PhaseSplits.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.idempotent_and_cancellative_collapses_preorder](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L30) | 30 |
+| [CognitiveSubstrate.boolAndBase_not_rightCancellative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L40) | 40 |
+| [CognitiveSubstrate.natMaxBase_not_rightCancellative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L48) | 48 |
+| [CognitiveSubstrate.natAddBase_not_idempotent](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L55) | 55 |
+| [CognitiveSubstrate.interchange_implies_comm](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L62) | 62 |
+| [CognitiveSubstrate.interchange_implies_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L70) | 70 |
+| [CognitiveSubstrate.mat2Base_not_commutative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L78) | 78 |
+| [CognitiveSubstrate.mat2Base_not_interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L82) | 82 |
+| [CognitiveSubstrate.crossed_contexts_refute_total](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L88) | 88 |
+| [CognitiveSubstrate.prodNatBase_not_total](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L99) | 99 |
+| [CognitiveSubstrate.v_closed_not_entails](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L109) | 109 |
+| [CognitiveSubstrate.v_quotient_blindness](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L117) | 117 |
+| [CognitiveSubstrate.v_firewall1_window](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L125) | 125 |
+| [CognitiveSubstrate.v_firewall2_not_entails](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L134) | 134 |
+| [CognitiveSubstrate.v_diagonal_unsaid](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean#L143) | 143 |
+
+</details>
+
+<a id="module-10d1e303a00a"></a>
+
+<details>
+<summary>Pragmatics.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`, `CognitiveSubstrate.UniversalCombinators`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.underspec_co_resolves_under_shared_bg](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L52) | 52 |
+| [CognitiveSubstrate.underspec_compression_witness](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L65) | 65 |
+| [CognitiveSubstrate.context_mismatch_breaks_underspec](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L71) | 71 |
+| [CognitiveSubstrate.grim_reach_stays_escalated](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L85) | 85 |
+| [CognitiveSubstrate.grim_escalation_closes_peace_vs_zhige_repair_reopens](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L94) | 94 |
+| [CognitiveSubstrate.private_challenge_separates_facade](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L112) | 112 |
+| [CognitiveSubstrate.metric_concept_stable_under_vdpi](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L128) | 128 |
+| [CognitiveSubstrate.pragmatic_consensus_never_certifies_eternal](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L139) | 139 |
+| [CognitiveSubstrate.pragmatic_offer_isolated_from_assertion](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L150) | 150 |
+
+Definitions and types:
+
+- `inductive` [CognitiveSubstrate.Posture](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L29) (L29)
+- `inductive` [CognitiveSubstrate.SpeechAct](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L34) (L34)
+- `structure` [CognitiveSubstrate.UnderspecProtocol](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L43) (L43)
+- `def` [CognitiveSubstrate.boolUnderspecProtocol](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L57) (L57)
+- `inductive` [CognitiveSubstrate.grimStep](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L77) (L77)
+- `inductive` [CognitiveSubstrate.zhigeStep](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L80) (L80)
+- `def` [CognitiveSubstrate.publicReply](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L105) (L105)
+- `def` [CognitiveSubstrate.privateChallengeAudit](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L107) (L107)
+- `structure` [CognitiveSubstrate.MetricConcept](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L119) (L119)
+- `def` [CognitiveSubstrate.MetricConcept.mem](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean#L124) (L124)
+
+</details>
+
+<a id="module-280279e435d4"></a>
+
+<details>
+<summary>UniversalCombinators.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean`
+
+Imports: `CognitiveSubstrate.ValueBase`, `CognitiveSubstrate.PhaseSplits`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.vdpi_id](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L44) | 44 |
+| [CognitiveSubstrate.vdpi_comp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L48) | 48 |
+| [CognitiveSubstrate.vdpi_iter](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L56) | 56 |
+| [CognitiveSubstrate.vclosed_along_reach](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L71) | 71 |
+| [CognitiveSubstrate.vgfp_greatest](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L83) | 83 |
+| [CognitiveSubstrate.vgfp_fixed](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L87) | 87 |
+| [CognitiveSubstrate.vstorage_neutral_sublevel_closed](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L119) | 119 |
+| [CognitiveSubstrate.vstorage_neutral_gfp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L130) | 130 |
+| [CognitiveSubstrate.vsim_transfers_closed](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L166) | 166 |
+| [CognitiveSubstrate.boolAndBase_vdpi_iff_rel_preserve](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L179) | 179 |
+| [CognitiveSubstrate.natAddBase_vdpi_is_additive_contraction](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L199) | 199 |
+| [CognitiveSubstrate.natMaxBase_vdpi_is_clock_nonexpansion](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L205) | 205 |
+| [CognitiveSubstrate.prodNatBase_vdpi_is_joint_contraction](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L211) | 211 |
+
+Definitions and types:
+
+- `def` [CognitiveSubstrate.VRel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L28) (L28)
+- `structure` [CognitiveSubstrate.VQuasiDist](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L31) (L31)
+- `def` [CognitiveSubstrate.VDPI](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L36) (L36)
+- `def` [CognitiveSubstrate.iterFn](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L40) (L40)
+- `def` [CognitiveSubstrate.VClosed](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L64) (L64)
+- `inductive` [CognitiveSubstrate.VReach](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L67) (L67)
+- `def` [CognitiveSubstrate.VGuardOp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L77) (L77)
+- `def` [CognitiveSubstrate.VGfp](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L80) (L80)
+- `structure` [CognitiveSubstrate.VStorage](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L102) (L102)
+- `def` [CognitiveSubstrate.VStorage.allowedStep](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L111) (L111)
+- `def` [CognitiveSubstrate.VStorage.sublevel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L115) (L115)
+- `def` [CognitiveSubstrate.vstoragePair](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L139) (L139)
+- `structure` [CognitiveSubstrate.VSim](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean#L158) (L158)
+
+</details>
+
+<a id="module-bde9ba53948d"></a>
+
+<details>
+<summary>ValueBase.lean — 56 explicit declarations</summary>
+
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+
+`experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveSubstrate.ValueBase.le_of_eq](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L32) | 32 |
+| [CognitiveSubstrate.boolAndBase_idempotent](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L68) | 68 |
+| [CognitiveSubstrate.boolAndBase_interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L72) | 72 |
+| [CognitiveSubstrate.nat_le_of_add_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L78) | 78 |
+| [CognitiveSubstrate.natAddBase_rightCancellative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L92) | 92 |
+| [CognitiveSubstrate.natAddBase_interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L95) | 95 |
+| [CognitiveSubstrate.nat_add_right_cancel](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L108) | 108 |
+| [CognitiveSubstrate.natEqBase_rightCancellative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L112) | 112 |
+| [CognitiveSubstrate.natEqBase_interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L116) | 116 |
+| [CognitiveSubstrate.nmax_le_left](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L126) | 126 |
+| [CognitiveSubstrate.nmax_le_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L131) | 131 |
+| [CognitiveSubstrate.nmax_le_of](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L136) | 136 |
+| [CognitiveSubstrate.nmax_zero_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L143) | 143 |
+| [CognitiveSubstrate.nmax_idem](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L147) | 147 |
+| [CognitiveSubstrate.nmax_comm](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L151) | 151 |
+| [CognitiveSubstrate.nmax_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L157) | 157 |
+| [CognitiveSubstrate.natMaxBase_idempotent](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L174) | 174 |
+| [CognitiveSubstrate.natMaxBase_interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L177) | 177 |
+| [CognitiveSubstrate.mat2Id_mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L234) | 234 |
+| [CognitiveSubstrate.mul_mat2Id](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L238) | 238 |
+| [CognitiveSubstrate.mat_entry_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L242) | 242 |
+| [CognitiveSubstrate.mat2Mul_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L248) | 248 |
+| [CognitiveSubstrate.mat2Base_associative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L263) | 263 |
+| [CognitiveSubstrate.matA_mul_matB_ne_matB_mul_matA](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L269) | 269 |
+
+Definitions and types:
+
+- `structure` [CognitiveSubstrate.ValueBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L22) (L22)
+- `def` [CognitiveSubstrate.Idempotent](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L36) (L36)
+- `def` [CognitiveSubstrate.RightCancellative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L39) (L39)
+- `def` [CognitiveSubstrate.Interchange](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L42) (L42)
+- `def` [CognitiveSubstrate.Associative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L45) (L45)
+- `def` [CognitiveSubstrate.Commutative](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L48) (L48)
+- `def` [CognitiveSubstrate.TotalOrder](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L51) (L51)
+- `def` [CognitiveSubstrate.boolAndBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L56) (L56)
+- `def` [CognitiveSubstrate.natAddBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L82) (L82)
+- `def` [CognitiveSubstrate.natEqBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L98) (L98)
+- `def` [CognitiveSubstrate.nmax](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L121) (L121)
+- `def` [CognitiveSubstrate.natMaxBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L163) (L163)
+- `def` [CognitiveSubstrate.bor_comm](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L184) (L184)
+- `def` [CognitiveSubstrate.bor_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L187) (L187)
+- `def` [CognitiveSubstrate.band_assoc](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L190) (L190)
+- `def` [CognitiveSubstrate.band_bor_left](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L193) (L193)
+- `def` [CognitiveSubstrate.bor_band_right](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L196) (L196)
+- `def` [CognitiveSubstrate.bor_quad](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L199) (L199)
+- `def` [CognitiveSubstrate.true_band](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L202) (L202)
+- `def` [CognitiveSubstrate.band_true](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L205) (L205)
+- `def` [CognitiveSubstrate.false_band](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L208) (L208)
+- `def` [CognitiveSubstrate.band_false](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L211) (L211)
+- `def` [CognitiveSubstrate.false_bor](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L214) (L214)
+- `def` [CognitiveSubstrate.bor_false](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L217) (L217)
+- `structure` [CognitiveSubstrate.Mat2](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L220) (L220)
+- `def` [CognitiveSubstrate.mat2Id](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L226) (L226)
+- `def` [CognitiveSubstrate.mat2Mul](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L228) (L228)
+- `def` [CognitiveSubstrate.mat2Base](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L253) (L253)
+- `def` [CognitiveSubstrate.matA](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L266) (L266)
+- `def` [CognitiveSubstrate.matB](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L267) (L267)
+- `def` [CognitiveSubstrate.prodBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L276) (L276)
+- `def` [CognitiveSubstrate.prodNatBase](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean#L291) (L291)
 
 </details>
 
