@@ -304,6 +304,16 @@ srcDir = "multi-observer-nogo"
 roots = ["MultiObserverNoGo"]
 
 [[lean_lib]]
+name = "QuantumUniqueness"
+srcDir = "quantum-uniqueness"
+roots = ["QuantumUniqueness"]
+
+[[lean_lib]]
+name = "QuantumOnticFoundations"
+srcDir = "quantum-ontic-foundations"
+roots = ["QuantumOnticFoundations"]
+
+[[lean_lib]]
 name = "AlgebraicCancellation"
 srcDir = "algebraic-cancellation"
 roots = ["AlgebraicCancellation"]

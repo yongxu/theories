@@ -146,6 +146,34 @@
       "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py"
     },
     {
+      "module": "QuantumUniqueness",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-uniqueness/QuantumUniqueness.lean",
+      "receipt": "quantum-uniqueness/quantum-uniqueness-verification.json",
+      "checker": "quantum-uniqueness/check_quantum_uniqueness.py",
+      "tamper_test": "quantum-uniqueness/test_quantum_uniqueness_tampers.py"
+    },
+    {
+      "module": "QuantumOnticFoundations",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "receipt": "quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
+      "checker": "quantum-ontic-foundations/check_quantum_ontic_foundations.py",
+      "tamper_test": "quantum-ontic-foundations/test_quantum_ontic_foundations_tampers.py"
+    },
+    {
       "module": "AlgebraicCancellation",
       "region": "root",
       "layer": "bridges-domain",
