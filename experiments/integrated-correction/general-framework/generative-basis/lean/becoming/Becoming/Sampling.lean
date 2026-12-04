@@ -1,6 +1,7 @@
 import Becoming.Locality
 import Becoming.Premises
 import Becoming.Witnesses
+import Becoming.GrammarMapWitnesses
 
 /-!
 # Sampling: the laws of one step at coarser steps

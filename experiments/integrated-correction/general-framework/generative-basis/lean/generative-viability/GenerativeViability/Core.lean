@@ -9,6 +9,7 @@ import Becoming.Significance
 import Becoming.ProjectedLaws
 import Becoming.HeldForReading
 import Becoming.OpenedCorrection
+import Becoming.LegacyPrelude
 
 /-!
 # Generative Viability Core (`GenerativeViability.Core`)

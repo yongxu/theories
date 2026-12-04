@@ -227,7 +227,7 @@ noncomputable def c1WidenedTemptation (g c₁Bonus α : ℝ) : ℝ :=
    - In any `SharedLabelSystem U`, overlapping shared observation `(A ∩ B).Nonempty` yields
      nonnegative shared-draw gluing surplus `0 ≤ S.sharedDraw A + S.sharedDraw B - S.sharedDraw (A ∪ B)`;
    - In any `ResourceOrder α` with `SpectralPoint R`, a `DiscreteDissipative` resource process
-     satisfying `R.le (D.draw u y) (D.supply u y)` certifies eternal `Viability.Kernel`
+     satisfying `R.le (D.inRate u y) (D.outRate u y)` certifies eternal `Viability.Kernel`
      via `spectralReduction_sublevel_certifies_kernel`.
 3. *(Flip to positive-sum joint reserve)*: under `widenedOverlapAccess` with
    `need false ≤ cap false` and `need false + need true ≤ cap false + cap true`, a constructive
@@ -252,10 +252,10 @@ theorem endogenous_c1_discovery_flips_zerosum_to_positive_sum
     (R : ResourceOrder αR) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative αR R.toMulOrderedScale X U' Y')
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
-    (hDrawPos : ∀ u y, 0 < Φ.eval (D.draw u y))
-    (hSupPos : ∀ u y, 0 < Φ.eval (D.supply u y))
+    (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
+    (hSupPos : ∀ u y, 0 < Φ.eval (D.outRate u y))
     {Allowed : X → U' → Prop}
-    (hNeutralC1 : ∀ x u, Allowed x u → R.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutralC1 : ∀ x u, Allowed x u → R.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     (Bound : ℝ) {guard : X → Prop}
     (hGuard : ∀ x, Real.log (Φ.eval (D.storage x)) ≤ Bound → guard x)
     {x₀R : X} (hx₀R : Real.log (Φ.eval (D.storage x₀R)) ≤ Bound)

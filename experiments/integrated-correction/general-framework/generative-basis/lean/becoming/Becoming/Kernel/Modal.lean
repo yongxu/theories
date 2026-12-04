@@ -1,26 +1,23 @@
-import Becoming.GrammarLaws
 import GenerativeCore
 
 /-!
 # Core Kernel I — Modal Box, Indistinguishability Bus, Parameter Firewall, and `Gfp` (`Becoming.Kernel.Modal`)
 
 Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only relational modal nucleus
-depending only on `Becoming.Prelude`, `Becoming.GrammarLaws`, and `GenerativeCore` (`0` axioms,
-`0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
+depending only on `GenerativeCore` (`0` axioms, `0` `propext`, `0` `Classical.choice`,
+`0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
 Unifies four recurring relational primitives across the `Becoming` spine under one modal operator:
 1. **Unified Relational Modal Box (`Box`, `Closed`):**
-   `Box R P x := ∀ y, R x y → P y` (definitionally `«承» («逆» R) P x` in `Becoming.GrammarLaws`),
-   and `Closed R P := ∀ x, P x → Box R P x` (equivalent to `«闭» R P` and `Respects R P`).
+   `Box R P x := ∀ y, R x y → P y`, and `Closed R P := ∀ x, P x → Box R P x`.
 2. **Indistinguishability Bus & Contextual Summaries:**
    `factorizing_cert_iff_closed`, `agree_refutes_closed_cert`, `widening_preserves_closed`,
    `widening_refines_separates` (genuinely consuming `hRefines` to connect coarse preservation with
-   strict pair separation), typed operational maps (`AdmissibleMap`), and `0`-axiom contextual
-   summary factorization (`ContextEq`, `ContextDominates`, `ExactSummary`, `exactSummary_iff_fibers`,
-   `exactSummary_iff_closed_fibers`).
-3. **3-Line Universal Parameter Firewall (`Closed.not_entails`, `ParamIndep`):**
+   strict pair separation), and `0`-axiom contextual summary factorization (`ContextEq`,
+   `ContextDominates`, `ExactSummary`, `exactSummary_iff_fibers`, `exactSummary_iff_closed_fibers`).
+3. **3-Line Universal Parameter Firewall (`Closed.false_of_entails`, `ParamIndep`):**
    Identifies parameter independence `ParamIndep law` with modal closure under same-dynamics pairs
-   (`paramIndep_iff_closed`), deriving `ParamIndep.not_entails`, `ParamIndep.not_entails_dep`,
+   (`paramIndep_iff_closed`), deriving `ParamIndep.false_of_entails`, `ParamIndep.false_of_entails_dep`,
    `ParamIndep.cannot_entail`, `ParamIndep.cannot_entail_dep`, `ParamIndep.entails_iff_universal`,
    `ParamIndep.entails_iff_universal_at_dep`, `ParamIndep.admits_rival`, and help-irrelevance laws.
 4. **Abstract `0`-Axiom Knaster–Tarski Greatest Fixed Point (`Gfp`):**
@@ -30,14 +27,12 @@ Unifies four recurring relational primitives across the `Becoming` spine under o
    For any relation `Agree : U → U → Prop` (no symmetry or equivalence assumed), `SoundFor Agree S T`
    (`Closed Agree S ∧ ∀ u, S u → T u`) is equivalent to `PostFixed (guardBoxOp Agree T) S`
    (`soundFor_iff_postFixed`); `BestSound Agree T := Gfp (guardBoxOp Agree T)` is itself sound
-   (`best_soundFor`), pointwise contains every `SoundFor Agree S T` (`SoundFor.within_best`), and
-   holds at `u` iff `T` holds throughout the closure `«所闭» Agree u` (`best_iff_closure`). Every
+   (`best_soundFor`) and pointwise contains every `SoundFor Agree S T` (`SoundFor.within_best`). Every
    `SoundFor Agree S T` refuses `u₁` whenever `Agree u₁ u₂` and `¬ T u₂` (`SoundFor.refuses_blurred`).
 -/
 
 namespace Becoming.Kernel.Modal
 
-open Becoming
 open Generative
 
 universe u v w
@@ -63,16 +58,6 @@ theorem box_antitone_rel {S : Type u} {R R' : S → S → Prop}
     Box R' P x :=
   fun y hxy => hBox y (hRefines x y hxy)
 
-/-- `Box R P` coincides definitionally with the grammar's `«承» («逆» R) P`. -/
-theorem box_iff_grammar_held {S : Type u} {R : «际» S} {P : S → Prop} {x : S} :
-    Box R P x ↔ «承» («逆» R) P x :=
-  Iff.rfl
-
-/-- `Closed R P` is equivalent to the grammar's closed region `«闭» R P`. -/
-theorem closed_iff_grammar_closed {S : Type u} {R : «际» S} {P : S → Prop} :
-    Closed R P ↔ «闭» R P :=
-  ⟨fun h x y hx hr => h x hx y hr, fun h x hx y hr => h x y hx hr⟩
-
 /-- `Closed R P` is equivalent to relation-respecting invariance `∀ x y, R x y → P x → P y`. -/
 theorem closed_iff_respects {S : Type u} {R : S → S → Prop} {P : S → Prop} :
     Closed R P ↔ ∀ x y, R x y → P x → P y :=
@@ -83,11 +68,6 @@ theorem closed_antitone_rel {S : Type u} {R R' : S → S → Prop}
     (hRefines : ∀ x y, R' x y → R x y) {P : S → Prop} (hClosed : Closed R P) :
     Closed R' P :=
   fun x hx y hxy => hClosed x hx y (hRefines x y hxy)
-
-/-- A closed predicate holding at `x` holds throughout `x`'s grammar closure `«所闭» R x`. -/
-theorem closed_closure {S : Type u} {R : «际» S} {P : S → Prop}
-    (hClosed : Closed R P) {x y : S} (hx : P x) (hWithin : «所闭» R x y) : P y :=
-  «闭含所闭» (closed_iff_grammar_closed.mp hClosed) hx hWithin
 
 /-- One-step unlabeled transition relation induced by a `Generative.Process`. -/
 def procStepRel {S : Type u} {A : Type v} (P : Process S A) : S → S → Prop :=
@@ -100,20 +80,7 @@ theorem closed_iff_process_invariant {S : Type u} {A : Type v}
   ⟨fun hClosed s a t hStep hs => hClosed s hs t ⟨a, hStep⟩,
    fun hInv s hs t ⟨a, hStep⟩ => hInv s a t hStep hs⟩
 
-/-! ## 2. Typed Operational Maps, Indistinguishability Bus, and Contextual Summaries -/
-
-/-- Typed operational map `S → T` whose carrier types encode state admissibility. -/
-structure AdmissibleMap (S : Type u) (T : Type v) where
-  apply : S → T
-
-/-- Identity admissible map on any carrier `S`. -/
-def AdmissibleMap.id (S : Type u) : AdmissibleMap S S :=
-  ⟨fun s => s⟩
-
-/-- Sequential composition of typed admissible maps `S → T → W`. -/
-def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
-    (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
-  ⟨fun s => g.apply (f.apply s)⟩
+/-! ## 2. Indistinguishability Bus and Contextual Summaries -/
 
 /-- An `Agree`-closed certificate pointwise equivalent to `PropU` exists iff `PropU` is `Agree`-closed. -/
 theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} :
@@ -285,14 +252,6 @@ def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) : Prop :=
   ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
 
-/-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
-theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
-    «类» (ContextEq live) :=
-  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
-    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
-    trans := fun h1 h2 c =>
-      ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
-
 /-- **Zero-Axiom Contextual Summary Factorization (`exactSummary_iff_fibers`):**
 `q : S → Q` admits a pointwise-exact decoder across all contexts `c : C` iff `q`-fibers preserve
 `ContextEq live` (`0` axioms, constructing `decode c z := ∃ s, q s = z ∧ live c s`). -/
@@ -314,22 +273,22 @@ theorem exactSummary_iff_closed_fibers {C : Type u} {S : Type v} {Q : Type w}
     ⟨fun hFib c s hs t hEq => (hFib s t hEq c).mp hs,
      fun hClosed s t hEq c => ⟨fun hs => hClosed c s hs t hEq, fun ht => hClosed c t ht s hEq.symm⟩⟩
 
-/-! ## 3. Universal Modal Firewall (`Closed.not_entails` & `ParamIndep`) -/
+/-! ## 3. Universal Modal Firewall (`Closed.false_of_entails` & `ParamIndep`) -/
 
-/-- **Universal 1-Line Modal Firewall (`Closed.not_entails`):**
+/-- **Universal 1-Line Modal Firewall (`Closed.false_of_entails`):**
 If `P` is closed under `R`, entails `Target`, and `R u u₀` reaches a counter-instance `¬ Target u₀`,
 then `¬ P u`. -/
-theorem Closed.not_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+theorem Closed.false_of_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
     {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
   fun hu => hFails (hEntails u₀ (hClosed u hu u₀ hRel))
 
-/-- Refutation form of `Closed.not_entails`: no satisfiable `R`-closed predicate reaching a
+/-- Refutation form of `Closed.false_of_entails`: no satisfiable `R`-closed predicate reaching a
 counter-instance of `Target` entails `Target`. -/
 theorem Closed.cannot_entail {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) {u u₀ : U} (hHolds : P u) (hRel : R u u₀) (hFails : ¬ Target u₀) :
     ¬ (∀ x, P x → Target x) :=
-  fun hEntails => hClosed.not_entails hEntails hRel hFails hHolds
+  fun hEntails => hClosed.false_of_entails hEntails hRel hFails hHolds
 
 /-- Parameter independence: `law : D → V → Prop` does not vary with the parameter `v : V`. -/
 def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
@@ -354,24 +313,24 @@ theorem ParamIndep.admits_rival {D : Type u} {V : Type v} {law : D → V → Pro
     law d v₀ ∧ ¬ Target v₀ :=
   ⟨ind d v v₀ holds, fails⟩
 
-/-- Universal parameter firewall (`ParamIndep.not_entails`), derived directly from `Closed.not_entails`. -/
-theorem ParamIndep.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}
+/-- Universal parameter firewall (`ParamIndep.false_of_entails`), derived directly from `Closed.false_of_entails`. -/
+theorem ParamIndep.false_of_entails {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : V → Prop}
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  ((paramIndep_iff_closed law).mp ind).not_entails
+  ((paramIndep_iff_closed law).mp ind).false_of_entails
     (Target := fun p : D × V => Target p.2)
     (fun p hp => entails p.1 p.2 hp)
     (u := (d, v)) (u₀ := (d, v₀)) rfl fails
 
-/-- Instance-dependent parameter firewall (`ParamIndep.not_entails_dep`), derived from `Closed.not_entails`. -/
-theorem ParamIndep.not_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+/-- Instance-dependent parameter firewall (`ParamIndep.false_of_entails_dep`), derived from `Closed.false_of_entails`. -/
+theorem ParamIndep.false_of_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : D → V → Prop}
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  ((paramIndep_iff_closed law).mp ind).not_entails
+  ((paramIndep_iff_closed law).mp ind).false_of_entails
     (Target := fun p : D × V => Target p.1 p.2)
     (fun p hp => entails p.1 p.2 hp)
     (u := (d, v)) (u₀ := (d, v₀)) rfl fails
@@ -381,14 +340,14 @@ theorem ParamIndep.cannot_entail {D : Type u} {V : Type v} {law : D → V → Pr
     (ind : ParamIndep law) {Target : V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     ¬ (∀ d' v', law d' v' → Target v') :=
-  fun entails => ind.not_entails entails fails holds
+  fun entails => ind.false_of_entails entails fails holds
 
 /-- Instance-dependent refutation form for `Target : D → V → Prop`. -/
 theorem ParamIndep.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀) :
     ¬ (∀ d' v', law d' v' → Target d' v') :=
-  fun entails => ind.not_entails_dep entails fails holds
+  fun entails => ind.false_of_entails_dep entails fails holds
 
 /-- Sharp global holding-witness biconditional: a satisfiable `V`-independent law entails `Target`
 iff `Target` holds for every `v'`. -/
@@ -491,16 +450,6 @@ theorem postFixed_guardBoxOp_iff {S : Type u} (R : S → S → Prop) (guard K : 
   ⟨fun hPost => ⟨fun x hx => (hPost x hx).1, fun x hx => (hPost x hx).2⟩,
    fun ⟨hWithin, hClosed⟩ x hx => ⟨hWithin x hx, hClosed x hx⟩⟩
 
-/-- `Gfp (guardBoxOp R guard)` holds at `x` iff `guard` holds throughout `x`'s grammar closure `«所闭» R x`. -/
-theorem gfp_guardBoxOp_iff_within_closure {S : Type u} (R : «际» S) (guard : S → Prop) (x : S) :
-    Gfp (guardBoxOp R guard) x ↔ ∀ y, «所闭» R x y → guard y :=
-  ⟨fun ⟨_, hPost, hx⟩ y hWithin =>
-     (hPost y (closed_closure (fun a ha => (hPost a ha).2) hx hWithin)).1,
-   fun hAll =>
-     ⟨fun z => ∀ y, «所闭» R z y → guard y,
-      fun z hz => ⟨hz z («所闭之自反» R z), fun _ hr y hwy => hz y («所闭之传递» («缘在所闭» hr) hwy)⟩,
-      hAll⟩⟩
-
 /-! ### Soundness through a relation (`SoundFor`, `BestSound`)
 
 For any relation `Agree : U → U → Prop` (no symmetry, reflexivity, or transitivity assumed), a
@@ -541,17 +490,11 @@ theorem best_soundFor {U : Type u} (Agree : U → U → Prop) (T : U → Prop) :
     SoundFor Agree (BestSound Agree T) T :=
   soundFor_iff_postFixed.mpr (gfp_postfixed (guardBoxOp_mono Agree T))
 
-/-- **`BestSound Agree T u` holds iff `T` holds throughout `«所闭» Agree u`** (the forward
-`Agree`-closure from `u`, `gfp_guardBoxOp_iff_within_closure`). -/
-theorem best_iff_closure {U : Type u} (Agree : «际» U) (T : U → Prop) (u : U) :
-    BestSound Agree T u ↔ ∀ y, «所闭» Agree u y → T y :=
-  gfp_guardBoxOp_iff_within_closure Agree T u
-
 /-- **Every `SoundFor Agree S T` refuses `u₁` (`¬ S u₁`) whenever `Agree u₁ u₂` and `¬ T u₂`**,
-without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.not_entails`). -/
+without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.false_of_entails`). -/
 theorem SoundFor.refuses_blurred {U : Type u} {Agree : U → U → Prop} {S T : U → Prop}
     (sound : SoundFor Agree S T) {u₁ u₂ : U} (agree : Agree u₁ u₂) (no : ¬ T u₂) : ¬ S u₁ :=
-  sound.1.not_entails sound.2 agree no
+  sound.1.false_of_entails sound.2 agree no
 
 /-- Every `PostFixed` witness of `guardBoxOp (procStepRel P) guard` stays inside `K` along any `Trace`. -/
 theorem postFixed_trace_preserved {S : Type u} {A : Type v}

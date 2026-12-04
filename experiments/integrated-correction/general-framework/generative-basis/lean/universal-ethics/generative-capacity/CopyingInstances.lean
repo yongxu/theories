@@ -1,6 +1,7 @@
 import Becoming.Copying
 import Becoming.Countdown
 import CopyingCorrection
+import Becoming.LegacyPrelude
 
 /-!
 # Constructed copy machines as instances of the copying laws (periphery)

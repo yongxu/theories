@@ -1,5 +1,6 @@
 import Becoming.Recurrence
 import Becoming.BandRest
+import Becoming.LegacyPrelude
 
 /-!
 # The margin of a regime: giving read off the level, under a standing draw

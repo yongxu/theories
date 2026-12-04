@@ -13,9 +13,9 @@ anti-ranking, and discrete stabilization nucleus depending only on `Becoming.Pre
 `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
 Consolidates four cross-layer structures into one minimal `0`-axiom layer:
-1. **`OrderedScale`-Enriched Quasi-Metrics, DPI, `BoundaryCone`, & `ScaleTube`:**
+1. **`OrderedScale`-Enriched Quasi-Metrics, DPI, `ContractiveSublevel`, & `ScaleTube`:**
    `QuasiDist`, `IsScaleDPI`, `iterMap`, `dpi_scale_id`, `dpi_scale_comp`, `dpi_scale_iter`,
-   relational `BoundaryCone` (certified via `Modal.Closed` and `Modal.Gfp`), and deterministic
+   relational `ContractiveSublevel` (certified via `Modal.Closed` and `Modal.Gfp`), and deterministic
    `ScaleTube` (`Becoming.Viability.ScaleTube` abbreviates it).
 2. **`VSimulation` (Relational Lax Simulation & Absorbing Radius Transfer):**
    `VSimulation` (`near : S → Q → V → Prop`, monotone `gain : V → V`, step simulation), multi-step
@@ -41,10 +41,7 @@ open Becoming.Kernel.DissipativeOpen
 
 universe u v w z q
 
-/-! ## 1. `OrderedScale`-Enriched Quasi-Metrics, DPI, `BoundaryCone`, and `ScaleTube` -/
-
-/-- Re-export typed operational map from `Becoming.Kernel.Modal`. -/
-abbrev AdmissibleMap := Modal.AdmissibleMap
+/-! ## 1. `OrderedScale`-Enriched Quasi-Metrics, DPI, `ContractiveSublevel`, and `ScaleTube` -/
 
 /-- Directed quasi-pseudometric over an `OrderedScale V` (asymmetry permitted so directional
 drawdown metrics and symmetric total-variation / trace metrics share one `L0` carrier). -/
@@ -55,8 +52,8 @@ structure QuasiDist {V : Type u} (M : OrderedScale V) (S : Type v) where
 
 /-- Non-expansive Data Processing Inequality (`coeff ≤ 1`) over any `OrderedScale`. -/
 def IsScaleDPI {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w}
-    (dS : QuasiDist M S) (dT : QuasiDist M T) (f : Modal.AdmissibleMap S T) : Prop :=
-  ∀ x y, M.le (dT.d (f.apply x) (f.apply y)) (dS.d x y)
+    (dS : QuasiDist M S) (dT : QuasiDist M T) (f : S → T) : Prop :=
+  ∀ x y, M.le (dT.d (f x) (f y)) (dS.d x y)
 
 /-- Tail-recursive `n`-step self-map iteration (`Init`-only; definitionally `Nat.iterate`). -/
 def iterMap {S : Type u} (g : S → S) : Nat → S → S
@@ -85,28 +82,28 @@ theorem iterMap_le_of_absorb {V : Type u} (M : OrderedScale V) {g : V → V} {Δ
 
 /-- Identity maps obey non-expansive DPI on every `QuasiDist`. -/
 theorem dpi_scale_id {V : Type u} {M : OrderedScale V} {S : Type v} (dS : QuasiDist M S) :
-    IsScaleDPI dS dS (Modal.AdmissibleMap.id S) :=
+    IsScaleDPI dS dS id :=
   fun x y => M.le_refl (dS.d x y)
 
 /-- Composition of non-expansive DPI maps preserves non-expansive DPI across typed carriers. -/
 theorem dpi_scale_comp {V : Type u} {M : OrderedScale V}
     {S : Type v} {T : Type w} {W : Type z}
     {dS : QuasiDist M S} {dT : QuasiDist M T} {dW : QuasiDist M W}
-    {g : Modal.AdmissibleMap T W} {f : Modal.AdmissibleMap S T}
+    {g : T → W} {f : S → T}
     (hg : IsScaleDPI dT dW g) (hf : IsScaleDPI dS dT f) :
-    IsScaleDPI dS dW (g.comp f) :=
-  fun x y => M.le_trans (hg (f.apply x) (f.apply y)) (hf x y)
+    IsScaleDPI dS dW (g ∘ f) :=
+  fun x y => M.le_trans (hg (f x) (f y)) (hf x y)
 
 /-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness. -/
 theorem dpi_scale_iter {V : Type u} {M : OrderedScale V} {S : Type v}
-    {dS : QuasiDist M S} {f : Modal.AdmissibleMap S S} (hf : IsScaleDPI dS dS f) :
-    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y)
+    {dS : QuasiDist M S} {f : S → S} (hf : IsScaleDPI dS dS f) :
+    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f n x) (iterMap f n y)) (dS.d x y)
   | 0, x, y => M.le_refl (dS.d x y)
-  | n + 1, x, y => M.le_trans (dpi_scale_iter hf n (f.apply x) (f.apply y)) (hf x y)
+  | n + 1, x, y => M.le_trans (dpi_scale_iter hf n (f x) (f y)) (hf x y)
 
-/-- Relational contractive boundary cone over a `Generative.Process S A` and `QuasiDist M S`
+/-- Relational contractive sublevel over a `Generative.Process S A` and `QuasiDist M S`
 with monotone gain `gain`, excursion `ε`, and absorbing radius `radius` (`0` axioms). -/
-structure BoundaryCone {V : Type u} (M : OrderedScale V) (S : Type v) (A : Type w) where
+structure ContractiveSublevel {V : Type u} (M : OrderedScale V) (S : Type v) (A : Type w) where
   proc : Process S A
   metric : QuasiDist M S
   ref : S → S
@@ -120,29 +117,29 @@ structure BoundaryCone {V : Type u} (M : OrderedScale V) (S : Type v) (A : Type 
     M.le (metric.d t (ref t)) (M.add (gain (metric.d s (ref s))) ε)
   cone_sound : ∀ s, M.le (metric.d s (ref s)) radius → viable s
 
-/-- Closed cone band `{s | M.le (metric.d s (ref s)) radius}` of a `BoundaryCone`. -/
-def BoundaryCone.coneSet {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
-    (B : BoundaryCone M S A) (s : S) : Prop :=
+/-- Closed sublevel band `{s | M.le (metric.d s (ref s)) radius}` of a `ContractiveSublevel`. -/
+def ContractiveSublevel.coneSet {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
+    (B : ContractiveSublevel M S A) (s : S) : Prop :=
   M.le (B.metric.d s (B.ref s)) B.radius
 
-/-- Every `BoundaryCone` band is `Modal.Closed` under `procStepRel B.proc`. -/
-theorem BoundaryCone.closed {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
-    (B : BoundaryCone M S A) :
+/-- Every `ContractiveSublevel` band is `Modal.Closed` under `procStepRel B.proc`. -/
+theorem ContractiveSublevel.closed {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
+    (B : ContractiveSublevel M S A) :
     Closed (procStepRel B.proc) B.coneSet :=
   fun s hs t ⟨a, hStep⟩ =>
     M.le_trans (B.step_contract s a t hStep)
       (M.le_trans (M.add_le_add (B.gain_mono hs) (M.le_refl B.ε)) B.radius_closed)
 
-/-- Every `BoundaryCone` band is a `Modal.PostFixed` viability certificate. -/
-theorem BoundaryCone.postFixed {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
-    (B : BoundaryCone M S A) :
+/-- Every `ContractiveSublevel` band is a `Modal.PostFixed` viability certificate. -/
+theorem ContractiveSublevel.postFixed {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
+    (B : ContractiveSublevel M S A) :
     PostFixed (guardBoxOp (procStepRel B.proc) B.viable) B.coneSet :=
   (postFixed_guardBoxOp_iff (procStepRel B.proc) B.viable B.coneSet).mpr
     ⟨B.cone_sound, B.closed⟩
 
 /-- Every state in `B.coneSet` lies in the eternal `Modal.Gfp` viability kernel of `B.proc`. -/
-theorem BoundaryCone.certifies_gfp {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
-    (B : BoundaryCone M S A) {s : S} (hs : B.coneSet s) :
+theorem ContractiveSublevel.certifies_gfp {V : Type u} {M : OrderedScale V} {S : Type v} {A : Type w}
+    (B : ContractiveSublevel M S A) {s : S} (hs : B.coneSet s) :
     Gfp (guardBoxOp (procStepRel B.proc) B.viable) s :=
   gfp_greatest B.postFixed s hs
 
@@ -171,9 +168,9 @@ def ScaleTube.detProc {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) : Process S Unit :=
   ⟨fun s _ t => t = T.step s⟩
 
-/-- Embed any deterministic `ScaleTube` into a relational `BoundaryCone`. -/
-def ScaleTube.toBoundaryCone {V : Type u} {M : OrderedScale V} {S : Type v}
-    (T : ScaleTube M S) : BoundaryCone M S Unit where
+/-- Embed any deterministic `ScaleTube` into a relational `ContractiveSublevel`. -/
+def ScaleTube.toContractiveSublevel {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) : ContractiveSublevel M S Unit where
   proc := T.detProc
   metric := T.metric
   ref := T.ref
@@ -192,13 +189,13 @@ def ScaleTube.toBoundaryCone {V : Type u} {M : OrderedScale V} {S : Type v}
 theorem ScaleTube.closed {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) :
     Closed (procStepRel T.detProc) T.tubeSet :=
-  T.toBoundaryCone.closed
+  T.toContractiveSublevel.closed
 
 /-- Every state in `T.tubeSet` lies in the eternal `Modal.Gfp` viability kernel of `T.detProc`. -/
 theorem ScaleTube.certifies_gfp {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) {s : S} (hs : T.tubeSet s) :
     Gfp (guardBoxOp (procStepRel T.detProc) T.viable) s :=
-  T.toBoundaryCone.certifies_gfp hs
+  T.toContractiveSublevel.certifies_gfp hs
 
 /-- Every iterate `iterMap T.step n s` stays inside `T.tubeSet` and satisfies `T.viable`. -/
 theorem ScaleTube.iter_stays_in_tube {V : Type u} {M : OrderedScale V} {S : Type v}

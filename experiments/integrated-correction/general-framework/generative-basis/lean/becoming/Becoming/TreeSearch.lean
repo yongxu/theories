@@ -1,5 +1,6 @@
 import Becoming.Branching
 import Becoming.Prelude
+import Becoming.LegacyPrelude
 
 /-!
 # Tree search: a finite inspection, read as the run of a determined law

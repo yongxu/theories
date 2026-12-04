@@ -6,6 +6,7 @@ import Becoming.EvaluativeIndependence
 import Becoming.PacedStock
 import Becoming.Prelude
 import GenerativeViability.Core
+import Becoming.LegacyPrelude
 
 /-!
 # Reading Draws on the Reserve, Both Ways (`GenerativeViability.ReserveCoupledReading`)

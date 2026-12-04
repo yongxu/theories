@@ -434,14 +434,14 @@ theorem dpi_scale_comp {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type 
     IsScaleDPI dS dW (g.comp f) :=
   _root_.Becoming.Kernel.Enriched.dpi_scale_comp
     (dS := dS) (dT := dT) (dW := dW)
-    (g := g.toKernelMap) (f := f.toKernelMap) hg hf
+    (g := g.apply) (f := f.apply) hg hf
 
 /-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness. -/
 theorem dpi_scale_iter {V : Type u} {M : OrderedScale V} {S : Type v}
     {dS : QuasiDist M S} {f : AdmissibleMap S S} (hf : IsScaleDPI dS dS f) :
     ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y) :=
   fun n x y =>
-    _root_.Becoming.Kernel.Enriched.dpi_scale_iter (dS := dS) (f := f.toKernelMap) hf n x y
+    _root_.Becoming.Kernel.Enriched.dpi_scale_iter (dS := dS) (f := f.apply) hf n x y
 
 /-- Contractive tube around `ref : S → S` with monotone gain `gain` and excursion `ε` satisfying
 `M.le (M.add (gain radius) ε) radius`. This is `Becoming.Kernel.Enriched.ScaleTube` under its

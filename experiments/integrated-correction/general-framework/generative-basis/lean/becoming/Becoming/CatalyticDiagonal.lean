@@ -4,6 +4,7 @@ import Becoming.Kernel.Enriched
 import Becoming.Kernel.Diagonal
 import Becoming.Kernel.FiniteCounting
 import Becoming.MultiScaleViability
+import Becoming.DissipativeOpenWitnesses
 
 /-!
 # Catalytic-Margin Diagonalization & Metric Finite-Library Packing (`Becoming.CatalyticDiagonal`)
@@ -118,9 +119,9 @@ theorem approx_says_congr {V : Type u} {M : OrderedScale V} {A : Type v} {B : Ty
 /-- A non-expansive DPI observable `obs` lifts motion beyond `r` in `dC` to `Diagonal.Moves`
 beyond `r` in `dB`. -/
 theorem dpi_lifts_moves {V : Type u} {M : OrderedScale V} {B : Type v} {C : Type w}
-    {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : Modal.AdmissibleMap B C}
+    {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : B → C}
     (hDPI : IsScaleDPI dB dC obs) {f : B → B} {r : V}
-    (hMovesC : ∀ b, ¬ M.le (dC.d (obs.apply b) (obs.apply (f b))) r) :
+    (hMovesC : ∀ b, ¬ M.le (dC.d (obs b) (obs (f b))) r) :
     Diagonal.Moves (fun x y => M.le (dB.d x y) r) f :=
   fun b hLe => hMovesC b (M.le_trans (hDPI b (f b)) hLe)
 
@@ -131,10 +132,10 @@ Combines `Diagonal.gap_unsaid`, `QuasiDist.tri` (via `approx_says_congr`), and `
 within `r₂` of `Diagonal.gap f ψ`. -/
 theorem catalytic_compression_diagonal {V : Type u} {M : OrderedScale V}
     {A : Type v} {B : Type w} {C : Type z}
-    {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : Modal.AdmissibleMap B C}
+    {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : B → C}
     (hDPI : IsScaleDPI dB dC obs)
     {f : B → B} (ψ : A → A → B) {g : A → B} {r₁ r₂ : V}
-    (hMovesC : ∀ b, ¬ M.le (dC.d (obs.apply b) (obs.apply (f b))) (M.add r₁ r₂))
+    (hMovesC : ∀ b, ¬ M.le (dC.d (obs b) (obs (f b))) (M.add r₁ r₂))
     (hClose : ∀ x, M.le (dB.d (g x) (Diagonal.gap f ψ x)) r₂) :
     ¬ approx dB ψ g r₁ :=
   fun hApprox =>
@@ -233,11 +234,11 @@ component whose storage is DPI-dominated by `dX`, `x` and `x'` are separated bey
 theorem catalytic_load_step_far {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {dX : QuasiDist DissipativeOpen.natOrderedScale X}
-    (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
+    (hDPI : IsScaleDPI dX natQuasiDist D.storage)
     {x x' : X} {u : U} {r : Nat}
     (_hStep : D.step x u x')
-    (hBal : D.storage x + D.draw u (D.out x u) ≤ D.storage x' + D.supply u (D.out x u))
-    (hLoad : D.supply u (D.out x u) + r < D.draw u (D.out x u)) :
+    (hBal : D.storage x + D.inRate u (D.out x u) ≤ D.storage x' + D.outRate u (D.out x u))
+    (hLoad : D.outRate u (D.out x u) + r < D.inRate u (D.out x u)) :
     ¬ (dX.d x x' ≤ r) := by
   intro hLe
   have hLe' : distNat (D.storage x) (D.storage x') ≤ r :=
@@ -248,8 +249,8 @@ theorem catalytic_load_step_far {X : Type u} {U : Type v} {Y : Type w}
     Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage x') (D.storage x))
       (Nat.add_comm (D.storage x' - D.storage x) (D.storage x) ▸
         Nat.add_le_add_left hDiff (D.storage x))
-  have hSum : D.storage x + D.draw u (D.out x u) ≤
-      D.storage x + (D.supply u (D.out x u) + r) :=
+  have hSum : D.storage x + D.inRate u (D.out x u) ≤
+      D.storage x + (D.outRate u (D.out x u) + r) :=
     Nat.le_trans hBal
       (Nat.le_trans (Nat.add_le_add_right hUpper _)
         (Nat.le_of_eq ((Nat.add_assoc (D.storage x) r _).trans
@@ -258,32 +259,32 @@ theorem catalytic_load_step_far {X : Type u} {U : Type v} {Y : Type w}
 
 /-- **Catalytic Load Moves (`catalytic_load_moves`, `0` axioms):**
 Whenever an endomap `f : X → X` executes transitions `D.step x (u x) (f x)` carrying a strict
-net load exceeding margin `r` (`supply + r < draw` with `storage x + draw ≤ storage (f x) + supply`)
+net load exceeding margin `r` (`outRate + r < inRate` with `storage x + inRate ≤ storage (f x) + outRate`)
 on a `Nat` dissipative component whose storage is DPI-dominated by `dX`, `f` moves every state
 beyond `r` in `dX`. -/
 theorem catalytic_load_moves {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {dX : QuasiDist DissipativeOpen.natOrderedScale X}
-    (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
+    (hDPI : IsScaleDPI dX natQuasiDist D.storage)
     {u : X → U} {f : X → X} {r : Nat}
     (hStep : ∀ x, D.step x (u x) (f x))
-    (hBal : ∀ x, D.storage x + D.draw (u x) (D.out x (u x)) ≤
-      D.storage (f x) + D.supply (u x) (D.out x (u x)))
-    (hLoad : ∀ x, D.supply (u x) (D.out x (u x)) + r < D.draw (u x) (D.out x (u x))) :
+    (hBal : ∀ x, D.storage x + D.inRate (u x) (D.out x (u x)) ≤
+      D.storage (f x) + D.outRate (u x) (D.out x (u x)))
+    (hLoad : ∀ x, D.outRate (u x) (D.out x (u x)) + r < D.inRate (u x) (D.out x (u x))) :
     Diagonal.Moves (fun a b => dX.d a b ≤ r) f :=
   fun x => catalytic_load_step_far D hDPI (hStep x) (hBal x) (hLoad x)
 
 /-- **Single-Step Dissipative Drain Moves (`dissipative_drain_step_far`, `0` axioms):**
 Whenever a single transition `D.step x u x'` of a `Nat` dissipative component drains beyond
-margin `r` (`draw + r < supply`) and `D.storage` is DPI-dominated by `dX`, `x` and `x'` are
+margin `r` (`inRate + r < outRate`) and `D.storage` is DPI-dominated by `dX`, `x` and `x'` are
 separated beyond `r` in `dX`. -/
 theorem dissipative_drain_step_far {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {dX : QuasiDist DissipativeOpen.natOrderedScale X}
-    (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
+    (hDPI : IsScaleDPI dX natQuasiDist D.storage)
     {x x' : X} {u : U} {r : Nat}
     (hStep : D.step x u x')
-    (hDrain : D.draw u (D.out x u) + r < D.supply u (D.out x u)) :
+    (hDrain : D.inRate u (D.out x u) + r < D.outRate u (D.out x u)) :
     ¬ (dX.d x x' ≤ r) := by
   intro hLe
   have hLe' : distNat (D.storage x) (D.storage x') ≤ r :=
@@ -295,8 +296,8 @@ theorem dissipative_drain_step_far {X : Type u} {U : Type v} {Y : Type w}
     Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage x) (D.storage x'))
       (Nat.add_comm (D.storage x - D.storage x') (D.storage x') ▸
         Nat.add_le_add_left hDiff (D.storage x'))
-  have hSum : D.storage x' + D.supply u (D.out x u) ≤
-      D.storage x' + (D.draw u (D.out x u) + r) :=
+  have hSum : D.storage x' + D.outRate u (D.out x u) ≤
+      D.storage x' + (D.inRate u (D.out x u) + r) :=
     Nat.le_trans hDiss
       (Nat.le_trans (Nat.add_le_add_right hUpper _)
         (Nat.le_of_eq ((Nat.add_assoc (D.storage x') r _).trans
@@ -305,12 +306,12 @@ theorem dissipative_drain_step_far {X : Type u} {U : Type v} {Y : Type w}
 
 /-- **Dissipative Drain Trace Fuel Bound (`dissipative_drain_trace_fuel`, `0` axioms):**
 Along any finite trace `Trace (D.toProcess Allowed) x us x'` where every allowed step drains
-strictly beyond `r` (`draw + r < supply`), `us.length` consecutive drains consume at least
+strictly beyond `r` (`inRate + r < outRate`), `us.length` consecutive drains consume at least
 `us.length * (r + 1)` initial storage: `us.length * (r + 1) + D.storage x' ≤ D.storage x`. -/
 theorem dissipative_drain_trace_fuel {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {Allowed : X → U → Prop} {r : Nat}
-    (hDrain : ∀ y a, Allowed y a → D.draw a (D.out y a) + r < D.supply a (D.out y a)) :
+    (hDrain : ∀ y a, Allowed y a → D.inRate a (D.out y a) + r < D.outRate a (D.out y a)) :
     ∀ {x x' : X} {us : List U},
       Trace (D.toProcess Allowed) x us x' →
       us.length * (r + 1) + D.storage x' ≤ D.storage x
@@ -320,12 +321,12 @@ theorem dissipative_drain_trace_fuel {X : Type u} {U : Type v} {Y : Type w}
   | x, x', u :: us, @Trace.cons _ _ _ _ m _ _ _ hStep rest => by
     have hIH := dissipative_drain_trace_fuel D hDrain rest
     have hDiss := D.dissipative x u m hStep.2
-    have hDr : D.draw u (D.out x u) + (r + 1) ≤ D.supply u (D.out x u) :=
+    have hDr : D.inRate u (D.out x u) + (r + 1) ≤ D.outRate u (D.out x u) :=
       hDrain x u hStep.1
     have hStepFuel : D.storage m + (r + 1) ≤ D.storage x := by
-      apply le_of_add_le_add_right (D.draw u (D.out x u))
-      have h1 : D.storage m + (r + 1) + D.draw u (D.out x u) =
-          D.storage m + (D.draw u (D.out x u) + (r + 1)) :=
+      apply le_of_add_le_add_right (D.inRate u (D.out x u))
+      have h1 : D.storage m + (r + 1) + D.inRate u (D.out x u) =
+          D.storage m + (D.inRate u (D.out x u) + (r + 1)) :=
         (Nat.add_assoc _ _ _).trans
           (congrArg (D.storage m + ·) (Nat.add_comm (r + 1) _))
       exact h1 ▸ Nat.le_trans (Nat.add_le_add_left hDr (D.storage m)) hDiss
@@ -336,32 +337,32 @@ theorem dissipative_drain_trace_fuel {X : Type u} {U : Type v} {Y : Type w}
       rw [Nat.succ_mul, Nat.add_assoc, Nat.add_comm (r + 1) (D.storage x'), ← Nat.add_assoc]
     exact hLen ▸ Nat.le_trans (Nat.add_le_add_right hIH (r + 1)) hStepFuel
 
-/-- **No Self-Tracking Catalytic `BoundaryCone` (`BoundaryCone.no_self_tracking_catalytic`, `0` axioms):**
-If a `BoundaryCone` step reaches a state `t` executing a family member `ψ q` whose reference
+/-- **No Self-Tracking Catalytic `ContractiveSublevel` (`ContractiveSublevel.no_self_tracking_catalytic`, `0` axioms):**
+If a `ContractiveSublevel` step reaches a state `t` executing a family member `ψ q` whose reference
 `cone.ref t` lies within `r₂` of `Diagonal.gap f ψ` while `f` moves a DPI observable beyond
 `cone.radius + r₂`, then the starting state cannot lie in `cone.coneSet`. -/
-theorem _root_.Becoming.Kernel.Enriched.BoundaryCone.no_self_tracking_catalytic
+theorem _root_.Becoming.Kernel.Enriched.ContractiveSublevel.no_self_tracking_catalytic
     {V : Type u} {M : DissipativeOpen.OrderedScale V}
     {S : Type v} {Act : Type w} {A : Type z} {B : Type u₂} {C : Type v₂}
-    (cone : BoundaryCone M S Act)
+    (cone : ContractiveSublevel M S Act)
     {dB : QuasiDist M B} {dC : QuasiDist M C}
-    (obsB : A → Modal.AdmissibleMap S B) (obsC : Modal.AdmissibleMap B C)
+    (obsB : A → S → B) (obsC : B → C)
     (hDPI_B : ∀ x, IsScaleDPI cone.metric dB (obsB x))
     (hDPI_C : IsScaleDPI dB dC obsC)
     {f : B → B} (ψ : A → A → B) {r₂ : V}
-    (hMovesC : ∀ b, ¬ M.le (dC.d (obsC.apply b) (obsC.apply (f b))) (M.add cone.radius r₂))
+    (hMovesC : ∀ b, ¬ M.le (dC.d (obsC b) (obsC (f b))) (M.add cone.radius r₂))
     {s t : S} {a : Act} (hStep : cone.proc.step s a t)
-    {q : A} (hState : ∀ x, (obsB x).apply t = ψ q x)
-    (hRef : ∀ x, M.le (dB.d ((obsB x).apply (cone.ref t)) (Diagonal.gap f ψ x)) r₂) :
+    {q : A} (hState : ∀ x, obsB x t = ψ q x)
+    (hRef : ∀ x, M.le (dB.d (obsB x (cone.ref t)) (Diagonal.gap f ψ x)) r₂) :
     ¬ cone.coneSet s :=
   fun hs =>
     have ht : M.le (cone.metric.d t (cone.ref t)) cone.radius :=
       cone.closed s hs t ⟨a, hStep⟩
-    have hApprox : approx dB ψ (fun x => (obsB x).apply (cone.ref t)) cone.radius :=
+    have hApprox : approx dB ψ (fun x => obsB x (cone.ref t)) cone.radius :=
       ⟨q, fun x =>
         M.le_trans
           (DissipativeOpen.OrderedScale.le_of_eq M
-            (congrArg (fun u => dB.d u ((obsB x).apply (cone.ref t))) (hState x).symm))
+            (congrArg (fun u => dB.d u (obsB x (cone.ref t))) (hState x).symm))
           (M.le_trans (hDPI_B x t (cone.ref t)) ht)⟩
     catalytic_compression_diagonal hDPI_C ψ hMovesC hRef hApprox
 
@@ -375,11 +376,11 @@ theorem _root_.Becoming.Kernel.Enriched.VSimulation.no_catalytic_self_sim
     {P : Process S Act} {R : Process Q ActQ} (sim : VSimulation M P R)
     {radius r₀ r₂ : V}
     (hAbsorb : ∀ {r : V}, M.le r radius → M.le (sim.gain r) radius)
-    {dB : QuasiDist M B} {dC : QuasiDist M C} {obsC : Modal.AdmissibleMap B C}
+    {dB : QuasiDist M B} {dC : QuasiDist M C} {obsC : B → C}
     (hDPI_C : IsScaleDPI dB dC obsC)
     {f : B → B} (ψ : Q → Q → B) (eval : S → Q → B)
     (hSimApprox : ∀ s q r, sim.near s q r → ∀ x, M.le (dB.d (ψ q x) (eval s x)) r)
-    (hMovesC : ∀ b, ¬ M.le (dC.d (obsC.apply b) (obsC.apply (f b))) (M.add radius r₂))
+    (hMovesC : ∀ b, ¬ M.le (dC.d (obsC b) (obsC (f b))) (M.add radius r₂))
     {s s' : S} {a : Act} (hStep : P.step s a s')
     (hGap : ∀ x, M.le (dB.d (eval s' x) (Diagonal.gap f ψ x)) r₂)
     {q : Q} (hr₀ : M.le r₀ radius) :

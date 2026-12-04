@@ -17,15 +17,15 @@ Formalizes:
    share one additive order nucleus without requiring subtraction or negatives.
 2. **Paired-Additive Discrete Dissipative Components (`DiscreteDissipative`):**
    Relational transition `step : X → U → X → Prop`, output `out : X → U → Y`, `storage : X → V`,
-   `draw : U → Y → V`, and `supply : U → Y → V` obeying
-   `M.le (M.add (storage x') (supply u (out x u))) (M.add (storage x) (draw u (out x u)))`.
-   Under neutrality `draw ≤ supply` and right cancellation (`neutral_pair_invariant`), sublevels
+   `inRate : U → Y → V`, and `outRate : U → Y → V` obeying
+   `M.le (M.add (storage x') (outRate u (out x u))) (M.add (storage x) (inRate u (out x u)))`.
+   Under neutrality `inRate ≤ outRate` and right cancellation (`neutral_pair_invariant`), sublevels
    `{x | M.le (storage x) R}` are closed under allowed steps (`Modal.Closed`), yield `0`-axiom
    `Modal.Gfp` viability certificates (`neutral_pair_gfp_viability`), preserve storage monotonically
    along traces (`storage_trace_le`), and telescope over stretches (`nat_stretch_balance`).
    Over a scale with four-term interchange (`Interchange`), any trace pools its paired
-   inequalities: the storage at the end with the pooled lower supplies is at most the storage at
-   the start with the pooled upper draws (`DiscreteDissipative.trace_paired_le`, no cancellation);
+   inequalities: the storage at the end with the pooled lower `outRate`s is at most the storage at
+   the start with the pooled upper `inRate`s (`DiscreteDissipative.trace_paired_le`, no cancellation);
    `Becoming.Stock.trace_balance` is its case on `natEqScale` and `Becoming.Stock.trace_falls` its
    case on `natOrderedScale`. A weight (`Weight`, a monotone additive self-map) rescales a
    component to a component (`DiscreteDissipative.weighted`).
@@ -33,22 +33,18 @@ Formalizes:
    A list of nodes each keeping its own paired inequality across a joint step pools, over an
    interchange scale, to one paired inequality (`Network.pooled_le`, by
    `OrderedScale.sum_paired_le`), so a network is one dissipative component (`Network.pooled`)
-   and every law of section 2 applies to it. Where each node draws at most what its image under a
-   permutation of the nodes supplies, the pool is neutral (`Network.neutral_of_links`).
+   and every law of section 2 applies to it. Where each node's `inRate` is at most the `outRate`
+   of its image under a permutation of the nodes, the pool is neutral (`Network.neutral_of_links`).
 4. **2-Component Discrete Cyclic Interconnection (`coupledPair`, `weightedCoupledPair`,
    `cyclic_pair_dissipative_invariant`):**
    `coupledPair`'s dissipativity is the two-node case of `Network.pooled_le` (`pairNetwork`,
    `coupledPair_le`), and `weightedCoupledPair` is `coupledPair` of components rescaled by
    `natWeight`.
    Composes two `Nat` dissipative components under an arbitrary cyclic feedback coupling predicate
-   `Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop`: whenever `draw₁ + draw₂ ≤ supply₁ + supply₂` on
+   `Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop`: whenever `inRate₁ + inRate₂ ≤ outRate₁ + outRate₂` on
    `Allowed` pairs, `storage₁ + storage₂ ≤ R` is `Modal.Closed`, certifies eternal `Modal.Gfp`
-   viability, and persists across every finite trace, accompanied by a non-vacuous alternating-load
-   feedback witness (`cyclic_pair_nonvacuous_witness`, its neutrality from
-   `Network.neutral_of_links` at the swap on `Bool`). A three-node ring of unit buffers with weights
-   `1, 2, 4` (`ring_network_witness`) has a node that draws more than it supplies, a weighted pool
-   that stays or falls, an unweighted sublevel that is not closed, and a `Gfp` certificate from
-   the pooled component.
+   viability, and persists across every finite trace. (Concrete witnesses live in
+   `Becoming.DissipativeOpenWitnesses`.)
 -/
 
 namespace Becoming.Kernel.DissipativeOpen
@@ -185,10 +181,10 @@ structure DiscreteDissipative (V : Type u) (M : OrderedScale V)
   step : X → U → X → Prop
   out : X → U → Y
   storage : X → V
-  draw : U → Y → V
-  supply : U → Y → V
+  inRate : U → Y → V
+  outRate : U → Y → V
   dissipative : ∀ x u x', step x u x' →
-    M.le (M.add (storage x') (supply u (out x u))) (M.add (storage x) (draw u (out x u)))
+    M.le (M.add (storage x') (outRate u (out x u))) (M.add (storage x) (inRate u (out x u)))
 
 /-- A weight on a scale: a monotone additive self-map. No multiplication on `V` is assumed. -/
 structure Weight {V : Type u} (M : OrderedScale V) where
@@ -196,15 +192,15 @@ structure Weight {V : Type u} (M : OrderedScale V) where
   mono : ∀ {a b : V}, M.le a b → M.le (map a) (map b)
   map_add : ∀ a b : V, map (M.add a b) = M.add (map a) (map b)
 
-/-- A component with storage, draw and supply rescaled by a weight is again dissipative. -/
+/-- A component with storage, `inRate`, and `outRate` rescaled by a weight is again dissipative. -/
 def DiscreteDissipative.weighted {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative V M X U Y) (φ : Weight M) : DiscreteDissipative V M X U Y where
   step := D.step
   out := D.out
   storage := fun x => φ.map (D.storage x)
-  draw := fun u y => φ.map (D.draw u y)
-  supply := fun u y => φ.map (D.supply u y)
+  inRate := fun u y => φ.map (D.inRate u y)
+  outRate := fun u y => φ.map (D.outRate u y)
   dissipative := fun x u x' h =>
     M.le_trans (M.le_of_eq (φ.map_add _ _).symm)
       (M.le_trans (φ.mono (D.dissipative x u x' h)) (M.le_of_eq (φ.map_add _ _)))
@@ -219,15 +215,15 @@ def natWeight (w : Nat) : Weight natOrderedScale where
 def DiscreteDissipative.ofDet {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (next : X → U → X) (out : X → U → Y)
-    (storage : X → V) (draw supply : U → Y → V)
-    (hDiss : ∀ x u, M.le (M.add (storage (next x u)) (supply u (out x u)))
-      (M.add (storage x) (draw u (out x u)))) :
+    (storage : X → V) (inRate outRate : U → Y → V)
+    (hDiss : ∀ x u, M.le (M.add (storage (next x u)) (outRate u (out x u)))
+      (M.add (storage x) (inRate u (out x u)))) :
     DiscreteDissipative V M X U Y where
   step := fun x u x' => x' = next x u
   out := out
   storage := storage
-  draw := draw
-  supply := supply
+  inRate := inRate
+  outRate := outRate
   dissipative := fun x u x' hStep => by
     subst hStep
     exact hDiss x u
@@ -250,12 +246,12 @@ def DiscreteDissipative.sublevel {V : Type u} {M : OrderedScale V}
     (D : DiscreteDissipative V M X U Y) (R : V) (x : X) : Prop :=
   M.le (D.storage x) R
 
-/-- Single-step storage non-increase under paired neutrality (`draw ≤ supply`) and right cancellation. -/
+/-- Single-step storage non-increase under paired neutrality (`inRate ≤ outRate`) and right cancellation. -/
 theorem DiscreteDissipative.storage_step_le {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative V M X U Y) {Allowed : X → U → Prop}
     (hCancel : RightCancellative M)
-    (hNeutral : ∀ x u, Allowed x u → M.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutral : ∀ x u, Allowed x u → M.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     {x x' : X} {u : U} (hStep : (D.toProcess Allowed).step x u x') :
     M.le (D.storage x') (D.storage x) :=
   hCancel (M.le_trans (D.dissipative x u x' hStep.2)
@@ -266,7 +262,7 @@ theorem DiscreteDissipative.storage_trace_le {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative V M X U Y) {Allowed : X → U → Prop}
     (hCancel : RightCancellative M)
-    (hNeutral : ∀ x u, Allowed x u → M.le (D.draw u (D.out x u)) (D.supply u (D.out x u))) :
+    (hNeutral : ∀ x u, Allowed x u → M.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u))) :
     ∀ {x x' : X} {us : List U},
       Trace (D.toProcess Allowed) x us x' → M.le (D.storage x') (D.storage x)
   | _, _, [], .nil _ => M.le_refl _
@@ -274,15 +270,15 @@ theorem DiscreteDissipative.storage_trace_le {V : Type u} {M : OrderedScale V}
     M.le_trans (D.storage_trace_le hCancel hNeutral rest)
       (D.storage_step_le hCancel hNeutral hStep)
 
-/-- Along any trace whose steps are steps of `D`, with `s u` at most the supply and the draw at
+/-- Along any trace whose steps are steps of `D`, with `s u` at most `outRate` and `inRate` at
 most `d u` at each step: the storage at the end with the pooled `s` is at most the storage at the
 start with the pooled `d`. Uses interchange; no cancellation. -/
 theorem DiscreteDissipative.trace_paired_le {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative V M X U Y) (hI : Interchange M) {P : Process X U} (s d : U → V)
     (hStep : ∀ x u x', P.step x u x' → D.step x u x')
-    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.supply u (D.out x u)))
-    (hd : ∀ x u x', P.step x u x' → M.le (D.draw u (D.out x u)) (d u)) :
+    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.outRate u (D.out x u)))
+    (hd : ∀ x u x', P.step x u x' → M.le (D.inRate u (D.out x u)) (d u)) :
     ∀ {x x' : X} {us : List U}, Trace P x us x' →
       M.le (M.add (D.storage x') (M.sum us s)) (M.add (D.storage x) (M.sum us d))
   | _, _, [], .nil _ => M.le_refl _
@@ -301,13 +297,13 @@ theorem DiscreteDissipative.trace_paired_le {V : Type u} {M : OrderedScale V}
             (M.le_of_eq (M.add_assoc_of_interchange hI (D.storage x) (d u) (M.sum us d))))))
 
 /-- **Neutral-Pair Sublevel Closure (`neutral_pair_invariant`, `0` axioms):**
-Whenever every allowed input obeys `draw ≤ supply` over a right-cancellative `OrderedScale`, every
+Whenever every allowed input obeys `inRate ≤ outRate` over a right-cancellative `OrderedScale`, every
 sublevel `{x | M.le (D.storage x) R}` is `Modal.Closed` under allowed steps. -/
 theorem neutral_pair_invariant {V : Type u} {M : OrderedScale V}
     {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative V M X U Y) {Allowed : X → U → Prop} (R : V)
     (hCancel : RightCancellative M)
-    (hNeutral : ∀ x u, Allowed x u → M.le (D.draw u (D.out x u)) (D.supply u (D.out x u))) :
+    (hNeutral : ∀ x u, Allowed x u → M.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u))) :
     Closed (D.allowedStepRel Allowed) (D.sublevel R) :=
   fun _ hx _ ⟨_, hStep⟩ => M.le_trans (D.storage_step_le hCancel hNeutral hStep) hx
 
@@ -318,7 +314,7 @@ theorem neutral_pair_postFixed {V : Type u} {M : OrderedScale V}
     (D : DiscreteDissipative V M X U Y) {Allowed : X → U → Prop}
     {guard : X → Prop} (R : V)
     (hCancel : RightCancellative M)
-    (hNeutral : ∀ x u, Allowed x u → M.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutral : ∀ x u, Allowed x u → M.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     (hSound : ∀ x, D.sublevel R x → guard x) :
     PostFixed (guardBoxOp (D.allowedStepRel Allowed) guard) (D.sublevel R) :=
   (postFixed_guardBoxOp_iff (D.allowedStepRel Allowed) guard (D.sublevel R)).mpr
@@ -332,7 +328,7 @@ theorem neutral_pair_gfp_viability {V : Type u} {M : OrderedScale V}
     (D : DiscreteDissipative V M X U Y) {Allowed : X → U → Prop}
     {guard : X → Prop} (R : V)
     (hCancel : RightCancellative M)
-    (hNeutral : ∀ x u, Allowed x u → M.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutral : ∀ x u, Allowed x u → M.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     (hSound : ∀ x, D.sublevel R x → guard x)
     {x : X} (hx : D.sublevel R x) :
     Gfp (guardBoxOp (D.allowedStepRel Allowed) guard) x ∧
@@ -344,7 +340,7 @@ theorem neutral_pair_gfp_viability {V : Type u} {M : OrderedScale V}
 /-- `Nat`-specialized neutral-pair invariance (discharges cancellation via `natOrderedScale_rightCancellative`). -/
 theorem nat_neutral_pair_invariant {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative Nat natOrderedScale X U Y) {Allowed : X → U → Prop} (R : Nat)
-    (hNeutral : ∀ x u, Allowed x u → D.draw u (D.out x u) ≤ D.supply u (D.out x u)) :
+    (hNeutral : ∀ x u, Allowed x u → D.inRate u (D.out x u) ≤ D.outRate u (D.out x u)) :
     Closed (D.allowedStepRel Allowed) (D.sublevel R) :=
   neutral_pair_invariant D R natOrderedScale_rightCancellative hNeutral
 
@@ -353,11 +349,11 @@ theorem nat_stretch_balance {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative Nat natOrderedScale X U Y)
     (x : Nat → X) (u : Nat → U)
     (hRun : ∀ t, D.step (x t) (u t) (x (t + 1))) (S n : Nat) :
-    D.storage (x (S + n)) + total (steps S n) (fun t => D.supply (u t) (D.out (x t) (u t))) ≤
-      D.storage (x S) + total (steps S n) (fun t => D.draw (u t) (D.out (x t) (u t))) :=
+    D.storage (x (S + n)) + total (steps S n) (fun t => D.outRate (u t) (D.out (x t) (u t))) ≤
+      D.storage (x S) + total (steps S n) (fun t => D.inRate (u t) (D.out (x t) (u t))) :=
   le_over_stretch (q := fun t => D.storage (x t))
-    (x := fun t => D.supply (u t) (D.out (x t) (u t)))
-    (y := fun t => D.draw (u t) (D.out (x t) (u t)))
+    (x := fun t => D.outRate (u t) (D.out (x t) (u t)))
+    (y := fun t => D.inRate (u t) (D.out (x t) (u t)))
     (fun t => D.dissipative (x t) (u t) (x (t + 1)) (hRun t)) S n
 
 /-! ## 3. Networks of components -/
@@ -368,30 +364,30 @@ structure Network (V : Type u) (M : OrderedScale V) (ι : Type q) (X : Type v) (
   nodes : List ι
   step : X → U → X → Prop
   storage : ι → X → V
-  draw : ι → X → U → V
-  supply : ι → X → U → V
+  inRate : ι → X → U → V
+  outRate : ι → X → U → V
   dissipative : ∀ j, j ∈ nodes → ∀ x u x', step x u x' →
-    M.le (M.add (storage j x') (supply j x u)) (M.add (storage j x) (draw j x u))
+    M.le (M.add (storage j x') (outRate j x u)) (M.add (storage j x) (inRate j x u))
 
 /-- The nodes' paired inequalities pool: over an interchange scale, the pooled storage after a joint
-step with the pooled supply is at most the pooled storage before with the pooled draw. -/
+step with the pooled `outRate` is at most the pooled storage before with the pooled `inRate`. -/
 theorem Network.pooled_le {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v} {U : Type w}
     (N : Network V M ι X U) (hI : Interchange M) {x x' : X} {u : U} (h : N.step x u x') :
-    M.le (M.add (M.sum N.nodes (fun j => N.storage j x')) (M.sum N.nodes (fun j => N.supply j x u)))
-      (M.add (M.sum N.nodes (fun j => N.storage j x)) (M.sum N.nodes (fun j => N.draw j x u))) :=
-  M.sum_paired_le hI (fun j => N.storage j x') (fun j => N.supply j x u)
-    (fun j => N.storage j x) (fun j => N.draw j x u) N.nodes
+    M.le (M.add (M.sum N.nodes (fun j => N.storage j x')) (M.sum N.nodes (fun j => N.outRate j x u)))
+      (M.add (M.sum N.nodes (fun j => N.storage j x)) (M.sum N.nodes (fun j => N.inRate j x u))) :=
+  M.sum_paired_le hI (fun j => N.storage j x') (fun j => N.outRate j x u)
+    (fun j => N.storage j x) (fun j => N.inRate j x u) N.nodes
     (fun j mem => N.dissipative j mem x u x' h)
 
-/-- A network over an interchange scale is one dissipative component with pooled storage, draw and
-supply; its output is the joint state. Every theorem of section 2 applies to it. -/
+/-- A network over an interchange scale is one dissipative component with pooled storage, `inRate`, and
+`outRate`; its output is the joint state. Every theorem of section 2 applies to it. -/
 def Network.pooled {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v} {U : Type w}
     (N : Network V M ι X U) (hI : Interchange M) : DiscreteDissipative V M X U X where
   step := N.step
   out := fun x _ => x
   storage := fun x => M.sum N.nodes (fun j => N.storage j x)
-  draw := fun u x => M.sum N.nodes (fun j => N.draw j x u)
-  supply := fun u x => M.sum N.nodes (fun j => N.supply j x u)
+  inRate := fun u x => M.sum N.nodes (fun j => N.inRate j x u)
+  outRate := fun u x => M.sum N.nodes (fun j => N.outRate j x u)
   dissipative := fun _ _ _ h => N.pooled_le hI h
 
 /-- The network of a family of components, each rescaled by its weight; all nodes step together. -/
@@ -403,25 +399,25 @@ def Network.ofFamily {V : Type u} {M : OrderedScale V} {ι : Type q}
   nodes := nodes
   step := fun x u x' => ∀ j, (comp j).step (x j) (u j) (x' j)
   storage := fun j x => (weight j).map ((comp j).storage (x j))
-  draw := fun j x u => (weight j).map ((comp j).draw (u j) ((comp j).out (x j) (u j)))
-  supply := fun j x u => (weight j).map ((comp j).supply (u j) ((comp j).out (x j) (u j)))
+  inRate := fun j x u => (weight j).map ((comp j).inRate (u j) ((comp j).out (x j) (u j)))
+  outRate := fun j x u => (weight j).map ((comp j).outRate (u j) ((comp j).out (x j) (u j)))
   dissipative := fun j _ x u x' h =>
     ((comp j).weighted (weight j)).dissipative (x j) (u j) (x' j) (h j)
 
-/-- If on every allowed joint step each node draws at most what the node `σ j` supplies, and `σ`
-permutes the node list, the pooled draw is at most the pooled supply (over an interchange
+/-- If on every allowed joint step each node's `inRate` is at most the `outRate` of `σ j`, and `σ`
+permutes the node list, the pooled `inRate` is at most the pooled `outRate` (over an interchange
 scale). -/
 theorem Network.neutral_of_links {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v}
     {U : Type w} (N : Network V M ι X U) (hI : Interchange M) (σ : ι → ι)
     (hσ : (N.nodes.map σ).Perm N.nodes) {Allowed : X → U → Prop}
-    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.draw j x u) (N.supply (σ j) x u)) :
+    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.inRate j x u) (N.outRate (σ j) x u)) :
     ∀ x u, Allowed x u →
-      M.le (M.sum N.nodes (fun j => N.draw j x u)) (M.sum N.nodes (fun j => N.supply j x u)) :=
+      M.le (M.sum N.nodes (fun j => N.inRate j x u)) (M.sum N.nodes (fun j => N.outRate j x u)) :=
   fun x u hA =>
     M.le_trans
-      (M.sum_le (fun j => N.draw j x u) (fun j => N.supply (σ j) x u) N.nodes (hLink x u hA))
-      (M.le_of_eq ((M.sum_map σ (fun j => N.supply j x u) N.nodes).symm.trans
-        (M.sum_perm hI (fun j => N.supply j x u) hσ)))
+      (M.sum_le (fun j => N.inRate j x u) (fun j => N.outRate (σ j) x u) N.nodes (hLink x u hA))
+      (M.le_of_eq ((M.sum_map σ (fun j => N.outRate j x u) N.nodes).symm.trans
+        (M.sum_perm hI (fun j => N.outRate j x u) hσ)))
 
 /-! ## 4. Two-Component Discrete Cyclic Interconnection on `Nat` -/
 
@@ -435,12 +431,12 @@ def pairNetwork {V : Type u} {M : OrderedScale V}
   storage := fun b p => match b with
     | false => D₁.storage p.1
     | true => D₂.storage p.2
-  draw := fun b p u => match b with
-    | false => D₁.draw u.1 (D₁.out p.1 u.1)
-    | true => D₂.draw u.2 (D₂.out p.2 u.2)
-  supply := fun b p u => match b with
-    | false => D₁.supply u.1 (D₁.out p.1 u.1)
-    | true => D₂.supply u.2 (D₂.out p.2 u.2)
+  inRate := fun b p u => match b with
+    | false => D₁.inRate u.1 (D₁.out p.1 u.1)
+    | true => D₂.inRate u.2 (D₂.out p.2 u.2)
+  outRate := fun b p u => match b with
+    | false => D₁.outRate u.1 (D₁.out p.1 u.1)
+    | true => D₂.outRate u.2 (D₂.out p.2 u.2)
   dissipative := fun b _ => match b with
     | false => fun p u p' h => D₁.dissipative p.1 u.1 p'.1 h.1
     | true => fun p u p' h => D₂.dissipative p.2 u.2 p'.2 h.2
@@ -452,13 +448,13 @@ theorem coupledPair_le {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     {p p' : X₁ × X₂} {u : U₁ × U₂} (h : D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2) :
     D₁.storage p'.1 + D₂.storage p'.2 +
-        (D₁.supply u.1 (D₁.out p.1 u.1) + D₂.supply u.2 (D₂.out p.2 u.2)) ≤
+        (D₁.outRate u.1 (D₁.out p.1 u.1) + D₂.outRate u.2 (D₂.out p.2 u.2)) ≤
       D₁.storage p.1 + D₂.storage p.2 +
-        (D₁.draw u.1 (D₁.out p.1 u.1) + D₂.draw u.2 (D₂.out p.2 u.2)) :=
+        (D₁.inRate u.1 (D₁.out p.1 u.1) + D₂.inRate u.2 (D₂.out p.2 u.2)) :=
   (pairNetwork D₁ D₂).pooled_le natOrderedScale_interchange (x := p) (x' := p') (u := u) h
 
 /-- Parallel/cyclic composition of two `Nat` discrete dissipative open components with summed storage,
-draw, and supply rates. Feedback wiring enters via `Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop`.
+`inRate`, and `outRate`. Feedback wiring enters via `Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop`.
 Its dissipativity is the two-node case of `Network.pooled_le` (`coupledPair_le`). -/
 def coupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
     {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
@@ -468,8 +464,8 @@ def coupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
   step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
   out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
   storage p := D₁.storage p.1 + D₂.storage p.2
-  draw u y := D₁.draw u.1 y.1 + D₂.draw u.2 y.2
-  supply u y := D₁.supply u.1 y.1 + D₂.supply u.2 y.2
+  inRate u y := D₁.inRate u.1 y.1 + D₂.inRate u.2 y.2
+  outRate u y := D₁.outRate u.1 y.1 + D₂.outRate u.2 y.2
   dissipative _ _ _ hStep := coupledPair_le D₁ D₂ hStep
 
 /-- Weighted two-component discrete dissipative composition on `Nat` with non-negative weights `w₁, w₂`:
@@ -483,8 +479,8 @@ def weightedCoupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
   coupledPair (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))
 
 /-- **2-Component Discrete Cyclic Interconnection Invariance (`cyclic_pair_dissipative_invariant`, `0` axioms):**
-Under any cyclic coupling `Allowed` whose aggregate draw never exceeds aggregate supply
-(`draw₁ + draw₂ ≤ supply₁ + supply₂`), the joint storage sublevel `storage₁ + storage₂ ≤ R` is
+Under any cyclic coupling `Allowed` whose aggregate `inRate` never exceeds aggregate `outRate`
+(`inRate₁ + inRate₂ ≤ outRate₁ + outRate₂`), the joint storage sublevel `storage₁ + storage₂ ≤ R` is
 (1) `Modal.Closed` under joint steps, (2) certified by `Modal.Gfp` for every initial pair inside the
 sublevel, and (3) preserved along every finite joint `Generative.Trace`. -/
 theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
@@ -493,8 +489,8 @@ theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ 
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
     (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤
-      D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) :
+      D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) :
     Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧
     (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R →
       Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed)
@@ -503,8 +499,8 @@ theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ 
       Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') →
       D₁.storage x₁' + D₂.storage x₂' ≤ R) :=
   have hNeu : ∀ p u, Allowed p u →
-      (coupledPair D₁ D₂).draw u ((coupledPair D₁ D₂).out p u) ≤
-      (coupledPair D₁ D₂).supply u ((coupledPair D₁ D₂).out p u) :=
+      (coupledPair D₁ D₂).inRate u ((coupledPair D₁ D₂).out p u) ≤
+      (coupledPair D₁ D₂).outRate u ((coupledPair D₁ D₂).out p u) :=
     fun p u hAllow => hCyclicNeutral p.1 p.2 u.1 u.2 hAllow
   ⟨nat_neutral_pair_invariant (coupledPair D₁ D₂) R hNeu,
    fun x₁ x₂ hSub =>
@@ -522,155 +518,11 @@ theorem weighted_cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type 
     (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
     (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
     (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      w₁ * D₁.draw u₁ (D₁.out x₁ u₁) + w₂ * D₂.draw u₂ (D₂.out x₂ u₂) ≤
-      w₁ * D₁.supply u₁ (D₁.out x₁ u₁) + w₂ * D₂.supply u₂ (D₂.out x₂ u₂)) :
+      w₁ * D₁.inRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      w₁ * D₁.outRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.outRate u₂ (D₂.out x₂ u₂)) :
     Closed ((weightedCoupledPair w₁ w₂ D₁ D₂).allowedStepRel Allowed)
       (fun p => w₁ * D₁.storage p.1 + w₂ * D₂.storage p.2 ≤ R) :=
   (cyclic_pair_dissipative_invariant (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))
     Allowed R hCyclicNeutral).1
-
-/-! ## 5. Non-Vacuous Feedback Witnesses -/
-
-/-- Simple unit-buffer component: input `(inflow, outflow)` updates `x` to `x + inflow - outflow`
-when `outflow ≤ x + inflow`, obeying exact paired-additive dissipativity. -/
-def natBufferComponent : DiscreteDissipative Nat natOrderedScale Nat (Nat × Nat) Nat where
-  step x u x' := x' + u.2 = x + u.1
-  out x _ := x
-  storage x := x
-  draw u _ := u.1
-  supply u _ := u.2
-  dissipative _ _ _ hStep := Nat.le_of_eq hStep
-
-/-- Symmetric transfer coupling: component 1 sends `k` units to component 2 while component 2 sends
-`m` units to component 1 (`u₁ = (m, k)`, `u₂ = (k, m)`): when `m ≠ k`, exactly one component
-violates the one-sided condition `draw ≤ supply`, yet the cyclic pair satisfies exact neutrality
-`draw₁ + draw₂ ≤ supply₁ + supply₂`. -/
-def symmetricTransferAllowed : (Nat × Nat) → ((Nat × Nat) × (Nat × Nat)) → Prop :=
-  fun _ u => u.1.1 = u.2.2 ∧ u.1.2 = u.2.1
-
-/-- Non-vacuous witness: under `symmetricTransferAllowed`, a single step can strictly raise one
-component's storage (so component 1 alone is NOT neutral), yet `cyclic_pair_dissipative_invariant`
-certifies eternal `Gfp` invariance of `x₁ + x₂ ≤ R` with an explicit reachable nontrivial step. -/
-theorem cyclic_pair_nonvacuous_witness (R : Nat) :
-    let P := (coupledPair natBufferComponent natBufferComponent).toProcess symmetricTransferAllowed
-    (∃ u, symmetricTransferAllowed (0, 1) u ∧
-      natBufferComponent.supply u.1 (natBufferComponent.out 0 u.1) <
-      natBufferComponent.draw u.1 (natBufferComponent.out 0 u.1)) ∧
-    P.step (0, 1) ((1, 0), (0, 1)) (1, 0) ∧
-    (∀ x₁ x₂, x₁ + x₂ ≤ R →
-      Gfp (guardBoxOp ((coupledPair natBufferComponent natBufferComponent).allowedStepRel symmetricTransferAllowed)
-            (fun p => p.1 + p.2 ≤ R)) (x₁, x₂)) :=
-  have hNeutral : ∀ x₁ x₂ u₁ u₂, symmetricTransferAllowed (x₁, x₂) (u₁, u₂) →
-      natBufferComponent.draw u₁ (natBufferComponent.out x₁ u₁) +
-        natBufferComponent.draw u₂ (natBufferComponent.out x₂ u₂) ≤
-      natBufferComponent.supply u₁ (natBufferComponent.out x₁ u₁) +
-        natBufferComponent.supply u₂ (natBufferComponent.out x₂ u₂) :=
-    fun x₁ x₂ u₁ u₂ hA =>
-      (pairNetwork natBufferComponent natBufferComponent).neutral_of_links
-        natOrderedScale_interchange not (.swap false true []) (Allowed := symmetricTransferAllowed)
-        (fun _ _ h j _ => match j with
-          | false => Nat.le_of_eq h.1
-          | true => Nat.le_of_eq h.2.symm)
-        (x₁, x₂) (u₁, u₂) hA
-  ⟨⟨((1, 0), (0, 1)), ⟨rfl, rfl⟩, Nat.zero_lt_one⟩,
-   ⟨⟨rfl, rfl⟩, rfl, rfl⟩,
-   (cyclic_pair_dissipative_invariant natBufferComponent natBufferComponent
-      symmetricTransferAllowed R hNeutral).2.1⟩
-
-/-- Three nodes. -/
-inductive RingNode
-  | a
-  | b
-  | c
-
-/-- The value at each of the three nodes. -/
-def RingNode.pick {α : Type} (x y z : α) : RingNode → α
-  | .a => x
-  | .b => y
-  | .c => z
-
-/-- The predecessor on the ring `a → b → c → a`. -/
-def RingNode.pred : RingNode → RingNode
-  | .a => .c
-  | .b => .a
-  | .c => .b
-
-/-- The weights `1, 2, 4` of the ring's nodes. -/
-def ringWeight : RingNode → Nat
-  | .a => 1
-  | .b => 2
-  | .c => 4
-
-/-- Three unit buffers on a ring, rescaled by `ringWeight`. -/
-def ringNetwork : Network Nat natOrderedScale RingNode (RingNode → Nat) (RingNode → Nat × Nat) :=
-  Network.ofFamily [.a, .b, .c] (fun _ => natBufferComponent) (fun j => natWeight (ringWeight j))
-
-/-- Each link delivers at most the value sent, in units 1, 2, 4: a to b, b to c, c to a. -/
-def ringAllowed (_ : RingNode → Nat) (u : RingNode → Nat × Nat) : Prop :=
-  2 * (u .b).1 ≤ 1 * (u .a).2 ∧ 4 * (u .c).1 ≤ 2 * (u .b).2 ∧ 1 * (u .a).1 ≤ 4 * (u .c).2
-
-/-- A three-node ring of unit buffers with weights `1, 2, 4` under `ringAllowed`, as the pooled
-component of `ringNetwork`: from `(0, 0, 1)` one allowed step reaches `(4, 0, 0)` and another
-`(3, 0, 0)`; at the first, node `a` supplies `0` and draws `4`; the weighted pool is `4`, `4` and
-`3`; the unweighted sublevel `≤ 1` is not closed; and every state with weighted pool at most `R`
-is in the `Gfp` of the per-node guard `1·a ≤ R`, `2·b ≤ R`, `4·c ≤ R`, with neutrality from
-`Network.neutral_of_links` at the predecessor permutation. -/
-theorem ring_network_witness :
-    let D := ringNetwork.pooled natOrderedScale_interchange
-    let P := D.toProcess ringAllowed
-    let wsum : (RingNode → Nat) → Nat := fun y => 1 * y .a + (2 * y .b + 4 * y .c)
-    let s₀ : RingNode → Nat := RingNode.pick 0 0 1
-    let uA : RingNode → Nat × Nat := RingNode.pick (4, 0) (0, 0) (0, 1)
-    let uB : RingNode → Nat × Nat := RingNode.pick (3, 0) (0, 0) (0, 1)
-    P.step s₀ uA (RingNode.pick 4 0 0) ∧
-    P.step s₀ uB (RingNode.pick 3 0 0) ∧
-    natBufferComponent.supply (uA .a) (s₀ .a) < natBufferComponent.draw (uA .a) (s₀ .a) ∧
-    (wsum s₀ = 4 ∧ wsum (RingNode.pick 4 0 0) = 4 ∧ wsum (RingNode.pick 3 0 0) = 3) ∧
-    ¬ Closed (D.allowedStepRel ringAllowed) (fun y => y .a + y .b + y .c ≤ 1) ∧
-    (∀ R x, wsum x ≤ R →
-      Gfp (guardBoxOp (D.allowedStepRel ringAllowed)
-        (fun y => 1 * y .a ≤ R ∧ 2 * y .b ≤ R ∧ 4 * y .c ≤ R)) x) :=
-  have stepA : ((ringNetwork.pooled natOrderedScale_interchange).toProcess ringAllowed).step
-      (RingNode.pick 0 0 1) (RingNode.pick (4, 0) (0, 0) (0, 1)) (RingNode.pick 4 0 0) :=
-    ⟨⟨Nat.le_refl _, Nat.le_refl _, Nat.le_refl _⟩, fun j => match j with
-      | .a => rfl
-      | .b => rfl
-      | .c => rfl⟩
-  have stepB : ((ringNetwork.pooled natOrderedScale_interchange).toProcess ringAllowed).step
-      (RingNode.pick 0 0 1) (RingNode.pick (3, 0) (0, 0) (0, 1)) (RingNode.pick 3 0 0) :=
-    ⟨⟨Nat.le_refl _, Nat.le_refl _, Nat.le_succ 3⟩, fun j => match j with
-      | .a => rfl
-      | .b => rfl
-      | .c => rfl⟩
-  have hNeu : ∀ x u, ringAllowed x u →
-      natOrderedScale.le
-        ((ringNetwork.pooled natOrderedScale_interchange).draw u
-          ((ringNetwork.pooled natOrderedScale_interchange).out x u))
-        ((ringNetwork.pooled natOrderedScale_interchange).supply u
-          ((ringNetwork.pooled natOrderedScale_interchange).out x u)) :=
-    ringNetwork.neutral_of_links natOrderedScale_interchange RingNode.pred
-      (List.Perm.trans (List.Perm.swap RingNode.a RingNode.c [RingNode.b])
-        (List.Perm.cons RingNode.a (List.Perm.swap RingNode.b RingNode.c [])))
-      (Allowed := ringAllowed)
-      (fun _ _ hA j _ => match j with
-        | .a => hA.2.2
-        | .b => hA.1
-        | .c => hA.2.1)
-  ⟨stepA, stepB, Nat.succ_pos 3, ⟨rfl, rfl, rfl⟩,
-   fun hC => Nat.not_succ_le_zero 2
-     (Nat.le_of_succ_le_succ (hC (RingNode.pick 0 0 1) (Nat.le_refl 1) (RingNode.pick 4 0 0)
-       ⟨RingNode.pick (4, 0) (0, 0) (0, 1), stepA⟩)),
-   fun R x hx =>
-     (neutral_pair_gfp_viability (ringNetwork.pooled natOrderedScale_interchange) R
-       natOrderedScale_rightCancellative hNeu
-       (guard := fun y => 1 * y .a ≤ R ∧ 2 * y .b ≤ R ∧ 4 * y .c ≤ R)
-       (fun y hy =>
-         have h : 1 * y .a + (2 * y .b + 4 * y .c) ≤ R := hy
-         ⟨Nat.le_trans (Nat.le_add_right (1 * y .a) _) h,
-          Nat.le_trans (Nat.le_trans (Nat.le_add_right (2 * y .b) (4 * y .c))
-            (Nat.le_add_left _ (1 * y .a))) h,
-          Nat.le_trans (Nat.le_trans (Nat.le_add_left (4 * y .c) (2 * y .b))
-            (Nat.le_add_left _ (1 * y .a))) h⟩)
-       (x := x) hx).1⟩
 
 end Becoming.Kernel.DissipativeOpen
