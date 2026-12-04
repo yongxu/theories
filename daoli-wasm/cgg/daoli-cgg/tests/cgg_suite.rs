@@ -484,6 +484,28 @@ fn e5_op9_field_smt_bridge_and_wall_delegation() {
     let trans_req = r#"{"formula": "sin(x) > 0"}"#;
     let trans_res = json::parse(core::str::from_utf8(&execute_json_op(9, trans_req.as_bytes())).unwrap()).unwrap();
     assert_eq!(trans_res.str("status"), Some("WALL_UNDECIDABLE_DELEGATE"));
+
+    // 5. Ratio (a * b) / (c * d) < 1 (G101) & division by zero (G103)
+    let ratio_req = r#"{
+        "id": "si05_ratio",
+        "formula": "(a * b) / (c * d) < 1",
+        "params": {"a": "1/2", "b": 1, "c": 1, "d": 2}
+    }"#;
+    let ratio_res = json::parse(core::str::from_utf8(&execute_json_op(9, ratio_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(ratio_res.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(ratio_res.str("status"), Some("SAT"));
+
+    let divzero_req = r#"{
+        "id": "si_divzero",
+        "formula": "a / c < 1",
+        "params": {"a": 1, "c": 0}
+    }"#;
+    let divzero_res = json::parse(core::str::from_utf8(&execute_json_op(9, divzero_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(divzero_res.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(
+        divzero_res.get("error").unwrap().str("code"),
+        Some("E-CGG-FIELD-DIVZERO")
+    );
 }
 
 #[test]

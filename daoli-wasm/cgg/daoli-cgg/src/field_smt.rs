@@ -499,9 +499,21 @@ fn parse_params_map(v: &Value) -> Result<BTreeMap<String, CoreRat>, Diagnostic> 
             Value::Int(n) => CoreRat::integer(*n),
             Value::String(s) => {
                 let core_v = CoreValue::String(s.clone());
-                CoreRat::from_value(&core_v).map_err(|_| {
-                    Diagnostic::err("E-CGG-SYNTAX", format!("Bad rational param `{k}` = `{s}`"))
-                })?
+                match CoreRat::from_value(&core_v) {
+                    Ok(r) => r,
+                    Err("E-DIV-ZERO") => {
+                        return Err(Diagnostic::err(
+                            "E-CGG-FIELD-DIVZERO",
+                            format!("Division by zero in param `{k}` = `{s}`"),
+                        ));
+                    }
+                    Err(_) => {
+                        return Err(Diagnostic::err(
+                            "E-CGG-SYNTAX",
+                            format!("Bad rational param `{k}` = `{s}`"),
+                        ));
+                    }
+                }
             }
             _ => {
                 return Err(Diagnostic::err(
@@ -513,6 +525,128 @@ fn parse_params_map(v: &Value) -> Result<BTreeMap<String, CoreRat>, Diagnostic> 
         out.insert(k.clone(), rat);
     }
     Ok(out)
+}
+
+fn check_const_divzero(node: &CoreValue) -> Result<Option<CoreRat>, Diagnostic> {
+    let Some(op) = node.str("op") else {
+        return Ok(None);
+    };
+    match op {
+        "rat" => {
+            let n = node.str("num").unwrap_or("0");
+            let d = node.str("den").unwrap_or("1");
+            match CoreRat::strict(n, d) {
+                Ok(r) => Ok(Some(r)),
+                Err("E-DIV-ZERO") => Err(Diagnostic::err(
+                    "E-CGG-FIELD-DIVZERO",
+                    "Division by zero in rational literal",
+                )),
+                Err(_) => Ok(None),
+            }
+        }
+        "const" => {
+            if let Some(val) = node.get("value") {
+                match CoreRat::from_value(val) {
+                    Ok(r) => Ok(Some(r)),
+                    Err("E-DIV-ZERO") => Err(Diagnostic::err(
+                        "E-CGG-FIELD-DIVZERO",
+                        "Division by zero in constant expression",
+                    )),
+                    Err(_) => Ok(None),
+                }
+            } else {
+                Ok(None)
+            }
+        }
+        "neg" => Ok(node
+            .get("arg")
+            .map(check_const_divzero)
+            .transpose()?
+            .flatten()
+            .map(|r| r.neg())),
+        "add" => {
+            let args = node.list("args");
+            let mut acc = Some(CoreRat::zero());
+            for a in args {
+                let v = check_const_divzero(a)?;
+                acc = match (acc, v) {
+                    (Some(x), Some(y)) => Some(x.add(&y)),
+                    _ => None,
+                };
+            }
+            Ok(if args.is_empty() { None } else { acc })
+        }
+        "mul" => {
+            let args = node.list("args");
+            let mut acc = Some(CoreRat::integer(1));
+            for a in args {
+                let v = check_const_divzero(a)?;
+                acc = match (acc, v) {
+                    (Some(x), Some(y)) => Some(x.mul(&y)),
+                    (Some(x), None) | (None, Some(x)) if x.sign() == 0 => Some(CoreRat::zero()),
+                    _ => None,
+                };
+            }
+            Ok(if args.is_empty() { None } else { acc })
+        }
+        "sub" => {
+            let l = node.get("left").map(check_const_divzero).transpose()?.flatten();
+            let r = node.get("right").map(check_const_divzero).transpose()?.flatten();
+            Ok(match (l, r) {
+                (Some(x), Some(y)) => Some(x.sub(&y)),
+                _ => None,
+            })
+        }
+        "div" => {
+            let l = node.get("left").map(check_const_divzero).transpose()?.flatten();
+            let r = node.get("right").map(check_const_divzero).transpose()?.flatten();
+            if let Some(rv) = &r {
+                if rv.sign() == 0 {
+                    return Err(Diagnostic::err(
+                        "E-CGG-FIELD-DIVZERO",
+                        "Division by zero in field_wother expression",
+                    ));
+                }
+                if let Some(lv) = l {
+                    return Ok(lv.div(rv).ok());
+                }
+            }
+            Ok(None)
+        }
+        "not" => {
+            if let Some(a) = node.get("arg") {
+                check_const_divzero(a)?;
+            }
+            Ok(None)
+        }
+        "imp" | "iff" | "eq" | "ne" | "lt" | "le" | "gt" | "ge" => {
+            if let Some(l) = node.get("left") {
+                check_const_divzero(l)?;
+            }
+            if let Some(r) = node.get("right") {
+                check_const_divzero(r)?;
+            }
+            Ok(None)
+        }
+        "ite" => {
+            if let Some(c) = node.get("cond") {
+                check_const_divzero(c)?;
+            }
+            if let Some(t) = node.get("then") {
+                check_const_divzero(t)?;
+            }
+            if let Some(e) = node.get("else") {
+                check_const_divzero(e)?;
+            }
+            Ok(None)
+        }
+        _ => {
+            for a in node.list("args") {
+                check_const_divzero(a)?;
+            }
+            Ok(None)
+        }
+    }
 }
 
 fn parse_formula_string(
@@ -664,6 +798,8 @@ pub fn execute_field_smt_check(v: &Value) -> Result<Value, Diagnostic> {
             ]));
         }
     }
+
+    check_const_divzero(&formula_core)?;
 
     let emit_dcert = v.get("emit_dcert").and_then(|x| x.as_bool()).unwrap_or(false);
     let id = v.str("id").unwrap_or("cgg_field_smt");

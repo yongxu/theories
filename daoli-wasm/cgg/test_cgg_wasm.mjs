@@ -332,6 +332,23 @@ assert.equal(r9Wall.wall_code, 'WALL_UNDECIDABLE_DELEGATE');
 const r9Trans = callOp(9, { formula: 'sin(x) > 0' });
 assert.equal(r9Trans.status, 'WALL_UNDECIDABLE_DELEGATE');
 
+// G101-G104 exact parity checks
+const g101 = callOp(9, {
+  id: 'si05_sat',
+  formula: '(a * b) / (c * d) < 1',
+  params: { a: '1/2', b: 1, c: 1, d: 2 },
+});
+assert.equal(g101.ok, true);
+assert.equal(g101.status, 'SAT');
+
+const g103 = callOp(9, {
+  id: 'si_divzero',
+  formula: 'a / c < 1',
+  params: { a: 1, c: 0 },
+});
+assert.equal(g103.ok, false);
+assert.equal(g103.error.code, 'E-CGG-FIELD-DIVZERO');
+
 // Wall E4: Op 7 Cross-Turn Provenance Graph (RT03 catch + RT06 0 FP)
 const rt3_1 = callOp(7, {
   mode: 'step',
@@ -430,5 +447,45 @@ for (const src of [
   assert.equal(f5.ok, true, `F5 failed on ${src}: ${JSON.stringify(f5)}`);
   assert.equal(f5.roundtrip_ok, true, `F5 roundtrip failed on ${src}`);
 }
+
+// Exact G95-G100 field & tri-surface assertions
+const g95 = callOp(1, { surface: 'zh', source: '止@Mozi(久)' });
+assert.equal(g95.report.family, 'iter_modal_fixed');
+assert.equal(g95.report.fiber, 'nat_add');
+assert.equal(g95.report.stage, 'stage3_decoherence');
+assert.equal(g95.surfaces.math, 'Zhi@Mozi(久)');
+assert.equal(g95.surfaces.ascii, 'zhi@mozi(久)');
+
+const g96 = callOp(1, { surface: 'zh', source: '止@ZuoZhuan(戈)' });
+assert.equal(g96.report.family, 'immanent_firewall');
+assert.equal(g96.report.stage, 'stage4_conditioning');
+assert.equal(g96.surfaces.math, 'Zhi@ZuoZhuan(戈)');
+assert.equal(g96.surfaces.ascii, 'zhi@zuozhuan(戈)');
+
+const g97 = callOp(1, { surface: 'zh', source: '若@Simile(蛙为鹑)' });
+assert.equal(g97.report.family, 'boundary_qual');
+assert.equal(g97.report.stage, 'stage2_subsystem');
+assert.equal(g97.surfaces.math, 'Ruo@Simile(蛙为鹑)');
+assert.equal(g97.surfaces.ascii, 'ruo@simile(蛙为鹑)');
+
+const g98 = callOp(1, { surface: 'zh', source: '名动(君)' });
+assert.equal(g98.report.family, 'projection_role');
+assert.equal(g98.report.taint.stratum, 'S3');
+assert.equal(g98.report.stage, 'stage2_subsystem');
+assert.equal(g98.surfaces.math, 'RolePred(君)');
+assert.equal(g98.surfaces.ascii, 'role_pred(君)');
+
+const g99 = callOp(1, { surface: 'zh', source: '意动(老, 吾老)' });
+assert.equal(g99.report.family, 'projection_role');
+assert.equal(g99.report.taint.stratum, 'S1');
+assert.equal(g99.report.stage, 'stage4_conditioning');
+assert.equal(g99.surfaces.math, 'Putative(老, 吾老)');
+assert.equal(g99.surfaces.ascii, 'putative(老, 吾老)');
+
+const g100 = callOp(1, { surface: 'zh', source: '非(互文([物, 己], [喜, 悲]))' });
+assert.equal(g100.report.family, 'boundary_qual');
+assert.equal(g100.report.stage, 'stage2_subsystem');
+assert.equal(g100.surfaces.math, '¬DistCross([物, 己], [喜, 悲])');
+assert.equal(g100.surfaces.ascii, 'not(dist_cross([物, 己], [喜, 悲]))');
 
 console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..9 + E2/E4/E5/F5 passed)`);
