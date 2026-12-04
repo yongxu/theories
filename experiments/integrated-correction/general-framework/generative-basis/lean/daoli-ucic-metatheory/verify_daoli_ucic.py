@@ -1,5 +1,6 @@
 """Build the pinned local Lean project, then inspect its imported kernel environment."""
 
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parent
+LEAN_ROOT = ROOT.parent
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 LAKE = [str(Path.home() / ".elan/bin/lake"), "+" + TOOLCHAIN]
 CORE = ("LevelAlgebra", "TaintLattice", "Syntax", "Typing", "NonInterference", "Soundness",
@@ -203,34 +205,38 @@ def q2 : Char := '"'
     return controls
 
 
-def verify_snapshot(project):
+def verify_snapshot():
     files = sorted((ROOT / "DaoliUCIC").glob("*.lean"))
     if {path.stem for path in files} != set(LIMITS):
         raise SystemExit("Unexpected module inventory")
     files.append(ROOT / "DaoliUCIC.lean")
+    source_paths = {}
     hashes = {}
-    for path in [*files, ROOT / "lakefile.toml", ROOT / "lean-toolchain", ROOT / "lake-manifest.json"]:
-        name = str(path.relative_to(ROOT))
+    for path in files:
+        mod_name = "DaoliUCIC" if path.name == "DaoliUCIC.lean" else f"DaoliUCIC.{path.stem}"
+        rel = str(path.relative_to(LEAN_ROOT))
         content = path.read_bytes()
-        hashes[name] = hashlib.sha256(content).hexdigest()
-        dest = project / name
-        if not dest.exists() or dest.read_bytes() != content:
-            dest.write_bytes(content)
-        if path.suffix == ".lean":
-            check_source(dest)
-    def unchanged():
-        return all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest for name, digest in hashes.items())
+        source_paths[mod_name] = rel
+        hashes[mod_name] = hashlib.sha256(content).hexdigest()
+        check_source(path)
 
-    result = run([*LAKE, "--wfail", "build", "DaoliUCIC"], cwd=project, check=False)
+    def unchanged():
+        return all(
+            hashlib.sha256((LEAN_ROOT / rel).read_bytes()).hexdigest() == hashes[mod_name]
+            for mod_name, rel in source_paths.items()
+        )
+
+    build_env = {**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "1")}
+    result = run([*LAKE, "--wfail", "build", "DaoliUCIC"], cwd=LEAN_ROOT, env=build_env, check=False)
     build = result.stdout
     print(build, end="", flush=True)
     if not unchanged():
         return False
     if result.returncode:
-        raise SystemExit(f"Pinned build returned {result.returncode}; no passing receipt")
-    lean = run([*LAKE, "env", "which", "lean"], cwd=project).stdout.strip()
-    env = {**os.environ, "LEAN_PATH": run([*LAKE, "env", "printenv", "LEAN_PATH"], cwd=project).stdout.strip()}
-    paths = [str((project / entry).resolve()) for entry in env["LEAN_PATH"].split(os.pathsep) if entry]
+        raise SystemExit(f"Root workspace build returned {result.returncode}; no passing receipt")
+    lean = run([*LAKE, "env", "which", "lean"], cwd=LEAN_ROOT).stdout.strip()
+    env = {**os.environ, "LEAN_PATH": run([*LAKE, "env", "printenv", "LEAN_PATH"], cwd=LEAN_ROOT).stdout.strip()}
+    paths = [str((LEAN_ROOT / entry).resolve()) for entry in env["LEAN_PATH"].split(os.pathsep) if entry]
     env["LEAN_PATH"] = os.pathsep.join(paths)
     with tempfile.TemporaryDirectory() as temp:
         directory = Path(temp).resolve()
@@ -260,19 +266,27 @@ def verify_snapshot(project):
         if not owned:
             raise SystemExit(f"No compiled declarations for {module}")
         authored = re.findall(r"^(?:noncomputable |protected )*(?:theorem|inductive|def|abbrev|structure)\s+([\w.']+)",
-                              code_text((project / f"DaoliUCIC/{module}.lean").read_text()), re.M)
+                              code_text((ROOT / f"DaoliUCIC/{module}.lean").read_text()), re.M)
         suffixes = {name.rsplit(".", 1)[-1] for name in authored}
         modules[module] = {"declarations": len(owned), "theorems": sum(row[2] for row in owned),
                            "axioms": sorted({ax for row in owned for ax in row[3]}),
                            "public_symbols": {name: sorted(axioms) for _, name, _, axioms in owned
                                               if name.startswith("DaoliUCIC.") and name.rsplit(".", 1)[-1] in suffixes}}
-    public = re.findall(r"^theorem\s+([^\s{(:]+)", code_text((project / "DaoliUCIC/CarneiroSoundness.lean").read_text()), re.M)
+    public = re.findall(r"^theorem\s+([^\s{(:]+)", code_text((ROOT / "DaoliUCIC/CarneiroSoundness.lean").read_text()), re.M)
     exported = sorted(name for _, name, theorem, _ in rows if theorem and name.startswith("DaoliUCIC.CarneiroSoundness.")
                       and any(name.endswith("." + suffix) for suffix in public))
-    report = {"passed": not errors, "toolchain": TOOLCHAIN, "module_count": len(modules),
+    report = {"status": "passed" if not errors else "failed",
+              "passed": not errors,
+              "package": "DaoliUCIC",
+              "bridge_module": "DaoliUCIC",
+              "toolchain": TOOLCHAIN,
+              "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
+              "python_optimize": True,
+              "module_count": len(modules),
               "build_output": build,
               "declarations": len(rows), "theorems": sum(row[2] for row in rows), "modules": modules,
               "carneiro_exported_theorems": exported,
+              "source_paths": source_paths,
               "source_sha256": hashes, "pins": pins, "negative_controls": negative, "errors": errors,
               "unsafe_declarations": 0, "index_constructor_signature": INDEX_CONSTRUCTOR,
               "carneiro_kernel_theorems": sorted(name for mod, name, is_thm, _ in rows
@@ -292,13 +306,10 @@ def verify_snapshot(project):
 
 
 def main():
-    with tempfile.TemporaryDirectory() as temp:
-        project = Path(temp).resolve()
-        (project / "DaoliUCIC").mkdir()
-        for attempt in range(4):
-            if verify_snapshot(project):
-                return
-            print(f"Sources changed during pass {attempt + 1}; discarding results.", flush=True)
+    for attempt in range(4):
+        if verify_snapshot():
+            return
+        print(f"Sources changed during pass {attempt + 1}; discarding results.", flush=True)
     raise SystemExit("No stable source snapshot; no receipt written")
 
 

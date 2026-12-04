@@ -132,6 +132,20 @@
       "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py"
     },
     {
+      "module": "MultiObserverNoGo",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "multi-observer-nogo/MultiObserverNoGo.lean",
+      "receipt": "multi-observer-nogo/multi-observer-nogo-verification.json",
+      "checker": "multi-observer-nogo/check_multi_observer_nogo.py",
+      "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py"
+    },
+    {
       "module": "AlgebraicCancellation",
       "region": "root",
       "layer": "bridges-domain",
@@ -1147,6 +1161,58 @@
       "receipt": "frontier-b/frontier-b-verification.json",
       "checker": "frontier-b/check_frontier_b.py",
       "record": "non-possessive-support"
+    },
+    {
+      "module": "BoundaryCalculus",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "boundary-calculus-word-map-and-compiler-contract",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "boundary-calculus/BoundaryCalculusCore.lean",
+      "receipt": "boundary-calculus/boundary-calculus-verification.json",
+      "checker": "boundary-calculus/check_boundary_calculus.py"
+    },
+    {
+      "module": "DaoliGrammar",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "unified-cognitive-grammar-substrate-alignment-and-formal-chinese-contracts",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "daoli-grammar/DaoliGrammar.lean",
+      "receipt": "daoli-grammar/daoli-grammar-verification.json",
+      "checker": "daoli-grammar/check_daoli_grammar.py"
+    },
+    {
+      "module": "DaoliUCIC",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "daoli-ucic-soundness-noninterference-and-carneiro-metatheory",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "daoli-ucic-metatheory/DaoliUCIC.lean",
+      "receipt": "daoli-ucic-metatheory/daoli-ucic-verification.json",
+      "checker": "daoli-ucic-metatheory/verify_daoli_ucic.py"
+    },
+    {
+      "module": "DaoliGrammarHostBridge",
+      "region": "method",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "mathlib-host-offload-bridge-for-daoli-grammar",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
+      "receipt": "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
+      "checker": "daoli-grammar-host-bridge/check_daoli_grammar_host_bridge.py"
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "papers": [
+    {
+      "id": "paper1",
+      "series_number": 1,
+      "title": "Knowing From Within: Coupling, Structural Blindness, and Non-Certifying Monitors in Embedded Modeling",
+      "language": "en",
+      "row": "PP1",
+      "status": "on_main",
+      "directory": "papers/knowing-from-within",
+      "manuscripts": [
+        "papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md"
+      ],
+      "manifest_kind": "citation_manifest_v1",
+      "manifest": "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
+      "verifier": "papers/knowing-from-within/companion/verify_paper_claims.py",
+      "notes": "Part of the PP1 Foundational Trilogy (with Papers 2-3); shares CITATION-MANIFEST.json.",
+      "core_topics": "内嵌建模、马尔可夫毯离散失效、自盲捕获与 Firewall 1 监控极限"
+    },
+    {
+      "id": "paper2",
+      "series_number": 2,
+      "title": "Immanent Evaluation Without Transcendent 'Should': One-Way Externalities, Coexisting Equilibria, and Anti-Domination",
+      "language": "en",
+      "row": "PP1",
+      "status": "on_main",
+      "directory": "papers/knowing-from-within",
+      "manuscripts": [
+        "papers/knowing-from-within/paper2-immanent-evaluation-without-transcendent-should.md"
+      ],
+      "manifest_kind": "citation_manifest_v1",
+      "manifest": "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
+      "verifier": "papers/knowing-from-within/companion/verify_paper_claims.py",
+      "notes": "Part of the PP1 Foundational Trilogy (with Papers 1, 3); shares CITATION-MANIFEST.json.",
+      "readme_title": "*Immanent Evaluation Without Transcendent \"Should\": One-Way Externalities, Coexisting Equilibria, and Anti-Domination*",
+      "core_topics": "内在元伦理学、APS 共存欠决定、单向外部性与 Firewall 2 反支配"
+    },
+    {
+      "id": "paper3",
+      "series_number": 3,
+      "title": "Knowing and Valuing From Within: A Machine-Checked Account of Embedded Modeling, Self-Reinforcing Capture, and Open Evaluation",
+      "language": "en",
+      "row": "PP1",
+      "status": "on_main",
+      "directory": "papers/knowing-from-within",
+      "manuscripts": [
+        "papers/knowing-from-within/paper3-knowing-and-valuing-from-within.md"
+      ],
+      "manifest_kind": "citation_manifest_v1",
+      "manifest": "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
+      "verifier": "papers/knowing-from-within/companion/verify_paper_claims.py",
+      "notes": "Flagship synthesis of the PP1 Foundational Trilogy; shares CITATION-MANIFEST.json.",
+      "core_topics": "3 Strata + 2 Firewalls 全栈架构综合与 `tools/daoli.py` 运行时实证"
+    }
+  ]
+}

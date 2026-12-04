@@ -1,6 +1,0 @@
-name = "CognitiveGrammarAlignment"
-version = "0.1.0"
-defaultTargets = ["CognitiveGrammarAlignment"]
-
-[[lean_lib]]
-name = "CognitiveGrammarAlignment"

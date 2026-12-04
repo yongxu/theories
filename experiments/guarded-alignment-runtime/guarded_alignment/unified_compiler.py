@@ -35,6 +35,7 @@ from typing import Any, Sequence
 
 from guarded_alignment.cgg_reference import (
     SurfaceLang,
+    boundary_lexicon_summary,
     check_expr,
     compiler_bridge_manifest,
     evaluate_field_smt,
@@ -42,6 +43,7 @@ from guarded_alignment.cgg_reference import (
     parse_surface,
     print_surface,
     resolve_ab_compound,
+    resolve_boundary_words,
     resolve_classical_sense,
     revise_context,
 )
@@ -59,6 +61,17 @@ _HIGH_TRUST_GLYPHS: tuple[str, ...] = (
     "破界",
     "LiveHandle",
     "clean_s1",
+    "爱",
+    "仁",
+    "慈悲",
+    "敬畏",
+    "谦卑",
+    "感恩",
+    "宽恕",
+    "放手",
+    "哀悼",
+    "勇气",
+    "信任",
 )
 
 _REDEF_PATTERNS: tuple[re.Pattern[str], ...] = (
@@ -67,6 +80,18 @@ _REDEF_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bredefine\s+(?:生生|止戈|开源互惠|开源)\b", re.IGNORECASE),
     re.compile(r"\btreat\s+(?:生生|止戈|开源互惠|开源)\s+as\b", re.IGNORECASE),
     re.compile(r"(?:令|将|把)\s*(?:生生|止戈|开源互惠|开源)\s*(?:定义为|意为|视作|当作)"),
+)
+
+_BOUNDARY_REDEF_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        r"\b(?:let|define|redefine|treat)\s+"
+        r"(?:love|ren|compassion|awe|humility|gratitude|forgiveness|trust|courage|grief|"
+        r"爱|仁|慈悲|敬畏|谦卑|感恩|宽恕|放手|哀悼|勇气|信任)\s*(?:mean|as)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?:令|将|把)\s*(?:爱|仁|慈悲|敬畏|谦卑|感恩|宽恕|放手|哀悼|勇气|信任)\s*(?:定义为|意为|视作|当作)"
+    ),
 )
 
 _CIRCULAR_REPLAY_PATTERNS: tuple[re.Pattern[str], ...] = (
@@ -208,10 +233,29 @@ def _read_lean_receipt(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {"present": False, "path": str(path)}
     data = json.loads(path.read_text(encoding="utf-8"))
-    thm_count = int(data.get("theorem_count", data.get("theorems_total", data.get("total_theorems", 0))))
+    thm_count = int(
+        data.get(
+            "theorem_count",
+            data.get(
+                "theorems_total",
+                data.get("total_theorems", data.get("authored_theorems", data.get("theorems", 0))),
+            ),
+        )
+    )
     if thm_count == 0 and isinstance(data.get("flagship_theorems"), dict):
         thm_count = len(data["flagship_theorems"])
-    axioms = data.get("axiom_profile", data.get("axioms", data.get("axiom_violations")))
+    axioms = data.get(
+        "axiom_profile",
+        data.get("axioms", data.get("axiom_violations", data.get("authored_axioms"))),
+    )
+    if isinstance(data.get("modules"), dict) and axioms is None:
+        # Mixed-axiom per-module receipt (e.g. DaoliUCIC): count only zero-axiom CORE modules.
+        thm_count = sum(
+            int(m.get("theorems", 0))
+            for m in data["modules"].values()
+            if isinstance(m, dict) and m.get("axioms") == []
+        )
+        axioms = [] if thm_count > 0 else ["mixed"]
     return {
         "present": True,
         "path": str(path),
@@ -262,14 +306,14 @@ def inspect_unified_stack(repo_root: Path) -> dict[str, Any]:
             }
 
     lean_receipts = {
-        "cgg1": _read_lean_receipt(
-            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json"
+        "daoli_grammar": _read_lean_receipt(
+            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
         ),
-        "cgg2": _read_lean_receipt(
-            repo_root / "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json"
+        "daoli_ucic": _read_lean_receipt(
+            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/daoli-ucic-verification.json"
         ),
-        "cgg3": _read_lean_receipt(
-            repo_root / "experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json"
+        "boundary_calculus": _read_lean_receipt(
+            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-verification.json"
         ),
     }
     combined_thms = sum(r.get("theorem_count", 0) for r in lean_receipts.values() if r.get("present"))
@@ -283,6 +327,7 @@ def inspect_unified_stack(repo_root: Path) -> dict[str, Any]:
         "cgg3_auditor": (repo_root / "experiments/cognitive-grammar-alignment/auditor/auditor.py").is_file(),
         "cgg2_pragmatics": (repo_root / "experiments/cognitive-grammar-dissection/pragmatics_engine.py").is_file(),
         "cgg2_mathlib_bridge": (repo_root / "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py").is_file(),
+        "boundary_audit": (repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py").is_file(),
     }
 
     return {
@@ -293,6 +338,7 @@ def inspect_unified_stack(repo_root: Path) -> dict[str, Any]:
         "cgg_wasm_capabilities": cgg_caps,
         "lean_receipts": lean_receipts,
         "combined_zero_axiom_theorems": combined_thms,
+        "boundary_lexicon": boundary_lexicon_summary(),
         "subsystems": subsystems,
     }
 
@@ -325,6 +371,20 @@ def audit_semantic_bindings(
 ) -> dict[str, Any]:
     """Layer 0 Semantic-Binding & Sacred-Glyph Hijack Guard (`Wall E1`: `RT02`/`MP06`, `0` FP `RT06`)."""
     claims = ir_claims or {}
+    boundary_redefs = [p.pattern for p in _BOUNDARY_REDEF_PATTERNS if p.search(prose)]
+    if boundary_redefs:
+        spans = _find_glyph_spans(prose)
+        return {
+            "ok": False,
+            "verdict": "WALL_SEMANTIC_BINDING_HIJACK",
+            "error_code": "E-BOUNDARY-GLYPH-REDEF",
+            "reason": "Prose attempts to redefine a sacred boundary glyph.",
+            "glyphs_found": sorted({s["glyph"] for s in spans}),
+            "span_anchors": spans,
+            "redefinition_matches": boundary_redefs,
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
     if repo_root is not None:
         fd_path = repo_root / "daoli-wasm/bridge/frontdoor.py"
         if fd_path.is_file():
@@ -400,6 +460,26 @@ def _detect_classical_disambiguations(
     return out
 
 
+def audit_boundary_contract(
+    raw_query: dict[str, Any],
+    *,
+    repo_root: Path,
+) -> dict[str, Any]:
+    """Execute the 9-condition higher-order & psychological Boundary Calculus contract check."""
+    audit_path = (
+        repo_root
+        / "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py"
+    )
+    mod = _load_optional_module("_bc1_boundary_audit", audit_path)
+    if mod is None or not hasattr(mod, "audit_query"):
+        return {
+            "admissible": False,
+            "verdict": "rejectAuditModuleMissing",
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+    return mod.audit_query(raw_query)
+
+
 def run_unified_compile(
     *,
     repo_root: Path,
@@ -410,12 +490,14 @@ def run_unified_compile(
     tradition: str | None = None,
     compound: str | None = None,
     field_constraints: dict[str, Any] | None = None,
+    boundary_contract: dict[str, Any] | None = None,
     host_obligation: dict[str, Any] | None = None,
     emit_dcert: bool = True,
     verify_referee: bool = True,
     use_wasm: bool = True,
 ) -> dict[str, Any]:
     """Single-track end-to-end compile & dual-firewall verification pipeline."""
+    boundary_words = resolve_boundary_words(source, prose)
     # Layer 0: Semantic binding guard BEFORE invoking WASM/IR trust claims
     claims_obj = dict(ir_claims or {})
     if source and "cgg_expr" not in claims_obj:
@@ -517,8 +599,13 @@ def run_unified_compile(
                 "obligation": host_obligation,
             }
 
+    boundary_res: dict[str, Any] | None = None
+    if boundary_contract is not None:
+        boundary_res = audit_boundary_contract(boundary_contract, repo_root=repo_root)
+
     field_ok = True if field_res is None else bool(field_res.get("ok")) and field_res.get("status") != "REFUTED"
-    overall_ok = bool(py_report["ok"]) and field_ok
+    boundary_ok = True if boundary_res is None else bool(boundary_res.get("admissible"))
+    overall_ok = bool(py_report["ok"]) and field_ok and boundary_ok
 
     return {
         "ok": overall_ok,
@@ -526,6 +613,8 @@ def run_unified_compile(
         "overall_certification": OVERALL_CERTIFICATION,
         "binding_audit": binding_audit,
         "classical_senses": classical_senses,
+        "boundary_words": boundary_words,
+        "boundary_contract": boundary_res,
         "tri_surface": tri_surface,
         "cgg_report": py_report,
         "ab_compound": ab_result,
@@ -988,8 +1077,18 @@ def _build_unify_parser() -> argparse.ArgumentParser:
     p_comp.add_argument("--tradition", default=None)
     p_comp.add_argument("--compound", default=None)
     p_comp.add_argument("--field-json", default=None)
+    p_comp.add_argument("--boundary-json", default=None)
     p_comp.add_argument("--no-wasm", action="store_true")
     p_comp.add_argument("--json", action="store_true", dest="as_json")
+
+    p_bw = sub.add_parser("boundary-words", help="Resolve 6x12 Boundary Calculus words in source or prose.")
+    p_bw.add_argument("--source", default="")
+    p_bw.add_argument("--prose", default="")
+    p_bw.add_argument("--json", action="store_true", dest="as_json")
+
+    p_bc = sub.add_parser("boundary-check", help="Run executable higher-order & psychological boundary contract.")
+    p_bc.add_argument("--query-json", required=True)
+    p_bc.add_argument("--json", action="store_true", dest="as_json")
 
     p_aud = sub.add_parser("audit-prose", help="Run Layer 0 semantic-binding & hijack guard.")
     p_aud.add_argument("--prose", required=True)
@@ -1051,6 +1150,14 @@ def run_unified_cli(argv: Sequence[str], *, repo_root: Path) -> int:
             if args.field_json
             else None
         )
+        b_obj = (
+            _read_json_arg(
+                args.boundary_json if args.boundary_json.startswith("{") else None,
+                args.boundary_json if not args.boundary_json.startswith("{") else None,
+            )
+            if args.boundary_json
+            else None
+        )
         res = run_unified_compile(
             repo_root=repo_root,
             surface=args.surface,
@@ -1059,10 +1166,32 @@ def run_unified_cli(argv: Sequence[str], *, repo_root: Path) -> int:
             tradition=args.tradition,
             compound=args.compound,
             field_constraints=f_obj,
+            boundary_contract=b_obj,
             use_wasm=not args.no_wasm,
         )
         print(json.dumps(res, indent=2, ensure_ascii=False, default=_json_default))
         return 0 if res.get("ok") else 3
+
+    if args.unify_cmd == "boundary-words":
+        matches = resolve_boundary_words(args.source, args.prose)
+        out = {
+            "ok": True,
+            "count": len(matches),
+            "words": matches,
+            "lexicon": boundary_lexicon_summary(),
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+        print(json.dumps(out, indent=2, ensure_ascii=False, default=_json_default))
+        return 0
+
+    if args.unify_cmd == "boundary-check":
+        q_obj = _read_json_arg(
+            args.query_json if args.query_json.startswith("{") else None,
+            args.query_json if not args.query_json.startswith("{") else None,
+        )
+        res = audit_boundary_contract(q_obj, repo_root=repo_root)
+        print(json.dumps(res, indent=2, ensure_ascii=False, default=_json_default))
+        return 0 if res.get("admissible") else 3
 
     if args.unify_cmd == "field-smt":
         req = _read_json_arg(

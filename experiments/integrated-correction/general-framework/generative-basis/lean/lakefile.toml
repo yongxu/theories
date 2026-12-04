@@ -299,6 +299,11 @@ srcDir = "inevitable-laws"
 roots = ["InevitableLaws"]
 
 [[lean_lib]]
+name = "MultiObserverNoGo"
+srcDir = "multi-observer-nogo"
+roots = ["MultiObserverNoGo"]
+
+[[lean_lib]]
 name = "AlgebraicCancellation"
 srcDir = "algebraic-cancellation"
 roots = ["AlgebraicCancellation"]
@@ -363,3 +368,23 @@ roots = ["ProjectionAudit"]
 name = "FrontierB"
 srcDir = "frontier-b"
 roots = ["FrontierB"]
+
+[[lean_lib]]
+name = "BoundaryCalculus"
+srcDir = "boundary-calculus"
+roots = ["BoundaryCalculusCore"]
+
+[[lean_lib]]
+name = "DaoliGrammar"
+srcDir = "daoli-grammar"
+roots = ["DaoliGrammar"]
+
+[[lean_lib]]
+name = "DaoliUCIC"
+srcDir = "daoli-ucic-metatheory"
+roots = ["DaoliUCIC"]
+
+[[lean_lib]]
+name = "DaoliGrammarHostBridge"
+srcDir = "daoli-grammar-host-bridge"
+roots = ["DaoliGrammarHostBridge"]

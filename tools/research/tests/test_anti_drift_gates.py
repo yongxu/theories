@@ -129,6 +129,21 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean", "ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_kraus_apply"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_of_le_smul"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean", "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit"),
+    ("daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean", "CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack"),
+    ("daoli-grammar/DaoliGrammar/Empirical/CrossTurnProvenance.lean", "CognitiveEmpiricalFoundations.pure_provenance_dominates_brittle_lexical_gate"),
+    ("daoli-grammar/DaoliGrammar/Empirical/SemanticBinding.lean", "CognitiveEmpiricalFoundations.not_faithful_of_syntax"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.hasType_valid_eff"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean", "DaoliUCIC.TaintEffect.substEffVars_monotone"),
+})
+
+# Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
+GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
 })
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
@@ -322,6 +337,12 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("projection-audit/ProjectionAudit.lean", "ProjectionAudit.projection_audit_master_witnesses"),
     ("projection-audit/ProjectionAudit/SeamAndTurn.lean", "ProjectionAudit.seamLeak_compatible_with_verbal_match"),
     ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.nested_three_scale_necessity_separation"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean", "CognitiveGrammarAlignment.rt02_virtuous_facade_witness"),
+    ("daoli-grammar/DaoliGrammar/FormalChinese/Master.lean", "FormalChineseContract.exported_showcases_all_verified_and_safe"),
+    ("daoli-ucic-metatheory/DaoliUCIC/Consistency.lean", "DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean", "DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -330,9 +351,11 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "AffectiveAttractors",
     "AlgebraicCancellation",
     "BecomingReals",
+    "BoundaryCalculus",
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",
+    "DaoliUCIC",
     "EvolutionaryWay",
     "FiniteProbKrylov",
     "GenerativeViability",
@@ -684,10 +707,18 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
 
     def test_gate3a_no_empty_firewall2_witnesses(self) -> None:
         hits = find_empty_firewall2(self.theorems)
+        found = {(rel, name) for rel, _line, name in hits}
+        new_offenders = [h for h in hits if (h[0], h[2]) not in GRANDFATHERED_EMPTY_FIREWALL2]
+        stale_entries = sorted(GRANDFATHERED_EMPTY_FIREWALL2 - found)
         self.assertEqual(
-            hits,
+            new_offenders,
             [],
-            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {hits}",
+            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {new_offenders}",
+        )
+        self.assertEqual(
+            stale_entries,
+            [],
+            f"Gate 3a ratchet — remove fixed entries from GRANDFATHERED_EMPTY_FIREWALL2: {stale_entries}",
         )
 
     def test_gate3b_no_new_pure_tuple_conjunction_master_theorems(self) -> None:

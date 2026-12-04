@@ -1,12 +1,13 @@
 # 道理 / 智慧地图论文集（Mapping Wisdom Paper Collection）
 
-> **本地工作区说明（`AGENTS.md` 规则 7）：** 本论文集及全部配套核查工具仅保存在本地 Mac 上，未推送、未投稿、未外发。所有机器注册元数据位于 [CATALOG.json](CATALOG.json)，防 Lean 重构总控检查位于 [verify_collection.py](verify_collection.py)。
+> **本地工作区说明（`AGENTS.md` 规则 7）：** 本论文集及全部配套核查工具仅保存在本地 Mac 上，未推送、未投稿、未外发。所有机器注册元数据位于 [CATALOG.json](CATALOG.json)（由 `papers/*/paper.json` 经 [render_catalog.py](render_catalog.py) 自动生成），防 Lean 重构总控检查位于 [verify_collection.py](verify_collection.py)。
 
 本目录汇集围绕 **道理 / 智慧地图（Mapping Wisdom）** 撰写的学术论文系列。所有论文均严格遵守 **3 Strata + 2 Firewalls + 1 Orthogonal Plane** 认识论纪律，并以当前仓库 `Lean v4.30.0-rc2` 的 SHA-256 绑定验证收据（零 `sorryAx`）为形式背书。
 
 ---
 
-## 一、论文总目录（Papers 1–15）
+<!-- BEGIN GENERATED PAPER CATALOG -->
+## 一、论文总目录（Papers 1–16）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -25,9 +26,10 @@
 | **Paper 13** | **进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究** | ZH | `EvolutionaryWay`（`45` 条手写定理，其中 `39` 条公开），长视界生态选择、良知内化与异化机制（`36/36` 条引证） | `ES1` · **`on_main`** | [evolution-selecting-the-way-and-conscience/paper-zh.md](evolution-selecting-the-way-and-conscience/paper-zh.md) | `papers/evolution-selecting-the-way-and-conscience/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 14** | **从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事** | ZH | `EA1+EA2+EA3` 三部曲统一综合（`113` 条定理、`2,720` 预注册实验局、`38/38` 跨包锚点，冻结稿内工作标签为 Paper 11） | `EA4` · **`on_main`** | [from-affective-attractors-to-interconnected-becoming/paper-zh.md](from-affective-attractors-to-interconnected-becoming/paper-zh.md) | `papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 15** | *Alignment as Open-Interface Viability: A Machine-Checked Theory of Coupled Oversight, Cognitive Provenance, and Five Hard Open Walls* | EN | AI 对齐问题的完整形式化与架构回答（Part I：开放接口存续、6 项构造原则、双防火墙、`CGG1–CGG5` 统一运行时、`48` 项机检定理）与五大未解硬墙（Part II：语义绑定鸿沟、评估感知欺骗、授权通道重叠不可能、前沿非凸训练与开销极限、规范竞争博弈） | `PP6` · **`on_main`** | [compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md](compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md) | `papers/compositional-alignment-formal-answer-and-five-walls/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 16** | *Multi-Observer No-Go Theorems Inside One Causal Flow: Local Friendliness, the Decoherence–Broadcastability Phase Bridge, and Frauchiger–Renner* | EN | 单一因果流内的多内部观察者 No-Go 定理（`MultiObserverNoGo` `105` 条定理、`21/21` 篡改对照）：扩展维格纳朋友局域友好性（`AOE+LA` 严格弱于 Bell）、退相干—Englert 广播度相变桥与 4 量子比特 Frauchiger–Renner 视角模型 | `CFP4` · **`on_main`** | [multi-observer-local-friendliness/paper-en.md](multi-observer-local-friendliness/paper-en.md) | `papers/multi-observer-local-friendliness/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–15 现已全部登记于总目；`papers/verify_collection.py --gate` 会自动校验全部 15 篇论文与绑定收据。)*
-
+*(注：Papers 1–16 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 16 篇论文与绑定收据。)*
+<!-- END GENERATED PAPER CATALOG -->
 ---
 
 ## 二、防 Lean 重构过期与门禁保护（Refactor Protection）
@@ -55,9 +57,12 @@ python3 -O papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py --str
 python3 -O papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py --sync
 ```
 
-### 如何加入新论文（Paper 8+）
+### 如何加入新论文（Paper 8+ / 自动编号免冲突）
 
 1. 在 `papers/<new-paper-slug>/` 下放置正文、机器可读声明清单与独立校验脚本；
-2. 在 [CATALOG.json](CATALOG.json) 的 `"papers"` 数组追加一条记录（标明 `id`、`series_number`、`row`、`status`、`manuscripts`、`manifest`、`verifier`）；
-3. 在本文件总目录表补充一行（未并入 `main` 前用行内代码标目录，已并入 `main` 后使用相对 Markdown 链接）；
-4. 运行 `python3 -O papers/verify_collection.py --gate` 与 `python3 -B -O -m unittest discover -s tools/research/tests -p 'test_paper_collection.py'` 确认通过。
+2. 在同目录新建声明文件 `papers/<new-paper-slug>/paper.json`（**不要手改** [CATALOG.json](CATALOG.json) 或本表）：写明 `title`、`language`、`row`、`status`、`manuscripts`、`manifest_kind`、`manifest`、`verifier`、`core_topics`、`notes`，并将 `series_number` 与 `id` 留空或省略（由生成器自动顺位分配，彻底避免并发合入分支互相撞号）；
+3. 若处于本工作树内环校验，只检查自身：
+   `python3 -B -O papers/verify_collection.py --gate --only <id>`（或先运行自身 `verify_citations.py`）；
+4. 仅由本地合入或协调者（`HC1`）在根目录一次性运行：
+   `python3 -B -O papers/render_catalog.py --write && python3 -B -O papers/verify_collection.py --gate`
+   与 `python3 -B -O -m unittest discover -s tools/research/tests -p 'test_paper_collection.py'` 确认全部通过（`render_catalog.py --check` 负责校验同步）。

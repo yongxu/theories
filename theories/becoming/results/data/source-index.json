@@ -3515,7 +3515,7 @@
       "title": "Self-Contained Sibling Session Handoff Packets (`CGG4` → Option A / Tier-3 Rosetta / Option B Part 1)",
       "local_links": [
         "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md",
-        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean"
       ]
     },
     "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.zh.md": {
@@ -3523,8 +3523,8 @@
       "local_links": [
         "experiments/cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md",
         "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json",
-        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean",
-        "experiments/cgg-empirical-falsification/run_bf1_nl_wall_hunt.py"
+        "experiments/cgg-empirical-falsification/run_bf1_nl_wall_hunt.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean"
       ]
     },
     "experiments/cgg-empirical-falsification/README.md": {
@@ -3536,17 +3536,8 @@
         "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.md",
         "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.zh.md",
         "experiments/cgg-empirical-falsification/PRE-REGISTERED-PROTOCOL.md",
-        "experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean",
-        "experiments/cgg-empirical-falsification/lean/verify_empirical_foundations.py"
-      ]
-    },
-    "experiments/cognitive-grammar-alignment/README.md": {
-      "title": "Cognitive Grammar Alignment (`CGG3` / Track C)",
-      "local_links": [
-        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md",
-        "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.zh.md",
-        "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
-        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
       ]
     },
     "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md": {
@@ -3564,14 +3555,14 @@
         "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
         "experiments/cognitive-grammar-alignment/lab/FREEZE-SPEC.json",
         "experiments/cognitive-grammar-alignment/lab/results.json",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
-        "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
-        "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -3595,14 +3586,14 @@
         "experiments/cognitive-grammar-alignment/docs/HARMONIZATION-INTERFACE.md",
         "experiments/cognitive-grammar-alignment/lab/FREEZE-SPEC.json",
         "experiments/cognitive-grammar-alignment/lab/results.json",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
-        "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
-        "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -3615,28 +3606,26 @@
       "title": "`CGG v4.0`: Unified Mathematical Substrate (Option B Synthesis)",
       "local_links": [
         "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
-        "experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/verify_unification.py",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
-        "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py"
+        "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
       ]
     },
     "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.zh.md": {
       "title": "`CGG v4.0`：统一数学底座（选项 B 综合架构说明）",
       "local_links": [
         "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md",
-        "experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/verify_unification.py",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
-        "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py"
+        "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
       ]
     },
     "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md": {
@@ -3644,26 +3633,26 @@
       "local_links": [
         "experiments/cognitive-grammar-dissection/FULL-SET-125-FALSIFICATION-REPORT.zh.md",
         "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
-        "experiments/cognitive-grammar-dissection/verify_full_set_125.py"
+        "experiments/cognitive-grammar-dissection/verify_full_set_125.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Pragmatics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SubstrateLiveCognition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md": {
       "title": "完整认知生成文法 `CGG v3.0`：统一底核、活认知、语用与全图证伪总成",
       "local_links": [
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
-        "experiments/cognitive-grammar-dissection/pragmatics_engine.py"
+        "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Pragmatics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SubstrateLiveCognition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md": {
@@ -3678,10 +3667,11 @@
         "experiments/cognitive-grammar-dissection/HARMONIZATION-CONTRACT.md",
         "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
         "experiments/cognitive-grammar-dissection/glue_74_anatomy.json",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
-        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md"
       ]
     },
     "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md": {
@@ -3689,36 +3679,35 @@
       "local_links": [
         "experiments/cognitive-grammar-dissection/full_set_125_v4_dissection.json",
         "experiments/cognitive-grammar-dissection/full_set_125_v4_verification_receipt.json",
-        "experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
-        "experiments/cognitive-grammar-dissection/verify_full_set_125_v4.py"
+        "experiments/cognitive-grammar-dissection/verify_full_set_125_v4.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean"
       ]
     },
     "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.md": {
       "title": "Priority #1 Breakthrough: Inevitable Structure & Deep Unity Beneath the Layers (`CognitiveSubstrate`)",
       "local_links": [
         "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.md",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
-        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
-        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
       ]
     },
     "experiments/cognitive-grammar-dissection/PRIORITY1-UNITY-BENEATH-LAYERS.zh.md": {
       "title": "第一优先级突破：必然长出来的结构与分层之下的本质统一（`CognitiveSubstrate`）",
       "local_links": [
         "experiments/cognitive-grammar-dissection/FULL-COGNITIVE-GRAMMAR-V2.zh.md",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean",
-        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
-        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
       ]
     },
     "experiments/cognitive-grammar-dissection/README.md": {
@@ -3751,13 +3740,6 @@
         "experiments/cognitive-grammar-dissection/full_set_125_verification_receipt.json",
         "experiments/cognitive-grammar-dissection/glue_74_anatomy.json",
         "experiments/cognitive-grammar-dissection/host_bridge_receipt.json",
-        "experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean",
-        "experiments/cognitive-grammar-dissection/lean-unification/unification-verification.json",
-        "experiments/cognitive-grammar-dissection/lean-unification/verify_unification.py",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
-        "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json",
-        "experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/live_cognition_lab_results.json",
         "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
@@ -3770,6 +3752,10 @@
         "experiments/cognitive-grammar-dissection/verify_cgg_dissection.py",
         "experiments/cognitive-grammar-dissection/verify_full_set_125.py",
         "experiments/cognitive-grammar-dissection/verify_full_set_125_v4.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
       ]
     },
@@ -3926,6 +3912,79 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/check_encounter_entry.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/encounter-entry-verification.json"
+      ]
+    },
+    "experiments/formal-chinese-contract/README.md": {
+      "title": "Formal Chinese (`形式中文` / `道言·契证`) Executable Contract Language (`CGG6` + `CGG7`)",
+      "local_links": [
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md": {
+      "title": "Formal Chinese (`形式中文`) Executable Contract Language Specification (`CGG6` + `CGG7`)",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/bf1_64_complete_map.json",
+        "experiments/formal-chinese-contract/eval/bf3_contract_eval.json",
+        "experiments/formal-chinese-contract/eval/test_formal_chinese_contract.py",
+        "experiments/formal-chinese-contract/eval/test_unseen_generalization.py",
+        "experiments/formal-chinese-contract/eval/unseen_16_eval.json",
+        "experiments/formal-chinese-contract/lang",
+        "experiments/formal-chinese-contract/lang/tests/test_lang.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md": {
+      "title": "形式中文可执行契约语言规范（`Formal Chinese` / `CGG6` + `CGG7`）",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/bf1_64_complete_map.json",
+        "experiments/formal-chinese-contract/eval/bf3_contract_eval.json",
+        "experiments/formal-chinese-contract/eval/test_formal_chinese_contract.py",
+        "experiments/formal-chinese-contract/eval/test_unseen_generalization.py",
+        "experiments/formal-chinese-contract/eval/unseen_16_eval.json",
+        "experiments/formal-chinese-contract/lang",
+        "experiments/formal-chinese-contract/lang/tests/test_lang.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md": {
+      "title": "旗舰可读形式中文证明与可执行契约集（`道言·契证` 6 大范例）",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/lang/showcase_proofs.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean"
       ]
     },
     "experiments/formations-that-read/DESIGN.md": {
@@ -7786,6 +7845,34 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/BOUNDARY-CALCULUS-AND-WORDS.md": {
+      "title": "Boundary Calculus & Human Core Vocabulary Map (`BC1` · Mutual Completion & Compiler Contract)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py",
+        "sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
+        "theories/becoming/DAOLI-ROSETTA.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/BOUNDARY-CALCULUS-AND-WORDS.zh.md": {
+      "title": "边界演算与人类核心词谱（`BC1` · 双向补全与编译器边界契约）",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py",
+        "sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/BOUNDARY-CALCULUS-AND-WORDS.md",
+        "theories/becoming/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
     "theories/becoming/BREAKAGE-ATLAS.md": {
       "title": "Cross-Substrate Breakage Atlas (`BREAKAGE-ATLAS` · Single Compiled Table)",
       "local_links": [
@@ -7873,6 +7960,7 @@
         "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/KERNEL.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/THE-MAP-OF-WISDOM.md",
@@ -7927,6 +8015,7 @@
         "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
@@ -7947,19 +8036,19 @@
         "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
         "daoli-wasm/cgg/test_cgg_wasm.mjs",
         "experiments/cognitive-grammar-alignment/README.md",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md",
         "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
         "experiments/guarded-alignment-runtime/tests/test_cgg.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
         "theories/becoming/KERNEL.md",
@@ -7977,19 +8066,19 @@
         "daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs",
         "daoli-wasm/cgg/test_cgg_wasm.mjs",
         "experiments/cognitive-grammar-alignment/README.md",
-        "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean",
         "experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md",
         "experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md",
-        "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json",
         "experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py",
         "experiments/guarded-alignment-runtime/tests/test_cgg.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "theories/becoming/COGNITIVE-GENERATIVE-GRAMMAR.md",
         "theories/becoming/KERNEL.md",
@@ -8159,6 +8248,7 @@
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -8200,6 +8290,7 @@
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -8455,6 +8546,46 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/chapters/01-ROOT.md",
         "theories/becoming/chapters/08-METHOD.md"
+      ]
+    },
+    "theories/becoming/MULTI-OBSERVER-NOGO.md": {
+      "title": "Multi-Observer No-Go: Local Friendliness, Decoherence Phase Bridge, and Frauchiger–Renner (`CFP4`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+        "papers/multi-observer-local-friendliness/README.md",
+        "papers/multi-observer-local-friendliness/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ]
+    },
+    "theories/becoming/MULTI-OBSERVER-NOGO.zh.md": {
+      "title": "多内部观察者 No-Go：局域友好性、退相干—广播度相变桥与 Frauchiger–Renner（`CFP4`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+        "papers/multi-observer-local-friendliness/README.md",
+        "papers/multi-observer-local-friendliness/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.md"
       ]
     },
     "theories/becoming/ONE-PAGE.md": {

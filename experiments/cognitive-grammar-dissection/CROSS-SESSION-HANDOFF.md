@@ -10,6 +10,9 @@
 > 3. **Objective #3 — True Pragmatic & Natural Language Layer:** Shared-context utterance transitions, principled underspecification, and graded/metric concept boundaries.
 > 4. **Objective #4 — End-to-End Compiler Fusion & Full-Set Falsification:** Fuse `CGG1 + CGG2 + CGG3` + `PRC1/2`/`daoli-wasm` and stress-test against the `~125`-theorem Stratified Full-Set Charter across Rings 1–3.
 
+> **[5 Dec 2026 — Ren Epistemic Correction: No "dead characters" / "0-sig fillers" (`依然未知`)]**
+> Per [Ren's 5 Dec directive](../../sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md): NEVER classify a character, combinator, or concept as "deadwood" (`死字`) or "safe to erase/ban" merely because it has `0` hits in a finite corpus or sample (e.g., `如` in `例如` exemplification and `如同` structural likeness). Zero hits means **still unknown / unmapped yet (`依然未知`)** — the regularity has not yet been discovered (Firewall 1 / Rule 2 & `gap_unsaid`). Keep 0-hit items explicitly in `unmapped_yet` rather than retiring or erasing them.
+
 This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, unified **`CGG v2.0`** synthesis, and **North-Star Objectives** directly from `main` without file conflicts.
 
 ---
@@ -44,7 +47,7 @@ This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and 
 - **Files to read on `main`:** `experiments/cognitive-grammar-dissection/{glue_74_anatomy.json,GLUE-74-ANATOMY.zh.md}`.
 - **Direct value:** Exhaustive `74/74` dissection of `strict_glue`:
   - `14` of the `28` `Class_I_CognitiveCombinator` glyphs are ALREADY in `PRC2.ParticleKind`; promote the remaining **`14`** (`相`, `全`, `必`, `能`, `互`, `皆`, `每`, `单`, `各`, `唯`, `假`, `得`, `真`, `可` — wait: check `glue_74_anatomy.json` for exact list of 14 unmapped `Class_I` chars!) plus high-frequency `Class_II` binders (`由` [derived=47], `其` [derived=39], `为`) in your next train.
-  - All `7` `Class_IV_RhetoricalSurface` glyphs (`乃, 亦, 如, 故, 既, 然, 虽`) have **`0`** appearances across `61` `native_signature_preview`s — safe to desugar losslessly (`虽 → ∧`, others erase).
+  - Note that the `7` `Class_IV_RhetoricalSurface` glyphs (`乃, 亦, 如, 故, 既, 然, 虽`) having **`0`** appearances across `61` `native_signature_preview`s only means their structural role is **still unknown / unmapped in that 61-preview sample (`依然未知`)** (e.g., `如` in `例如` exemplification and `如同` structural likeness, `故`, `既`, `虽`) — do **NOT** erase or ban them as "deadwood" (`死字`) or "0-sig fillers" (`虽 → ∧` only where explicitly mapped; keep unmapped items explicitly in `unmapped_yet` until their regularity is discovered).
 
 ### For `PRC1` (`order: 123`) & `daoli-wasm` (`daoli-compiler-walls`)
 - **Files to read on `main`:** `experiments/cognitive-grammar-dissection/{HARMONIZATION-CONTRACT.md,THEOREMS-61-DISSECTION-REPORT.zh.md}`.
@@ -55,6 +58,6 @@ This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and 
 ---
 
 ## 3. `CGG v3.0` Complete Fulfillment on `main` (Ready for Downstream Compiler Fusion)
-- **All 4 Objectives Now Machine-Checked on `main`:** See [`COMPLETE-COGNITIVE-GRAMMAR-V3.md`](COMPLETE-COGNITIVE-GRAMMAR-V3.md) ([中文版](COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md)) and [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) (**`420` decls, `118` theorems, `42/42` flagships, `0` axioms `[]`, `3/3` tampers** across `ValueBase`, `PhaseSplits`, `UniversalCombinators`, `LiveCognition`, and `Pragmatics`).
+- **All 4 Objectives Now Machine-Checked on `main`:** See [`COMPLETE-COGNITIVE-GRAMMAR-V3.md`](COMPLETE-COGNITIVE-GRAMMAR-V3.md) ([中文版](COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md)) and [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) (**`420` decls, `118` theorems, `42/42` flagships, `0` axioms `[]`, `3/3` tampers** across `ValueBase`, `PhaseSplits`, `UniversalCombinators`, `LiveCognition`, and `Pragmatics`).
 - **Live Labs & 125-Theorem Ring 1–3 Falsification:** [`live_cognition_lab.py`](live_cognition_lab.py) (`9/9 OK`), [`pragmatics_engine.py`](pragmatics_engine.py) (`6/6 PASS`, `10/10 OK`), and [`full_set_125_dissection.json`](full_set_125_dissection.json) (`125/125 PASS` across `41` `.lean` files: `70` absorbed, `26` Mathlib host-bridged, `29` honest residual walls including `DiscreteField` inverses, multiplicative cross-ratios, `Primrec₂`, and `W2`/`W3`).
 - Combined with **`CGG1`** (`158` `0`-axiom thms + `daoli-cgg` WASM) and **`CGG3`** (`55` `0`-axiom thms + 4-tuple auditor + CRN lab), the converged grammar triad totals **`331` `0`-axiom Lean 4 theorems** on `main` with zero file overlap.

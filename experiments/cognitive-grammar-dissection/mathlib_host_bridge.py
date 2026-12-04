@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-MAIN_REPO_ROOT = Path("/Users/ren/theories")
+MAIN_REPO_ROOT = HERE.parents[1]
 BECOMING_WS = MAIN_REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 LEAN_BIN = str(Path.home() / ".elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean")
@@ -44,11 +44,11 @@ FORBIDDEN = re.compile(
 # 5 ZERO_AXIOM obligations + 39 Ring 2/3 Mathlib obligations (6 Mode A + 33 Mode B)
 DEFAULT_OBLIGATIONS: list[dict[str, Any]] = [
     # --- Mode A: Representative ZERO_AXIOM obligations ---
-    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.fieldFiber_eliminate_coef", "bridge_witness": "KernelUnification.unified_substrate_synthesis"},
-    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.paced_margin_rises_strictly", "bridge_witness": "KernelUnification.unified_substrate_synthesis"},
-    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.chaitin_sound_certifier_wall", "bridge_witness": "KernelUnification.unified_substrate_synthesis"},
-    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.newman_confluence", "bridge_witness": "KernelUnification.unified_substrate_synthesis"},
-    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "KernelUnification", "constant": "KernelUnification.unified_substrate_synthesis", "bridge_witness": "KernelUnification.unified_substrate_synthesis"},
+    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.fieldFiber_eliminate_coef", "bridge_witness": "DaoliGrammar.unified_substrate_synthesis"},
+    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.paced_margin_rises_strictly", "bridge_witness": "DaoliGrammar.unified_substrate_synthesis"},
+    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.chaitin_sound_certifier_wall", "bridge_witness": "DaoliGrammar.unified_substrate_synthesis"},
+    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "CognitiveSubstrate", "constant": "CognitiveSubstrate.newman_confluence", "bridge_witness": "DaoliGrammar.unified_substrate_synthesis"},
+    {"global_index": None, "mode": "LIVE_LEAN_COMPILE", "budget": "ZERO_AXIOM", "family": "DaoliGrammar", "constant": "DaoliGrammar.unified_substrate_synthesis", "bridge_witness": "DaoliGrammar.unified_substrate_synthesis"},
     # --- Mode A: Prebuilt Ring 2 Mathlib obligations (#048-#050, #061-#062, #088) ---
     {"global_index": 48, "mode": "LIVE_LEAN_COMPILE", "budget": "MATHLIB_STD3", "family": "FiniteProbKrylov", "constant": "FiniteProb.FinDist.ext", "bridge_witness": "HostBridge.discharge_finite_prob_krylov"},
     {"global_index": 49, "mode": "LIVE_LEAN_COMPILE", "budget": "MATHLIB_STD3", "family": "FiniteProbKrylov", "constant": "FiniteProb.tvDist_pushforward_le", "bridge_witness": "HostBridge.pushforward_satisfies_cgg_vdpi"},
@@ -160,11 +160,6 @@ def build_host_lean_path(extra_paths: list[Path] | None = None) -> list[Path]:
     pkgs = BECOMING_WS / ".lake/packages"
     candidates = [
         *(extra_paths or []),
-        HERE / "lean-host-bridge/build/lib/lean",
-        HERE / "lean-unification/build/lib/lean",
-        HERE / "lean/.lake/build/lib/lean",
-        BECOMING_WS / "cognitive-grammar/.lake/build/lib/lean",
-        MAIN_REPO_ROOT / "experiments/cognitive-grammar-alignment/lean/.lake/build/lib/lean",
         BECOMING_WS / ".lake/build/lib/lean",
     ]
     if pkgs.exists():
@@ -440,8 +435,8 @@ def verify_mode_b_obligation(
 
 
 def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> tuple[bool, dict[str, Any]]:
-    host_src = HERE / "lean-host-bridge" / "HostBridge.lean"
-    host_out = HERE / "lean-host-bridge" / "build"
+    host_src = BECOMING_WS / "daoli-grammar-host-bridge" / "DaoliGrammarHostBridge.lean"
+    host_out = BECOMING_WS / ".lake" / "build"
     olean = host_out / "lib" / "lean" / f"{host_src.stem}.olean"
 
     need_compile = not skip_compile or not olean.exists()
@@ -475,10 +470,10 @@ def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> 
     mode_b_obs = [ob for ob in DEFAULT_OBLIGATIONS if ob["mode"] == "SEALED_RECEIPT_SHA256_VERIFIED"]
 
     ok_a, data_a = audit_mode_a_live(
-        import_modules=["HostBridge"],
+        import_modules=["DaoliGrammarHostBridge"],
         obligations=mode_a_obs,
         extra_lean_paths=[host_out / "lib" / "lean"],
-        audit_root_module="HostBridge",
+        audit_root_module="DaoliGrammarHostBridge",
     )
 
     receipt_cache: dict[Path, dict[str, Any]] = {}
@@ -518,7 +513,7 @@ def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> 
         "mathlib_discharged_count": live_mathlib + sealed_mathlib,
         "zero_axiom_verified_count": zero_ax_cnt,
         "sha256": {
-            "lean-host-bridge/HostBridge.lean": sha256_file(host_src),
+            "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean": sha256_file(host_src),
         },
         "obligations": all_obs,
         "errors": all_errors,
