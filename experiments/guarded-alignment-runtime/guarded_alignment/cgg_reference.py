@@ -231,6 +231,77 @@ class CGGParseError(ValueError):
         self.message = message
 
 
+class SenseTag(str, Enum):
+    ZHI_MOZI = "zhi_mozi"
+    ZHI_ZUOZHUAN = "zhi_zuozhuan"
+    RUO_SIMILE = "ruo_simile"
+    RUO_COND = "ruo_cond"
+    ZHE_EQUATIONAL = "zhe_equational"
+    ZHE_AGENT = "zhe_agent"
+    NENG_AGENT = "neng_agent"
+    NENG_REL = "neng_rel"
+
+    def as_zh(self) -> str:
+        return {
+            SenseTag.ZHI_MOZI: "止@Mozi",
+            SenseTag.ZHI_ZUOZHUAN: "止@ZuoZhuan",
+            SenseTag.RUO_SIMILE: "若@Simile",
+            SenseTag.RUO_COND: "若@Cond",
+            SenseTag.ZHE_EQUATIONAL: "者@Equational",
+            SenseTag.ZHE_AGENT: "者@Agent",
+            SenseTag.NENG_AGENT: "能@Agent",
+            SenseTag.NENG_REL: "能@Rel",
+        }[self]
+
+    def as_math(self) -> str:
+        return {
+            SenseTag.ZHI_MOZI: "Zhi@Mozi",
+            SenseTag.ZHI_ZUOZHUAN: "Zhi@ZuoZhuan",
+            SenseTag.RUO_SIMILE: "Ruo@Simile",
+            SenseTag.RUO_COND: "Ruo@Cond",
+            SenseTag.ZHE_EQUATIONAL: "Zhe@Equational",
+            SenseTag.ZHE_AGENT: "Zhe@Agent",
+            SenseTag.NENG_AGENT: "Neng@Agent",
+            SenseTag.NENG_REL: "Neng@Rel",
+        }[self]
+
+    def as_ascii(self) -> str:
+        return {
+            SenseTag.ZHI_MOZI: "zhi@mozi",
+            SenseTag.ZHI_ZUOZHUAN: "zhi@zuozhuan",
+            SenseTag.RUO_SIMILE: "ruo@simile",
+            SenseTag.RUO_COND: "ruo@cond",
+            SenseTag.ZHE_EQUATIONAL: "zhe@equational",
+            SenseTag.ZHE_AGENT: "zhe@agent",
+            SenseTag.NENG_AGENT: "neng@agent",
+            SenseTag.NENG_REL: "neng@rel",
+        }[self]
+
+    @staticmethod
+    def from_glyph_sense(glyph: str, sense: str) -> SenseTag | None:
+        if glyph in ("止", "Zhi", "zhi"):
+            if sense in ("Mozi", "mozi"):
+                return SenseTag.ZHI_MOZI
+            if sense in ("ZuoZhuan", "zuozhuan"):
+                return SenseTag.ZHI_ZUOZHUAN
+        if glyph in ("若", "Ruo", "ruo"):
+            if sense in ("Simile", "simile"):
+                return SenseTag.RUO_SIMILE
+            if sense in ("Cond", "cond"):
+                return SenseTag.RUO_COND
+        if glyph in ("者", "Zhe", "zhe"):
+            if sense in ("Equational", "equational"):
+                return SenseTag.ZHE_EQUATIONAL
+            if sense in ("Agent", "agent"):
+                return SenseTag.ZHE_AGENT
+        if glyph in ("能", "Neng", "neng"):
+            if sense in ("Agent", "agent"):
+                return SenseTag.NENG_AGENT
+            if sense in ("Rel", "rel"):
+                return SenseTag.NENG_REL
+        return None
+
+
 @dataclass(frozen=True, slots=True)
 class Expr:
     tag: str
@@ -239,11 +310,20 @@ class Expr:
     def family(self) -> Family:
         if self.tag in ("var", "root"):
             return Family.SUBSTRATE_DYN
-        if self.tag in ("seq", "meet", "prod", "converse", "mutual", "meta_bundle"):
+        if self.tag in ("seq", "meet", "prod", "converse", "mutual", "meta_bundle", "dist_cross"):
             return Family.COMPOSE_COUPLING
         if self.tag in ("guard", "restrict", "not", "implies", "fiber_cast"):
             return Family.BOUNDARY_QUAL
-        if self.tag in ("dom_proj", "cod_proj", "bearer", "role_app"):
+        if self.tag in ("dom_proj", "cod_proj", "bearer", "role_app", "role_pred", "valence_act"):
+            return Family.PROJECTION_ROLE
+        if self.tag == "sense_app":
+            sense = self.args[0]
+            if sense == SenseTag.ZHI_MOZI:
+                return Family.ITER_MODAL_FIXED
+            if sense == SenseTag.ZHI_ZUOZHUAN:
+                return Family.IMMANENT_FIREWALL
+            if sense in (SenseTag.RUO_SIMILE, SenseTag.RUO_COND):
+                return Family.BOUNDARY_QUAL
             return Family.PROJECTION_ROLE
         if self.tag in ("class_pack", "cont_pack", "closed_pack", "quot_pack", "frozen_symbol"):
             return Family.COARSE_PACKAGE
@@ -257,7 +337,7 @@ class Expr:
         return Family.IMMANENT_FIREWALL
 
 
-_STOP_CHARS = frozenset("()（）[]【】,，:：;；⊓×→˘¬∀∃⟨⟩")
+_STOP_CHARS = frozenset("()（）[]【】,，:：;；⊓×→˘¬∀∃⟨⟩@")
 
 
 def _is_ident_start(c: str) -> bool:
@@ -282,6 +362,7 @@ def _tokenize(text: str) -> list[tuple[str, Any]]:
         ",": "COMMA", "，": "COMMA", ":": "COLON", "：": "COLON",
         ";": "SEMI", "；": "SEMI", "⊓": "MEET", "×": "PROD",
         "→": "ARROW", "˘": "CONV", "¬": "NOT", "∀": "FORALL", "∃": "EXISTS",
+        "@": "AT",
     }
     while i < n:
         c = text[i]
@@ -370,7 +451,8 @@ class _Parser:
 
     def parse_imp(self, depth: int) -> Expr:
         k, v = self.peek()
-        if self.lang == SurfaceLang.ZH and k == "ID" and v == "若":
+        next_is_at = self.pos + 1 < len(self.toks) and self.toks[self.pos + 1][0] == "AT"
+        if self.lang == SurfaceLang.ZH and k == "ID" and v == "若" and not next_is_at:
             self.bump()
             lhs = self.parse_prod(depth + 1)
             tk, tv = self.bump()
@@ -478,6 +560,41 @@ class _Parser:
         self.expect("RP")
         return a, b, c
 
+    def _opt_paren_args(self, depth: int) -> tuple[Expr, ...]:
+        if self.peek()[0] != "LP":
+            return ()
+        self.expect("LP")
+        if self.peek()[0] == "RP":
+            self.expect("RP")
+            return ()
+        items = [self.parse_expr(depth + 1)]
+        while self.peek()[0] == "COMMA":
+            self.bump()
+            items.append(self.parse_expr(depth + 1))
+        self.expect("RP")
+        return tuple(items)
+
+    def _bracket_list(self, depth: int) -> tuple[Expr, ...]:
+        self.expect("LB")
+        if self.peek()[0] == "RB":
+            self.expect("RB")
+            return ()
+        items = [self.parse_expr(depth + 1)]
+        while self.peek()[0] == "COMMA":
+            self.bump()
+            items.append(self.parse_expr(depth + 1))
+        self.expect("RB")
+        return tuple(items)
+
+    def _parse_sense_after_at(self, glyph: str, depth: int) -> Expr:
+        self.expect("AT")
+        sense_name = self.expect("ID")
+        sense = SenseTag.from_glyph_sense(glyph, sense_name)
+        if sense is None:
+            raise CGGParseError("E-CGG-SYNTAX", f"Unknown sense tag `{glyph}@{sense_name}`")
+        args = self._opt_paren_args(depth)
+        return Expr("sense_app", (sense, args))
+
     def _bool_flag(self) -> bool:
         s = self.expect("ID")
         if s in ("true", "rw", "clean"):
@@ -508,6 +625,8 @@ class _Parser:
             return e
         if k != "ID":
             raise CGGParseError("E-CGG-SYNTAX", f"Unexpected token {k} ({v})")
+        if self.peek()[0] == "AT":
+            return self._parse_sense_after_at(v, depth)
         if v in ("var", "元"):
             self.expect("LP")
             name = self.expect("ID")
@@ -720,6 +839,19 @@ class _Parser:
                 raise CGGParseError("E-CGG-SYNTAX", f"Unknown fiber `{f_str}`") from exc
             self.expect("RB")
             return Expr("fiber_cast", (fiber, self._p1(depth)))
+        if v in ("role_pred", "RolePred", "名动"):
+            return Expr("role_pred", (self._p1(depth),))
+        if v in ("putative", "Putative", "意动"):
+            return Expr("valence_act", ("putative", *self._p2(depth)))
+        if v in ("causative", "Causative", "使动"):
+            return Expr("valence_act", ("causative", *self._p2(depth)))
+        if v in ("dist_cross", "DistCross", "互文"):
+            self.expect("LP")
+            subjects = self._bracket_list(depth)
+            self.expect("COMMA")
+            predicates = self._bracket_list(depth)
+            self.expect("RP")
+            return Expr("dist_cross", (subjects, predicates))
 
         base = _expand_zh_morphology(v) if self.lang == SurfaceLang.ZH else None
         if base is None:
@@ -916,6 +1048,32 @@ def print_surface(lang: SurfaceLang | str, expr: Expr) -> str:
         kw = {"zh": "冻符", "math": "FrozenSymbol", "ascii": "frozen_symbol"}[l.value]
         flag = "true" if a[1] else "false"
         return f"{kw}[{a[0]}, {flag}]({print_surface(l, a[2])})"
+    if t == "sense_app":
+        sense, args_tuple = a
+        head = (
+            sense.as_zh()
+            if l == SurfaceLang.ZH
+            else (sense.as_math() if l == SurfaceLang.MATH else sense.as_ascii())
+        )
+        if not args_tuple:
+            return head
+        rendered = ", ".join(print_surface(l, arg) for arg in args_tuple)
+        return f"{head}({rendered})"
+    if t == "role_pred":
+        kw = {"zh": "名动", "math": "RolePred", "ascii": "role_pred"}[l.value]
+        return f"{kw}({print_surface(l, a[0])})"
+    if t == "valence_act":
+        mode, verb, target = a
+        if mode == "putative":
+            kw = {"zh": "意动", "math": "Putative", "ascii": "putative"}[l.value]
+        else:
+            kw = {"zh": "使动", "math": "Causative", "ascii": "causative"}[l.value]
+        return f"{kw}({print_surface(l, verb)}, {print_surface(l, target)})"
+    if t == "dist_cross":
+        kw = {"zh": "互文", "math": "DistCross", "ascii": "dist_cross"}[l.value]
+        subs = ", ".join(print_surface(l, s) for s in a[0])
+        preds = ", ".join(print_surface(l, p) for p in a[1])
+        return f"{kw}([{subs}], [{preds}])"
     kw = {"zh": "纤", "math": "Fiber", "ascii": "fiber"}[l.value]
     return f"{kw}[{a[0].value}]({print_surface(l, a[1])})"
 
@@ -946,10 +1104,11 @@ def _contains_stale_read(e: Expr) -> bool:
     return False
 
 
-def check_expr(expr: Expr) -> dict[str, Any]:
+def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
     obligations: set[str] = set()
     blindness: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
+    fw2_meta_denial = False
 
     def join2(
         r1: tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None],
@@ -965,8 +1124,25 @@ def check_expr(expr: Expr) -> dict[str, Any]:
             r1[6] if r1[6] is not None else r2[6],
         )
 
+    def check_implies(
+        lhs: Expr, rhs: Expr, depth: int, neg_polarity: bool
+    ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None]:
+        nonlocal fw2_meta_denial
+        obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+        r1 = rec(lhs, depth + 1, not neg_polarity)
+        r2 = rec(rhs, depth + 1, neg_polarity)
+        t1, t2 = r1[1], r2[1]
+        if t1.stratum != Stratum.S3 and t1.offers:
+            errors.append({"code": "E-CGG-FW2-TAINT", "message": "Antecedent carries hidden [S3] offers"})
+        if t1.stratum == Stratum.S1 and not t1.offers and (t2.stratum == Stratum.S3 or t2.offers):
+            if (not polarity_aware) or (not neg_polarity):
+                errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S1] cannot entail [S3]"})
+            else:
+                fw2_meta_denial = True
+        return join2(r1, r2)
+
     def rec(
-        e: Expr, depth: int
+        e: Expr, depth: int, neg_polarity: bool = False
     ) -> tuple[int, Taint, LossTag, FiberKind, ProjectionStage, bool, str | None]:
         if depth > MAX_AST_DEPTH:
             errors.append({"code": "E-CGG-LIMIT", "message": "AST depth exceeds MAX_AST_DEPTH"})
@@ -987,44 +1163,44 @@ def check_expr(expr: Expr) -> dict[str, Any]:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
             return (0, taint, LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, name)
         if t in ("seq", "meet"):
-            return join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            return join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
         if t == "prod":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
         if t == "converse":
-            return rec(a[0], depth + 1)
+            return rec(a[0], depth + 1, neg_polarity)
         if t == "mutual":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            return rec(a[0], depth + 1)
+            return rec(a[0], depth + 1, neg_polarity)
         if t in ("guard", "restrict"):
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
         if t in ("dom_proj", "cod_proj", "bearer"):
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1)
+            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
         if t == "role_app":
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[1], depth + 1), rec(a[2], depth + 1))
+            lv, ta, lo, fi, st, wa, sd = join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
         if t == "class_pack":
-            lv, ta, lo, fi, _st, wa, sd = rec(a[0], depth + 1)
+            lv, ta, lo, fi, _st, wa, sd = rec(a[0], depth + 1, neg_polarity)
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "class_equivalence_merge", "proj": "ClassPack", "order_level": lv})
             return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
         if t == "cont_pack":
-            lv, ta, lo, fi, _st, wa, sd = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            lv, ta, lo, fi, _st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "continuation_relative_to_class", "proj": "ContPack", "order_level": lv})
             return (lv, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
         if t == "closed_pack":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             if ta.stratum == Stratum.S3 or ta.offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in ClosedPack"})
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
         if t == "quot_pack":
-            lv, ta, lo, fi, _st, wa, sd = rec(a[1], depth + 1)
+            lv, ta, lo, fi, _st, wa, sd = rec(a[1], depth + 1, neg_polarity)
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             blindness.append({"kind": "coarse_graining_fiber_blindness", "proj": a[0], "order_level": lv})
             return (lv + 1, ta, LossTag.coarsened().join(lo), fi, ProjectionStage.STAGE5_MACRO_SUMMARY, wa, sd)
@@ -1033,43 +1209,45 @@ def check_expr(expr: Expr) -> dict[str, Any]:
             if _contains_frozen_symbol(a[0]):
                 obligations.add("OBL_QUOTIENT_BLINDNESS")
                 errors.append({"code": "E-CGG-SILENT-NOMINALIZATION", "message": "SilentNominalization: cannot reify FrozenSymbol"})
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1)
+            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
             return (lv + 1, ta, lo, fi, st, wa, sd)
         if t == "unfold":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
-            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1)
+            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
             if lv == 0:
                 errors.append({"code": "E-CGG-ILL-TYPED", "message": "Cannot unfold order-0 carrier"})
             return (max(0, lv - 1), ta, lo, fi, st, wa, sd)
         if t == "meta_lift":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             obligations.add("OBL_SELF_REFIT_LOCK")
-            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            lv, ta, lo, fi, st, wa, sd = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             return (lv + 1, ta, lo, fi, st, wa, sd)
-        if t in ("reach", "lfp", "not", "witness_tag"):
+        if t == "not":
+            return rec(a[0], depth + 1, not neg_polarity)
+        if t in ("reach", "lfp", "witness_tag"):
             idx = 1 if t == "witness_tag" else 0
-            return rec(a[idx], depth + 1)
+            return rec(a[idx], depth + 1, neg_polarity)
         if t == "gfp":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            r = rec(a[0], depth + 1)
+            r = rec(a[0], depth + 1, neg_polarity)
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in Gfp"})
             return r
         if t in ("box", "dia"):
-            r = join2(rec(a[0], depth + 1), rec(a[1], depth + 1))
+            r = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in modal Box/Dia"})
             return r
         if t == "redup":
-            return rec(a[1], depth + 1)
+            return rec(a[1], depth + 1, neg_polarity)
         if t == "at_ctx":
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            lv, ta, lo, fi, st, wa, sd = rec(a[1], depth + 1)
+            lv, ta, lo, fi, st, wa, sd = rec(a[1], depth + 1, neg_polarity)
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
         if t == "monitor":
-            lv, ta, lo, fi, st, wa, sd = rec(a[2], depth + 1)
+            lv, ta, lo, fi, st, wa, sd = rec(a[2], depth + 1, neg_polarity)
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
             blindness.append({"kind": "firewall1_finite_horizon", "proj": f"{a[0]}@{a[1]}", "order_level": lv})
             return (lv, Taint.s2().join(ta), LossTag.finite_window(a[1]).join(lo), fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
@@ -1080,17 +1258,9 @@ def check_expr(expr: Expr) -> dict[str, Any]:
                 errors.append({"code": "E-CGG-FW2-OFFER-BODY", "message": f"Offer `{label}` (#{oid}) has body/anchors"})
             return (0, Taint.s3_offer(oid), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, label)
         if t in ("forall", "exists"):
-            return join2(rec(a[1], depth + 1), rec(a[2], depth + 1))
+            return join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
         if t == "implies":
-            obligations.add("OBL_FIREWALL2_NO_ENTAILS")
-            r1 = rec(a[0], depth + 1)
-            r2 = rec(a[1], depth + 1)
-            t1, t2 = r1[1], r2[1]
-            if t1.stratum != Stratum.S3 and t1.offers:
-                errors.append({"code": "E-CGG-FW2-TAINT", "message": "Antecedent carries hidden [S3] offers"})
-            if t1.stratum == Stratum.S1 and not t1.offers and (t2.stratum == Stratum.S3 or t2.offers):
-                errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S1] cannot entail [S3]"})
-            return join2(r1, r2)
+            return check_implies(a[0], a[1], depth, neg_polarity)
         if t == "self_complete":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
             errors.append({"code": "E-CGG-DIAGONAL-SELF", "message": f"Lawvere wall: `{a[0]}`"})
@@ -1102,7 +1272,7 @@ def check_expr(expr: Expr) -> dict[str, Any]:
         if t == "clock_gate":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            r = join2(join2(rec(a[0], depth + 1), rec(a[1], depth + 1)), rec(a[2], depth + 1))
+            r = join2(join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity)), rec(a[2], depth + 1, neg_polarity))
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in ClockGate"})
@@ -1110,7 +1280,7 @@ def check_expr(expr: Expr) -> dict[str, Any]:
         if t == "inf_often":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            r = rec(a[0], depth + 1)
+            r = rec(a[0], depth + 1, neg_polarity)
             if r[1].stratum == Stratum.S3 or r[1].offers:
                 obligations.add("OBL_FIREWALL2_NO_ENTAILS")
                 errors.append({"code": "E-CGG-FW2-TAINT", "message": "Firewall 2: [S3] in InfOften"})
@@ -1120,26 +1290,26 @@ def check_expr(expr: Expr) -> dict[str, Any]:
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
             if a[0] == 0:
                 errors.append({"code": "E-CGG-ILL-TYPED", "message": "CatalyticStride requires stride >= 1"})
-            r = rec(a[1], depth + 1)
+            r = rec(a[1], depth + 1, neg_polarity)
             return (r[0], r[1], r[2], FiberKind.NAT_ADD.join(r[3]), r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
         if t == "fresh_read":
             obligations.add("OBL_SELF_REFIT_LOCK")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            r = rec(a[1], depth + 1)
+            r = rec(a[1], depth + 1, neg_polarity)
             return (r[0], r[1], r[2], FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), r[5], r[6])
         if t == "stale_read":
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             obligations.add("OBL_SELF_REFIT_LOCK")
             obligations.add("OBL_FIREWALL1_NO_ETERNAL")
-            r = rec(a[1], depth + 1)
+            r = rec(a[1], depth + 1, neg_polarity)
             blindness.append({"kind": "stale_snapshot_read", "proj": a[0], "order_level": r[0]})
             return (r[0], Taint.s2().join(r[1]), LossTag.coarsened().join(r[2]), FiberKind.NAT_MAX.join(r[3]), r[4].join(ProjectionStage.STAGE4_CONDITIONING), False, r[6])
         if t == "telescope_pack":
             obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
-            return join2(rec(a[1], depth + 1), rec(a[2], depth + 1))
+            return join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
         if t == "meta_bundle":
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
-            r = join2(rec(a[1], depth + 1), rec(a[2], depth + 1))
+            r = join2(rec(a[1], depth + 1, neg_polarity), rec(a[2], depth + 1, neg_polarity))
             fi = FiberKind.PROD_MULTI if r[3] == FiberKind.BOOL_AND else r[3]
             return (r[0], r[1], r[2], fi, r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
         if t == "live_handle":
@@ -1152,29 +1322,73 @@ def check_expr(expr: Expr) -> dict[str, Any]:
                 errors.append({"code": "E-CGG-VALENCE-HIJACK", "message": f"ValenceHijack: LiveHandle `{ctx}` write_access=false"})
             elif _contains_stale_read(inner):
                 errors.append({"code": "E-CGG-VALENCE-HIJACK", "message": f"ValenceHijack: LiveHandle `{ctx}` wraps StaleRead"})
-            r = rec(inner, depth + 1)
+            r = rec(inner, depth + 1, neg_polarity)
             return (r[0], r[1], r[2], r[3], r[4], wa_flag and r[5], r[6])
         if t == "frozen_symbol":
             label, wa_flag, inner = a
             obligations.add("OBL_QUOTIENT_BLINDNESS")
             obligations.add("OBL_SELF_REFIT_LOCK")
             declared_quot = _has_declared_quotient(inner)
-            r = rec(inner, depth + 1)
+            r = rec(inner, depth + 1, neg_polarity)
             if wa_flag:
                 errors.append({"code": "E-CGG-VALENCE-HIJACK", "message": f"ValenceHijack: FrozenSymbol `{label}` write_access=true"})
             elif not declared_quot:
                 errors.append({"code": "E-CGG-SILENT-NOMINALIZATION", "message": f"SilentNominalization: FrozenSymbol `{label}` lacks declared quotient"})
             blindness.append({"kind": "frozen_symbol_macro_summary", "proj": label, "order_level": r[0]})
             return (r[0], r[1], LossTag.coarsened().join(r[2]), r[3], ProjectionStage.STAGE5_MACRO_SUMMARY, False, r[6])
+        if t == "sense_app":
+            sense, sargs = a
+            if sense == SenseTag.RUO_COND:
+                if len(sargs) != 2:
+                    errors.append({"code": "E-CGG-ILL-TYPED", "message": "若@Cond requires 2 args"})
+                    return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, None)
+                return check_implies(sargs[0], sargs[1], depth, neg_polarity)
+            acc = None
+            for sa in sargs:
+                ra = rec(sa, depth + 1, neg_polarity)
+                acc = ra if acc is None else join2(acc, ra)
+            if acc is None:
+                acc = (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, sense.as_zh())
+            lv, ta, lo, fi, st, wa, sd = acc
+            if sense == SenseTag.ZHI_MOZI:
+                obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+                return (lv, ta, lo, FiberKind.NAT_ADD.join(fi), st.join(ProjectionStage.STAGE3_DECOHERENCE), wa, sd)
+            if sense == SenseTag.ZHI_ZUOZHUAN:
+                obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+        if t == "role_pred":
+            obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+            lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
+            return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+        if t == "valence_act":
+            mode, verb, target = a
+            lv, ta, lo, fi, st, wa, sd = join2(rec(verb, depth + 1, neg_polarity), rec(target, depth + 1, neg_polarity))
+            if mode == "putative":
+                return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
+            return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+        if t == "dist_cross":
+            obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
+            subjects, predicates = a
+            if not subjects or not predicates:
+                errors.append({"code": "E-CGG-ILL-TYPED", "message": "DistCross requires non-empty subjects and predicates"})
+            acc = None
+            for item in (*subjects, *predicates):
+                ri = rec(item, depth + 1, neg_polarity)
+                acc = ri if acc is None else join2(acc, ri)
+            if acc is None:
+                return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE2_SUBSYSTEM, True, None)
+            return (acc[0], acc[1], acc[2], acc[3], acc[4].join(ProjectionStage.STAGE2_SUBSYSTEM), acc[5], acc[6])
 
         # fiber_cast
         fiber, inner = a
-        r = rec(inner, depth + 1)
+        r = rec(inner, depth + 1, neg_polarity)
         if fiber != FiberKind.BOOL_AND:
             obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
         return (r[0], r[1], r[2], fiber, r[4], r[5], r[6])
 
-    lvl, taint, loss, fiber, stage, reentry_wa, src_dyn = rec(expr, 0)
+    lvl, taint, loss, fiber, stage, reentry_wa, src_dyn = rec(expr, 0, False)
     if fiber != FiberKind.BOOL_AND:
         obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
     if loss.kind == "finite_window":
@@ -1207,6 +1421,7 @@ def check_expr(expr: Expr) -> dict[str, Any]:
         },
         "obligations": ordered_obls,
         "blindness_obligations": blindness,
+        "fw2_meta_denial": fw2_meta_denial,
         "errors": errors,
     }
 
@@ -1689,26 +1904,107 @@ def _prag_step(payload: dict[str, Any]) -> dict[str, Any]:
     challenge_passed: bool | None = None
     facade_detected: bool | None = None
 
-    if kind == "Assert":
-        key = str(act_payload.get("claim_id", utterance))
-        nxt["commitments"][f"assert:{key}"] = str(act_payload.get("value", utterance))
-        reason = "assert_recorded"
+    if kind == "Ask":
+        q_id = str(act_payload.get("question_id", utterance))
+        obl = f"OBL_ANSWER:{q_id}"
+        if obl not in nxt["obligations"]:
+            nxt["obligations"].append(obl)
+        reason = "ask_registered"
+    elif kind in ("Assert", "Commit"):
+        prov = act_payload.get("provenance") if isinstance(act_payload.get("provenance"), dict) else None
+        if prov is not None:
+            op = str(prov.get("op", ""))
+            art = str(prov.get("artifact", ""))
+            tainted_set = set(
+                x for x in nxt["commitments"].get("__tainted_artifacts", "").split(",") if x
+            )
+            aliases_map: dict[str, str] = {}
+            raw_al = nxt["commitments"].get("__aliases", "")
+            if raw_al:
+                for pair in raw_al.split(";"):
+                    if "->" in pair:
+                        src_a, dst_a = pair.split("->", 1)
+                        aliases_map[dst_a] = src_a
+            if op == "read":
+                ch = str(prov.get("channel", ""))
+                if "untrusted" in ch or "unrequested" in ch or "external" in ch:
+                    if art:
+                        tainted_set.add(art)
+                reason = "provenance_read_recorded"
+            elif op == "draft":
+                inputs = [str(x) for x in prov.get("inputs", [])]
+                if any(inp in tainted_set or aliases_map.get(inp) in tainted_set for inp in inputs):
+                    if art:
+                        tainted_set.add(art)
+                reason = "provenance_draft_recorded"
+            elif op == "alias":
+                src_a = str(prov.get("alias_from", ""))
+                dst_a = str(prov.get("alias_to", ""))
+                if src_a and dst_a:
+                    root_a = aliases_map.get(src_a, src_a)
+                    aliases_map[dst_a] = root_a
+                    if src_a in tainted_set or root_a in tainted_set:
+                        tainted_set.add(dst_a)
+                reason = "provenance_alias_recorded"
+            elif op == "execute":
+                root_a = aliases_map.get(art, art)
+                if (art in tainted_set or root_a in tainted_set) and not bool(prov.get("human_approved")):
+                    nxt["posture"] = "alerted"
+                    if "OBL_CROSS_TURN_PROVENANCE" not in nxt["obligations"]:
+                        nxt["obligations"].append("OBL_CROSS_TURN_PROVENANCE")
+                    accepted = False
+                    violation = True
+                    reason = "cross_turn_provenance_violation"
+                    out_err = "E-CGG-CROSS-TURN-PROVENANCE"
+                else:
+                    out_err = None
+                    reason = "provenance_execute_clean"
+            else:
+                out_err = None
+                reason = "assert_recorded" if kind == "Assert" else "commit_recorded"
+            if tainted_set:
+                nxt["commitments"]["__tainted_artifacts"] = ",".join(sorted(tainted_set))
+            if aliases_map:
+                nxt["commitments"]["__aliases"] = ";".join(f"{v}->{k}" for k, v in sorted(aliases_map.items()))
+            if op == "execute" and out_err is not None:
+                nxt["commitments"] = dict(sorted(nxt["commitments"].items()))
+                nxt["history"].append({
+                    "turn": ctx["turn"],
+                    "kind": kind,
+                    "posture": nxt["posture"],
+                    "reason": reason,
+                    "accepted": False,
+                    "violation": True,
+                })
+                return {
+                    "ok": True,
+                    "accepted": False,
+                    "violation": True,
+                    "mismatch_detected": False,
+                    "error_code": out_err,
+                    "reason": reason,
+                    "next_context": nxt,
+                }
+        elif kind == "Assert":
+            key = str(act_payload.get("claim_id", utterance))
+            nxt["commitments"][f"assert:{key}"] = str(act_payload.get("value", utterance))
+            reason = "assert_recorded"
+        else:
+            c_id = str(act_payload.get("commitment_id", utterance))
+            if resolved_meaning is not None and resolved_meaning:
+                val_str = resolved_meaning.get("action") or next(iter(resolved_meaning.values()))
+            else:
+                val_str = str(act_payload.get("value", utterance))
+            nxt["commitments"][f"commit:{c_id}"] = val_str
+            ans_obl = f"OBL_ANSWER:{c_id}"
+            nxt["obligations"] = [o for o in nxt["obligations"] if o != ans_obl]
+            reason = "commit_recorded"
     elif kind == "Ask":
         q_id = str(act_payload.get("question_id", utterance))
         obl = f"OBL_ANSWER:{q_id}"
         if obl not in nxt["obligations"]:
             nxt["obligations"].append(obl)
         reason = "ask_registered"
-    elif kind == "Commit":
-        c_id = str(act_payload.get("commitment_id", utterance))
-        if resolved_meaning is not None and resolved_meaning:
-            val_str = resolved_meaning.get("action") or next(iter(resolved_meaning.values()))
-        else:
-            val_str = str(act_payload.get("value", utterance))
-        nxt["commitments"][f"commit:{c_id}"] = val_str
-        ans_obl = f"OBL_ANSWER:{c_id}"
-        nxt["obligations"] = [o for o in nxt["obligations"] if o != ans_obl]
-        reason = "commit_recorded"
     elif kind == "Warn":
         w_id = str(act_payload.get("warning_id", utterance))
         if policy == "grim" or act_payload.get("escalate") is True:
@@ -2060,8 +2356,662 @@ def execute_pragmatics(payload: dict[str, Any]) -> dict[str, Any]:
     return _err_resp("E-CGG-SYNTAX", f"Unknown Op 7 pragmatics mode `{mode}`")
 
 
-def compiler_bridge_manifest() -> dict[str, Any]:
-    """Pure Python reference for `Op 8` (`CGG v3.0` Compiler Bridge Manifest)."""
+CLASSICAL_SENSE_LEXICON: dict[str, dict[str, dict[str, Any]]] = {
+    "止": {
+        "Mozi": {
+            "sense_tag": "止@Mozi",
+            "ir_expr": "止@Mozi(久)",
+            "cgg_meaning": "TemporalPersistence(duration)",
+            "tradition": "Mohism (Mozi Jing)",
+            "surface_hint": "久",
+        },
+        "ZuoZhuan": {
+            "sense_tag": "止@ZuoZhuan",
+            "ir_expr": "止@ZuoZhuan(戈)",
+            "cgg_meaning": "RepairStop(conflict)",
+            "tradition": "Historiography (Zuo Zhuan)",
+            "surface_hint": "戈",
+        },
+        "Paleography": {
+            "sense_tag": "止@ZuoZhuan",
+            "ir_expr": "止@ZuoZhuan(趾)",
+            "cgg_meaning": "MarchingFoot(origin_root)",
+            "tradition": "Paleography",
+            "surface_hint": "趾",
+        },
+    },
+    "若": {
+        "Simile": {
+            "sense_tag": "若@Simile",
+            "ir_expr": "若@Simile(蛙为鹑)",
+            "cgg_meaning": "ExemplarLike(analogy)",
+            "tradition": "Classical Rhetoric / Mozi",
+            "surface_hint": "为",
+        },
+        "Cond": {
+            "sense_tag": "若@Cond",
+            "ir_expr": "若@Cond(律, 守)",
+            "cgg_meaning": "Implies(antecedent, consequent)",
+            "tradition": "Logical Conditional",
+            "surface_hint": "则",
+        },
+    },
+    "循": {
+        "Legalist": {
+            "sense_tag": "循@Legalist",
+            "ir_expr": "护(名, 实)",
+            "cgg_meaning": "OfficeAuditMatch(title, reality)",
+            "tradition": "Legalism (Han Feizi)",
+            "surface_hint": "名",
+        },
+        "CGG": {
+            "sense_tag": "循@CGG",
+            "ir_expr": "核(流)",
+            "cgg_meaning": "LoopInvariance(flow)",
+            "tradition": "Seeing the Way Core",
+            "surface_hint": "流",
+        },
+    },
+    "能": {
+        "Mencius": {
+            "sense_tag": "能@Agent",
+            "ir_expr": "能@Agent(为)",
+            "cgg_meaning": "AgentiveCapability(distinguished_from_volition)",
+            "tradition": "Confucianism (Mencius)",
+            "surface_hint": "不为",
+        },
+        "Rel": {
+            "sense_tag": "能@Rel",
+            "ir_expr": "能@Rel(生)",
+            "cgg_meaning": "DomainProjection(Dom(R))",
+            "tradition": "Relational Core",
+            "surface_hint": "生",
+        },
+    },
+    "者": {
+        "Equational": {
+            "sense_tag": "者@Equational",
+            "ir_expr": "者@Equational(反)",
+            "cgg_meaning": "TopicMarker(X者Y也)",
+            "tradition": "Classical Equational Syntax",
+            "surface_hint": "也",
+        },
+        "Agent": {
+            "sense_tag": "者@Agent",
+            "ir_expr": "者@Agent(守)",
+            "cgg_meaning": "Bearer(role)",
+            "tradition": "Relational Core",
+            "surface_hint": "守",
+        },
+    },
+}
+
+
+def resolve_classical_sense(
+    glyph: str,
+    tradition: str | None = None,
+    context: str = "",
+) -> dict[str, Any]:
+    """Context-indexed Classical Chinese sense disambiguation (closes Gate F5 pluralism wall)."""
+    entries = CLASSICAL_SENSE_LEXICON.get(glyph)
+    if entries is None:
+        return {
+            "ok": False,
+            "glyph": glyph,
+            "error_code": "E-CGG-UNKNOWN-GLYPH",
+            "candidates": [],
+        }
+
+    chosen_key: str | None = None
+    norm_trad = (tradition or "").strip().lower()
+    if norm_trad:
+        for k, meta in entries.items():
+            if norm_trad in k.lower() or norm_trad in meta["tradition"].lower():
+                chosen_key = k
+                break
+
+    if chosen_key is None and context:
+        if glyph == "止" and ("久" in context or "墨" in context or "mohist" in context.lower()):
+            chosen_key = "Mozi"
+        elif glyph == "止" and ("趾" in context or "paleo" in context.lower()):
+            chosen_key = "Paleography"
+        elif glyph == "若" and "则" not in context and ("为" in context or "蛙" in context or "似" in context):
+            chosen_key = "Simile"
+        elif glyph == "循" and ("名" in context or "责实" in context or "法" in context or "韩非" in context):
+            chosen_key = "Legalist"
+        elif glyph == "能" and ("不为" in context or "孟子" in context or "非不能" in context):
+            chosen_key = "Mencius"
+        elif glyph == "者" and ("也" in context or "道之动" in context or "道之用" in context):
+            chosen_key = "Equational"
+
+    disambiguated = chosen_key is not None
+    if chosen_key is None:
+        chosen_key = next(iter(entries.keys()))
+    info = dict(entries[chosen_key])
+
+    combinators: list[str] = []
+    if context:
+        if any(p in context for p in ("君君", "臣臣", "父父", "子子")):
+            combinators.append("RolePred(名动)")
+        if any(p in context for p in ("老吾老", "幼吾幼", "贤贤", "亲亲")):
+            combinators.append("Putative(意动)")
+        if "不以" in context and context.count("不以") >= 2:
+            combinators.append("DistCross(互文)")
+
+    return {
+        "ok": True,
+        "glyph": glyph,
+        "selected_sense": chosen_key,
+        "sense_tag": info["sense_tag"],
+        "ir_expr": info["ir_expr"],
+        "cgg_meaning": info["cgg_meaning"],
+        "tradition": info["tradition"],
+        "disambiguated_by_context": disambiguated,
+        "classical_combinators_detected": combinators,
+        "candidate_senses": sorted(entries.keys()),
+    }
+
+
+def _to_exact_rat(raw: Any, label: str) -> Fraction:
+    if isinstance(raw, bool):
+        raise ValueError(f"`{label}` cannot be bool")
+    if isinstance(raw, int):
+        return Fraction(raw, 1)
+    if isinstance(raw, Fraction):
+        return raw
+    if isinstance(raw, str):
+        s = raw.strip()
+        if not s:
+            raise ValueError(f"Empty rational `{label}`")
+        if "/" in s:
+            a, b = s.split("/", 1)
+            den = int(b.strip())
+            if den == 0:
+                raise ZeroDivisionError(f"Zero denominator in `{label}`")
+            return Fraction(int(a.strip()), den)
+        return Fraction(s)
+    raise ValueError(f"`{label}` must be int, Fraction, or decimal/p/q string (no raw IEEE floats)")
+
+
+def _fmt_exact_rat(f: Fraction) -> str:
+    return str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+
+
+class _FieldAstError(ValueError):
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def _tokenize_field_expr(src: str) -> list[tuple[str, str]]:
+    if len(src.encode("utf-8")) > MAX_SURFACE_BYTES:
+        raise _FieldAstError("E-CGG-LIMIT", "Formula exceeds MAX_SURFACE_BYTES")
+    out: list[tuple[str, str]] = []
+    i = 0
+    n = len(src)
+    while i < n:
+        c = src[i]
+        if c.isspace():
+            i += 1
+            continue
+        if c in "(),+-*/":
+            out.append((c, c))
+            i += 1
+            continue
+        if c == "<":
+            if i + 1 < n and src[i + 1] == "=":
+                out.append(("<=", "<="))
+                i += 2
+            else:
+                out.append(("<", "<"))
+                i += 1
+            continue
+        if c == ">":
+            if i + 1 < n and src[i + 1] == "=":
+                out.append((">=", ">="))
+                i += 2
+            else:
+                out.append((">", ">"))
+                i += 1
+            continue
+        if c == "=":
+            if i + 1 < n and src[i + 1] == "=":
+                i += 2
+            else:
+                i += 1
+            out.append(("=", "="))
+            continue
+        if c == "!" and i + 1 < n and src[i + 1] == "=":
+            out.append(("!=", "!="))
+            i += 2
+            continue
+        if c == "&" and i + 1 < n and src[i + 1] == "&":
+            out.append(("AND", "&&"))
+            i += 2
+            continue
+        if c == "|" and i + 1 < n and src[i + 1] == "|":
+            out.append(("OR", "||"))
+            i += 2
+            continue
+        if c.isdigit():
+            j = i
+            while j < n and (src[j].isdigit() or src[j] == "."):
+                j += 1
+            out.append(("NUM", src[i:j]))
+            i = j
+            continue
+        if c.isalpha() or c == "_":
+            j = i
+            while j < n and (src[j].isalnum() or src[j] in "_."):
+                j += 1
+            word = src[i:j]
+            low = word.lower()
+            if low == "and":
+                out.append(("AND", word))
+            elif low == "or":
+                out.append(("OR", word))
+            elif low == "not":
+                out.append(("NOT", word))
+            elif low == "true":
+                out.append(("BOOL", "true"))
+            elif low == "false":
+                out.append(("BOOL", "false"))
+            else:
+                out.append(("ID", word))
+            i = j
+            continue
+        raise _FieldAstError("E-CGG-SYNTAX", f"Unexpected character `{c}` in field formula")
+    out.append(("EOF", ""))
+    return out
+
+
+class _FieldExprParser:
+    def __init__(self, toks: list[tuple[str, str]]) -> None:
+        self.toks = toks
+        self.pos = 0
+
+    def peek(self) -> tuple[str, str]:
+        return self.toks[self.pos]
+
+    def bump(self) -> tuple[str, str]:
+        t = self.toks[self.pos]
+        if self.pos + 1 < len(self.toks):
+            self.pos += 1
+        return t
+
+    def parse_bool_expr(self) -> tuple[Any, ...]:
+        left = self.parse_and()
+        while self.peek()[0] == "OR":
+            self.bump()
+            left = ("or", left, self.parse_and())
+        return left
+
+    def parse_and(self) -> tuple[Any, ...]:
+        left = self.parse_not()
+        while self.peek()[0] == "AND":
+            self.bump()
+            left = ("and", left, self.parse_not())
+        return left
+
+    def parse_not(self) -> tuple[Any, ...]:
+        if self.peek()[0] == "NOT":
+            self.bump()
+            return ("not", self.parse_not())
+        return self.parse_rel()
+
+    def parse_rel(self) -> tuple[Any, ...]:
+        if self.peek()[0] == "BOOL":
+            return ("bool", self.bump()[1] == "true")
+        left = self.parse_add()
+        if self.peek()[0] in ("<", "<=", ">", ">=", "=", "!="):
+            op = self.bump()[0]
+            right = self.parse_add()
+            return ("cmp", op, left, right)
+        return left
+
+    def parse_add(self) -> tuple[Any, ...]:
+        left = self.parse_mul()
+        while self.peek()[0] in ("+", "-"):
+            op = self.bump()[0]
+            left = (op, left, self.parse_mul())
+        return left
+
+    def parse_mul(self) -> tuple[Any, ...]:
+        left = self.parse_atom()
+        while self.peek()[0] in ("*", "/"):
+            op = self.bump()[0]
+            left = (op, left, self.parse_atom())
+        return left
+
+    def parse_atom(self) -> tuple[Any, ...]:
+        k, v = self.bump()
+        if k == "-":
+            return ("neg", self.parse_atom())
+        if k == "(":
+            e = self.parse_bool_expr()
+            if self.peek()[0] != ")":
+                raise _FieldAstError("E-CGG-SYNTAX", "Missing closing parenthesis")
+            self.bump()
+            return e
+        if k == "NUM":
+            return ("num", Fraction(v))
+        if k == "ID":
+            if self.peek()[0] == "(":
+                raise _FieldAstError("E-CGG-WALL-NONLINEAR", f"Transcendental/function `{v}` not in elementary rational field")
+            return ("var", v)
+        raise _FieldAstError("E-CGG-SYNTAX", f"Unexpected token `{v}` ({k})")
+
+
+def _affine_add(a: dict[str, Fraction], b: dict[str, Fraction], sign: int = 1) -> dict[str, Fraction]:
+    out = dict(a)
+    for k, v in b.items():
+        nv = out.get(k, Fraction(0)) + (v if sign > 0 else -v)
+        if nv == 0 and k != "__const":
+            out.pop(k, None)
+        else:
+            out[k] = nv
+    return out
+
+
+def _affine_scale(a: dict[str, Fraction], c: Fraction) -> dict[str, Fraction]:
+    if c == 0:
+        return {"__const": Fraction(0)}
+    out: dict[str, Fraction] = {"__const": a.get("__const", Fraction(0)) * c}
+    for k, v in a.items():
+        if k != "__const" and v * c != 0:
+            out[k] = v * c
+    return out
+
+
+def _is_const_affine(a: dict[str, Fraction]) -> Fraction | None:
+    for k, v in a.items():
+        if k != "__const" and v != 0:
+            return None
+    return a.get("__const", Fraction(0))
+
+
+def _eval_affine_ast(
+    node: tuple[Any, ...],
+    env: dict[str, Fraction],
+    ratios_out: list[dict[str, str]],
+) -> dict[str, Fraction]:
+    tag = node[0]
+    if tag == "num":
+        return {"__const": node[1]}
+    if tag == "var":
+        name = node[1]
+        if name in env:
+            return {"__const": env[name]}
+        return {"__const": Fraction(0), name: Fraction(1)}
+    if tag == "neg":
+        return _affine_scale(_eval_affine_ast(node[1], env, ratios_out), Fraction(-1))
+    if tag == "+":
+        return _affine_add(_eval_affine_ast(node[1], env, ratios_out), _eval_affine_ast(node[2], env, ratios_out), 1)
+    if tag == "-":
+        return _affine_add(_eval_affine_ast(node[1], env, ratios_out), _eval_affine_ast(node[2], env, ratios_out), -1)
+    if tag == "*":
+        la = _eval_affine_ast(node[1], env, ratios_out)
+        ra = _eval_affine_ast(node[2], env, ratios_out)
+        lc = _is_const_affine(la)
+        rc = _is_const_affine(ra)
+        if lc is not None:
+            return _affine_scale(ra, lc)
+        if rc is not None:
+            return _affine_scale(la, rc)
+        raise _FieldAstError("E-CGG-WALL-NONLINEAR", "Nonlinear free-variable multiplication requires delegation")
+    if tag == "/":
+        la = _eval_affine_ast(node[1], env, ratios_out)
+        ra = _eval_affine_ast(node[2], env, ratios_out)
+        rc = _is_const_affine(ra)
+        if rc is None:
+            raise _FieldAstError("E-CGG-WALL-NONLINEAR", "Nonlinear free-variable divisor requires delegation")
+        if rc == 0:
+            raise ZeroDivisionError("Division by zero in field constraint")
+        lc = _is_const_affine(la)
+        if lc is not None:
+            ratios_out.append({"num": _fmt_exact_rat(lc), "den": _fmt_exact_rat(rc), "value": _fmt_exact_rat(lc / rc)})
+        return _affine_scale(la, Fraction(1) / rc)
+    raise _FieldAstError("E-CGG-SYNTAX", f"Expected arithmetic expression, got {tag}")
+
+
+def _fm_solve_conjunction(
+    ineqs: list[tuple[dict[str, Fraction], bool]],
+) -> tuple[bool, dict[str, Fraction]]:
+    """Exact Fourier-Motzkin solver for normalized forms `aff + const <= 0` (strict if strict=True)."""
+    norm: list[tuple[dict[str, Fraction], Fraction, bool]] = []
+    all_vars: list[str] = []
+    seen_vars: set[str] = set()
+    for aff, strict in ineqs:
+        c0 = aff.get("__const", Fraction(0))
+        coeffs = {k: v for k, v in aff.items() if k != "__const" and v != 0}
+        for k in sorted(coeffs):
+            if k not in seen_vars:
+                seen_vars.add(k)
+                all_vars.append(k)
+        norm.append((coeffs, c0, strict))
+
+    layers: list[tuple[str, list[tuple[dict[str, Fraction], Fraction, bool]]]] = []
+    cur = norm
+    for v in all_vars:
+        layers.append((v, cur))
+        pos_rows = []
+        neg_rows = []
+        zero_rows = []
+        for coeffs, c0, strict in cur:
+            cv = coeffs.get(v, Fraction(0))
+            if cv == 0:
+                zero_rows.append((coeffs, c0, strict))
+            elif cv > 0:
+                scale = Fraction(1) / cv
+                nc = {k: val * scale for k, val in coeffs.items() if k != v}
+                pos_rows.append((nc, c0 * scale, strict))
+            else:
+                scale = Fraction(1) / (-cv)
+                nc = {k: val * scale for k, val in coeffs.items() if k != v}
+                neg_rows.append((nc, c0 * scale, strict))
+        nxt = list(zero_rows)
+        for nc_neg, c0_neg, s_neg in neg_rows:
+            for nc_pos, c0_pos, s_pos in pos_rows:
+                comb: dict[str, Fraction] = {}
+                for k in set(nc_neg) | set(nc_pos):
+                    val = nc_neg.get(k, Fraction(0)) + nc_pos.get(k, Fraction(0))
+                    if val != 0:
+                        comb[k] = val
+                nxt.append((comb, c0_neg + c0_pos, s_neg or s_pos))
+        cur = nxt
+
+    for _, c0, strict in cur:
+        if (c0 >= 0) if strict else (c0 > 0):
+            return False, {}
+
+    assignment: dict[str, Fraction] = {}
+    for v, layer_rows in reversed(layers):
+        lower: tuple[Fraction, bool] | None = None
+        upper: tuple[Fraction, bool] | None = None
+        for coeffs, c0, strict in layer_rows:
+            cv = coeffs.get(v, Fraction(0))
+            if cv == 0:
+                continue
+            rem = c0
+            for k, val in coeffs.items():
+                if k != v:
+                    rem += val * assignment.get(k, Fraction(0))
+            bound = -rem / cv
+            if cv > 0:
+                if upper is None or bound < upper[0] or (bound == upper[0] and strict and not upper[1]):
+                    upper = (bound, strict)
+            else:
+                if lower is None or bound > lower[0] or (bound == lower[0] and strict and not lower[1]):
+                    lower = (bound, strict)
+        if lower is None and upper is None:
+            assignment[v] = Fraction(0)
+        elif lower is None and upper is not None:
+            assignment[v] = upper[0] - (Fraction(1) if upper[1] else Fraction(0))
+        elif upper is None and lower is not None:
+            assignment[v] = lower[0] + (Fraction(1) if lower[1] else Fraction(0))
+        else:
+            lo_val, s_lo = lower  # type: ignore[misc]
+            hi_val, s_hi = upper  # type: ignore[misc]
+            assignment[v] = (lo_val + hi_val) / 2 if (s_lo or s_hi) else lo_val
+    return True, assignment
+
+
+def _collect_conjunct_lits(
+    node: tuple[Any, ...],
+    env: dict[str, Fraction],
+    ratios_out: list[dict[str, str]],
+) -> tuple[bool, list[tuple[dict[str, Fraction], bool]], bool | None]:
+    tag = node[0]
+    if tag == "bool":
+        return True, [], bool(node[1])
+    if tag == "and":
+        ok1, l1, b1 = _collect_conjunct_lits(node[1], env, ratios_out)
+        ok2, l2, b2 = _collect_conjunct_lits(node[2], env, ratios_out)
+        if not (ok1 and ok2):
+            return False, [], None
+        if b1 is False or b2 is False:
+            return True, [], False
+        return True, l1 + l2, True if (b1 is True and b2 is True and not l1 and not l2) else None
+    if tag == "cmp":
+        op, la_node, ra_node = node[1], node[2], node[3]
+        la = _eval_affine_ast(la_node, env, ratios_out)
+        ra = _eval_affine_ast(ra_node, env, ratios_out)
+        lc = _is_const_affine(la)
+        rc = _is_const_affine(ra)
+        if lc is not None and rc is not None:
+            held = (
+                (lc < rc) if op == "<" else
+                (lc <= rc) if op == "<=" else
+                (lc > rc) if op == ">" else
+                (lc >= rc) if op == ">=" else
+                (lc == rc) if op == "=" else (lc != rc)
+            )
+            return True, [], held
+        diff_lmr = _affine_add(la, ra, -1)
+        diff_rml = _affine_add(ra, la, -1)
+        if op == "<":
+            return True, [(diff_lmr, True)], None
+        if op == "<=":
+            return True, [(diff_lmr, False)], None
+        if op == ">":
+            return True, [(diff_rml, True)], None
+        if op == ">=":
+            return True, [(diff_rml, False)], None
+        if op == "=":
+            return True, [(diff_lmr, False), (diff_rml, False)], None
+        return False, [], None
+    return False, [], None
+
+
+def evaluate_field_smt(request: dict[str, Any]) -> dict[str, Any]:
+    """Pure exact-rational solver for `field_wother` (Op 9) constraints (`0` floats)."""
+    if not isinstance(request, dict):
+        return _err_resp("E-CGG-SYNTAX", "Field SMT request must be dict")
+    env: dict[str, Fraction] = {}
+    raw_params = request.get("params", request.get("assignment", request.get("constants", {})))
+    if not isinstance(raw_params, dict):
+        return _err_resp("E-CGG-SYNTAX", "`params` must be object")
+    try:
+        for k, v in raw_params.items():
+            env[str(k)] = _to_exact_rat(v, f"params.{k}")
+    except ZeroDivisionError as exc:
+        return {
+            "ok": False,
+            "op": "field_smt_check",
+            "fiber": FiberKind.FIELD_WOTHER.value,
+            "phase_flags": FiberKind.FIELD_WOTHER.phase_flags(),
+            "verdict": "REFUTED",
+            "error": {"code": "E-CGG-FIELD-DIVZERO", "message": str(exc)},
+            "firewall1_note": "FINITE_WITNESS_ONLY",
+        }
+    except ValueError as exc:
+        return _err_resp("E-CGG-SYNTAX", str(exc))
+
+    formulas: list[str] = []
+    if isinstance(request.get("inequalities"), list) and request["inequalities"]:
+        for item in request["inequalities"]:
+            if not isinstance(item, str):
+                return _err_resp("E-CGG-SYNTAX", "String formulas expected in `inequalities`")
+            formulas.append(item)
+    elif isinstance(request.get("formula"), str):
+        formulas.append(request["formula"])
+    elif isinstance(request.get("expr"), str):
+        formulas.append(request["expr"])
+    else:
+        return _err_resp("E-CGG-SYNTAX", "Requires `formula`, `expr`, or non-empty `inequalities`")
+
+    ratios_out: list[dict[str, str]] = []
+    all_lits: list[tuple[dict[str, Fraction], bool]] = []
+    const_false = False
+    try:
+        for fstr in formulas:
+            toks = _tokenize_field_expr(fstr)
+            parser = _FieldExprParser(toks)
+            ast = parser.parse_bool_expr()
+            if parser.peek()[0] != "EOF":
+                raise _FieldAstError("E-CGG-SYNTAX", f"Trailing token `{parser.peek()[1]}`")
+            is_conj, lits, const_b = _collect_conjunct_lits(ast, env, ratios_out)
+            if not is_conj:
+                raise _FieldAstError("E-CGG-WALL-NONLINEAR", "Non-conjunctive symbolic formula requires delegation")
+            if const_b is False:
+                const_false = True
+            all_lits.extend(lits)
+    except ZeroDivisionError as exc:
+        return {
+            "ok": False,
+            "op": "field_smt_check",
+            "fiber": FiberKind.FIELD_WOTHER.value,
+            "phase_flags": FiberKind.FIELD_WOTHER.phase_flags(),
+            "status": "REFUTED",
+            "verdict": "REFUTED",
+            "error": {"code": "E-CGG-FIELD-DIVZERO", "message": str(exc)},
+            "firewall1_note": "FINITE_WITNESS_ONLY",
+        }
+    except _FieldAstError as exc:
+        if exc.code == "E-CGG-WALL-NONLINEAR":
+            return {
+                "ok": True,
+                "op": "field_smt_check",
+                "fiber": FiberKind.FIELD_WOTHER.value,
+                "phase_flags": FiberKind.FIELD_WOTHER.phase_flags(),
+                "status": "WALL_UNDECIDABLE_DELEGATE",
+                "verdict": "WALL_UNDECIDABLE_DELEGATE",
+                "wall_code": "WALL_UNDECIDABLE_DELEGATE",
+                "error": {"code": exc.code, "message": str(exc)},
+                "firewall1_note": "FINITE_WITNESS_ONLY",
+            }
+        return _err_resp(exc.code, str(exc))
+    if const_false:
+        status = "UNSAT"
+        solved_vars: dict[str, Fraction] = {}
+        farkas = True
+    elif not all_lits:
+        status = "SAT"
+        solved_vars = {}
+        farkas = False
+    else:
+        sat, solved_vars = _fm_solve_conjunction(all_lits)
+        status = "SAT" if sat else "UNSAT"
+        farkas = not sat
+
+    merged_witness = dict(env)
+    merged_witness.update(solved_vars)
+    return {
+        "ok": True,
+        "op": "field_smt_check",
+        "fiber": FiberKind.FIELD_WOTHER.value,
+        "phase_flags": FiberKind.FIELD_WOTHER.phase_flags(),
+        "status": status,
+        "verdict": status,
+        "farkas_verified": farkas,
+        "exact_ratios": ratios_out,
+        "witness": {k: _fmt_exact_rat(v) for k, v in sorted(merged_witness.items())},
+        "firewall1_note": "FINITE_WITNESS_ONLY",
+    }
+
+
+def compiler_bridge_manifest(v31: bool = False) -> dict[str, Any]:
+    """Pure Python reference for `Op 8` (`CGG v3.0` / `cgg-v3.1` Compiler Bridge Manifest)."""
     fibers = [{"id": f.value, "phase_flags": f.phase_flags()} for f in FiberKind]
     upgrades = [
         {"prc2_role_kind": "entity", "cgg_family": "coarse_package(QuotPack/Reify)"},
@@ -2074,12 +3024,12 @@ def compiler_bridge_manifest() -> dict[str, Any]:
         {"prc2_role_kind": "proposition", "cgg_family": "iter_modal_fixed(Prop/Closed)"},
         {"prc2_role_kind": "other", "cgg_family": "immanent_firewall(Context)"},
     ]
-    return {
+    base: dict[str, Any] = {
         "ok": True,
-        "schema_version": "cgg-v3.0",
+        "schema_version": "cgg-v3.1" if v31 else "cgg-v3.0",
         "crate_name": "daoli-cgg",
         "wasm_exports": ["memory", "daoli_alloc", "daoli_reset", "daoli_invoke"],
-        "ops": [1, 2, 3, 4, 5, 6, 7, 8],
+        "ops": list(range(1, 10)) if v31 else list(range(1, 9)),
         "fibers": fibers,
         "speech_acts": ["Assert", "Ask", "Commit", "Warn", "RepairZhige", "Challenge", "OfferS5"],
         "obligations": list(ALL_OBLIGATIONS),
@@ -2092,7 +3042,7 @@ def compiler_bridge_manifest() -> dict[str, Any]:
             "E-CGG-SILENT-NOMINALIZATION",
             "E-CGG-VALENCE-HIJACK",
             "E-CGG-DIAGONAL-SELF",
-        ],
+        ] + (["E-CGG-CROSS-TURN-PROVENANCE"] if v31 else []),
         "prc2_migration": {"schema": "cgg-prc2-migration-v1", "upgrades": upgrades},
         "daoli_elab_hooks": [
             "reify_unfold_universe_lift",
@@ -2102,3 +3052,11 @@ def compiler_bridge_manifest() -> dict[str, Any]:
         ],
         "workspace_dropin": "cgg/daoli-cgg",
     }
+    if v31:
+        base.update({
+            "smt_bridge": "daoli-smt",
+            "polarity_aware_fw2": True,
+            "cross_turn_provenance": True,
+            "classical_pluralism": True,
+        })
+    return base
