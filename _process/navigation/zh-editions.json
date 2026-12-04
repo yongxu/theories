@@ -27,9 +27,9 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-05",
-   "english": "a7a5d8b6fd1c39c3fa951bc1b420b2bc918e63f67959e1eaa922d3f419f1f33a",
-   "chinese": "93a5b00c519f7a0c460a7723dceb9408f0bfd1eaf715004be8b475b5996efb7c",
-   "english_commit": "8e3bc6f40c"
+   "english": "b970b6b1111ebf812512b7b7bd454dd3e7fd8edc9285302dc888366e22c38573",
+   "chinese": "b685952fc76c6d6ff889a162c00483434581c84202b3ae418667ea6c04c6be2c",
+   "english_commit": "a68ad52abc"
   },
   "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
