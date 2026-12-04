@@ -5,11 +5,14 @@ Numeric function tables are dense and ordered by their argument indices.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
 import subprocess
 import tempfile
+import time
+from contextlib import contextmanager
 from functools import lru_cache
 from itertools import product
 from math import lcm
@@ -892,6 +895,96 @@ def build_fin_witness_lean(
     return source + "\n", signature
 
 
+@lru_cache(maxsize=1)
+def _system_ram_gib() -> int | None:
+    try:
+        if os.uname().sysname == "Darwin":
+            out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=5).strip()
+            return max(1, int(out) // (1024 ** 3))
+        if hasattr(os, "sysconf"):
+            pages = os.sysconf("SC_PHYS_PAGES")
+            page_size = os.sysconf("SC_PAGE_SIZE")
+            if pages > 0 and page_size > 0:
+                return max(1, (pages * page_size) // (1024 ** 3))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def _lean_slots() -> int:
+    given = os.environ.get("BECOMING_LEAN_SLOTS")
+    if given:
+        try:
+            return max(1, int(given))
+        except ValueError:
+            pass
+    cpus = os.cpu_count() or 2
+    ram_gib = _system_ram_gib()
+    if ram_gib is not None:
+        return max(1, min(cpus, max(2, ram_gib // 6)))
+    return max(1, min(2, cpus))
+
+
+def _lean_threads() -> int:
+    given = os.environ.get("BECOMING_LEAN_THREADS")
+    if given:
+        try:
+            return max(1, int(given))
+        except ValueError:
+            pass
+    return 1
+
+
+@contextmanager
+def lean_slot(timeout: float | None = 120.0):
+    """Acquire a machine-wide Lean compile slot so concurrent checks do not thrash swap."""
+    cache_root = Path(
+        os.environ.get("BECOMING_LEAN_CACHE") or (Path.home() / ".cache" / "becoming-lean")
+    )
+    slots_dir = cache_root / "slots"
+    try:
+        slots_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        slots_dir = Path(tempfile.gettempdir()) / "becoming-lean-slots"
+        try:
+            slots_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            yield None
+            return
+    cap = _lean_slots()
+    start_idx = os.getpid() % cap
+    deadline = None if timeout is None else (time.monotonic() + max(0.0, timeout))
+    while True:
+        for offset in range(cap):
+            idx = (start_idx + offset) % cap
+            lock_path = slots_dir / f"lean-{idx}.lock"
+            try:
+                fh = lock_path.open("a+")
+            except OSError:
+                yield None
+                return
+            try:
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                fh.close()
+                continue
+            except OSError:
+                fh.close()
+                yield None
+                return
+            try:
+                yield idx
+            finally:
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_UN)
+                finally:
+                    fh.close()
+            return
+        if deadline is not None and time.monotonic() >= deadline:
+            raise TimeoutError(f"Timed out waiting for a Lean compile slot ({cap} held)")
+        time.sleep(0.25)
+
+
 @lru_cache(maxsize=8)
 def _toolchain(root):
     project = root / "experiments/integrated-correction/general-framework/generative-basis/lean"
@@ -971,17 +1064,19 @@ def verify_lean_witness_source(
             else Path(__file__).resolve().parents[3]
         )
         binary, path = _toolchain(root)
+        threads = _lean_threads()
         with tempfile.TemporaryDirectory() as td:
             file = Path(td) / "Witness.lean"
             file.write_text(src, encoding="utf-8")
-            run = subprocess.run(
-                [binary, "-DwarningAsError=true", "--json", file.name],
-                cwd=td,
-                env={**os.environ, "LEAN_PATH": path},
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
+            with lean_slot(timeout=120.0):
+                run = subprocess.run(
+                    [binary, f"-j{threads}", "-DwarningAsError=true", "--json", file.name],
+                    cwd=td,
+                    env={**os.environ, "LEAN_PATH": path, "LEAN_NUM_THREADS": str(threads)},
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return fail(str(exc))
     # Read only diagnostics at the positions of our commands. An earlier

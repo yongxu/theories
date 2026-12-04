@@ -805,20 +805,21 @@ example := @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground
                 for p in sorted((runtime_dir / "tests").glob("test_*.py"))
                 if not p.name.startswith("test_e2e_")
             ]
-            unit_cmd = [sys.executable, "-B", "-O", "-m", "unittest", *baseline_mods, "-q"]
+            # Outer unittest discovery already executes every baseline module in this run.
+            self.assertGreaterEqual(len(baseline_mods), 20, msg=f"Unexpected baseline module count: {baseline_mods}")
         else:
             env["DAOLI_E2E_IN_UNITTEST_DISCOVER"] = "1"
             unit_cmd = [sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-p", "test_*.py", "-q"]
-        unit_proc = subprocess.run(
-            unit_cmd,
-            cwd=str(runtime_dir),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=1800,
-            check=False,
-        )
-        self.assertEqual(unit_proc.returncode, 0, msg=unit_proc.stdout + unit_proc.stderr)
+            unit_proc = subprocess.run(
+                unit_cmd,
+                cwd=str(runtime_dir),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=1800,
+                check=False,
+            )
+            self.assertEqual(unit_proc.returncode, 0, msg=unit_proc.stdout + unit_proc.stderr)
 
         # Verify Phase 3 multi-LLM eval, human packet, and Phase 4A/4B report exist without banned tokens.
         eval_roots = [runtime_dir, self.root / "experiments" / "prc-phase3-eval"]

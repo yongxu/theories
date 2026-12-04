@@ -2084,29 +2084,36 @@ def verify_target_a_lean(
             else Path(__file__).resolve().parents[3]
         )
         binary, path = lean_witness._toolchain(root)
+        threads = lean_witness._lean_threads()
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
             cand_file = td_path / "Candidate.lean"
             cand_olean = td_path / "Candidate.olean"
             cand_file.write_text(lean_source, encoding="utf-8")
-            env = {**lean_witness.os.environ, "LEAN_PATH": f"{td_path}:{path}"}
-            run1 = subprocess.run(
-                [
-                    binary,
-                    "-DwarningAsError=true",
-                    "--json",
-                    "-R",
-                    str(td_path),
-                    "-o",
-                    str(cand_olean),
-                    cand_file.name,
-                ],
-                cwd=td,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=effective_timeout,
-            )
+            env = {
+                **lean_witness.os.environ,
+                "LEAN_PATH": f"{td_path}:{path}",
+                "LEAN_NUM_THREADS": str(threads),
+            }
+            with lean_witness.lean_slot(timeout=effective_timeout):
+                run1 = subprocess.run(
+                    [
+                        binary,
+                        f"-j{threads}",
+                        "-DwarningAsError=true",
+                        "--json",
+                        "-R",
+                        str(td_path),
+                        "-o",
+                        str(cand_olean),
+                        cand_file.name,
+                    ],
+                    cwd=td,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=effective_timeout,
+                )
             try:
                 cand_msgs = [json.loads(line) for line in run1.stdout.splitlines() if line.strip()]
                 cand_errors = [m for m in cand_msgs if m["severity"] in {"error", "warning"}]
@@ -2118,14 +2125,15 @@ def verify_target_a_lean(
 
             oracle_file = td_path / "OracleCheck.lean"
             oracle_file.write_text(oracle_src, encoding="utf-8")
-            run = subprocess.run(
-                [binary, "-DwarningAsError=true", "--json", oracle_file.name],
-                cwd=td,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=effective_timeout,
-            )
+            with lean_witness.lean_slot(timeout=effective_timeout):
+                run = subprocess.run(
+                    [binary, f"-j{threads}", "-DwarningAsError=true", "--json", oracle_file.name],
+                    cwd=td,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=effective_timeout,
+                )
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return _fail(str(exc))
 

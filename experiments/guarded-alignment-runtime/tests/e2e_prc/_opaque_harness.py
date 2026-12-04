@@ -113,18 +113,24 @@ def compile_lean_snippet(
     lean_bin, lean_path = resolve_pinned_lean_env(root)
     env = os.environ.copy()
     env["LEAN_PATH"] = lean_path
+    env["LEAN_NUM_THREADS"] = "1"
+    runtime_root = str(root / "experiments" / "guarded-alignment-runtime")
+    if runtime_root not in sys.path:
+        sys.path.append(runtime_root)
+    from guarded_alignment import lean_witness
     with tempfile.TemporaryDirectory(prefix="e2e_lean_") as td:
         src_path = Path(td) / f"{module_name}.lean"
         src_path.write_text(source, encoding="utf-8")
-        return subprocess.run(
-            [lean_bin, "-DwarningAsError=true", str(src_path)],
-            cwd=td,
-            env=env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            timeout=timeout,
-        )
+        with lean_witness.lean_slot(timeout=float(timeout)):
+            return subprocess.run(
+                [lean_bin, "-j1", "-DwarningAsError=true", str(src_path)],
+                cwd=td,
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=timeout,
+            )
 
 
 def run_daoli_cli(

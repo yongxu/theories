@@ -25,7 +25,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = Path("experiments/guarded-alignment-runtime")
-sys.path.insert(0, str(ROOT / RUNTIME))
 DATA_PATH = ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-dag.json"
 OUT_ATLAS = ROOT / "theories" / "becoming" / "DAOLI-GLYPH-ATLAS.zh.md"
 OUT_TREATISE = ROOT / "theories" / "becoming" / "DAOLI-JING-TRILAYER.zh.md"
@@ -460,6 +459,9 @@ def _check_anchor_spec(
 
 def check_grammar_contract(data: dict, grammar_dir: Path) -> list[str]:
     """Check 20. Compare the glyph ledger with the grammar and its wire fixtures."""
+    runtime_dir = str(ROOT / RUNTIME)
+    if runtime_dir not in sys.path:
+        sys.path.append(runtime_dir)
     from guarded_alignment import zh_grammar as grammar
 
     errors = []
@@ -1445,7 +1447,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
 
     try:
         issues = check_grammar_contract(data, repo_root / RUNTIME / "guarded_alignment")
-    except (OSError, KeyError, TypeError, ValueError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, ImportError, AttributeError) as exc:
         issues = [str(exc)]
     errors.extend(f"Check 20: {issue}" for issue in issues)
 
