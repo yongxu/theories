@@ -84,6 +84,12 @@
 
 > 好的，请和其他的 session 们一起把这个完全完整做完，追求完美。
 
+### Message 8 (`2026-12-04T19:25:08+07:00`)
+
+> 选项 B（数学底座大一统）：把 CGG1 / CGG2 / Becoming.Kernel 向下折叠成唯一 Lean 底座，同时攻坚 W_OTHER（双运算半环/域纤维 + 计算纤维）和自动化 Mathlib 宿主桥，把剩余 23.2% 的数学墙啃透。
+>
+> 先完成这个吧
+
 ## AI reading (not Ren's words)
 
 - Establishes Board Row `CGG2` (`_process/board/rows/CGG2.md`, `order: 149`), merged into `main` (`3011bfb67d`, `c697a24427`), strictly local (`AGENTS.md` Rule 7) and strictly file-disjoint from `CGG1` (`02195a9c`), `CGG3` (`451ecc41`), `PRC1`, `PRC2`, `daoli-wasm`, `BO1`, `SK1`, `LR1`, `CB1–4`, and `CFP4–6`.

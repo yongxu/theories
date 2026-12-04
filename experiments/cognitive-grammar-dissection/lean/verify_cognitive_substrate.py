@@ -96,6 +96,22 @@ EXPECTED_FLAGSHIP = (
     "CognitiveSubstrate.metric_concept_stable_under_vdpi",
     "CognitiveSubstrate.pragmatic_consensus_never_certifies_eternal",
     "CognitiveSubstrate.pragmatic_offer_isolated_from_assertion",
+    "CognitiveSubstrate.natSemiringFiber_comm_add",
+    "CognitiveSubstrate.natSemiringFiber_comm_mul",
+    "CognitiveSubstrate.idempotent_base_cannot_be_field",
+    "CognitiveSubstrate.fieldFiber_value_comb",
+    "CognitiveSubstrate.fieldFiber_eliminate_coef",
+    "CognitiveSubstrate.shareLe_trans",
+    "CognitiveSubstrate.paced_margin_rises_strictly",
+    "CognitiveSubstrate.tri_twice",
+    "CognitiveSubstrate.pairCode_inj",
+    "CognitiveSubstrate.computes_unique",
+    "CognitiveSubstrate.universal_invariance",
+    "CognitiveSubstrate.chaitin_sound_certifier_wall",
+    "CognitiveSubstrate.distinct_dedupNat",
+    "CognitiveSubstrate.distinct_append_flatMap",
+    "CognitiveSubstrate.newman_confluence",
+    "CognitiveSubstrate.catalytic_branching_power_le",
 )
 
 
