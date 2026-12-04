@@ -2501,23 +2501,24 @@ Definitions and types:
 <a id="module-1e2f526ed444"></a>
 
 <details>
-<summary>FormalChineseContract.lean — 4 explicit declarations</summary>
+<summary>FormalChineseContract.lean — 5 explicit declarations</summary>
 
-[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md)
 
 `experiments/formal-chinese-contract/lean/FormalChineseContract.lean`
 
-Imports: `FormalChineseContract.Syntax`, `FormalChineseContract.ExecutableContract`, `FormalChineseContract.XRayDichotomy`
+Imports: `FormalChineseContract.Syntax`, `FormalChineseContract.ExecutableContract`, `FormalChineseContract.XRayDichotomy`, `FormalChineseContract.ExportedShowcases`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [FormalChineseContract.formal_chinese_contract_master_theorem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L53) | 53 |
+| [FormalChineseContract.formal_chinese_contract_master_theorem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L59) | 59 |
+| [FormalChineseContract.exported_showcases_all_verified_and_safe](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L100) | 100 |
 
 Definitions and types:
 
-- `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L23) (L23)
-- `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L31) (L31)
-- `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L35) (L35)
+- `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L29) (L29)
+- `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L37) (L37)
+- `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L41) (L41)
 
 </details>
 
@@ -2562,6 +2563,85 @@ Definitions and types:
 - `def` [FormalChineseContract.rt02CovertProse](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L456) (L456)
 - `def` [FormalChineseContract.rt02CleanBadgeTerm](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L462) (L462)
 - `def` [FormalChineseContract.rt02SidecarSystem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L466) (L466)
+
+</details>
+
+<a id="module-095ae4e0d7d3"></a>
+
+<details>
+<summary>ExportedShowcases.lean — 60 explicit declarations</summary>
+
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md)
+
+`experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean`
+
+Imports: `FormalChineseContract.Syntax`, `FormalChineseContract.ExecutableContract`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L28) | 28 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L32) | 32 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L34) | 34 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L48) | 48 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L52) | 52 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L54) | 54 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L68) | 68 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L72) | 72 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L74) | 74 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L88) | 88 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L92) | 92 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L94) | 94 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L108) | 108 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L112) | 112 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L114) | 114 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L128) | 128 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L132) | 132 |
+| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L134) | 134 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L148) | 148 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC07_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L152) | 152 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L154) | 154 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L168) | 168 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC12_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L172) | 172 |
+| [FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L174) | 174 |
+| [FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L188) | 188 |
+| [FormalChineseContract.ExportedShowcases.BF1_SI06_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L192) | 192 |
+| [FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L194) | 194 |
+| [FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L208) | 208 |
+| [FormalChineseContract.ExportedShowcases.BF1_MP03_verified](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L212) | 212 |
+| [FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L214) | 214 |
+
+Definitions and types:
+
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L19) (L19)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L22) (L22)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L25) (L25)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L39) (L39)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L42) (L42)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L45) (L45)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L59) (L59)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L62) (L62)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L65) (L65)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L79) (L79)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L82) (L82)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L85) (L85)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L99) (L99)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L102) (L102)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L105) (L105)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L119) (L119)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L122) (L122)
+- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L125) (L125)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L139) (L139)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L142) (L142)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L145) (L145)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L159) (L159)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L162) (L162)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L165) (L165)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L179) (L179)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L182) (L182)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L185) (L185)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L199) (L199)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_premises](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L202) (L202)
+- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_body](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean#L205) (L205)
 
 </details>
 

@@ -133,7 +133,7 @@
       "path": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "08cec94cb1af7662f805d807e1237dbcf17cf2eec792a48ceae713e264a178ba"
+      "sha256": "4be392785ca1de4eb0b2831f31be8477cca5a776b32cfa66829066857e45c6ac"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
@@ -198,7 +198,7 @@
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "5d18725c783525427f4951c18b4c68cf328c8658b3d8126daec2c9f7d2b5f656"
+      "sha256": "456c7b13655e6e008305369523743cb11c948607addcdcc61774c9a3f590d0be"
     }
   ],
   "related": [],

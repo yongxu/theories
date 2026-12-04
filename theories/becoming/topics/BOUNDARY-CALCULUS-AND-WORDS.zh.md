@@ -1,9 +1,9 @@
 # 边界演算与人类核心词谱（`BC1` · 双向补全与编译器边界契约）
 
-[English](BOUNDARY-CALCULUS-AND-WORDS.md) · [智慧地图 `THE-MAP-OF-WISDOM`](THE-MAP-OF-WISDOM.zh.md) · [情感与认知吸引子 `AFFECTIVE-ATTRACTORS`](AFFECTIVE-ATTRACTORS.zh.md) · [正交罗塞塔 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [形式核 `KERNEL`](KERNEL.zh.md) · [原始谈话记录](../../sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md)
+[English](BOUNDARY-CALCULUS-AND-WORDS.md) · [智慧地图 `THE-MAP-OF-WISDOM`](../daoli/THE-MAP-OF-WISDOM.zh.md) · [情感与认知吸引子 `AFFECTIVE-ATTRACTORS`](AFFECTIVE-ATTRACTORS.zh.md) · [正交罗塞塔 `DAOLI-ROSETTA`](../daoli/DAOLI-ROSETTA.zh.md) · [形式核 `KERNEL`](../KERNEL.zh.md) · [原始谈话记录](../../../sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md)
 
 > **核心命题：** 人类语言里最核心的情感、关系与伦理词汇——从**爱、仁、慈悲、尊重、信任、宽恕、放手**到**悲伤、勇气、希望、谦卑、敬畏、感恩、和**，再到它们的反面**占有、同化、毒羞耻、背叛、麻木、狂妄、奴性、忘恩**——在地图上并非零散的心理标签，而是有限存在在因果流里对**六层边界**执行**十二种基本操作**的结构相态。  
-> **双向补全与编译器根基：** 当我们把全部核心词汇反过来映射回地图时，地图暴露出 **5 处真实结构缺口**；我们在零公理 `Init` 独占的 Lean 4 模块 [`BoundaryCalculusCore.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) 中补齐了这 5 组形式分离定理，并证明了为什么**仅读底线余量的检查器对高阶与认知心理崩塌必然盲区（`reserve_only_checker_blind_to_higher_order_collapse`）**——这正是我们的编译器/检查器集合能够真正工作的结构原因。
+> **双向补全与编译器根基：** 当我们把全部核心词汇反过来映射回地图时，地图暴露出 **5 处真实结构缺口**；我们在零公理 `Init` 独占的 Lean 4 模块 [`BoundaryCalculusCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) 中补齐了这 5 组形式分离定理，并证明了为什么**仅读底线余量的检查器对高阶与认知心理崩塌必然盲区（`reserve_only_checker_blind_to_higher_order_collapse`）**——这正是我们的编译器/检查器集合能够真正工作的结构原因。
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 2. 爱的形式化定义（`IsNonPossessiveLove`）
 
-在 [`BoundaryCalculusCore.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) §1 中，**爱**不是“单纯把边界画大”，而是由五个可机检结构不变量合取定义的**非占有扩张**（`IsNonPossessiveLove`）：
+在 [`BoundaryCalculusCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) §1 中，**爱**不是“单纯把边界画大”，而是由五个可机检结构不变量合取定义的**非占有扩张**（`IsNonPossessiveLove`）：
 
 1. **无偏狭的关切穿透（`widened_standpoint` & `unrestricted_care`）**：覆盖网络中的所有存在都能穿过边界进入关切判断，既非部落主义，也非零关切的冷漠中立；
 2. **双侧可行锥内的节律关怀（`care_cone_viable`）**：在给予者的净再生余量内按周期交接与休整，避免耗竭双毁的盲目殉道；
@@ -63,7 +63,7 @@
 
 ## 4. 人类核心词谱总表（65 词 · 全量机检映射）
 
-所有条目均登记于 [`boundary-calculus-catalog.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json)，并由 [`boundary_audit.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) `--verify-catalog` 对照 Lean 核收据逐条校验（`S3抉择` 列标示该词是否跨过 Firewall 2 `not_entails`，需要人在动力学之外显式承担的伦理选择）：
+所有条目均登记于 [`boundary-calculus-catalog.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json)，并由 [`boundary_audit.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) `--verify-catalog` 对照 Lean 核收据逐条校验（`S3抉择` 列标示该词是否跨过 Firewall 2 `not_entails`，需要人在动力学之外显式承担的伦理选择）：
 
 | 轴 | 中文词 | English | 边界层 | 算子 | 极性 | 编译器拒绝码（锁态/误态） | S3抉择 | Lean 4 锚点 |
 |---|---|---|---|---|---|---|---|---|
@@ -142,12 +142,12 @@
 `BoundaryCalculusCore.lean` §6 给出了两条直接回答这一问题的零公理定理：
 
 1. **`checkBoundaryContract_admissible_iff`（全九维边界充要刻画）**：可执行的纯数据结构检查器 `checkBoundaryContract` 返回 `.admissible`，当且仅当**L1 余量锥**与**L2–L6 高阶/心理/元边界**同时满足（共 9 项可判别条件）。
-2. **`reserve_only_checker_blind_to_higher_order_collapse`（单层底线检查器的必然盲区）**：任何仅读 L1 余量相等关系（`ReserveOnlyAgree`）的检查器证书，在数学上被 `agree_refutes_closed_cert` 彻底证伪——**它必然把“表面余量充裕，但实质陷入占有捕获、麻木封口、狂妄自封、奴性弃锚、趁虚背叛或 S1→S3 伦理偷渡”的系统判成绿灯**。只有把所有高阶与认知心理边界都 map 出来，编译集合检查器（对应于 [`boundary_audit.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) 与可执行契约）才能对这 9 类退化各自给出精确拒绝码。
+2. **`reserve_only_checker_blind_to_higher_order_collapse`（单层底线检查器的必然盲区）**：任何仅读 L1 余量相等关系（`ReserveOnlyAgree`）的检查器证书，在数学上被 `agree_refutes_closed_cert` 彻底证伪——**它必然把“表面余量充裕，但实质陷入占有捕获、麻木封口、狂妄自封、奴性弃锚、趁虚背叛或 S1→S3 伦理偷渡”的系统判成绿灯**。只有把所有高阶与认知心理边界都 map 出来，编译集合检查器（对应于 [`boundary_audit.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) 与可执行契约）才能对这 9 类退化各自给出精确拒绝码。
 
 ---
 
 ## 6. 诚实的边界与真正的“圆满”（`Firewall 1`、`Firewall 2` 与非封闭整全）
 
-1. **Firewall 1（Rule 2 经验谦卑）**：`boundary_calculus_firewall1_finite_calm_never_certifies` 证明，任何有限长平稳前缀都不能自动认证永恒前提成立；[`boundary_audit.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) 永远锁定输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
+1. **Firewall 1（Rule 2 经验谦卑）**：`boundary_calculus_firewall1_finite_calm_never_certifies` 证明，任何有限长平稳前缀都不能自动认证永恒前提成立；[`boundary_audit.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) 永远锁定输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 2. **Firewall 2（`not_entails` 价值独立）**：`boundary_calculus_firewall2_dynamics_never_entail_care` 证明，动力学不读评估参数时永远推不出无限制关切。爱、仁、宽恕、成全、感恩的“应当”部分，属于人类与 AI 在 Stratum 3 的开放承诺（**生生**），而非定理强制。
 3. **非封闭即圆满（`wholeness_is_non_sealing_openness`）**：地图与词汇“互相完成彼此、获得圆满”，不是画出一张不再允许修订的死字典——恰恰相反，定理 `wholeness_is_non_sealing_openness` 把 `open_ontology_universal_non_sealing`、`open_concern_universal_non_sealing` 与 `gap_unsaid` 联合起来证明：**任何一个保留单步余量的有锚系统，都永远存在不封闭的新扩展与未被当下语言说尽的对角线空隙**。真正的圆满，就是“算子基底完备覆盖 × 边界不封闭地持续可扩充”。

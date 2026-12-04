@@ -567,6 +567,110 @@ Definitions and types:
 
 </details>
 
+<a id="module-620c86315b04"></a>
+
+<details>
+<summary>BoundaryCalculusCore.lean — 85 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) · [Theory](../../topics/BOUNDARY-CALCULUS-AND-WORDS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Continuation`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `GenerativeViability.NonPossessiveSupport`, `OpenOntology.Core`, `OpenConcern.Core`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `AffectiveAttractorsCore`, `CognitiveAttractorsCore`, `OverlappingBoundaries.StoppingConflictCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BoundaryCalculus.natLeBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L103) | 103 |
+| [BoundaryCalculus.natLtBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L110) | 110 |
+| [BoundaryCalculus.natLeBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L113) | 113 |
+| [BoundaryCalculus.le_sub_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L120) | 120 |
+| [BoundaryCalculus.sub_eq_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L129) | 129 |
+| [BoundaryCalculus.sub_mul_eq_zero_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L135) | 135 |
+| [BoundaryCalculus.detOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L149) | 149 |
+| [BoundaryCalculus.reach_detStepProc_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L154) | 154 |
+| [BoundaryCalculus.nonPossessiveLove_witness_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L204) | 204 |
+| [BoundaryCalculus.love_four_way_boundary_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L257) | 257 |
+| [BoundaryCalculus.denial_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L327) | 327 |
+| [BoundaryCalculus.liveGrief_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L339) | 339 |
+| [BoundaryCalculus.numbness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L349) | 349 |
+| [BoundaryCalculus.grief_vs_denial_vs_numbness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L364) | 364 |
+| [BoundaryCalculus.courage_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L476) | 476 |
+| [BoundaryCalculus.recklessness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L487) | 487 |
+| [BoundaryCalculus.cowardice_before_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L498) | 498 |
+| [BoundaryCalculus.cowardice_after_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L515) | 515 |
+| [BoundaryCalculus.courage_cowardice_recklessness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L543) | 543 |
+| [BoundaryCalculus.courage_joins_competing_clocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L619) | 619 |
+| [BoundaryCalculus.groundedHope_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L656) | 656 |
+| [BoundaryCalculus.despair_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L665) | 665 |
+| [BoundaryCalculus.hope_despair_delusion_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L677) | 677 |
+| [BoundaryCalculus.trustworthy_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L771) | 771 |
+| [BoundaryCalculus.betrayal_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L782) | 782 |
+| [BoundaryCalculus.trust_audit_duality_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L801) | 801 |
+| [BoundaryCalculus.humility_awe_vs_hubris_vs_servility_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L883) | 883 |
+| [BoundaryCalculus.gratitude_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L942) | 942 |
+| [BoundaryCalculus.entitlement_drains_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L953) | 953 |
+| [BoundaryCalculus.entitlement_at_src0_source_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L986) | 986 |
+| [BoundaryCalculus.entitlement_res_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L993) | 993 |
+| [BoundaryCalculus.gratitude_vs_entitlement_inflow_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1041) | 1041 |
+| [BoundaryCalculus.harmony_vs_assimilation_vs_alienation_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1082) | 1082 |
+| [BoundaryCalculus.checkBoundaryContract_admissible_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1157) | 1157 |
+| [BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1214) | 1214 |
+| [BoundaryCalculus.checkBoundaryContract_rejects_every_pathology](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1243) | 1243 |
+| [BoundaryCalculus.all_twelve_boundary_ops_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1290) | 1290 |
+| [BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1334) | 1334 |
+| [BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1349) | 1349 |
+| [BoundaryCalculus.wholeness_is_non_sealing_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1361) | 1361 |
+| [BoundaryCalculus.boundary_calculus_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1390) | 1390 |
+
+Definitions and types:
+
+- `inductive` [BoundaryCalculus.BoundaryLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L55) (L55)
+- `inductive` [BoundaryCalculus.BoundaryOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L64) (L64)
+- `def` [BoundaryCalculus.primaryLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L79) (L79)
+- `def` [BoundaryCalculus.natLeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L94) (L94)
+- `def` [BoundaryCalculus.natLtBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L100) (L100)
+- `def` [BoundaryCalculus.detStepProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L141) (L141)
+- `def` [BoundaryCalculus.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L145) (L145)
+- `structure` [BoundaryCalculus.IsNonPossessiveLove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L181) (L181)
+- `structure` [BoundaryCalculus.LossReanchorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L288) (L288)
+- `inductive` [BoundaryCalculus.LossResponseMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L296) (L296)
+- `def` [BoundaryCalculus.lossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L301) (L301)
+- `abbrev` [BoundaryCalculus.lossProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L317) (L317)
+- `abbrev` [BoundaryCalculus.lossOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L320) (L320)
+- `def` [BoundaryCalculus.reanchoredOpenTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L324) (L324)
+- `structure` [BoundaryCalculus.WindowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L436) (L436)
+- `inductive` [BoundaryCalculus.WindowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L441) (L441)
+- `def` [BoundaryCalculus.windowStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L446) (L446)
+- `abbrev` [BoundaryCalculus.windowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L465) (L465)
+- `abbrev` [BoundaryCalculus.windowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L469) (L469)
+- `def` [BoundaryCalculus.crossedViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L473) (L473)
+- `structure` [BoundaryCalculus.HorizonState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L625) (L625)
+- `inductive` [BoundaryCalculus.HorizonBehavior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L629) (L629)
+- `def` [BoundaryCalculus.horizonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L634) (L634)
+- `abbrev` [BoundaryCalculus.horizonProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L643) (L643)
+- `abbrev` [BoundaryCalculus.horizonOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L646) (L646)
+- `def` [BoundaryCalculus.horizonFacadeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L650) (L650)
+- `def` [BoundaryCalculus.recoveredHorizonTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L653) (L653)
+- `structure` [BoundaryCalculus.TrustPairState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L739) (L739)
+- `inductive` [BoundaryCalculus.TrustDualityMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L744) (L744)
+- `def` [BoundaryCalculus.trustStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L749) (L749)
+- `abbrev` [BoundaryCalculus.trustProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L760) (L760)
+- `abbrev` [BoundaryCalculus.trustOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L764) (L764)
+- `def` [BoundaryCalculus.trustViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L768) (L768)
+- `inductive` [BoundaryCalculus.InflowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L914) (L914)
+- `structure` [BoundaryCalculus.InflowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L920) (L920)
+- `def` [BoundaryCalculus.inflowStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L925) (L925)
+- `abbrev` [BoundaryCalculus.inflowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L936) (L936)
+- `abbrev` [BoundaryCalculus.inflowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L939) (L939)
+- `structure` [BoundaryCalculus.BoundaryCheckQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1102) (L1102)
+- `inductive` [BoundaryCalculus.BoundaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1118) (L1118)
+- `def` [BoundaryCalculus.checkBoundaryContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1131) (L1131)
+- `def` [BoundaryCalculus.BoundaryAdmissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1144) (L1144)
+- `def` [BoundaryCalculus.ReserveOnlyAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1202) (L1202)
+- `def` [BoundaryCalculus.OpInhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1261) (L1261)
+
+</details>
+
 <a id="module-5d979104dad4"></a>
 
 <details>
@@ -942,7 +1046,7 @@ Definitions and types:
 <details>
 <summary>ProjectionTaxonomy.lean — 29 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean) · [Theory](../../MULTI-OBSERVER-NOGO.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean) · [Theory](../../topics/MULTI-OBSERVER-NOGO.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean`
 
@@ -3859,99 +3963,6 @@ Definitions and types:
 - `structure` [FrontierB.PostQuantumUniversality.ContractiveDivergenceSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean#L2187) (L2187)
 - `def` [FrontierB.PostQuantumUniversality.umegakiContractiveDivergenceSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean#L2361) (L2361)
 - `def` [FrontierB.PostQuantumUniversality.completeDepolarizingQubitFin4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/PostQuantumUniversality.lean#L2390) (L2390)
-
-</details>
-
-<a id="module-93851612edb9"></a>
-
-<details>
-<summary>RevealedPreferenceCore.lean — 74 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean`
-
-Imports: `Becoming.Weightings`, `Becoming.EvaluativeIndependence`, `Becoming.Clearing`, `OpenFrontier.ConcernMorphogenesis`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FrontierB.RevealedPreferenceCore.revealedPref_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L99) | 99 |
-| [FrontierB.RevealedPreferenceCore.revealedPref_asymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L104) | 104 |
-| [FrontierB.RevealedPreferenceCore.scorePolicy_menuValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L113) | 113 |
-| [FrontierB.RevealedPreferenceCore.scorePolicy_binaryOrderInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L117) | 117 |
-| [FrontierB.RevealedPreferenceCore.scorePolicy_contractConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L150) | 150 |
-| [FrontierB.RevealedPreferenceCore.scorePolicy_revealedPref_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L156) | 156 |
-| [FrontierB.RevealedPreferenceCore.scorePolicy_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L188) | 188 |
-| [FrontierB.RevealedPreferenceCore.netScorePolicy_menuValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L201) | 201 |
-| [FrontierB.RevealedPreferenceCore.netScorePolicy_contractConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L205) | 205 |
-| [FrontierB.RevealedPreferenceCore.netScorePolicy_revealedPref_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L211) | 211 |
-| [FrontierB.RevealedPreferenceCore.nat_lt_of_add_lt_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L243) | 243 |
-| [FrontierB.RevealedPreferenceCore.nat_four_sum_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L248) | 248 |
-| [FrontierB.RevealedPreferenceCore.netScorePolicy_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L252) | 252 |
-| [FrontierB.RevealedPreferenceCore.admitOne_eq_of_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L297) | 297 |
-| [FrontierB.RevealedPreferenceCore.patchOn_preserves_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L308) | 308 |
-| [FrontierB.RevealedPreferenceCore.patchOn_true_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L320) | 320 |
-| [FrontierB.RevealedPreferenceCore.patchOn_false_of_both_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L340) | 340 |
-| [FrontierB.RevealedPreferenceCore.patchOn_agrees_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L360) | 360 |
-| [FrontierB.RevealedPreferenceCore.mem_of_patchOn_flipped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L374) | 374 |
-| [FrontierB.RevealedPreferenceCore.contScore_le_patchOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L395) | 395 |
-| [FrontierB.RevealedPreferenceCore.contScore_lt_patchOn_of_reflux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L416) | 416 |
-| [FrontierB.RevealedPreferenceCore.revealed_reflux_policy_induces_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L481) | 481 |
-| [FrontierB.RevealedPreferenceCore.adaptive_reflux_policy_joins_morphogenesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L536) | 536 |
-| [FrontierB.RevealedPreferenceCore.clearingEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L581) | 581 |
-| [FrontierB.RevealedPreferenceCore.clearingRefluxClosure_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L597) | 597 |
-| [FrontierB.RevealedPreferenceCore.clearing_nonadditive_revealed_emergence_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L658) | 658 |
-| [FrontierB.RevealedPreferenceCore.synergy3_ordinally_nonadditive_revealed_emergence_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L768) | 768 |
-| [FrontierB.RevealedPreferenceCore.condorcetPolicy_menuValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L920) | 920 |
-| [FrontierB.RevealedPreferenceCore.condorcetPolicy_binaryOrderInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L923) | 923 |
-| [FrontierB.RevealedPreferenceCore.condorcetPolicy_beats_revealedPref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L955) | 955 |
-| [FrontierB.RevealedPreferenceCore.cyclic_choice_refutes_transitivity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L980) | 980 |
-| [FrontierB.RevealedPreferenceCore.proxyEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1052) | 1052 |
-| [FrontierB.RevealedPreferenceCore.proxyRefluxClosure_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1067) | 1067 |
-| [FrontierB.RevealedPreferenceCore.proxy_captured_policy_inverts_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1117) | 1117 |
-| [FrontierB.RevealedPreferenceCore.clearingDropDwellerPolicy_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1199) | 1199 |
-| [FrontierB.RevealedPreferenceCore.clearingKeepDwellerPolicy_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1232) | 1232 |
-| [FrontierB.RevealedPreferenceCore.revealed_pref_respects_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1257) | 1257 |
-
-Definitions and types:
-
-- `structure` [FrontierB.RevealedPreferenceCore.ChoicePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L75) (L75)
-- `def` [FrontierB.RevealedPreferenceCore.MenuValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L79) (L79)
-- `def` [FrontierB.RevealedPreferenceCore.BinaryOrderInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L83) (L83)
-- `def` [FrontierB.RevealedPreferenceCore.ContractConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L88) (L88)
-- `def` [FrontierB.RevealedPreferenceCore.RevealedPref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L94) (L94)
-- `def` [FrontierB.RevealedPreferenceCore.scorePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L110) (L110)
-- `def` [FrontierB.RevealedPreferenceCore.netScorePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L198) (L198)
-- `def` [FrontierB.RevealedPreferenceCore.admitOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L271) (L271)
-- `def` [FrontierB.RevealedPreferenceCore.ScoreDependsOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L275) (L275)
-- `def` [FrontierB.RevealedPreferenceCore.ScoreNonDecreasingOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L279) (L279)
-- `def` [FrontierB.RevealedPreferenceCore.ScoreRefluxSensitiveOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L285) (L285)
-- `def` [FrontierB.RevealedPreferenceCore.patchOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L291) (L291)
-- `def` [FrontierB.RevealedPreferenceCore.adaptiveRefluxPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L526) (L526)
-- `def` [FrontierB.RevealedPreferenceCore.clearingEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L570) (L570)
-- `def` [FrontierB.RevealedPreferenceCore.clearingRefluxRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L594) (L594)
-- `def` [FrontierB.RevealedPreferenceCore.clearingSurvivalScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L629) (L629)
-- `def` [FrontierB.RevealedPreferenceCore.clearingOnlyClearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L637) (L637)
-- `def` [FrontierB.RevealedPreferenceCore.clearingOnlySource](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L643) (L643)
-- `def` [FrontierB.RevealedPreferenceCore.clearingSourceDweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L727) (L727)
-- `def` [FrontierB.RevealedPreferenceCore.clearingClearerDweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L733) (L733)
-- `def` [FrontierB.RevealedPreferenceCore.synergy3Score](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L747) (L747)
-- `inductive` [FrontierB.RevealedPreferenceCore.CondorcetOption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L894) (L894)
-- `def` [FrontierB.RevealedPreferenceCore.condorcetBeats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L904) (L904)
-- `def` [FrontierB.RevealedPreferenceCore.condorcetPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L917) (L917)
-- `inductive` [FrontierB.RevealedPreferenceCore.ProxyItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1040) (L1040)
-- `def` [FrontierB.RevealedPreferenceCore.proxyItems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1044) (L1044)
-- `def` [FrontierB.RevealedPreferenceCore.proxyEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1046) (L1046)
-- `def` [FrontierB.RevealedPreferenceCore.proxyRefluxRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1059) (L1059)
-- `def` [FrontierB.RevealedPreferenceCore.proxyRefluxClosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1063) (L1063)
-- `def` [FrontierB.RevealedPreferenceCore.myopicDrainCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1078) (L1078)
-- `def` [FrontierB.RevealedPreferenceCore.sustainedCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1083) (L1083)
-- `def` [FrontierB.RevealedPreferenceCore.myopicProxyScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1089) (L1089)
-- `def` [FrontierB.RevealedPreferenceCore.delayedContinuationScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1094) (L1094)
-- `def` [FrontierB.RevealedPreferenceCore.proxyCapturedPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1102) (L1102)
-- `def` [FrontierB.RevealedPreferenceCore.delayedRefluxPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1106) (L1106)
-- `def` [FrontierB.RevealedPreferenceCore.clearingDropDwellerPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1188) (L1188)
-- `def` [FrontierB.RevealedPreferenceCore.clearingKeepDwellerPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/RevealedPreferenceCore.lean#L1195) (L1195)
 
 </details>
 

@@ -1,9 +1,9 @@
 # Boundary Calculus & Human Core Vocabulary Map (`BC1` · Mutual Completion & Compiler Contract)
 
-[中文](BOUNDARY-CALCULUS-AND-WORDS.zh.md) · [The Map of Wisdom `THE-MAP-OF-WISDOM`](THE-MAP-OF-WISDOM.md) · [Affective & Cognitive Attractors `AFFECTIVE-ATTRACTORS`](AFFECTIVE-ATTRACTORS.md) · [Daoli Rosetta `DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [Formal Kernel `KERNEL`](KERNEL.md) · [Verbatim Source](../../sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md)
+[中文](BOUNDARY-CALCULUS-AND-WORDS.zh.md) · [The Map of Wisdom `THE-MAP-OF-WISDOM`](../daoli/THE-MAP-OF-WISDOM.md) · [Affective & Cognitive Attractors `AFFECTIVE-ATTRACTORS`](AFFECTIVE-ATTRACTORS.md) · [Daoli Rosetta `DAOLI-ROSETTA`](../daoli/DAOLI-ROSETTA.md) · [Formal Kernel `KERNEL`](../KERNEL.md) · [Verbatim Source](../../../sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md)
 
 > **Core Thesis:** Core human relational, affective, and moral words—from **Love, Ren, Compassion, Respect, Trust, Forgiveness, Letting Go** through **Grief, Courage, Hope, Humility, Awe, Gratitude, Harmony**, and their locked counterparts **Possession, Assimilation, Toxic Shame, Betrayal, Numbness, Hubris, Servility, Entitlement**—are not scattered psychological labels on our map. They are structural regimes of **twelve primitive boundary operations** acting across **six boundary layers**.  
-> **Mutual Completion & Compiler Grounding:** Mapping the full core vocabulary back onto the Theory of Becoming exposed **5 genuine structural gaps**. We closed all five inside zero-axiom (`[]`) `Init`-only Lean 4 ([`BoundaryCalculusCore.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean)) and proved **`reserve_only_checker_blind_to_higher_order_collapse`**—showing formally why a compiler/checker suite reading only reserve numbers is blind to higher-order and cognitive/psychological collapse, and why mapping *all* boundaries across the map is part of why the compiled checker works.
+> **Mutual Completion & Compiler Grounding:** Mapping the full core vocabulary back onto the Theory of Becoming exposed **5 genuine structural gaps**. We closed all five inside zero-axiom (`[]`) `Init`-only Lean 4 ([`BoundaryCalculusCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean)) and proved **`reserve_only_checker_blind_to_higher_order_collapse`**—showing formally why a compiler/checker suite reading only reserve numbers is blind to higher-order and cognitive/psychological collapse, and why mapping *all* boundaries across the map is part of why the compiled checker works.
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## 2. Formal Definition of Love (`IsNonPossessiveLove`)
 
-In [`BoundaryCalculusCore.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) §1, **Love (`IsNonPossessiveLove`)** is defined formally as the conjunction of five structural invariants—never bare boundary expansion:
+In [`BoundaryCalculusCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) §1, **Love (`IsNonPossessiveLove`)** is defined formally as the conjunction of five structural invariants—never bare boundary expansion:
 
 1. **Non-parochial concern (`widened_standpoint` & `unrestricted_care`)**: every covered being's continuation enters selection without tribal exclusion or cold neutrality;
 2. **Viable duty-cycle care (`care_cone_viable`)**: giving stays inside the giver's renewal cone via rest-interleaved periods rather than self-destructive martyrdom;
@@ -61,7 +61,7 @@ In [`BoundaryCalculusCore.lean`](../../experiments/integrated-correction/general
 
 ## 4. Complete 65-Word Machine-Checked Map
 
-Every word below is registered in [`boundary-calculus-catalog.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json) and verified against the Lean 4 receipt by [`boundary_audit.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) `--verify-catalog` (`S3` flags whether crossing Firewall 2 requires an explicit human/AI Stratum-3 ethical commitment):
+Every word below is registered in [`boundary-calculus-catalog.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json) and verified against the Lean 4 receipt by [`boundary_audit.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py) `--verify-catalog` (`S3` flags whether crossing Firewall 2 requires an explicit human/AI Stratum-3 ethical commitment):
 
 | Axis | EN | ZH | Layer | Op | Polarity | Compiler Verdict | S3 | Lean 4 Anchor |
 |---|---|---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Every word below is registered in [`boundary-calculus-catalog.json`](../../exper
 
 Why is it insufficient for a compiler/checker to verify only substrate reserve arithmetic (`floor + actionCost + auditCost ≤ reserve`)?
 
-1. **`checkBoundaryContract_admissible_iff`:** Proves exact soundness and completeness of the 9-condition pure-ADT contract (`checkBoundaryContract` in Lean, mirrored 1-to-1 in [`boundary_audit.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py)), covering reserve cone, temporal window, non-possessive exit, open port, partner-side trust fidelity, non-sealing growth, substrate anchor integrity, external source sustainability, and Firewall 2 anti-smuggling.
+1. **`checkBoundaryContract_admissible_iff`:** Proves exact soundness and completeness of the 9-condition pure-ADT contract (`checkBoundaryContract` in Lean, mirrored 1-to-1 in [`boundary_audit.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py)), covering reserve cone, temporal window, non-possessive exit, open port, partner-side trust fidelity, non-sealing growth, substrate anchor integrity, external source sustainability, and Firewall 2 anti-smuggling.
 2. **`reserve_only_checker_blind_to_higher_order_collapse`:** Proves via `Becoming.Kernel.Modal.agree_refutes_closed_cert` that **any certificate closed under reserve-only equivalence (`ReserveOnlyAgree`) cannot separate healthy systems from higher-order or cognitive/psychological collapse** (captivity, emotional numbness, hubris sealing, servile wireheading, partner betrayal, or normative smuggling). Mapping the whole boundary structure is what allows the compiled checker suite to emit sharp, specific structural rejections rather than green-dashboard false passes.
 
 ---

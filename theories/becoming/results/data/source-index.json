@@ -3834,15 +3834,76 @@
       ]
     },
     "experiments/formal-chinese-contract/README.md": {
-      "title": "Formal Chinese (`形式中文` / `道言·契证`) Executable Contract Language (`CGG6`)",
+      "title": "Formal Chinese (`形式中文` / `道言·契证`) Executable Contract Language (`CGG6` + `CGG7`)",
       "local_links": [
-        "_process/board/rows/CGG6.md",
         "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
         "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
         "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
         "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
         "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
-        "sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md"
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md": {
+      "title": "Formal Chinese (`形式中文`) Executable Contract Language Specification (`CGG6` + `CGG7`)",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/bf1_64_complete_map.json",
+        "experiments/formal-chinese-contract/eval/bf3_contract_eval.json",
+        "experiments/formal-chinese-contract/eval/test_formal_chinese_contract.py",
+        "experiments/formal-chinese-contract/eval/test_unseen_generalization.py",
+        "experiments/formal-chinese-contract/eval/unseen_16_eval.json",
+        "experiments/formal-chinese-contract/lang",
+        "experiments/formal-chinese-contract/lang/tests/test_lang.py",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract.lean",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean",
+        "experiments/formal-chinese-contract/lean/fcc-lean-verification.json",
+        "experiments/formal-chinese-contract/lean/test_fcc_lean_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md": {
+      "title": "形式中文可执行契约语言规范（`Formal Chinese` / `CGG6` + `CGG7`）",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md",
+        "experiments/formal-chinese-contract/eval/bf1_64_complete_map.json",
+        "experiments/formal-chinese-contract/eval/bf3_contract_eval.json",
+        "experiments/formal-chinese-contract/eval/test_formal_chinese_contract.py",
+        "experiments/formal-chinese-contract/eval/test_unseen_generalization.py",
+        "experiments/formal-chinese-contract/eval/unseen_16_eval.json",
+        "experiments/formal-chinese-contract/lang",
+        "experiments/formal-chinese-contract/lang/tests/test_lang.py",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract.lean",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean",
+        "experiments/formal-chinese-contract/lean/fcc-lean-verification.json",
+        "experiments/formal-chinese-contract/lean/test_fcc_lean_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md",
+        "tools/daoli.py"
+      ]
+    },
+    "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md": {
+      "title": "旗舰可读形式中文证明与可执行契约集（`道言·契证` 6 大范例）",
+      "local_links": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/lang/showcase_proofs.py",
+        "experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean"
       ]
     },
     "experiments/formations-that-read/DESIGN.md": {
@@ -7496,12 +7557,14 @@
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
         "tools/daoli.py"
@@ -7581,6 +7644,7 @@
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
@@ -7588,6 +7652,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "tools/daoli.py"
@@ -12365,6 +12430,34 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md"
       ]
     },
+    "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md": {
+      "title": "Boundary Calculus & Human Core Vocabulary Map (`BC1` · Mutual Completion & Compiler Contract)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py",
+        "sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.md",
+        "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md": {
+      "title": "边界演算与人类核心词谱（`BC1` · 双向补全与编译器边界契约）",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary_audit.py",
+        "sources/15-codex-theory-conversations/2026-12-05-boundary-operations-and-word-map.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
+        "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md"
+      ]
+    },
     "theories/becoming/topics/CANONICAL-MAP.md": {
       "title": "Seeing the Way: The Canonical Map",
       "local_links": [
@@ -12409,12 +12502,14 @@
         "theories/becoming/history/results-map-2026-11-23/README.md",
         "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "tools/daoli.py"
       ]
@@ -12463,12 +12558,14 @@
         "theories/becoming/history/results-map-2026-11-23/README.md",
         "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "tools/daoli.py"
       ]
@@ -12630,12 +12727,14 @@
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -12670,6 +12769,7 @@
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
+        "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
@@ -12677,6 +12777,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -12819,6 +12920,46 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-OBSERVER-NOGO.md": {
+      "title": "Multi-Observer No-Go: Local Friendliness, Decoherence Phase Bridge, and Frauchiger–Renner (`CFP4`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+        "papers/multi-observer-local-friendliness/README.md",
+        "papers/multi-observer-local-friendliness/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md": {
+      "title": "多内部观察者 No-Go：局域友好性、退相干—广播度相变桥与 Frauchiger–Renner（`CFP4`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+        "papers/multi-observer-local-friendliness/README.md",
+        "papers/multi-observer-local-friendliness/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md"
       ]
     },
     "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md": {
