@@ -34,15 +34,10 @@ if str(ROOT) not in sys.path:
 from tools.research import lean_anchors as la, live_metrics  # noqa: E402
 
 IR_PATH = ROOT / "theories/becoming/results/data/wisdom-ir.json"
-TESTS_EN_PATH = ROOT / "theories/becoming/results/data/tests.json"
-TESTS_ZH_PATH = ROOT / "theories/becoming/results/data/tests.zh.json"
 
 OUT_WISDOM_KERNEL_EN = ROOT / "theories/becoming/daoli/WISDOM-KERNEL.md"
 OUT_WISDOM_KERNEL_ZH = ROOT / "theories/becoming/daoli/WISDOM-KERNEL.zh.md"
 OUT_ROSETTA_EN = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.md"
-OUT_ROSETTA_ZH = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.zh.md"
-OUT_ATLAS_EN = ROOT / "theories/becoming/daoli/BREAKAGE-ATLAS.md"
-OUT_ATLAS_ZH = ROOT / "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
 
 BANNED_GREENLIGHT_MODALS = (
     "乃全",

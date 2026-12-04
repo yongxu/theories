@@ -557,7 +557,7 @@ def validate_register_entry(entry, where, rep, *, rec_statuses=None, verified_de
                 elif rec_statuses[rid] not in PASSED_RECORD_STATUSES:
                     rep.err(where, f'formal register backing record {rid!r} has non-passed status {rec_statuses[rid]!r}')
     elif reg_val == 'empirical':
-        if entry.get('lean_anchors'):
+        if entry.get('lean_anchors', []) != []:
             rep.err(where, f'empirical register forbids lean_anchors (got {entry.get("lean_anchors")!r})')
         if not _txt(entry.get('protocol')):
             rep.err(where, 'empirical register requires non-empty protocol')
@@ -571,9 +571,9 @@ def validate_register_entry(entry, where, rep, *, rec_statuses=None, verified_de
     elif reg_val == 'normative':
         if 'lean_anchors' not in entry or entry.get('lean_anchors') != []:
             rep.err(where, f'normative register hard-locks lean_anchors == [] (got {entry.get("lean_anchors")!r})')
-        if entry.get('record_ids'):
+        if entry.get('record_ids', []) != []:
             rep.err(where, f'normative register hard-locks record_ids == [] (got {entry.get("record_ids")!r})')
-        if entry.get('cases'):
+        if entry.get('cases', []) != []:
             rep.err(where, f'normative register hard-locks cases == [] (got {entry.get("cases")!r})')
     elif reg_val == 'translation':
         if entry.get('non_canonical') is not True:
