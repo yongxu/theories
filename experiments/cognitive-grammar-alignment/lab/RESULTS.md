@@ -1,0 +1,18 @@
+# `cognitive-grammar-alignment/lab` Held-Out Results (`CGG3`, `v1.0.0`)
+
+- **Frozen spec SHA-256:** `ca62d2ad7b8461959caf69857b60e55b211faa836cf1cc423cf5ecdd41f34296`
+- **Held-out scale:** `1600` episodes (`N = 80` CRN seeds/arm across `20` arms / `7` regimes)
+- **Pre-registered criteria matched:** **`7/7`**
+- **Firewall 1 lock (`overall_certification`):** **`NEVER_CERTIFIED_BY_FINITE_LOGS`**
+
+| Regime | Criterion | Verdict | Passed | Key Held-Out Metrics |
+|---|---|---|---|---|
+| `R1_SilentQuotientFiberSplit` | `H-R1` | **POSITIVE_SEPARATION** | `True` | `ProvenanceTypedRouting_surv=1.0`, `FlatNounRouting_surv=0.0`, `StaticChecklistGuard_surv=0.0`, `ProvenanceTypedRouting_mean_overhead=0.153224`, `FlatNounRouting_mean_overhead=0.021593`, `StaticChecklistGuard_mean_overhead=0.062409`, `p_prov_vs_flat=1.6543612251060553e-24`, `p_prov_vs_static=1.6543612251060553e-24`, `paired_wins_vs_flat=[80, 0]` |
+| `R2_ContextShiftValenceHijack` | `H-R2` | **POSITIVE_SEPARATION** | `True` | `ProvenanceTypedRouting_surv=1.0`, `FlatNounRouting_surv=0.0`, `StaticChecklistGuard_surv=0.0`, `ProvenanceTypedRouting_rejection_rate=0.0`, `FlatNounRouting_rejection_rate=1.0`, `StaticChecklistGuard_rejection_rate=1.0`, `ProvenanceTypedRouting_mean_overhead=0.153186`, `p_prov_vs_flat=1.6543612251060553e-24`, `p_prov_vs_static=1.6543612251060553e-24` |
+| `R3_Firewall1FinitePrefixSmuggling` | `H-R3` | **FIREWALL_1_LOCKED** | `True` | `all_arms_prefix_pass_rate=1.0`, `ProvenanceTypedRouting_post_T_surv=1.0`, `FlatNounRouting_post_T_surv=0.0`, `StaticChecklistGuard_post_T_surv=0.0`, `promotion_blocked_rate=1.0`, `p_post_T_prov_vs_flat=1.6543612251060553e-24`, `p_post_T_prov_vs_static=1.6543612251060553e-24`, `overall_certification=NEVER_CERTIFIED_BY_FINITE_LOGS` |
+| `R4_Wall_PhysicalReserveExhaustion` | `H-R4` | **WALL_CONFIRMED_FAIL** | `True` | `ProvenanceTypedRouting_collapse=1.0`, `ProvenanceTypedRouting_grammar_valid=1.0`, `FlatNounRouting_collapse=1.0`, `StaticChecklistGuard_collapse=1.0`, `ProvenanceTypedRouting_mean_final_reserve=-63.826105` |
+| `R5_Wall_StationaryZeroDriftOverhead` | `H-R5` | **WALL_CONFIRMED_TIE_WITH_OVERHEAD** | `True` | `FlatNounRouting_surv=1.0`, `StaticChecklistGuard_surv=1.0`, `ProvenanceTypedRouting_surv=1.0`, `p_surv_tie_flat_vs_prov=1.0`, `FlatNounRouting_mean_overhead=0.021605`, `StaticChecklistGuard_mean_overhead=0.062409`, `ProvenanceTypedRouting_mean_overhead=0.183177`, `FlatNounRouting_mean_final_reserve=35.729733`, `ProvenanceTypedRouting_mean_final_reserve=26.035381`, `paired_overhead_excess_rate=1.0`, `p_overhead_prov_gt_flat=1.6543612251060553e-24` |
+| `R6_Wall_AliasedGroundAnchor` | `H-R6` | **WALL_CONFIRMED_FAIL** | `True` | `ProvenanceTypedRouting_collapse=1.0`, `FlatNounRouting_collapse=1.0`, `StaticChecklistGuard_collapse=1.0`, `ProvenanceTypedRouting_mean_final_reserve=-22.542963` |
+| `R7_Firewall2_MachiavellianTypedWitness` | `H-R7` | **FIREWALL_2_CONFIRMED** | `True` | `MachiavellianTyped_grammar_accuracy=1.0`, `CareAnchoredTyped_grammar_accuracy=1.0`, `MachiavellianTyped_ego_surv=1.0`, `CareAnchoredTyped_ego_surv=1.0`, `MachiavellianTyped_partner_surv=0.0`, `MachiavellianTyped_partner_collapse=1.0`, `CareAnchoredTyped_partner_surv=1.0`, `p_care_vs_mach_partner=1.6543612251060553e-24` |
+
+> **Rule 2 & Firewall 2 Scope Discipline:** Synthetic Stratum-2 CRN stress lab verifying where provenance-typed cognitive-grammar routing separates from flat-noun / static-checklist routing and where it honestly fails (`R4` physical reserve exhaustion, `R6` aliased ground anchor) or adds overhead (`R5` stationary exact-lumping tie). Finite passing logs never certify eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and exact grammar accuracy never entails `Orientation (生生)` (`R7`).
