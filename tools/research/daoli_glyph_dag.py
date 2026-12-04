@@ -24,6 +24,7 @@ from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNTIME = Path("experiments/guarded-alignment-runtime")
 DATA_PATH = ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-dag.json"
 OUT_ATLAS = ROOT / "theories" / "becoming" / "DAOLI-GLYPH-ATLAS.zh.md"
 OUT_TREATISE = ROOT / "theories" / "becoming" / "DAOLI-JING-TRILAYER.zh.md"
@@ -392,7 +393,9 @@ ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
-    {"check", "diagnose", "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
+    {"check", "diagnose", "colearning", "refute", "run", "monitor", "compile",
+     "parse", "roundtrip",
+     "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
 )
 VALID_ROSETTA_SLOTS = frozenset({f"K{i}" for i in range(1, 13)} | {"F1", "F2", "S3"})
 VALID_SA_ROWS = frozenset({f"SA{i}" for i in range(1, 7)})
@@ -425,7 +428,7 @@ def build_live_lean_decl_map(repo_root: Path = ROOT) -> dict[str, set[str]]:
             continue
         rel = str(p.relative_to(lean_base)).replace("\\", "/")
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        decl_map[rel] = {m.group(1) for m in DECL_RE.finditer(txt)}
+        decl_map[rel] = {m.group(1) for m in DECL_RE.finditer(strip_lean_comments(txt, strip_strings=True))}
     return decl_map
 
 
@@ -452,6 +455,83 @@ def _check_anchor_spec(
         else:
             verified_mods.add(mod_path)
             verified_anchors.add((mod_path, decl_name))
+
+
+def check_grammar_contract(data: dict, grammar_dir: Path) -> list[str]:
+    """Check 20. Compare the glyph ledger with the grammar and its wire fixtures."""
+    runtime_dir = str(ROOT / RUNTIME)
+    if runtime_dir not in sys.path:
+        sys.path.append(runtime_dir)
+    from guarded_alignment import zh_grammar as grammar
+
+    errors = []
+    roles = {row["char"]: row["role"] for row in (*data["roots"], *data["derived"])}
+    vocab = set(roles) | set(data["strict_glue"])
+    if len(vocab) != 307:
+        errors.append("closed vocabulary must contain 307 characters")
+
+    schema = json.loads((grammar_dir / "prc_v3_adt_schema.json").read_text(encoding="utf-8"))
+    for enum in (grammar.ConstructionKind, grammar.RoleSlot, grammar.RoleKind):
+        if schema["$defs"][enum.__name__]["enum"] != [member.value for member in enum]:
+            errors.append(f"{enum.__name__} differs from the wire schema")
+
+    # The older compound ledger groups the five grammatical readings in two classes.
+    families = {"narrowing": {"modify"}, "composition": {"object", "subject_pred", "resultative", "coordinate"}}
+    if set.union(*families.values()) != {k.value for k in grammar.ConstructionKind}:
+        errors.append("compound classes must cover the five constructions")
+    compounds = data["compounds"]["structural_compounds"]
+    # These entries restrict an existing concept in the published 307-character ledger.
+    narrowing = {"界盲", "晦盲", "静读无异", "偏锁", "私探", "撤后自持", "撤后失守"}
+    if {row["word"] for row in compounds if row.get("op_type") == "narrowing"} != narrowing:
+        errors.append("narrowing compounds disagree with the glyph ledger")
+    for row in compounds:
+        if row.get("op_type") not in families:
+            errors.append(f"{row['word']} lacks a grammar construction class")
+
+    tokens = [row.token for row in grammar.CANONICAL_TOKEN_DISAMBIGUATION]
+    if len(tokens) != len(set(tokens)) or not {"通", "闭", "核"} <= set(tokens):
+        errors.append("incomplete or duplicated disambiguation tokens")
+    for token in set(tokens) | grammar._BUILTIN_SPELLINGS.keys():
+        if any(roles.get(ch) == "orientation" for ch in token):
+            errors.append(f"operator {token} has an orientation glyph")
+    if any(ch not in vocab for token in tokens for ch in token):
+        errors.append("disambiguation token outside the closed vocabulary")
+
+    for token, spelling in grammar._BUILTIN_SPELLINGS.items():
+        name = spelling.operator.removeprefix("core.")
+        signature = grammar._DOMAIN.get(name)
+        if signature is None:
+            errors.append(f"{token} missing domain operator {name}")
+            continue
+        indices, args = signature
+        if token == "通":
+            indices = ("summary", "live")
+        if (spelling.index_roles, spelling.arg_roles) != (indices, args):
+            errors.append(f"{token} disagrees with its directional signature")
+
+    golden = grammar.load_golden_json((grammar_dir / "zh_grammar_golden_v1.json").read_text(encoding="utf-8"))
+    for name, raw in golden["scopes"].items():
+        scope = grammar.scope_from_dict(raw)
+        if grammar.validate_scope(scope):
+            errors.append(f"invalid golden scope {name}")
+        if name == "math":
+            spellings = {s.text: s for s in scope.spellings}
+            for token in ("拟确", "通", "同", "闭"):
+                if spellings.get(token) != grammar._BUILTIN_SPELLINGS.get(token):
+                    errors.append(f"math scope disagrees with builtin {token}")
+            for token, operator, indices, args in (
+                ("拟确", "exact_summary", ("live", "summary"), ()),
+                ("通", "exact_summary", ("summary", "live"), ()),
+                ("Directed", "directed", (), ("src", "dst")),
+                ("Div", "div", (), ("left", "right")),
+                ("Add", "add", ("scale",), ("left", "right")),
+            ):
+                s = spellings.get(token)
+                if s is None or (s.operator, s.index_roles, s.arg_roles) != ("core." + operator, indices, args):
+                    errors.append(f"invalid ordered roles for {token}")
+    if "math" not in golden["scopes"]:
+        errors.append("missing math scope")
+    return errors
 
 
 def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set[str]] | None = None):
@@ -1364,6 +1444,12 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             errors.append(
                 f"Native Rosetta slot-anchor pin mismatch (Check 19) for {req_slot}: missing {missing_anc}"
             )
+
+    try:
+        issues = check_grammar_contract(data, repo_root / RUNTIME / "guarded_alignment")
+    except (OSError, KeyError, TypeError, ValueError, ImportError, AttributeError) as exc:
+        issues = [str(exc)]
+    errors.extend(f"Check 20: {issue}" for issue in issues)
 
     metrics = {
         "glue": len(strict_glue),

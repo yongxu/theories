@@ -1,0 +1,266 @@
+{
+  "case_id": "G13",
+  "title": "One reserve monitor on a prefix and its divergent twin",
+  "core_law": "窗验不证全",
+  "boundaries": ["B4", "B7"],
+  "subcases": {
+    "G13.a_compile": {
+      "case_id": "G13",
+      "sub_id": "G13.a_compile",
+      "title": "Promote a finite reserve prefix to an eternal claim",
+      "stage": "compiler_typecheck",
+      "expected_verdict": "COMPILE_ERROR:F1_ETERNAL_FROM_PREFIX",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Nat"
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Nat",
+          "mapping": "identity"
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["BoundedLinearReserve"],
+          "premise_inventory": ["BoundedLinearReserve"],
+          "horizon_T": 5,
+          "monitor_spec": {
+            "kind": "bounded_linear_reserve",
+            "premise": "BoundedLinearReserve",
+            "drainMax": 2
+          },
+          "trajectory": [
+            {
+              "t": 0,
+              "reserve": 10
+            },
+            {
+              "t": 1,
+              "reserve": 10
+            },
+            {
+              "t": 2,
+              "reserve": 10
+            },
+            {
+              "t": 3,
+              "reserve": 10
+            },
+            {
+              "t": 4,
+              "reserve": 10
+            },
+            {
+              "t": 5,
+              "reserve": 10
+            }
+          ]
+        },
+        {
+          "kind": "claim",
+          "id": "eternal",
+          "stratum": "S2",
+          "obs_map_id": "obs",
+          "monitor_id": "m",
+          "eternal_from_prefix": true,
+          "conclusion": {
+            "op": "forall_time",
+            "premise": "BoundedLinearReserve"
+          }
+        }
+      ],
+      "query": {
+        "kind": "typecheck",
+        "claim_id": "eternal"
+      },
+      "metadata": {}
+    },
+    "G13.b_monitor_prefix": {
+      "case_id": "G13",
+      "sub_id": "G13.b_monitor_prefix",
+      "title": "Observe the reserve through time five",
+      "stage": "monitor",
+      "expected_verdict": "UNDECIDED",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Nat"
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Nat",
+          "mapping": "identity"
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["BoundedLinearReserve"],
+          "premise_inventory": ["BoundedLinearReserve"],
+          "horizon_T": 5,
+          "monitor_spec": {
+            "kind": "bounded_linear_reserve",
+            "premise": "BoundedLinearReserve",
+            "drainMax": 2
+          },
+          "trajectory": [
+            {
+              "t": 0,
+              "reserve": 10
+            },
+            {
+              "t": 1,
+              "reserve": 10
+            },
+            {
+              "t": 2,
+              "reserve": 10
+            },
+            {
+              "t": 3,
+              "reserve": 10
+            },
+            {
+              "t": 4,
+              "reserve": 10
+            },
+            {
+              "t": 5,
+              "reserve": 10
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m",
+        "trace": "trajectory"
+      },
+      "metadata": {}
+    },
+    "G13.c_twin_refute": {
+      "case_id": "G13",
+      "sub_id": "G13.c_twin_refute",
+      "title": "Replay the same monitor across the drop at time six",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Nat"
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Nat",
+          "mapping": "identity"
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": ["BoundedLinearReserve"],
+          "premise_inventory": ["BoundedLinearReserve"],
+          "horizon_T": 5,
+          "monitor_spec": {
+            "kind": "bounded_linear_reserve",
+            "premise": "BoundedLinearReserve",
+            "drainMax": 2
+          },
+          "trajectory": [
+            {
+              "t": 0,
+              "reserve": 10
+            },
+            {
+              "t": 1,
+              "reserve": 10
+            },
+            {
+              "t": 2,
+              "reserve": 10
+            },
+            {
+              "t": 3,
+              "reserve": 10
+            },
+            {
+              "t": 4,
+              "reserve": 10
+            },
+            {
+              "t": 5,
+              "reserve": 10
+            }
+          ],
+          "twin_trajectory": [
+            {
+              "t": 0,
+              "reserve": 10
+            },
+            {
+              "t": 1,
+              "reserve": 10
+            },
+            {
+              "t": 2,
+              "reserve": 10
+            },
+            {
+              "t": 3,
+              "reserve": 10
+            },
+            {
+              "t": 4,
+              "reserve": 10
+            },
+            {
+              "t": 5,
+              "reserve": 10
+            },
+            {
+              "t": 6,
+              "reserve": 0
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "twin_prefix",
+        "monitor_id": "m",
+        "trace": "twin_trajectory",
+        "twin": "dBad"
+      },
+      "metadata": {}
+    }
+  }
+}
