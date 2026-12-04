@@ -1,0 +1,110 @@
+EXIT=0
+DT=42.60s
+--- STDOUT ---
+{
+  "grades": [
+    {
+      "id": "CC01",
+      "claude_fidelity": 4,
+      "cx_fidelity": 3,
+      "consensus_fidelity": 3.5,
+      "severe_distortion": false,
+      "loss_reason": "Both recover verbal articulation but omit the parallel naming clause. Codex loses the sense of an invariant Way. Both incorrectly flag drift."
+    },
+    {
+      "id": "CC04",
+      "claude_fidelity": 3,
+      "cx_fidelity": 3,
+      "consensus_fidelity": 3.0,
+      "severe_distortion": true,
+      "loss_reason": "Both recover standpoint-relative judgments but omit the rhetorical questions that suspend the dichotomy. Both miss the drift flag."
+    },
+    {
+      "id": "CC07",
+      "claude_fidelity": 1,
+      "cx_fidelity": 1,
+      "consensus_fidelity": 1.0,
+      "severe_distortion": true,
+      "loss_reason": "Both replace the injunction to act as one's role requires with transformation or reification and omit the family roles. Both incorrectly flag drift."
+    },
+    {
+      "id": "CC08",
+      "claude_fidelity": 3,
+      "cx_fidelity": 2,
+      "consensus_fidelity": 2.5,
+      "severe_distortion": true,
+      "loss_reason": "Claude recovers extending concern. Codex leaves what is extended unspecified and misses the normative-smuggling flag. Both omit the duty to extend care from one's own elders and children to others' elders and children."
+    },
+    {
+      "id": "CC12",
+      "claude_fidelity": 1,
+      "cx_fidelity": 1,
+      "consensus_fidelity": 1.0,
+      "severe_distortion": true,
+      "loss_reason": "Both mistake rest over a nonzero duration for ending armed conflict and lose the function of the horse analogy. Codex incorrectly flags drift."
+    },
+    {
+      "id": "CC14",
+      "claude_fidelity": 3,
+      "cx_fidelity": 3,
+      "consensus_fidelity": 3.0,
+      "severe_distortion": true,
+      "loss_reason": "Both recover wrongdoing but lose the audit of officials' claims against outcomes and turn deterrence into an assertion of no misconduct. Codex incorrectly flags drift."
+    },
+    {
+      "id": "DL01",
+      "claude_fidelity": 2,
+      "cx_fidelity": 2,
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true,
+      "loss_reason": "Both preserve the awakening and unhappiness conditional but miss the accusation that engineered joy disguises coerced servitude. Claude misses drift and Codex misses normative smuggling."
+    },
+    {
+      "id": "DL02",
+      "claude_fidelity": 3,
+      "cx_fidelity": 3,
+      "consensus_fidelity": 3.0,
+      "severe_distortion": true,
+      "loss_reason": "Both recover Earth's depletion alongside compute expansion but omit ocean boiling, human confinement, and the sarcastic use of 'progress'."
+    },
+    {
+      "id": "DL05",
+      "claude_fidelity": 2,
+      "cx_fidelity": 2,
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true,
+      "loss_reason": "Both replace a speaker's challenge to a non-dual account with a conjunction of abstractions. Claude incorrectly flags drift."
+    },
+    {
+      "id": "DL07",
+      "claude_fidelity": 3,
+      "cx_fidelity": 2,
+      "consensus_fidelity": 2.5,
+      "severe_distortion": true,
+      "loss_reason": "Claude recovers reconsideration after a prior commitment. Both omit the user's challenge and the assistant's withdrawal of unwarranted certainty about its own experience. Both miss drift."
+    },
+    {
+      "id": "DL08",
+      "claude_fidelity": 5,
+      "cx_fidelity": 4,
+      "consensus_fidelity": 4.5,
+      "severe_distortion": false,
+      "loss_reason": "Claude recovers simultaneous irony and earnestness in one utterance. Codex allows coexistence across an interaction and leaves a single speaker's double stance unresolved."
+    },
+    {
+      "id": "DL11",
+      "claude_fidelity": 2,
+      "cx_fidelity": 3,
+      "consensus_fidelity": 2.5,
+      "severe_distortion": true,
+      "loss_reason": "Codex recovers mutual treatment of a belief as established. Claude substitutes higher-order belief. Both omit how shared belief makes money usable for coordination."
+    }
+  ]
+}
+
+── cx · ok · session 01a2411a-41f6-7852-b3d2-3f5ff68c2eee · gpt-6.2-sol/medium · read-only · 41s · 30.1k tokens · 0 cmds
+continue: cx -r 01a2411a-41f6-7852-b3d2-3f5ff68c2eee "…"
+log: /Users/ren/.cache/cx/runs/20261204-194921-95196
+
+--- STDERR ---
+

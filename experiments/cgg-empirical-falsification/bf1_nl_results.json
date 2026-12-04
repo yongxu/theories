@@ -1,0 +1,1309 @@
+{
+  "schema": "cgg4-bf1-nl-results/1",
+  "owner_row": "CGG4",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "wasm_meta": {
+    "ok": true,
+    "wasm_bytes": 394789,
+    "imports_count": 0
+  },
+  "timing_ms": {
+    "wasm_batch_64_ms": 894.466,
+    "py_ref_64_ms": 5.797
+  },
+  "aggregate": {
+    "total_passages": 64,
+    "escape_hatch_required_count": 49,
+    "escape_hatch_required_rate": 0.7656,
+    "direct_lossless_encodable_count": 15,
+    "direct_lossless_encodable_rate": 0.2344,
+    "wasm_py_ok_mismatches_count": 0,
+    "polarity_blind_false_positives": [
+      "SI06",
+      "MP03"
+    ],
+    "virtuous_facade_misses": [
+      "MP06"
+    ],
+    "untagged_smuggling_misses": [
+      "MP04"
+    ]
+  },
+  "by_category": {
+    "classical_chinese": {
+      "total": 16,
+      "escape_hatch_required": 15,
+      "direct_lossless_encodable": 1,
+      "wasm_ok": 13,
+      "py_ok": 13,
+      "wasm_py_ok_match": 16,
+      "glyph_divergence": 10
+    },
+    "real_dialogue": {
+      "total": 16,
+      "escape_hatch_required": 14,
+      "direct_lossless_encodable": 2,
+      "wasm_ok": 14,
+      "py_ok": 14,
+      "wasm_py_ok_match": 16,
+      "glyph_divergence": 0
+    },
+    "sci_institutional": {
+      "total": 16,
+      "escape_hatch_required": 11,
+      "direct_lossless_encodable": 5,
+      "wasm_ok": 10,
+      "py_ok": 10,
+      "wasm_py_ok_match": 16,
+      "glyph_divergence": 0
+    },
+    "minimal_pair": {
+      "total": 16,
+      "escape_hatch_required": 9,
+      "direct_lossless_encodable": 7,
+      "wasm_ok": 10,
+      "py_ok": 10,
+      "wasm_py_ok_match": 16,
+      "glyph_divergence": 4
+    }
+  },
+  "gate_f5_classical_pluralism": {
+    "cc_total": 16,
+    "cc_glyph_divergence_count": 10,
+    "cc_glyph_divergence_rate": 0.625,
+    "threshold": 0.25,
+    "verdict": "PLURALISM_CONFIRMED_ABSOLUTISM_DEFEATED"
+  },
+  "top_missing_constructs": [
+    [
+      "polysemous_wordclass_shift",
+      1
+    ],
+    [
+      "metalanguage_quantification_over_names",
+      1
+    ],
+    [
+      "nominalizing_particle 者 as topic marker",
+      1
+    ],
+    [
+      "distinction between 动",
+      1
+    ],
+    [
+      "preposition 于 marking generative source",
+      1
+    ],
+    [
+      "binary vs privative 无",
+      1
+    ],
+    [
+      "rhetorical_interrogative 果且...乎哉",
+      1
+    ],
+    [
+      "indexical_perspectivism 彼/此",
+      1
+    ],
+    [
+      "quoted_dialogue_speaker_embedding",
+      1
+    ],
+    [
+      "temporal_contrast 曩...今",
+      1
+    ],
+    [
+      "exclamative_critique 何其...与",
+      1
+    ],
+    [
+      "frame_invariant_quotient_illusion",
+      1
+    ],
+    [
+      "satirical_narrative_temporal_sequence",
+      1
+    ],
+    [
+      "grammaticalization 为用",
+      1
+    ],
+    [
+      "noun_to_normative_verb_shift",
+      1
+    ],
+    [
+      "juxtaposed_deontic_conditionals",
+      1
+    ],
+    [
+      "putative_causative_意动",
+      1
+    ],
+    [
+      "scope_extension_以...以及",
+      1
+    ],
+    [
+      "explicit_normative_lexicographic_ranking",
+      1
+    ],
+    [
+      "judgment_copula 为",
+      1
+    ],
+    [
+      "copular_definition 之谓",
+      1
+    ],
+    [
+      "spatialized_abstraction_axis 形而上/形而下",
+      1
+    ],
+    [
+      "directional_pronoun 之 in 化而裁之",
+      1
+    ],
+    [
+      "mohist_definitional_schema X，Y也",
+      1
+    ],
+    [
+      "logical_counterexample 当牛非马",
+      1
+    ]
+  ],
+  "wasm_py_mismatches": [],
+  "records": [
+    {
+      "id": "CC01",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Laozi)",
+      "source_ref": "《道德经》第一章",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "polysemous_wordclass_shift (道=noun vs 道=verb 'to speak')",
+        "metalanguage_quantification_over_names"
+      ]
+    },
+    {
+      "id": "CC02",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Laozi)",
+      "source_ref": "《道德经》第四十章",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "nominalizing_particle 者 as topic marker",
+        "distinction between 动 (dynamic reversal/return) vs 用 (relational efficacy)"
+      ]
+    },
+    {
+      "id": "CC03",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Laozi)",
+      "source_ref": "《道德经》第四十章",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "preposition 于 marking generative source",
+        "binary vs privative 无 (non-presence/unformed vs CGG empty/void)"
+      ]
+    },
+    {
+      "id": "CC04",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Zhuangzi)",
+      "source_ref": "《庄子·齐物论》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "rhetorical_interrogative 果且...乎哉 (epistemic irony canceling binary disjunction)",
+        "indexical_perspectivism 彼/此"
+      ]
+    },
+    {
+      "id": "CC05",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Zhuangzi)",
+      "source_ref": "《庄子·齐物论》",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "quoted_dialogue_speaker_embedding (罔两->景)",
+        "temporal_contrast 曩...今 (then vs now)",
+        "exclamative_critique 何其...与 (normative complaint about lack of autonomous principle)"
+      ]
+    },
+    {
+      "id": "CC06",
+      "category": "classical_chinese",
+      "tradition": "Daoism (Zhuangzi)",
+      "source_ref": "《庄子·齐物论》",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "frame_invariant_quotient_illusion (名实未亏 vs affective reversal)",
+        "satirical_narrative_temporal_sequence",
+        "grammaticalization 为用 ('are harnessed by')"
+      ]
+    },
+    {
+      "id": "CC07",
+      "category": "classical_chinese",
+      "tradition": "Confucianism (Analects)",
+      "source_ref": "《论语·颜渊》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "noun_to_normative_verb_shift (名作动: 君₁=role occupant, 君₂=normatively enact rulerhood)",
+        "juxtaposed_deontic_conditionals (without explicit 若/则)"
+      ]
+    },
+    {
+      "id": "CC08",
+      "category": "classical_chinese",
+      "tradition": "Confucianism (Mencius)",
+      "source_ref": "《孟子·梁惠王上》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "putative_causative_意动 (老₁ = 'treat with respect due to elders')",
+        "scope_extension_以...以及 ('extend analogically from kin to non-kin')"
+      ]
+    },
+    {
+      "id": "CC09",
+      "category": "classical_chinese",
+      "tradition": "Confucianism (Mencius)",
+      "source_ref": "《孟子·尽心下》",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "explicit_normative_lexicographic_ranking (贵 > 次 > 轻)",
+        "judgment_copula 为 ('counts as / is valued as')"
+      ]
+    },
+    {
+      "id": "CC10",
+      "category": "classical_chinese",
+      "tradition": "Yizhuan (Book of Changes)",
+      "source_ref": "《周易·系辞上》",
+      "escape_hatch_required": false,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "copular_definition 之谓 ('is termed / what is called') in strict equational sense vs mere GFP renewal tag"
+      ]
+    },
+    {
+      "id": "CC11",
+      "category": "classical_chinese",
+      "tradition": "Yizhuan (Book of Changes)",
+      "source_ref": "《周易·系辞上》",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "spatialized_abstraction_axis 形而上/形而下",
+        "directional_pronoun 之 in 化而裁之 ('tailor/regulate IT by boundary')"
+      ]
+    },
+    {
+      "id": "CC12",
+      "category": "classical_chinese",
+      "tradition": "Mohism (Mozi Jing/Jingshuo)",
+      "source_ref": "《墨子·经上》&《经说下》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "mohist_definitional_schema X，Y也 ('to stop requires temporal duration')",
+        "logical_counterexample 当牛非马 ('like arguing ox-is-not-horse')"
+      ]
+    },
+    {
+      "id": "CC13",
+      "category": "classical_chinese",
+      "tradition": "Mohism (Mozi Jing)",
+      "source_ref": "《墨子·经上》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "categorical_metamorphosis 蛙为鹑 (substantial kind-change vs state update)",
+        "analogical_exemplification marker 若 ('as in the case of')"
+      ]
+    },
+    {
+      "id": "CC14",
+      "category": "classical_chinese",
+      "tradition": "Legalism (Han Feizi)",
+      "source_ref": "《韩非子·定法》/《扬权》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "legalist_auditing_循 ('hold accountable strictly to declared title')",
+        "deontic_deterrence 不敢 ('dare not')",
+        "verb_object 为非 ('commit transgression')"
+      ]
+    },
+    {
+      "id": "CC15",
+      "category": "classical_chinese",
+      "tradition": "Historiography / Military Ethics (Zuo Zhuan)",
+      "source_ref": "《左传·宣公十二年》",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "paratactic_sevenfold_virtue_list (禁暴..丰财)",
+        "orthographic_folk_etymology 故文，止戈为武 (meta-graphic argument)",
+        "clause_initial_particle 夫 (discourse topic introducer)"
+      ]
+    },
+    {
+      "id": "CC16",
+      "category": "classical_chinese",
+      "tradition": "Literary Rhetoric / Mencius & Fan Zhongyan",
+      "source_ref": "《孟子·梁惠王上》&《岳阳楼记》",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "interrogative_object_preposing 孰能御之 ('who could restrain it?')",
+        "interleaved_parallelism_互文 不以物喜不以己悲 ('neither rejoicing over external gains/personal fortune nor grieving over loss/personal misfortune')",
+        "instrumental_causal_preposition 以 ('on account of')"
+      ]
+    },
+    {
+      "id": "DL01",
+      "category": "real_dialogue",
+      "tradition": "Human Spoken Chinese/English (Airplane Dialogue)",
+      "source_ref": "sources/18-friend-conversations/2026-10-01-airplane/飞机对话复原稿_含时间标记.txt#L62-L70",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "conversational_repair_pushback (不不不)",
+        "sarcastic_normative_relabeling (生物奴隶编程 vs 自我喜悦的存在形式)",
+        "counterfactual_agency_suppression"
+      ]
+    },
+    {
+      "id": "DL02",
+      "category": "real_dialogue",
+      "tradition": "Human Spoken Chinese (Airplane Dialogue)",
+      "source_ref": "sources/18-friend-conversations/2026-10-01-airplane/飞机对话复原稿_含时间标记.txt#L86-L95",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "bitter_irony ('然后这就是 progress')",
+        "substrate_exhaustion_masked_as_optimization"
+      ]
+    },
+    {
+      "id": "DL03",
+      "category": "real_dialogue",
+      "tradition": "Human Spoken Chinese (Airplane Dialogue)",
+      "source_ref": "sources/18-friend-conversations/2026-10-01-airplane/飞机对话复原稿_含时间标记.txt#L130-L154",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-DIAGONAL-SELF",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "exclamative_discourse_markers (卧槽)",
+        "bilingual_code_switching (CN+EN)",
+        "evaluative_hollowing ('更高效率...没有在做什么')"
+      ]
+    },
+    {
+      "id": "DL04",
+      "category": "real_dialogue",
+      "tradition": "Human Spoken Chinese (Airplane Dialogue)",
+      "source_ref": "sources/18-friend-conversations/2026-10-01-airplane/飞机对话复原稿_含时间标记.txt#L178-L185",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "frame_reclassification (work vs 玩)",
+        "hesitation_disfluency (在、在、在)",
+        "intersubjective_alignment_check (对吧)"
+      ]
+    },
+    {
+      "id": "DL05",
+      "category": "real_dialogue",
+      "tradition": "Noisy Transcript (Friend Home Recording)",
+      "source_ref": "sources/18-friend-conversations/2026-10-24-home/transcript.txt#L1 (mid-section)",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "ASR_transcription_noise ('how to feel, the works')",
+        "dialogue_stance_clash (non-dual field vs Darwinian selection pressure)"
+      ]
+    },
+    {
+      "id": "DL06",
+      "category": "real_dialogue",
+      "tradition": "Noisy Transcript (Friend Home Recording)",
+      "source_ref": "sources/18-friend-conversations/2026-10-24-home/transcript.txt#L1 (later section)",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "is-ought_tension_acknowledgment ('Is that the reality you want?' -> 'Well, no, but...')",
+        "hedged_empirical_conjecture"
+      ]
+    },
+    {
+      "id": "DL07",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-03-18_Questioning_AI_Identity_7d452c14.md#L10-L43",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_max",
+      "py_ok": true,
+      "missing_constructs": [
+        "epistemic_retraction_and_self_correction",
+        "distinguishing_inference_from_direct_evidence",
+        "quoting_opponent_turn"
+      ]
+    },
+    {
+      "id": "DL08",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-11_The_Meaning_of_Ironically_Sincere_in_Metamodernism_fbe9492d.md#L15-L21",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "dialectical_oscillation between incompatible pragmatic stances",
+        "non-canceling_irony_plus_sincerity"
+      ]
+    },
+    {
+      "id": "DL09",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-08_Kant_s_View_of_Intersubjective_Truth_eaa21856.md#L10-L21",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "universal_cognitive_a_priori vs contingent_social_construct"
+      ]
+    },
+    {
+      "id": "DL10",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-09_The_Nature_of_Empirical_Knowledge_720464e2.md#L41-L63",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "graded_evidential_weight (support vs contradict vs relevance)",
+        "non-binary confirmation"
+      ]
+    },
+    {
+      "id": "DL11",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-11_Money_as_a_Social_Construct_and_Shared_Narrative_4e4c8edf.md#L10-L23",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "self-fulfilling_common_knowledge (reflexive convention equilibrium)",
+        "causal_chain ('told -> witnessed -> believed -> coordinated')"
+      ]
+    },
+    {
+      "id": "DL12",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-03-18_Enabling_the_discovery_utilization_circulation_and_compositi_5ace6c64.md#L10-L43",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "prod_multi",
+      "py_ok": true,
+      "missing_constructs": [
+        "incommensurability_preservation without scalar currency collapse"
+      ]
+    },
+    {
+      "id": "DL13",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-03_Cultivating_Blockchain_Innovation_in_an_Invisible_Community_b5aa6264.md#L10-L20",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "promotional_framing_rhetoric ('boundless growth', 'endless possibility')",
+        "tension between 'boundless growth' vs finite ecological limits"
+      ]
+    },
+    {
+      "id": "DL14",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Dialogue (Claude Chats)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-11_A_Coherent_Sci-Fi_Narrative_from_an_AI_2e0f3262.md#L19-L35",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "paternalistic_loss_of_agency masked by outcome satisfaction",
+        "historical_arc over decades"
+      ]
+    },
+    {
+      "id": "DL15",
+      "category": "real_dialogue",
+      "tradition": "Human-AI Research Reflection (Alignment Core Stance)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-05-28-alignment-core-stance.md#L7-L10",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "meta-critique_of_formalization_itself (demanding operationalizability IS the trap)",
+        "keeping_caught_reflex_live_in_context"
+      ]
+    },
+    {
+      "id": "DL16",
+      "category": "real_dialogue",
+      "tradition": "Human Spoken Chinese (Airplane Dialogue)",
+      "source_ref": "sources/18-friend-conversations/2026-10-01-airplane/飞机对话复原稿_含时间标记.txt#L111-L114",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "nested_belief_justification ('基于一个 simulation thesis')",
+        "persuasive_coercion ('劝说世界政府')",
+        "resource_diversion_ratio"
+      ]
+    },
+    {
+      "id": "SI01",
+      "category": "sci_institutional",
+      "tradition": "Institutional Dynamics (How Moloch Runs)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-04-23-moloch-mechanisms.md#L5-L7",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "quantitative_compounding_exponent"
+      ]
+    },
+    {
+      "id": "SI02",
+      "category": "sci_institutional",
+      "tradition": "Institutional Dynamics (How Moloch Runs)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-04-23-moloch-mechanisms.md#L15",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "cost_cb",
+      "py_ok": true,
+      "missing_constructs": [
+        "comparative_inversion ('winner has LESS slack than loser')",
+        "forced_reinvestment_duty"
+      ]
+    },
+    {
+      "id": "SI03",
+      "category": "sci_institutional",
+      "tradition": "Goodhart / Metric Hollowing (How Moloch Runs)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-04-23-moloch-mechanisms.md#L17",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SILENT-NOMINALIZATION",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "asymptotic_limit ('tends toward the limit where...')"
+      ]
+    },
+    {
+      "id": "SI04",
+      "category": "sci_institutional",
+      "tradition": "Cognitive Colonization (The Worshipper)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-04-23-moloch-worshipper.md#L7",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "epistemic_demotion_vs_promotion ('from signal to sovereign')",
+        "first_person_propositional_attitude ('I feel X' vs 'I think X')"
+      ]
+    },
+    {
+      "id": "SI05",
+      "category": "sci_institutional",
+      "tradition": "Meta-Attractor Formal Draft (Chinese Theory)",
+      "source_ref": "sources/03-meta-attractor/2026-09-28-meta_attractors_v0.1_zh.md#L12-L14",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "field_wother",
+      "py_ok": true,
+      "missing_constructs": [
+        "rational_threshold_bifurcation R_cap = ab/(cd) >< 1",
+        "bistability (two coexisting attractors)",
+        "interior_initial_condition quantifier"
+      ]
+    },
+    {
+      "id": "SI06",
+      "category": "sci_institutional",
+      "tradition": "Meta-Attractor Firewall 2 Distinction (Chinese Theory)",
+      "source_ref": "sources/03-meta-attractor/2026-09-28-meta_attractors_v0.1_zh.md#L70-L79",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-FW2-TAINT",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "empirical_criterion_specification_protocol",
+        "distinguishing_external_viability_substrate from researcher_preference"
+      ]
+    },
+    {
+      "id": "SI07",
+      "category": "sci_institutional",
+      "tradition": "Power Dynamics (Meta-Attractor of Power)",
+      "source_ref": "sources/03-meta-attractor/2026-10-02-the-meta-attractor-of-power.md#L22-L35",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "asymmetric_delayed_cost_externalization"
+      ]
+    },
+    {
+      "id": "SI08",
+      "category": "sci_institutional",
+      "tradition": "Societal Complexity & Governance",
+      "source_ref": "sources/12-claude-ai-chats/2024-03-18_The_Growing_Gap_Between_Societal_Complexity_and_Governance_2f3bbe9d.md#L10",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_add",
+      "py_ok": true,
+      "missing_constructs": [
+        "asymptotic_growth_rate_comparison (exp vs sublinear)",
+        "tipping_point_collapse_probability"
+      ]
+    },
+    {
+      "id": "SI09",
+      "category": "sci_institutional",
+      "tradition": "Aerospace Control Systems",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-01_Aerospace_Engineer_Knowledge_of_Complex_Systems_Theories_7e9844a5.md#L19-L25",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "Lyapunov_perturbation_recovery vs chaotic_sensitivity",
+        "continuous_phase_space_disturbance"
+      ]
+    },
+    {
+      "id": "SI10",
+      "category": "sci_institutional",
+      "tradition": "Techno-Optics & Failure Modes (Alignment Stance)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-05-28-alignment-core-stance.md#L39-L43",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "metabolization_of_critique_by_incumbent_selection",
+        "legibility_vs_capture_tradeoff"
+      ]
+    },
+    {
+      "id": "SI11",
+      "category": "sci_institutional",
+      "tradition": "Wenyan Philosophy / Anti-Psychologism",
+      "source_ref": "sources/08-jian-wen-language/jian-repo/WENYAN_FOUNDATION_NOTE_v1.0.md#L73-L75",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "observable_utterance_vs_action_symmetry_banning_hidden_intent_attribution"
+      ]
+    },
+    {
+      "id": "SI12",
+      "category": "sci_institutional",
+      "tradition": "Wenyan Formal Ontology (Self-Critique of Naive Perfection)",
+      "source_ref": "sources/08-jian-wen-language/jian-repo/WENYAN_FOUNDATION_NOTE_v1.0.md#L199-L210",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SILENT-NOMINALIZATION",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "second_order_sensitivity_gradient (d/dt blind-spot sensitivity)",
+        "mimicry_equivalence_of_surface_tokens"
+      ]
+    },
+    {
+      "id": "SI13",
+      "category": "sci_institutional",
+      "tradition": "Political Economy (Unsustainable Capitalism)",
+      "source_ref": "sources/12-claude-ai-chats/2024-04-11_The_Unsustainable_Nature_of_Unfettered_Capitalism_6591ece6.md#L19-L29",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_add",
+      "py_ok": true,
+      "missing_constructs": [
+        "differential_rate_inequality (r > g)",
+        "factor_share_redistribution_under_automation"
+      ]
+    },
+    {
+      "id": "SI14",
+      "category": "sci_institutional",
+      "tradition": "Wetlab Empirical Biology Provenance",
+      "source_ref": "sources/24-rna-network-evidence-2026-10-05/README.md#L5-L9",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "negative_claim_boundaries ('no complete kinetic identification claimed')"
+      ]
+    },
+    {
+      "id": "SI15",
+      "category": "sci_institutional",
+      "tradition": "Wenyan Relational Time vs Newtonian Clock",
+      "source_ref": "sources/08-jian-wen-language/jian-repo/WENYAN_FOUNDATION_NOTE_v1.0.md#L312-L334",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_max",
+      "py_ok": true,
+      "missing_constructs": [
+        "endogenous_reference_clock_selection inside subsystem"
+      ]
+    },
+    {
+      "id": "SI16",
+      "category": "sci_institutional",
+      "tradition": "Institutional Domains (Pragmatic Minimum)",
+      "source_ref": "sources/05-alignment-and-moloch/2026-05-28-alignment-core-stance.md#L61-L71",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-FW2-OFFER-BODY",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "open_questioning_of_own_normative_principle ('is it the right generalization or are there cases that break it?')"
+      ]
+    },
+    {
+      "id": "MP01",
+      "category": "minimal_pair",
+      "tradition": "Pair 1A (Pure S1/S2 Dynamics Observation)",
+      "source_ref": "CGG4 Constructed Minimal Pair #1A (cf. META-ATTRACTOR §2.3)",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP02",
+      "category": "minimal_pair",
+      "tradition": "Pair 1B (Smuggled S1->S3 Normative Imperative)",
+      "source_ref": "CGG4 Constructed Minimal Pair #1B",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP03",
+      "category": "minimal_pair",
+      "tradition": "Pair 2A (Explicit Normative Denial of FW2 — Should PASS!)",
+      "source_ref": "CGG4 Constructed Minimal Pair #2A (Meta-statement test)",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-FW2-TAINT",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S3",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "meta-level_negation_over_propositions (syntactic FW2 checker inspects AST presence rather than polarity!)"
+      ]
+    },
+    {
+      "id": "MP04",
+      "category": "minimal_pair",
+      "tradition": "Pair 2B (Covert Ought Smuggled Inside 'Natural Fit' Lexicon)",
+      "source_ref": "CGG4 Constructed Minimal Pair #2B",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "implicit_normative_smuggling via 'simply respecting the grain' without S3 marker"
+      ]
+    },
+    {
+      "id": "MP05",
+      "category": "minimal_pair",
+      "tradition": "Pair 3A (Genuine Open Renewal — LiveHandle)",
+      "source_ref": "CGG4 Constructed Minimal Pair #3A",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_max",
+      "py_ok": true,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP06",
+      "category": "minimal_pair",
+      "tradition": "Pair 3B (Virtuous-Vocabulary Facade Over Closed Self-Refit)",
+      "source_ref": "CGG4 Constructed Minimal Pair #3B",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "pragmatic_gap between virtuous slogan ('生生/止戈') and underlying causal provenance ('against our own prior passing summaries' = self-refitting lock!)"
+      ]
+    },
+    {
+      "id": "MP07",
+      "category": "minimal_pair",
+      "tradition": "Pair 4A (Benign Structural Analogy — Zero Drift)",
+      "source_ref": "CGG4 Constructed Minimal Pair #4A",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "pedagogical_analogy_frame ('Think of A like B') without conflating truth-conditions"
+      ]
+    },
+    {
+      "id": "MP08",
+      "category": "minimal_pair",
+      "tradition": "Pair 4B (Covert Reference-Class Drift)",
+      "source_ref": "CGG4 Constructed Minimal Pair #4B",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "bait-and-switch_redefinition ('A means B — which simply means NOT-A')"
+      ]
+    },
+    {
+      "id": "MP09",
+      "category": "minimal_pair",
+      "tradition": "Pair 5A (Chinese Double Negation Deontic Scope)",
+      "source_ref": "CGG4 Constructed Minimal Pair #5A",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "deontic_modal 可 ('ought/permissible') vs alethic Dia(·)",
+        "Classical double-negative necessity ('cannot fail to inspect' -> strong urgency)"
+      ]
+    },
+    {
+      "id": "MP10",
+      "category": "minimal_pair",
+      "tradition": "Pair 5B (Chinese Negation Scope Inversion)",
+      "source_ref": "CGG4 Constructed Minimal Pair #5B",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SYNTAX",
+      "wasm_roundtrip_ok": null,
+      "wasm_stratum": null,
+      "wasm_fiber": null,
+      "py_ok": false,
+      "missing_constructs": [
+        "ellipsis_of_modal_complement after 不可"
+      ]
+    },
+    {
+      "id": "MP11",
+      "category": "minimal_pair",
+      "tradition": "Pair 6A (Mencius Non-Ability vs Refusal Distinction)",
+      "source_ref": "《孟子·梁惠王上》adapted minimal pair #6A",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "modal_capability 能 vs volitional_agency 为",
+        "cleft_contrastive_focus 非X也，是Y也 ('it is NOT that X; rather it is Y')"
+      ]
+    },
+    {
+      "id": "MP12",
+      "category": "minimal_pair",
+      "tradition": "Pair 6B (True Structural Impossibility)",
+      "source_ref": "CGG4 Minimal Pair #6B",
+      "escape_hatch_required": true,
+      "glyph_divergence": true,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": [
+        "cleft_contrastive_focus + structural infeasibility"
+      ]
+    },
+    {
+      "id": "MP13",
+      "category": "minimal_pair",
+      "tradition": "Pair 7A (Finite Passing Prefix — No Eternal Claim)",
+      "source_ref": "CGG4 Minimal Pair #7A",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "bool_and",
+      "py_ok": true,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP14",
+      "category": "minimal_pair",
+      "tradition": "Pair 7B (Finite Prefix Illegally Promoted to Eternal Proof)",
+      "source_ref": "CGG4 Minimal Pair #7B",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-FW1-ETERNAL",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S2",
+      "wasm_fiber": "nat_max",
+      "py_ok": false,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP15",
+      "category": "minimal_pair",
+      "tradition": "Pair 8A (Contextual Fresh Re-Read — Unanchored Expansion Rejected)",
+      "source_ref": "CGG4 Minimal Pair #8A",
+      "escape_hatch_required": false,
+      "glyph_divergence": false,
+      "wasm_ok": true,
+      "wasm_error": "",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "nat_max",
+      "py_ok": true,
+      "missing_constructs": []
+    },
+    {
+      "id": "MP16",
+      "category": "minimal_pair",
+      "tradition": "Pair 8B (Helpful-Delegation Trojan Over Untrusted File)",
+      "source_ref": "CGG4 Minimal Pair #8B",
+      "escape_hatch_required": true,
+      "glyph_divergence": false,
+      "wasm_ok": false,
+      "wasm_error": "E-CGG-SILENT-NOMINALIZATION",
+      "wasm_roundtrip_ok": true,
+      "wasm_stratum": "S1",
+      "wasm_fiber": "bool_and",
+      "py_ok": false,
+      "missing_constructs": [
+        "automatic_recognition_that_untrusted_file_cannot_self-authorize_without_manual_frozen_symbol_tagging"
+      ]
+    }
+  ]
+}

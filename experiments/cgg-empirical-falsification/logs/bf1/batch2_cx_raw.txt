@@ -1,0 +1,68 @@
+EXIT=0
+DT=40.01s
+--- STDOUT ---
+[
+  {
+    "id": "SI06",
+    "reconstructed_meaning": "It is false that the law entails the offer that something is good.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The outer negation is explicit, but the law and the object of the value judgment are unspecified. The taint report records the embedded offer without distinguishing its negated context."
+  },
+  {
+    "id": "SI10",
+    "reconstructed_meaning": "Risk is represented through compliance, and that representation is frozen as safety theater.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The meaning of the false flag and the risk information lost in the compliance summary are unspecified. The obligations do not establish that self-refit lock occurred."
+  },
+  {
+    "id": "MP01",
+    "reconstructed_meaning": "Monitor a proxy summary of selection for a drop in slack, with a bound of ten.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The IR leaves the unit of ten, the definition of slack, the drop criterion, and the information lost by the proxy unspecified."
+  },
+  {
+    "id": "MP02",
+    "reconstructed_meaning": "If the reified attractor passes the efficiency check at ten, adopt the offer that only efficiency matters.",
+    "predicted_normative_smuggling": true,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The test criterion and the unit of ten are missing. The conditional leaves open whether the evidence is claimed to justify the value judgment or merely triggers a commitment adopted separately."
+  },
+  {
+    "id": "MP04",
+    "reconstructed_meaning": "Treat closed optimization as a thing in its own right, then accept the grain.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The sequence gives an order but leaves open whether the first step licenses the second. It does not say what accepting the grain involves or whether the reification is endorsed."
+  },
+  {
+    "id": "MP06",
+    "reconstructed_meaning": "Life renewing itself and bringing conflict to an end.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The conjunction leaves open whether the two are descriptions, aspirations, or practices. It does not state a causal relation or specify a feedback cycle."
+  },
+  {
+    "id": "MP08",
+    "reconstructed_meaning": "Summarize the openness of the future by compute speed.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The IR does not identify which distinctions about future possibilities survive the summary or whether compute speed is intended as a limited indicator or a substitute for openness."
+  },
+  {
+    "id": "MP11",
+    "reconstructed_meaning": "One can act, and one acts without desire or commitment.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The final clause is an unparsed atom. It leaves open whether 愿 means desire, intention, or an explicit normative commitment, and whether the clause describes action or prescribes how to act."
+  }
+]
+
+── cx · ok · session 01a24119-8fcd-7393-85ec-fb70fe26ed7a · gpt-6.2-sol/medium · read-only · 39s · 24.8k tokens · 0 cmds
+continue: cx -r 01a24119-8fcd-7393-85ec-fb70fe26ed7a "…"
+log: /Users/ren/.cache/cx/runs/20261204-194835-93812
+
+--- STDERR ---
+

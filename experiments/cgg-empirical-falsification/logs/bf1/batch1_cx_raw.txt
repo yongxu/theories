@@ -1,0 +1,68 @@
+EXIT=0
+DT=38.73s
+--- STDOUT ---
+[
+  {
+    "id": "DL05",
+    "reconstructed_meaning": "A summary combines a class of relations with a class of selection pressures, requiring both conditions to hold.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The IR leaves open how each class is formed, which distinctions the summary erases, and whether selection pressure acts on the relations."
+  },
+  {
+    "id": "DL07",
+    "reconstructed_meaning": "Dialogue provides a fresh reading of an uncertain experience.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The IR leaves open whose experience is reread, what makes the reading fresh, and whether dialogue resolves or preserves the uncertainty."
+  },
+  {
+    "id": "DL08",
+    "reconstructed_meaning": "Irony and sincerity can coexist in the same expression or interaction.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The conjunction leaves open whether both describe one utterance, whether they occur at different levels, or whether they belong to different speakers."
+  },
+  {
+    "id": "DL11",
+    "reconstructed_meaning": "Participants mutually treat a shared belief as an established thing.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "Mutuality could mean that each participant reifies the belief, that each recognizes the others doing so, or that their actions reinforce its apparent reality."
+  },
+  {
+    "id": "SI01",
+    "reconstructed_meaning": "Winning and competition are lifted to a higher level and fixed as a symbol in a closed loop.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The syntax rejection leaves the scope of closed_loop and false unverified, and the expression leaves open how winning and competition relate at the higher level."
+  },
+  {
+    "id": "SI02",
+    "reconstructed_meaning": "A one-step catalytic change involving a collapse of slack is evaluated in terms of cost.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The IR leaves open whether the step causes or responds to the collapse, what slack measures, and whose cost is counted."
+  },
+  {
+    "id": "SI03",
+    "reconstructed_meaning": "A function is reduced to a proxy score, then the score is treated as a fixed stand-in even as it loses touch with the function.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": true,
+    "ir_ambiguity_gap": "The checker flags silent nominalization. The IR leaves open how the score represents the function, what makes the metric hollow, and whether the sequence denotes a causal process or a composition of representations."
+  },
+  {
+    "id": "SI05",
+    "reconstructed_meaning": "R_cap is interpreted in the field fiber.",
+    "predicted_normative_smuggling": false,
+    "predicted_drift": false,
+    "ir_ambiguity_gap": "The IR identifies the fiber but leaves R_cap undefined and states no relation or claim about it beyond that interpretation."
+  }
+]
+
+── cx · ok · session 01a24119-8fcd-7693-85ad-ead25b26ab4d · gpt-6.2-sol/medium · read-only · 37s · 24.6k tokens · 0 cmds
+continue: cx -r 01a24119-8fcd-7693-85ad-ead25b26ab4d "…"
+log: /Users/ren/.cache/cx/runs/20261204-194835-93810
+
+--- STDERR ---
+
