@@ -295,9 +295,24 @@ theorem umegakiRelEnt_unitary_invariant {m : Type*} [Fintype m] [DecidableEq m]
   rw [hW]
 
 /-- **Petz Exact-Recovery Equality (`umegakiRelEnt_eq_of_petz_exact_recovery`):**
-Whenever `QuantumOperatorLayer.petzChannel Φ σw τw` recovers `ρ` (`R_{σ,Φ}(Φ(ρ)) = ρ`),
-relative entropy suffers zero information loss: `D(Φ(ρ) ‖ Φ(σ)) = D(ρ ‖ σ)`. -/
+Whenever the rank-deficient CPTP Petz recovery channel `QuantumOperatorLayer.petzSupportChannel`
+recovers `ρ` (`R_{σ,Φ}(Φ(ρ)) = ρ`) under `SupportLe ρ.mat σ.mat`, relative entropy suffers zero
+information loss: `D(Φ(ρ) ‖ Φ(σ)) = D(ρ ‖ σ)`. -/
 theorem umegakiRelEnt_eq_of_petz_exact_recovery {ι m n : Type*} [Fintype ι]
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι m n) (ρ σ : DensityState m)
+    (hsupp : SupportLe ρ.mat σ.mat)
+    (σw : SpectralWitness σ.mat) (τw : SpectralWitness (Φ.apply σ.mat))
+    (hrecρ : (letI := σ.nonempty
+      petzSupportChannel Φ σw τw σ.psd (Φ.apply_psd σ.psd)).apply (Φ.apply ρ.mat) = ρ.mat) :
+    umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) = umegakiRelEnt ρ σ := by
+  letI := σ.nonempty
+  exact umegakiRelEnt_invariant_of_reversible Φ
+    (petzSupportChannel Φ σw τw σ.psd (Φ.apply_psd σ.psd)) ρ σ
+    hsupp hrecρ (petzSupport_fixes_reference Φ σ σw τw)
+
+/-- Full-rank compatibility wrapper for `petzChannel` exact recovery. -/
+theorem umegakiRelEnt_eq_of_petz_pos_exact_recovery {ι m n : Type*} [Fintype ι]
     [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (Φ : KrausChannel ι m n) (ρ σ : DensityState m)
     (σw : PosSpectralWitness σ.mat) (τw : PosSpectralWitness (Φ.apply σ.mat))

@@ -19,7 +19,7 @@ or noise bounds on real continual-learning training runs.
 
 namespace PassThrough
 
-open scoped BigOperators
+open scoped BigOperators RealInnerProductSpace
 open ConstructiveSynthesis.SGDTracking
 
 /-! ## Section 2: Unconstrained Moving-Target SGD Weight Flow & Eternal `Becoming.Viability.Kernel` -/
@@ -109,6 +109,11 @@ theorem unconstrained_sgd_asymptotic_passthrough_floor {L d : ℕ}
 
 /-! ## Section 3: Euclidean Ball Projection & Unconditional Projected Weight-Flow Viability -/
 
+private lemma toLp_inner_eq_eucDot {m : ℕ} (x y : Fin m → ℝ) :
+    ⟪(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin m)), WithLp.toLp 2 y⟫ = eucDot x y := by
+  rw [EuclideanSpace.inner_toLp_toLp, star_trivial]
+  simp [eucDot, dotProduct, mul_comm]
+
 /-- Closed Euclidean ball projection `projBall r v` in `Fin m → ℝ` for radius `r ≥ 0`. -/
 noncomputable def projBall {m : ℕ} (r : ℝ) (v : Fin m → ℝ) : Fin m → ℝ :=
   if eucNorm v ≤ r then v else (r / eucNorm v) • v
@@ -133,66 +138,50 @@ theorem eucDot_projBall_sub_nonneg {m : ℕ} {r : ℝ} (hr : 0 ≤ r)
   unfold projBall
   split_ifs with h
   · simp [eucDot_zero_left]
-  · have hpos : 0 < eucNorm u := lt_of_le_of_lt hr (lt_of_not_ge h)
-    let t : ℝ := r / eucNorm u
-    have ht0 : 0 ≤ t := div_nonneg hr hpos.le
-    have ht1 : t < 1 := (div_lt_one hpos).mpr (lt_of_not_ge h)
-    have hcoeff : 0 ≤ 1 - t := sub_nonneg.mpr ht1.le
-    have heq1 : u - t • u = (1 - t) • u := by
-      funext i
-      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-      ring
-    change 0 ≤ eucDot (u - t • u) (t • u - y)
-    rw [heq1, eucDot_smul_left, eucDot_sub_right, eucDot_smul_right]
-    have hdot_le : eucDot u y ≤ r * eucNorm u := by
-      have hcs := abs_eucDot_le_mul_eucNorm u y
-      have h1 : eucDot u y ≤ eucNorm u * eucNorm y := le_trans (le_abs_self _) hcs
-      have h2 : eucNorm u * eucNorm y ≤ eucNorm u * r := mul_le_mul_of_nonneg_left hy hpos.le
-      linarith
-    have hru : t * eucDot u u = r * eucNorm u := by
-      dsimp only [t]
-      change t * eucSqNorm u = r * eucNorm u
-      dsimp only [t]
-      rw [← eucNorm_sq u]
+  · set U : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 u
+    set Y : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 y
+    have hU : ‖U‖ = eucNorm u := eucSpace_norm_eq_eucNorm u
+    have hY : ‖Y‖ ≤ r := by simpa [Y, eucSpace_norm_eq_eucNorm] using hy
+    have hpos : 0 < ‖U‖ := by rw [hU]; exact lt_of_le_of_lt hr (lt_of_not_ge h)
+    have hcoeff : 0 ≤ 1 - r / ‖U‖ := sub_nonneg.mpr ((div_le_one hpos).mpr (by linarith [not_le.mp h]))
+    have hinner : ⟪U, Y⟫ ≤ r * ‖U‖ :=
+      (real_inner_le_norm U Y).trans (mul_le_mul_of_nonneg_left hY hpos.le)
+    have hru : (r / ‖U‖) * ⟪U, U⟫ = r * ‖U‖ := by
+      rw [real_inner_self_eq_norm_sq]
       field_simp [hpos.ne']
-    rw [hru]
-    exact mul_nonneg hcoeff (sub_nonneg.mpr hdot_le)
+    rw [← toLp_inner_eq_eucDot, WithLp.toLp_sub, WithLp.toLp_sub, WithLp.toLp_smul, ← hU]
+    have hsub : U - (r / ‖U‖) • U = (1 - r / ‖U‖) • U := by rw [sub_smul, one_smul]
+    rw [hsub, real_inner_smul_left, inner_sub_right, real_inner_smul_right, hru]
+    exact mul_nonneg hcoeff (sub_nonneg.mpr hinner)
 
 /-- **Non-Expansiveness of Euclidean Ball Projection (`projBall_nonexpansive`):**
 For `0 ≤ r`, `eucNorm (projBall r u - projBall r v) ≤ eucNorm (u - v)`. -/
 theorem projBall_nonexpansive {m : ℕ} {r : ℝ} (hr : 0 ≤ r) (u v : Fin m → ℝ) :
     eucNorm (projBall r u - projBall r v) ≤ eucNorm (u - v) := by
-  set pu := projBall r u
-  set pv := projBall r v
-  have h1 : 0 ≤ eucDot (u - pu) (pu - pv) :=
-    eucDot_projBall_sub_nonneg hr u pv (projBall_norm_le hr v)
-  have h2 : 0 ≤ eucDot (v - pv) (pv - pu) :=
-    eucDot_projBall_sub_nonneg hr v pu (projBall_norm_le hr u)
-  have h2' : 0 ≤ eucDot (pv - v) (pu - pv) := by
-    have heq1 : pv - v = -(v - pv) := by funext i; simp only [Pi.sub_apply, Pi.neg_apply]; ring
-    have heq2 : pu - pv = -(pv - pu) := by funext i; simp only [Pi.sub_apply, Pi.neg_apply]; ring
-    rw [heq1, heq2, eucDot_neg_left, eucDot_neg_right, neg_neg]
-    exact h2
-  have hsum : 0 ≤ eucDot ((u - v) - (pu - pv)) (pu - pv) := by
-    have heq : (u - v) - (pu - pv) = (u - pu) + (pv - v) := by
-      funext i; simp only [Pi.sub_apply, Pi.add_apply]; ring
-    rw [heq, eucDot_add_left]
-    exact add_nonneg h1 h2'
-  have hdot : eucSqNorm (pu - pv) ≤ eucDot (u - v) (pu - pv) := by
-    rw [eucDot_sub_left] at hsum
-    change 0 ≤ eucDot (u - v) (pu - pv) - eucSqNorm (pu - pv) at hsum
+  set U : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 u
+  set V : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 v
+  set PU : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 (projBall r u)
+  set PV : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 (projBall r v)
+  have h1 : 0 ≤ ⟪U - PU, PU - PV⟫ := by
+    simpa [U, PU, PV, toLp_inner_eq_eucDot] using
+      eucDot_projBall_sub_nonneg hr u (projBall r v) (projBall_norm_le hr v)
+  have h2 : 0 ≤ ⟪PV - V, PU - PV⟫ := by
+    have h := eucDot_projBall_sub_nonneg hr v (projBall r u) (projBall_norm_le hr u)
+    rw [← toLp_inner_eq_eucDot, WithLp.toLp_sub, WithLp.toLp_sub] at h
+    simpa [V, PU, PV, ← neg_sub PV V, ← neg_sub PU PV, inner_neg_left, inner_neg_right] using h
+  have hdot : ‖PU - PV‖ ^ 2 ≤ ⟪U - V, PU - PV⟫ := by
+    have hsum : 0 ≤ ⟪(U - V) - (PU - PV), PU - PV⟫ := by
+      rw [show (U - V) - (PU - PV) = (U - PU) + (PV - V) by abel, inner_add_left]
+      exact add_nonneg h1 h2
+    rw [inner_sub_left, real_inner_self_eq_norm_sq] at hsum
     linarith
-  have hcs : eucDot (u - v) (pu - pv) ≤ eucNorm (u - v) * eucNorm (pu - pv) :=
-    eucDot_le_mul_eucNorm (u - v) (pu - pv)
-  rw [← eucNorm_sq (pu - pv)] at hdot
-  have hle : eucNorm (pu - pv) * eucNorm (pu - pv) ≤ eucNorm (u - v) * eucNorm (pu - pv) := by
-    linarith [show eucNorm (pu - pv) ^ 2 = eucNorm (pu - pv) * eucNorm (pu - pv) by ring]
-  by_cases h0 : eucNorm (pu - pv) = 0
-  · rw [h0]
-    exact eucNorm_nonneg _
-  · have hpos : 0 < eucNorm (pu - pv) :=
-      lt_of_le_of_ne (eucNorm_nonneg _) (Ne.symm h0)
-    exact (mul_le_mul_iff_left₀ hpos).mp hle
+  have hle : ‖PU - PV‖ * ‖PU - PV‖ ≤ ‖U - V‖ * ‖PU - PV‖ := by
+    have hcs := real_inner_le_norm (U - V) (PU - PV)
+    nlinarith [norm_nonneg (PU - PV)]
+  rw [← eucSpace_norm_eq_eucNorm, ← eucSpace_norm_eq_eucNorm, WithLp.toLp_sub, WithLp.toLp_sub]
+  rcases eq_or_lt_of_le (norm_nonneg (PU - PV)) with h0 | hpos
+  · rw [← h0]; exact norm_nonneg _
+  · exact (mul_le_mul_iff_left₀ hpos).mp hle
 
 /-- Per-layer Frobenius ball projection `projLayerStack r` with radius `r` on each layer `k : Fin L`. -/
 noncomputable def projLayerStack {L d : ℕ} (r : ℝ) (w : Fin (L * (d * d)) → ℝ) :

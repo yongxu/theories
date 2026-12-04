@@ -21,7 +21,7 @@ tracking certificates live in `ConstructiveSynthesis.NonStationarySGDTracking` a
 
 namespace PassThrough
 
-open scoped BigOperators
+open scoped BigOperators RealInnerProductSpace
 open Classical
 
 /-! ## Part 1: Explicit Euclidean Inner Product & Norm on `Fin d → ℝ` -/
@@ -38,10 +38,24 @@ def eucSqNorm {d : ℕ} (x : Fin d → ℝ) : ℝ :=
 noncomputable def eucNorm {d : ℕ} (x : Fin d → ℝ) : ℝ :=
   Real.sqrt (eucSqNorm x)
 
+private lemma toLp_inner_eq_eucDot {d : ℕ} (x y : Fin d → ℝ) :
+    ⟪(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d)), WithLp.toLp 2 y⟫ = eucDot x y := by
+  rw [EuclideanSpace.inner_toLp_toLp, star_trivial]
+  simp [eucDot, dotProduct, mul_comm]
+
+private lemma toLp_norm_sq_eq_eucSqNorm {d : ℕ} (x : Fin d → ℝ) :
+    ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖ ^ 2 = eucSqNorm x := by
+  rw [← real_inner_self_eq_norm_sq, toLp_inner_eq_eucDot, eucSqNorm]
+
+/-- Isometry between `(Fin d → ℝ)` with `eucNorm` and Mathlib `EuclideanSpace ℝ (Fin d)`. -/
+theorem eucSpace_norm_eq_eucNorm {d : ℕ} (x : Fin d → ℝ) :
+    ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖ = eucNorm x := by
+  rw [norm_eq_sqrt_real_inner, toLp_inner_eq_eucDot]
+  rfl
+
 theorem eucDot_comm {d : ℕ} (x y : Fin d → ℝ) :
     eucDot x y = eucDot y x := by
-  unfold eucDot
-  exact Finset.sum_congr rfl fun i _ => mul_comm (x i) (y i)
+  rw [← toLp_inner_eq_eucDot, ← toLp_inner_eq_eucDot, real_inner_comm]
 
 theorem eucDot_zero_left {d : ℕ} (y : Fin d → ℝ) :
     eucDot 0 y = 0 := by
@@ -53,52 +67,44 @@ theorem eucDot_zero_right {d : ℕ} (x : Fin d → ℝ) :
 
 theorem eucDot_add_left {d : ℕ} (x y z : Fin d → ℝ) :
     eucDot (x + y) z = eucDot x z + eucDot y z := by
-  unfold eucDot
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [add_mul]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_add, inner_add_left,
+    toLp_inner_eq_eucDot, toLp_inner_eq_eucDot]
 
 theorem eucDot_add_right {d : ℕ} (x y z : Fin d → ℝ) :
     eucDot x (y + z) = eucDot x y + eucDot x z := by
-  rw [eucDot_comm, eucDot_add_left, eucDot_comm y x, eucDot_comm z x]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_add, inner_add_right,
+    toLp_inner_eq_eucDot, toLp_inner_eq_eucDot]
 
 theorem eucDot_sub_left {d : ℕ} (x y z : Fin d → ℝ) :
     eucDot (x - y) z = eucDot x z - eucDot y z := by
-  unfold eucDot
-  rw [← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [sub_mul]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_sub, inner_sub_left,
+    toLp_inner_eq_eucDot, toLp_inner_eq_eucDot]
 
 theorem eucDot_sub_right {d : ℕ} (x y z : Fin d → ℝ) :
     eucDot x (y - z) = eucDot x y - eucDot x z := by
-  rw [eucDot_comm, eucDot_sub_left, eucDot_comm y x, eucDot_comm z x]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_sub, inner_sub_right,
+    toLp_inner_eq_eucDot, toLp_inner_eq_eucDot]
 
 theorem eucDot_neg_left {d : ℕ} (x y : Fin d → ℝ) :
     eucDot (-x) y = -eucDot x y := by
-  unfold eucDot
-  rw [← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_neg, inner_neg_left, toLp_inner_eq_eucDot]
 
 theorem eucDot_neg_right {d : ℕ} (x y : Fin d → ℝ) :
     eucDot x (-y) = -eucDot x y := by
-  rw [eucDot_comm, eucDot_neg_left, eucDot_comm]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_neg, inner_neg_right, toLp_inner_eq_eucDot]
 
 theorem eucDot_smul_left {d : ℕ} (c : ℝ) (x y : Fin d → ℝ) :
     eucDot (c • x) y = c * eucDot x y := by
-  unfold eucDot
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [mul_assoc]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_smul, real_inner_smul_left, toLp_inner_eq_eucDot]
 
 theorem eucDot_smul_right {d : ℕ} (c : ℝ) (x y : Fin d → ℝ) :
     eucDot x (c • y) = c * eucDot x y := by
-  rw [eucDot_comm, eucDot_smul_left, eucDot_comm]
+  rw [← toLp_inner_eq_eucDot, WithLp.toLp_smul, real_inner_smul_right, toLp_inner_eq_eucDot]
 
 theorem eucSqNorm_nonneg {d : ℕ} (x : Fin d → ℝ) :
     0 ≤ eucSqNorm x := by
-  unfold eucSqNorm eucDot
-  exact Finset.sum_nonneg fun i _ => mul_self_nonneg (x i)
+  rw [← toLp_norm_sq_eq_eucSqNorm]
+  positivity
 
 theorem eucSqNorm_zero {d : ℕ} :
     eucSqNorm (0 : Fin d → ℝ) = 0 := by
@@ -106,45 +112,34 @@ theorem eucSqNorm_zero {d : ℕ} :
 
 theorem eucSqNorm_neg {d : ℕ} (x : Fin d → ℝ) :
     eucSqNorm (-x) = eucSqNorm x := by
-  unfold eucSqNorm
-  rw [eucDot_neg_left, eucDot_neg_right, neg_neg]
+  rw [← toLp_norm_sq_eq_eucSqNorm, ← toLp_norm_sq_eq_eucSqNorm, WithLp.toLp_neg, norm_neg]
 
 theorem eucSqNorm_eq_zero_iff {d : ℕ} (x : Fin d → ℝ) :
     eucSqNorm x = 0 ↔ x = 0 := by
-  constructor
-  · intro h
-    unfold eucSqNorm eucDot at h
-    have hall := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => mul_self_nonneg (x i)).mp h
-    funext i
-    exact mul_self_eq_zero.mp (hall i (Finset.mem_univ i))
-  · rintro rfl
-    exact eucSqNorm_zero
+  rw [← toLp_norm_sq_eq_eucSqNorm, sq_eq_zero_iff, norm_eq_zero, WithLp.toLp_eq_zero]
 
 theorem eucSqNorm_add {d : ℕ} (x y : Fin d → ℝ) :
     eucSqNorm (x + y) = eucSqNorm x + 2 * eucDot x y + eucSqNorm y := by
-  unfold eucSqNorm
-  rw [eucDot_add_left, eucDot_add_right, eucDot_add_right, eucDot_comm y x]
-  ring
+  simp only [← toLp_norm_sq_eq_eucSqNorm, ← toLp_inner_eq_eucDot, WithLp.toLp_add]
+  exact norm_add_sq_real _ _
 
 theorem eucSqNorm_sub {d : ℕ} (x y : Fin d → ℝ) :
     eucSqNorm (x - y) = eucSqNorm x - 2 * eucDot x y + eucSqNorm y := by
-  unfold eucSqNorm
-  rw [eucDot_sub_left, eucDot_sub_right, eucDot_sub_right, eucDot_comm y x]
-  ring
+  simp only [← toLp_norm_sq_eq_eucSqNorm, ← toLp_inner_eq_eucDot, WithLp.toLp_sub]
+  exact norm_sub_sq_real _ _
 
 theorem eucSqNorm_smul {d : ℕ} (c : ℝ) (x : Fin d → ℝ) :
     eucSqNorm (c • x) = c ^ 2 * eucSqNorm x := by
-  unfold eucSqNorm
-  rw [eucDot_smul_left, eucDot_smul_right]
-  ring
+  rw [← toLp_norm_sq_eq_eucSqNorm, ← toLp_norm_sq_eq_eucSqNorm,
+    WithLp.toLp_smul, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
 
 theorem eucNorm_nonneg {d : ℕ} (x : Fin d → ℝ) :
     0 ≤ eucNorm x :=
   Real.sqrt_nonneg _
 
 theorem eucNorm_sq {d : ℕ} (x : Fin d → ℝ) :
-    (eucNorm x) ^ 2 = eucSqNorm x :=
-  Real.sq_sqrt (eucSqNorm_nonneg x)
+    (eucNorm x) ^ 2 = eucSqNorm x := by
+  rw [← eucSpace_norm_eq_eucNorm, toLp_norm_sq_eq_eucSqNorm]
 
 theorem eucNorm_zero {d : ℕ} :
     eucNorm (0 : Fin d → ℝ) = 0 := by
@@ -152,26 +147,21 @@ theorem eucNorm_zero {d : ℕ} :
 
 theorem eucNorm_neg {d : ℕ} (x : Fin d → ℝ) :
     eucNorm (-x) = eucNorm x := by
-  simp [eucNorm, eucSqNorm_neg]
+  rw [← eucSpace_norm_eq_eucNorm, ← eucSpace_norm_eq_eucNorm, WithLp.toLp_neg, norm_neg]
 
 theorem eucNorm_sub_comm {d : ℕ} (x y : Fin d → ℝ) :
     eucNorm (x - y) = eucNorm (y - x) := by
-  have h : x - y = -(y - x) := by
-    funext i
-    simp only [Pi.sub_apply, Pi.neg_apply]
-    ring
-  rw [h, eucNorm_neg]
+  rw [← eucSpace_norm_eq_eucNorm, ← eucSpace_norm_eq_eucNorm,
+    WithLp.toLp_sub, WithLp.toLp_sub, norm_sub_rev]
 
 theorem eucNorm_smul {d : ℕ} (c : ℝ) (x : Fin d → ℝ) :
     eucNorm (c • x) = |c| * eucNorm x := by
-  unfold eucNorm
-  rw [eucSqNorm_smul, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
+  rw [← eucSpace_norm_eq_eucNorm, ← eucSpace_norm_eq_eucNorm,
+    WithLp.toLp_smul, norm_smul, Real.norm_eq_abs]
 
 theorem eucNorm_eq_zero_iff {d : ℕ} (x : Fin d → ℝ) :
     eucNorm x = 0 ↔ x = 0 := by
-  unfold eucNorm
-  rw [Real.sqrt_eq_zero (eucSqNorm_nonneg x)]
-  exact eucSqNorm_eq_zero_iff x
+  rw [← eucSpace_norm_eq_eucNorm, norm_eq_zero, WithLp.toLp_eq_zero]
 
 theorem eucNorm_pos_of_ne_zero {d : ℕ} {x : Fin d → ℝ} (hx : x ≠ 0) :
     0 < eucNorm x :=
@@ -185,56 +175,32 @@ theorem eucNorm_fin1 (x : Fin 1 → ℝ) :
 /-- Quadratic-discriminant form of Cauchy–Schwarz: `(eucDot x y)^2 ≤ eucSqNorm x * eucSqNorm y`. -/
 theorem eucDot_sq_le_mul_eucSqNorm {d : ℕ} (x y : Fin d → ℝ) :
     (eucDot x y) ^ 2 ≤ eucSqNorm x * eucSqNorm y := by
-  rcases eq_or_lt_of_le (eucSqNorm_nonneg y) with hy0 | hypos
-  · have hy : y = 0 := (eucSqNorm_eq_zero_iff y).mp hy0.symm
-    rw [hy, eucDot_zero_right, eucSqNorm_zero]
-    norm_num
-  · let t : ℝ := -(eucDot x y) / eucSqNorm y
-    have hnn : 0 ≤ eucSqNorm (x + t • y) := eucSqNorm_nonneg (x + t • y)
-    rw [eucSqNorm_add, eucDot_smul_right, eucSqNorm_smul] at hnn
-    have hmul : 0 ≤ eucSqNorm y *
-        (eucSqNorm x + 2 * (t * eucDot x y) + t ^ 2 * eucSqNorm y) :=
-      mul_nonneg hypos.le hnn
-    have halg : eucSqNorm y *
-        (eucSqNorm x + 2 * (t * eucDot x y) + t ^ 2 * eucSqNorm y) =
-        eucSqNorm x * eucSqNorm y - (eucDot x y) ^ 2 := by
-      simp only [t]
-      field_simp [hypos.ne']
-      ring
-    linarith
+  simp only [← toLp_inner_eq_eucDot, ← toLp_norm_sq_eq_eucSqNorm,
+    ← real_inner_self_eq_norm_sq, sq]
+  exact real_inner_mul_inner_self_le _ _
 
 /-- **Euclidean Cauchy–Schwarz inequality:** `|eucDot x y| ≤ eucNorm x * eucNorm y`. -/
 theorem abs_eucDot_le_mul_eucNorm {d : ℕ} (x y : Fin d → ℝ) :
     |eucDot x y| ≤ eucNorm x * eucNorm y := by
-  have hsq := eucDot_sq_le_mul_eucSqNorm x y
-  have hsqrt := Real.sqrt_le_sqrt hsq
-  rw [Real.sqrt_sq_eq_abs, Real.sqrt_mul (eucSqNorm_nonneg x)] at hsqrt
-  exact hsqrt
+  simp only [← toLp_inner_eq_eucDot, ← eucSpace_norm_eq_eucNorm]
+  exact abs_real_inner_le_norm _ _
 
 theorem eucDot_le_mul_eucNorm {d : ℕ} (x y : Fin d → ℝ) :
-    eucDot x y ≤ eucNorm x * eucNorm y :=
-  le_trans (le_abs_self (eucDot x y)) (abs_eucDot_le_mul_eucNorm x y)
+    eucDot x y ≤ eucNorm x * eucNorm y := by
+  simp only [← toLp_inner_eq_eucDot, ← eucSpace_norm_eq_eucNorm]
+  exact real_inner_le_norm _ _
 
 /-- **Euclidean triangle inequality:** `eucNorm (x + y) ≤ eucNorm x + eucNorm y`. -/
 theorem eucNorm_add_le {d : ℕ} (x y : Fin d → ℝ) :
     eucNorm (x + y) ≤ eucNorm x + eucNorm y := by
-  have hsum_nn : 0 ≤ eucNorm x + eucNorm y := add_nonneg (eucNorm_nonneg x) (eucNorm_nonneg y)
-  have hsq : eucSqNorm (x + y) ≤ (eucNorm x + eucNorm y) ^ 2 := by
-    rw [eucSqNorm_add]
-    have hcs := eucDot_le_mul_eucNorm x y
-    have hx := eucNorm_sq x
-    have hy := eucNorm_sq y
-    nlinarith
-  have hsqrt := Real.sqrt_le_sqrt hsq
-  rw [Real.sqrt_sq hsum_nn] at hsqrt
-  exact hsqrt
+  simp only [← eucSpace_norm_eq_eucNorm, WithLp.toLp_add]
+  exact norm_add_le _ _
 
 /-- Subtraction form of the Euclidean triangle inequality. -/
 theorem eucNorm_sub_le {d : ℕ} (x y : Fin d → ℝ) :
     eucNorm (x - y) ≤ eucNorm x + eucNorm y := by
-  have h : x - y = x + (-y) := sub_eq_add_neg x y
-  rw [h, ← eucNorm_neg y]
-  exact eucNorm_add_le x (-y)
+  simp only [← eucSpace_norm_eq_eucNorm, WithLp.toLp_sub]
+  exact norm_sub_le _ _
 
 
 /-! ## Section 1: Matrix Frobenius Geometry, Flattened Stacks, & Nonlinear Residual Bridge -/
@@ -356,12 +322,10 @@ theorem frobNorm_add_le {d : ℕ} (A B : Fin d → Fin d → ℝ) :
 
 theorem frobNorm_sub_le {d : ℕ} (A B : Fin d → Fin d → ℝ) :
     frobNorm (fun i j => A i j - B i j) ≤ frobNorm A + frobNorm B := by
-  have hneg : frobNorm (fun i j => -B i j) = frobNorm B := by
-    unfold frobNorm frobSqNorm matRow eucSqNorm eucDot
-    simp [mul_neg, neg_mul, neg_neg]
-  have h := frobNorm_add_le A (fun i j => -B i j)
-  rw [hneg] at h
-  simpa [sub_eq_add_neg] using h
+  have hdiff : matToVec (fun i j => A i j - B i j) = matToVec A - matToVec B := rfl
+  rw [← eucNorm_matToVec_eq_frobNorm (fun i j => A i j - B i j),
+    ← eucNorm_matToVec_eq_frobNorm A, ← eucNorm_matToVec_eq_frobNorm B, hdiff]
+  exact eucNorm_sub_le (matToVec A) (matToVec B)
 
 theorem matVec_sub {d : ℕ} (W : Fin d → Fin d → ℝ) (x y : Fin d → ℝ) :
     matVec W x - matVec W y = matVec W (x - y) := by
@@ -469,17 +433,6 @@ theorem sum_frobNorm_le_add_sqrt_mul_eucNorm {L d : ℕ} (w wStar : Fin (L * (d 
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_le_sum fun k _ => h1 k
   exact le_trans hsum (add_le_add (le_refl _) (sum_frobNorm_le_sqrt_mul_eucNorm (w - wStar)))
-
-/-- Isometry between `(Fin d → ℝ)` with `eucNorm` and Mathlib `EuclideanSpace ℝ (Fin d)`. -/
-theorem eucSpace_norm_eq_eucNorm {d : ℕ} (x : Fin d → ℝ) :
-    ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖ = eucNorm x := by
-  have hsq : ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖ ^ 2 = eucSqNorm x := by
-    rw [PiLp.norm_sq_eq_of_L2 (β := fun _ : Fin d => ℝ) (WithLp.toLp 2 x)]
-    unfold eucSqNorm eucDot
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp [Real.norm_eq_abs, sq]
-  rw [← Real.sqrt_sq (norm_nonneg (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))), hsq]
-  rfl
 
 /-- Construct a `PassThrough.ResidualVecLayer` on `EuclideanSpace ℝ (Fin d)` for one residual block. -/
 noncomputable def nonlinResidualLayer {d : ℕ} {σ : ℝ → ℝ} (hσ : IsUnitLip σ)

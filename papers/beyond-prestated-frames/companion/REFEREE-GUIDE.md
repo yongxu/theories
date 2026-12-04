@@ -54,7 +54,7 @@ BECOMING_OUT=/tmp/referee-out python3 -B -O constructive-synthesis/check_constru
 
 | Package / Track | JSON Verification Receipt (`lean/`) & UTC | SHA-256 Match | Axiom Profile |
 |---|---|---|---|
-| **`FS1`: `ResourceSpectrum`** | `resource-spectrum/resource-spectrum-verification.json` (`20261202T180027.804576Z`) | `153/153` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`); `ResourceOrder` / `GluingTree` `[]` |
+| **`FS1`: `ResourceSpectrum`** | `resource-spectrum/resource-spectrum-verification.json` (`20261202T180027.804576Z`) | `153/153` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`); `CancellativeResourceOrder` (alias `ResourceOrder`) / `GluingTree` `[]` |
 | **`FS2` + `PT1` + `S1B`–`S1D` + Core `Becoming.*`** | `becoming/becoming-verification.json` (`20261202T164633.825741Z`) | `605/605` | Strictly `[]` (`0` authored axioms, `Init`-only; includes `CatalyticOpenComposition`, `OpenSiteCapDiscovery`, `FinitePrefixFirewall`, `DeadlineCore`, `Flow`, `StockFlowCore`) |
 | **`PT1`: `PassThrough.*`** | `pass-through/pass-through-verification.json` (`20261202T180027.946021Z`) | `192/192` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`), `3/3` tamper tests |
 | **`OperationalSpace` + `S1A`** | `operational-space/operational-space-verification.json` (`20261202T172559.408501Z`) | `220/220` | `Std 3` (`CommutingBroadcast` `2835` L / `66` decls: sufficiency `#L145`, Barnum necessity `#L2755,#L2810,#L2821`; `QuantumL3`, `ClassicalL2`, `WillemsDissipative`) |
