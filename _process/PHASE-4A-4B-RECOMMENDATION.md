@@ -28,14 +28,18 @@ All figures below come directly from verified Phase 1–3 runs in `/Users/ren/th
 
 ### 1.3 Surface Compression & Local Multi-LLM Blind Eval (`(3.3)`)
 - **Density (`T1–T8`):** `Four-Channel 文` (`1,644` chars, `1,891` UTF-8 bytes, `516` est. tokens) vs `Native EN Lean 4` (`2,441` chars, `2,562` bytes, `555` est. tokens) vs `Pure Hanzi` (`713` chars, `2,139` bytes, `783` est. tokens). `文` compresses source characters by **`32.7%` (`0.673x`)** and UTF-8 bytes by **`26.2%` (`0.738x`)**, while `Pure Hanzi` inflates BPE tokens by **`+41.1%`** (`1.411x`).
-- **Accuracy & Stratum Precision (`gemini-4-neon-medium` & `-low`, `7` zero-filesystem runs):**
-  - `four_channel_wen`: **`8/8` (`100%`)** accuracy (`0%` cold-read error both without and with `Primer v1`), `0/2` false positives (`T6`, `T8`), `8/8` pinpoint keywords, **`8/8` stratum hits** (`medium` & `low`).
-  - `native_en_lean`: `8/8` accuracy, `8/8` keywords, **`7/8` stratum hits** (`medium` & `low`).
-  - `pure_hanzi`: `8/8` accuracy, **`7/8` keywords (`medium`) / `6/8` (`low`)**, `7/8` stratum hits (`low`).
+- **Accuracy, Stratum Precision & Primer Effect (`2/3` local providers: `gemini-4-neon` `7` runs + `gpt-6.2-astra-medium` `4` runs):**
+  - **`gemini-4-neon` (`medium` & `low`, `7` runs):** Saturated at `8/8` (`100%`) across all 3 arms (`0%` Primer delta); `four_channel_wen` achieved **`8/8` stratum hits** (`7/8` on `native_en_lean`, `7/8` `low` / `8/8` `medium` on `pure_hanzi`) and `8/8` pinpoint keywords (`6/8` `low` / `7/8` `medium` on `pure_hanzi`).
+  - **`gpt-6.2-astra-medium` (`4` zero-filesystem `--fresh --clean --sandboxed` runs, `0 cmds`):**
+    - `four_channel_wen` (`cold_read_no_primer`): **`7/8` (`87.5%`, `12.5%` error)**, `6/6` defects, `1/2` FP (`T8`), `0/6` FN, `7/8` keywords, **`8/8` stratum hits**, `18,681` / `965` (`268` reasoning) tokens, `29.0s`.
+    - `native_en_lean` (`cold_read_no_primer`): `6/8` (`75.0%`, `25.0%` error), `5/6` defects, `1/2` FP (`T8`), `1/6` FN (`T1`), `4/8` keywords, `7/8` stratum hits, `18,767` / `1,026` (`355` reasoning) tokens, `32.0s`.
+    - `pure_hanzi` (`cold_read_no_primer`): `6/8` (`75.0%`, `25.0%` error), `5/6` defects, `1/2` FP (`T6`), `1/6` FN (`T1`), `5/8` keywords, `7/8` stratum hits, `18,527` / `967` (`316` reasoning) tokens, `31.0s`.
+    - `four_channel_wen` (`with_primer_v1`): **`8/8` (`100.0%`, `0.0%` error)**, `6/6` defects, **`0/2` FP**, `0/6` FN, `7/8` keywords, **`8/8` stratum hits**, `20,542` / **`673` (`17` reasoning)** tokens, **`20.0s`** (`-12.5%` error, `-30.3%` output tokens, `-31.0%` latency vs cold `four_channel_wen`).
 - **Honest Negative Metrics from `(3.3)`:**
-  1. **Output/thinking token overhead (`+8.3%` to `+10.6%`):** `gemini-4-neon` consumed more output tokens reading `文` (`4,435` medium / `2,939` low; `4,731` with Primer) than `native_en_lean` (`4,011` medium / `2,714` low) and `pure_hanzi` (`3,711` medium / `2,643` low).
-  2. **Modest BPE token savings on formula-heavy specs:** Only **`7.0%`** (`0.930x`) estimated BPE input token reduction vs `native_en_lean`.
-  3. **Ceiling saturation & provider coverage gap (`1/3` local providers):** `gemini-4-neon` saturated at `8/8` even at `low` effort without `Primer v1`; Codex `cx` (`gpt-6.2-astra` / `gpt-6.2-sol`) hit usage cap until Dec 10, 2026 (`USAGE_LIMIT_BLOCKED`) and `claude` CLI was unauthenticated (`loggedIn: false`). Human cold-read timing/error rates remain unmeasured until [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) is run.
+  1. **Model-dependent output/thinking token trade-off:** On `gemini-4-neon`, reading `文` consumed **more** output tokens (`+8.3%`–`+10.6%`: `4,435` medium / `2,939` low; `4,731` with Primer) than `native_en_lean` (`4,011` / `2,714`). Conversely, on `gpt-6.2-astra-medium`, cold `文` used **fewer** output tokens (`965` vs `1,026`) and `Primer v1` cut output tokens further to `673` (`17` reasoning).
+  2. **Cold-read false positive on `T8` without `Primer v1`:** On `gpt-6.2-astra-medium` without `Primer v1`, `four_channel_wen` (`7/8`) still misclassified positive control `T8` (`val_obj : [S1]` + `[S2@V_eco]`) as `MISSING_PREMISE` (`1/2` FP) until `Primer v1` (`PR5`) was supplied (`8/8`).
+  3. **Modest BPE token savings on formula-heavy specs:** Only **`7.0%`** (`0.930x`) estimated BPE input token reduction vs `native_en_lean`.
+  4. **Incomplete third provider (`2/3` local providers):** `gemini-4-neon` and `gpt-6.2-astra` completed all arms, while `claude` CLI remained unauthenticated (`loggedIn: false`). Human cold-read timing/error rates remain unmeasured until [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) is run.
 
 ---
 
@@ -88,7 +92,7 @@ Therefore, per Ren's 3 December cross-session supplement (`CROSS-SESSION-ARCHITE
 
 ## 4. Honest Limitations & Open Risks
 
-1. **Cold-read learning curve & human validation pending:** LLM accuracy saturated at `8/8` on `gemini-4-neon`, leaving human cold-read error rates, `Primer v1` `<15 min` onboarding time, and qualitative readability unmeasured until Ren/human readers complete [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md).
-2. **LLM thinking-token tax (`+8.3%` to `+10.6%`):** Although `文` shrinks input source characters by `32.7%`, `gemini-4-neon` used more internal thinking tokens decoding compact Unicode glyphs than reading verbose English Lean 4.
+1. **Cold-read learning curve & human validation pending:** While `gemini-4-neon` saturated at `8/8`, `gpt-6.2-astra-medium` showed a real cold-read `T8` false positive without `Primer v1` (`7/8` → `8/8` with Primer). Human cold-read error rates, `Primer v1` `<15 min` onboarding time, and qualitative readability remain unmeasured until Ren/human readers complete [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md).
+2. **Model-dependent LLM thinking-token trade-off:** Although `文` shrinks input source characters by `32.7%`, `gemini-4-neon` used `+8.3%`–`+10.6%` more output/thinking tokens decoding compact Unicode glyphs than reading verbose English Lean 4, whereas `gpt-6.2-astra-medium` used fewer output tokens (`965` vs `1,026` cold; `673` with `Primer v1`).
 3. **Host-only Mathlib latency (`~25s`/module) & swap ceiling (`34.1 GiB`):** Browser WASM solves `wasm_pure` (`Fin n`, Firewall 1/2, Target B/C) instantaneously, but `host_lean_only` Mathlib proofs will remain server/local-CLI bound.
-4. **Incomplete multi-provider & SMT baselines:** `1/3` local LLMs (`gemini-4-neon`) and `0/3` local SMT binaries (`z3`/`cvc5`/`yices-smt2`) were active during M3.3b evaluation; Phase 4A's embedded pure-Rust SAT directly eliminates the external SMT installation dependency.
+4. **Incomplete third provider & SMT baselines:** `2/3` local LLMs (`gemini-4-neon`, `gpt-6.2-astra`) completed all blind eval arms (`claude` CLI remains unauthenticated under Rule 7), and `0/3` local SMT binaries (`z3`/`cvc5`/`yices-smt2`) were active during evaluation; Phase 4A's embedded pure-Rust SAT directly eliminates the external SMT installation dependency.

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -45,6 +46,10 @@ def run_lab(root: Path, rel_dir: str, timeout: int = 300) -> dict:
     # For `pkg/tests` layouts (like `guarded-alignment-runtime/tests`), set top-level
     # discovery dir & cwd to the package parent so local package imports resolve cleanly.
     top_dir = start_dir.parent if start_dir.name == "tests" else start_dir
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["DAOLI_E2E_IN_EXPERIMENT_RUNNER"] = "1"
+    env["DAOLI_E2E_IN_UNITTEST_DISCOVER"] = "1"
     t0 = time.monotonic()
     proc = subprocess.run(
         [
@@ -52,6 +57,7 @@ def run_lab(root: Path, rel_dir: str, timeout: int = 300) -> dict:
             "-s", str(start_dir), "-t", str(top_dir), "-p", "test_*.py",
         ],
         cwd=str(top_dir),
+        env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -76,11 +82,13 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     ap.add_argument("--include-historical-cohorts", action="store_true",
                     help="Also run frozen historical cohort audits (e.g. real-pipeline-audit)")
     ap.add_argument("--lab", action="append", default=[], help="Run only specific lab path(s)")
+    ap.add_argument("--timeout", type=int, default=300,
+                    help="Per-lab timeout in seconds (default: 300; use e.g. --timeout 2400 for full E2E)")
     args = ap.parse_args(argv)
     labs = list(args.lab) if args.lab else list(ACTIVE_LABS) + (
         list(HISTORICAL_COHORT_LABS) if args.include_historical_cohorts else []
     )
-    results = [run_lab(root, lab) for lab in labs]
+    results = [run_lab(root, lab, timeout=args.timeout) for lab in labs]
     failed = [r["lab"] for r in results if not r["ok"]]
     print(json.dumps({
         "ok": not failed,

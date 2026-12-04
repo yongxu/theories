@@ -46,9 +46,16 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
             self.assertEqual(report["verdict"], "COMPILE_ERROR:READ_IMPORT", report)
 
     def test_optimized_package(self):
+        env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env["DAOLI_E2E_IN_UNITTEST_DISCOVER"] = "1"
+        env["DAOLI_E2E_IN_EXPERIMENT_RUNNER"] = "1"
+        env["DAOLI_E2E_IN_GATE"] = "1"
+        env.setdefault("BECOMING_JOBS", "1")
+        env.setdefault("GATE_JOBS", "1")
         proc = subprocess.run([sys.executable, "-B", "-O", "-m", "unittest", "discover",
                                "-s", "tests", "-t", ".", "-p", "test_*.py", "-q"],
-                              cwd=RUNTIME, text=True, capture_output=True)
+                              cwd=RUNTIME, env=env, text=True, capture_output=True)
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
 
     def test_cli_help_and_exit_codes(self):

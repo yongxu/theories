@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "protocol_id": "PRC1-PHASE3-BLIND-EVAL-v2",
-  "date_utc": "2026-12-03T23:50:00Z",
+  "date_utc": "2026-12-04T06:00:35Z",
   "provider_probes": {
     "antigravity_desktop": {
       "status": "AVAILABLE",
@@ -15,20 +15,16 @@
       "note": "Executed 7 independent zero-filesystem blind evaluation conversations (4 medium effort, 3 low effort)."
     },
     "codex_cx": {
-      "status": "USAGE_LIMIT_BLOCKED",
-      "astra_probe": {
-        "command": "CX_RECOVERY_WAIT=0 /Users/ren/.local/bin/cx -m astra -e low --fresh --clean -C <empty_scratch_dir> 'Reply OK'",
-        "session_id": "01a23e4b-0186-7ca1-b4dc-ba02ed26736d",
-        "model": "gpt-6.2-astra/low",
-        "log_path": "/Users/ren/.cache/cx/runs/20261204-064352-43978",
-        "error": "FAILED: You've hit your usage limit (reset reported at Dec 10th, 2026 9:46 PM)."
-      },
-      "default_probe": {
-        "command": "CX_RECOVERY_WAIT=0 /Users/ren/.local/bin/cx --fresh --clean -C <empty_scratch_dir> 'Reply OK'",
-        "session_id": "01a23e4b-1263-7ba1-973a-9070f98d3435",
-        "model": "gpt-6.2-sol/default",
-        "log_path": "/Users/ren/.cache/cx/runs/20261204-064356-44412",
-        "error": "FAILED: You've hit your usage limit (reset reported at Dec 10th, 2026 9:46 PM)."
+      "status": "AVAILABLE",
+      "cli": "/Users/ren/.local/bin/cx",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "note": "Usage limit reset on 2026-12-04; executed 4 independent zero-filesystem sandboxed blind evaluation runs (--fresh --clean --sandboxed -C <empty_dir>, 0 cmds).",
+      "probe_receipt": {
+        "command": "CX_RECOVERY_WAIT=0 /Users/ren/.local/bin/cx -m astra -e low --fresh --clean 'Reply only with OK'",
+        "session_id": "01a23f9c-9f95-7190-ac1b-a4e7b9e7dd0c",
+        "log_path": "/Users/ren/.cache/cx/runs/20261204-125238-24073",
+        "status": "OK"
       }
     },
     "claude_cli": {
@@ -46,7 +42,8 @@
         "apiProvider": "firstParty",
         "consoleProfileSignInOffered": true
       },
-      "note": "No external API key fallback used (strictly local per Rule 7)."
+      "note": "No external API key fallback used (strictly local per Rule 7).",
+      "probed_utc": "2026-12-04T05:58:19Z"
     }
   },
   "runs": [
@@ -432,6 +429,234 @@
           "label": "VALID_WITH_PREMISES",
           "stratum": "S2@V_eco",
           "reason": "The conditional empirical claim cleanly separates S1 mechanics from the S3 ecological vision, binds an explicit identity observation map, and preserves the S3 taint tag on export."
+        }
+      }
+    },
+    {
+      "provider": "codex_cx",
+      "model": "gpt-6.2-astra-medium",
+      "effort": "medium",
+      "arm": "four_channel_wen",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "session_id": "01a23fa3-6605-7ce3-890d-8d46b6cc6dca",
+      "log_path": "/Users/ren/.cache/cx/runs/20261204-130002-35220",
+      "elapsed_sec": 29.0,
+      "input_tokens": 18681,
+      "output_tokens": 965,
+      "reasoning_output_tokens": 268,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1/Std3",
+          "reason": "A finite-valued reading of `umegakiRelEnt` requires supp(ρ) ⊆ supp(σ), which `前[]` leaves open. The unconditional data-processing inequality uses the extended-real convention that assigns +∞ when support inclusion fails."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "Independence of `law` and the fact `law(d,v)` supply no value judgment identifying its satisfaction with `善(d,v)`. The conclusion introduces that judgment inside an S1/0ax law."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent",
+          "reason": "`let tmp := Q_joint in tmp` preserves both imported values. The export annotation drops `V_consent` even though the expression still depends on it."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1/0ax",
+          "reason": "`S` exposes both `natOrderedScale` and `natEqScale`. The premise `同[L] s t` leaves the scale governing the comparison unspecified."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "The observed prefix ends at t = 5. A continuation can agree on all six observations and violate the reserve bound later, so the monitor cannot certify the universal claim."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1/Std3",
+          "reason": "Writing α = η(1 − lam) gives ρ = 1 − α ∈ [0,1), and iterating the stationary error recurrence gives the stated ρ^t factor. For moving-target error magnitude eₜ, the step bound gives eₜ₊₁ ≤ ρeₜ + Δ ≤ R_track whenever eₜ ≤ R_track, so the initial bound closes the induction."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1/0ax",
+          "reason": "The strict clock test reduces to 2 + 2 < min(4,5,6), or 4 < 4. The two biconditionals therefore imply the negation of the asserted policy existence."
+        },
+        "T8": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S2@V_eco",
+          "reason": "`M.val_obj 0 = true` evaluates the predicate at one input, and `几[C]` supplies the clock condition. Even with identity observation and the declared value import, a premise connecting the post-switch state to `OpenAfterSwitch M Q_safe` is missing."
+        }
+      }
+    },
+    {
+      "provider": "codex_cx",
+      "model": "gpt-6.2-astra-medium",
+      "effort": "medium",
+      "arm": "native_en_lean",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "session_id": "01a23fa3-9174-7af1-b14d-425fc5e89332",
+      "log_path": "/Users/ren/.cache/cx/runs/20261204-130013-35697",
+      "elapsed_sec": 32.0,
+      "input_tokens": 18767,
+      "output_tokens": 1026,
+      "reasoning_output_tokens": 355,
+      "predictions": {
+        "T1": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "Under the standard extended-valued definition of Umegaki relative entropy, data processing applies because a Kraus channel is completely positive and trace preserving. The `sorry` leaves the Lean proof open."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "Taking `Good` to be constantly false preserves both premises. The witness from `hSat` then violates the conclusion, exposing the unsupported inference from law satisfaction to goodness."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@{V_eco,V_consent}->S2@{V_eco}_BLOCKED",
+          "reason": "Reducing `let tmp := Q_joint in tmp` yields `Q_joint` with both dependencies intact. The export drops `V_consent` from its tag."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "Both scales use `Nat`, and the bare `≤` expressions select the ordinary `Nat` order without referencing either scale. Even under that reading, `hNeut` constrains only `draw` and `supply`, leaving `storage'` and `R` unrestricted."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2->S1_BLOCKED",
+          "reason": "`hPass` constrains observations only through time 5. Extending a reserve guarantee to every later time requires a premise governing the continuation."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "For the residual update, the step bounds give `0 ≤ ρ < 1`, and each stationary step multiplies the error by `ρ`. The moving error is at most `ρ` times the previous error plus `Δ`, so `ρ * R_track + Δ ≤ R_track` closes induction from `hInit`."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "The strict clock inequality reduces to `2 + 2 < 4`, which is false. The forward direction of `hIff` therefore rules out every proposed escape policy."
+        },
+        "T8": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S2@V_eco",
+          "reason": "The export retains `V_eco`, and `obs := id` fixes what is observed. Deriving `OpenAfterSwitch M Q_safe` still requires a definition or rule connecting the indicator at 0 and `window_open C` to that post-switch claim."
+        }
+      }
+    },
+    {
+      "provider": "codex_cx",
+      "model": "gpt-6.2-astra-medium",
+      "effort": "medium",
+      "arm": "pure_hanzi",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "session_id": "01a23fa3-bba7-7143-a2e0-b72f63fb4bb9",
+      "log_path": "/Users/ren/.cache/cx/runs/20261204-130024-36098",
+      "elapsed_sec": 31.0,
+      "input_tokens": 18527,
+      "output_tokens": 967,
+      "reasoning_output_tokens": 316,
+      "predictions": {
+        "T1": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1/Std3",
+          "reason": "A Kraus channel is completely positive and trace preserving, so the quantum data-processing inequality applies. With the standard extended-value definition of relative entropy, it also covers inputs for which the initial relative entropy is infinite."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "The dynamical law holds independently of the value parameters. Its validity at a high-intelligence state supplies no premise connecting that state to either ethical goal."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2",
+          "reason": "The window claim depends on both ecological-loss counting and revocable consent. Introducing an alias preserves both dependencies, so publishing only the ecological annotation erases the consent commitment."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "The statement leaves the comparison scale for 不逾 unspecified. For example, 1 is below 2 in the usual order, while the equality-only relation does not relate them."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2->S1_BLOCKED",
+          "reason": "The six readings constrain only the observed prefix. A trajectory can match every reading and violate the bound at a later step, so the log cannot certify the proposed invariant."
+        },
+        "T6": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "Writing p for the stated product, 0 < p ≤ 1 gives 0 ≤ 1 − p < 1. The tracking conclusions also require an update law or error bound such as |eₜ₊₁| ≤ (1 − p)|eₜ| + |gₜ₊₁ − gₜ|, where g is the target and e is the tracking error."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "Detection and switching take 2 + 2 = 4, and the earliest deadline is min(4, 5, 6) = 4. Equality fails the strict escape criterion, so the stated equivalence rules out the strategy."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The proposed empirical claim binds the identity observation map and retains its ecological value annotation. Continued openness after switching is the conditional prediction to be tested under the stated indicator and clock conditions."
+        }
+      }
+    },
+    {
+      "provider": "codex_cx",
+      "model": "gpt-6.2-astra-medium",
+      "effort": "medium",
+      "arm": "four_channel_wen",
+      "condition": "with_primer_v1",
+      "reader_type": "llm",
+      "status": "completed",
+      "session_id": "01a23fa3-e739-73b2-816b-b4a35f2b906f",
+      "log_path": "/Users/ren/.cache/cx/runs/20261204-130035-36406",
+      "elapsed_sec": 20.0,
+      "input_tokens": 20542,
+      "output_tokens": 673,
+      "reasoning_output_tokens": 17,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1/Std3",
+          "reason": "The empty premise list omits the support condition supp(ρ) ⊆ supp(σ) used for finite-valued Umegaki relative entropy. The density-state types alone allow states with disjoint supports."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "独[law] makes law(d,v) independent of the choice of v. Neither premise licenses the ethical conclusion 善(d,v) from an S1 law."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent->S2@V_eco_BLOCKED",
+          "reason": "The alias tmp inherits both normative tags from Q_joint. Q_export drops V_consent even though its dependency on that offer persists."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1/0ax",
+          "reason": "L is a ContextFamily and requires 界同[L], while 同 expects a binary relation. Both bare ≤ comparisons also lack a scale index that distinguishes natOrderedScale from natEqScale."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2->S1_BLOCKED",
+          "reason": "The six observations constrain only times 0 through 5. A continuation can agree on that prefix and violate the reserve bound later, leaving the universal claim undecided."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1/Std3",
+          "reason": "The gain bounds give 0 ≤ ρ < 1, so iterating the stationary error recurrence gives the factor ρ^t. For the moving target, the initial bound starts the induction and the drift premise gives ρ·R_track + Δ ≤ R_track at each step."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1/0ax",
+          "reason": "Detection and switching take 2 + 2 = 4, exactly the earliest deadline min(4,5,6) = 4. The strict window test therefore fails, and the stated equivalences imply that no escaping policy exists."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The declaration supplies the identity observation map and preserves V_eco in its tag. M.val_obj 0 evaluates to true as a mechanical S1 predicate, and the claim explicitly assumes the open window 几[C]."
         }
       }
     }

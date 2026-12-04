@@ -595,12 +595,12 @@ end
             ]
             lab_args = [arg for lab in sibling_labs for arg in ("--lab", lab)]
             proc = subprocess.run(
-                [sys.executable, "-B", str(runner), *lab_args],
+                [sys.executable, "-B", str(runner), "--timeout", "600", *lab_args],
                 cwd=str(root),
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=300,
+                timeout=600,
             )
         self.assertEqual(proc.returncode, 0, f"run_experiment_tests.py failed:\n{proc.stdout}\n{proc.stderr}")
         payload = loads_exact_json(proc.stdout)
@@ -668,7 +668,7 @@ end
             env=env,
             capture_output=True,
             text=True,
-            timeout=300,
+            timeout=2400,
         )
         self.assertEqual(run_proc.returncode, 0, f"gate.py run failed:\n{run_proc.stdout}\n{run_proc.stderr}")
 

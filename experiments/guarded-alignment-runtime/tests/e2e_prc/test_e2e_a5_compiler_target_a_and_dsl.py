@@ -1000,7 +1000,7 @@ import CompilerTarget
         if let .const target _ := dVal.value then
           enTargets := enTargets.insert target
     else if s.startsWith "Daoli.Target." then
-      if (s.splitOn ".").length == 3 then
+      if !(s.splitOn ".").any (fun seg => seg.startsWith "_") then
         if let some (.thmInfo _) := env.find? n then
           natThms := n :: natThms
   for t in natThms do
