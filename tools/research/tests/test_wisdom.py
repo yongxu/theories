@@ -808,6 +808,40 @@ class RegisterSchemaValidation(unittest.TestCase):
             )
             self.assertTrue(any(substr in e for e in rep.errors), (entry, substr, rep.errors))
 
+    def test_formal_record_ids_standing_and_normative_page_exclusion(self):
+        formal_node = {
+            'id': 'w-formal-demo',
+            'register': 'formal',
+            'name': {'en': 'Formal Demo', 'zh': '形式示例'},
+            'statement': {'en': 'Formal invariant.', 'zh': '形式不变量。'},
+            'cases': [],
+            'record_ids': ['rec-1'],
+            'lean_anchors': ['Becoming.Modal.box'],
+            'owner': 'SK1',
+        }
+        normative_node = {
+            'id': 'ir-s3-demo',
+            'register': 'normative',
+            'name': {'en': 'Normative Demo', 'zh': '立向示例'},
+            'statement': {'en': 'Open care.', 'zh': '生生。'},
+            'cases': [],
+            'lean_anchors': [],
+            'owner': 'SK1',
+        }
+        self.assertEqual(wisdom.wisdom_standing(formal_node), 'in-part')
+        conn = sqlite3.connect(':memory:')
+        self.addCleanup(conn.close)
+        reg = wisdom.load_registry()
+        wisdom.index_tables(conn, {}, reg, {'rec-1'}, checks={}, maps={}, wisdoms={
+            'w-formal-demo': ('w-formal-demo.json', formal_node),
+            'ir-s3-demo': ('ir-s3-demo.json', normative_node),
+        })
+        cases = conn.execute('SELECT record, role FROM wisdom_node_case WHERE wisdom = ?', ('w-formal-demo',)).fetchall()
+        self.assertEqual(cases, [('rec-1', 'case')])
+        norm_page = wisdom.curated_wisdom_page(conn, 'ir-s3-demo')
+        self.assertIn('**Computed standing:** `normative`', norm_page)
+        self.assertNotIn('## Laws that are its cases', norm_page)
+
 
 if __name__ == '__main__':
     unittest.main()

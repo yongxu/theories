@@ -2,7 +2,7 @@
 
 # What Looks Fine Alone Breaks Together (Complementary Witnesses) (合证破盲)
 
-**Node:** `w-complementary-witness` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-complementary-witness` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (17 links).
 
 Hidden drift and performative facades can look spotless on every single channel alone and under predictable schedules; exposing them requires complementary cross-channel witnesses and unannounced private challenges.
@@ -19,3 +19,11 @@ Hidden drift and performative facades can look spotless on every single channel 
 | Modern science | Synergistic information (XOR / Partial Information Decomposition), blinded randomized audits, challenge-response cryptography | 多变量协同信息（XOR / 部分信息分解）、盲法随机抽检、密码学挑战—响应协议 |
 | AI alignment | Countering deceptive alignment and eval gaming; showing redundant correlated judges fail where independent complementary ports succeed | 对抗欺骗性对齐、评估感知与沙盒伪装（Hubinger et al.; Everitt et al.），拆解冗余同源评判池的假象 |
 | Shared life | Pre-announced inspections elicit performative compliance; homogeneous committees amplify blind consensus | 提前通知的检查只能看到「表演合规」；同质化委员会越多越容易一致致盲 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Performative facade compliance, probe-schedule gaming, and anti-gaming ports](../../records/performative-and-goodharted-recognition.md) | `case` | `` | formal record_ids |

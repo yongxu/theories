@@ -2,7 +2,7 @@
 
 # Firewall 1 — Rule 2 Empirical Correspondence (Anti-Green-Light) (防火墙 1 — 规则二经验对应（反绿灯）)
 
-**Node:** `ir-fw1-rule2-correspondence` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-fw1-rule2-correspondence` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 A theorem holds only of whatever meets its premises. For every finite horizon `T`, `passing_finite_monitors_never_entails_eternal_premise` constructs indistinguishable passing and post-`T` failing cone-plant trajectories; in the refutation-only `PremiseMonitor` encoding, verdicts are `.f` or `.u` (never `.t`: `monitorVerdict_never_true`), and whenever `MonitorSound` holds, `.f` is a deterministic premise refutation (`monitorVerdict_sound_refuted`). Statistical Ville alarms carry bounded Type-I error (`≤ α` conditional on the null) rather than deterministic refutation, and neither certifies eternal premise satisfaction from finite prefixes.
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](../../records/premise-recognition-envelope-and-refutability.md) ([sayings](premise-recognition-envelope-and-refutability.md)) | `case` | `` | formal record_ids |

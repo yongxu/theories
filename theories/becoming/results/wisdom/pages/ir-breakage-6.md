@@ -2,7 +2,7 @@
 
 # Universal State Broadcasting (`StateBroadcastable`) (普适态广播（`StateBroadcastable`）)
 
-**Node:** `ir-breakage-6` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-6` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Holds universally on finite classical spaces via diagonal copying `classicalBroadcastChannel U`. / Breaks for every universal qubit Kraus broadcaster via non-orthogonal pure states `|0>, |+>` & `baseDist_dpi` (orthogonal `{|0>, |1>}` remain broadcastable; mixed-state Barnum et al. outside scope).
@@ -15,3 +15,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

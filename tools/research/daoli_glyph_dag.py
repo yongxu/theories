@@ -1459,7 +1459,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        f"> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`{metrics['native_core_thms']}` 条 `0`-axiom + `{metrics['native_periph_thms']}` 条操作空间 + `{metrics['native_synth_thms']}` 条构造综合 = `{metrics['native_total_thms']}` 条，配 `1:1` ASCII 镜像与 `{metrics['native_unexpanders']}` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
+        f"> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`{metrics['native_core_thms']}` 条 `0`-axiom + `{metrics['native_periph_thms']}` 条操作空间 + `{metrics['native_synth_thms']}` 条构造综合 = `{metrics['native_total_thms']}` 条，配 `1:1` ASCII 镜像与 `{metrics['native_unexpanders']}` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。",
         "",
         "## 一、19 重自动化校验 Scorecard",
         "",
@@ -1470,7 +1470,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 3. 全图形式字闭集 | `{metrics['roots']}` 极核 + `{metrics['derived']}` 衍生 = **`{metrics['total_formal']}`** 形式字（闭集 **`{metrics['closed_vocab']}`** 字） | 单字唯一、零借音昵称 | PASS |",
         f"| 4. 递归定义 `0 OOV` | `{metrics['derived']}/{metrics['derived']}` 定义式零未定义字 | 严格落于下层形式字与胶水集 | PASS |",
         f"| 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..{max_d}`（`{metrics['depth_dist']}`） | 严格偏序展开 | PASS |",
-        f"| 6. 极核全活跃 + 防火墙 2 | `30/30` 极核后代 `> 0`；Stratum-3 (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |",
+        f"| 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |",
         f"| 7. 实仓 Lean 4 全检 | **`{metrics['verified_mods']}`** 模块 / **`{metrics['verified_anchors']}`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |",
         f"| 8. 定理 + 支柱 + 《道理经》 | **`{metrics['thm_total']}/{metrics['thm_total']}`** 定理、`{metrics['pillars_total']}/{metrics['pillars_total']}` 支柱、`{metrics['treatise_clauses']}/{metrics['treatise_clauses']}` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |",
         f"| 9. 四重操作角色分类 | `Map={metrics['role_counts']['map']}` · `Projection={metrics['role_counts']['projection']}` · `Construction={metrics['role_counts']['construction']}` · `Orientation={metrics['role_counts']['orientation']}` | 严格区分规律、切面、解法与立向 | PASS |",
@@ -1478,7 +1478,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 11. 反同形双关跨层警报 | `0` 条 `map` 引用 `orientation` 或浅层引用 `projection/construction` | 机器拦截顺手借字漂移 | PASS |",
         f"| 12. 旧 `Grammar.lean` 桥接 | **`{metrics['legacy_bridge_count']}`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |",
         f"| 13. 6 维当下态势矩阵 | **`{metrics['sa_rows']}/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |",
-        f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
+        f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`零公理核 {metrics['l2_core_thms']}` + `算析拓域 {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
         f"| 15. 古典智慧 4D 正交总谱 | **`{metrics['wisdom_total']}`** 字（`{metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D`，`Δ\\|ROOTS\\|=0`，`0` OOV，`0` 环，深 `≤{metrics['wisdom_max_depth']}`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |",
         f"| 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |",
         f"| 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`58/58` 原语精确集合闭锁与 `rfl` 钉死、`17` 核心定理裸类型钉死、`61/61` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |",
@@ -1490,12 +1490,12 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "```mermaid",
         "flowchart TD",
         '  R["30 Tier-0 核心极核<br/>(步 态 界 际 入 同 合 | 序 失 限 量 耗 储 补 | 律 读 选 率 正 距 熵 | 内 言 指 害 代 | 义 验 生)"]',
-        '  R --> K1["Stratum 1 · Core Kernel I<br/>闭 核 控 策 返 盲 宽 遗 展 复 枯"]',
-        '  R --> K2["Stratum 1 · Core Kernel II & LayerJoins<br/>基 渠 缩 效 共 易 锐 锥 斜 退 对 确 挽 纠 枢"]',
+        '  R --> K1["形式理域（理）· 关系素核<br/>闭 核 控 策 返 盲 宽 遗 展 复 枯"]',
+        '  R --> K2["形式理域（理）· 操作算核与 LayerJoins<br/>基 渠 缩 效 共 易 锐 锥 斜 退 对 确 挽 纠 枢"]',
         '  R --> L2["L2-continuous & FreeEnergy & Learning<br/>贯 潜 惊 惑 功 逝 谱 隙 连 趋 管 混 词 码 简 学 筹 聚 特 韧 噪 延"]',
         '  R --> CS["Constructive Synthesis & Viability & Overlapping<br/>探 察 切 转 几 交 敛 逸 封 凝 微 阶 托 撤 扶 占 助 网 护 叠 戈 和 点 媒 谬 轮 标 源"]',
-        '  R --> S2["Stratum 2 · AI Alignment & Firewall 1<br/>机 偏 锁 晦 伪 私 滞 拐 稳 缓 持 惯 绊 实 情 验"]',
-        '  R -. "Firewall 2 (独立性: 独 推 敌)" .- S3["Stratum 3 · 生生之道 (零动力学锚)<br/>生 · 计 · 愿"]',
+        '  R --> S2["经验用域（用）· AI 对齐护轨与不推一（验）<br/>机 偏 锁 晦 伪 私 滞 拐 稳 缓 持 惯 绊 实 情 验"]',
+        '  R -. "不推二 · 独 (律 ⊭ 义: 独 推 敌)" .- S3["规范立向（向〔生〕· 零动力学锚）<br/>生 · 计 · 愿"]',
         "```",
         "",
         "## 三、`CANONICAL-MAP.md` 12 大支柱对照总表",
@@ -1517,7 +1517,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     ranked = sorted(data["roots"], key=lambda r: (-len(desc[r["char"]]), r["cluster"], r["char"]))
     for i, r in enumerate(ranked, 1):
         ch = r["char"]
-        anc = "`—` (Stratum-3 刻意零锚)" if not r["anchors"] else f"`{r['module']}`: `{', '.join(r['anchors'])}`"
+        anc = "`—` (规范立向 向〔生〕 刻意零锚)" if not r["anchors"] else f"`{r['module']}`: `{', '.join(r['anchors'])}`"
         lines.append(f"| {i} | **{ch}** | `{r['role']}` | {r['cluster']} | {len(rev[ch])} | **{len(desc[ch])}** | {anc} | {r['gloss']}。*{r['premise_note']}* |")
 
     lines.extend([
@@ -1553,7 +1553,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
             else:
                 role_cell = f"`{role_label}`"
             dep_str = " ".join(f"`{x}({depth[x]})`" for x in deps[ch])
-            anc = "`—` (Stratum-3 刻意零锚)" if not d["anchors"] else f"`{d['module']}`: `{', '.join(d['anchors'])}`"
+            anc = "`—` (规范立向 向〔生〕 刻意零锚)" if not d["anchors"] else f"`{d['module']}`: `{', '.join(d['anchors'])}`"
             lines.append(f"| **{ch}** | {role_cell} | {d['tag']} | **{ch}** := `{d['def_expr']}` | {dep_str} | {len(rev[ch])} | {anc}；{d['premise_note']} |")
         lines.append("")
 
@@ -1569,7 +1569,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "| :---: | :---: | :--- | :--- | :--- |",
     ])
     for rw in cmps["reduplicatives"]:
-        anc = "`—` (Stratum-3 零动力学锚)" if not rw["anchors"] else f"`{rw['module']}`: `{', '.join(rw['anchors'])}`"
+        anc = "`—` (规范立向 向〔生〕 零动力学锚)" if not rw["anchors"] else f"`{rw['module']}`: `{', '.join(rw['anchors'])}`"
         lines.append(f"| **{rw['word']}** | `{rw['role']}` | {rw['operator_sense']} | `{rw['l2_signature']}` | {anc} |")
 
     lines.extend([
@@ -1581,14 +1581,14 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     ])
     for cw in cmps["structural_compounds"]:
         cproj = f"；*人文/历史投影*：`{'`、`'.join(cw['cultural_projections'])}`" if cw.get("cultural_projections") else ""
-        anc = "`—` (Stratum-3 零动力学锚)" if not cw["anchors"] else f"`{cw['module']}`: `{', '.join(cw['anchors'])}`"
+        anc = "`—` (规范立向 向〔生〕 零动力学锚)" if not cw["anchors"] else f"`{cw['module']}`: `{', '.join(cw['anchors'])}`"
         lines.append(f"| **{cw['word']}** | `{cw['op_type']}` | `{cw['role']}` | {cw['sense']}{cproj} | `{cw['l2_signature']}` | {anc} |")
 
     lines.extend([
         "",
         f"## 七、历史词表让渡桥接（`Grammar.lean` · 共 `{metrics['legacy_bridge_count']}` 项）",
         "",
-        "| 旧 Lean 标识符 | 原文件 | 原动力学/等价用法 | 3-Strata 新谱系对应与防火墙界限 |",
+        "| 旧 Lean 标识符 | 原文件 | 原动力学/等价用法 | 二维域格（理·用·向〔生〕·公）对应与不推界限 |",
         "| :---: | :--- | :--- | :--- |",
     ])
     for b in data["legacy_grammar_bridge"]:
@@ -1631,7 +1631,7 @@ def render_treatise(data: dict, metrics: dict, computed: dict | None = None) -> 
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `{metrics['treatise_formal_used']}/233` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
+        f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `{metrics['treatise_formal_used']}/233` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
         "",
         "---",
         "",
@@ -1728,10 +1728,10 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "| 环节 | 核心追问 | 结构落座 | 四角色代表字 |",
         "| :--- | :--- | :--- | :--- |",
-        "| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | Stratum 1 + 两道防火墙 | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`133` 字） |",
+        "| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | 形式理域（理）+ 二不推（验 · 独） | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`133` 字） |",
         "| **2. `Projection`（定位当下切面）** | 我们此刻正站在哪一幕具体格局里？（速度/噪声/叠界） | 外延投影 + 实证接触 | `混 折 演 势 拐 缓 稳 漂 噪 延 叠 戈 背 占`（`54` 字） |",
         "| **3. `Construction`（窗口内下构造）** | 在死限关闭前，可动用哪一套可撤回、可验证护栏？ | 构造合成 + [`tools/daoli.py`](../../../tools/daoli.py) | `宽 探 私 持 绊 接 撤 扶 助 网 护 和 裕`（`43` 字） |",
-        "| **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | Stratum 3（`∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；Firewall 2 严格隔离） |",
+        "| **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | 规范立向（向〔生〕 · `∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；不推二 · 独 严格隔离） |",
         "",
         "> **为什么二阶感知（Meta-Awareness）不是封闭自我套娃？** `GenerativeViability.metacognitive_diagonal_tower_breaches_cone` 已证明：关起门来无限堆“关于观察的观察”高塔必破覆盖锥、越套越盲；活着的二阶感知只靠三条硬外接守住通道不钝化：**`验`（拒绝历史绿灯外推永真）· `探 / 绊`（不公告主动探测与未明先持）· `宽 / 契 / 扶`（对异质证人与受影响方保持可撤回开放接口）**。",
         "",
@@ -1784,11 +1784,11 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
         "",
         f"- **`AA` 持续态势叠词（`{metrics['reduplicatives_count']}` 项）**：{aa_str}",
         f"- **`AB` 边界收束 / 结构组合词（`{metrics['structural_compounds_count']}` 项）**：{' · '.join(ab_rows)}",
-        "- **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作 Stratum-2 人类制度/文化投影，不将伦理谴责混作力学定理。",
+        "- **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作经验用域（用）人类制度/文化投影，不将伦理谴责混作力学定理。",
         "",
         "---",
         "",
-        f"## 五、`L2-Display ↔ L2-Lean` 实编双向锚定表（`{metrics['l2_core_thms']}` Core `0`-axiom + `{metrics['l2_periph_thms']}` Periphery = `{metrics['l2_bindings']}` 条）",
+        f"## 五、`L2-Display ↔ L2-Lean` 实编双向锚定表（`零公理核 {metrics['l2_core_thms']}` + `算析拓域 {metrics['l2_periph_thms']}` = `{metrics['l2_bindings']}` 条）",
         "",
         f"> 实仓 Lean 双模块：[`DaoliL2Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean)（`0` 公理快检） · [`DaoliL2Periphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean)（Mathlib 标准公理），由 `daoli_glyph_dag.py` Check 14 自动锁死 `20/20` 双向一致。",
         "",
@@ -1811,7 +1811,7 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
         "2. **追踪改尺来源（Self-Refit Provenance）**：每次调优/对齐改写评价尺前，先查样本是否由上一轮既得份额单边回喂（防 `偏锁/晦锁`）。",
         "3. **先察缓滞、未明先持（`持/察/转`）**：一旦观测到恢复变慢（`缓缓`）或通信延迟抬头，先冻结加速、守住可转轨预算，再下转向策略。",
         "4. **并发活重读与止戈死区（`接/和`）**：多主体接力坚持提交后活重读（`serial`），重叠边界保持确定性阈值与宽容复开（`zhigePush`）。",
-        "5. **撤出自立与零偷渡记账（`扶` vs `占` · Firewall 2）**：任何能力交付必须通过“若辅助撤离，对方能否守核”测试；所有不可返损耗归入 Stratum 3 `计[∅_dyn]` 公开承担，不由动力学替人决定。",
+        "5. **撤出自立与零偷渡记账（`扶` vs `占` · 独 ⊭）**：任何能力交付必须通过“若辅助撤离，对方能否守核”测试；所有不可返损耗归入规范立向 `向〔生〕` `计[∅_dyn]` 公开承担，不由动力学替人决定。",
         "",
     ])
     return "\n".join(lines)
@@ -2012,13 +2012,13 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         f"> **Scope / 自动生成声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: {data.get('schema_version')}`）自动生成，并通过 **Check 17–19** 实时锁定 `12/12` Rosetta 槽位（`K1–K12` + `F1` + `F2`）、源码与 `#print axioms` 一致性（请勿手改）。",
         "",
-        "## 一、融洽而不封：统一符号平面与三层架构定位",
+        "## 一、融洽而不封：统一符号底座与二维域格（理·用·向〔生〕·公）定位",
         "",
         "> **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。",
         "",
-        f"1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`），并由 [`check_daoli_native.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 执行静态禁词预检（`initialize`/`#eval`/`run_cmd`/`sorry`/`axiom`）与**分离编译输入**两进程核验（先以 `-DwarningAsError=true` 独立编译 `.olean`，再由另一 Lean 进程通过标准前端导入该 `.olean` 审计，避免共享 `FileMap`/输入缓冲：`58/58` 汉字原语 `abbrev` 精确集合闭锁与 `rfl` 全钉死 + `17` 条核心/防火墙/反排与旗舰合一裸类型钉死 + `61/61` 镜像 `rfl` 与 `Expr`/`levelParams` 全检 + `Lean.collectAxioms` 内核公理审计 + 候选模块独立传递导入闭集全审），锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层与内核常量表双锁硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。",
-        f"2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`{metrics['native_rfl_checks']}` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。",
-        f"3. **第三层 · `公` 公共底座双轨镜像**：全部 **`{metrics['native_total_thms']}`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。",
+        f"1. **形式理域（`理`）· 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作算核声明）+ [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`），并由 [`check_daoli_native.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 执行静态禁词预检（`initialize`/`#eval`/`run_cmd`/`sorry`/`axiom`）与**分离编译输入**两进程核验（先以 `-DwarningAsError=true` 独立编译 `.olean`，再由另一 Lean 进程通过标准前端导入该 `.olean` 审计，避免共享 `FileMap`/输入缓冲：`58/58` 汉字原语 `abbrev` 精确集合闭锁与 `rfl` 全钉死 + `17` 条核心/防火墙/反排与旗舰合一裸类型钉死 + `61/61` 镜像 `rfl` 与 `Expr`/`levelParams` 全检 + `Lean.collectAxioms` 内核公理审计 + 候选模块独立传递导入闭集全审），锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层与内核常量表双锁硬禁规范立向（`向〔生〕`）定向字（`生 / 计 / 愿`）。",
+        f"2. **零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`{metrics['native_rfl_checks']}` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。",
+        f"3. **公共桥面（`公 ⇄`）· 双轨镜像**：全部 **`{metrics['native_total_thms']}`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。",
         "",
         "## 二、原生跨层证明、合取封装与精确前提范围（全部 `0` 公理 `Init`-only）",
         "",
@@ -2045,7 +2045,7 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         )
     lines.extend([
         "",
-        f"## 四、操作空间原生外核全表（[`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `{len(periph_rows)}/{len(periph_rows)}` 标准三公理）",
+        f"## 四、操作算核与算析拓域原生全表（[`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `{len(periph_rows)}/{len(periph_rows)}` 标准三公理）",
         "",
         "| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |",
         "| :---: | :--- | :--- | :---: | :---: | :--- |",
@@ -2070,7 +2070,7 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "## 六、Lean 4 词法、闭集与全脊梁硬规则（Check 17–19 机器守卫）",
         "",
         "1. **裸字记号 + 书名号标识**：Lean `v4.30.0-rc2` 词法器允许 `scoped notation` 中直接使用裸汉字（如 `闭[R] P`、`同[R] u₁ u₂`、`独[«律»]`、`信核[G]`、`自复[G, 1]`），仅要求汉字声明标识符加 `«...»`；配合 `@[app_unexpander]` 后，InfoView 证明目标与 `#check` 均直接呈现裸字数学表达式。",
-        "2. **Firewall 2 词法硬锁（Check 17）**：扫描三文件全部原生 `abbrev` 与 `theorem` 声明，凡含 Stratum-3 定向字（`生 / 计 / 愿`）即刻报错，永久阻断同形跨层污染。",
+        "2. **不推二（独 ⊭）词法硬锁（Check 17）**：扫描三文件全部原生 `abbrev` 与 `theorem` 声明，凡含规范立向（`向〔生〕`）定向字（`生 / 计 / 愿`）即刻报错，永久阻断同形跨域污染。",
         "3. **`0 OOV` 闭集与反展开守卫（Check 18）**：所有原生原语与定理名 100% 落于既有 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），并锁死全部 `@[app_unexpander]` 完整性。",
         "4. **`12/12` Rosetta 槽位完备守卫（Check 19）**：强制要求原生脊梁全覆盖 `K1–K12` + `F1` + `F2`（`14/14`），缺任一槽位即失败。",
         "",

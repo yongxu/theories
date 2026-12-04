@@ -352,14 +352,14 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             "",
             "> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中文陈述解释其含义；文言简铭见[对照表](DAOLI-ROSETTA.zh.md)。",
             "",
-            "## 三阶两墙一平面",
+            "## 三域·二不推·公",
             "",
-            "- **一阶（形式数学核与建设性综合）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。",
-            "- **防火墙 1（规则 2）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。",
-            "- **二阶（经验检验与对齐工程）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、压力测试失败墙与 `TESTS.zh.md` 经验检验。",
-            "- **防火墙 2（`not_entails`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。",
-            "- **三阶（公开规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。",
-            f"- **正交平面（测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K{len(data.get('atoms', []))}` 为翻译槽位，各自锚点公理标牌自动取自回执）。",
+            "- **形式理域（`理 ⊢`：素核与算核）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。",
+            "- **不推一 · 验（规则 2 / 有限前验边界 `⊭`）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。",
+            "- **经验用域（`用 ▷`：对齐护轨与界限试场）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、边界实验失败墙与 `TESTS.zh.md` 经验检验。",
+            "- **不推二 · 独（`not_entails` / `律 ⊭ 义`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。",
+            "- **规范立向（`向〔生〕 ∅_dyn`：开放规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。",
+            f"- **公共桥面（`公 ⇄`：测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K{len(data.get('atoms', []))}` 为翻译槽位，各自锚点公理标牌自动取自回执）。",
             "",
             "## 最小不变量总览",
             "",
@@ -370,7 +370,7 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             anchor = (a.get("lean_anchors") or [""])[0]
             badge = resolved[anchor].axiom_badge() if anchor in resolved else ""
             lines.append(f"| `{a['kernel_slot']}` | {_cell(a['zh_name'])} | {_cell(a.get('brief_zh') or a['plain_zh'])} | `{anchor}` ({badge}) |")
-        lines += ["", "## 规范地平线（三阶 · 无 `lean_anchors`）", ""]
+        lines += ["", "## 规范立向（向〔生〕 · 无 `lean_anchors`）", ""]
         for nc in data.get("normative_commitments", []):
             crest = (nc.get("crest") or {}).get("text", "") if isinstance(nc.get("crest"), dict) else str(nc.get("crest") or "")
             lines.append(f"- **{nc['zh_name']}**：{nc.get('brief_zh') or nc['plain_zh']}（非规范铭：`{crest}`）")
@@ -382,14 +382,14 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             "",
             "> Which changes can affect a decision, and when is there still time to act? Each row points to a theorem. The Lean declaration gives its exact premises, the English and Chinese statements explain them, and the Classical Chinese line serves as a mnemonic.",
             "",
-            "## 3 Strata + 2 Firewalls + 1 Orthogonal Plane",
+            "## Three Registers · Two Proved Non-Entailments (⊭) · Common Ground (⇄)",
             "",
-            "- **Stratum 1 (formal mathematical kernel and constructive synthesis).** Five files anchor the relational laws in the 16-module, axiom-free `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.",
-            "- **Firewall 1 (Rule 2):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).",
-            "- **Stratum 2 (Empirical & Alignment Engineering):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural stress walls, and frozen empirical tests.",
-            "- **Firewall 2 (`not_entails`):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.",
-            "- **Stratum 3 (Open Normative Offer `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.",
-            f"- **Orthogonal Plane (Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K{len(data.get('atoms', []))}` are translation slots; axiom badges come from receipts).",
+            "- **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the 16-module, zero-axiom `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.",
+            "- **Non-Entailment 1 (`验`, Rule 2 / Model–World Boundary):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).",
+            "- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural failure-boundary walls, and frozen empirical tests.",
+            "- **Non-Entailment 2 (`独`, `not_entails` / Is–Ought Boundary):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.",
+            "- **Normative Orientation (`向〔生〕 ∅_dyn` — Open Offer of `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.",
+            f"- **Common Ground (`公 ⇄` — Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K{len(data.get('atoms', []))}` are translation slots; axiom badges come from receipts).",
             "",
             "## Minimal Invariants",
             "",
@@ -401,7 +401,7 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             badge = resolved[anchor].axiom_badge() if anchor in resolved else ""
             crest = (a.get("crest") or {}).get("text", "") if isinstance(a.get("crest"), dict) else str(a.get("crest") or "")
             lines.append(f"| `{a['kernel_slot']}` | {_cell(a['en_name'])} | {_cell(a.get('brief_en') or a['plain_en'])} | `{anchor}` ({badge}) | {_cell(crest)} |")
-        lines += ["", "## Normative Horizon (Stratum 3 · Zero `lean_anchors`)", ""]
+        lines += ["", "## Normative Orientation (向〔生〕 · Zero `lean_anchors`)", ""]
         for nc in data.get("normative_commitments", []):
             crest = (nc.get("crest") or {}).get("text", "") if isinstance(nc.get("crest"), dict) else str(nc.get("crest") or "")
             lines.append(f"- **{nc['en_name']}**: {nc.get('brief_en') or nc['plain_en']} (crest: `{crest}`)")
@@ -462,11 +462,11 @@ def render_rosetta(
     *,
     zh: bool = False,
 ) -> str:
-    """Render full Orthogonal Plane `DAOLI-ROSETTA(.zh).md` with auto-pulled Lean signatures & failure strips."""
+    """Render Common Ground `DAOLI-ROSETTA(.zh).md` with auto-pulled Lean signatures & failure strips."""
     lines: list[str] = [GENERATED_HEADER, ""]
     if zh:
         lines += [
-            "# 道理罗塞塔石碑（`DAOLI-ROSETTA` · 正交翻译平面）",
+            "# 道理罗塞塔石碑（`DAOLI-ROSETTA` · 公共桥面 `公 ⇄`）",
             "",
             "[首页](../../../README.zh.md) · [English](DAOLI-ROSETTA.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [精要 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)",
             "",
@@ -508,16 +508,16 @@ def render_rosetta(
                 cw_zh = a["crosswalk_zh"].replace("](results/", "](../results/")
                 lines.append(f"- **跨传统/学科同异对照（和非同）：** {cw_zh}")
             lines.append("")
-        lines += ["## 两道硬防火墙与三阶规范承诺（`生生`）", ""]
+        lines += ["## 二不推边界与规范立向承诺（`向〔生〕` · `生生`）", ""]
         for fw in data.get("firewalls", []):
             crest = (fw.get("crest") or {}).get("text", "") if isinstance(fw.get("crest"), dict) else str(fw.get("crest") or "")
-            lines.append(f"- **防火墙 `{fw['id']}` · {fw['zh_name']}**：{fw['plain_zh']}（非规范铭：`{crest}`）")
+            lines.append(f"- **不推边界 `{fw['id']}` · {fw['zh_name']}**：{fw['plain_zh']}（非规范铭：`{crest}`）")
         for nc in data.get("normative_commitments", []):
             crest = (nc.get("crest") or {}).get("text", "") if isinstance(nc.get("crest"), dict) else str(nc.get("crest") or "")
-            lines.append(f"- **三阶规范 `{nc['id']}` · {nc['zh_name']}（严禁 `lean_anchors`）**：{nc['plain_zh']}（非规范铭：`{crest}`）")
+            lines.append(f"- **规范立向 `{nc['id']}` · {nc['zh_name']}（严禁 `lean_anchors`）**：{nc['plain_zh']}（非规范铭：`{crest}`）")
     else:
         lines += [
-            "# The Daoli / Wisdom Rosetta (`DAOLI-ROSETTA` · Orthogonal Translation Plane)",
+            "# The Daoli / Wisdom Rosetta (`DAOLI-ROSETTA` · Common Ground Translation Layer `⇄`)",
             "",
             "[Home](../../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Brief `WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Crosswalk](../results/atlas/CROSSWALK.md)",
             "",
@@ -559,13 +559,13 @@ def render_rosetta(
                 cw_en = a["crosswalk_en"].replace("](results/", "](../results/")
                 lines.append(f"- **Cross-Paradigm Overlap & Divergence (`和非同`):** {cw_en}")
             lines.append("")
-        lines += ["## Two Hard Firewalls & Stratum-3 Normative Horizon (`生生`)", ""]
+        lines += ["## Two Non-Entailments (`⊭`) & Normative Orientation (`向〔生〕` · `生生`)", ""]
         for fw in data.get("firewalls", []):
             crest = (fw.get("crest") or {}).get("text", "") if isinstance(fw.get("crest"), dict) else str(fw.get("crest") or "")
-            lines.append(f"- **Firewall `{fw['id']}` · {fw['en_name']}**: {fw['plain_en']} (crest: `{crest}`)")
+            lines.append(f"- **Non-Entailment `{fw['id']}` · {fw['en_name']}**: {fw['plain_en']} (crest: `{crest}`)")
         for nc in data.get("normative_commitments", []):
             crest = (nc.get("crest") or {}).get("text", "") if isinstance(nc.get("crest"), dict) else str(nc.get("crest") or "")
-            lines.append(f"- **Stratum 3 `{nc['id']}` · {nc['en_name']} (zero `lean_anchors`)**: {nc['plain_en']} (crest: `{crest}`)")
+            lines.append(f"- **Normative Orientation `{nc['id']}` · {nc['en_name']} (zero `lean_anchors`)**: {nc['plain_en']} (crest: `{crest}`)")
     return "\n".join(lines) + "\n"
 
 

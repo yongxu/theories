@@ -899,15 +899,16 @@ def load_law_families(root=ROOT):
 def wisdom_standing(w):
     """Computed standing for a curated wisdom node (DESIGN.md, Stage 3; never typed in JSON):
     'anchored' iff at least one case has role 'states' AND checked_by names an independent second reader;
-    'in-part' iff at least one case or part exists; 'no-law' otherwise."""
+    'in-part' iff at least one case, part, or formal record_ids entry exists; 'no-law' otherwise."""
     if not isinstance(w, dict):
         return 'no-law'
     cases = [c for c in (w.get('cases') or []) if isinstance(c, dict)]
+    rec_ids = [r for r in (w.get('record_ids') or []) if isinstance(r, str) and r]
     parts = [p for p in (w.get('parts') or []) if isinstance(p, str) and p]
     has_states = any(c.get('role') == 'states' for c in cases)
     if has_states and bool(w.get('checked_by')):
         return 'anchored'
-    if cases or parts:
+    if cases or parts or (w.get('register') == 'formal' and rec_ids):
         return 'in-part'
     return 'no-law'
 
@@ -1003,6 +1004,11 @@ def check_wisdoms(wisdoms, recs, rep, root=None, *, rec_statuses=None, verified_
         if not isinstance(cases, list) or not all(isinstance(c, dict) for c in cases):
             rep.err(path, 'cases must be a list of {record, role, read} objects')
             continue
+        for rid in w.get('record_ids') or []:
+            if not isinstance(rid, str) or not rid:
+                rep.err(path, 'record_ids entries must be non-empty strings')
+            elif recs is not None and rid not in recs:
+                rep.err(path, f'record_ids entry {rid!r} is not a live result record')
         seen_recs = set()
         stmt_en_norm = _norm_ws((w.get('statement') or {}).get('en', '')) if isinstance(w.get('statement'), dict) else ''
         has_states = False
@@ -1272,7 +1278,8 @@ CREATE TABLE wisdom_term_match (word TEXT NOT NULL, other_word TEXT NOT NULL, te
   PRIMARY KEY (word, other_word, term));
 CREATE TABLE wisdom_node (id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_zh TEXT NOT NULL, statement_en TEXT NOT NULL,
   statement_zh TEXT NOT NULL, standing TEXT NOT NULL CHECK (standing IN ('anchored', 'in-part', 'no-law')),
-  owner TEXT, checked_by TEXT, crest TEXT, families TEXT, parts TEXT, aliases TEXT, origin TEXT NOT NULL);
+  owner TEXT, checked_by TEXT, crest TEXT, families TEXT, parts TEXT, aliases TEXT, origin TEXT NOT NULL,
+  register TEXT);
 CREATE TABLE wisdom_node_case (wisdom TEXT NOT NULL, record TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('states', 'case', 'part')),
   read TEXT, why TEXT, PRIMARY KEY (wisdom, record));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
@@ -1370,15 +1377,22 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
         checked_by = w.get('checked_by')
         if isinstance(checked_by, dict):
             checked_by = json.dumps(checked_by, ensure_ascii=False)
-        conn.execute('INSERT OR REPLACE INTO wisdom_node VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+        conn.execute('INSERT OR REPLACE INTO wisdom_node VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                      (wid, nm.get('en') or wid, nm.get('zh') or wid, st.get('en') or '', st.get('zh') or '',
                       wisdom_standing(w), w.get('owner'), checked_by, crest_obj.get('text'),
                       ', '.join(w.get('families') or []), ', '.join(w.get('parts') or []),
-                      ', '.join(w.get('aliases') or []), os.path.relpath(wpath, ROOT) if wpath else ''))
-        for c in w.get('cases') or []:
-            if isinstance(c, dict) and isinstance(c.get('record'), str) and c.get('role') in WISDOM_CASE_ROLES:
+                      ', '.join(w.get('aliases') or []), os.path.relpath(wpath, ROOT) if wpath else '',
+                      w.get('register')))
+        raw_cases = [c for c in (w.get('cases') or []) if isinstance(c, dict) and isinstance(c.get('record'), str) and c.get('role') in WISDOM_CASE_ROLES]
+        if raw_cases:
+            for c in raw_cases:
                 conn.execute('INSERT OR IGNORE INTO wisdom_node_case VALUES (?,?,?,?,?)',
                              (wid, c['record'], c['role'], c.get('read'), c.get('why')))
+        elif w.get('register') == 'formal':
+            for rid in w.get('record_ids') or []:
+                if isinstance(rid, str) and rid:
+                    conn.execute('INSERT OR IGNORE INTO wisdom_node_case VALUES (?,?,?,?,?)',
+                                 (wid, rid, 'case', None, 'formal record_ids'))
     for rec, (_, m) in maps.items():
         pt = _en_zh((m or {}).get('partial'))
         conn.execute('INSERT OR IGNORE INTO wisdom_map VALUES (?,?,?,?)', (rec, (m or {}).get('owner'), pt.get('en'), pt.get('zh')))
@@ -1828,7 +1842,10 @@ def frontier_page(conn):
     for r in formal:
         if r in tot:
             out.append(f'| {r} | {tot[r]} | {100 * tot[r] / n:.0f}% |')
-    curated_standing = dict(conn.execute('SELECT id, standing FROM wisdom_node').fetchall())
+    curated_standing = {
+        wid: (reg if st == 'no-law' and reg in ('normative', 'translation') else st)
+        for wid, st, reg in conn.execute('SELECT id, standing, register FROM wisdom_node').fetchall()
+    }
     out += ['', '## Each wisdom node: how much of it the laws prove', '',
             'A wisdom node gathers sayings of many traditions on one matter, read against the laws that are its cases.', '',
             '| Wisdom | Standing | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |', '|---|---|---:|---:|---:|---:|---:|---:|---:|']
@@ -1892,18 +1909,19 @@ def curated_wisdom_page(conn, wid, root=ROOT):
     """One generated Markdown page for a curated Stage-3 wisdom node: name, computed standing, pattern statement,
     case laws (pointing to results/records/ without copying their statements), and linked sayings."""
     row = conn.execute(
-        'SELECT name_en, name_zh, statement_en, statement_zh, standing, owner, checked_by, crest, families, parts, aliases '
+        'SELECT name_en, name_zh, statement_en, statement_zh, standing, owner, checked_by, crest, families, parts, aliases, register '
         'FROM wisdom_node WHERE id = ?', (wid,)).fetchone()
     if not row:
         return ''
-    name_en, name_zh, stmt_en, stmt_zh, standing, owner, checked_by, crest, families, parts, aliases = row
+    name_en, name_zh, stmt_en, stmt_zh, standing, owner, checked_by, crest, families, parts, aliases, reg_kind = row
     names = dict(conn.execute('SELECT code, name FROM wisdom_lang').fetchall())
     reach = conn.execute(
         'SELECT COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(DISTINCT s.system), COUNT(*) '
         'FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.wisdom = ?', (wid,)).fetchone()
     n_lines, n_langs, n_sys, n_links = reach or (0, 0, 0, 0)
+    display_standing = reg_kind if standing == 'no-law' and reg_kind in ('normative', 'translation') else standing
     out = [GENERATED, '', f'# {name_en} ({name_zh})', '',
-           f'**Node:** `{wid}` · **Computed standing:** `{standing}` · **Owner:** {owner or "—"}  ',
+           f'**Node:** `{wid}` · **Computed standing:** `{display_standing}` · **Owner:** {owner or "—"}  ',
            f'**Reach:** {n_lines} independent lines across {n_langs} languages and {n_sys} systems ({n_links} links).', '',
            f'{stmt_en}', '', f'{stmt_zh}', '']
     if crest:
@@ -1931,15 +1949,16 @@ def curated_wisdom_page(conn, wid, root=ROOT):
     cases = conn.execute(
         "SELECT record, role, read, why FROM wisdom_node_case WHERE wisdom = ? "
         "ORDER BY CASE role WHEN 'states' THEN 1 WHEN 'case' THEN 2 ELSE 3 END, record", (wid,)).fetchall()
-    if cases or not framings:
+    if reg_kind != 'normative' and (cases or (reg_kind != 'translation' and not framings)):
         out += ['## Laws that are its cases', '',
                 'Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.', '',
                 '| Law record | Role | Recognized in | Note |', '|---|---|---|---|']
-    for rec_id, role, read_id, why in cases:
-        rp = os.path.join(root, 'theories', 'becoming', 'results', 'records', rec_id + '.json')
-        rtitle = (_json(rp).get('title') or {}).get('en', rec_id) if os.path.isfile(rp) else rec_id
-        law_page = f' ([sayings]({rec_id}.md))' if conn.execute('SELECT 1 FROM wisdom_law_reach WHERE law = ?', (rec_id,)).fetchone() else ''
-        out.append(f'| [{rtitle}](../../records/{rec_id}.md){law_page} | `{role}` | `{read_id or ""}` | {(why or "").strip()} |')
+    if reg_kind != 'normative':
+        for rec_id, role, read_id, why in cases:
+            rp = os.path.join(root, 'theories', 'becoming', 'results', 'records', rec_id + '.json')
+            rtitle = (_json(rp).get('title') or {}).get('en', rec_id) if os.path.isfile(rp) else rec_id
+            law_page = f' ([sayings]({rec_id}.md))' if conn.execute('SELECT 1 FROM wisdom_law_reach WHERE law = ?', (rec_id,)).fetchone() else ''
+            out.append(f'| [{rtitle}](../../records/{rec_id}.md){law_page} | `{role}` | `{read_id or ""}` | {(why or "").strip()} |')
     out.append('')
     q = ('SELECT s.id, s.text, s.lang, s.script, s.system, s.work, s.locator, s.period, s.basis, s.withheld, s.edition, '
          's.decoder, s.match, l.relation, l.part, l.note, l.read_by, l.second, l.second_relation, l.second_reason, s.line_id, '
@@ -2152,7 +2171,7 @@ def write_pages(out_dir, conn, root=ROOT):
     curated = conn.execute(
         'SELECT n.id, n.name_en, n.name_zh, n.standing, '
         '  (SELECT COUNT(*) FROM wisdom_node_case c WHERE c.wisdom = n.id), '
-        '  COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(l.link_id) '
+        '  COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(l.link_id), n.register '
         'FROM wisdom_node n '
         'LEFT JOIN wisdom_link l ON l.wisdom = n.id '
         'LEFT JOIN wisdom_saying s ON s.id = l.saying '
@@ -2169,10 +2188,11 @@ def write_pages(out_dir, conn, root=ROOT):
                     '`standing` is computed from verified cases and second-reader acceptance, never typed.', '',
                     '| Wisdom | Standing | Case laws | Independent lines | Languages | Links |',
                     '|---|---|---:|---:|---:|---:|']
-        for wid, nm_en, nm_zh, standing, n_cases, n_lines, n_langs, n_links in curated:
+        for wid, nm_en, nm_zh, standing, n_cases, n_lines, n_langs, n_links, reg_kind in curated:
             with open(os.path.join(out_dir, wid + '.md'), 'w', encoding='utf-8') as fh:
                 fh.write(curated_wisdom_page(conn, wid, root))
-            listing.append(_table_row(f'[{nm_en} ({nm_zh})]({wid}.md)', f'`{standing}`', n_cases, n_lines, n_langs, n_links))
+            disp_st = reg_kind if standing == 'no-law' and reg_kind in ('normative', 'translation') else standing
+            listing.append(_table_row(f'[{nm_en} ({nm_zh})]({wid}.md)', f'`{disp_st}`', n_cases, n_lines, n_langs, n_links))
         listing += ['', '## Wisdoms by law', '']
     listing += ['| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
     with open(os.path.join(out_dir, 'contrary.md'), 'w', encoding='utf-8') as fh:

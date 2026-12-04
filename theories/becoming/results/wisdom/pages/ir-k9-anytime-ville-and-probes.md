@@ -2,7 +2,7 @@
 
 # Anytime-Valid Ville Audits & Active Private Probes (鞅审计与主动私探)
 
-**Node:** `ir-k9-anytime-ville-and-probes` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k9-anytime-ville-and-probes` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 For any nonnegative supermartingale `M` with `M [] ≤ 1` on a finite observation tree and any `α > 0`, `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α` holds at every finite horizon `T : ℕ` (`anytime_ville_inequality`, attained at `T = 1` by a constructed process for each `0 < α < 1`), instantiated **conditional on** the binary `{false, true}` composite null `(K h).w true ≤ p₀` (`0 < p₀ < 1` at every history) by KT/Jeffreys e-processes (`kt_jeffreys_eprocess_anytime_valid`). For finite observations, nonempty finite actions, `ActionAbsCont`, actual error ceilings `ᾱ + β̄ ≤ 1`, and `0 < maxActionKL`, Wald–Chernoff lower-bounds `expectedStop P₁ test [] T` by `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))` (and its deadline theorem bounds `expectedStop + τ_switch`, permitting individual earlier exits); zero max-KL forces `α_T + β_T = 1`, while for distinct expected responses, a challenge-blind facade, and an initially guarded plant, there exists a binary private challenge (`∃ c : Bool`) catching the facade before collapse (`private_challenge_catches_facade_before_collapse`, 0 axioms).
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Performative facade compliance, probe-schedule gaming, and anti-gaming ports](../../records/performative-and-goodharted-recognition.md) | `case` | `` | formal record_ids |

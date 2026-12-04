@@ -2,7 +2,7 @@
 
 # Dissipative Openness & Cyclic Small-Gain (耗散开放与小增益环)
 
-**Node:** `ir-k2-dissipative-openness` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k2-dissipative-openness` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Three distinct theorems cover openness and cyclic feedback: (1) for a finite distinct family with balance, dissipation at fixed `Nat` loss quantum, continued presence, and arbitrarily late taking, an unfed tail is impossible (`fed_from_beyond`); (2) in Core I over `Nat`, paired dissipativity with pooled `draw ≤ supply` on allowed inputs preserves sublevels (`cyclic_pair_dissipative_invariant`); (3) over `ℝ`, Willems quadratic cross-feedback (`0 ≤ γ₁, γ₂`, quadratic supply bounds, initial sublevel inside guard) certifies `Viability.Kernel` when `γ₁ * γ₂ ≤ 1`, whereas the constructed `gainComp` loop witness escapes every finite positive weighted sublevel from every nonzero initial state whenever `γ₁, γ₂ > 0` and `γ₁ * γ₂ > 1` (`small_gain_gt_one_escapes_parametric`); separately, a concrete shared-stock witness contrasts stale-snapshot concurrent collapse against live post-commit rereads (`concurrent_serial_dichotomy`).
@@ -17,3 +17,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [A network of dissipative parts is one part](../../records/a-network-of-dissipative-parts-is-one-part.md) | `case` | `` | formal record_ids |
+| [A continuing family cannot go unfed from beyond](../../records/continuing-self-fed-from-beyond.md) ([sayings](continuing-self-fed-from-beyond.md)) | `case` | `` | formal record_ids |

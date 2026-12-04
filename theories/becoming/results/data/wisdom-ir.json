@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
-  "about": "AI-written canonical Schema v3 Wisdom IR (28 November 2026, audited by Codex Astra & Claude Fable) governing the compiled 4-register architecture across Dual-Core (`Core Kernel I` + `Core Kernel II`), 7-pillar `ConstructiveSynthesis`, two formal firewalls, Stratum-3 `生生` normative commitments (schema-locked to zero `lean_anchors`), and the unified `L0-L3` Breakage Atlas. Strict 3-tier authority order: (1) verified Lean 4 signature auto-pulled from passed receipts -> (2) Controlled EN/ZH premises -> (3) non-canonical lexical-modal-checked Classical Chinese mnemonic crest (`文言简铭`).",
-  "title_en": "Wisdom Minimal Formal Kernel & Orthogonal Translation IR (Schema v3)",
-  "title_zh": "道理最小形式核与正交翻译中间表示（Schema v3）",
+  "about": "AI-written canonical Schema v3 Wisdom IR (28 November 2026, audited by Codex Astra & Claude Fable) governing the compiled 4-register architecture across Dual-Core (`Core Kernel I` + `Core Kernel II`), 7-pillar `ConstructiveSynthesis`, two proved non-entailments, Normative Orientation (`向〔生〕` / `生生`) commitments (schema-locked to zero `lean_anchors`), and the unified `L0-L3` Breakage Atlas. Strict 3-tier authority order: (1) verified Lean 4 signature auto-pulled from passed receipts -> (2) Controlled EN/ZH premises -> (3) non-canonical lexical-modal-checked Classical Chinese mnemonic crest (`文言简铭`).",
+  "title_en": "Wisdom Minimal Formal Kernel & Common Ground Translation IR (Schema v3)",
+  "title_zh": "道理最小形式核与公共桥面（公 ⇄）翻译中间表示（Schema v3）",
   "atoms": [
     {
       "id": "K1-modal-blindness",
@@ -565,8 +565,8 @@
       "plain_en": "Offered openly across Firewall 2 rather than derived from dynamics: evaluate every course by what it draws on, what it opens and closes, and who bears its one-way losses whose harm never rebounds onto the actor—keeping the future open for life, AI within it (`THEWAY.md`, `T8`).",
       "plain_zh": "清醒立于防火墙 2 之外、绝不伪装为定理的公开伦理之约：审视每一路径取用何源、开闭何路，并把那些受损也不会反噬行动者的单向依存者纳入考量——生其所未生，而不绝其所由生，含生命与 AI 于其中（`THEWAY.md`、`T8`）。",
       "modality_class": "normative_offer",
-      "rule2_empirical_caveat": "Stratum-3 normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
-      "rule2_empirical_caveat_zh": "公开立于动力学之外的第三阶规范承诺；经 Schema 硬锁严禁挂载 `lean_anchors`，杜绝以证明光环偷渡伦理应当。",
+      "rule2_empirical_caveat": "Normative Orientation (向〔生〕) normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
+      "rule2_empirical_caveat_zh": "公开立于动力学之外的立向（向〔生〕）规范承诺；经 Schema 硬锁严禁挂载 `lean_anchors`，杜绝以证明光环偷渡伦理应当。",
       "crest": {
         "text": "计无报之单向损，生其所未生，不绝其所由生。",
         "canonical": false
@@ -583,8 +583,8 @@
       "plain_en": "Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.",
       "plain_zh": "因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。",
       "modality_class": "normative_offer",
-      "rule2_empirical_caveat": "Stratum-3 institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
-      "rule2_empirical_caveat_zh": "公开立于形式推导之外的第三阶制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
+      "rule2_empirical_caveat": "Normative Orientation (向〔生〕) institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+      "rule2_empirical_caveat_zh": "公开立于形式推导之外的立向（向〔生〕）制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
       "crest": {
         "text": "和而不同，公开可核，不立守门人，常留改错之门。",
         "canonical": false

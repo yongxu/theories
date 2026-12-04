@@ -2,7 +2,7 @@
 
 # Individually Safe Draws Can Collapse the Whole (众小成溃)
 
-**Node:** `w-joint-overdraw` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-joint-overdraw` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (14 links).
 
 Takers each staying within renewal can jointly exceed it and end what all depend on; concurrent actors reading stale snapshots crash shared reserves that live post-commit rereads keep safe.
@@ -19,3 +19,12 @@ Takers each staying within renewal can jointly exceed it and end what all depend
 | Modern science | Tragedy of the commons (Hardin), bioeconomics (Gordon), concurrent database isolation & race conditions | 公地悲剧（Hardin）、渔业生物经济学（Gordon）、并发数据库隔离与竞态条件 |
 | AI alignment | Multi-agent concurrent releases spending one shared safety reserve behind stale pre-deployment checks | 多智能体并行发布／竞速部署在过期安全快照下共同击穿共有护栏 |
 | Shared life | Carbon budgets, overfishing, shared-infrastructure reliability erosion across independent teams | 碳排放、过度捕捞、交通拥堵、组织内多部门同时透支公共平台稳定性 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Counting one's own draw misses joint excess](../../records/own-count-misses-joint-excess.md) ([sayings](own-count-misses-joint-excess.md)) | `case` | `` | formal record_ids |
+| [Unified drawdown, parametric open fleet restraint, overdraw separation, and temporal aliasing](../../records/unified-drawdown-overdraw-and-aliasing.md) | `case` | `` | formal record_ids |

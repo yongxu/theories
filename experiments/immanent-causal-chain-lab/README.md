@@ -1,6 +1,6 @@
 # `immanent-causal-chain-lab` (Row `JD2`)
 
-Pre-registered computational stress laboratory (`v4.0.0`, with transparent `v1–v3` historical archives) exercising the 7-link (Links 0–6) immanent causal chain formalized in `immanent-chain/` (`ImmanentChainCore.lean` & `ImmanentChainDynamics.lean`) and mapped in [`theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md`](../../theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md).
+Pre-registered computational stress laboratory (`v4.0.0`, with transparent `v1–v3` historical archives) exercising the 7-link (Links 0–6) immanent causal chain formalized in `immanent-chain/` (`ImmanentChainCore.lean` & `ImmanentChainDynamics.lean`) and mapped in [`theories/becoming/IMMANENT-CAUSAL-CHAIN.md`](../../theories/becoming/IMMANENT-CAUSAL-CHAIN.md).
 
 ## Run & Verify
 

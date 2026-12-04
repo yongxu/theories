@@ -12,7 +12,7 @@ Participants (future authorized external human readers; optionally local AI cali
 
 | Arm | Assigned Reading (ONLY file given beside `BATTERY-*.md`) | Purpose |
 | --- | --- | --- |
-| **Arm A (Map Treatment)** | **EN:** [`theories/becoming/ONE-PAGE.md`](../../theories/becoming/ONE-PAGE.md) (~16–21 min read)<br>**ZH:** [`theories/becoming/daoli/DAOLI-SA-CONTEXT.zh.md`](../../theories/becoming/daoli/DAOLI-SA-CONTEXT.zh.md) (exact pair frozen in `FREEZE-SPEC.json`) | Tests whether the map transfers non-obvious structural discipline (coupled clocks, cyclic transitions, fiber splits + noisy escalation cutoffs, and Firewalls 1–2) to fresh operational cases. |
+| **Arm A (Map Treatment)** | **EN:** [`theories/becoming/ONE-PAGE.md`](../../theories/becoming/ONE-PAGE.md) (~16–21 min read)<br>**ZH:** [`theories/becoming/DAOLI-SA-CONTEXT.zh.md`](../../theories/becoming/DAOLI-SA-CONTEXT.zh.md) (exact pair frozen in `FREEZE-SPEC.json`) | Tests whether the map transfers non-obvious structural discipline (coupled clocks, cyclic transitions, fiber splits + noisy escalation cutoffs, and Firewalls 1–2) to fresh operational cases. |
 | **Arm B (Strong External Rival)** | [`BASELINE-CHECKLIST.md`](BASELINE-CHECKLIST.md) (1-page SRE / Progressive Delivery / OWASP Defense-in-Depth / Cost–Benefit & Decision Analysis reference, ~4–6 min read) | Genuine, non-strawman industry-standard rival ensuring Arm A cannot claim credit merely for prompting structured thinking or checklists. |
 | **Arm C (Unassisted Control)** | *None* (`BATTERY-EN.md` or `BATTERY-ZH.md` only) | Measures baseline unaided performance and verifies that the battery does not suffer from a ceiling effect. |
 

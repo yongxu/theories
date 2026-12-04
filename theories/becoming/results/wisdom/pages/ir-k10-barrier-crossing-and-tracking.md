@@ -2,7 +2,7 @@
 
 # Exponential Supermartingale Barrier Bound & Non-Stationary SGD Tracking (指数上鞅越障上界与非平稳追踪)
 
-**Node:** `ir-k10-barrier-crossing-and-tracking` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k10-barrier-crossing-and-tracking` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 On finite observations with `β > 0`, full support at every uncrossed history, and a nonpositive DV objective against every simplex competitor there, the probability of crossing `U` within any finite horizon `T` is at most `exp(-β * (U - V []))` (`crossing_le_exp_of_dvObjective`: an upper bound on crossing, the same at every horizon and strictly `< 1` when `U > V []`; concrete biased-walk witness assumes `0 < p < 1/2`). Under star `μ`-`L` cocoercivity (`0 < μ ≤ L`; implied by global smooth strong convexity when `wStar` is the minimizer, `grad wStar = 0`; global convexity is not required) with bounded noise, bounded drift, and an initial state inside the ball, SGD tracks inside an invariant `Viability.Kernel` ball `R ≥ (η * b_noise + δ_drift) / (1 - q)` for all `0 < η < 2/L` (`moving_target_sgd_certifies_kernel`; plus 1-step centered-noise RMS bound), paired with two sharp witnesses: geometric divergence on the 1D quadratic `quad1DGrad L wStar` (`w₀ ≠ wStar`) for `η > 2/L` (`sgd_overshoot_diverges_wall`), and an existential 1-step adverse-drift escape witness whenever `R < q * R + η * b_noise + δ_drift` (`drift_exceeds_tracking_ball_wall`).
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Dissipation in expectation: how likely a sublevel is left](../../records/expected-dissipation-and-the-sublevel-exit-bound.md) | `case` | `` | formal record_ids |

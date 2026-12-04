@@ -2,7 +2,7 @@
 
 # Optimization Drains What It Cannot Read (视域即盲区)
 
-**Node:** `w-coupling-blindness` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-coupling-blindness` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (16 links).
 
 Any selection can respond only to differences that couple into it; with trade-off room, optimizing a rising score pushes every unread support as low as any allowed outcome leaves it.
@@ -19,3 +19,11 @@ Any selection can respond only to differences that couple into it; with trade-of
 | Modern science | Quotient projections, hidden-variable aliasing, economic externalities, Goodhart's / Campbell's law | 商映射与信息丢失、隐变量混叠、经济学「外部性」、Goodhart / Campbell 定律 |
 | AI alignment | Proxy reward blindness, RLHF sycophancy, stealth splits collapsing even when pooled metrics barely differ | 代理奖励盲区（Zhuang & Hadfield-Menell; Skalse et al.）、RLHF 表面迎合与汇总指标几乎一致却仍全数崩塌的隐蔽分裂 |
 | Shared life | Single-metric KPI / GDP optimization squeezing unmeasured trust, ecology, and staff health toward their lowest allowed level | 唯 KPI / 唯 GDP 考核把不可量化的信任、生态与健康挤压到允许下限 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [What an optimum does beyond what couples in](../../records/what-an-optimum-does-beyond-what-couples-in.md) ([sayings](what-an-optimum-does-beyond-what-couples-in.md)) | `case` | `` | formal record_ids |

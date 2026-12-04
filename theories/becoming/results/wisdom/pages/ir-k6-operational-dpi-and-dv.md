@@ -2,7 +2,7 @@
 
 # Universal Base-Norm DPI & Donsker–Varadhan Bridge (基范数 DPI 与变分桥)
 
-**Node:** `ir-k6-operational-dpi-and-dv` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k6-operational-dpi-and-dv` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 In any matrix-free `BaseNormSpace`, every positive, linear, unit-functional-preserving channel (`OperationalChannel`, i.e., trace-preserving in the Schrödinger picture) contracts `baseDist` on normalized states in five lines (`baseDist_dpi`), deriving classical `L2` Markov-kernel TV-DPI and quantum `L3` CPTP Kraus trace-distance DPI directly without spectral detour. Over a finite support `S` with a normalized full-support prior `π` and simplex `q`, for finite `θ > 0`, `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)` (`dv_gap_eq_kl`, strict gap off `tiltedLaw` on `S` via `dvObjective_eq_riskSensitiveValue_iff`), with separate limits `θ → 0⁺` (prior mean) and `θ → +∞` (supremum, recovering `L1` minimax `totalBurden` over nonempty finite action lists, inhabited fibers, natural draws, and interface cost), and at `θ = 1` with positive likelihood `ℓ = log lik`, `-dvObjective` recovers exact Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal.
@@ -17,3 +17,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Data processing as dissipation, and from the variational law](../../records/data-processing-as-dissipation.md) ([sayings](data-processing-as-dissipation.md)) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

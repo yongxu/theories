@@ -2,7 +2,7 @@
 
 # Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing (线性黏合、Löb 框与开界不封闭)
 
-**Node:** `ir-k12-gluing-lob-and-open-ontology` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k12-gluing-lob-and-open-ontology` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 In any `LinearSystem` over commutative `Amounts`, an annihilating witness whose read totals fail to vanish rules out any global section (`contradicts_noGlobal`, 0 axioms). On the kernel box, `LobAt R P x` holds for all `P` iff `R` is transitive on triangles from `x` and `x` ends on every branch (`lobAt_iff`, 0 axioms), while unproved self-trust blocks diagonal representability (`diagonal_unrepresentable`, 0 axioms). Any viable `OntologyStage` with one-step headroom admits an anchored, kernel-preserving, non-sealing extension (`open_ontology_universal_non_sealing`, 0 axioms), and on `W3` (`OpenConcern`), the 3-block harm condensation matches micro `OpenFuture` across all targets while fitting reserve (`w3_affordable_observation_decodes_open_futures`, Mathlib 3 axioms).
@@ -17,3 +17,6 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [When readings in context glue, for separable constraints](../../records/gluing-over-any-amounts.md) | `case` | `` | formal record_ids |
+| [Where the box obeys Löb’s axiom](../../records/lob-axiom-where-every-branch-ends.md) | `case` | `` | formal record_ids |
+| [Open ontology without pre-stated state spaces and endogenous scale condensation across L1–L3](../../records/open-ontology-and-scale-condensation.md) ([sayings](open-ontology-and-scale-condensation.md)) | `case` | `` | formal record_ids |

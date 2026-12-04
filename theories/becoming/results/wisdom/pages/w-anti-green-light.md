@@ -2,7 +2,7 @@
 
 # Finite Passing Logs Can Refute, Never Eternally Certify (有限不保永安)
 
-**Node:** `w-anti-green-light` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-anti-green-light` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (20 links).
 
 Passing finitely many checks rules out observed violations, never future or unread ones. A sound finite monitor can refute or stay undecided, and never certifies an eternal safety premise from finite logs.
@@ -19,3 +19,11 @@ Passing finitely many checks rules out observed violations, never future or unre
 | Modern science | Popperian falsifiability, Hume's problem of induction, anytime-valid e-processes (Ville / Shafer / Ramdas) | 波普尔可证伪性、归纳问题（休谟）、任意时刻有效序贯检验（Ville / Shafer / Ramdas） |
 | AI alignment | Passing 100 pre-deployment evals never certifies eternal safety; replace one-shot certificates with continuous online refutation | 过了一百个安全基准测试≠模型永远安全；必须以持续在线证伪与可撤回门控取代一次性发证 |
 | Shared life | 'Nothing has broken so far' is not proof of safety; every map and institution must keep falsification doors open | 「至今没出过事」不是安全证明；任何制度地图都必须留出纠错与反驳接口 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](../../records/premise-recognition-envelope-and-refutability.md) ([sayings](premise-recognition-envelope-and-refutability.md)) | `case` | `` | formal record_ids |

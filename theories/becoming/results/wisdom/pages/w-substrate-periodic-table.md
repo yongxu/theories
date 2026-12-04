@@ -2,7 +2,7 @@
 
 # Some Laws Hold Everywhere; Others Break Under Non-Commutation (底异律分)
 
-**Node:** `w-substrate-periodic-table` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-substrate-periodic-table` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (10 links).
 
 Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.
@@ -19,3 +19,12 @@ Core quotient-blindness and data-processing invariants hold across deterministic
 | Modern science | Data-processing inequality (DPI), non-commutative quantum mechanics (CHSH `2√2`, Lüders measurement disturbance, no-cloning) | 数据处理不等式（DPI）、非对易量子力学（Bell/CHSH `2√2`、Lüders 测量扰动、不可克隆定理） |
 | AI alignment | Classical AI auditing is not quantum, yet probe upkeep and observer-induced behavior shifts enter `ifaceDraw` as a modeling analogy (distinct from literal `L3` Lüders disturbance) | 经典 AI 审计虽不依赖量子非对易，但审计开销与观测扰动在模型上同样进入接口代价 `ifaceDraw`（属建模类比而非量子定理） |
 | Shared life | Separating substrate-universal hard limits from local institutional shortcuts that fail when conditions shift | 分清跨领域硬边界与换个环境就失效的局部经验捷径 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Non-commutative operator algebras, subalgebra edge modes, Bell blindness, and Petz recovery](../../records/quantum-operator-layer-three-layer-architecture.md) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

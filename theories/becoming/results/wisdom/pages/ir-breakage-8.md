@@ -2,7 +2,7 @@
 
 # Commutative `L3 -> L2` Embedding & Cone Separation Wall (对易 `L3 -> L2` 还原与锥分离边界)
 
-**Node:** `ir-breakage-8` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-8` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Classical `ℓ¹` / `tvDist` space is strictly separated; general base-norm cones with `unit > 0` on `Pos \ {0}` need not separate (`strict_pos_not_implies_separated`). / Diagonal embedding `diagEmbedChannel` isometrically recovers classical `baseNorm` and `traceDist = tvDist` on its commutative diagonal image.
@@ -15,3 +15,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](../../records/scale-irreducibility-hierarchy.md) ([sayings](scale-irreducibility-hierarchy.md)) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

@@ -2,7 +2,7 @@
 
 # Guardian-Free Repeated-Game Self-Generation (APS) (无守门人自生协调)
 
-**Node:** `ir-k8-guardian-free-aps` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k8-guardian-free-aps` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 For repeated public-monitoring games with finite players, finite nonempty action types, finite public signals, bounded payoffs, pure public strategies, bounded continuation values, and `0 < δ < 1`, a value vector lies in `SelfGenSet G 1` iff it is supported by a Perfect Public Equilibrium (`mem_selfGenSet_iff_ppe`), and one-period incentive compatibility blocks all multi-period unilateral deviations (`one_shot_deviation_principle`). In the 2-player Guarded Commons (`0 < g ≤ l`, `0 ≤ γ < 1`), full cooperation is self-generating iff `(1 - δ) * g ≤ δ * (1 - γ)` (`coop_in_selfGenSet_iff_ge_crit`, equality suffices), while all-defect always belongs to that game's `k = 1` self-generating set (excluded at `k = 2`). On the separate 3-player `GuardedCommons3Spec`, a sufficient threshold supports coexistence of cooperation and all-defect under one-period `k = 2` coalition deviations (`gc3_coalition2_coexistence`).
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [The control kernel: the largest region kept by a choice of acts](../../records/control-kernel-and-policy-certificate.md) ([sayings](control-kernel-and-policy-certificate.md)) | `case` | `` | formal record_ids |

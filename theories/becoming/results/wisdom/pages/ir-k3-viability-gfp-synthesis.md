@@ -2,7 +2,7 @@
 
 # Gfp Viability & Partial-Obs Policy Synthesis (不动点存活性与部分观测策略综合)
 
-**Node:** `ir-k3-viability-gfp-synthesis` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k3-viability-gfp-synthesis` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Four distinct results govern viability and observation boundaries: (1) impredicative `Modal.Gfp` characterizes universal safety over all finite reachable traces (`gfp_step_viability`, vacuously including guarded deadlocks); (2) in partial-observation games, `B₀ ∈ WinningBelief G` iff a non-blocking safe observation policy exists (`winningBelief_iff_exists_safe_obs_policy`, `noncomputable` witness; executable `≤ 2^|X|` synthesis `finite_exec_synthesis` additionally requires finite types, decidable guard/steps, exhaustive action list, and fallback); (3) in `probeGame` from `probeInitBelief`, survival holds iff `floor + probeDraw ≤ res` (`probe_resolution_reserve_iff`); (4) `boundary_sweet_spot_sandwich` proves strict class-count ordering `classCount O_coarse < classCount O* < classCount O_fine` assuming coarse failure, fine failure, a viable middle partition, refinement, and monotone upkeep on a nonempty state list.
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras](../../records/generative-viability-core.md) | `case` | `` | formal record_ids |

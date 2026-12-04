@@ -2,7 +2,7 @@
 
 # Quotient Blindness, Widening & Catalytic Code Bounds (商盲区、拓界愈盲与催化码字下界)
 
-**Node:** `ir-breakage-1` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-1` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Closed certificates fail across agreeing fiber splits (`L0-L2`); an exact wider certificate exists iff closed under the wider relation (`factorizing_cert_iff_closed`); for catalytic `List Nat` words (`allWords k m`) and `ε < 1/2` summaries, covering codes satisfy `(m+1)^k <= codes.card`. / Commutant blindness holds on finite inhabited sector factors with two distinct hidden indices (`commutant_drain_blind_to_local`), alongside strict subalgebra center-rank jumps for specified sector algebras (`1 <= m`); incompatible binary instruments incur disturbance.
@@ -15,3 +15,6 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Non-commutative operator algebras, subalgebra edge modes, Bell blindness, and Petz recovery](../../records/quantum-operator-layer-three-layer-architecture.md) | `case` | `` | formal record_ids |
+| [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](../../records/scale-irreducibility-hierarchy.md) ([sayings](scale-irreducibility-hierarchy.md)) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

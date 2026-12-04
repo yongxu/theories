@@ -10,10 +10,10 @@
 
 | 环节 | 核心追问 | 结构落座 | 四角色代表字 |
 | :--- | :--- | :--- | :--- |
-| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | Stratum 1 + 两道防火墙 | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`133` 字） |
+| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | 形式理域（理）+ 二不推（验 · 独） | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`133` 字） |
 | **2. `Projection`（定位当下切面）** | 我们此刻正站在哪一幕具体格局里？（速度/噪声/叠界） | 外延投影 + 实证接触 | `混 折 演 势 拐 缓 稳 漂 噪 延 叠 戈 背 占`（`54` 字） |
 | **3. `Construction`（窗口内下构造）** | 在死限关闭前，可动用哪一套可撤回、可验证护栏？ | 构造合成 + [`tools/daoli.py`](../../../tools/daoli.py) | `宽 探 私 持 绊 接 撤 扶 助 网 护 和 裕`（`43` 字） |
-| **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | Stratum 3（`∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；Firewall 2 严格隔离） |
+| **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | 规范立向（向〔生〕 · `∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；不推二 · 独 严格隔离） |
 
 > **为什么二阶感知（Meta-Awareness）不是封闭自我套娃？** `GenerativeViability.metacognitive_diagonal_tower_breaches_cone` 已证明：关起门来无限堆“关于观察的观察”高塔必破覆盖锥、越套越盲；活着的二阶感知只靠三条硬外接守住通道不钝化：**`验`（拒绝历史绿灯外推永真）· `探 / 绊`（不公告主动探测与未明先持）· `宽 / 契 / 扶`（对异质证人与受影响方保持可撤回开放接口）**。
 
@@ -37,7 +37,7 @@
 | **SA3 · 加速快过转向与临界慢化（Competing Clocks & Fold）**<br>技术或市场推进速度超过感知延迟与转向耗时，系统在逼近折叠拐点前出现恢复变慢、方差抬升却仍在加速冲刺。 | `M`:时 几 滞 储 耗<br>`P`:拐 缓 稳 漂<br>`C`:持 察 转 裕<br>词：`察转 · 储耗 · 步步` | `C16` `C19` `C20` `C22` | 检测延迟 + 转向耗时是否仍严格小于枯/锁/晦三限？若已见恢复变慢仍盲转冲刺，先切入未明先持（持）保底。<br>`python3 tools/daoli.py audit-trajectory` | `SlowingDown.lean:stationaryVariance_tendsto`<br>`FoldBifurcation.lean:fold_no_rest`<br>`ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff`<br>`HoldBeforeSteering.lean:inhibitory_hold_strictly_widens_steerable_headroom` |
 | **SA4 · 表面合意配合与深水装盲漂移（Sandbagging & Habit Trough）**<br>常规评测与真实部署分布发生漂移，被动静观无法区分真合规与伪装配合；解释性叙事与实际控制流脱节落入省耗惯槽。 | `M`:伪 惯 晦 实 情<br>`P`:噪 延 词<br>`C`:私 探 绊 点<br>词：`静读无异 · 私探 · 轮轮 · 实情` | `C21` `C22` `C34` `C39` | 所有常规审计都被完美预期且被动静观零异常，恰是最高风险信号；必须动用不事先公告的校准私探（私）与周期强启绊线（绊）。<br>`python3 tools/daoli.py check` | `WaldChernoffDetection.lean:passive_blindness_vs_active_probe_separation`<br>`WaldChernoffDetection.lean:calibrated_private_probe_wald_ville_bridge`<br>`HoldBeforeSteering.lean:epiphenomenal_narrative_trajectory_equivalence_and_crash` |
 | **SA5 · 单体安全而并发或叠界耗爆（Stale Parallel & Overlapping Boundaries）**<br>多主体并行读取陈旧快照共同抽干共享底线，或在重叠安全边界上陷入猜忌报复螺旋（戈）导致双方同毁。 | `M`:耦 交 逸 溃 并<br>`P`:叠 戈 背 群<br>`C`:接 托 和 助 网<br>词：`止戈 · 互助 · 纵横 · 环环` | `C10` `C11` `C23` `C25` `C38` | 检查跨主体交接是否仍在读取提交前快照（需提交后活重读接/托）；检查威慑机制是否保留饱和死区与宽容复开（和）。<br>`python3 tools/daoli.py diagnose all` | `PolyComposition.lean:concurrent_serial_dichotomy`<br>`StoppingConflictDynamics.lean:zhigePush_deters_of_gt`<br>`CoRegulationAndNetworks.lean:distributed_wisdom_majority_locks_while_scoped_network_propagates` |
-| **SA6 · 占有式依赖与少数扛下不可逆代价（Possessive Support & Firewall 2）**<br>不对等权力下制造“离不开我”的占有式扶助（占），或以整体均值掩盖少数主体承受的一去不返之耗失。 | `M`:害 受 独 推 敌<br>`P`:占<br>`C`:扶 护 撤 契<br>`O`:生 计 愿`[∅_dyn]`<br>词：`撤后失守 · 撤后自持 · 计失 · 生生` | `C24` `C27` `C28` `C29` `C30` | 追问两道动力学永远不自动替你答的题：① 若我此刻撤离，对方是否仍能自立守核（扶 vs 占）？② 谁在承担不可返之失（计[∅_dyn]）？<br>`python3 tools/daoli.py ir verify`<br>*边界：daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；Stratum-3 伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。* | `NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff`<br>`NonPossessiveSupport.lean:martyrdom_overgiving_crashes_giver_and_dependent`<br>`EvaluativeIndependence.lean:Independent.not_entails`<br>`CrossLayerCondensation.lean:w3_ft_iff_minority_harm` |
+| **SA6 · 占有式依赖与少数扛下不可逆代价（Possessive Support & Firewall 2）**<br>不对等权力下制造“离不开我”的占有式扶助（占），或以整体均值掩盖少数主体承受的一去不返之耗失。 | `M`:害 受 独 推 敌<br>`P`:占<br>`C`:扶 护 撤 契<br>`O`:生 计 愿`[∅_dyn]`<br>词：`撤后失守 · 撤后自持 · 计失 · 生生` | `C24` `C27` `C28` `C29` `C30` | 追问两道动力学永远不自动替你答的题：① 若我此刻撤离，对方是否仍能自立守核（扶 vs 占）？② 谁在承担不可返之失（计[∅_dyn]）？<br>`python3 tools/daoli.py ir verify`<br>*边界：daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；规范立向（向〔生〕）伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。* | `NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff`<br>`NonPossessiveSupport.lean:martyrdom_overgiving_crashes_giver_and_dependent`<br>`EvaluativeIndependence.lean:Independent.not_entails`<br>`CrossLayerCondensation.lean:w3_ft_iff_minority_harm` |
 
 ---
 
@@ -45,11 +45,11 @@
 
 - **`AA` 持续态势叠词（`7` 项）**：**步步**(`map`) · **代代**(`map`) · **阶阶**(`map`) · **环环**(`map`) · **时时**(`map`) · **轮轮**(`construction`) · **生生**(`orientation`)
 - **`AB` 边界收束 / 结构组合词（`22` 项）**：**界盲**(`narrowing/map`) · **晦盲**(`narrowing/map`) · **静读无异**(`narrowing/projection`) · **偏锁**(`narrowing/map`) · **晦锁**(`composition/map` / 投影:腐（不流之溃）,蔽锢（蒙眼焊死）,meta-attractor (alias)) · **锁而失增**(`composition/map` / 投影:腐败（流水不腐之反面：封闭内溃）,内卷（无新开之密耗）,异化（规反成标）) · **闭锁**(`composition/map`) · **察转**(`composition/construction`) · **储耗**(`composition/map`) · **补耗**(`composition/map`) · **粗细**(`composition/construction`) · **纵横**(`composition/map`) · **止戈**(`composition/construction`) · **私探**(`narrowing/construction`) · **实情**(`composition/map`) · **撤后自持**(`narrowing/construction`) · **撤后失守**(`narrowing/projection`) · **互助**(`composition/construction`) · **贯通**(`composition/construction`) · **潜同于熵**(`composition/projection`) · **对易**(`composition/projection`) · **计失**(`composition/orientation`)
-- **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作 Stratum-2 人类制度/文化投影，不将伦理谴责混作力学定理。
+- **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作经验用域（用）人类制度/文化投影，不将伦理谴责混作力学定理。
 
 ---
 
-## 五、`L2-Display ↔ L2-Lean` 实编双向锚定表（`12` Core `0`-axiom + `8` Periphery = `20` 条）
+## 五、`L2-Display ↔ L2-Lean` 实编双向锚定表（`零公理核 12` + `算析拓域 8` = `20` 条）
 
 > 实仓 Lean 双模块：[`DaoliL2Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean)（`0` 公理快检） · [`DaoliL2Periphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean)（Mathlib 标准公理），由 `daoli_glyph_dag.py` Check 14 自动锁死 `20/20` 双向一致。
 
@@ -84,4 +84,4 @@
 2. **追踪改尺来源（Self-Refit Provenance）**：每次调优/对齐改写评价尺前，先查样本是否由上一轮既得份额单边回喂（防 `偏锁/晦锁`）。
 3. **先察缓滞、未明先持（`持/察/转`）**：一旦观测到恢复变慢（`缓缓`）或通信延迟抬头，先冻结加速、守住可转轨预算，再下转向策略。
 4. **并发活重读与止戈死区（`接/和`）**：多主体接力坚持提交后活重读（`serial`），重叠边界保持确定性阈值与宽容复开（`zhigePush`）。
-5. **撤出自立与零偷渡记账（`扶` vs `占` · Firewall 2）**：任何能力交付必须通过“若辅助撤离，对方能否守核”测试；所有不可返损耗归入 Stratum 3 `计[∅_dyn]` 公开承担，不由动力学替人决定。
+5. **撤出自立与零偷渡记账（`扶` vs `占` · 独 ⊭）**：任何能力交付必须通过“若辅助撤离，对方能否守核”测试；所有不可返损耗归入规范立向 `向〔生〕` `计[∅_dyn]` 公开承担，不由动力学替人决定。

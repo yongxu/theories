@@ -2,7 +2,7 @@
 
 # Viability Lives in the Cone Between Blindness and Exhaustion (和实生物)
 
-**Node:** `w-viability-cone` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-viability-cone` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (18 links).
 
 Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.
@@ -19,3 +19,11 @@ Partitions too coarse collapse from blindness; partitions too fine collapse from
 | Modern science | Active inference / variational free energy (finite-support objective recovers `freeEnergy + ifaceDraw` at `τ = 1`), rate-distortion theory, biological membrane upkeep | 主动推理与变分自由能（有限支集变分目标在 `τ = 1` 还原 `freeEnergy + ifaceDraw`）、率失真理论、生物膜代谢开销 |
 | AI alignment | Rejecting both single frozen proxies (too coarse) and unbounded total audits (too fine) via receipt-gated refinement | 拒绝固定单一指标（过粗）与无底洞全量人工审查（过细），以回执驱动动态拓宽接口 |
 | Shared life | Uniformity kills vitality while uncoordinated fragmentation burns reserves; flourishing lives in adaptive bounded plurality | 大一统抹平差异会僵死，无协调碎片化会内耗；活力来自「保异而能合」的适度边界 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Open Viability-Refinement constructive core across L1, continuous L2 FEP bridges, and L3 subalgebras](../../records/generative-viability-core.md) | `case` | `` | formal record_ids |

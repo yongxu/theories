@@ -2,7 +2,7 @@
 
 # Anti-Ranking, Monotone Bounded Rank & Scale Bounds (反排序、单调有界秩与尺度下界)
 
-**Node:** `ir-k4-enriched-anti-ranking` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k4-enriched-anti-ranking` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Whenever two contexts cross (`live c a`, `¬ live c b`, `live d b`, `¬ live d a`), no total relation preserves contextual viability uniformly (`total_refutes_crossed_relations`; nested liveness profiles admit a total preorder via `total_safe_iff_nested`), and on a viable complementary pair with two failing clones no upward-closed binary certificate over a total preorder factors through a scalar summary (`monotone_scalar_collapse`); a **monotone** `BoundedRankChain N` guarantees at least one adjacent equality `rank k = rank (k + 1)` within `≤ N - rank 0` steps (not permanent constancy without persistence); for the constructed catalytic word list `allWords k m : List (List Nat)` and an `ε < 1/2` approximate summary, any covering finite code set satisfies `(m + 1)^k ≤ codes.card` (`≥ k · log₂(m + 1)` bits; constant `1` at `m = 0`; `catalytic_hierarchy_approx_card_and_bit_bound`, Mathlib 3 axioms), paired with constructed strict `k → k + 1` separation pairs (`alikeWithinDepthSeparatedAtNext_holds`, 0 axioms).
@@ -17,3 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](../../records/scale-irreducibility-hierarchy.md) ([sayings](scale-irreducibility-hierarchy.md)) | `case` | `` | formal record_ids |

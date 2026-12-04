@@ -336,6 +336,33 @@ def inside(offset: int, spans) -> bool:
 
 # ---------------------------------------------------------------- link checking
 
+def _frozen_pin_scope(root: Path, files: list[str], dirs: set[str], settings: dict | None = None) -> tuple[set[str], set[str]]:
+    """(pinned_files, frozen_dirs) from move_pin_manifests (e.g. FREEZE-SPEC.json)."""
+    settings = path_roles.load_config(root) if settings is None else settings
+    manifests_pat = settings.get('move_pin_manifests', DEFAULT_PIN_MANIFESTS)
+    file_set = set(files)
+    pinned_files: set[str] = set()
+    frozen_dirs: set[str] = set()
+    for manifest in files:
+        if not path_roles.matches(manifest, manifests_pat, re.I):
+            continue
+        base = posixpath.dirname(manifest)
+        if base and not base.startswith('_process'):
+            frozen_dirs.add(base)
+        try:
+            data = json.loads((root / manifest).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        for s in strings(data, keys=True):
+            for candidate in (s, posixpath.normpath(posixpath.join(base, s)) if base else s):
+                candidate = candidate.split('#', 1)[0].rstrip('/')
+                if candidate in file_set:
+                    pinned_files.add(candidate)
+                elif candidate in dirs and candidate.count('/') >= 2:
+                    frozen_dirs.add(candidate)
+    return pinned_files, frozen_dirs
+
+
 def check_links(root: Path = ROOT, only=None, classifier=None, include_generated: bool = True):
     """Broken relative links and anchors in live (and generated) Markdown files."""
     classifier = classifier or path_roles.Classifier(root=root)
@@ -349,6 +376,8 @@ def check_links(root: Path = ROOT, only=None, classifier=None, include_generated
         files = [f for f in files if not f.startswith(board.FOLDER + '/') and f != board.BOARD]
         virtual[board.BOARD] = board.view(root)
     present = set(files) | set(virtual)
+    settings = getattr(classifier, 'settings', None) or path_roles.load_config(root)
+    frozen_files, frozen_dirs = _frozen_pin_scope(root, files, dirs, settings)
     submodules = gitlinks(root)
     roles_ok = {'live', 'generated'} if include_generated else {'live'}
     selected = [f for f in sorted(present) if f.endswith('.md') and classifier.role(f) in roles_ok
@@ -366,12 +395,16 @@ def check_links(root: Path = ROOT, only=None, classifier=None, include_generated
                 anchor_cache[path] = set()
         return anchor_cache[path]
 
+    def is_frozen_referrer(path: str) -> bool:
+        return path in frozen_files or any(path == d or path.startswith(d + '/') for d in frozen_dirs)
+
     broken, checked, absent = [], 0, []
     for referrer in selected:
         try:
             text = text_of(referrer)
         except OSError:
             continue
+        referrer_frozen = is_frozen_referrer(referrer)
         for start, _end, raw in links(text):
             parts = split_target(raw)
             if parts is None:
@@ -388,7 +421,14 @@ def check_links(root: Path = ROOT, only=None, classifier=None, include_generated
                 elif target == '':
                     target = None  # the repository root
                 elif target not in present and target.rstrip('/') not in dirs:
-                    kind = 'absolute-path' if path.startswith('/') else 'missing-path'
+                    if not path.startswith('/') and referrer_frozen:
+                        moved = later_path(target, root, settings)
+                        if moved and (moved in present or moved.rstrip('/') in dirs):
+                            target = moved
+                        else:
+                            kind = 'missing-path'
+                    else:
+                        kind = 'absolute-path' if path.startswith('/') else 'missing-path'
             if kind is None and fragment and target and target.endswith('.md') and target in present:
                 wanted = unquote(fragment)
                 found = anchors_of(target)

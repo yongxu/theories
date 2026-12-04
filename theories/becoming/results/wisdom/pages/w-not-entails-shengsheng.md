@@ -2,7 +2,7 @@
 
 # Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生) (理不代德)
 
-**Node:** `w-not-entails-shengsheng` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-not-entails-shengsheng` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (21 links).
 
 Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.
@@ -19,3 +19,12 @@ Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dyna
 | Modern science | Meta-ethics & formal decision theory: Hume's Is–Ought gap, Pareto partial orders & mixed courses, modern meta-ethics (Hare, Parfit) | 元伦理学与形式决策论：休谟「实然—应然」鸿沟（Is–Ought）、帕累托局部序与不可比混合路径、现代元伦理学（Hare / Parfit） |
 | AI alignment | Instrumental survival never auto-generates benevolence; alignment cannot wait for intelligence to entail care—affected-party scope must be explicitly built in | 工具理性与物理存活推不出仁慈；AI 对齐不能指望能力提升自动生出善意，必须显式写入受影响方见证与生生承诺 |
 | Shared life | Seeing invariants (`理`) prevents self-ruin; choosing to count voiceless dependents and future life (`生生`) turns structure into wisdom | 看清道理（理）让人不自毁，选择把无力反噬的弱者与后代也算进来（生生），才让理活成了智慧（Wisdom） |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](../../records/evaluative-independence-universal.md) ([sayings](evaluative-independence-universal.md)) | `case` | `` | formal record_ids |
+| [What the dynamics leave open of the continuation condition, and what closes it](../../records/what-the-dynamics-leave-open.md) ([sayings](what-the-dynamics-leave-open.md)) | `case` | `` | formal record_ids |

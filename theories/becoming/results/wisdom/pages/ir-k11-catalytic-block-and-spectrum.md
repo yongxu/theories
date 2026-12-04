@@ -2,7 +2,7 @@
 
 # Catalytic Block Viability & Asymptotic Resource Spectrum (催化块存活性与渐近资源谱)
 
-**Node:** `ir-k11-catalytic-block-and-spectrum` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k11-catalytic-block-and-spectrum` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Over any `Interchange` and `RightCancellative` `OrderedScale`, block-boundary draw return (`sum d <= sum s`) plus an in-block borrow bound `B` certify `Modal.Closed`, eternal `Gfp`, and all-traces guard preservation (`catalytic_block_gfp_viability`, 0 axioms); on `catBuf B`, no 1-step storage sublevel or autonomous storage-only unit-stride `LaxSim` closes while stride-2 certifies `Viability.Kernel` (`catalytic_stride_two_strict_separation`, 0 axioms), and `DPI`-respecting approximate self-maps meet a quantitative diagonal gap (`catalytic_compression_diagonal`). Over `ℝ`/Mathlib, strict evaluation across the Strassen–Fritz `spectralSet R` yields `AsymptoticLe R X Y` and bounded-multiple power dominance (`strassen_fritz_strict_comparison`), while on the equilateral triangle with `ThreeAPTriangleBound`, shared coded routing keeps `floor <= res - 3/2` viable inside `floor + 3/2 <= res < floor + sqrt 3` where every geometric Steiner hub falls below `floor` (`coded_viable_where_steiner_breaches_floor`).
@@ -17,3 +17,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Growth constrains fragmentation and successor composition](../../records/growth-constrained-fragmentation.md) | `case` | `` | formal record_ids |
+| [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](../../records/scale-irreducibility-hierarchy.md) ([sayings](scale-irreducibility-hierarchy.md)) | `case` | `` | formal record_ids |

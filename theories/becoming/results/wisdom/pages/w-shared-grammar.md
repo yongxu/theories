@@ -2,7 +2,7 @@
 
 # Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured (共文成协)
 
-**Node:** `w-shared-grammar` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-shared-grammar` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (16 links).
 
 Isolated local readings, constant slogans, and blind constant throttling all fail joint reserve+service viability in closed loop; pooling complementary views into a checkable 1-bit written invariant restores infinite viability—yet a captured or heavily aliased shared grammar performs worse than decentralized local stewardship.
@@ -19,3 +19,11 @@ Isolated local readings, constant slogans, and blind constant throttling all fai
 | Modern science | Common knowledge, double-entry accounting & metrology, formal proof assistants, distributed consensus protocols | 公共知识（Common Knowledge）、复式簿记与标准计量、形式化证明助手、分布式共识协议 |
 | AI alignment | Guardian-free human–AI verifiable interfaces (Lean + runtime ledgers) paired with external dissent channels so the shared standard itself cannot capture stewardship | 人机之间无守门人的可核验接口（Lean + 运行时账簿），且保留去中心化异议通道以防公共协议本身被捕获 |
 | Shared life | What makes public reasoning work: checkable shared invariants pooling complementary views, whose definitions no single winner can capture | 「讲道理」何以可能：有能把互补视角汇成共同可验事实的接口，且定义权不被单方垄断 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Common responses across question languages](../../records/common-responses-across-question-languages.md) | `case` | `` | formal record_ids |

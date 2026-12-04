@@ -2,7 +2,7 @@
 
 # Guardian-Free Open Common Ground (无守门人之开放共地)
 
-**Node:** `ir-s3-open-common-ground` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-s3-open-common-ground` · **Computed standing:** `normative` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.
@@ -10,10 +10,3 @@ Because no map is the whole territory (`道可道，非常道`), hold every form
 因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。
 
 > *Coined crest (Tier 3):* 和而不同，公开可核，不立守门人，常留改错之门。
-
-## Laws that are its cases
-
-Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
-
-| Law record | Role | Recognized in | Note |
-|---|---|---|---|

@@ -2,7 +2,7 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `188/233` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `81` 模块 / `165` 条 Lean 4 声明**。
+> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `188/233` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `81` 模块 / `165` 条 Lean 4 声明**。
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### 外篇·全景（10 节 · 230 汉字）
 
-*CANONICAL-MAP Full Picture 外围扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》*
+*CANONICAL-MAP Full Picture 算析拓域扩展 — PassThrough、自由能、L2-continuous、L3-operator、LayerJoins 与 OverlappingBoundaries《止戈》*
 
 > 贯渠合先态与更态，其距不增；潜同于熵，惊从率出，惑随所读。功之出入与逝合衡；正谱之量可敛。步差可趋稳；缩渠之差随步入管，有所至其限。常步可同，切步乃分续亡；界码有下限，简言有界。学由所读，筹与失合，聚有鞅；特维可转，证其延有下限。有两测共而不扰，有两测不共而扰；纠有不可分，局有其枢。熵差至无则挽渠全复；锐效易共，非锐入限方同；退斜乃单分正锥，对分二锥，确唯由率判。两界外读与储补相叠；于叠互背则入耗枯之戈，唯止戈共守其限而保异乃和。实步点察可守其限；媒早则可守，终无所返者或失其权。先记与步流可互返，标有三分；源之补耗与量之增减相衡。
 
@@ -77,9 +77,9 @@
 | # | L1 密文 | L2 无损陈述 | 角色与态势（M/P/C/O · SA · L2） | L3 Lean 4 锚点与前提边界 |
 | :---: | :--- | :--- | :--- | :--- |
 | **C27** | 律独于义，敌义于同律，终不可由律推义。 | `[独_律(ParamIndep law) ∧ law(d, v) ∧ 敌_义(d, v_0) ∧ ¬Target(d, v_0)] ⊢ ¬(∀d' v', law(d', v') → Target(d', v'))` | `M10/P0/C0/O0` · `SA6` · `l2_eval_not_entails, l2_eval_cannot_entail` | `becoming/Becoming/EvaluativeIndependence.lean`: `Independent.not_entails`, `Independent.cannot_entail_dep`, `RivalPredicate`, `Modal.lean:ParamIndep`。*防火墙 2（ParamIndep）：参量独立、可满足性与同动力学敌对义证人三者齐备，切断实然推应然。* |
-| **C28** | 生非静同，异而相合，生新不闭所由生。 | `生[∅_dyn]：和(异) → 相合生新 ∧ 不绝所由生 ∧ 常开可返（非动力学定理所蕴涵）` | `M6/P0/C0/O3` · `SA6` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*Stratum 3 开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。* |
-| **C29** | 计于生内，记不可返之耗失，言受者所失。 | `计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（Stratum-3 显式记账，零动力学锚）` | `M8/P0/C0/O2` · `SA6` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*Stratum 3 伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。* |
-| **C30** | 愿出独外自持其义，不言律推，常护生生。 | `愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（Stratum-3 自由宣告承诺，零动力学锚）` | `M7/P0/C2/O3` · `SA6` · `l2_eval_cannot_entail` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*Stratum 3 自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。* |
+| **C28** | 生非静同，异而相合，生新不闭所由生。 | `生[∅_dyn]：和(异) → 相合生新 ∧ 不绝所由生 ∧ 常开可返（非动力学定理所蕴涵）` | `M6/P0/C0/O3` · `SA6` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*规范立向（向〔生〕）开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。* |
+| **C29** | 计于生内，记不可返之耗失，言受者所失。 | `计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（规范立向（向〔生〕）显式记账，零动力学锚）` | `M8/P0/C0/O2` · `SA6` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*规范立向（向〔生〕）伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。* |
+| **C30** | 愿出独外自持其义，不言律推，常护生生。 | `愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（规范立向（向〔生〕）自由宣告承诺，零动力学锚）` | `M7/P0/C2/O3` · `SA6` · `l2_eval_cannot_entail` | `Normative / THEWAY.md` · `[]`（Firewall 2 零动力学锚点）。*规范立向（向〔生〕）自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。* |
 
 ### 外篇·全景
 

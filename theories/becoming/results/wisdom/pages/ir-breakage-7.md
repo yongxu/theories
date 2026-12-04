@@ -2,7 +2,7 @@
 
 # Continuous Donsker–Varadhan & Willems Reserve Recovery (连续 Donsker–Varadhan 与 Willems 储备还原)
 
-**Node:** `ir-breakage-7` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-7` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 At `θ = 1` (positive likelihood, `ℓ = log lik`), `-dvObjective` recovers Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal; `θ -> +∞` recovers `L1` minimax `totalBurden`; discrete `Nat` reserve with `draw <= res + renewal` recovers Willems storage `V(res) = -res`. / No separate non-commutative quantum DV instance is proved here; Willems cyclic small-gain (`γ₁γ₂ <= 1` invariant vs. `gainComp` escape for `γ₁γ₂ > 1`) lives over real-valued relational dissipative networks.
@@ -15,3 +15,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [A network of dissipative parts is one part](../../records/a-network-of-dissipative-parts-is-one-part.md) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

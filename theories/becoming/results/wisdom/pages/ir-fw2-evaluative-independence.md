@@ -2,7 +2,7 @@
 
 # Firewall 2 — Evaluative Independence (`not_entails`) (防火墙 2 — 评价独立性（`not_entails`）)
 
-**Node:** `ir-fw2-evaluative-independence` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-fw2-evaluative-independence` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Given any `law : D → V → Prop` satisfying `ParamIndep law` (`∀ d v v', law d v → law d v'`), a satisfiability witness `law d v`, and a counter-parameter `v₀` at the **same** dynamics `d` with `¬ Target d v₀`, we have `¬ (∀ d' v', law d' v' → Target d' v')` (`ParamIndep.cannot_entail_dep`; all three hypotheses are proved necessary). This is non-entailment by a statement that does not read the parameter: once satisfiable, such a statement entails a target over the parameter alone exactly when the target holds at every parameter value (`ParamIndep.entails_iff_universal`; at a fixed `d`, `entails_iff_universal_at_dep`), and a statement that does read the parameter can entail one (`independent_necessary_countermodel`). The `OperationalSpace`, APS, and `AG EF` open-future statements apply these parameter-independence lemmas to statements made without the evaluative parameter.
@@ -17,3 +17,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](../../records/evaluative-independence-universal.md) ([sayings](evaluative-independence-universal.md)) | `case` | `` | formal record_ids |
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

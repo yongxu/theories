@@ -2,7 +2,7 @@
 
 # Quotient Blindness & Optimization Drain (商盲与优化暗耗)
 
-**Node:** `ir-k1-modal-blindness` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k1-modal-blindness` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Any certificate closed under an interface equivalence `Agree` cannot be both sound and complete across an agreeing fiber split (`u₁` viable, `u₂` failing); a summary is context-exact iff its fibers preserve contextual equivalence, an exact certificate for a wider relation `Agree'` exists iff the target is closed under `Agree'` (which in particular separates the exhibited good/bad pair, `widening_refines_separates`), and under `Optimum.Rising`, `Optimum.Room`, and an attained `Requirement.Frontier`, any frontier optimum places unread coordinates at their coordinatewise eligible minimum (`least_of_room`).
@@ -17,3 +17,6 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Reading an answer through a summary: alike on merged states](../../records/reading-an-answer-through-a-summary.md) ([sayings](reading-an-answer-through-a-summary.md)) | `case` | `` | formal record_ids |
+| [Selection through the couplings](../../records/selection-through-couplings.md) ([sayings](selection-through-couplings.md)) | `case` | `` | formal record_ids |
+| [What an optimum does beyond what couples in](../../records/what-an-optimum-does-beyond-what-couples-in.md) ([sayings](what-an-optimum-does-beyond-what-couples-in.md)) | `case` | `` | formal record_ids |

@@ -2,7 +2,7 @@
 
 # A Rule Reset Only by Its Winners Locks (The Meta-Attractor) (自指成锁)
 
-**Node:** `w-closed-capture` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-closed-capture` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (16 links).
 
 When a selection rule is reset solely from the share it already favours, the loop locks—the meta-attractor—and keeps draining uncoupled losses past any bound until external evidence enters the rule.
@@ -19,3 +19,11 @@ When a selection rule is reset solely from the share it already favours, the loo
 | Modern science | Path-dependent lock-in (Arthur), regulatory capture (Stigler), Matthew effect, self-reinforcing basins | 路径依赖锁定（Arthur）、监管俘获（Stigler）、马太效应、正反馈吸引盆 |
 | AI alignment | Self-refitting RLAIF judge lock, model collapse, rule-shaping becoming the target (`self_refit_lock`) | RLAIF 自举评判锁死、模型坍缩、塑造选择本身变成优化目标（`self_refit_lock`） |
 | Shared life | Incumbents setting evaluation rubrics from winners only; reforming states without changing the rule gets re-absorbed | 既得利益按自身口径选拔接班人与评审标准；在封闭指标内改革状态却不改规则会被重新吸收 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Closed capture: a loop whose every level reads only the share](../../records/closed-capture.md) ([sayings](closed-capture.md)) | `case` | `` | formal record_ids |

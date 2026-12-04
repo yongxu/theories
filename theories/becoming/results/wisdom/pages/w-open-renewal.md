@@ -2,7 +2,7 @@
 
 # Nothing Lasts Alone (相依而续)
 
-**Node:** `w-open-renewal` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-open-renewal` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (18 links).
 
 No finite system that keeps taking or renewing can run forever sealed off from beyond itself; lasting requires ongoing exchange with what sustains it.
@@ -19,3 +19,11 @@ No finite system that keeps taking or renewing can run forever sealed off from b
 | Modern science | Second law of thermodynamics, dissipative structures (Prigogine), trophic energy flow, Petri net invariants | 热力学第二定律、耗散结构（Prigogine）、生态能量流、Petri 网守恒不变量 |
 | AI alignment | No self-contained sovereign AI independent of compute, data, human trust, and physical substrate | 没有脱离算力、数据、人类信任与物理基础设施的「绝对独立智能体」 |
 | Shared life | An atomistic self-sufficient individual or firm cannot run sealed off; shared substrate feeds every member | 「绝对自足的原子化个人」在结构上不可能；社会与生态是个体延续的基底 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [A continuing family cannot go unfed from beyond](../../records/continuing-self-fed-from-beyond.md) ([sayings](continuing-self-fed-from-beyond.md)) | `case` | `` | formal record_ids |

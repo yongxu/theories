@@ -2,7 +2,7 @@
 
 # Coarse Scales Can Hide Lethal Splits (Scale Irreducibility) (跨阶有界)
 
-**Node:** `w-scale-irreducibility` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-scale-irreducibility` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (20 links).
 
 Macro summaries are not lossless compressions of micro dynamics: whenever coarse-graining merges a viable micro-history with a collapsing one (a fiber split), no macro-only criterion can be both sound and complete.
@@ -19,3 +19,11 @@ Macro summaries are not lossless compressions of micro dynamics: whenever coarse
 | Modern science | Oplax functors & fiber splits, renormalization group & emergence, causal abstraction | 范畴论 Oplax 函子与纤维分裂、统计物理重整化群与涌现、因果抽象（Causal Abstraction） |
 | AI alignment | Macro benchmark equivalence hiding lethal micro branches; coarse epoch handoffs losing safe options | 宏观评测基准得分一致却掩盖微观致命分支；交接摘要容量过粗必丢安全选项（`slack_handoff_tight`） |
 | Shared life | 'Averages look healthy' masking local systemic collapse; bureaucratic aggregation erasing frontline failure signals | 「平均数一切正常」掩盖局部系统性坍塌；层层汇总上报丢失一线致命信号 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](../../records/oplax-history-comparison-and-relational-loss.md) | `case` | `` | formal record_ids |

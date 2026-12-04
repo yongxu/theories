@@ -2,7 +2,7 @@
 
 # When Feedback Trails Drawdown, Truth Arrives Too Late (时不及救)
 
-**Node:** `w-cadence-headroom` · **Computed standing:** `no-law` · **Owner:** WS  
+**Node:** `w-cadence-headroom` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (16 links).
 
 Identifying a failure and switching course both take time and reserve; if unavoidable net draw across the review-and-switchover window exceeds headroom above the floor, even a sound alarm arrives too late.
@@ -19,3 +19,12 @@ Identifying a failure and switching course both take time and reserve; if unavoi
 | Modern science | Automata identification bounds (Moore 1956), control-theoretic phase-lag instability, ecological tipping points | 自动机辨识界（Moore 1956）、控制论相位滞后失稳、生态临界点与滞后不可逆 |
 | AI alignment | Scalable oversight latency, neural policy switching inertia, capability acceleration outrunning governance cadence | 可扩展监督滞后、神经网络策略惯性切换延迟、能力增速快于治理反馈节奏 |
 | Shared life | Quarterly audits racing high-frequency financial or infrastructure drain; reforms arriving past irreversibility | 季度／年度审计追不上高频金融风险或基础设施暗耗；亡羊补牢赶不上不可逆损耗 |
+
+## Laws that are its cases
+
+Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.
+
+| Law record | Role | Recognized in | Note |
+|---|---|---|---|
+| [Fine-step stock under coarse rule cadences, intra-span block slack, and the pace–margin sandwich](../../records/paced-stock-and-cadence-margin-sandwich.md) | `case` | `` | formal record_ids |
+| [Costed switchover SeamLoop bridge on executed controller runs](../../records/seam-loop-switchover-bridge.md) | `case` | `` | formal record_ids |

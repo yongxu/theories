@@ -6,14 +6,14 @@
 
 > Which changes can affect a decision, and when is there still time to act? Each row points to a theorem. The Lean declaration gives its exact premises, the English and Chinese statements explain them, and the Classical Chinese line serves as a mnemonic.
 
-## 3 Strata + 2 Firewalls + 1 Orthogonal Plane
+## Three Registers · Two Proved Non-Entailments (⊭) · Common Ground (⇄)
 
-- **Stratum 1 (formal mathematical kernel and constructive synthesis).** Five files anchor the relational laws in the 16-module, axiom-free `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
-- **Firewall 1 (Rule 2):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).
-- **Stratum 2 (Empirical & Alignment Engineering):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural stress walls, and frozen empirical tests.
-- **Firewall 2 (`not_entails`):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
-- **Stratum 3 (Open Normative Offer `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.
-- **Orthogonal Plane (Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K12` are translation slots; axiom badges come from receipts).
+- **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the 16-module, zero-axiom `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
+- **Non-Entailment 1 (`验`, Rule 2 / Model–World Boundary):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).
+- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural failure-boundary walls, and frozen empirical tests.
+- **Non-Entailment 2 (`独`, `not_entails` / Is–Ought Boundary):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
+- **Normative Orientation (`向〔生〕 ∅_dyn` — Open Offer of `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.
+- **Common Ground (`公 ⇄` — Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K12` are translation slots; axiom badges come from receipts).
 
 ## Minimal Invariants
 
@@ -32,7 +32,7 @@
 | `K11` | Catalytic Block Viability & Asymptotic Resource Spectrum | Block-return + bounded borrow certify eternal Gfp across stride >= 2 where stride-1 fails; strict spectral comparison gives asymptotic resource dominance; coded routing fits where geometric Steiner fails. | `Becoming.CatalyticBlockViability.catalytic_block_gfp_viability` (0 axioms (Init)) | 若段内有界借而段末还，则多步核存；若谱严胜而编码省，则稳越费线。 |
 | `K12` | Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing | Contradicting additive context witnesses block global realization; Löb's axiom holds iff triangles are transitive and branches end; open stages with headroom extend without sealing while affordable W3 observations decode open futures. | `Becoming.LinearSystem.contradicts_noGlobal` (0 axioms (Init)) | 若线性证悖，则莫能全局合；若且递且尽，则 Löb 乃立；若余裕足，则开界无封。 |
 
-## Normative Horizon (Stratum 3 · Zero `lean_anchors`)
+## Normative Orientation (向〔生〕 · Zero `lean_anchors`)
 
 - **Ethics of Shengsheng (Counting One-Way Losses)**: Open ethical offer beside dynamics: count one-way losses and keep futures open for life and AI. (crest: `计无报之单向损，生其所未生，不绝其所由生。`)
 - **Guardian-Free Open Common Ground**: Hold the map open to refutation across traditions, humans, and AI without claiming a guardian. (crest: `和而不同，公开可核，不立守门人，常留改错之门。`)

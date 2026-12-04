@@ -2,7 +2,7 @@
 
 # Projective Readout Non-Disturbance (`InstrumentNonDisturbing`) (投影读出无扰动性（`InstrumentNonDisturbing`）)
 
-**Node:** `ir-breakage-4` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-4` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Holds for every classical projective readout `classicalReadoutInstrument obs` (specifically projective readouts, not arbitrary state-mutating maps). / Breaks for `pauliZLudersInstrument`, disturbing `|+>` (`X`-effect drops `1 -> 1/2`); universally, any binary instrument whose true-branch effect is incompatible with a target effect must disturb.
@@ -15,3 +15,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |

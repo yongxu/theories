@@ -2,7 +2,7 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作空间 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。
+> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作空间 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。
 
 ## 一、19 重自动化校验 Scorecard
 
@@ -13,7 +13,7 @@
 | 3. 全图形式字闭集 | `30` 极核 + `203` 衍生 = **`233`** 形式字（闭集 **`307`** 字） | 单字唯一、零借音昵称 | PASS |
 | 4. 递归定义 `0 OOV` | `203/203` 定义式零未定义字 | 严格落于下层形式字与胶水集 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..14`（`{0: 30, 1: 25, 2: 25, 3: 21, 4: 26, 5: 24, 6: 17, 7: 19, 8: 12, 9: 10, 10: 9, 11: 6, 12: 3, 13: 5, 14: 1}`） | 严格偏序展开 | PASS |
-| 6. 极核全活跃 + 防火墙 2 | `30/30` 极核后代 `> 0`；Stratum-3 (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
+| 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
 | 7. 实仓 Lean 4 全检 | **`174`** 模块 / **`593`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Map=133` · `Projection=54` · `Construction=43` · `Orientation=3` | 严格区分规律、切面、解法与立向 | PASS |
@@ -21,7 +21,7 @@
 | 11. 反同形双关跨层警报 | `0` 条 `map` 引用 `orientation` 或浅层引用 `projection/construction` | 机器拦截顺手借字漂移 | PASS |
 | 12. 旧 `Grammar.lean` 桥接 | **`7`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |
 | 13. 6 维当下态势矩阵 | **`6/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |
-| 14. L2-Display ↔ L2-Lean 双向同步 | **`20/20`** 定理 1:1 对应（`Core 12` `0`-axiom + `Periphery 8`） | 防 L2 规范与实编 Lean 漂移 | PASS |
+| 14. L2-Display ↔ L2-Lean 双向同步 | **`20/20`** 定理 1:1 对应（`零公理核 12` + `算析拓域 8`） | 防 L2 规范与实编 Lean 漂移 | PASS |
 | 15. 古典智慧 4D 正交总谱 | **`198`** 字（`169M/23E/6D`，`Δ\|ROOTS\|=0`，`0` OOV，`0` 环，深 `≤17`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |
 | 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`27/27`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |
 | 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`41`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`10`** = **`61`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`58/58` 原语精确集合闭锁与 `rfl` 钉死、`17` 核心定理裸类型钉死、`61/61` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |
@@ -33,12 +33,12 @@
 ```mermaid
 flowchart TD
   R["30 Tier-0 核心极核<br/>(步 态 界 际 入 同 合 | 序 失 限 量 耗 储 补 | 律 读 选 率 正 距 熵 | 内 言 指 害 代 | 义 验 生)"]
-  R --> K1["Stratum 1 · Core Kernel I<br/>闭 核 控 策 返 盲 宽 遗 展 复 枯"]
-  R --> K2["Stratum 1 · Core Kernel II & LayerJoins<br/>基 渠 缩 效 共 易 锐 锥 斜 退 对 确 挽 纠 枢"]
+  R --> K1["形式理域（理）· 关系素核<br/>闭 核 控 策 返 盲 宽 遗 展 复 枯"]
+  R --> K2["形式理域（理）· 操作算核与 LayerJoins<br/>基 渠 缩 效 共 易 锐 锥 斜 退 对 确 挽 纠 枢"]
   R --> L2["L2-continuous & FreeEnergy & Learning<br/>贯 潜 惊 惑 功 逝 谱 隙 连 趋 管 混 词 码 简 学 筹 聚 特 韧 噪 延"]
   R --> CS["Constructive Synthesis & Viability & Overlapping<br/>探 察 切 转 几 交 敛 逸 封 凝 微 阶 托 撤 扶 占 助 网 护 叠 戈 和 点 媒 谬 轮 标 源"]
-  R --> S2["Stratum 2 · AI Alignment & Firewall 1<br/>机 偏 锁 晦 伪 私 滞 拐 稳 缓 持 惯 绊 实 情 验"]
-  R -. "Firewall 2 (独立性: 独 推 敌)" .- S3["Stratum 3 · 生生之道 (零动力学锚)<br/>生 · 计 · 愿"]
+  R --> S2["经验用域（用）· AI 对齐护轨与不推一（验）<br/>机 偏 锁 晦 伪 私 滞 拐 稳 缓 持 惯 绊 实 情 验"]
+  R -. "不推二 · 独 (律 ⊭ 义: 独 推 敌)" .- S3["规范立向（向〔生〕· 零动力学锚）<br/>生 · 计 · 愿"]
 ```
 
 ## 三、`CANONICAL-MAP.md` 12 大支柱对照总表
@@ -55,8 +55,8 @@ flowchart TD
 | 08. L3-operator (`QuantumOperatorLayer` & `LayerJoins`) | `quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean` | `易(T1)` `纠(T7)` `挽(T6)` `枢(T7)` `锐(T7)` `锥(T8)` `斜(T1)` `退(T4)` `对(T9)` `确(T5)` |
 | 09. Constructive Core (`Viability / Scale / Ontology / Concern / Synthesis`) | `constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` | `控(T5)` `策(T6)` `返(T2)` `中(T5)` `凝(T4)` `微(T6)` `阶(T5)` `裕(T8)` `扶(T10)` `占(T11)` `助(T9)` `网(T10)` `护(T11)` `媒(T6)` `点(T11)` |
 | 10. `OverlappingBoundaries` & Domain Bridges (`20` 模块) | `overlapping-boundaries/OverlappingBoundaries/Core.lean` | `叠(T7)` `戈(T8)` `和(T8)` `潜(T3)` `惊(T2)` `惑(T6)` `功(T13)` `逝(T7)` `隙(T9)` `简(T4)` `韧(T10)` `噪(T8)` `谬(T10)` `轮(T4)` `标(T2)` `源(T3)` |
-| 11. Firewall 1 + Stratum 2 (`Rule 2` & `ALIGNMENT-FOUNDATION`) | `concern-emergence/OpenConcern/Core.lean` | `实(T7)` `情(T9)` `验(T0)` `持(T11)` `惯(T7)` `绊(T9)` `追(T9)` `漂(T5)` `害(T0)` |
-| 12. Stratum 3 (`THEWAY.md` 生生方向，零动力学锚) | `Normative / THEWAY.md` | `生(T0)` `计(T4)` `愿(T3)` |
+| 11. 不推一（验）+ 经验用域（用） (`Rule 2` & `ALIGNMENT-FOUNDATION`) | `concern-emergence/OpenConcern/Core.lean` | `实(T7)` `情(T9)` `验(T0)` `持(T11)` `惯(T7)` `绊(T9)` `追(T9)` `漂(T5)` `害(T0)` |
+| 12. 规范立向（向〔生〕 · `THEWAY.md` 生生方向，零动力学锚) | `Normative / THEWAY.md` | `生(T0)` `计(T4)` `愿(T3)` |
 
 ## 四、Tier-0 核心极核（`30` 原子基字，按传递后代影响度排序）
 
@@ -74,7 +74,7 @@ flowchart TD
 | 10 | **限** | `map` | R2·量度与储耗 | 42 | **124** | `becoming/Becoming/GuardHorizon.lean`: `Viable, viable_iff_every_horizon` | 有界视界、门槛上限或三限截止。*有限时间视界与临界上界原语* |
 | 11 | **量** | `map` | R2·量度与储耗 | 19 | **121** | `becoming/Becoming/Amounts.lean`: `Amounts, losses_within` | 满足单调可加性的定量数额。*离散资源、损失与规模度量原语* |
 | 12 | **内** | `map` | R4·代理与交互 | 24 | **118** | `becoming/Becoming/Blanket.lean`: `internal_through_blanket` | 边界之内隐态或内部结构。*马尔可夫毯内向拓扑原语* |
-| 13 | **律** | `map` | R3·信息与通道 | 33 | **111** | `becoming/Becoming/Kernel/Modal.lean`: `ParamIndep` | 支配演化的动力学规则/定律（law）。*系统转移规律（Stratum 1 定理不直接决定应然）* |
+| 13 | **律** | `map` | R3·信息与通道 | 33 | **111** | `becoming/Becoming/Kernel/Modal.lean`: `ParamIndep` | 支配演化的动力学规则/定律（law）。*系统转移规律（形式理域（理）定理不直接决定应然）* |
 | 14 | **读** | `map` | R3·信息与通道 | 29 | **104** | `becoming/Becoming/Unread.lean`: `read, twin_selected` | 接口实际读取坐标或观测提取。*一切可观测量化与重读前提原语* |
 | 15 | **耗** | `map` | R2·量度与储耗 | 23 | **102** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `nat_stretch_balance` | 每步结构性汲取或耗损（draw）。*演化代价与物理耗散原语* |
 | 16 | **储** | `map` | R2·量度与储耗 | 12 | **101** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `DiscreteDissipative, DiscreteDissipative.sublevel` | 存量或耗散势能储函数（storage / reserve）。*维持存续的安全垫与结构势能原语* |
@@ -91,7 +91,7 @@ flowchart TD
 | 27 | **害** | `map` | R4·代理与交互 | 4 | **5** | `concern-emergence/OpenConcern/Core.lean`: `NonConstantHarmPredicate, OpenLoopHarmableEntity` | 显式可判定伤害谓词（harm）。*需要显式指定方能被系统感知的损害谓词* |
 | 28 | **义** | `map` | R5·防火墙与规范 | 4 | **4** | `becoming/Becoming/Metaethics.lean`: `Valuation, Grounds` | 价值立义之参量域（与动力学正交）。*Firewall 2 参量独立性所保护的价值维* |
 | 29 | **代** | `map` | R4·代理与交互 | 3 | **3** | `becoming/Becoming/LineageInflow.lean`: `inflow_within_beyond_on, upkeep_le_drawn` | 跨代传承世系与更迭世代。*演化代际与制度接替原语* |
-| 30 | **生** | `orientation` | R5·防火墙与规范 | 1 | **1** | `—` (Stratum-3 刻意零锚) | Stratum 3 生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）。*Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向* |
+| 30 | **生** | `orientation` | R5·防火墙与规范 | 1 | **1** | `—` (规范立向 向〔生〕 刻意零锚) | 规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）。*Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向* |
 
 ### 4.1 不可再压的七道物理/逻辑硬壁垒（40 → 30 收敛极限）
 
@@ -103,7 +103,7 @@ flowchart TD
 | **代** | 世系复制与单代接交之界分 | 单代理架构交接（`接`: Handoff）保同一主体的连续性；跨代复制演化（`代`: `LineageInflow` / `Evolution.price`）则伴随群体繁殖分布更迭，不可压成单步迁移。 |
 | **失** | 结构缺失与错误率原语 | 若无『失』，则既无法在 `Optimum.optima_lack_iff` 刻画『无可救之缺』，也无法与『害』（主动伤害）和『耗』（可逆能量代价）区分开来。 |
 | **害** | 显式可判定伤害谓词 | `OpenConcern/Core.lean` 证明伤害不能从中性系统动力学或全局均值中免费读出，必须有非平凡、显式声明的伤害谓词（`NonConstantHarmPredicate`）方可触发防害护守。 |
-| **验 / 义 / 生** | 两条形式化防火墙之根桩 | Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: Stratum-3 零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。 |
+| **验 / 义 / 生** | 两条形式化防火墙之根桩 | Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: 规范立向（向〔生〕）零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。 |
 
 ## 五、递归衍生字谱（Tier 1 – Tier 14，共 `203` 字）
 
@@ -192,7 +192,7 @@ flowchart TD
 | **记** | `map` | 边界与对角 | **记** := `先及步之读与态所保而不失者` | `保(2)` `及(1)` `失(0)` `态(0)` `步(0)` `读(0)` | 6 | `becoming/Becoming/Retrodiction.lean`: `Record, fits_iff_same`；历史留存记录：若不同前史留同记，则无法反演区分前因 |
 | **晦** | `map` | 锁定与探转 | **晦** := `由闭环而自减其界读以无外异` | `减(1)` `外(1)` `异(1)` `环(1)` `界(0)` `读(0)` `闭(2)` | 1 | `constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean`: `activeSelfBlindingLoop, activeSelfBlindingLoop_factors`；主动自盲回环（Active Self-Blinding）：自遮关键差异读道 |
 | **锁** | `map` | 锁定与探转 | **锁** := `偏机与闭环合而入于不可自返出之界` | `偏(2)` `入(0)` `出(1)` `合(0)` `机(2)` `环(1)` `界(0)` `返(2)` `闭(2)` | 3 | `becoming/Becoming/RuleCapture.lean`: `Locked, turn_locked`；元吸引子（Meta-Attractor）自锁域：一旦落入单靠内选永不自脱 |
-| **愿** | `orientation` | 防火墙与规范 | **愿** := `于独外自有其义而不言从律得` | `义(0)` `外(1)` `律(0)` `独(2)` `言(0)` | 0 | `—` (Stratum-3 刻意零锚)；Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点） |
+| **愿** | `orientation` | 防火墙与规范 | **愿** := `于独外自有其义而不言从律得` | `义(0)` `外(1)` `律(0)` `独(2)` `言(0)` | 0 | `—` (规范立向 向〔生〕 刻意零锚)；规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点） |
 | **推** | `map` | 防火墙与规范 | **推** := `由独律必得义` | `义(0)` `律(0)` `独(2)` | 0 | `becoming/Becoming/EvaluativeIndependence.lean`: `Independent.cannot_entail, Independent.not_entails`；休谟断崖误推（Is→Ought fallacy）：于参量独立前提下形式证明不可得 |
 
 ### Tier 4（本层 `26` 字）
@@ -224,7 +224,7 @@ flowchart TD
 | **错** | `map` | 边界与对角 | **错** := `两界之序或际互逆而不并` | `并(3)` `序(0)` `界(0)` `逆(1)` `际(0)` | 0 | `becoming/Becoming/Kernel/Enriched.lean`: `total_refutes_crossed_relations, monotone_scalar_collapse`；跨界错排阻滞定理：单全序无法保双境交叉存活 |
 | **预** | `map` | 边界与对角 | **预** := `不读未至之新步而唯从先记为选律` | `律(0)` `新(1)` `步(0)` `记(3)` `读(0)` `选(0)` | 0 | `becoming/Becoming/Counterfactual.lean`: `Nonanticipating, AgreeUpTo`；因果非预知律（Nonanticipating） |
 | **时** | `map` | 锁定与探转 | **时** := `两流并步至于各自终限之量距` | `并(3)` `步(0)` `流(2)` `距(0)` `量(0)` `限(0)` | 0 | `constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean`: `CompetingClocks, CompetingClocks.deadline`；双重竞争时钟（觉醒检测时 vs 耗枯锁死时） |
-| **计** | `orientation` | 防火墙与规范 | **计** := `于生而记不可返之单耗与失` | `失(0)` `生(0)` `耗(0)` `记(3)` `返(2)` | 0 | `—` (Stratum-3 刻意零锚)；Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点） |
+| **计** | `orientation` | 防火墙与规范 | **计** := `于生而记不可返之单耗与失` | `失(0)` `生(0)` `耗(0)` `记(3)` `返(2)` | 0 | `—` (规范立向 向〔生〕 刻意零锚)；规范立向（向〔生〕）伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点） |
 
 ### Tier 5（本层 `24` 字）
 
@@ -331,7 +331,7 @@ flowchart TD
 | **稳** | `projection` ← `静 扰 敛` | 锁定与探转 | **稳** := `静态虽有小扰而仍敛返于自者` | `态(0)` `扰(7)` `敛(8)` `返(2)` `静(1)` | 3 | `warning/FoldBifurcation.lean`: `fold_rests_stability`；局域渐近稳定性；过拐则骤失 |
 | **绊** | `construction` ⚔ `惯 锁` | 锁定与探转 | **绊** := `不入常惯流而每有有限步一破锁` | `入(0)` `惯(7)` `步(0)` `流(2)` `破(8)` `锁(3)` `限(0)` | 0 | `generative-viability/GenerativeViability/HoldBeforeSteering.lean`: `epiphenomenalNarrativeStep, HoldInquiryState`；反附带现象绊线（Anti-Epiphenomenal Tripwire）：防叙事与实际操控脱离 |
 | **追** | `projection` ← `漂 敛` | 锁定与探转 | **追** := `随漂而更选步率终敛入有界之内` | `入(0)` `内(0)` `敛(8)` `步(0)` `漂(5)` `率(0)` `界(0)` `选(0)` `随(4)` | 0 | `constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean`: `moving_target_asymptotic_radius_certifies_kernel`；在漂移速率小于步进收缩界时实现有界追踪维生 |
-| **情** | `map` | 防火墙与规范 | **情** := `合实测之失与受方害界而显真` | `受(2)` `合(0)` `失(0)` `实(7)` `害(0)` `显(8)` `测(6)` `界(0)` | 0 | `concern-emergence/OpenConcern/Core.lean`: `ConcernStage, w1Neglect_kernel_cert`；Stratum 2 经验败例（TESTS.md）与显式关切之真实接面 |
+| **情** | `map` | 防火墙与规范 | **情** := `合实测之失与受方害界而显真` | `受(2)` `合(0)` `失(0)` `实(7)` `害(0)` `显(8)` `测(6)` `界(0)` | 0 | `concern-emergence/OpenConcern/Core.lean`: `ConcernStage, w1Neglect_kernel_cert`；经验用域（用）败例（TESTS.md）与显式关切之真实接面 |
 
 ### Tier 10（本层 `9` 字）
 
@@ -396,7 +396,7 @@ flowchart TD
 | **环环** | `map` | 逐环考察反馈。二元交耦时，两个端口的二次供给界共同约束加权储量。 | `[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂` | `operational-space/OperationalSpace/WillemsDissipative.lean`: `crossFeedbackProcess, quadratic_small_gain_certifies_kernel` |
 | **时时** | `map` | 在每个给定时刻 t，比较同一界面内的两段历史；全部经此界面作出的选择一致，恰好刻画截至 t 的可观测相同。 | `∀t, (∀s, W.SelectsThrough obs g t s → (s l ↔ s l′)) ↔ W.AlikeThroughUpTo obs g l l′ t` | `becoming/Becoming/Selection.lean`: `SelectsThrough, selects_alike_iff` |
 | **轮轮** | `construction` | 逐轮扣除探测开销。当前储量覆盖本轮、余轮与转向余量时，执行本轮后仍能覆盖余轮。 | `[H ≤ probeTot ∧ xcrit+(rem+1)*probeTot+postSpan ≤ x] ⊢ xcrit+rem*probeTot+postSpan ≤ (x−H)+g_val` | `becoming/Becoming/ActiveInquiryLoop.lean`: `InquiryMode, explore_margin_step` |
-| **生生** | `orientation` | Stratum-3 持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态） | `生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返` | `—` (Stratum-3 零动力学锚) |
+| **生生** | `orientation` | 规范立向（向〔生〕）持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态） | `生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返` | `—` (规范立向 向〔生〕 零动力学锚) |
 
 ### 6.2 复合词结构算子（`AB` · 共 `22` 项）
 
@@ -423,14 +423,14 @@ flowchart TD
 | **贯通** | `composition` | `construction` | 每层残差权重的总和给出穿过整叠通道后的距离下界；总和上界小于二分之一时，下界系数为正。 | `[layers : List (ResidualLayer B) ∧ Σλₖ ≤ Λ] ⊢ (1−2Λ)·距[B](x,y) ≤ 距[B](stack.map x,stack.map y)，stack = composeResidualStack B layers` | `pass-through/PassThrough/OperationalDichotomy.lean`: `residualChannel, operational_passthrough_dichotomy, residualStack_baseDist_uniform_floor` |
 | **潜同于熵** | `composition` | `projection` | 在有限指标集上，变分自由能与相对于同一组联合权重的散度取同一值。 | `潜[s](q,p) = 熵[s](q,p) = Σᵢ∈s qᵢ·(log qᵢ−log pᵢ)` | `free-energy/FreeEnergyReals.lean`: `freeEnergy, freeEnergy_eq_divergence` |
 | **对易** | `composition` | `projection` | 两个复矩阵的交换子为零，当且仅当交换乘法次序后仍得同一矩阵。 | `comm A B = 0 ↔ A * B = B * A` | `quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean`: `comm_eq_zero_iff, classical_vs_quantum_incompatibility_contrast` |
-| **计失** | `composition` | `orientation` | Stratum-3 伦理记账核心：明计一去不返之单程损落与承受其失之主体 | `计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)` | `—` (Stratum-3 零动力学锚) |
+| **计失** | `composition` | `orientation` | 规范立向（向〔生〕）伦理记账核心：明计一去不返之单程损落与承受其失之主体 | `计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)` | `—` (规范立向 向〔生〕 零动力学锚) |
 
 ## 七、历史词表让渡桥接（`Grammar.lean` · 共 `7` 项）
 
-| 旧 Lean 标识符 | 原文件 | 原动力学/等价用法 | 3-Strata 新谱系对应与防火墙界限 |
+| 旧 Lean 标识符 | 原文件 | 原动力学/等价用法 | 二维域格（理·用·向〔生〕·公）对应与不推界限 |
 | :---: | :--- | :--- | :--- |
-| `«生»` | `becoming/Becoming/Grammar.lean` | 旧版离散图/过程起点关系原语（begins / 始现，纯 Stratum-1 动力学） | 在当前 3-Strata 体系中让渡于 Stratum-3 `生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2） |
-| `«生生»` | `becoming/Becoming/Grammar.lean` | 旧版续生不息组合不动点算子（如 `«一之下无生生»`） | 形式层面的持续开新改以 `续 / 返 / 展`（Stratum 1）锚定；叠词 `生生[∅_dyn]` 专归 Stratum-3 规范伦理愿向 |
+| `«生»` | `becoming/Becoming/Grammar.lean` | 旧版离散图/过程起点关系原语（begins / 始现，纯形式理域（理）动力学） | 在当前二维域格（理·用·向〔生〕·公）体系中让渡于 规范立向（向〔生〕）`生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2） |
+| `«生生»` | `becoming/Becoming/Grammar.lean` | 旧版续生不息组合不动点算子（如 `«一之下无生生»`） | 形式层面的持续开新改以 `续 / 返 / 展`（形式理域·理）锚定；叠词 `生生[∅_dyn]` 专归 规范立向（向〔生〕）规范伦理愿向 |
 | `«类»` | `becoming/Becoming/Grammar.lean` | 旧版按外部联系划分的等价关系（如 `«一为类»`） | 当前地图收编入观测划分原语 `界`（ContextEq）与对易同一 `同` |
 | `«际»` | `becoming/Becoming/Grammar.lean` | 有向一步演化/耦合关系 R | 直接留任 Tier-0 核心极核 `际`（完全同位对齐） |
 | `«及»` | `becoming/Becoming/Grammar.lean` | 沿 `际` 有限步可达传递闭包 Reach | 直接继承为 Tier-1 衍生字 `及 := 从一态由一步至多步际而至其态` |

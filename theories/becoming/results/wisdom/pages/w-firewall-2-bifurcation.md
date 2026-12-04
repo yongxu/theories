@@ -2,7 +2,7 @@
 
 # Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Theorems (防火墙 2 自动双分与古典智慧机制定理)
 
-**Node:** `w-firewall-2-bifurcation` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `w-firewall-2-bifurcation` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Twenty-seven Init-only (0-axiom) Lean theorems in daoli-l2/WisdomFirewallBifurcation.lean proving closure of ParamIndep across connectives and modal operators, automatic non-entailment for mechanistic DAG expressions without normative ancestors, and concrete classical wisdom dichotomies.
@@ -15,3 +15,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Daoli native glyph-math spine covering all twelve Rosetta pillars and both firewalls](../../records/daoli-native-glyph-math-spine.md) | `case` | `` | formal record_ids |
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](../../records/evaluative-independence-universal.md) ([sayings](evaluative-independence-universal.md)) | `case` | `` | formal record_ids |

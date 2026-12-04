@@ -2,7 +2,7 @@
 
 # Reflective Capture, Competing Clocks & Open Future (自指捕获与竞速三钟)
 
-**Node:** `ir-k7-reflective-capture-clocks` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-k7-reflective-capture-clocks` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 When a selection rule starts locked, favors upward-closed shares, resets monotonically from favoured share while external loss accrues `≥ 1`/step unread, lock outlives unbounded loss (`lock_outlives_loss`), and stateful reflective loops admit an active self-blinding rewrite witness (`active_self_blinding_rewrite_witness`). A single nominally sound causal policy succeeds across **all** admissible draining environments iff `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` (`reflective_competing_clocks_iff`, 0 axioms `[]`; equality fails uniformly, though individual favorable runs can still survive). Separately, `OpenFuture` (`AG EF` reachability) is preserved under revocable handoffs (`openFuture_preserved_under_revocable_handoff`), destroyed in a concrete Boolean irreversible-coupling witness, and strictly stronger than a concrete safe-trap witness.
@@ -17,3 +17,5 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [A selection read from its share, closed over its reserve](../../records/a-selection-read-from-its-share-closed-over-its-reserve.md) | `case` | `` | formal record_ids |
+| [Closed capture: a loop whose every level reads only the share](../../records/closed-capture.md) ([sayings](closed-capture.md)) | `case` | `` | formal record_ids |

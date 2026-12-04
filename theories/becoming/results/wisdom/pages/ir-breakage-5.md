@@ -2,7 +2,7 @@
 
 # Bipartite Bell–CHSH Locality (`|CHSH| <= 2`) (二分贝尔–CHSH 局域界（`|CHSH| <= 2`）)
 
-**Node:** `ir-breakage-5` · **Computed standing:** `no-law` · **Owner:** SK1  
+**Node:** `ir-breakage-5` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
 Holds globally for all bipartite classical states (convex combinations of Dirac products obey `|CHSH| <= 2`). / Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus`, which reaches the CHSH value `2*sqrt(2)` with the standard observables (universal algebraic ceiling `<= 4`; the quantum upper bound is not proved).
@@ -15,3 +15,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
+| [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](../../records/universal-process-kernel-and-classicality-separations.md) | `case` | `` | formal record_ids |
