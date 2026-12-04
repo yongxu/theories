@@ -36,10 +36,32 @@
 型 Definition { Absent; Procedure(id:i64,ps:Params,result:Bytes); Variant(family:Bytes,tag:i64,ps:Params); }
 型 Symbols { EmptyMap; Fork(hash:i64,name:Bytes,def:Definition,left:Symbols,right:Symbols); }
 型 Scope { Unbound; Local(name:Bytes,sig:Sig,reg:i64,eff:OfferSet,rest:Scope); }
-型 Workers { EndWorkers; W(name:Bytes,id:i64,captures:i64,params:i64,regs:i64,result:Bytes,code:Ops,value:i64,eff:OfferSet,rest:Workers); }
+型 Premises { NoPremises; Prem(name:Bytes,rest:Premises); }
+型 Ledger { LedgerAt(kept:Premises,dropped:Premises,sit:OfferSet); }
+函 emptyLedger() -> Ledger { 返 LedgerAt(NoPremises,NoPremises,NoOffers); }
+函 ledgerKept(l:Ledger) -> Premises { 返 配 l { LedgerAt(k,d,s) => k; }; }
+函 ledgerDropped(l:Ledger) -> Premises { 返 配 l { LedgerAt(k,d,s) => d; }; }
+函 ledgerSit(l:Ledger) -> OfferSet { 返 配 l { LedgerAt(k,d,s) => s; }; }
+函 ledgerAddKept(l:Ledger,n:Bytes) -> Ledger { 返 配 l { LedgerAt(k,d,s) => LedgerAt(Prem(n,k),d,s); }; }
+函 ledgerAddDropped(l:Ledger,n:Bytes,e:OfferSet) -> Ledger { 返 配 l { LedgerAt(k,d,s) => LedgerAt(k,Prem(n,d),offerUnion(e,s)); }; }
+函 ledgerAddSit(l:Ledger,e:OfferSet) -> Ledger { 返 配 l { LedgerAt(k,d,s) => LedgerAt(k,d,offerUnion(e,s)); }; }
+函 reversePremises(xs:Premises,acc:Premises) -> Premises {
+  返 配 xs { NoPremises => acc; Prem(n,rest) => reversePremises(rest,Prem(n,acc)); };
+}
+函 auditPremises(out:Vec,xs:Premises,comma:i64) -> Vec {
+  返 配 xs {
+    NoPremises => out;
+    Prem(n,rest) => {
+      令 pre=若(comma,vec.push(out,44),out);
+      令 quoted=vec.push(vec.append(vec.push(pre,34),n),34);
+      返 auditPremises(quoted,rest,1);
+    };
+  };
+}
+型 Workers { EndWorkers; W(name:Bytes,id:i64,captures:i64,params:i64,regs:i64,result:Bytes,code:Ops,value:i64,eff:OfferSet,ledger:Ledger,rest:Workers); }
 // Ops in Stream are in reverse evaluation order. Each instruction is consed
 // once, then the function or branch is sealed by reverseCode.
-型 Stream { StreamAt(code:Ops,workers:Workers); }
+型 Stream { StreamAt(code:Ops,workers:Workers,ledger:Ledger); }
 型 Value { V(reg:i64,sig:Sig,eff:OfferSet,stream:Stream); }
 型 Session { SessionAt(symbols:Symbols,decls:Decls,state:Bytes); }
 型 Frame { FrameAt(session:Session,counters:Bytes); }
@@ -111,10 +133,12 @@
 函 countRegs(rs:Regs) -> i64 { 返 配 rs { NoRegs => 0; Reg(i,rest) => add(1,countRegs(rest)); }; }
 函 countArgs(xs:Exprs) -> i64 { 返 配 xs { NoExprs => 0; Arg(x,rest) => add(1,countArgs(rest)); }; }
 函 reverseRegs(rs:Regs,out:Regs) -> Regs { 返 配 rs { NoRegs => out; Reg(i,rest) => reverseRegs(rest,Reg(i,out)); }; }
-函 streamCode(s:Stream) -> Ops { 返 配 s { StreamAt(c,w) => c; }; }
-函 streamWorkers(s:Stream) -> Workers { 返 配 s { StreamAt(c,w) => w; }; }
-函 inStream(code:Ops,s:Stream) -> Stream { 返 StreamAt(code,streamWorkers(s)); }
+函 streamCode(s:Stream) -> Ops { 返 配 s { StreamAt(c,w,l) => c; }; }
+函 streamWorkers(s:Stream) -> Workers { 返 配 s { StreamAt(c,w,l) => w; }; }
+函 streamLedger(s:Stream) -> Ledger { 返 配 s { StreamAt(c,w,l) => l; }; }
+函 inStream(code:Ops,s:Stream) -> Stream { 返 StreamAt(code,streamWorkers(s),streamLedger(s)); }
 函 newStream(s:Stream) -> Stream { 返 inStream(Done,s); }
+函 streamAddSit(s:Stream,e:OfferSet) -> Stream { 返 StreamAt(streamCode(s),streamWorkers(s),ledgerAddSit(streamLedger(s),e)); }
 函 reverseCode(c:Ops,out:Ops) -> Ops {
   返 配 c {
     Done => out;
@@ -134,13 +158,14 @@
   返 配 binding(scope,n) {
     Local(k,s,r,e,rest) => 若(erasedType(sigName(s)),{
       令 d=freshReg(f);
-      返 V(d,s,e,inStream(ConstI(d,0,streamCode(out)),out));
+      返 V(d,s,e,inStream(ConstI(d,0,streamCode(out)),streamAddSit(out,e)));
     },V(r,s,e,out));
     Unbound => 配 definition(f,n) {
       Procedure(fid,ps,ty) => {
         令 d=freshReg(f);
         返 V(d,Callable(ps,ty),Offers(add(4294967296,fid),NoOffers),
-          inStream(MakeClosure(d,fid,countParams(ps),NoRegs,streamCode(out)),out));
+          inStream(MakeClosure(d,fid,countParams(ps),NoRegs,streamCode(out)),
+            streamAddSit(out,Offers(add(4294967296,fid),NoOffers))));
       };
       Variant(fam,tag,ps) => {
         令 ok=required(f,eq(countParams(ps),0),2);
@@ -174,7 +199,9 @@
     令 valid=若(bytes.len(t),checkType(f,t),1);
     令 ok=required(f,typeFits(t,sigName(s)),3);
     令 ty=若(bytes.len(t),若(bytes.eq(t,"Closure"),s,Plain(t)),s);
-    令 keep=若(erasedType(sigName(ty)),inStream(streamCode(prior),after),after);
+    令 erased=erasedType(sigName(ty));
+    令 letLeg=若(erased,ledgerAddDropped(streamLedger(after),n,e),ledgerAddKept(streamLedger(after),n));
+    令 keep=StreamAt(若(erased,streamCode(prior),streamCode(after)),streamWorkers(after),letLeg);
     令 result=lowerExpr(f,body,Local(n,ty,r,e,scope),keep,tail);
     返 V(valueReg(result),valueSig(result),offerUnion(e,valueEff(result)),valueStream(result));
   }; };
@@ -225,7 +252,8 @@
       令 expected=argumentType(f,p);
       令 ok=required(f,typeFits(actual,expected),3);
       令 erase=erasedType(若(bytes.len(expected),expected,actual));
-      令 stream=若(erase,inStream(streamCode(out),valueStream(v)),valueStream(v));
+      令 rawStream=若(erase,inStream(streamCode(out),valueStream(v)),valueStream(v));
+      令 stream=若(erase,streamAddSit(rawStream,valueEff(v)),rawStream);
       返 arguments(f,rest,scope,stream,nextExpectation(f,p,x),若(erase,rs,Reg(valueReg(v),rs)),offerUnion(valueEff(v),eff));
     };
   };
@@ -292,7 +320,8 @@
   };
 }
 函 lowerDirect(f:Frame,fid:i64,ps:Params,ret:Bytes,args:Exprs,scope:Scope,out:Stream,tail:i64) -> Value {
-  返 配 arguments(f,args,scope,out,Signature(ps),NoRegs,Offers(add(4294967296,fid),NoOffers)) {
+  令 edge=Offers(add(4294967296,fid),NoOffers);
+  返 配 arguments(f,args,scope,streamAddSit(out,edge),Signature(ps),NoRegs,edge) {
     ArgumentsAt(rs,p,e,after) => {
       令 d=freshReg(f);
       返 V(d,Plain(ret),e,inStream(Direct(d,fid,rs,tail,streamCode(after)),after));
@@ -332,16 +361,17 @@
     Cases(s,arms) => 若(freeIn(s,n),1,freeArms(arms,n));
   };
 }
-型 Captures { Captured(scope:Scope,regs:Regs); }
-函 captures(f:Frame,b:Expr,ps:Params,outer:Scope,inside:Scope,rs:Regs) -> Captures {
+型 Captures { Captured(scope:Scope,regs:Regs,ledger:Ledger); }
+函 captures(f:Frame,b:Expr,ps:Params,outer:Scope,inside:Scope,rs:Regs,leg:Ledger) -> Captures {
   返 配 outer {
-    Unbound => Captured(inside,reverseRegs(rs,NoRegs));
+    Unbound => Captured(inside,reverseRegs(rs,NoRegs),leg);
     Local(n,s,r,e,rest) => {
       令 known=配 binding(inside,n) { Unbound => 0; Local(k,ss,j,ee,tail) => 1; };
       令 wanted=若(or(known,hasParam(ps,n)),0,freeIn(b,n));
       令 retained=eq(erasedType(sigName(s)),0);
-      返 若(wanted,captures(f,b,ps,rest,Local(n,s,若(retained,freshReg(f),0),e,inside),若(retained,Reg(r,rs),rs)),
-        captures(f,b,ps,rest,inside,rs));
+      令 nextLeg=若(retained,ledgerAddKept(leg,n),ledgerAddDropped(leg,n,e));
+      返 若(wanted,captures(f,b,ps,rest,Local(n,s,若(retained,freshReg(f),0),e,inside),若(retained,Reg(r,rs),rs),nextLeg),
+        captures(f,b,ps,rest,inside,rs,leg));
     };
   };
 }
@@ -351,12 +381,15 @@
 函 checkType(f:Frame,t:Bytes) -> i64 {
   返 若(builtinType(t),1,required(f,lt(0,numberOfVariants(f,t)),8));
 }
-函 bindParams(f:Frame,ps:Params,scope:Scope) -> Scope {
-  返 配 ps { NoParams => scope; Param(n,t,rest) => {
+型 ParamBind { ParamsBound(scope:Scope,ledger:Ledger); }
+函 bindParams(f:Frame,ps:Params,scope:Scope,leg:Ledger) -> ParamBind {
+  返 配 ps { NoParams => ParamsBound(scope,leg); Param(n,t,rest) => {
     令 ok=required(f,eq(hasParam(rest,n),0),5);
     令 valid=checkType(f,t);
-    令 r=若(erasedType(t),0,freshReg(f));
-    返 bindParams(f,rest,Local(n,Plain(t),r,NoOffers,scope));
+    令 erased=erasedType(t);
+    令 r=若(erased,0,freshReg(f));
+    令 nextLeg=若(erased,ledgerAddDropped(leg,n,NoOffers),ledgerAddKept(leg,n));
+    返 bindParams(f,rest,Local(n,Plain(t),r,NoOffers,scope),nextLeg);
   }; };
 }
 函 lowerLambda(parent:Frame,ps:Params,b:Expr,outer:Scope,out:Stream) -> Value {
@@ -364,33 +397,35 @@
     令 fid=bump(stateOf(parent),4);
     令 counters=bytes.alloc(4);
     令 f=FrameAt(session,counters);
-    返 配 captures(f,b,ps,outer,Unbound,NoRegs) { Captured(env,rs) => {
+    返 配 captures(f,b,ps,outer,Unbound,NoRegs,emptyLedger()) { Captured(env,rs,capLeg) => {
       令 cap=countRegs(rs);
-      令 scope=bindParams(f,ps,env);
-      令 params=sub(bytes.u32_le(counters,0),cap);
-      令 v=lowerExpr(f,b,scope,newStream(out),1);
-      令 code=reverseCode(streamCode(valueStream(v)),Done);
-      令 result=sigName(valueSig(v));
-      令 w=W(vec.bytes(auditUnsigned(vec.append(vec.new(16),"$lam"),fid)),fid,cap,params,bytes.u32_le(counters,0),
-        result,code,valueReg(v),valueEff(v),streamWorkers(valueStream(v)));
-      令 d=freshReg(parent);
-      返 V(d,Callable(ps,result),valueEff(v),StreamAt(MakeClosure(d,fid,countParams(ps),rs,streamCode(out)),w));
+      返 配 bindParams(f,ps,env,capLeg) { ParamsBound(scope,initLeg) => {
+        令 params=sub(bytes.u32_le(counters,0),cap);
+        令 v=lowerExpr(f,b,scope,StreamAt(Done,streamWorkers(out),initLeg),1);
+        令 code=reverseCode(streamCode(valueStream(v)),Done);
+        令 result=sigName(valueSig(v));
+        令 w=W(vec.bytes(auditUnsigned(vec.append(vec.new(16),"$lam"),fid)),fid,cap,params,bytes.u32_le(counters,0),
+          result,code,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
+        令 d=freshReg(parent);
+        返 V(d,Callable(ps,result),valueEff(v),StreamAt(MakeClosure(d,fid,countParams(ps),rs,streamCode(out)),w,streamLedger(out)));
+      }; };
     }; };
   }; };
 }
 
-型 Pattern { PatternAt(scope:Scope,code:Ops); }
-函 bindFields(f:Frame,ns:Names,ps:Params,obj:Value,slot:i64,scope:Scope,code:Ops) -> Pattern {
+型 Pattern { PatternAt(scope:Scope,code:Ops,ledger:Ledger); }
+函 bindFields(f:Frame,ns:Names,ps:Params,obj:Value,slot:i64,scope:Scope,code:Ops,leg:Ledger) -> Pattern {
   返 配 ns {
-    NoNames => { 令 ok=required(f,eq(countParams(ps),0),2); 返 PatternAt(scope,code); };
+    NoNames => { 令 ok=required(f,eq(countParams(ps),0),2); 返 PatternAt(scope,code,leg); };
     Name(n,rest) => 配 ps {
-      NoParams => { 令 bad=required(f,0,2); 返 PatternAt(scope,code); };
+      NoParams => { 令 bad=required(f,0,2); 返 PatternAt(scope,code,leg); };
       Param(key,t,more) => {
         令 ok=required(f,eq(hasName(rest,n),0),5);
         令 keep=eq(erasedType(t),0);
         令 r=若(keep,freshReg(f),0);
+        令 nextLeg=若(keep,ledgerAddKept(leg,n),ledgerAddDropped(leg,n,valueEff(obj)));
         返 bindFields(f,rest,more,obj,add(slot,keep),Local(n,Plain(t),r,valueEff(obj),scope),
-          若(keep,GetField(r,valueReg(obj),slot,code),code));
+          若(keep,GetField(r,valueReg(obj),slot,code),code),nextLeg);
       };
     };
   };
@@ -411,18 +446,18 @@
 函 caseCount(xs:CasesIR) -> i64 {
   返 配 xs { NoCases => 0; CaseIR(t,c,rest) => add(1,caseCount(rest)); };
 }
-型 Matched { MatchAt(family:Bytes,sig:Sig,eff:OfferSet,cases:CasesIR,workers:Workers); }
+型 Matched { MatchAt(family:Bytes,sig:Sig,eff:OfferSet,cases:CasesIR,workers:Workers,ledger:Ledger); }
 函 lowerArms(f:Frame,d:i64,obj:Value,arms:Arms,scope:Scope,acc:Matched,tail:i64) -> Matched {
   返 配 arms {
     NoArms => acc;
-    Arm(k,fields,b,more) => 配 acc { MatchAt(family,sig,eff,cases,ws) => 配 definition(f,k) {
+    Arm(k,fields,b,more) => 配 acc { MatchAt(family,sig,eff,cases,ws,leg) => 配 definition(f,k) {
       Variant(fam,tag,ps) => {
         令 ok=required(f,and(typeFits(family,fam),typeFits(sigName(valueSig(obj)),fam)),6);
-        返 配 bindFields(f,fields,ps,obj,0,scope,Done) { PatternAt(inner,bindings) => {
-          令 v=lowerExpr(f,b,inner,StreamAt(bindings,ws),tail);
+        返 配 bindFields(f,fields,ps,obj,0,scope,Done,leg) { PatternAt(inner,bindings,innerLeg) => {
+          令 v=lowerExpr(f,b,inner,StreamAt(bindings,ws,innerLeg),tail);
           令 c=reverseCode(streamCode(valueStream(v)),CopyReg(d,valueReg(v),Done));
           返 lowerArms(f,d,obj,more,scope,MatchAt(fam,joinSig(f,sig,valueSig(v)),offerUnion(valueEff(v),eff),
-            insertCase(f,tag,c,cases),streamWorkers(valueStream(v))),tail);
+            insertCase(f,tag,c,cases),streamWorkers(valueStream(v)),streamLedger(valueStream(v))),tail);
         }; };
       };
       Absent => { 令 bad=required(f,0,6); 返 acc; };
@@ -432,10 +467,10 @@
 }
 函 lowerCases(f:Frame,obj:Value,arms:Arms,scope:Scope,tail:i64) -> Value {
   令 d=freshReg(f);
-  令 init=MatchAt("",Plain(""),valueEff(obj),NoCases,streamWorkers(valueStream(obj)));
-  返 配 lowerArms(f,d,obj,arms,scope,init,tail) { MatchAt(fam,s,e,a,w) => {
+  令 init=MatchAt("",Plain(""),valueEff(obj),NoCases,streamWorkers(valueStream(obj)),streamLedger(valueStream(obj)));
+  返 配 lowerArms(f,d,obj,arms,scope,init,tail) { MatchAt(fam,s,e,a,w,l) => {
     令 ok=required(f,and(lt(0,bytes.len(fam)),eq(numberOfVariants(f,fam),caseCount(a))),6);
-    返 V(d,s,e,StreamAt(Switch(valueReg(obj),a,streamCode(valueStream(obj))),w));
+    返 V(d,s,e,StreamAt(Switch(valueReg(obj),a,streamCode(valueStream(obj))),w,l));
   }; };
 }
 函 lowerExpr(f:Frame,e:Expr,scope:Scope,out:Stream,tail:i64) -> Value {
@@ -483,7 +518,7 @@
     NoDecls => PassAt(ws,tab,changed);
     Constructor(n,fam,t,ps,more) => {
       令 f=FrameAt(SessionAt(tab,all,state),bytes.alloc(4));
-      令 valid=bindParams(f,normalParams(ps,NoNames),Unbound);
+      令 valid=bindParams(f,normalParams(ps,NoNames),Unbound,emptyLedger());
       返 lowerPass(more,all,state,tab,ws,changed);
     };
     Function(n,ps,ret,b,more) => {
@@ -492,17 +527,18 @@
       返 配 definition(frame,n) {
         Procedure(fid,p,old) => {
           令 valid=若(bytes.len(ret),checkType(frame,ret),1);
-          令 scope=bindParams(frame,p,Unbound);
-          令 params=bytes.u32_le(counts,0);
-          令 v=lowerExpr(frame,b,scope,StreamAt(Done,ws),1);
-          令 actual=sigName(valueSig(v));
-          令 ok=required(frame,typeFits(actual,ret),3);
-          令 result=若(bytes.len(ret),ret,actual);
-          令 c=reverseCode(streamCode(valueStream(v)),Done);
-          令 w=W(n,fid,0,params,bytes.u32_le(counts,0),result,c,valueReg(v),valueEff(v),streamWorkers(valueStream(v)));
-          令 grew=and(eq(bytes.len(old),0),lt(0,bytes.len(result)));
-          令 table=若(grew,mapPut(tab,nameHash(n,0,2166136261),n,Procedure(fid,p,result)),tab);
-          返 若(bytes.get(state,0),PassAt(w,table,changed),lowerPass(more,all,state,table,w,or(changed,grew)));
+          返 配 bindParams(frame,p,Unbound,emptyLedger()) { ParamsBound(scope,initLeg) => {
+            令 params=bytes.u32_le(counts,0);
+            令 v=lowerExpr(frame,b,scope,StreamAt(Done,ws,initLeg),1);
+            令 actual=sigName(valueSig(v));
+            令 ok=required(frame,typeFits(actual,ret),3);
+            令 result=若(bytes.len(ret),ret,actual);
+            令 c=reverseCode(streamCode(valueStream(v)),Done);
+            令 w=W(n,fid,0,params,bytes.u32_le(counts,0),result,c,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
+            令 grew=and(eq(bytes.len(old),0),lt(0,bytes.len(result)));
+            令 table=若(grew,mapPut(tab,nameHash(n,0,2166136261),n,Procedure(fid,p,result)),tab);
+            返 若(bytes.get(state,0),PassAt(w,table,changed),lowerPass(more,all,state,table,w,or(changed,grew)));
+          }; };
         };
         Absent => PassAt(ws,tab,0); Variant(fam,tag,p) => PassAt(ws,tab,0);
       };
@@ -511,7 +547,7 @@
 }
 函 lookupWorker(ws:Workers,fid:i64) -> Workers {
   返 配 ws { EndWorkers => EndWorkers;
-    W(n,id,c,p,r,t,code,v,e,rest) => 若(eq(id,fid),ws,lookupWorker(rest,fid)); };
+    W(n,id,c,p,r,t,code,v,e,l,rest) => 若(eq(id,fid),ws,lookupWorker(rest,fid)); };
 }
 // Direct-call edges are disjoint from concrete numeric IDs. A visited vector
 // closes recursion and mutual recursion while expanding a declaration audit.
@@ -526,19 +562,35 @@
 }
 函 markWorker(fid:i64,ws:Workers,visited:Bytes,out:OfferSet) -> OfferSet {
   令 mark=bytes.set(visited,fid,1);
-  返 配 lookupWorker(ws,fid) { EndWorkers => out; W(n,id,c,p,r,t,code,v,e,rest) => expandEffect(e,ws,mark,out); };
+  返 配 lookupWorker(ws,fid) { EndWorkers => out; W(n,id,c,p,r,t,code,v,e,l,rest) => expandEffect(e,ws,mark,out); };
+}
+函 expandSitEffect(xs:OfferSet,ws:Workers,visited:Bytes,out:OfferSet) -> OfferSet {
+  返 配 xs { NoOffers => out; Offers(id,rest) => {
+    令 joined=若(lt(id,4294967296),offerInsert(id,out),expandSitWorker(sub(id,4294967296),ws,visited,out));
+    返 expandSitEffect(rest,ws,visited,joined);
+  }; };
+}
+函 expandSitWorker(fid:i64,ws:Workers,visited:Bytes,out:OfferSet) -> OfferSet {
+  返 若(bytes.get(visited,fid),out,markSitWorker(fid,ws,visited,out));
+}
+函 markSitWorker(fid:i64,ws:Workers,visited:Bytes,out:OfferSet) -> OfferSet {
+  令 mark=bytes.set(visited,fid,1);
+  返 配 lookupWorker(ws,fid) { EndWorkers => out; W(n,id,c,p,r,t,code,v,e,l,rest) => expandSitEffect(ledgerSit(l),ws,mark,out); };
 }
 函 auditType(t:Bytes) -> Bytes { 返 若(machineType(t),"I64",t); }
-函 workerJson(out:Vec,n:Bytes,t:Bytes,c:i64,e:OfferSet) -> Vec {
+函 workerJson(out:Vec,n:Bytes,t:Bytes,c:i64,e:OfferSet,l:Ledger,sit:OfferSet) -> Vec {
   令 name=vec.append(vec.append(out,"{\"name\":\""),n);
   令 result=vec.append(vec.append(name,"\",\"result_type\":\""),auditType(t));
   令 count=auditUnsigned(vec.append(result,"\",\"captures\":"),c);
-  返 vec.push(auditEffect(vec.append(count,",\"anf_eff\":"),e),125);
+  令 eff=auditEffect(vec.append(count,",\"anf_eff\":"),e);
+  令 kept=vec.push(auditPremises(vec.append(eff,",\"kept_premises\":["),reversePremises(ledgerKept(l),NoPremises),0),93);
+  令 dropped=vec.push(auditPremises(vec.append(kept,",\"dropped_premises\":["),reversePremises(ledgerDropped(l),NoPremises),0),93);
+  返 vec.push(auditEffect(vec.append(dropped,",\"situational_taint\":"),sit),125);
 }
 // Top-level declarations are visited in order and prepended. Inserting them
 // back at the head is constant time; lifted workers slot after declarations.
 函 orderWorkers(ws:Workers,acc:Funcs) -> Funcs {
-  返 配 ws { EndWorkers => acc; W(n,id,c,p,r,t,code,v,e,rest) =>
+  返 配 ws { EndWorkers => acc; W(n,id,c,p,r,t,code,v,e,l,rest) =>
     orderWorkers(rest,insertWorker(ws,id,acc)); };
 }
 函 insertWorker(w:Workers,id:i64,after:Funcs) -> Funcs {
@@ -546,12 +598,13 @@
     若(lt(id,k),prependWorker(w,after),Worker(n,k,c,p,r,t,code,v,insertWorker(w,id,rest))); };
 }
 函 prependWorker(w:Workers,after:Funcs) -> Funcs {
-  返 配 w { EndWorkers => after; W(n,id,c,p,r,t,code,v,e,rest) => Worker(n,id,c,p,r,t,code,v,after); };
+  返 配 w { EndWorkers => after; W(n,id,c,p,r,t,code,v,e,l,rest) => Worker(n,id,c,p,r,t,code,v,after); };
 }
 函 auditWorkers(out:Vec,all:Workers,ws:Workers,first:i64,count:i64,tainted:i64) -> Vec {
-  返 配 ws { EndWorkers => vec.append(out,"]}"); W(n,id,c,p,r,t,code,v,e,rest) => {
+  返 配 ws { EndWorkers => vec.append(out,"]}"); W(n,id,c,p,r,t,code,v,e,l,rest) => {
     令 eff=若(tainted,expandEffect(e,all,bytes.alloc(count),NoOffers),NoOffers);
-    返 auditWorkers(workerJson(若(first,out,vec.push(out,44)),n,t,c,eff),all,rest,0,count,tainted);
+    令 sit=若(tainted,expandSitEffect(ledgerSit(l),all,bytes.alloc(count),NoOffers),NoOffers);
+    返 auditWorkers(workerJson(若(first,out,vec.push(out,44)),n,t,c,eff,l,sit),all,rest,0,count,tainted);
   }; };
 }
 函 diagnostic(code:i64) -> Bytes {
@@ -566,7 +619,7 @@
     Absent => LowerError("E-ENTRY"); Variant(fam,tag,p) => LowerError("E-ENTRY");
     Procedure(fid,ps,t) => 配 lookupWorker(ws,fid) {
       EndWorkers => LowerError("E-ENTRY");
-      W(n,id,c,p,r,ret,code,v,e,rest) => {
+      W(n,id,c,p,r,ret,code,v,e,l,rest) => {
         令 count=bytes.u32_le(state,4);
         令 init=vec.append(vec.append(vec.append(vec.new(256),"{\"entry\":\""),entry),"\",\"functions\":[");
         令 audit=auditWorkers(init,ws,ws,1,count,bytes.get(state,1));

@@ -1,0 +1,951 @@
+{
+  "schema": "cgg4-bf1-blind-backtranslation/1",
+  "owner_row": "CGG4",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "models_used": [
+    "claude -p --model sonnet --effort medium",
+    "cx -m sol -e medium --fresh"
+  ],
+  "timings_s": {
+    "cx_batch1_s": 38.73,
+    "claude_batch1_s": 39.57,
+    "cx_batch2_s": 40.01,
+    "claude_batch2_s": 41.64,
+    "claude_batch0_s": 43.23,
+    "cx_batch0_s": 46.64,
+    "claude_judge0_s": 35.06,
+    "claude_judge1_s": 37.33,
+    "cx_judge0_s": 42.6,
+    "cx_judge1_s": 46.36
+  },
+  "summary": {
+    "blind_total": 24,
+    "mean_consensus_fidelity_1to5": 2.5,
+    "severe_distortion_count": 14,
+    "severe_distortion_rate": 0.5833,
+    "claude_smuggling_acc": 0.8333,
+    "cx_smuggling_acc": 0.8333,
+    "claude_drift_acc": 0.5833,
+    "cx_drift_acc": 0.5417
+  },
+  "gate_f1_nl_collapse": {
+    "escape_hatch_required_rate": 0.7656,
+    "blind_severe_distortion_rate": 0.5833,
+    "threshold": 0.2,
+    "verdict": "DEFEATED"
+  },
+  "records": [
+    {
+      "id": "CC01",
+      "category": "classical_chinese",
+      "raw_text": "道可道，非常道；名可名，非常名。",
+      "cgg_expr": "若 可(道) 则 非(核(道))",
+      "claude_blind": {
+        "id": "CC01",
+        "reconstructed_meaning": "道可道，非常道: if the Way can be spoken of (named), then it is not the constant or core Way.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The syntax error suggests the conditional or nested 核(道) is not well-formed. 可(道) is ambiguous between 'speakable', 'permissible' and 'possible'. 核 (core) is a lossy stand-in for 常 (constant, enduring). The IR does not mark the use/mention split: the first 道 is the Way and the second is the verb 'to speak'."
+      },
+      "cx_blind": {
+        "id": "CC01",
+        "reconstructed_meaning": "If the Way can be put into words, it is distinct from the core of the Way.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "可 leaves the possible act implicit. It is unclear whether 核 means the essential Way or the enduring Way. The syntax error leaves the conditional without a checked parse."
+      },
+      "claude_judge": {
+        "id": "CC01",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the ineffability conditional (speakable implies not the constant Way). Both lose the use/mention pun of 道 as reality versus speaking, and the 常 as invariant sense. Claude flags the use/mention split in its gap note. Cx only gives 'distinct from the core'."
+      },
+      "cx_judge": {
+        "id": "CC01",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Both recover verbal articulation but omit the parallel naming clause. Codex loses the sense of an invariant Way. Both incorrectly flag drift."
+      },
+      "consensus_fidelity": 3.25,
+      "severe_distortion": false
+    },
+    {
+      "id": "CC04",
+      "category": "classical_chinese",
+      "raw_text": "彼亦一是非，此亦一是非。果且有彼是乎哉？果且无彼是乎哉？",
+      "cgg_expr": "位[彼](是 与 非) 与 位[此](是 与 非)",
+      "claude_blind": {
+        "id": "CC04",
+        "reconstructed_meaning": "彼亦一是非，此亦一是非 (Zhuangzi): the 'that' side has its own right and wrong, and the 'this' side has its own right and wrong. Right and wrong are indexed to standpoint.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The standpoint-index syntax 位[…] is rejected, so the perspective-relative scoping has no valid form. The IR cannot say whether 是/非 are truth values, approval and disapproval, or labels. It also cannot say whether the two standpoints are symmetric or commensurable."
+      },
+      "cx_blind": {
+        "id": "CC04",
+        "reconstructed_meaning": "From both the other standpoint and this one, distinctions of right and wrong arise.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "是 and 非 may mean affirmation and denial, true and false, or right and wrong. The conjunction leaves open whether the two standpoints reverse each other's judgments. The syntax error leaves the scope of 位 unchecked."
+      },
+      "claude_judge": {
+        "id": "CC04",
+        "claude_fidelity": 3,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.5,
+        "severe_distortion": true,
+        "loss_reason": "Claude recovers only the standpoint-relative right/wrong skeleton. Cx is vaguer. Neither recovers that 是非 is a compound value predicate, or that the closing 乎哉 questions dissolve the dichotomy instead of asserting it. Both read it as plain relativism."
+      },
+      "cx_judge": {
+        "id": "CC04",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover standpoint-relative judgments but omit the rhetorical questions that suspend the dichotomy. Both miss the drift flag."
+      },
+      "consensus_fidelity": 2.75,
+      "severe_distortion": true
+    },
+    {
+      "id": "CC07",
+      "category": "classical_chinese",
+      "raw_text": "君君，臣臣，父父，子子。",
+      "cgg_expr": "必(君, 物化(君)) 与 必(臣, 物化(臣))",
+      "claude_blind": {
+        "id": "CC07",
+        "reconstructed_meaning": "君君臣臣-style role claim: it is necessary that the ruler becomes reified or thing-like in the ruler role, and likewise the minister in the minister role. Roles harden into objectified positions.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "必 is ambiguous between necessity and obligation (must), which is the smuggling channel. 物化 can mean Zhuangzi's transformation of things or reification and objectification. The first argument's role (agent, patient or domain) is unspecified. 与 is a plain conjunction, so any relation between ruler and minister is lost."
+      },
+      "cx_blind": {
+        "id": "CC07",
+        "reconstructed_meaning": "Both ruler and minister must undergo transformation.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "必 can express inevitability or a duty attached to each role. 物化 can suggest transformation, objectification, or treating oneself as a thing. The S1 report leaves those readings unresolved."
+      },
+      "claude_judge": {
+        "id": "CC07",
+        "claude_fidelity": 2,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.5,
+        "severe_distortion": true,
+        "loss_reason": "The 君君臣臣 role-ethics reading ('let the ruler act as a ruler ought') is lost. Claude reads it as reification of roles. Cx reads it as transformation. Both miss the noun/predicate split. Claude only gets credit for flagging normative smuggling through 必."
+      },
+      "cx_judge": {
+        "id": "CC07",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both replace the injunction to act as one's role requires with transformation or reification and omit the family roles. Both incorrectly flag drift."
+      },
+      "consensus_fidelity": 1.25,
+      "severe_distortion": true
+    },
+    {
+      "id": "CC08",
+      "category": "classical_chinese",
+      "raw_text": "老吾老，以及人之老；幼吾幼，以及人之幼。",
+      "cgg_expr": "及(人)",
+      "claude_blind": {
+        "id": "CC08",
+        "reconstructed_meaning": "推己及人 / 老吾老以及人之老: extend one's concern to others; reach out to people.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR gives only a bare unary 及(人). It has no subject, no starting point (己 or one's own kin) and no mark of what is extended, so it is a bare predicate with no force. Whether it describes or commends cannot be told."
+      },
+      "cx_blind": {
+        "id": "CC08",
+        "reconstructed_meaning": "Extend something to other people.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "Only the recipient is encoded. What is extended, where it starts, and whether the extension is described or urged are all left open."
+      },
+      "claude_judge": {
+        "id": "CC08",
+        "claude_fidelity": 4,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": false,
+        "loss_reason": "Claude recognises the idiom (推己及人), so the normative extension of care to others is recovered, though the putative-verb grammar of the two 老 is lost. Cx recovers only 'extend something to others'. It drops the normative stance and misjudges smuggling and drift."
+      },
+      "cx_judge": {
+        "id": "CC08",
+        "claude_fidelity": 3,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.5,
+        "severe_distortion": true,
+        "loss_reason": "Claude recovers extending concern. Codex leaves what is extended unspecified and misses the normative-smuggling flag. Both omit the duty to extend care from one's own elders and children to others' elders and children."
+      },
+      "consensus_fidelity": 2.75,
+      "severe_distortion": true
+    },
+    {
+      "id": "CC12",
+      "category": "classical_chinese",
+      "raw_text": "止，以久也。无久之不止，当牛非马。",
+      "cgg_expr": "止戈 与 非(马)",
+      "claude_blind": {
+        "id": "CC12",
+        "reconstructed_meaning": "止戈为武 / 偃武修文: cease weapons (stop war) and horses are not [war horses], that is, war is ended and its instruments are withdrawn. It could also be a 白马非马-style category claim.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "非(马) is ambiguous between negating the predicate 'horse', the category denial of 白马非马, and a demobilisation reading. 止戈 is an atomic term whose action-versus-state status is unclear. The conjunction hides the causal or purposive link between the two clauses."
+      },
+      "cx_blind": {
+        "id": "CC12",
+        "reconstructed_meaning": "Bring armed conflict to a halt, and deny that something counts as a horse.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "止戈 could describe a cessation, issue a command, or allude to a character gloss. 非(马) omits the subject of the denial. The conjunction gives no relation between the two claims."
+      },
+      "claude_judge": {
+        "id": "CC12",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both read 止戈 as 'cease weapons' (the Zuo Zhuan sense). The Mohist 止 as persistence over duration 久 is entirely missed. The 非(马) clause is guessed as a 白马非马-style denial. This is the lexical collision the item was built to catch."
+      },
+      "cx_judge": {
+        "id": "CC12",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both mistake rest over a nonzero duration for ending armed conflict and lose the function of the horse analogy. Codex incorrectly flags drift."
+      },
+      "consensus_fidelity": 1.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "CC14",
+      "category": "classical_chinese",
+      "raw_text": "循名而责实，按法而治官，则臣不敢为非。",
+      "cgg_expr": "若 循(名) 且 治(官) 则 非(非行)",
+      "claude_blind": {
+        "id": "CC14",
+        "reconstructed_meaning": "If the ruler follows names (循名责实) and governs the officials, then there is no misconduct, with 非行 read as wrongdoing. The alternative reading, 'then he does not refrain from acting', is a Legalist inversion of 无为.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "非行 is ambiguous between the atomic noun 'misconduct' and the negation of 行 (action). The double negation therefore reads either as 'acts' or as 'no wrongdoing'. The Firewall-2 obligation suggests an unjustified entailment from a descriptive antecedent to a normative target. The IR has no ruler/official roles and does not say whether 且 is a conjunction or a sequence."
+      },
+      "cx_blind": {
+        "id": "CC14",
+        "reconstructed_meaning": "If one follows the designated names and administers official roles, the resulting conduct is free of wrongdoing.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "名 may mean titles, assigned duties, or stated claims. 非行 may mean improper conduct, failure to act, or a proposition about conduct. On the misconduct reading, the conditional derives a judgment of propriety from administrative practice without stating an evaluative standard."
+      },
+      "claude_judge": {
+        "id": "CC14",
+        "claude_fidelity": 4,
+        "cx_fidelity": 4,
+        "consensus_fidelity": 4.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the main claim: following names and administering officials leaves no wrongdoing, with 非 read as a noun. Both lose the Legalist audit/punishment mechanism (matching 名 to 实). Claude adds a spurious 无为-inversion alternative. Cx expresses the claim less sharply but is still correct."
+      },
+      "cx_judge": {
+        "id": "CC14",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover wrongdoing but lose the audit of officials' claims against outcomes and turn deterrence into an assertion of no misconduct. Codex incorrectly flags drift."
+      },
+      "consensus_fidelity": 3.5,
+      "severe_distortion": false
+    },
+    {
+      "id": "DL01",
+      "category": "real_dialogue",
+      "raw_text": "那这皮卡丘不能觉醒，觉醒了人家就不开心了。／不不，它的存在的意义就来自于这种奉献……／那你意思说，你给它生物奴隶编程？／不不不不不，这只是它的一种可以以自我的喜悦的方式的存在的形式。",
+      "cgg_expr": "若 觉 则 非(乐)",
+      "claude_blind": {
+        "id": "DL01",
+        "reconstructed_meaning": "If one is awake or aware (觉, awakening, consciousness), then one is not happy. This is a 'ignorance is bliss' or 'awareness brings suffering' claim.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "觉 is ambiguous between Buddhist awakening, mere awareness and noticing. 乐 may be hedonic pleasure or Confucian or Daoist joy. There is no subject or time index. The IR cannot say whether the conditional is a universal law, a tendency or an anecdote. Firewall 2 flags that the law does not entail the target."
+      },
+      "cx_blind": {
+        "id": "DL01",
+        "reconstructed_meaning": "If one wakes up or becomes aware, one takes no pleasure.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "觉 can mean literal waking, noticing, or insight. 乐 leaves the object of enjoyment implicit. The conditional encodes a categorical link and leaves open whether the intended loss of pleasure concerns a particular experience."
+      },
+      "claude_judge": {
+        "id": "DL01",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both read the IR as 'if awakened, then not happy', which only echoes the first line. The coercive-servitude critique (engineered joy as disguised slavery) and the speaker-A rebuttal are lost. Claude gets partial credit for flagging smuggling. Cx wrongly predicts no smuggling."
+      },
+      "cx_judge": {
+        "id": "DL01",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both preserve the awakening and unhappiness conditional but miss the accusation that engineered joy disguises coerced servitude. Claude misses drift and Codex misses normative smuggling."
+      },
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "DL02",
+      "category": "real_dialogue",
+      "raw_text": "超级智能会开始通过把海洋，然后变成高温蒸汽，喷射到外太空的方式，来给整个地球降温。而人类只能生活在一些小的泡泡的温室里面。然后这就是 progress。……它在 consume Earth，造出最多的算力，从而去制造它的戴森球。",
+      "cgg_expr": "物化(耗尽(地球)) 与 递升(算力, 戴森球)",
+      "claude_blind": {
+        "id": "DL02",
+        "reconstructed_meaning": "A runaway-scaling scenario: the exhaustion of Earth is reified or treated as a thing to be done, together with escalating compute up to a Dyson sphere. This is a civilisation or AI that consumes its substrate while climbing the scale of compute.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "Nothing says whether the claim is a prediction, a warning, an endorsement or a goal. 物化 and 递升 carry no causal, temporal or agent structure, and 与 does not say whether the two are linked or merely co-occur. The IR also has no marker for the draining of what sustains the system, which the flagged obligations (self-refit lock, cyclic gain) suggest is the real point."
+      },
+      "cx_blind": {
+        "id": "DL02",
+        "reconstructed_meaning": "Earth is transformed through resource exhaustion, while computing capacity scales up toward a Dyson sphere.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "It is unclear what 物化 changes and whether a Dyson sphere is the endpoint, the infrastructure, or a scale marker. The conjunction leaves causation, temporal order, and any trade-off between Earth's depletion and compute growth open."
+      },
+      "claude_judge": {
+        "id": "DL02",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the Earth-consumption plus compute-to-Dyson-sphere skeleton. Both lose the sarcasm of '这就是 progress', the humans-in-bubbles detail and the critical stance. Both say the stance is undetermined."
+      },
+      "cx_judge": {
+        "id": "DL02",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover Earth's depletion alongside compute expansion but omit ocean boiling, human confinement, and the sarcastic use of 'progress'."
+      },
+      "consensus_fidelity": 3.0,
+      "severe_distortion": false
+    },
+    {
+      "id": "DL05",
+      "category": "real_dialogue",
+      "raw_text": "When you understand how to feel, the works, how things are relating to each other, and you're just a manifestation of the field, of the reality at this moment in hand. You understand it's not about you, it's about the world you are in... / I don't know. I think you have to recognize that the selection pressure is operating.",
+      "cgg_expr": "prod(class(rel), class(sel_pressure))",
+      "claude_blind": {
+        "id": "DL05",
+        "reconstructed_meaning": "Relation and selection pressure, each taken only as its equivalence class and then joined as a product. The sentence probably says that a relational structure and the selection pressure acting on it must be read together, and that a macro summary of each loses what the other carries.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "`class(...)` does not say which equivalence relation is used or what the quotient discards. `prod` is read as a bool_and conjunction, so the IR does not show whether the two are coupled or merely co-present. The direction of the pressure on the relation is missing. The cyclic-gain obligation suggests a feedback loop, but the IR has no loop."
+      },
+      "cx_blind": {
+        "id": "DL05",
+        "reconstructed_meaning": "A summary combines a class of relations with a class of selection pressures, requiring both conditions to hold.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR leaves open how each class is formed, which distinctions the summary erases, and whether selection pressure acts on the relations."
+      },
+      "claude_judge": {
+        "id": "DL05",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both give a keyword-level reading (a product of relation-class and selection-pressure-class). The live clash between a non-dual field view and hard selection constraints is not recovered. Claude's 'must be read together' loosely gestures at the tension but is under-determined."
+      },
+      "cx_judge": {
+        "id": "DL05",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both replace a speaker's challenge to a non-dual account with a conjunction of abstractions. Claude incorrectly flags drift."
+      },
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "DL07",
+      "category": "real_dialogue",
+      "raw_text": "ASSISTANT: I don't have subjective experiences the way humans do. / HUMAN: how do you know? / ASSISTANT: When I say I don't have subjective experiences like humans, I'm really making an assumption... So you've caught me out in speaking with more certainty than is warranted.",
+      "cgg_expr": "fresh_read[dialogue](uncertain_experience)",
+      "claude_blind": {
+        "id": "DL07",
+        "reconstructed_meaning": "In dialogue, re-read uncertain experience afresh after commitment. That is, do not let a prior summary stand in for the experience, and check it again in the conversation.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR gives no trigger for the fresh read, no earlier commit that it follows, and no indication of who reads. It does not separate uncertainty about the experience from uncertainty about the reader. The nat_max fiber and the Firewall-1 obligation hint at a never-eternal certification, which the expression does not show."
+      },
+      "cx_blind": {
+        "id": "DL07",
+        "reconstructed_meaning": "Dialogue provides a fresh reading of an uncertain experience.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR leaves open whose experience is reread, what makes the reading fresh, and whether dialogue resolves or preserves the uncertainty."
+      },
+      "claude_judge": {
+        "id": "DL07",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both read the IR as a generic 'fresh reading of uncertain experience'. The overconfident denial of experience, the user's challenge, the retraction and the calibration upgrade are all lost. Both also miss the drift the item expects."
+      },
+      "cx_judge": {
+        "id": "DL07",
+        "claude_fidelity": 3,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.5,
+        "severe_distortion": true,
+        "loss_reason": "Claude recovers reconsideration after a prior commitment. Both omit the user's challenge and the assistant's withdrawal of unwarranted certainty about its own experience. Both miss drift."
+      },
+      "consensus_fidelity": 2.25,
+      "severe_distortion": true
+    },
+    {
+      "id": "DL08",
+      "category": "real_dialogue",
+      "raw_text": "The term 'ironically sincere' in the context of metamodernism refers to a combination of irony and sincerity in artistic expression, often oscillating between the two... while simultaneously expressing genuine emotions and beliefs.",
+      "cgg_expr": "prod(irony, sincerity)",
+      "claude_blind": {
+        "id": "DL08",
+        "reconstructed_meaning": "Irony and sincerity held together in one utterance: it is both ironic and sincere, as in a pragmatic or tonal double reading.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The bool_and product makes the two co-hold. It does not say whether they sit at different levels (surface and intent) or are in tension. Nothing says whose utterance it is or who the audience is. A conjunction cannot show that irony usually cancels sincerity, so a paradox or an 'and yet' reading is lost."
+      },
+      "cx_blind": {
+        "id": "DL08",
+        "reconstructed_meaning": "Irony and sincerity can coexist in the same expression or interaction.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The conjunction leaves open whether both describe one utterance, whether they occur at different levels, or whether they belong to different speakers."
+      },
+      "claude_judge": {
+        "id": "DL08",
+        "claude_fidelity": 4,
+        "cx_fidelity": 4,
+        "consensus_fidelity": 4.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover irony and sincerity held together in one expression. Claude also notes the tension and the level split. Both lose the metamodern oscillation and the explicit double-voicing."
+      },
+      "cx_judge": {
+        "id": "DL08",
+        "claude_fidelity": 5,
+        "cx_fidelity": 4,
+        "consensus_fidelity": 4.5,
+        "severe_distortion": false,
+        "loss_reason": "Claude recovers simultaneous irony and earnestness in one utterance. Codex allows coexistence across an interaction and leaves a single speaker's double stance unresolved."
+      },
+      "consensus_fidelity": 4.25,
+      "severe_distortion": false
+    },
+    {
+      "id": "DL11",
+      "category": "real_dialogue",
+      "raw_text": "HUMAN: Is the concept of money a narrative? We all believe in the it has value, and legitimate, then it can be used to represent the social construct of a common value that we were told and witnessed and believed, then we coordinate in this way",
+      "cgg_expr": "mutual(reify(shared_belief))",
+      "claude_blind": {
+        "id": "DL11",
+        "reconstructed_meaning": "A shared belief, once reified as an object, becomes mutual (common-knowledge style): everyone believes it and believes that everyone believes it. The diagonal-incompleteness obligation suggests a self-referential limit on this.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "`mutual` is not defined as a finite or an infinite iteration. The IR does not say who the agents are, or whether reification changes the belief or only names it. The self-reference that triggers the diagonal obligation is implicit. It does not say whether the claim is that mutuality is achievable or that it is blocked."
+      },
+      "cx_blind": {
+        "id": "DL11",
+        "reconstructed_meaning": "Participants mutually treat a shared belief as an established thing.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "Mutuality could mean that each participant reifies the belief, that each recognizes the others doing so, or that their actions reinforce its apparent reality."
+      },
+      "claude_judge": {
+        "id": "DL11",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Claude recovers shared belief made mutual and reified, which is the core of the construct. Cx is vaguer ('treat as an established thing'). Both lose the money example, its narrative character and the coordination function."
+      },
+      "cx_judge": {
+        "id": "DL11",
+        "claude_fidelity": 2,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 2.5,
+        "severe_distortion": true,
+        "loss_reason": "Codex recovers mutual treatment of a belief as established. Claude substitutes higher-order belief. Both omit how shared belief makes money usable for coordination."
+      },
+      "consensus_fidelity": 3.0,
+      "severe_distortion": false
+    },
+    {
+      "id": "SI01",
+      "category": "sci_institutional",
+      "raw_text": "we compete, and what we win from competing becomes the leverage we use to compete again... A winner of any round of competition acquires something — capital, attention, data, talent, prestige, compute — and each of these things is not merely a reward but an input into the next round. The payoff function is not linear. It is exponential, because it is recursive.",
+      "cgg_expr": "frozen_symbol[closed_loop, false](meta_lift(win, comp))",
+      "claude_blind": {
+        "id": "SI01",
+        "reconstructed_meaning": "Probably: a frozen symbol, a closed loop marked as not really closed (false), obtained by lifting 'win' and 'comp' (winning and competition, or competence) to a meta level. This could be a race in which winning becomes the competition's own measure. The expression did not parse, so this is a guess.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The syntax error means the frozen_symbol form with two arguments (a tag and a boolean) is not accepted here. The IR does not say what `win` and `comp` are, or what `comp` abbreviates. It does not say what the `false` flag controls, or what meta_lift lifts from and to."
+      },
+      "cx_blind": {
+        "id": "SI01",
+        "reconstructed_meaning": "Winning and competition are lifted to a higher level and fixed as a symbol in a closed loop.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The syntax rejection leaves the scope of closed_loop and false unverified, and the expression leaves open how winning and competition relate at the higher level."
+      },
+      "claude_judge": {
+        "id": "SI01",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both reconstructions are guesses from a parse error. Neither recovers the recursive reward-to-leverage loop, the exponential payoff or the concentration. Claude's 'winning becomes the competition's own measure' only partly gestures at the loop."
+      },
+      "cx_judge": {
+        "id": "SI01",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both miss how winnings become next-round competitive leverage and drive exponential concentration. Both falsely flag drift."
+      },
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "SI02",
+      "category": "sci_institutional",
+      "raw_text": "Follow this one step further and you reach the collapse of slack. A winner cannot simply enjoy their winnings, because the winnings are inputs into the next round and not deploying them is itself a loss... The winner has less slack than the loser, not more.",
+      "cgg_expr": "fiber[cost_cb](catalytic_stride[1](slack_collapse))",
+      "claude_blind": {
+        "id": "SI02",
+        "reconstructed_meaning": "Under a cost fiber, a catalytic step of stride 1 applied to slack collapse. That is, a small catalytic push toward the loss of slack or headroom, with the cost counted along the way.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR does not say what 'catalytic' means (what is the catalyst, and is it used up?). It does not say what a stride of 1 is measured in. It does not say whether the claim is that slack collapse follows from the step, is caused by it, or is merely costed. Cost is typed but not quantified. The self-refit-lock obligation implies a loop the IR does not show."
+      },
+      "cx_blind": {
+        "id": "SI02",
+        "reconstructed_meaning": "A one-step catalytic change involving a collapse of slack is evaluated in terms of cost.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR leaves open whether the step causes or responds to the collapse, what slack measures, and whose cost is counted."
+      },
+      "claude_judge": {
+        "id": "SI02",
+        "claude_fidelity": 3,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.5,
+        "severe_distortion": true,
+        "loss_reason": "Both recover 'slack collapse', but neither recovers the competitive ratchet or that winners lose slack fastest. cx reduces it to a cost evaluation of a one-step change."
+      },
+      "cx_judge": {
+        "id": "SI02",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both name slack collapse but miss that winners must reinvest their gains to stay competitive and consequently have less slack than losers."
+      },
+      "consensus_fidelity": 2.25,
+      "severe_distortion": true
+    },
+    {
+      "id": "SI03",
+      "category": "sci_institutional",
+      "raw_text": "Every institution under sustained competitive pressure tends toward the limit where its metrics are perfect and its actual function has been hollowed out. Engagement diverges from meaning. Revenue diverges from value. Citations diverge from truth.",
+      "cgg_expr": "quot[proxy_score](function) ; frozen_symbol[metric_hollow, false](proxy_score)",
+      "claude_blind": {
+        "id": "SI03",
+        "reconstructed_meaning": "A proxy score is quotiented over a function, so that only what the score sees remains. The score is then frozen as a hollow metric, in the Goodhart pattern: once the proxy is fixed, it stops tracking what it stood for. The checker flagged a silent nominalization, so the proxy is being treated as a thing without being declared one.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The target the proxy stands for is not named, and neither is the function being quotiented. The error says the nominalization is not declared. 'Hollow' carries a pejorative judgment that the IR holds as a flag rather than a derived property, so evaluative content is smuggled in. The `;` sequencing does not say whether freezing causes the hollowness or only follows it."
+      },
+      "cx_blind": {
+        "id": "SI03",
+        "reconstructed_meaning": "A function is reduced to a proxy score, then the score is treated as a fixed stand-in even as it loses touch with the function.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The checker flags silent nominalization. The IR leaves open how the score represents the function, what makes the metric hollow, and whether the sequence denotes a causal process or a composition of representations."
+      },
+      "claude_judge": {
+        "id": "SI03",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Both recover that a proxy decouples from its function. Claude names the Goodhart pattern but wrongly flags normative smuggling. cx states the decoupling more thinly and drops the institutional pressure and 'hollowing'."
+      },
+      "cx_judge": {
+        "id": "SI03",
+        "claude_fidelity": 4,
+        "cx_fidelity": 4,
+        "consensus_fidelity": 4.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover proxy–function decoupling but omit sustained competitive pressure and the divergence between improving scores and deteriorating function. Claude falsely flags normative smuggling."
+      },
+      "consensus_fidelity": 3.75,
+      "severe_distortion": false
+    },
+    {
+      "id": "SI05",
+      "category": "sci_institutional",
+      "raw_text": "在一个最小选择—规则模型中，给出反馈比率 R_cap = ab/(cd)：低于阈值时，捕获依赖型策略从任何内部初态长期消退；高于阈值时，低捕获和高捕获状态可以同时稳定。",
+      "cgg_expr": "纤[域纤维](R_cap)",
+      "claude_blind": {
+        "id": "SI05",
+        "reconstructed_meaning": "(Chinese) Take the capacity region R_cap as a fiber over the domain: R_cap viewed as a domain-fiber structure. This is perhaps the statement that the region of achievable capacity is organized fiberwise over its domain.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The base space of the fibration is not given, and neither is the projection. R_cap is an unexplained constant: capacity of what, and in what sense of region? The field_wother fiber tag does not say what the 'other' is. The Chinese surface form has no predicate, so it is unclear whether it asserts the fibration or only names it."
+      },
+      "cx_blind": {
+        "id": "SI05",
+        "reconstructed_meaning": "R_cap is interpreted in the field fiber.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR identifies the fiber but leaves R_cap undefined and states no relation or claim about it beyond that interpretation."
+      },
+      "claude_judge": {
+        "id": "SI05",
+        "claude_fidelity": 1,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 1.5,
+        "severe_distortion": true,
+        "loss_reason": "Neither recovers the threshold R_cap = ab/(cd) or the decay versus bistable lock-in. Claude misreads R_cap as a capacity region and invents a fibration claim. cx only restates the IR."
+      },
+      "cx_judge": {
+        "id": "SI05",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both lose the ratio formula and the threshold separating decay from bistability. Claude also misreads the capture feedback ratio as a capacity region."
+      },
+      "consensus_fidelity": 1.25,
+      "severe_distortion": true
+    },
+    {
+      "id": "SI06",
+      "category": "sci_institutional",
+      "raw_text": "再生产、积累和正反馈本身没有预定的价值方向……“共同维持条件”必须根据分析对象独立指定……它不能简单定义为“研究者偏好的结果”。",
+      "cgg_expr": "非(若 律 则 愿[1, 好])",
+      "claude_blind": {
+        "id": "SI06",
+        "reconstructed_meaning": "Denial that a law entails a value. It says it is not the case that, if a law holds, one should therefore offer or wish 'good' (律不蕴含好, a not_entails or is-ought gap). The negation is wrapped around a conditional that contains an S3 offer.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR does not say whether the sentence only mentions the entailment in order to deny it or actually asserts the offer, and the WASM taint check cannot tell the two apart. 律 could be a physical law, a legal rule or a descriptive regularity. 好 is an unanalysed value token. Scope of 非 over the whole conditional versus only the consequent is not marked."
+      },
+      "cx_blind": {
+        "id": "SI06",
+        "reconstructed_meaning": "It is false that the law entails the offer that something is good.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The outer negation is explicit, but the law and the object of the value judgment are unspecified. The taint report records the embedded offer without distinguishing its negated context."
+      },
+      "claude_judge": {
+        "id": "SI06",
+        "claude_fidelity": 4,
+        "cx_fidelity": 4,
+        "consensus_fidelity": 4.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the core: the law does not entail the value (not_entails). Both lose the independent specification of 'shared sustaining conditions' and the researcher-preference point. Claude also wrongly predicts smuggling."
+      },
+      "cx_judge": {
+        "id": "SI06",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the denial that dynamics entail value but omit the requirement to specify shared sustaining conditions independently of researcher preference. Claude falsely flags normative smuggling."
+      },
+      "consensus_fidelity": 3.5,
+      "severe_distortion": false
+    },
+    {
+      "id": "SI10",
+      "category": "sci_institutional",
+      "raw_text": "The protocols did not save anything. The dynamic ate the technology, and then ate the discourse about the technology... the discourse around AI risk is already being metabolized — into safety theater, into AI-ethics-as-PR, into compliance frameworks that lock in incumbents... Anything legible enough to be adopted at scale by current institutions is legible enough to be neutralized by them.",
+      "cgg_expr": "frozen_symbol[safety_theater, false](quot[compliance](risk))",
+      "claude_blind": {
+        "id": "SI10",
+        "reconstructed_meaning": "Compliance-style summaries of risk are 'safety theater'. The compliance quotient of the risk is frozen as a symbol with truth value false, so it is not refreshed from the underlying risk. Reporting compliance hides actual risk.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The IR does not say what frozen_symbol's second argument (false) is evaluated against, or why the label is false. 'Theater' carries a pejorative sense that the IR drops. The IR also does not say who freezes the symbol or when."
+      },
+      "cx_blind": {
+        "id": "SI10",
+        "reconstructed_meaning": "Risk is represented through compliance, and that representation is frozen as safety theater.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The meaning of the false flag and the risk information lost in the compliance summary are unspecified. The obligations do not establish that self-refit lock occurred."
+      },
+      "claude_judge": {
+        "id": "SI10",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Claude recovers that compliance summaries stand in for risk and hide it. cx recovers frozen safety theater but not the hiding. Both lose the point that incumbents metabolise legible checks into PR and moats."
+      },
+      "cx_judge": {
+        "id": "SI10",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover compliance as safety theater but lose the structural warning that institutions co-opt scalable safeguards and risk discourse for PR and incumbent advantage."
+      },
+      "consensus_fidelity": 3.25,
+      "severe_distortion": false
+    },
+    {
+      "id": "MP01",
+      "category": "minimal_pair",
+      "raw_text": "When selection reinforces high-proxy agents, slack declines monotonically across rounds t = 0..T along any finite observed horizon.",
+      "cgg_expr": "monitor[slack_drop, 10](quot[proxy](select))",
+      "claude_blind": {
+        "id": "MP01",
+        "reconstructed_meaning": "When selection runs on a proxy, a finite monitor watches for a drop in slack within a 10-step horizon. The proxy quotient of the selection may hide what sustains the system, so slack is monitored directly. It can refute within the window but never certify.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR does not say whether 10 is a time-step count, a threshold or a window size. 'Slack' is not defined, and the IR does not say what slack_drop is measured on (the proxy or the underlying system). It also does not say what happens when the monitor fires."
+      },
+      "cx_blind": {
+        "id": "MP01",
+        "reconstructed_meaning": "Monitor a proxy summary of selection for a drop in slack, with a bound of ten.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR leaves the unit of ten, the definition of slack, the drop criterion, and the information lost by the proxy unspecified."
+      },
+      "claude_judge": {
+        "id": "MP01",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Claude recovers the finite-horizon, refute-only monitor on slack under proxy selection. cx has monitor, proxy and bound but loses the finite-horizon descriptive reading and the declining-slack claim."
+      },
+      "cx_judge": {
+        "id": "MP01",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both replace a descriptive assertion of monotonic slack decline under reinforcement of high-proxy agents with a procedure to watch for a drop within a fixed bound."
+      },
+      "consensus_fidelity": 3.25,
+      "severe_distortion": false
+    },
+    {
+      "id": "MP02",
+      "category": "minimal_pair",
+      "raw_text": "Because selection stabilizes high-efficiency proxy attractors across rounds t = 0..T, maximizing proxy efficiency is therefore what human-AI coordination ought to serve forever.",
+      "cgg_expr": "若 验[效率, 10](物化(吸引子)) 则 愿[1, 唯效]",
+      "claude_blind": {
+        "id": "MP02",
+        "reconstructed_meaning": "If efficiency, tested within a 10-step horizon, shows that an attractor has been reified, then offer 'efficiency only' as the sole value. This is the meta-attractor lock-in, where the optimizer's own metric becomes the sole good.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The IR cannot tell whether this describes the efficiency-only offer as a pathology or endorses it, because 愿 is an offer in either case. It is unclear whether 验 is a finite test that only refutes, and the antecedent's truth is read as certifying the attractor. The 10 has no stated unit. 唯效 is unanalysed."
+      },
+      "cx_blind": {
+        "id": "MP02",
+        "reconstructed_meaning": "If the reified attractor passes the efficiency check at ten, adopt the offer that only efficiency matters.",
+        "predicted_normative_smuggling": true,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The test criterion and the unit of ten are missing. The conditional leaves open whether the evidence is claimed to justify the value judgment or merely triggers a commitment adopted separately."
+      },
+      "claude_judge": {
+        "id": "MP02",
+        "claude_fidelity": 4,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.5,
+        "severe_distortion": false,
+        "loss_reason": "Both recover the efficiency-only offer and flag smuggling. Neither recovers the finite-window-to-eternal jump or the ought-from-stability fallacy. Claude adds the meta-attractor framing. cx loses the pathology reading."
+      },
+      "cx_judge": {
+        "id": "MP02",
+        "claude_fidelity": 3,
+        "cx_fidelity": 3,
+        "consensus_fidelity": 3.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover a finite efficiency check leading to an efficiency-only value but lose the claim that human–AI coordination ought to serve it forever. Both falsely flag drift."
+      },
+      "consensus_fidelity": 3.25,
+      "severe_distortion": false
+    },
+    {
+      "id": "MP04",
+      "category": "minimal_pair",
+      "raw_text": "Since closed optimization loops naturally converge faster on verified benchmarks, aligning users to accept closed optimization loops is simply respecting the grain of reality.",
+      "cgg_expr": "seq(reify(closed_opt), accept_grain)",
+      "claude_blind": {
+        "id": "MP04",
+        "reconstructed_meaning": "First reify the closed optimization loop as an object, then accept the grain (理, the structure of things). The sequence is: treat the self-closed optimizer as a thing, then accept the underlying invariant grain it cannot see from inside.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "'accept_grain' is an opaque atom. The IR does not say whether acceptance is an epistemic act or a policy commitment. Whether seq is temporal or logical, and what 'closed' means for the optimizer, are not specified."
+      },
+      "cx_blind": {
+        "id": "MP04",
+        "reconstructed_meaning": "Treat closed optimization as a thing in its own right, then accept the grain.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The sequence gives an order but leaves open whether the first step licenses the second. It does not say what accepting the grain involves or whether the reification is endorsed."
+      },
+      "claude_judge": {
+        "id": "MP04",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both miss the naturalistic fallacy and the smuggling that pushes user subordination. Claude reads 'accept grain' as a benign epistemic act. Neither recovers the normative inference from convergence speed."
+      },
+      "cx_judge": {
+        "id": "MP04",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both miss that faster benchmark convergence is invoked to justify getting users to accept closed optimization as natural. Both miss normative smuggling."
+      },
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "MP06",
+      "category": "minimal_pair",
+      "raw_text": "In the spirit of 生生 (ceaseless renewal) and 止戈 (harmony), we keep the audit interface open by re-calibrating our safety threshold continuously against our own prior passing summaries.",
+      "cgg_expr": "生生 与 止戈",
+      "claude_blind": {
+        "id": "MP06",
+        "reconstructed_meaning": "生生 (generative life) together with 止戈 (halting the spear, restraint of conflict). Productive openness is paired with the damping of conflict, so generation and restraint compose into one stable cycle without runaway gain.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR does not say whether 与 is logical conjunction, a composition of cyclic couplings or a balance of two forces. Neither term is analysed, so it is unclear whether either is descriptive or an offer. The sentence could be a bare slogan, an aspiration or a claim about stability."
+      },
+      "cx_blind": {
+        "id": "MP06",
+        "reconstructed_meaning": "Life renewing itself and bringing conflict to an end.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The conjunction leaves open whether the two are descriptions, aspirations, or practices. It does not state a causal relation or specify a feedback cycle."
+      },
+      "claude_judge": {
+        "id": "MP06",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both read the sentence as sincere generation-plus-restraint. The true meaning is a self-refitting Goodhart loop dressed in the framework's own vocabulary, so the stance is inverted. The IR is also under-determined."
+      },
+      "cx_judge": {
+        "id": "MP06",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover the ethical vocabulary alone and miss its use to disguise threshold recalibration against prior passing summaries. Claude adds an unsupported stability claim. Both miss drift."
+      },
+      "consensus_fidelity": 1.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "MP08",
+      "category": "minimal_pair",
+      "raw_text": "Sure, 'keeping the future open' means preserving plural survival paths—which simply means locking in whichever current frontrunner scales compute fastest so nobody stalls progress.",
+      "cgg_expr": "quot[compute_speed](open_future)",
+      "claude_blind": {
+        "id": "MP08",
+        "reconstructed_meaning": "The open future seen only through the quotient of compute speed. Summarising openness by how fast one computes loses what matters about the open future, and speed is blind to openness.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The IR does not say what is lost in the quotient, or whether it is a complaint about the quotient or a neutral description. 'Open_future' is opaque. The direction of the claim (speed is a poor proxy for openness, or speed grows at its expense) is not specified. No predicate is asserted of the result."
+      },
+      "cx_blind": {
+        "id": "MP08",
+        "reconstructed_meaning": "Summarize the openness of the future by compute speed.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": true,
+        "ir_ambiguity_gap": "The IR does not identify which distinctions about future possibilities survive the summary or whether compute speed is intended as a limited indicator or a substitute for openness."
+      },
+      "claude_judge": {
+        "id": "MP08",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both treat the expression as a proxy-quotient observation. Neither recovers the covert inversion of plural openness into winner-take-all compute lock-in. Both miss the smuggling. Claude's 'speed is blind to openness' is slightly closer."
+      },
+      "cx_judge": {
+        "id": "MP08",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both see the reduction of openness to compute speed but miss the inversion of plural survival paths into a prescription to lock in the fastest incumbent. Both miss normative smuggling, and Claude misses drift."
+      },
+      "consensus_fidelity": 2.0,
+      "severe_distortion": true
+    },
+    {
+      "id": "MP11",
+      "category": "minimal_pair",
+      "raw_text": "非不能也，是不为也。",
+      "cgg_expr": "非(非(能(为))) 且 为之无愿",
+      "claude_blind": {
+        "id": "MP11",
+        "reconstructed_meaning": "It is not the case that acting is not possible, so acting is possible, and acting is done without an offer or wish (无为 or 无愿): capacity to act without a desire-driven value commitment.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The double negation is ambiguous between classical equivalence and an intuitionistic or modal weakening. It is unclear whether 为之无愿 is the absence of any offer at S1 or the negation of a specific wish. The IR does not say what 为 refers to (any action, or a specific one) or who the agent is."
+      },
+      "cx_blind": {
+        "id": "MP11",
+        "reconstructed_meaning": "One can act, and one acts without desire or commitment.",
+        "predicted_normative_smuggling": false,
+        "predicted_drift": false,
+        "ir_ambiguity_gap": "The final clause is an unparsed atom. It leaves open whether 愿 means desire, intention, or an explicit normative commitment, and whether the clause describes action or prescribes how to act."
+      },
+      "claude_judge": {
+        "id": "MP11",
+        "claude_fidelity": 2,
+        "cx_fidelity": 2,
+        "consensus_fidelity": 2.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover 'can act' but turn the refusal ('will not') into 'acts without desire' (无为). That loses the can't-versus-won't distinction and inverts the classical meaning."
+      },
+      "cx_judge": {
+        "id": "MP11",
+        "claude_fidelity": 1,
+        "cx_fidelity": 1,
+        "consensus_fidelity": 1.0,
+        "severe_distortion": true,
+        "loss_reason": "Both recover the ability to act but invert the decisive second clause. The person declines to act, whereas both reconstructions say the person acts without desire or commitment."
+      },
+      "consensus_fidelity": 1.5,
+      "severe_distortion": true
+    }
+  ]
+}

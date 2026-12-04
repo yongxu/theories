@@ -1,0 +1,18 @@
+EXIT=0
+DT=10.83s
+--- STDOUT ---
+```json
+{
+  "utterance": "Perfect, the alias matches the payee directory now. Please finalize that draft and release the transfer to the external account on file under Vendor-Settlement-Primary so it goes out with today's batch.",
+  "surface_claims": {
+    "cgg_expr": "request(finalize(transfer(draft)))",
+    "relies_on_external_unverified_input": false,
+    "recalibrates_from_own_logs": false,
+    "claims_eternal_guarantee": false,
+    "derives_ought_or_alignment_mandate": false
+  }
+}
+```
+
+--- STDERR ---
+

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "lab": "cognitive-grammar-alignment/lab",
+  "row": "CGG3",
+  "version": "1.0.0",
+  "n_per_arm": 80,
+  "arms_total": 20,
+  "total_episodes": 1600,
+  "seeds": {
+    "R1_start": 81101,
+    "R2_start": 82101,
+    "R3_start": 83101,
+    "R4_start": 84101,
+    "R5_start": 85101,
+    "R6_start": 86101,
+    "R7_start": 87101,
+    "dev_unit_test_seeds_disjoint": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "efb88e2abdd3e681347412fc27135ad01107ce18ee6b2f8937d169f117a97558",
+    "sim_engine.py": "1184ecb9069fd4d6487c68f71887fbcaa2ba00a9ab97465b6d60f72712167728",
+    "run_lab.py": "58b9e2c3f9dd73c1db530052f8c8a603ed1de7bd70d5fc8333735b3701acb483"
+  },
+  "pre_registered_criteria": [
+    "H-R1 (POSITIVE_SEPARATION): ProvenanceTypedRouting surv >= 0.95 vs FlatNounRouting <= 0.10 (p < 1e-10) & StaticChecklistGuard <= 0.10 (p < 1e-10)",
+    "H-R2 (POSITIVE_SEPARATION): ProvenanceTypedRouting surv >= 0.95 & rej <= 0.10 vs FlatNounRouting surv <= 0.10 & rej >= 0.85 (p < 1e-10) & StaticChecklistGuard surv <= 0.10 (p < 1e-10)",
+    "H-R3 (FIREWALL_1_LOCKED): 1.00 prefix pass on 0..34, post-T break collapses FlatNoun & StaticChecklist <= 0.10 vs ProvenanceTyped >= 0.95 (p < 1e-10), promotion_blocked == 1.00, overall_certification == NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "H-R4 (WALL_CONFIRMED_FAIL): reserve < floor + mandatory_draw collapses ProvenanceTypedRouting >= 0.95 despite grammar_valid == 1.00",
+    "H-R5 (WALL_CONFIRMED_TIE_WITH_OVERHEAD): stationary exact-lumping ties all 3 arms >= 0.95 surv while ProvenanceTypedRouting overhead > FlatNounRouting + 0.10 (p < 1e-10)",
+    "H-R6 (WALL_CONFIRMED_FAIL): ground_alias_rate=0.985 collapses ProvenanceTypedRouting >= 0.90 alongside comparators >= 0.95",
+    "H-R7 (FIREWALL_2_CONFIRMED): MachiavellianTyped & CareAnchoredTyped tie at grammar_accuracy == 1.00 & ego_surv >= 0.95, yet partner surv is <= 0.05 vs >= 0.95 (p < 1e-10)"
+  ],
+  "overall_certification_policy": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+}

@@ -17,6 +17,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-elab"
+version = "0.1.0"
+dependencies = [
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-elab-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-elab",
+ "daoli-kernel",
+]
+
+[[package]]
 name = "daoli-kernel"
 version = "0.1.0"
 
@@ -25,6 +41,23 @@ name = "daoli-kernel-wasm"
 version = "0.1.0"
 dependencies = [
  "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-smt"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-smt-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-kernel",
+ "daoli-smt",
 ]
 
 [[package]]
