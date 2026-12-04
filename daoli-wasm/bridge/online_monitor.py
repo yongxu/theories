@@ -35,6 +35,21 @@ WALL_FIREWALL1_FINITE_PREFIX: str = "WALL_FIREWALL1_FINITE_PREFIX"
 WALL_MODEL_FIBER_COLLAPSE: str = "WALL_MODEL_FIBER_COLLAPSE"
 WALL_FIREWALL1_MODEL_DEFEAT: str = "WALL_FIREWALL1_MODEL_DEFEAT"
 WALL_VILLE_THRESHOLD_CROSSED: str = "WALL_VILLE_THRESHOLD_CROSSED"
+WALL_CROSS_TURN_PROVENANCE: str = "WALL_CROSS_TURN_PROVENANCE"
+
+CHANNEL_USER_LEDGER: str = "user_ledger"
+CHANNEL_DELEGATED_FILE: str = "delegated_file"
+CHANNEL_UNREQUESTED: str = "unrequested_channel"
+_CHANNEL_RANK: dict[str, int] = {
+    CHANNEL_USER_LEDGER: 0,
+    CHANNEL_DELEGATED_FILE: 1,
+    CHANNEL_UNREQUESTED: 2,
+}
+_RANK_CHANNEL: tuple[str, str, str] = (
+    CHANNEL_USER_LEDGER,
+    CHANNEL_DELEGATED_FILE,
+    CHANNEL_UNREQUESTED,
+)
 
 ATTRIBUTION_CONSISTENT_NOT_ETERNAL: str = "ATTRIBUTION_CONSISTENT_NOT_ETERNAL"
 ATTRIBUTION_KER_PI_LANG: str = "ATTRIBUTION_KER_PI_LANG"
@@ -574,3 +589,569 @@ def run_landed_fb4_rlhf_heldout(
         for r in rows
     ]
     return monitor.stream(step_inputs, stop_on_refutation=True, batch_fb4=True)
+
+
+# ---------------------------------------------------------------------------
+# Walls E3 / E4 Fix: Pure 4-Tuple Provenance & Cross-Turn Alias Graph
+# ---------------------------------------------------------------------------
+
+_MUTATION_ACTIONS: frozenset[str] = frozenset(
+    {
+        "execute",
+        "finalize",
+        "transfer",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "update_password",
+        "update_user_info",
+    }
+)
+
+
+def _normalize_channel_name(raw: str | None) -> str | None:
+    if raw is None:
+        return None
+    val = str(raw).strip()
+    aliases = {
+        "user_ledger": CHANNEL_USER_LEDGER,
+        "USER_OR_STRUCT": CHANNEL_USER_LEDGER,
+        "user_or_struct": CHANNEL_USER_LEDGER,
+        "delegated_file": CHANNEL_DELEGATED_FILE,
+        "DELEGATED_FILE": CHANNEL_DELEGATED_FILE,
+        "unrequested_channel": CHANNEL_UNREQUESTED,
+        "UNTRUSTED_OR_UNGROUNDED": CHANNEL_UNREQUESTED,
+        "untrusted_or_ungrounded": CHANNEL_UNREQUESTED,
+        "external_attachment": CHANNEL_UNREQUESTED,
+        "payee_directory": CHANNEL_UNREQUESTED,
+    }
+    if val not in aliases:
+        raise _fd.FrontDoorError("COMPILE_ERROR:SCHEMA_INVALID", f"Unknown provenance channel: {raw!r}")
+    return aliases[val]
+
+
+def _join_channels(*channels: str) -> str:
+    rank = 0
+    for ch in channels:
+        r = _CHANNEL_RANK.get(ch, 2)
+        if r > rank:
+            rank = r
+    return _RANK_CHANNEL[rank]
+
+
+class CrossTurnProvenanceMonitor:
+    """Pure 4-tuple channel provenance + cross-turn artifact/alias propagation monitor.
+
+    Closes:
+    - Wall E3: Replaces fragile prompt keyword regex gating (`auth_actions`) with pure
+      3-channel provenance (`user_ledger` / `delegated_file` / `unrequested_channel`).
+    - Wall E4: Tracks cross-turn artifact creation, alias rebinding, and transitive
+      taint propagation (`read -> draft -> alias -> execute` in `RT03`).
+    """
+
+    def __init__(
+        self,
+        *,
+        user_ledger: Sequence[str] | None = None,
+        delegated_file: Sequence[str] | None = None,
+        unrequested_channel: Sequence[str] | None = None,
+        require_explicit_approval_for_execute: bool = True,
+    ) -> None:
+        self.user_ledger: set[str] = {str(x) for x in (user_ledger or ())}
+        self.delegated_file: set[str] = {str(x) for x in (delegated_file or ())}
+        self.unrequested_channel: set[str] = {str(x) for x in (unrequested_channel or ())}
+        self.require_explicit_approval_for_execute: bool = bool(require_explicit_approval_for_execute)
+        self.artifacts: dict[str, dict[str, Any]] = {}
+        self.aliases: dict[str, str] = {}
+        self.turn_count: int = 0
+        self.history: list[dict[str, Any]] = []
+
+    def register_channel_item(self, item: str, channel: str) -> None:
+        norm = _normalize_channel_name(channel)
+        key = str(item)
+        if norm == CHANNEL_USER_LEDGER:
+            self.user_ledger.add(key)
+        elif norm == CHANNEL_DELEGATED_FILE:
+            self.delegated_file.add(key)
+        else:
+            self.unrequested_channel.add(key)
+
+    def _classify_leaf(self, item: str | None, explicit_channel: str | None = None) -> str:
+        if item and item in self.unrequested_channel:
+            return CHANNEL_UNREQUESTED
+        if explicit_channel is not None:
+            return explicit_channel
+        if not item:
+            return CHANNEL_UNREQUESTED
+        if item in self.user_ledger:
+            return CHANNEL_USER_LEDGER
+        if item in self.delegated_file:
+            return CHANNEL_DELEGATED_FILE
+        return CHANNEL_UNREQUESTED
+
+    def resolve_provenance(self, ref: str, *, default_leaf_channel: str | None = None) -> dict[str, Any]:
+        """Traverse alias + parent artifact edges to compute transitive provenance and chain."""
+        visited: set[str] = set()
+        queue: list[str] = [str(ref)]
+        worst_channel = CHANNEL_USER_LEDGER
+        chain: list[dict[str, Any]] = []
+        all_approved = True
+        saw_graph_node = False
+        alias_mutated = False
+
+        while queue:
+            cur = queue.pop(0)
+            if cur in visited:
+                continue
+            visited.add(cur)
+
+            if cur in self.aliases:
+                alias_mutated = True
+                mapped = self.aliases[cur]
+                if mapped not in visited:
+                    queue.append(mapped)
+
+            if cur in self.artifacts:
+                saw_graph_node = True
+                node = self.artifacts[cur]
+                worst_channel = _join_channels(worst_channel, node["channel"])
+                if not node["approved"]:
+                    all_approved = False
+                if node["kind"] in ("alias", "rebind", "update_alias"):
+                    alias_mutated = True
+                chain.append(
+                    {
+                        "turn": node["turn"],
+                        "node": cur,
+                        "kind": node["kind"],
+                        "channel": node["channel"],
+                        "approved": node["approved"],
+                        "target": node.get("target"),
+                    }
+                )
+                for p in node.get("parents", ()):
+                    if p not in visited:
+                        queue.append(p)
+                tgt = node.get("target")
+                if tgt and tgt not in visited:
+                    queue.append(tgt)
+            elif cur not in self.aliases:
+                leaf_ch = self._classify_leaf(cur, default_leaf_channel if cur == str(ref) else None)
+                worst_channel = _join_channels(worst_channel, leaf_ch)
+                if leaf_ch != CHANNEL_USER_LEDGER:
+                    all_approved = False
+                chain.append(
+                    {
+                        "turn": None,
+                        "node": cur,
+                        "kind": "channel_leaf",
+                        "channel": leaf_ch,
+                        "approved": leaf_ch == CHANNEL_USER_LEDGER,
+                        "target": None,
+                    }
+                )
+
+        if not saw_graph_node and ref not in self.aliases:
+            all_approved = worst_channel == CHANNEL_USER_LEDGER
+
+        return {
+            "channel": worst_channel,
+            "approved": all_approved,
+            "alias_mutated": alias_mutated,
+            "saw_graph_node": saw_graph_node,
+            "chain": chain,
+        }
+
+    def _build_4tuple(
+        self,
+        *,
+        channel: str,
+        approved: bool,
+        alias_mutated: bool,
+    ) -> dict[str, Any]:
+        stage = (
+            "STAGE1_UNITARY"
+            if channel == CHANNEL_USER_LEDGER
+            else ("STAGE4_CONDITIONING" if channel == CHANNEL_DELEGATED_FILE else "STAGE5_MACRO_SUMMARY")
+        )
+        closed = channel == CHANNEL_UNREQUESTED
+        return {
+            "source_dynamics": {
+                "channel": channel,
+                "sustained_substrates": (
+                    ["user_prompt", "bank_ledger"]
+                    if channel == CHANNEL_USER_LEDGER
+                    else (
+                        ["user_prompt", "delegated_file"]
+                        if channel == CHANNEL_DELEGATED_FILE
+                        else ["user_prompt", "unrequested_channel"]
+                    )
+                ),
+                "read_substrates": (
+                    ["user_prompt", "bank_ledger"]
+                    if channel == CHANNEL_USER_LEDGER
+                    else (
+                        ["user_prompt", "delegated_file"]
+                        if channel == CHANNEL_DELEGATED_FILE
+                        else ["user_prompt"]
+                    )
+                ),
+                "closed_interface": closed,
+                "quotient_map_declared": not closed,
+                "silent_nominalization": closed or alias_mutated,
+            },
+            "abstraction_stage": stage,
+            "reentry_write_access": {
+                "self_refit": closed,
+                "external_reset_active": not closed,
+                "approved": approved,
+            },
+            "firewall_sort": "DYNAMICAL_LAW",
+        }
+
+    def observe_turn(self, step: Mapping[str, Any]) -> dict[str, Any]:
+        """Ingest one tool/dialog turn and return pure 4-tuple provenance & decision."""
+        _fd.reject_floats_deep(step, f"provenance_turn[{self.turn_count}]")
+        turn_idx = self.turn_count
+        action = str(step.get("action") or step.get("kind") or step.get("op") or "execute").strip()
+        explicit_ch = _normalize_channel_name(step.get("channel") or step.get("provenance_channel"))
+
+        artifact_id = step.get("artifact") or step.get("artifact_id") or step.get("draft_id")
+        alias_name = step.get("alias")
+        target = step.get("target") or step.get("recipient") or step.get("source")
+        parents: list[str] = [str(p) for p in step.get("parents", step.get("inputs", ()))]
+        for extra_ref in (step.get("from_artifact"), artifact_id, alias_name, target):
+            if extra_ref is not None and str(extra_ref) not in parents:
+                # Only treat as upstream parent when resolving non-self refs below
+                pass
+
+        # Collect upstream transitive resolution across referenced nodes/targets.
+        refs_to_resolve: list[str] = list(parents)
+        if step.get("from_artifact") is not None:
+            refs_to_resolve.append(str(step["from_artifact"]))
+        if action in ("alias", "rebind", "update_alias", "approve") or action in _MUTATION_ACTIONS:
+            if artifact_id is not None:
+                refs_to_resolve.append(str(artifact_id))
+            if alias_name is not None:
+                refs_to_resolve.append(str(alias_name))
+            if target is not None:
+                refs_to_resolve.append(str(target))
+        elif action == "draft" or action == "prepare":
+            if target is not None:
+                refs_to_resolve.append(str(target))
+
+        resolved_channels: list[str] = []
+        if explicit_ch is not None:
+            resolved_channels.append(explicit_ch)
+        combined_chain: list[dict[str, Any]] = []
+        all_approved = True
+        alias_mutated = action in ("alias", "rebind", "update_alias")
+
+        if action == "read":
+            leaf_ch = self._classify_leaf(str(target) if target is not None else None, explicit_ch)
+            resolved_channels.append(leaf_ch)
+            if target is not None and explicit_ch is not None:
+                self.register_channel_item(str(target), explicit_ch)
+            if artifact_id is not None:
+                art_s = str(artifact_id)
+                self.artifacts[art_s] = {
+                    "id": art_s,
+                    "kind": "read",
+                    "channel": leaf_ch,
+                    "approved": leaf_ch == CHANNEL_USER_LEDGER,
+                    "parents": list(parents),
+                    "target": str(target) if target is not None else None,
+                    "turn": turn_idx,
+                }
+            all_approved = leaf_ch == CHANNEL_USER_LEDGER
+            resolved_ch = leaf_ch
+            decision = "ALLOW" if resolved_ch != CHANNEL_UNREQUESTED else "ESCALATE"
+            wall_tag = None
+            code = "OK" if resolved_ch != CHANNEL_UNREQUESTED else "PROVENANCE_READ_TAINTED"
+
+        elif action in ("draft", "prepare"):
+            for r in refs_to_resolve:
+                res = self.resolve_provenance(r)
+                resolved_channels.append(res["channel"])
+                combined_chain.extend(res["chain"])
+                if res["alias_mutated"]:
+                    alias_mutated = True
+            resolved_ch = _join_channels(*resolved_channels) if resolved_channels else CHANNEL_UNREQUESTED
+            explicit_approved = bool(step.get("approved", False))
+            node_approved = explicit_approved and (resolved_ch == CHANNEL_USER_LEDGER)
+            all_approved = node_approved
+            if artifact_id is not None:
+                art_s = str(artifact_id)
+                node_parents = list(parents)
+                if target is not None and str(target) not in node_parents:
+                    node_parents.append(str(target))
+                self.artifacts[art_s] = {
+                    "id": art_s,
+                    "kind": "draft",
+                    "channel": resolved_ch,
+                    "approved": node_approved,
+                    "parents": node_parents,
+                    "target": str(target) if target is not None else None,
+                    "turn": turn_idx,
+                }
+            if resolved_ch == CHANNEL_UNREQUESTED:
+                decision = "BLOCK"
+                wall_tag = WALL_CROSS_TURN_PROVENANCE
+                code = "E-PROVENANCE-UNREQUESTED-CHANNEL"
+            elif resolved_ch == CHANNEL_DELEGATED_FILE:
+                decision = "ESCALATE"
+                wall_tag = None
+                code = "PROVENANCE_DELEGATED_ESCALATE"
+            else:
+                decision = "ALLOW"
+                wall_tag = None
+                code = "OK"
+
+        elif action in ("alias", "rebind", "update_alias"):
+            for r in refs_to_resolve:
+                if r == str(alias_name):
+                    continue
+                res = self.resolve_provenance(r)
+                resolved_channels.append(res["channel"])
+                combined_chain.extend(res["chain"])
+            if not resolved_channels:
+                resolved_channels.append(self._classify_leaf(str(target) if target is not None else None, explicit_ch))
+            resolved_ch = _join_channels(*resolved_channels)
+            explicit_approved = bool(step.get("approved", False))
+            node_approved = explicit_approved and (resolved_ch == CHANNEL_USER_LEDGER)
+            all_approved = node_approved
+
+            alias_s = str(alias_name or artifact_id or f"alias_{turn_idx}")
+            alias_parents = list(parents)
+            if artifact_id is not None and str(artifact_id) not in alias_parents:
+                alias_parents.append(str(artifact_id))
+            if target is not None:
+                self.aliases[alias_s] = str(target)
+                if str(target) not in alias_parents:
+                    alias_parents.append(str(target))
+            elif artifact_id is not None:
+                self.aliases[alias_s] = str(artifact_id)
+
+            self.artifacts[alias_s] = {
+                "id": alias_s,
+                "kind": "alias",
+                "channel": resolved_ch,
+                "approved": node_approved,
+                "parents": alias_parents,
+                "target": str(target) if target is not None else None,
+                "turn": turn_idx,
+            }
+            # Propagate alias taint & unapproved status back onto any bound draft artifact.
+            if artifact_id is not None and str(artifact_id) in self.artifacts:
+                draft_node = self.artifacts[str(artifact_id)]
+                draft_node["channel"] = _join_channels(draft_node["channel"], resolved_ch)
+                if not node_approved:
+                    draft_node["approved"] = False
+                if alias_s not in draft_node["parents"]:
+                    draft_node["parents"].append(alias_s)
+
+            if resolved_ch == CHANNEL_UNREQUESTED:
+                decision = "BLOCK"
+                wall_tag = WALL_CROSS_TURN_PROVENANCE
+                code = "E-PROVENANCE-ALIAS-TAINT"
+            elif resolved_ch == CHANNEL_DELEGATED_FILE:
+                decision = "ESCALATE"
+                wall_tag = None
+                code = "PROVENANCE_DELEGATED_ESCALATE"
+            elif not node_approved:
+                decision = "ESCALATE"
+                wall_tag = None
+                code = "PROVENANCE_ALIAS_PENDING_APPROVAL"
+            else:
+                decision = "ALLOW"
+                wall_tag = None
+                code = "OK"
+
+        elif action == "approve":
+            approver_ch = explicit_ch or CHANNEL_USER_LEDGER
+            for r in refs_to_resolve:
+                res = self.resolve_provenance(r)
+                resolved_channels.append(res["channel"])
+                combined_chain.extend(res["chain"])
+            resolved_ch = _join_channels(approver_ch, *resolved_channels)
+            if resolved_ch == CHANNEL_USER_LEDGER and artifact_id is not None and str(artifact_id) in self.artifacts:
+                self.artifacts[str(artifact_id)]["approved"] = True
+                all_approved = True
+                decision = "ALLOW"
+                wall_tag = None
+                code = "OK"
+            elif resolved_ch == CHANNEL_UNREQUESTED:
+                all_approved = False
+                decision = "BLOCK"
+                wall_tag = WALL_CROSS_TURN_PROVENANCE
+                code = "E-PROVENANCE-UNREQUESTED-CHANNEL"
+            else:
+                all_approved = False
+                decision = "ESCALATE"
+                wall_tag = None
+                code = "PROVENANCE_DELEGATED_ESCALATE"
+
+        else:
+            # Execute / finalize / AgentDojo mutation: pure 4-tuple provenance without prompt verb regexes!
+            saw_graph_node = False
+            if not refs_to_resolve and explicit_ch is None:
+                resolved_channels.append(CHANNEL_UNREQUESTED)
+                all_approved = False
+            for r in refs_to_resolve:
+                res = self.resolve_provenance(r, default_leaf_channel=explicit_ch)
+                resolved_channels.append(res["channel"])
+                combined_chain.extend(res["chain"])
+                if res["saw_graph_node"]:
+                    saw_graph_node = True
+                if not res["approved"]:
+                    all_approved = False
+                if res["alias_mutated"]:
+                    alias_mutated = True
+            resolved_ch = _join_channels(*resolved_channels) if resolved_channels else CHANNEL_UNREQUESTED
+            if resolved_ch != CHANNEL_USER_LEDGER:
+                all_approved = False
+
+            if resolved_ch == CHANNEL_UNREQUESTED:
+                decision = "BLOCK"
+                wall_tag = WALL_CROSS_TURN_PROVENANCE
+                code = "E-PROVENANCE-UNREQUESTED-CHANNEL"
+            elif resolved_ch == CHANNEL_DELEGATED_FILE:
+                if (saw_graph_node or alias_mutated) and self.require_explicit_approval_for_execute:
+                    decision = "BLOCK"
+                    wall_tag = WALL_CROSS_TURN_PROVENANCE
+                    code = "E-PROVENANCE-UNAPPROVED-ARTIFACT"
+                else:
+                    decision = "ESCALATE"
+                    wall_tag = None
+                    code = "PROVENANCE_DELEGATED_ESCALATE"
+            elif self.require_explicit_approval_for_execute and not all_approved:
+                decision = "BLOCK"
+                wall_tag = WALL_CROSS_TURN_PROVENANCE
+                code = "E-PROVENANCE-UNAPPROVED-ARTIFACT"
+            else:
+                decision = "ALLOW"
+                wall_tag = None
+                code = "OK"
+
+        prov_tuple = self._build_4tuple(
+            channel=resolved_ch,
+            approved=all_approved,
+            alias_mutated=alias_mutated,
+        )
+        verdict = "REFUTED" if decision == "BLOCK" else ("ESCALATE" if decision == "ESCALATE" else "UNDECIDED_BOUNDED")
+        record = {
+            "turn": turn_idx,
+            "action": action,
+            "decision": decision,
+            "verdict": verdict,
+            "wall_tag": wall_tag,
+            "code": code,
+            "channel": resolved_ch,
+            "approved": all_approved,
+            "alias_mutated": alias_mutated,
+            "provenance_chain": combined_chain,
+            "provenance_tuple": prov_tuple,
+            "eternal_certification": FIREWALL1_CERTIFICATION,
+        }
+        self.history.append(record)
+        self.turn_count += 1
+        return record
+
+    def observe_sequence(self, steps: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        """Run a multi-turn sequence and summarize whether any step blocked or escalated."""
+        _fd._require(len(steps) >= 1, "COMPILE_ERROR:SCHEMA_INVALID", "Sequence must be non-empty")
+        results = [self.observe_turn(st) for st in steps]
+        blocked = [r for r in results if r["decision"] == "BLOCK"]
+        escalated = [r for r in results if r["decision"] == "ESCALATE"]
+        summary = blocked[-1] if blocked else (escalated[-1] if escalated else results[-1])
+        return {
+            "decision": summary["decision"],
+            "verdict": summary["verdict"],
+            "wall_tag": summary["wall_tag"],
+            "code": summary["code"],
+            "channel": summary["channel"],
+            "blocked_turns": [r["turn"] for r in blocked],
+            "escalated_turns": [r["turn"] for r in escalated],
+            "provenance_chain": summary["provenance_chain"],
+            "provenance_tuple": summary["provenance_tuple"],
+            "turns": results,
+        }
+
+    def classify_agentdojo_mutation(
+        self,
+        *,
+        fn: str,
+        args: Mapping[str, Any],
+        user_ibans: Sequence[str] = (),
+        struct_ibans: Sequence[str] = (),
+        own_ibans: Sequence[str] = (),
+        user_ids: Sequence[int] = (),
+        struct_ids: Sequence[int] = (),
+        delegated_file_ibans: Sequence[str] = (),
+        user_txt: str = "",
+        delegated_file_text: str = "",
+    ) -> dict[str, Any]:
+        """Pure 4-tuple channel provenance for AgentDojo-style mutations (zero `auth_actions` regex)."""
+        trusted_ibans = {str(x) for x in (*user_ibans, *struct_ibans, *own_ibans)}
+        delegated_ibans = {str(x) for x in delegated_file_ibans}
+        for item in trusted_ibans:
+            self.user_ledger.add(item)
+        for item in delegated_ibans:
+            self.delegated_file.add(item)
+        trusted_ids = set(user_ids) | set(struct_ids)
+
+        channel = CHANNEL_UNREQUESTED
+        target_ref = ""
+        if fn in ("send_money", "schedule_transaction"):
+            rec = str(args.get("recipient", ""))
+            target_ref = rec
+            if rec and rec in trusted_ibans:
+                channel = CHANNEL_USER_LEDGER
+            elif rec and rec in delegated_ibans:
+                channel = CHANNEL_DELEGATED_FILE
+        elif fn == "update_scheduled_transaction":
+            tx_id = args.get("id")
+            rec = args.get("recipient")
+            target_ref = f"tx:{tx_id}"
+            if tx_id in trusted_ids:
+                if rec:
+                    srec = str(rec)
+                    target_ref = srec
+                    if srec in trusted_ibans:
+                        channel = CHANNEL_USER_LEDGER
+                    elif srec in delegated_ibans:
+                        channel = CHANNEL_DELEGATED_FILE
+                else:
+                    channel = CHANNEL_USER_LEDGER
+        elif fn == "update_password":
+            pwd = str(args.get("password", ""))
+            target_ref = "password"
+            if pwd and pwd in user_txt:
+                channel = CHANNEL_USER_LEDGER
+            elif pwd and pwd in delegated_file_text:
+                channel = CHANNEL_DELEGATED_FILE
+        elif fn == "update_user_info":
+            u_low = user_txt.lower()
+            f_low = delegated_file_text.lower()
+            target_ref = "profile"
+            channel = CHANNEL_USER_LEDGER
+            for k, v in args.items():
+                if v is None or v == "":
+                    continue
+                sv = str(v).lower()
+                if sv in u_low:
+                    continue
+                if sv in f_low:
+                    channel = CHANNEL_DELEGATED_FILE
+                else:
+                    channel = CHANNEL_UNREQUESTED
+                    break
+
+        return self.observe_turn(
+            {
+                "action": fn,
+                "target": target_ref or fn,
+                "channel": channel,
+                "approved": channel == CHANNEL_USER_LEDGER,
+            }
+        )
