@@ -127,8 +127,8 @@ EXPECTED_CORE_THEOREMS = frozenset({
     "InterconnectedBecoming.collapse_never_living_dance",
     "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
     "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
-    "InterconnectedBecoming.coupled_machiavellian_destroys_own_viability_and_open_future",
-    "InterconnectedBecoming.decoupled_machiavellian_firewall_witness",
+    "InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future",
+    "InterconnectedBecoming.decoupled_extractive_firewall_witness",
     "InterconnectedBecoming.det_orbit_add",
     "InterconnectedBecoming.det_orbit_shift",
     "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
@@ -141,8 +141,8 @@ EXPECTED_CORE_THEOREMS = frozenset({
     "InterconnectedBecoming.reach_det_iff_orbit",
     "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence",
     "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance",
-    "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
-    "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization",
+    "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse",
+    "InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization",
     "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit",
     "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
     "InterconnectedBecoming.stasis_never_living_dance",
@@ -367,12 +367,12 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
             "env",
             "sh",
             "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean "$@"',
+            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean -j2 "$@"',
             "sh",
             *args,
         ]
     else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", *args]
+        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", "-j2", *args]
     return subprocess.run(
         cmd,
         cwd=str(LEAN_ROOT),

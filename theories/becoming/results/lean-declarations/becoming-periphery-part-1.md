@@ -113,7 +113,7 @@ Definitions and types:
 <a id="module-a9a70e54648d"></a>
 
 <details>
-<summary>AlgebraicBooleanFirewall.lean — 20 explicit declarations</summary>
+<summary>AlgebraicBooleanFirewall.lean — 16 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
 
@@ -123,29 +123,25 @@ Imports: `AlgebraicCancellation.ArithmeticCircuits`, `AlgebraicCancellation.Sign
 
 | Theorem or lemma | Line |
 |---|---:|
-| [AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L23) | 23 |
-| [AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L35) | 35 |
-| [AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L57) | 57 |
-| [AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L65) | 65 |
-| [AlgebraicCancellation.machine_view_closed_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L75) | 75 |
-| [AlgebraicCancellation.algebraicCancellationLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L102) | 102 |
-| [AlgebraicCancellation.algebraic_cancellation_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L142) | 142 |
-| [AlgebraicCancellation.algebraic_cancellation_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L148) | 148 |
+| [AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L30) | 30 |
+| [AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L38) | 38 |
+| [AlgebraicCancellation.machine_view_closed_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L48) | 48 |
+| [AlgebraicCancellation.algebraicCancellationLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L75) | 75 |
+| [AlgebraicCancellation.algebraic_cancellation_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L117) | 117 |
+| [AlgebraicCancellation.algebraic_cancellation_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L125) | 125 |
 
 Definitions and types:
 
-- `structure` [AlgebraicCancellation.ComplexityWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L13) (L13)
-- `def` [AlgebraicCancellation.BurgisserImplication](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L19) (L19)
-- `structure` [AlgebraicCancellation.FormalProofArtifact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L40) (L40)
-- `def` [AlgebraicCancellation.machineView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L45) (L45)
-- `def` [AlgebraicCancellation.IsFaithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L49) (L49)
-- `def` [AlgebraicCancellation.interpretedTruth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L52) (L52)
-- `inductive` [AlgebraicCancellation.CancellationExperiment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L85) (L85)
-- `def` [AlgebraicCancellation.cancellationPrediction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L91) (L91)
-- `def` [AlgebraicCancellation.AlgebraicCancellationLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L100) (L100)
-- `structure` [AlgebraicCancellation.AlgebraicCancellationSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L109) (L109)
-- `structure` [AlgebraicCancellation.AlgebraicSystemLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L113) (L113)
-- `def` [AlgebraicCancellation.algebraicCancellationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L125) (L125)
+- `structure` [AlgebraicCancellation.FormalProofArtifact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L13) (L13)
+- `def` [AlgebraicCancellation.machineView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L18) (L18)
+- `def` [AlgebraicCancellation.IsFaithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L22) (L22)
+- `def` [AlgebraicCancellation.interpretedTruth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L25) (L25)
+- `inductive` [AlgebraicCancellation.CancellationExperiment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L58) (L58)
+- `def` [AlgebraicCancellation.cancellationPrediction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L64) (L64)
+- `def` [AlgebraicCancellation.AlgebraicCancellationLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L73) (L73)
+- `structure` [AlgebraicCancellation.AlgebraicCancellationSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L82) (L82)
+- `structure` [AlgebraicCancellation.AlgebraicSystemLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L86) (L86)
+- `def` [AlgebraicCancellation.algebraicCancellationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean#L98) (L98)
 
 </details>
 
@@ -2987,7 +2983,7 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Evolution`, `Becoming.Interdependenc
 | [EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1540) | 1540 |
 | [EvolutionaryWay.de_alienation_recovery_requires_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1600) | 1600 |
 | [EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1785) | 1785 |
-| [EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1874) | 1874 |
+| [EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1874) | 1874 |
 | [EvolutionaryWay.evolutionary_way_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1891) | 1891 |
 
 Definitions and types:

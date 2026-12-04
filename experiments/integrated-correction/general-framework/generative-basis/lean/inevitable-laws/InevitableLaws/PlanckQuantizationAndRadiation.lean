@@ -295,7 +295,7 @@ theorem dimensionlessPlanckLaws_hold {x : ℝ} (hx : 0 < x) : dimensionlessPlanc
   simp only [one_mul] at h
   exact ⟨h.1, fun p hp => (h.2 p hp).2⟩
 
-/-- Holding x fixed leaves every positive action scale available. -/
+/-- The formal law uses only the dimensionless coordinate x. Its truth is independent of the positive scale parameter. -/
 theorem planck_hbar_firewall (target : {h : ℝ // 0 < h}) :
     let law := fun (x : {u : ℝ // 0 < u}) (_ : {h : ℝ // 0 < h}) =>
       dimensionlessPlanckLaws x.val

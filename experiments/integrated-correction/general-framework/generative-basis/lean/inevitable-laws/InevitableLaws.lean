@@ -12,7 +12,7 @@ import OperationalSpace.Base
 
 Unites the five domain modules with the repository's observation-factorization criterion
 (`ProjectionAudit.Core`, `Becoming.Kernel.Modal`), Firewall 1 (empirical scales, spatial
-dimension, and preparation non-entailment), and Firewall 2 (evaluative independence via
+dimension, and preparation in the formal models), and Firewall 2 (independence of the model laws from evaluation via
 `OperationalSpace.metaethical_firewall_universal`).
 -/
 
@@ -322,7 +322,7 @@ def inevitableLawsWitness {Pos F : Type} (p : Pos) (f : F) :
   notUnrestricted := fun hall => hall (p, 0, f) rfl
 
 /-- **Firewall 2 (`OperationalSpace.metaethical_firewall_universal`):**
-The five-domain descriptive laws cannot entail `Becoming.Unrestricted` across evaluations. -/
+The five-domain law depends only on the modeled system. At its witness the time-zero evaluation refutes `Becoming.Unrestricted`. -/
 theorem inevitable_laws_firewall_not_entails {Pos F : Type} (p : Pos) (f : F) :
     let w := inevitableLawsWitness p f
     ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧

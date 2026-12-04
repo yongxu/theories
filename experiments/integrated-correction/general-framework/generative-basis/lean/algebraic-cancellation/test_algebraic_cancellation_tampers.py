@@ -49,13 +49,6 @@ WALLS = {
         '''intro _ _
   rw [bosonic_transition_eq_permanent, fermionic_transition_eq_det]
   exact permanent_eq_det_of_charTwo hadamardBS''', r'(synthesize|instance).*CharP ℂ 2'),
-    'burgisser_converse_wall': (
-        '∀ w : ComplexityWorld, w.grh → BurgisserImplication w → w.vpNeVnp → w.npNotInPpoly',
-        '''intro converse
-  obtain ⟨w, grh, sep, direction, _, contained⟩ := burgisser_and_vp_ne_vnp_not_sufficient_for_boolean
-  exact contained (converse w grh direction sep)''',
-        '''intro w grh direction sep
-  exact direction ⟨grh, sep⟩''', r'type mismatch.*(vpNeVnp|npNotInPpoly)'),
     'semantic_gap_wall': (
         '''∀ a : FormalProofArtifact Unit Unit,
           (machineView.verbal a).2 → interpretedTruth (fun _ _ => True) () a''',
