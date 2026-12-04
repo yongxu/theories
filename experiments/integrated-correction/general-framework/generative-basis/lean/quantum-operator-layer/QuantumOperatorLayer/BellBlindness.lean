@@ -724,7 +724,7 @@ theorem tsirelson_sos_identity {n : Type*} [Fintype n] [DecidableEq n]
     have hmul : P₁ * P₁ =
         A₀ * A₀ - c • (A₀ * B₀ + A₀ * B₁) - c • (B₀ * A₀ + B₁ * A₀) +
           (c * c) • (B₀ * B₀ + B₀ * B₁ + B₁ * B₀ + B₁ * B₁) := by
-      simp only [P₁, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+      simp only [P₁, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
         Matrix.mul_add, Matrix.add_mul]
       ext i j
       simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
@@ -739,7 +739,7 @@ theorem tsirelson_sos_identity {n : Type*} [Fintype n] [DecidableEq n]
     have hmul : P₂ * P₂ =
         A₁ * A₁ - c • (A₁ * B₀ - A₁ * B₁) - c • (B₀ * A₁ - B₁ * A₁) +
           (c * c) • (B₀ * B₀ - B₀ * B₁ - B₁ * B₀ + B₁ * B₁) := by
-      simp only [P₂, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+      simp only [P₂, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul]
       ext i j
       simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
       ring
@@ -848,10 +848,10 @@ theorem tsirelson_chsh_bound {m n : Type*} [Fintype m] [DecidableEq m]
     (by simp [A₁L, IsHermitian, Matrix.conjTranspose_kronecker, hA₁.1.eq])
     (by simp [B₀R, IsHermitian, Matrix.conjTranspose_kronecker, hB₀.1.eq])
     (by simp [B₁R, IsHermitian, Matrix.conjTranspose_kronecker, hB₁.1.eq])
-    (by simp [A₀L, ← Matrix.mul_kronecker_mul, hA₀.2, Matrix.one_kronecker_one])
-    (by simp [A₁L, ← Matrix.mul_kronecker_mul, hA₁.2, Matrix.one_kronecker_one])
-    (by simp [B₀R, ← Matrix.mul_kronecker_mul, hB₀.2, Matrix.one_kronecker_one])
-    (by simp [B₁R, ← Matrix.mul_kronecker_mul, hB₁.2, Matrix.one_kronecker_one])
+    (by simp [A₀L, ← Matrix.mul_kronecker_mul, hA₀.2])
+    (by simp [A₁L, ← Matrix.mul_kronecker_mul, hA₁.2])
+    (by simp [B₀R, ← Matrix.mul_kronecker_mul, hB₀.2])
+    (by simp [B₁R, ← Matrix.mul_kronecker_mul, hB₁.2])
     (by simp only [A₀L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
     (by simp only [A₀L, B₁R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
     (by simp only [A₁L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
