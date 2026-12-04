@@ -1,8 +1,8 @@
-# Inevitable Laws and Unavoidable Information Loss (`CFP3` · Reserved Slot: Paper 12)
+# Inevitable Laws and Unavoidable Information Loss (Paper 12)
 
 - **Main paper (English, Western mathematical-physics style with parenthetical Chinese repository glosses):** [`paper-en.md`](paper-en.md) — *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes*
 - **Bilingual repository overviews:** [`INEVITABLE-LAWS-AND-LOSS.md`](../../theories/becoming/INEVITABLE-LAWS-AND-LOSS.md) · [`INEVITABLE-LAWS-AND-LOSS.zh.md`](../../theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md)
-- **Stratum 1 Lean 4 formal package (`6` modules, `137` authored theorems, `74` theorem + `4` bundle-projection `HeadlineContracts`, `23/23` mandatory tampers):** [`experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json)
+- **Stratum 1 Lean 4 formal package (`6` modules, `137` authored theorems, `74` theorem + `4` bundle-projection `HeadlineContracts`, `23/23` mandatory tampers):** [`experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/) ([provenance & verification receipt](companion/PROVENANCE.md))
   - [`InevitableLaws/WaveParticleComplementarity.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean)
   - [`InevitableLaws/UncertaintyAndFourier.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean)
   - [`InevitableLaws/PlanckQuantizationAndRadiation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean)
@@ -11,7 +11,7 @@
   - [`InevitableLaws.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean) · [`HeadlineContracts.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean)
 - **Machine-checked citation ledger (`51` unique core theorem anchors `L1.1`–`L6.9`):** [`citations.json`](citations.json) · [`verify_citations.py`](verify_citations.py)
 - **Independent dual-family blind review audit log:** [`companion/REFEREE-AUDIT-LOG.md`](companion/REFEREE-AUDIT-LOG.md)
-- **Scope note:** The **P vs NP** problem is deferred to a separate dedicated session per [Ren's 3 December 2026 instruction](../../sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md). Catalog wiring (`papers/CATALOG.json`, `papers/README.md`, `lakefile.toml`, `periphery-manifest.json`) is intentionally left untouched on this branch for coordinator `HC1` merge-train integration (reserved slot: `paper12` / `series_number: 12`).
+- **Scope note:** The **P vs NP** problem is deferred to a separate dedicated session per [Ren's 3 December 2026 instruction](../../sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md). Catalog metadata and verification provenance are recorded in [`paper.json`](paper.json) (`series_number: 12`) and [`companion/PROVENANCE.md`](companion/PROVENANCE.md).
 
 ## Local Verification Commands (`AGENTS.md` Rule 7: Local Only)
 

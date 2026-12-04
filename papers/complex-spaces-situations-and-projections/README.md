@@ -41,6 +41,6 @@ python3 -B -O experiments/integrated-correction/general-framework/generative-bas
 
 That command re-elaborates the package and verifies the existing receipt without overwriting it (verified live at `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`). A failed harness run does not overwrite the passing receipt. Step A expanded `FROZEN` to 20 entries, including all nine upstream root Lean files, and supplied a non-vacuous one-dimensional, singular-outcome `RealNetworkModel` witness for the real-ceiling control.
 
-Shared collection registration is deferred to HC1 on HC-TRAIN-9; the CFP2 board row is to be updated at freeze.
+Catalog metadata and machine-checked verification provenance are recorded in [`paper.json`](paper.json) and [`companion/PROVENANCE.md`](companion/PROVENANCE.md).
 
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json
+[receipt]: companion/PROVENANCE.md

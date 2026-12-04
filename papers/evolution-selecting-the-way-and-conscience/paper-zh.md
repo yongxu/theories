@@ -1,10 +1,10 @@
 # 进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究
 
-**Paper 11 · Row ES1 · Seeing the Way（见道）**
+**Paper 13 · Seeing the Way（见道）**
 
 本地研究稿，2026 年 12 月 4 日；形式依据：Lean 4 `EvolutionaryWay`，工具链 `v4.30.0-rc2`。
 
-> **本地独立稿件声明（AGENTS.md 规则 5、7）：** 本稿严格保存在 Ren 的本地 Mac 工作区，未推送、未投稿、未外发；本稿不作新的授权或许可声明。统一项目署名与公共知识声明见 [COMMONS.md](../../COMMONS.md)。研究动机与授权原话见 [2026-12-03 原始记录](../../sources/15-codex-theory-conversations/2026-12-03-evolution-selecting-the-way-and-evolved-conscience.md)，协调归属见 [工作板 ES1](../../_process/BECOMING-WORKBOARD.md)。
+> **本地独立稿件声明（AGENTS.md 规则 5、7）：** 本稿严格保存在 Ren 的本地 Mac 工作区，未推送、未投稿、未外发；本稿不作新的授权或许可声明。统一项目署名与公共知识声明见 [COMMONS.md](../../COMMONS.md)。研究动机与授权原话见 [2026-12-03 原始记录](../../sources/15-codex-theory-conversations/2026-12-03-evolution-selecting-the-way-and-evolved-conscience.md)，收据与编目溯源见 [companion/PROVENANCE.md](companion/PROVENANCE.md)。
 
 **摘要。** 为什么有些竞争者短期扩张更快，却被其消耗的生态条件淘汰；为什么另一些生命活动维持着更大系统的延续？本文把“进化筛选天道”限定为一个可检验的机制命题：当存续条件的损耗确实返回承受选择的谱系，且比较持续到缓冲耗尽之后，短期繁殖优势可以翻转为长期灭绝劣势。基于已机检的 `EvolutionaryWay`，本文组织 36 条核心定理：25 条手写证明依赖公理为空，11 条仅依赖 Mathlib 标准三公理。离散模型给出资源与种群轨道、存续核及指定目标的开放未来；实数模型给出折扣收益的双向严格阈值、内在惩罚压缩视界的充分界和去异化的精确余量窗口。盲目演化有两个不同限制：单一生物圈不能依靠自身灭绝后的更新恢复，且无论视界多长，无回传的边缘生命仍可能不进入选择。本文据此区分已证明的内在信号效用与尚待检验的信号起源，提出良知长视界压缩猜想 EC，并给出人类／AI、因果可见性、比较系统发育和多智能体公地四组前瞻检验 E1–E4。生态互惠与动物亲社会证据同癌变、巢寄生、种内致死攻击和方法学反证并列。最终主张是构造性的：把依赖条件的损耗及时带回决策，在不可逆阈值前保留转向能力；对无回传者的关切则仍是公开承担的“生生”规范方向。
 
@@ -14,7 +14,7 @@
 
 本文从同一因果展开内部建模：神经系统、群体、训练机制及其评价不是站在自然之外的裁判，而是依赖自然与社会条件才能持续的过程。此立场遵循项目的[形式核](../../theories/becoming/KERNEL.md)、[规范地图](../../theories/becoming/CANONICAL-MAP.md)、[一页说明](../../theories/becoming/ONE-PAGE.md)与[方法](../../theories/becoming/chapters/08-METHOD.md)。它不给任何观察者全知地位，也不把“相互联系”当作所有生命已经受到照顾的证据。
 
-**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json)，文件 SHA-256 为 `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
+**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](companion/PROVENANCE.md)，文件 SHA-256 为 `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
 
 **【展示 / Demonstration】** 有两个不同证据层次。其一是 Lean 中有具体数值、可居住前提的形式见证，说明模型不是空前提下的真命题；其二是 §5 的生态学、动物行为和制度研究，说明机制在何种观察中有对应，也保留相反结果及替代解释。前者属于数学；后者属于 Stratum 2 的经验材料，不能因并列而获得数学必然性。
 
@@ -30,7 +30,7 @@
 
 这里“天道”是跨传统的解释性用语：指使活动得以延续、又使透支活动遭遇后果的条件关系，不是附加在自然之上的意志。“进化筛选”也有三种须分开的意思：后代数量的会计恒等式、给定策略轨道之间的存续比较、产生和传播新策略的演化过程。本包直接证明前两者；没有突变分布、遗传机制或混合群体复制子方程，因而不声称证明了第三者的一般收敛。
 
-[Paper 7](../evolutionary-blueprint-maya-liangzhi/README.md)区分王阳明“良知”的局部演化解释 H1、跨尺度结构共振解释 H2 与先验本然解释 H3，并讨论语言妄想 Maya。[Paper 8](../seeing-the-way-cross-species-conjecture/README.md)以 `SeeingTheWay` 研究观测字母表、跨物种收敛及认知边界。[Paper 9 / EA1](../affective-attractors-and-moral-alignment/README.md)研究情感吸引子；Paper 10 / EA2 的 `CognitiveAttractors` 研究认知吸引子、递归他心与马基雅维利边界，其本地整合状态记录在[工作板](../../_process/BECOMING-WORKBOARD.md)。本文不重述这些证明或认知分类，而补上演化动力学的条件性证明引擎：**长视界为什么能翻转选择，为什么又有两道不能靠等待越过的界限，以及内在制约如何提前实现可持续选择。** EC 细化 H1 的可检验机制；即使 EC 得到支持，也不能据此排除所有 H2 解释，更不能证明 H3。
+[Paper 7](../evolutionary-blueprint-maya-liangzhi/README.md)区分王阳明“良知”的局部演化解释 H1、跨尺度结构共振解释 H2 与先验本然解释 H3，并讨论语言妄想 Maya。[Paper 8](../seeing-the-way-cross-species-conjecture/README.md)以 `SeeingTheWay` 研究观测字母表、跨物种收敛及认知边界。[Paper 9](../affective-attractors-and-moral-alignment/README.md)研究情感吸引子；[Paper 10](../cognitive-attractors-and-theory-of-mind/README.md) 的 `CognitiveAttractors` 研究认知吸引子、递归他心与马基雅维利边界。本文不重述这些证明或认知分类，而补上演化动力学的条件性证明引擎：**长视界为什么能翻转选择，为什么又有两道不能靠等待越过的界限，以及内在制约如何提前实现可持续选择。** EC 细化 H1 的可检验机制；即使 EC 得到支持，也不能据此排除所有 H2 解释，更不能证明 H3。
 
 ## 2. 支柱一：视界门控的生态选择【证明 / Stratum 1】
 

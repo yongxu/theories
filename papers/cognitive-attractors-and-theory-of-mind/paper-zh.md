@@ -1,7 +1,7 @@
 # 认知与心理吸引子的动力学地图：知足与贪求棘轮、妒忌红皇后、递归心智理论与马基雅维利防火墙
 
 > **英文副标题**　*A Dynamical Map of Cognitive and Psychological Attractors: Sufficiency vs. Hedonic Ratchets, Envy and Red-Queen Positional Races, Recursive Theory of Mind, and the Machiavellian Firewall*  
-> **系列编号**　Paper 10（Row EA2，承接 Paper 9《情绪与行为吸引子的动力学地图》与全仓 3 Strata + 2 Firewalls 架构）  
+> **系列编号**　Paper 10（承接 Paper 9《情绪与行为吸引子的动力学地图》与全仓 3 Strata + 2 Firewalls 架构）  
 > **共同署名**　[COMMONS.md](../../COMMONS.md)  
 > **本地状态**　按规则 7，本文与配套实验仅存于本地 Mac。核验入口见 [README.md](README.md)。
 

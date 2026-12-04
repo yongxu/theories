@@ -1,8 +1,8 @@
-# Paper 11 — Evolution selecting the Way and evolved conscience (ES1)
+# Paper 13 — Evolution selecting the Way and evolved conscience
 
 > **Local-manuscript notice (AGENTS.md Rules 5 and 7):** This manuscript remains on Ren's local Mac. It has not been pushed, submitted, or sent out. No new license is granted here. Project authorship and the commons statement are centralized in [COMMONS.md](../../COMMONS.md).
 
-[paper-zh.md](paper-zh.md) is the Chinese interdisciplinary manuscript: horizon-gated ecological selection, two limits of blind selection, conscience compression, three modeled alienation channels, balanced literature, and prospective EC / E1–E4 tests. Row `ES1` records coordination on the durable [workboard](../../_process/BECOMING-WORKBOARD.md).
+[paper-zh.md](paper-zh.md) is the Chinese interdisciplinary manuscript: horizon-gated ecological selection, two limits of blind selection, conscience compression, three modeled alienation channels, balanced literature, and prospective EC / E1–E4 tests. Provenance and receipt details are recorded in [companion/PROVENANCE.md](companion/PROVENANCE.md).
 
 The ledger covers 36 public theorems. Core contributes 25 anchors plus three public orbit lemmas and six private helpers. All 34 authored Core theorems (28 public + 6 private) and both verified `SubstrateMorphism` structure-field projections (`comm`, `viable_iff`) have exactly `[]` axioms. E4.3, `substrate_universal_conscience_simulation`, proves orbit commutation and viability-kernel equivalence for a faithful step-and-viability simulation. Its map may be many-to-one. [Citation ledger](citations.json)
 
@@ -41,4 +41,4 @@ Pinned upstream receipt SHA-256:
 78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80
 ```
 
-The revised manuscript and prospective protocols are local to Row `ES1`.
+The provenance record is maintained in [companion/PROVENANCE.md](companion/PROVENANCE.md).

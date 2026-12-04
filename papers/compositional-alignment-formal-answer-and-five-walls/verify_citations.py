@@ -9,7 +9,6 @@ shifts with `[NOTICE]` while failing hard on missing/renamed declarations, degra
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -19,11 +18,17 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
+from papers.paperkit import receipts as paperkit_receipts  # noqa: E402
+
 PAPER_PATH = HERE / "paper15-compositional-alignment-formal-answer-and-five-walls.md"
 CITATIONS_PATH = HERE / "citations.json"
 
-EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
-FORBIDDEN_LEAN_TOKENS_RE = re.compile(r"\b(sorry|admit|axiom|unsafe|native_decide)\b")
+EXPECTED_TOOLCHAIN = paperkit_lean.EXPECTED_TOOLCHAIN
+FORBIDDEN_LEAN_TOKENS_RE = paperkit_lean.FORBIDDEN_TOKENS_RE
 
 
 def require(cond: bool, msg: object = "") -> None:
@@ -31,77 +36,16 @@ def require(cond: bool, msg: object = "") -> None:
         raise ValueError(str(msg) if msg else "Verification check failed")
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+sha256_file = paperkit_lean.sha256_file
 
 
 def strip_lean_comments_and_strings(text: str) -> str:
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_string = False
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-                continue
-            if ch == '"':
-                in_string = False
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out.append("  ")
-                i += 2
-                continue
-            if ch == "-" and nxt == "/":
-                block_depth -= 1
-                out.append("  ")
-                i += 2
-                continue
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if ch == "-" and nxt == "-":
-            while i < n and text[i] != "\n":
-                out.append(" ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            block_depth = 1
-            out.append("  ")
-            i += 2
-            continue
-        if ch == '"':
-            in_string = True
-            out.append(" ")
-            i += 1
-            continue
-        out.append(ch)
-        i += 1
-    return "".join(out)
+    return paperkit_lean.mask(text, mask_strings=True)
 
 
 def extract_receipt_decls(receipt: dict) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {}
-    mods = receipt.get("modules")
-    if isinstance(mods, list):
-        for mod in mods:
-            for k, v in mod.get("axiom_dependencies", {}).items():
-                out[k] = [str(x) for x in v]
-    elif isinstance(mods, dict):
-        for mod in mods.values():
-            for k, v in mod.get("authored_theorems", {}).items():
-                out[k] = [str(x) for x in v]
-            for k, v in mod.get("authored_defs", {}).items():
-                out[k] = [str(x) for x in v]
-    return out
+    raw_map = paperkit_receipts.extract_receipt_decls(receipt)
+    return {name: axs for name, (_kind, axs) in raw_map.items()}
 
 
 def verify(gate_mode: bool) -> dict[str, object]:

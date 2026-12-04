@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only, stdlib, -O-safe source/receipt citation gate for Paper 11.
+"""Read-only, stdlib, -O-safe source/receipt citation gate for Paper 13.
 
 No Lean execution and no writes. This checks a pinned previous Lean receipt, not
 current compiled proof terms or empirical truth. Header signatures exclude the
@@ -8,7 +8,6 @@ outer proof delimiter (:= or equation |), but include all nested let assignments
 from __future__ import annotations
 import argparse
 import ast
-import hashlib
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -18,6 +17,10 @@ from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way'
 RECEIPT_REL = LEAN_REL + '/evolutionary-way-verification.json'
 RECEIPT_SHA256 = '78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80'
@@ -58,102 +61,35 @@ EXPECTED_NAMES = {f'E{g}.{i}': name for g, group in enumerate(GROUP_NAMES, 1)
 EXPECTED_IDS = tuple(EXPECTED_NAMES)
 DYNAMICS_IDS = {'E1.7', 'E1.8', 'E1.9', 'E1.10', 'E2.5', 'E2.6', 'E4.4',
                 'E5.6', 'E5.7', 'E5.8', 'E6.4'}
-FORBIDDEN = re.compile(r'\b(sorry|admit|axiom|unsafe|native_decide)\b')
+FORBIDDEN = paperkit_lean.FORBIDDEN_TOKENS_RE
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
-        raise RuntimeError('PAPER11 VERIFICATION FAILURE: ' + message)
+        raise RuntimeError('PAPER13 VERIFICATION FAILURE: ' + message)
 
 
 def sha256_file(path: Path) -> str:
     require(path.is_file(), f'Missing file: {path}')
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return paperkit_lean.sha256_file(path)
 
 
 @lru_cache(maxsize=8)
 def strip_lean_comments(src: str, *, mask_strings: bool = True) -> str:
     """Nested comments and escaped strings; preserves every offset and newline."""
-    out = list(src)
-    i, depth, in_string = 0, 0, False
-    def blank(j: int) -> None:
-        if src[j] != '\n':
-            out[j] = ' '
-    while i < len(src):
-        pair = src[i:i + 2]
-        if depth:
-            if pair in ('/-', '-/'):
-                depth += 1 if pair == '/-' else -1
-                blank(i); blank(i + 1); i += 2
-            else:
-                blank(i); i += 1
-        elif in_string:
-            if mask_strings:
-                blank(i)
-            if src[i] == '\\' and i + 1 < len(src):
-                if mask_strings:
-                    blank(i + 1)
-                i += 2
-            else:
-                if src[i] == '"':
-                    in_string = False
-                i += 1
-        elif pair == '/-':
-            depth = 1
-            blank(i); blank(i + 1); i += 2
-        elif pair == '--':
-            while i < len(src) and src[i] != '\n':
-                blank(i); i += 1
-        elif src[i] == '"':
-            in_string = True
-            if mask_strings:
-                blank(i)
-            i += 1
-        else:
-            i += 1
-    require(depth == 0, 'Unclosed block comment')
-    require(not in_string, 'Unclosed string')
-    return ''.join(out)
+    return paperkit_lean.mask(src, mask_strings=mask_strings, strict=True, error_cls=RuntimeError)
 
 
 def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> str:
-    """Find proof delimiter at depth zero, retaining nested and chained lets.
-
-    This is a source citation scanner, not a general Lean parser. Exact pinned
-    whole-file hashes bind its accepted language to the two reviewed modules.
-    """
-    require(1 <= start_line_1based <= len(raw_src.splitlines()), 'Invalid header line')
-    offset = sum(len(x) for x in raw_src.splitlines(keepends=True)[:start_line_1based - 1])
-    scan = strip_lean_comments(raw_src)[offset:]
-    readable = strip_lean_comments(raw_src, mask_strings=False)[offset:]
-    require(re.match(r'(?:private\s+)?theorem\s+\w+', scan) is not None, 'Not a theorem header')
-    stack, pending_lets = [], 0
-    pairs = {')': '(', ']': '[', '}': '{', '⟩': '⟨'}
-    i = 0
-    while i < len(scan):
-        ch = scan[i]
-        if ch in '([{⟨':
-            stack.append(ch)
-        elif ch in ')]}⟩':
-            require(bool(stack) and stack.pop() == pairs[ch], 'Unbalanced header delimiter')
-        elif not stack:
-            if re.match(r'let\b', scan[i:]) and (i == 0 or not (scan[i-1].isalnum() or scan[i-1] == '_')):
-                pending_lets += 1
-                i += 3
-                continue
-            if scan.startswith(':=', i):
-                if pending_lets:
-                    pending_lets -= 1
-                    i += 2
-                    continue
-                return re.sub(r'\s+', ' ', readable[:i]).strip()
-            if ch == '|' and not scan[scan.rfind('\n', 0, i) + 1:i].strip():
-                require(pending_lets == 0, 'Unfinished let before equation proof')
-                return re.sub(r'\s+', ' ', readable[:i]).strip()
-            if i and ch == '\n' and re.match(r'\n(?:theorem|def|end|namespace)\b', scan[i:]):
-                break
-        i += 1
-    raise RuntimeError('Missing outer proof delimiter')
+    """Find proof delimiter at depth zero, retaining nested and chained lets."""
+    return paperkit_lean.header_signature(
+        raw_src,
+        start_line_1based,
+        allow_where=False,
+        allow_equation=True,
+        strict_delims=True,
+        error_cls=RuntimeError,
+    )
 
 
 def parse_paper_audit_table(text: str) -> dict:
@@ -890,8 +826,12 @@ def verify() -> dict:
     paper_text = PAPER_PATH.read_text()
     s0_prose_blocks, s0_visible = extract_visible_section_0(paper_text)
     receipt_pat = re.compile(
-        r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([^`\n]+)`'
+        r'\[既有机检收据\]\(companion/PROVENANCE\.md\)，文件 SHA-256 为 `([^`\n]+)`'
     )
+    prov_path = HERE / 'companion/PROVENANCE.md'
+    require(prov_path.is_file(), 'Missing companion/PROVENANCE.md')
+    prov_text = prov_path.read_text(encoding='utf-8')
+    require(RECEIPT_SHA256 in prov_text and Path(RECEIPT_REL).name in prov_text, 'Provenance receipt mismatch')
     s0_matches = [
         m.group(1)
         for prose_block, code_spans in s0_prose_blocks

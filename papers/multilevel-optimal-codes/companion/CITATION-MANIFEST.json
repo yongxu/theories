@@ -293,37 +293,37 @@
       "qualified_id": "Becoming.Kernel.Modal.ContextEq",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "def",
-      "line": 277
+      "line": 276
     },
     {
       "qualified_id": "Becoming.Kernel.Modal.Closed",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "def",
-      "line": 53
+      "line": 52
     },
     {
       "qualified_id": "Becoming.Kernel.Modal.ExactSummary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "def",
-      "line": 285
+      "line": 284
     },
     {
       "qualified_id": "Becoming.Kernel.Modal.ParamIndep",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "def",
-      "line": 336
+      "line": 335
     },
     {
       "qualified_id": "Becoming.Kernel.Modal.exactSummary_iff_fibers",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "theorem",
-      "line": 300
+      "line": 299
     },
     {
       "qualified_id": "Becoming.Kernel.Modal.widening_refines_separates",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "kind": "theorem",
-      "line": 160
+      "line": 159
     },
     {
       "qualified_id": "Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep",
@@ -335,13 +335,13 @@
       "qualified_id": "Becoming.ScaleIrreducibility.allWords",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
       "kind": "def",
-      "line": 617
+      "line": 523
     },
     {
       "qualified_id": "Becoming.ScaleIrreducibility.allWords_length",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
       "kind": "theorem",
-      "line": 630
+      "line": 536
     },
     {
       "qualified_id": "Becoming.SharedCodes.all_agree_rest",

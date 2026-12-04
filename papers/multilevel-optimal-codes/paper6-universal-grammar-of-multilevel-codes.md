@@ -75,7 +75,7 @@ $$\lambda^* := \frac{c_{\mathrm{sem}} - c_{\mathrm{surf}}}{d_{\mathrm{drift}} - 
 
 ## 6. Pre-Registered Empirical Suites: `MC3` (`5 / 9`) & `MC4` (`4 / 8`)
 
-> **Provenance Integrity Note (`MC3` Timezone Erratum):** Both [`FREEZE-SPEC.json`](../../experiments/multi-level-codes-lab/FREEZE-SPEC.json) (`ad27bf3517`, SHA-256 `53e20ff63adc08583d678c389a9a521e35bf71fc2f1d19add4c139c3176aeaaf`) and [`MC4-FREEZE-SPEC.json`](../../experiments/multi-level-codes-lab/MC4-FREEZE-SPEC.json) (`a8571acdde`, SHA-256 `7303b5c27bb5994722778013278f95724822a0bac87dfb1204da86cd3c49353e`) were committed prior to code execution. `FREEZE-SPEC.json`'s `created_utc` recorded local UTC+7 clock (`2026-12-03T02:11:00Z` = `19:11:00Z` UTC), strictly prior to freeze commit `ad27bf3517` (`19:15:13Z`) and results commit `86ea5e164d` (`19:16:56Z`). `MC4-FREEZE-SPEC.json` uses UTC directly (`2026-12-02T20:05:00Z`).
+> **Provenance Integrity Note (`MC3` Timezone Erratum):** Both [`FREEZE-SPEC.json`](../../experiments/multi-level-codes-lab/FREEZE-SPEC.json) and [`MC4-FREEZE-SPEC.json`](../../experiments/multi-level-codes-lab/MC4-FREEZE-SPEC.json) were committed strictly prior to simulation code execution; exact freeze commit hashes, UTC timestamps (including the `MC3` UTC+7 vs UTC clock note), and SHA-256 digests are recorded in [`companion/PROVENANCE.md`](companion/PROVENANCE.md).
 
 ### 6.1 `MC3` Diagnostic Baseline (`5 / 9 PASS`, `4 / 9 FAIL`)
 
@@ -101,7 +101,7 @@ $$\lambda^* := \frac{c_{\mathrm{sem}} - c_{\mathrm{surf}}}{d_{\mathrm{drift}} - 
 
 ### 6.3 `MC5` Failure-Wall Theorems & Pre-Registered Round-2 (`MC3-R2`: `7 / 8 PASS, 1 / 8 FAIL`)
 
-All three empirical failure walls diagnosed in `MC3` (`5/9`) were formalized in Lean 4 (`Row MC5`: `26` additional theorems) and tested via `experiments/multi-level-codes-lab/FREEZE-SPEC-R2.json` (`bc42e4b7d1`, SHA-256 `be3f99cfe1480120b2fcd1aefe0a5018130f2d9f1da95b1627e76e1dd84ef986`), leaving every Round-1 artifact untouched:
+All three empirical failure walls diagnosed in `MC3` (`5/9`) were formalized in Lean 4 (`26` additional theorems in `MultiLevelCodes`) and tested via [`experiments/multi-level-codes-lab/FREEZE-SPEC-R2.json`](../../experiments/multi-level-codes-lab/FREEZE-SPEC-R2.json) (freeze digest recorded in [`companion/PROVENANCE.md`](companion/PROVENANCE.md)), leaving every Round-1 artifact untouched:
 
 1. **Irreversible Atomic Homonym Ratchet & Shared-Nucleus Primer:** `MultiLevelCodes.Learning.atomic_homonym_ratchet` (`0` axioms) proves omitting two atoms `v₁ ≠ v₂` in generations `t₁, t₂ < T` locks `[fallback]` permanently even if primer sampling later resumes without external re-injection. `MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically` proves random survival drops below every `ε > 0`, while `MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer` proves shared primers need `m + 1` exemplars vs. `k * (m + 1)` (`3 < 9 < 27`, `MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2`). In `Exp B2` (`P-B2-1..3`, **3/3 PASS**), diagonal primers `(0,0,0), (1,1,1), (2,2,2)` lift noiseless gen-40 accuracy `0.1333 -> 1.0000`, and shared pooling at `noise = 0.05` sustains **`1.0000` (`unseen = 1.0000`)** vs. **`0.1241`** (position-specific primer) and **`0.0741`** (random).
 2. **Exact 3-Regime `ProbedCSPartition` Theorem (`κ = 2b - 1/2` and `2b`) & `MC3-R2` Escape:** `MultiLevelCodes.Dynamics.probed_cs_indifference_step` yields (i) `κ ≤ 2*b - 1/2` babbling collapse (`MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold`), (ii) `2*b - 1/2 < κ < 2*b` resolution ceiling `(2*b - κ)*N*(N - 1) < 1` (`MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two` proving `N ≤ 2` at `b = 0.35, κ = 0.25`, with exact 2-cell boundary `1/30` and MSE `271/3600 ≈ 0.075278` via `MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers`), and (iii) two-sided truthfulness iff `2*b ≤ κ` (`MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias`, `MultiLevelCodes.Dynamics.probed_global_truthful_iff`). `P-C2-1..3` (**PASS**) reproduce collapse (`1.00`, `0.083325`) and cap (`2.00`, `0.073725`, `0.044850`), while **`P-C2-4` FAILS verbatim** (`7.25` symbols / MSE `0.035180` at `κ = 0.70`; `7.60` / MSE `0.027509` at `κ = 0.90`): asymmetric kink slopes stall random-init best response above `0.005`.
@@ -124,7 +124,7 @@ All three empirical failure walls diagnosed in `MC3` (`5/9`) were formalized in 
 
 ## 8. Premise-to-Claim Audit Table (100% Coverage of All `140` Verified Theorems)
 
-All `140` theorems verified by `check_multi_level_codes.py -O` (`multi-level-codes-verification.json`, `200` total declarations including definitions/structures/inductives, `0` skipped, `0` warnings) appear below with substantive claims, exact `File:Line` locations, `Qualified ID`s, premises, exact axiom dependencies, and falsifiers.
+All `140` theorems verified by `check_multi_level_codes.py -O` (receipt in [`companion/PROVENANCE.md`](companion/PROVENANCE.md), `200` total declarations including definitions/structures/inductives, `0` skipped, `0` warnings) appear below with substantive claims, exact `File:Line` locations, `Qualified ID`s, premises, exact axiom dependencies, and falsifiers.
 
 | Substantive Claim | File:Line | Qualified ID | Key Premises, Axioms & Falsifier |
 |---|---|---|---|

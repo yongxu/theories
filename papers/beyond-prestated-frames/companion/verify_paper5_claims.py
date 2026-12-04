@@ -49,9 +49,14 @@ import sys
 
 sys.dont_write_bytecode = True
 
-FORBIDDEN_LEAN_TOKENS_RE = re.compile(
-    r"\b(sorry|admit|axiom|native_decide|unsafe)\b"
-)
+_REPO_ROOT_FOR_IMPORT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT_FOR_IMPORT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT_FOR_IMPORT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
+from papers.paperkit import markdown as paperkit_md  # noqa: E402
+
+FORBIDDEN_LEAN_TOKENS_RE = paperkit_lean.FORBIDDEN_TOKENS_RE
 
 UTC_STRICT_RE = re.compile(
     r"^(?:\d{8}T\d{6}(?:\.\d+)?Z|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00))$"
@@ -603,56 +608,7 @@ def resolve_worktree_or_main(
 
 def strip_lean_comments_and_strings(text: str) -> str:
     """Remove `--` comments, nested `/- ... -/` block comments, and string literals."""
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_string = False
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-                continue
-            if ch == '"':
-                in_string = False
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out.append("  ")
-                i += 2
-                continue
-            if ch == "-" and nxt == "/":
-                block_depth -= 1
-                out.append("  ")
-                i += 2
-                continue
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if ch == "-" and nxt == "-":
-            while i < n and text[i] != "\n":
-                out.append(" ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            block_depth = 1
-            out.append("  ")
-            i += 2
-            continue
-        if ch == '"':
-            in_string = True
-            out.append(" ")
-            i += 1
-            continue
-        out.append(ch)
-        i += 1
-    return "".join(out)
+    return paperkit_lean.mask(text, mask_strings=True)
 
 
 def _extract_receipt_decl_map(
@@ -1378,45 +1334,8 @@ def expand_brace_token(tok: str) -> list[str]:
     return [f"{prefix}.{part.strip()}" for part in inner.split(",") if part.strip()]
 
 
-def strip_markdown_emphasis(text: str) -> str:
-    return text.replace("**", "").replace("__", "").replace("*", "")
-
-
-def count_valid_four_col_audit_rows(text: str) -> int:
-    """Return number of valid non-empty data rows in a 4-column Premise-to-Claim Audit Table."""
-    lines = text.splitlines()
-    best_rows = 0
-    i = 0
-    while i + 1 < len(lines):
-        hdr = lines[i].strip()
-        sep = lines[i + 1].strip()
-        if hdr.startswith("|") and hdr.endswith("|") and sep.startswith("|") and sep.endswith("|"):
-            hdr_cols = [c.strip() for c in hdr.strip("|").split("|")]
-            sep_cols = [c.strip() for c in sep.strip("|").split("|")]
-            if (
-                len(hdr_cols) == 4
-                and len(sep_cols) == 4
-                and all(re.fullmatch(r":?-{2,}:?", c) for c in sep_cols)
-            ):
-                joined = " ".join(hdr_cols).lower()
-                if any(k in joined for k in ("claim", "thesis", "premise", "anchor", "standing", "defeater")):
-                    rows = 0
-                    j = i + 2
-                    while j < len(lines):
-                        rline = lines[j].strip()
-                        if not (rline.startswith("|") and rline.endswith("|")):
-                            break
-                        rcols = [c.strip() for c in rline.strip("|").split("|")]
-                        if len(rcols) == 4:
-                            non_empty = sum(1 for c in rcols if re.search(r"[A-Za-z0-9]", c))
-                            if non_empty >= 3 and re.search(r"[A-Za-z0-9]", rcols[0]) and re.search(r"[A-Za-z0-9]", rcols[1]):
-                                rows += 1
-                        j += 1
-                    best_rows = max(best_rows, rows)
-                    i = j
-                    continue
-        i += 1
-    return best_rows
+strip_markdown_emphasis = paperkit_md.strip_markdown_emphasis
+count_valid_four_col_audit_rows = paperkit_md.count_four_col_audit_rows
 
 
 def validate_audit_table_rows(

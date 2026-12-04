@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "paper": 11,
+  "paper": 13,
   "row": "ES1",
   "path_base": "repository root",
   "header_convention": "Whitespace-normalized complete declaration before the outer proof delimiter; nested let assignments retained.",
