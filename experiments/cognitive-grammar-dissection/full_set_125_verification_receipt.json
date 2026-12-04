@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PASS",
+  "theorems_verified": "125/125",
+  "distinct_files_sampled": 41,
+  "absorption_status_counts": {
+    "ABSORBED_BY_CGG_V3_CORE": 39,
+    "ABSORBED_WITH_U1_U8_EXT": 31,
+    "UNCAPTURED_WALL": 29,
+    "REQUIRES_MATHLIB_HOST_BRIDGE": 26
+  },
+  "ring_breakdown": {
+    "Ring1": {
+      "ABSORBED_BY_CGG_V3_CORE": 16,
+      "ABSORBED_WITH_U1_U8_EXT": 7,
+      "UNCAPTURED_WALL": 12
+    },
+    "Ring2": {
+      "ABSORBED_BY_CGG_V3_CORE": 11,
+      "REQUIRES_MATHLIB_HOST_BRIDGE": 26,
+      "UNCAPTURED_WALL": 13,
+      "ABSORBED_WITH_U1_U8_EXT": 15
+    },
+    "Ring3": {
+      "ABSORBED_WITH_U1_U8_EXT": 9,
+      "ABSORBED_BY_CGG_V3_CORE": 12,
+      "UNCAPTURED_WALL": 4
+    }
+  },
+  "fiber_counts": {
+    "boolAndBase": 45,
+    "Pure_Type_Witness": 12,
+    "natEqBase": 4,
+    "natAddBase": 36,
+    "prodBase": 6,
+    "Continuum_Real_Measure": 5,
+    "mat2Base": 14,
+    "Quantum_Operator": 2,
+    "natMaxBase": 1
+  },
+  "cgg_v3_module_counts": {
+    "ValueBase": 122,
+    "UniversalCombinators": 44,
+    "SpecV1_1_U1_U8": 70,
+    "LiveCognition": 16,
+    "Pragmatics": 19,
+    "PhaseSplits": 47
+  },
+  "walls_frequency": {
+    "W7_WITNESS_CONSTRUCTION": 22,
+    "W1_DEPENDENT_TELESCOPE": 18,
+    "W8_META_CONJUNCTION_OR_BRIDGE": 9,
+    "W_OTHER": 8,
+    "W6_MULTISTEP_CATALYTIC": 2,
+    "W2_ANALYTIC_CONTINUUM": 29,
+    "W3_OPERATOR_NONCOMMUTATIVE": 21,
+    "W5_STOCHASTIC_MEASURE": 1
+  },
+  "sha256_dissection": "89345420dd50736245a9a980ee90448e423725c366479b19849ddf7ceb42dd2a",
+  "errors": []
+}

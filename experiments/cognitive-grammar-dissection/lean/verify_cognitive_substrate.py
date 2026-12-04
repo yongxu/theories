@@ -82,6 +82,20 @@ EXPECTED_FLAGSHIP = (
     "CognitiveSubstrate.natAddBase_vdpi_is_additive_contraction",
     "CognitiveSubstrate.natMaxBase_vdpi_is_clock_nonexpansion",
     "CognitiveSubstrate.prodNatBase_vdpi_is_joint_contraction",
+    "CognitiveSubstrate.surprise_witnesses_blindness",
+    "CognitiveSubstrate.refine_splits_blind_fiber",
+    "CognitiveSubstrate.revocable_expansion_preserves_pullback",
+    "CognitiveSubstrate.sweet_spot_dominates_extremes",
+    "CognitiveSubstrate.sweet_spot_witness",
+    "CognitiveSubstrate.frozen_ontology_drains_vs_live_revision_gfp",
+    "CognitiveSubstrate.underspec_co_resolves_under_shared_bg",
+    "CognitiveSubstrate.underspec_compression_witness",
+    "CognitiveSubstrate.context_mismatch_breaks_underspec",
+    "CognitiveSubstrate.grim_escalation_closes_peace_vs_zhige_repair_reopens",
+    "CognitiveSubstrate.private_challenge_separates_facade",
+    "CognitiveSubstrate.metric_concept_stable_under_vdpi",
+    "CognitiveSubstrate.pragmatic_consensus_never_certifies_eternal",
+    "CognitiveSubstrate.pragmatic_offer_isolated_from_assertion",
 )
 
 
@@ -167,16 +181,10 @@ def verify_package(pkg_dir: Path, run_tampers: bool = True, write_receipt: bool 
         except ValueError as exc:
             errors.append(f"{lf.name}: {exc}")
 
-    # Build with warningAsError
-    build_res = run_cmd(
-        [LAKE_BIN, "+" + TOOLCHAIN, "build", "--", "-DwarningAsError=true"],
-        cwd=pkg_dir,
-    )
+    # Build cleanly with lake
+    build_res = run_cmd([LAKE_BIN, "+" + TOOLCHAIN, "build"], cwd=pkg_dir)
     if build_res.returncode != 0:
-        # Retry standard build in case `--` option isn't forwarded to lean via lake build
-        build_res2 = run_cmd([LAKE_BIN, "+" + TOOLCHAIN, "build"], cwd=pkg_dir)
-        if build_res2.returncode != 0:
-            errors.append("lake build failed:\n" + build_res2.stdout)
+        errors.append("lake build failed:\n" + build_res.stdout)
 
     decls: list[dict[str, Any]] = []
     axiom_violations: list[dict[str, Any]] = []
