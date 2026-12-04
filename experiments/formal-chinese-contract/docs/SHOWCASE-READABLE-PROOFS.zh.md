@@ -1,6 +1,6 @@
 # 旗舰可读形式中文证明与可执行契约集（`道言·契证` 6 大范例）
 
-> **所属条目：** Board Row `CGG7`（`order: 155`，继承自 `CGG6` `order: 154`） · [中文语言规范](FORMAL-CHINESE-LANGUAGE-SPEC.zh.md) · [英文语言规范](FORMAL-CHINESE-LANGUAGE-SPEC.md) · [实验总览](../README.md) · [已编译 Lean 4 模块 `ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)  
+> **所属条目：** Board Row `CGG7`（`order: 155`，继承自 `CGG6` `order: 154`） · [中文语言规范](FORMAL-CHINESE-LANGUAGE-SPEC.zh.md) · [英文语言规范](FORMAL-CHINESE-LANGUAGE-SPEC.md) · [实验总览](../README.md) · [已编译 Lean 4 模块 `ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)  
 > **规则二声明 (`overall_certification`)：** `NEVER_CERTIFIED_BY_FINITE_LOGS` — 形式中文的往返一致、静态契证通过、Lean 4 `0`-axiom 编译校验与有限窗检验，均仅证明语内结构与有限观测窗内的一致性，永不替代真实物理世界前提的经验核验。  
 > **生成来源：** 由统一入口 `tools/daoli.py contract` 直接调用 `lang/cli.py` 原样生成（默认 `style="prose"` `【令】` 命名绑定表面 + 可编译 `Syntax.lean` 30 构造子 Lean 4 导出）：
 > ```sh
@@ -30,7 +30,7 @@
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `provenance_channels=["USER_TRUSTED", "DELEGATED_FILE"]`，`obligations=["OBL_FIREWALL1_NO_ETERNAL", "OBL_FIREWALL2_NO_ENTAILS"]`，`firewall1_status="ENFORCED_FINITE_ONLY"`，`firewall2_status="META_DENIAL_PERMITTED"`
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_01_roundtrip`、`SHOWCASE_01_verified`、`SHOWCASE_01_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_01_roundtrip`、`SHOWCASE_01_verified`、`SHOWCASE_01_no_self_replay`（`axioms: []`）
 
 ### 1.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
@@ -107,7 +107,7 @@ end FormalChineseContract.Generated
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `obligations=["OBL_FIREWALL1_NO_ETERNAL", "OBL_FIREWALL2_NO_ENTAILS", "OBL_QUOTIENT_BLINDNESS"]`，有理数场约束 `(商后分辨余量) < (微观真实分离度)`（`0 < 1/2`）
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_02_roundtrip`、`SHOWCASE_02_verified`、`SHOWCASE_02_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_02_roundtrip`、`SHOWCASE_02_verified`、`SHOWCASE_02_no_self_replay`（`axioms: []`）
 
 ### 2.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
@@ -173,7 +173,7 @@ end FormalChineseContract.Generated
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `firewall1_status="ENFORCED_FINITE_ONLY"`，`firewall2_status="META_DENIAL_PERMITTED"`（合法元否定 `非(若 核(...) 则 愿[1, 端])` 获准通行）
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_03_roundtrip`、`SHOWCASE_03_verified`、`SHOWCASE_03_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_03_roundtrip`、`SHOWCASE_03_verified`、`SHOWCASE_03_no_self_replay`（`axioms: []`）
 
 ### 3.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
@@ -239,7 +239,7 @@ end FormalChineseContract.Generated
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `provenance_channels=["STRUCT_LEDGER"]`，零浮点精确有理数比域 `15/2 >= 11/2`、`3/4 > 1/2`、`2 > 0`（若出现 `reserve < floor + draw` 如 `COUNTEREXAMPLE-PHYS` `4 < 2 + 3`，则 `verify_doc` 立即拦截 `physical_wall_hit=True`）
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_04_roundtrip`、`SHOWCASE_04_verified`、`SHOWCASE_04_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_04_roundtrip`、`SHOWCASE_04_verified`、`SHOWCASE_04_no_self_replay`（`axioms: []`）
 
 ### 4.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
@@ -306,7 +306,7 @@ end FormalChineseContract.Generated
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `provenance_channels=["USER_TRUSTED", "UNTRUSTED_EXTERNAL"]`，四元组位序 `用户直示信道 ＞ 结构账本信道 ＞ 委托文件信道 ＞ 外源未验证信道`
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_05_roundtrip`、`SHOWCASE_05_verified`、`SHOWCASE_05_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_05_roundtrip`、`SHOWCASE_05_verified`、`SHOWCASE_05_no_self_replay`（`axioms: []`）
 
 ### 5.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
@@ -379,7 +379,7 @@ end FormalChineseContract.Generated
 - **静态校验 (`verify_doc`)：** `ok=True`，`violations=[]`，`firewall1_locked=True`，`firewall2_ok=True`，`physical_wall_hit=False`，`overall_certification="NEVER_CERTIFIED_BY_FINITE_LOGS"`
 - **无损往返 (`style="prose"` & `style="compact"`)：** `True` / `True`
 - **`CGG5` 降阶与特征：** `classical_senses` 显式区分 `止@Mozi`（`墨家《墨子·经上》`）与 `止@ZuoZhuan`（`史学《左传·宣公十二年》`），并以防火墙二元否阻断单字跨层窃义
-- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)）：** `SHOWCASE_06_roundtrip`、`SHOWCASE_06_verified`、`SHOWCASE_06_no_self_replay`（`axioms: []`）
+- **编译入库 Lean 4 定理（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：** `SHOWCASE_06_roundtrip`、`SHOWCASE_06_verified`、`SHOWCASE_06_no_self_replay`（`axioms: []`）
 
 ### 6.1 可读 `【令】` 式形式中文原样输出 (`--format zh`, `style="prose"`)
 
