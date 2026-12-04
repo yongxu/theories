@@ -10,7 +10,7 @@
 
 为什么“局域因果传递 + 信息丢失（DPI）”本身推不出 `P ≠ NP`？而真正能穿透 `NOT` 门抵消与 Razborov–Rudich 自然证明壁垒的纯数学组合障碍，究竟长什么样、证到了哪一步、又精确卡在什么边界上？
 
-本工作（`CB4`）与三个完全无重叠的姊妹复杂度任务并肩，补齐整个四象限复杂度架构，并严格向下建立在 [`Becoming.Kernel.*`](../KERNEL.zh.md)、[`Becoming.DescriptionComplexity`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean)、[`OperationalSpace.{Base,DonskerVaradhan}`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) 与 [`ProjectionAudit.Core`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) 之上：
+本工作（`CB4`）与三个完全无重叠的姊妹复杂度任务并肩，补齐整个四象限复杂度架构，并严格向下建立在 [`Becoming.Kernel.*`](../KERNEL.zh.md)、[`Becoming.DescriptionComplexity`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean)、[`OperationalSpace.Base`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean)、[`ProbabilityCore.DonskerVaradhan`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean) 与 [`ProjectionAudit.Core`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean) 之上：
 
 | 象限 | 任务行 | Lean 4 包 | 核心数学角色 |
 |---|---|---|---|
@@ -60,7 +60,7 @@ python3 -B -O experiments/compositional-depth-lab/test_compositional_depth_lab.p
 
 ### 3.2 路径 1B —— $\theta$-倾斜 `DonskerVaradhan` 组合矩形引擎与 KRW 开放墙（`KRWPotentialAndTilting.lean`，`25` 条定理）
 
-直接构建于 [`OperationalSpace.DonskerVaradhan`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean) 之上：
+直接构建于 [`ProbabilityCore.DonskerVaradhan`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean) 之上：
 
 - **配分函数精确守恒与单侧 1 比特漂移界（`partitionFn_split_conservation`、`dv_conditional_drift_bound`、`dv_one_bit_branch_drift`）：** 每次无交分裂 $S = T_0 \sqcup T_1$ 精确守恒指数配分和 $Z_S(\theta) = Z_{T_0}(\theta) + Z_{T_1}(\theta)$。在满支承先验 `IsFullSupportPrior S π` 与 $\theta > 0$ 下，任意非空子集 $T \subseteq S$ 满足单侧漂移不等式
   $$\Lambda_\theta(T, \pi_T, \ell) \le \Lambda_\theta(S, \pi, \ell) + \frac{1}{\theta}\log\frac{1}{P_\pi(T)},$$

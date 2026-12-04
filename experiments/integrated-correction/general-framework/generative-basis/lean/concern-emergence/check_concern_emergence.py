@@ -27,17 +27,31 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "OpenConcern.CoreTheory",
+    "OpenConcern.CoreWitnesses",
     "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensationTheory",
+    "OpenConcern.HarmAwareCondensationW3",
+    "OpenConcern.HarmAwareCondensationWitnesses",
     "OpenConcern.HarmAwareCondensation",
+    "OpenConcern.ReplicatorThresholdsTheory",
+    "OpenConcern.ReplicatorThresholdsWitnesses",
     "OpenConcern.ReplicatorThresholds",
     "OpenConcern.MeasuredHandoffs",
     "OpenConcern.NetworkHandoffs",
+    "OpenConcern.OperatorConcernTheory",
+    "OpenConcern.OperatorConcernWitnesses",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "OpenConcern.CoreTheory",
+    "OpenConcern.CoreWitnesses",
     "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensationTheory",
+    "OpenConcern.HarmAwareCondensationW3",
+    "OpenConcern.HarmAwareCondensationWitnesses",
     "OpenConcern.HarmAwareCondensation",
 })
 
@@ -57,6 +71,7 @@ ISOLATION_RULES = {
         "OpenConcern.CrossLayerCondensation",
     ),
     "per_module_forbidden_prefixes": {
+        "OpenConcern.ReplicatorThresholdsTheory": _PROJECT_L3_PREFIXES,
         "OpenConcern.ReplicatorThresholds": _PROJECT_L3_PREFIXES,
         "OpenConcern.MeasuredHandoffs": _PROJECT_L3_PREFIXES,
         "OpenConcern.NetworkHandoffs": _PROJECT_L3_PREFIXES,

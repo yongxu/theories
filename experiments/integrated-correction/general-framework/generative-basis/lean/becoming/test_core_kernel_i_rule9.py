@@ -265,7 +265,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
                 "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
             ),
             (
-                "Becoming.ScaleIrreducibility.exactSummary_iff_fibers",
+                "ScaleIrreducibility.exactSummary_iff_fibers",
                 "Becoming.Kernel.Modal.exactSummary_iff_fibers",
             ),
         ]

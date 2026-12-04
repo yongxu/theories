@@ -26,15 +26,31 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.ScaleCondensationTheory",
+    "OpenOntology.ScaleCondensationWitnesses",
+    "OpenOntology.ScaleCondensationWalls",
     "OpenOntology.ScaleCondensation",
+    "OpenOntology.ContinuousCondensationTheory",
+    "OpenOntology.ContinuousCondensationWitnesses",
     "OpenOntology.ContinuousCondensation",
+    "OpenOntology.OperatorTowerTheory",
+    "OpenOntology.OperatorTowerWitnesses",
     "OpenOntology.OperatorTower",
     "OpenOntology.CrossLayerCondensation",
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.ScaleCondensationTheory",
+    "OpenOntology.ScaleCondensationWitnesses",
+    "OpenOntology.ScaleCondensationWalls",
     "OpenOntology.ScaleCondensation",
 })
 

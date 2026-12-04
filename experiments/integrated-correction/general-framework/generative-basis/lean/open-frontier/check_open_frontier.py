@@ -29,9 +29,15 @@ SCOPE = (
 
 SUBMODULES = [
     "OpenFrontier.ConcernMorphogenesis",
+    "OpenFrontier.EvolvingCertificatesCoreTheory",
+    "OpenFrontier.EvolvingCertificatesCoreWitnesses",
     "OpenFrontier.EvolvingCertificatesCore",
     "OpenFrontier.EvolvingCertificates",
+    "OpenFrontier.NonMarkovRobustnessTheory",
+    "OpenFrontier.NonMarkovRobustnessWitnesses",
     "OpenFrontier.NonMarkovRobustness",
+    "OpenFrontier.BasinSelectionFirewallTheory",
+    "OpenFrontier.BasinSelectionFirewallWitnesses",
     "OpenFrontier.BasinSelectionFirewall",
     "OpenFrontier.InfiniteDimAndRecovery",
     "OpenFrontier.AsymmetricZhige",
@@ -40,6 +46,8 @@ SUBMODULES = [
 
 ZERO_AXIOM_MODULES = frozenset({
     "OpenFrontier.ConcernMorphogenesis",
+    "OpenFrontier.EvolvingCertificatesCoreTheory",
+    "OpenFrontier.EvolvingCertificatesCoreWitnesses",
     "OpenFrontier.EvolvingCertificatesCore",
 })
 

@@ -521,6 +521,34 @@ def mathlib_path(
             if (p / ".lake/build/lib/lean").is_dir()]
 
 
+def _rel_source_path(path: Path) -> str:
+    return str(path.relative_to(LEAN_ROOT)) if LEAN_ROOT in path.parents else os.path.relpath(path, LEAN_ROOT)
+
+
+def _clean_module_index() -> dict[str, list[Path]]:
+    index = core.module_index()
+    cleaned: dict[str, list[Path]] = {}
+    for name, paths in index.items():
+        if len(paths) > 1:
+            filtered: list[Path] = []
+            for path in paths:
+                if LEAN_ROOT not in path.parents:
+                    filtered.append(path)
+                    continue
+                pkg_dotted = None
+                for package in reversed(path.relative_to(LEAN_ROOT).parents):
+                    folder = LEAN_ROOT / package
+                    if package.name and folder.with_suffix(".lean").is_file():
+                        pkg_dotted = ".".join(path.relative_to(folder.parent).with_suffix("").parts)
+                        break
+                if pkg_dotted is None or pkg_dotted == name:
+                    filtered.append(path)
+            cleaned[name] = filtered if filtered else paths
+        else:
+            cleaned[name] = paths
+    return cleaned
+
+
 def run_module_check(
     *,
     target: str,
@@ -551,7 +579,7 @@ def run_module_check(
             return str(p.relative_to(here))
         return core.shown(p)
 
-    index = core.module_index()
+    index = _clean_module_index()
     order = closure(index, target)
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
@@ -587,7 +615,7 @@ def run_module_check(
         "retained_run": shown(retained),
         "bridge_module": target,
         "compile_order": order,
-        "source_paths": {name: str(paths[name].relative_to(LEAN_ROOT)) for name in order},
+        "source_paths": {name: _rel_source_path(paths[name]) for name in order},
         "source_sha256": {name: digest(data) for name, data in sources.items()},
         "checker_sha256": {name: digest(data) for name, data in helpers.items()},
         "runner_sha256": runner_id,
@@ -608,7 +636,11 @@ def run_module_check(
         matches = {}
         unreceipted = []
         for name in order[:-1]:
-            found = core.receipts_for(name, paths[name], receipt["source_sha256"][name], receipts)
+            found = (
+                core.receipts_for(name, paths[name], receipt["source_sha256"][name], receipts)
+                if LEAN_ROOT in paths[name].parents
+                else []
+            )
             if found:
                 matches[name] = found
             elif allow_unreceipted_deps:
@@ -1672,7 +1704,7 @@ def run_package_check(
     allow_unscoped = bool(rules.get("allow_unscoped_notation", True))
     allow_priv = bool(rules.get("allow_private", False))
 
-    index = core.module_index()
+    index = _clean_module_index()
     for extra_root in extra_roots:
         resolved_extra = extra_root.resolve()
         if resolved_extra.is_dir():
@@ -1770,7 +1802,11 @@ def run_package_check(
         matches = {}
         unreceipted = []
         for name in inherited:
-            found = core.receipts_for(name, paths[name], digest(sources[name]), receipts)
+            found = (
+                core.receipts_for(name, paths[name], digest(sources[name]), receipts)
+                if LEAN_ROOT in paths[name].parents
+                else []
+            )
             if found:
                 matches[name] = found
             elif allow_unreceipted_deps:

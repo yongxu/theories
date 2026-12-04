@@ -53,6 +53,7 @@
       "name": "drop_hStrict_from_strict_comparison_integer_multiple",
       "kind": "lean_negative",
       "mode": "mutate_file",
+      "allow_unknown_ident": true,
       "source_rel": "ResourceSpectrum/AsymptoticSpectrum.lean",
       "mutation": {
         "op": "replace",

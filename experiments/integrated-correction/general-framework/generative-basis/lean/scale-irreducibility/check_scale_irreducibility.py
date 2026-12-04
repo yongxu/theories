@@ -26,6 +26,9 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
@@ -33,6 +36,9 @@ SUBMODULES = [
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.LearnedInterface",
 })

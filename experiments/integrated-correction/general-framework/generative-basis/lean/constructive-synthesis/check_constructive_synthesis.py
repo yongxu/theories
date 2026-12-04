@@ -26,12 +26,25 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "ConstructiveSynthesis.PartialObsSynthesisTheory",
+    "ConstructiveSynthesis.PartialObsSynthesisCoupling",
+    "ConstructiveSynthesis.PartialObsSynthesisWitnesses",
     "ConstructiveSynthesis.PartialObsSynthesis",
+    "ConstructiveSynthesis.APSSelfGenerationTheory",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses",
     "ConstructiveSynthesis.APSSelfGeneration",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
     "ConstructiveSynthesis.VilleSupermartingale",
     "ConstructiveSynthesis.ExponentialBarrierCrossing",
+    "ConstructiveSynthesis.WaldChernoffDetectionTheory",
+    "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
     "ConstructiveSynthesis.WaldChernoffDetection",
+    "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+    "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses",
     "ConstructiveSynthesis.NonStationarySGDTracking",
     "ConstructiveSynthesis.StochasticDissipativity",
     "ConstructiveSynthesis.ControlBridge",
@@ -40,7 +53,13 @@ SUBMODULES = [
     "ConstructiveSynthesis.PassThroughWaldBridge",
 ]
 
-ZERO_AXIOM_MODULES = frozenset({"ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"})
+ZERO_AXIOM_MODULES = frozenset({
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+})
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (

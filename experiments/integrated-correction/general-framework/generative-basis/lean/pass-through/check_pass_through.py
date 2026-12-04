@@ -15,7 +15,8 @@ import module_checker as mc  # noqa: E402
 SCOPE = (
     "Acyclic L1-L3-constructive compatibility shell forwarding PassThrough.{OperationalDichotomy, "
     "WaldChernoffBridge, ContinualWeightFlow} to RealDynamics.OperationalDichotomy, "
-    "ConstructiveSynthesis.PassThroughWaldBridge, and ConstructiveSynthesis.ContinualWeightFlowBridge."
+    "ConstructiveSynthesis.PassThroughWaldBridge, and ConstructiveSynthesis.ContinualWeightFlowBridge. "
+    "What is not proved here (Rule 2): empirical correspondence or non-convex dynamics outside those forwarded modules."
 )
 
 

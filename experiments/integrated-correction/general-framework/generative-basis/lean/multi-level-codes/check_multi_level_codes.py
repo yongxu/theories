@@ -27,12 +27,21 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
     "MultiLevelCodes.Core",
     "MultiLevelCodes.Learning",
+    "MultiLevelCodes.DynamicsTheory",
+    "MultiLevelCodes.DynamicsWitnesses",
     "MultiLevelCodes.Dynamics",
 ]
 
-ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
+ZERO_AXIOM_MODULES = frozenset({
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.Learning",
+})
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (

@@ -5,8 +5,8 @@
     "propext"
   ],
   "checker_files": {
-    "HeadlineContracts.lean": "4fc20062ebc853507fb0474c098ccc8036f598c501a1d8cef64a706bbd38fba7",
-    "check_inevitable_laws.py": "1dbd70004539a52dc2bd4ee5cbec052572e5d62f336aa20320f9a6ef34f50f17",
+    "HeadlineContracts.lean": "4b46c38c919c5e043dbb8941fc1354f82d74afde724ed769420979bcc3fa95fd",
+    "check_inevitable_laws.py": "3bcd93b83ac1a90f4b34f8e0d139df837bf16a490c021084e9cc65df703e2e07",
     "test_inevitable_laws_tampers.py": "9311f43e508bbff31f905fe1f4a3b8ac184c371b3be60613b25b3f8dd8b706e7"
   },
   "counts": {
@@ -14,31 +14,8 @@
     "theorem": 136,
     "type": 6
   },
-  "frozen": {
-    "diff_main_tip": [],
-    "diff_merge_base": [],
-    "frozen_lean_paths": [
-      "becoming/Becoming/Kernel",
-      "operational-space/OperationalSpace",
-      "umegaki-dpi",
-      "quantum-operator-layer",
-      "quantum-multi-body",
-      "layer-joins",
-      "causal-flow-physics",
-      "projection-audit",
-      "lakefile.toml",
-      "periphery-manifest.json"
-    ],
-    "frozen_repo_paths": [
-      "papers/CATALOG.json",
-      "papers/README.md"
-    ],
-    "head": "55e8565427283600393ecde0ed012017f9a04f6c",
-    "main": "55e8565427283600393ecde0ed012017f9a04f6c",
-    "repo_root": "/Users/ren/theories/.claude/worktrees/tw-m2-r4",
-    "status": []
-  },
-  "frozen_paths_checked_untouched": true,
+  "error": "failed tamper controls: {'frozen_paper_catalog_guard': \"branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']\", 'positive_control': \"branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']\"}",
+  "frozen_paths_checked_untouched": false,
   "headline_contract_count": 73,
   "headline_contracts_verified": true,
   "modules": {
@@ -708,7 +685,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "1b7f0de5b1273373c43e8fd8f1c491b9e00ab7af793e6f204567dd5b4c86f581",
+      "sha256": "4bd97cf24c64ed9a8dc465391b30706d5d10a089445c34029090273d670ffdd5",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1614,7 +1591,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 56
+          "line": 57
         },
         "InevitableLaws.boseEinsteinOcc_eq": {
           "axioms": [
@@ -1623,7 +1600,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 67
+          "line": 68
         },
         "InevitableLaws.dimensionlessPlanckLaws": {
           "axioms": [
@@ -1632,7 +1609,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 285
+          "line": 284
         },
         "InevitableLaws.dimensionlessPlanckLaws_hold": {
           "axioms": [
@@ -1641,7 +1618,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 292
+          "line": 291
         },
         "InevitableLaws.energy_proportional_to_frequency": {
           "axioms": [
@@ -1650,7 +1627,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 44
+          "line": 45
         },
         "InevitableLaws.oscillatorObjective": {
           "axioms": [
@@ -1659,7 +1636,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 87
+          "line": 88
         },
         "InevitableLaws.phaseFlow": {
           "axioms": [
@@ -1668,7 +1645,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 19
+          "line": 20
         },
         "InevitableLaws.phaseFlow_add": {
           "axioms": [
@@ -1677,7 +1654,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 30
+          "line": 31
         },
         "InevitableLaws.phaseFlow_hasDerivAt_zero": {
           "axioms": [
@@ -1686,7 +1663,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 37
+          "line": 38
         },
         "InevitableLaws.phaseFlow_isUnitary": {
           "axioms": [
@@ -1695,7 +1672,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 22
+          "line": 23
         },
         "InevitableLaws.planckMeanEnergy": {
           "axioms": [
@@ -1704,7 +1681,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 59
+          "line": 60
         },
         "InevitableLaws.planckMeanEnergy_eq": {
           "axioms": [
@@ -1713,7 +1690,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 78
+          "line": 79
         },
         "InevitableLaws.planckPartition": {
           "axioms": [
@@ -1722,7 +1699,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 53
+          "line": 54
         },
         "InevitableLaws.planckPartition_eq": {
           "axioms": [
@@ -1731,7 +1708,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 61
+          "line": 62
         },
         "InevitableLaws.planckSpectralDensity": {
           "axioms": [
@@ -1740,7 +1717,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 209
+          "line": 208
         },
         "InevitableLaws.planck_classical_equipartition_limit": {
           "axioms": [
@@ -1749,7 +1726,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 158
+          "line": 157
         },
         "InevitableLaws.planck_cubic_exponential_envelope": {
           "axioms": [
@@ -1758,7 +1735,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 228
+          "line": 227
         },
         "InevitableLaws.planck_exp_half_bound": {
           "axioms": [
@@ -1767,7 +1744,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 185
+          "line": 184
         },
         "InevitableLaws.planck_hbar_firewall": {
           "axioms": [
@@ -1776,7 +1753,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 299
+          "line": 298
         },
         "InevitableLaws.planck_high_freq_exponential_suppression": {
           "axioms": [
@@ -1785,7 +1762,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 193
+          "line": 192
         },
         "InevitableLaws.planck_strictly_below_equipartition": {
           "axioms": [
@@ -1794,7 +1771,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 175
+          "line": 174
         },
         "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling": {
           "axioms": [
@@ -1803,7 +1780,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 240
+          "line": 239
         },
         "InevitableLaws.rayleighJeansDensity": {
           "axioms": [
@@ -1812,7 +1789,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 208
+          "line": 207
         },
         "InevitableLaws.rayleighJeans_uv_catastrophe": {
           "axioms": [
@@ -1821,7 +1798,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 211
+          "line": 210
         },
         "InevitableLaws.stefanBoltzmannConst": {
           "axioms": [
@@ -1830,7 +1807,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 225
+          "line": 224
         },
         "InevitableLaws.truncatedGibbs": {
           "axioms": [
@@ -1839,7 +1816,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 83
+          "line": 84
         },
         "InevitableLaws.truncated_oscillator_gibbs_unique_optimum": {
           "axioms": [
@@ -1848,7 +1825,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 94
+          "line": 93
         },
         "InevitableLaws.truncated_planck_tendsto_exact": {
           "axioms": [
@@ -1857,7 +1834,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 134
+          "line": 133
         }
       },
       "authored_def_count": 10,
@@ -1884,7 +1861,7 @@
       "header_imports": [
         "Init",
         "Init",
-        "OperationalSpace.DonskerVaradhan",
+        "ProbabilityCore.DonskerVaradhan",
         "Becoming.Kernel.Modal",
         "QuantumOperatorLayer",
         "Mathlib.Analysis.SpecificLimits.Normed",
@@ -2129,7 +2106,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.DonskerVaradhan.dvObjective.eq_1": {
+        "ProbabilityCore.DonskerVaradhan.dvObjective.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -2137,7 +2114,7 @@
           ],
           "kind": "theorem"
         },
-        "OperationalSpace.DonskerVaradhan.tiltedLaw.eq_1": {
+        "ProbabilityCore.DonskerVaradhan.tiltedLaw.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -2146,7 +2123,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "589545e101d1379b779ae67da7ebae485de31d4820b17e32db6a68b307aae319",
+      "sha256": "3047d7af39ba60df48a5b68327709cda2cff6c46310f18b7f8dfb5db6f712540",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2917,7 +2894,7 @@
         "Init",
         "Init",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "Becoming.Kernel.Modal",
         "CausalFlowPhysics.DecoherenceAndClassicality",
         "Mathlib.Analysis.Fourier.ZMod",
@@ -3147,7 +3124,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "9f280b7de3d7427153a84bd44d6806cdbab0793c36f7ac5cb5f5b68a6d737192",
+      "sha256": "037fef3f27b3094a1c29b3e3c5060ff211e8cbe85227d91457725c9daed47409",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3163,7 +3140,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 414
+          "line": 415
         },
         "InevitableLaws.cz_detectorState_biased": {
           "axioms": [
@@ -3172,7 +3149,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 379
+          "line": 380
         },
         "InevitableLaws.decoherenceFactor_reverse": {
           "axioms": [
@@ -3181,7 +3158,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 470
+          "line": 471
         },
         "InevitableLaws.density_has_pure_purification": {
           "axioms": [
@@ -3190,7 +3167,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 608
+          "line": 609
         },
         "InevitableLaws.detectorState": {
           "axioms": [
@@ -3199,7 +3176,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 22
+          "line": 23
         },
         "InevitableLaws.detectorState_gram": {
           "axioms": [
@@ -3208,7 +3185,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 295
+          "line": 296
         },
         "InevitableLaws.detector_guessing_probability_le": {
           "axioms": [
@@ -3217,7 +3194,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 51
+          "line": 52
         },
         "InevitableLaws.englert_wave_particle_inequality": {
           "axioms": [
@@ -3226,7 +3203,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 343
+          "line": 344
         },
         "InevitableLaws.fringeVisibility": {
           "axioms": [
@@ -3235,7 +3212,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 27
+          "line": 28
         },
         "InevitableLaws.fringeVisibility_eq_twice_offdiag": {
           "axioms": [
@@ -3244,7 +3221,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 40
+          "line": 41
         },
         "InevitableLaws.full_interference_forbids_which_way": {
           "axioms": [
@@ -3253,7 +3230,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 370
+          "line": 371
         },
         "InevitableLaws.full_which_way_eq_pinch": {
           "axioms": [
@@ -3262,7 +3239,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 492
+          "line": 493
         },
         "InevitableLaws.full_which_way_kills_interference": {
           "axioms": [
@@ -3271,7 +3248,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 363
+          "line": 364
         },
         "InevitableLaws.ketMinusState": {
           "axioms": [
@@ -3280,7 +3257,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 434
+          "line": 435
         },
         "InevitableLaws.ketMinusState_mat_entry": {
           "axioms": [
@@ -3289,7 +3266,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 437
+          "line": 438
         },
         "InevitableLaws.ketOuter_mul": {
           "axioms": [
@@ -3298,7 +3275,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 143
+          "line": 144
         },
         "InevitableLaws.matrixKet": {
           "axioms": [
@@ -3307,7 +3284,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 267
+          "line": 268
         },
         "InevitableLaws.matrixKet_marginal": {
           "axioms": [
@@ -3316,7 +3293,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 280
+          "line": 281
         },
         "InevitableLaws.matrixKet_norm": {
           "axioms": [
@@ -3325,7 +3302,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 275
+          "line": 276
         },
         "InevitableLaws.matrixKet_overlap": {
           "axioms": [
@@ -3334,7 +3311,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 269
+          "line": 270
         },
         "InevitableLaws.matrixKet_unitary_action": {
           "axioms": [
@@ -3343,7 +3320,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 288
+          "line": 289
         },
         "InevitableLaws.mixed_bath_joint_information": {
           "axioms": [
@@ -3352,7 +3329,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 409
+          "line": 410
         },
         "InevitableLaws.pathDistinguishability": {
           "axioms": [
@@ -3361,7 +3338,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 31
+          "line": 32
         },
         "InevitableLaws.pathDistinguishability_le_sqrt": {
           "axioms": [
@@ -3370,7 +3347,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 316
+          "line": 317
         },
         "InevitableLaws.pureKetDensity": {
           "axioms": [
@@ -3379,7 +3356,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 36
+          "line": 37
         },
         "InevitableLaws.pureKetEffect": {
           "axioms": [
@@ -3388,7 +3365,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 500
+          "line": 501
         },
         "InevitableLaws.pure_bath_saturation_witness": {
           "axioms": [
@@ -3397,7 +3374,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 443
+          "line": 444
         },
         "InevitableLaws.pure_detector_overlap": {
           "axioms": [
@@ -3406,7 +3383,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 245
+          "line": 246
         },
         "InevitableLaws.pure_detector_wave_particle_equality": {
           "axioms": [
@@ -3415,7 +3392,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 251
+          "line": 252
         },
         "InevitableLaws.pure_ket_traceDist_eq_sqrt": {
           "axioms": [
@@ -3424,7 +3401,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 154
+          "line": 155
         },
         "InevitableLaws.purified_detector_overlap": {
           "axioms": [
@@ -3433,7 +3410,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 303
+          "line": 304
         },
         "InevitableLaws.screenEffect": {
           "axioms": [
@@ -3442,7 +3419,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 532
+          "line": 533
         },
         "InevitableLaws.screenKet": {
           "axioms": [
@@ -3451,7 +3428,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 513
+          "line": 514
         },
         "InevitableLaws.screenKet_norm": {
           "axioms": [
@@ -3460,7 +3437,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 516
+          "line": 517
         },
         "InevitableLaws.screenProb": {
           "axioms": [
@@ -3469,7 +3446,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 535
+          "line": 536
         },
         "InevitableLaws.screenProb_eq": {
           "axioms": [
@@ -3478,7 +3455,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 542
+          "line": 543
         },
         "InevitableLaws.screenProb_neg_phase": {
           "axioms": [
@@ -3487,7 +3464,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 602
+          "line": 603
         },
         "InevitableLaws.screen_fringe_attained": {
           "axioms": [
@@ -3496,7 +3473,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 587
+          "line": 588
         },
         "InevitableLaws.screen_fringe_bound": {
           "axioms": [
@@ -3505,7 +3482,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 577
+          "line": 578
         },
         "InevitableLaws.spectral_function_entry": {
           "axioms": [
@@ -3514,7 +3491,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 66
+          "line": 67
         },
         "InevitableLaws.strict_mixed_bath_duality_witness": {
           "axioms": [
@@ -3523,7 +3500,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 392
+          "line": 393
         },
         "InevitableLaws.traceNormSplit_of_cubic": {
           "axioms": [
@@ -3532,7 +3509,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 79
+          "line": 80
         },
         "InevitableLaws.unit_overlap_sq_le_one": {
           "axioms": [
@@ -3541,7 +3518,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 210
+          "line": 211
         },
         "InevitableLaws.unitary_ket_norm": {
           "axioms": [
@@ -3550,7 +3527,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 229
+          "line": 230
         },
         "InevitableLaws.unitary_pureKetDensity": {
           "axioms": [
@@ -3559,7 +3536,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 234
+          "line": 235
         },
         "InevitableLaws.visibility_distinguishability_bounds": {
           "axioms": [
@@ -3568,7 +3545,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 353
+          "line": 354
         },
         "InevitableLaws.zero_visibility_eq_pinch": {
           "axioms": [
@@ -3577,7 +3554,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 477
+          "line": 478
         }
       },
       "authored_def_count": 10,
@@ -3606,11 +3583,12 @@
         "Init",
         "OperationalSpace.Base",
         "OperationalSpace.Classicality",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumOperatorLayer",
         "QuantumMultiBody.OperationalBridge",
         "CausalFlowPhysics.InternalEntropyProduction",
-        "CausalFlowPhysics.DecoherenceAndClassicality"
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "QuantumOperatorLayer.Dephasing"
       ],
       "other_constants": {
         "InevitableLaws.detectorState._proof_1": {
@@ -3814,7 +3792,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "76b97b765e1bc6a55ee7127f342fc0201a54b721a05168cd4d0a060316a1b35b",
+      "sha256": "3950fe241bd6a7b32a39913277b3b8c032683911a0b7d86613125da87111d3b3",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3826,8 +3804,8 @@
   "projection_contract_count": 4,
   "python_optimize": true,
   "row": "CFP3",
-  "status": "passed",
-  "tampers_checked": true,
+  "status": "failed",
+  "tampers_checked": false,
   "tests": {
     "bundle_field_drop": "passed",
     "char_literal_positive_control": "passed",
@@ -3837,7 +3815,7 @@
     "environment_unsafe": "passed",
     "evaluative_independence": "passed",
     "forbidden_imports": "passed",
-    "frozen_paper_catalog_guard": "passed",
+    "frozen_paper_catalog_guard": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']",
     "hbar_scale_entailment": "passed",
     "headline_type_drift": "passed",
     "lexical_injection": "passed",
@@ -3845,7 +3823,7 @@
     "mixed_bath_saturation": "passed",
     "null_cone_antisymmetric_wall": "passed",
     "periodic_primality_classifier": "passed",
-    "positive_control": "passed",
+    "positive_control": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean']",
     "rayleigh_jeans_equipartition_cap": "passed",
     "source_hygiene": "passed",
     "unreferenced_axiom_leak": "passed",
@@ -3857,44 +3835,39 @@
   "upstream_cache": {
     "direct_upstream_digests": {
       "Becoming.Kernel.Diagonal": {
-        "lake_uint64_hash": "b7aeaf241e8ee236",
-        "lean_sha256": "6271fc7e4a699b54fdf7c5689e9533ad3fa3010e5b8d2711a58889d7ef217a8d",
-        "olean_sha256": "2aae7fad6342af141879560237d0a3dbe10ffa922552fc5a7827ea3fb6d8e527"
+        "lake_uint64_hash": "3705bea38e0a57f4",
+        "lean_sha256": "885c286a236a93a2fadb111f1e271f5f2daaae264f8762bc5cea440187643359",
+        "olean_sha256": "c86a3e81c06058d50e7c13f5d77fa6747cf7400fd9fc6dfbc5d0dbd45ac615f9"
       },
       "Becoming.Kernel.Modal": {
-        "lake_uint64_hash": "938639995eb5c81c",
-        "lean_sha256": "bb51bf137c8e6bf350b46a5a7d1423549676cf1361a437b18046eaff702c1f8f",
-        "olean_sha256": "196263965b42a8db4f705f258db2bd0167c1afbaea8c5739303c06de018f40d0"
+        "lake_uint64_hash": "b2444316fdff68bf",
+        "lean_sha256": "c48ed17f787967d63d62abbcbd19e34ef337ddd0ff33ce3bab5f291e581b1211",
+        "olean_sha256": "f142d36611cff361bb45dc72914396e749939c833ecf0ddaecce865e2b04d47e"
       },
       "CausalFlowPhysics.DecoherenceAndClassicality": {
-        "lake_uint64_hash": "7718949c0fc79a79",
-        "lean_sha256": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
-        "olean_sha256": "32a2f2076915e01cebfe58869ab24c8db59d2a833f195163650d29a5febda637"
+        "lake_uint64_hash": "0173ef3f93c4fcc7",
+        "lean_sha256": "44398c70852977cba7b64d3df37da789836a41e4b1427f8c5e365ee7a2947c5c",
+        "olean_sha256": "fedf8d055babb1a078a93f25142906a476d946cd9b4d1555554041d8445d0fdf"
       },
       "CausalFlowPhysics.InternalEntropyProduction": {
-        "lake_uint64_hash": "86fb86d668cb9a0b",
-        "lean_sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
-        "olean_sha256": "612b7909b4cdf477a2c31664f416c8377408d39514abe0c4ef77cdf29bf554c7"
+        "lake_uint64_hash": "1475a8c8b40207f8",
+        "lean_sha256": "fff2b362f9ae5adf4f85ea8359399aa63cc52452754fab81e58561feb2216d68",
+        "olean_sha256": "c1a94a12f3e955a71f5231f9528028db915895561d819937574d5178684efd67"
       },
       "OperationalSpace.Base": {
-        "lake_uint64_hash": "02d7b891394cd20c",
-        "lean_sha256": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6",
-        "olean_sha256": "fbd24d09a738ffe87787e53bd55c4f86b6c63f591c83d8df19e92bac47fa4ccc"
+        "lake_uint64_hash": "974e01b7f7e8c6f6",
+        "lean_sha256": "79fe48a3555ad5cc79f085642c6159ee45c8a192735baede43ca4b21e7ea8c08",
+        "olean_sha256": "7d725aaa43bdaa291e8f604cd46e35b3882c3b6542a3f8248dee1eeadb72894c"
       },
       "OperationalSpace.Classicality": {
-        "lake_uint64_hash": "a6b5bc598cc87d8f",
-        "lean_sha256": "86b6d01d9c8a3fd2eac35bbbe9d1f1e8282c959ecacb56ea48cecc2f1ad91fbe",
-        "olean_sha256": "42a5acd0d01639febd9f64ad9ba68789ff74bb93c07a8b51f55998a237e021d0"
+        "lake_uint64_hash": "51f531cb99620896",
+        "lean_sha256": "b8b57b7441f2de0885c8c58d6b98a1f103ff5e9d982d7afd81a6c2b441f50960",
+        "olean_sha256": "6862961c22e81431967fbc795bc5ca0cf5d4fe9a6379d5cac37fd7970e2f32ab"
       },
-      "OperationalSpace.DonskerVaradhan": {
-        "lake_uint64_hash": "3c44323b039d3875",
-        "lean_sha256": "2ed8eaeff74649ec3b0d12b11a8d0fb637cc0e75ae1adeaea2fb33318ff9c0e9",
-        "olean_sha256": "177466f060115855640fdbb823814903fe527a34331be96704580cbc5e70dad0"
-      },
-      "OperationalSpace.Models.QuantumL3": {
-        "lake_uint64_hash": "123e93734ec5f5d0",
-        "lean_sha256": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
-        "olean_sha256": "ddf1c9771b8747267c3965162f44a74a1ba75aa4c0591a8171ea597bc3f3d32f"
+      "ProbabilityCore.DonskerVaradhan": {
+        "lake_uint64_hash": "57fed8d9da212fa4",
+        "lean_sha256": "02c43d718f1929c11c298588829dbc449246cbff1651a21f3df643e26dc61171",
+        "olean_sha256": "0f75a40828603111d01a64d2380d299c1fe656978664642e17c53bb5cc2f4858"
       },
       "ProjectionAudit.Core": {
         "lake_uint64_hash": "e3765f61abcf9d26",
@@ -3902,14 +3875,24 @@
         "olean_sha256": "7c62d3c9a95dd38ced33fbf8d118273ec86636b4019e4534f9cee34646ca7cce"
       },
       "QuantumMultiBody.OperationalBridge": {
-        "lake_uint64_hash": "929eff8c137ef207",
-        "lean_sha256": "be155a0402f6c79204a8d144716d4f711f6bb1744824affc85b3c18a30ebd431",
-        "olean_sha256": "264d48ce2ef15814465171f5abee9b65d47d0c3ff1fd6a5a95196735d75fafc5"
+        "lake_uint64_hash": "982141369fdaaa67",
+        "lean_sha256": "d94234bd7169eae2b47f679be5e3c611f1ea36962de22ced54b6f21d7008350b",
+        "olean_sha256": "5d02f5a20b4f80b84cc84ba18143c86f1ec117e406c1fd56a9e19f4095007f55"
       },
       "QuantumOperatorLayer": {
-        "lake_uint64_hash": "33b743a04c3d13f7",
-        "lean_sha256": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
-        "olean_sha256": "f5610714ac57a8db00f9a94182360745b274f3f00bf0c63b946f7563f90ef4b9"
+        "lake_uint64_hash": "1ca2a5decb753d92",
+        "lean_sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce",
+        "olean_sha256": "00c52330f3c53e9b54c22ed9d2471dfbf379fe2a5029180aadfcbfff8e58d7ae"
+      },
+      "QuantumOperatorLayer.Dephasing": {
+        "lake_uint64_hash": "e6d5b8fed794bb48",
+        "lean_sha256": "9bc816a727eeebfa94d28828347da7211db6dc30bd8518585be39cea31624b3a",
+        "olean_sha256": "2cc0d2cb17b07da4786a9555fd26db5d709ded95e586da788136122256e54eb0"
+      },
+      "QuantumOperatorLayer.QuantumL3": {
+        "lake_uint64_hash": "e9429cedcd08f1db",
+        "lean_sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340",
+        "olean_sha256": "3b1190ccda13b0989cee8cb1f0308a51e8273e536d517870f3661f0e409516c6"
       }
     },
     "direct_upstream_targets": [
@@ -3919,11 +3902,12 @@
       "CausalFlowPhysics.InternalEntropyProduction",
       "OperationalSpace.Base",
       "OperationalSpace.Classicality",
-      "OperationalSpace.DonskerVaradhan",
-      "OperationalSpace.Models.QuantumL3",
+      "ProbabilityCore.DonskerVaradhan",
       "ProjectionAudit.Core",
       "QuantumMultiBody.OperationalBridge",
-      "QuantumOperatorLayer"
+      "QuantumOperatorLayer",
+      "QuantumOperatorLayer.Dephasing",
+      "QuantumOperatorLayer.QuantumL3"
     ],
     "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
     "leaf_olean_bytes_matched_trace": true,
