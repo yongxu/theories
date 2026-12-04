@@ -6,7 +6,7 @@
 
 ---
 
-## 一、论文总目录（Papers 1–14）
+## 一、论文总目录（Papers 1–15）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -24,8 +24,9 @@
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | EN | 波粒互补、不确定性、普朗克辐射、视界热力学与算术信息损失（`CFP3`） | `CFP3` · **`on_main`** | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) | `papers/inevitable-laws-and-information-loss/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 13** | **进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究** | ZH | `EvolutionaryWay`（`45` 条手写定理，其中 `39` 条公开），长视界生态选择、良知内化与异化机制（`36/36` 条引证） | `ES1` · **`on_main`** | [evolution-selecting-the-way-and-conscience/paper-zh.md](evolution-selecting-the-way-and-conscience/paper-zh.md) | `papers/evolution-selecting-the-way-and-conscience/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 14** | **从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事** | ZH | `EA1+EA2+EA3` 三部曲统一综合（`113` 条定理、`2,720` 预注册实验局、`38/38` 跨包锚点，冻结稿内工作标签为 Paper 11） | `EA4` · **`on_main`** | [from-affective-attractors-to-interconnected-becoming/paper-zh.md](from-affective-attractors-to-interconnected-becoming/paper-zh.md) | `papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 15** | *Alignment as Open-Interface Viability: A Machine-Checked Theory of Coupled Oversight, Cognitive Provenance, and Five Hard Open Walls* | EN | AI 对齐问题的完整形式化与架构回答（Part I：开放接口存续、6 项构造原则、双防火墙、`CGG1–CGG5` 统一运行时、`48` 项机检定理）与五大未解硬墙（Part II：语义绑定鸿沟、评估感知欺骗、授权通道重叠不可能、前沿非凸训练与开销极限、规范竞争博弈） | `PP6` · **`on_main`** | [compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md](compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md) | `papers/compositional-alignment-formal-answer-and-five-walls/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–14 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 14 篇论文与绑定收据。)*
+*(注：Papers 1–15 现已全部登记于总目；`papers/verify_collection.py --gate` 会自动校验全部 15 篇论文与绑定收据。)*
 
 ---
 
