@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tomllib
 
 LEAN = 'experiments/integrated-correction/general-framework/generative-basis/lean'
 CLONE_NOFOLLOW = 1
@@ -233,6 +234,70 @@ def sync_lake(target: Path | None = None, here: Path | None = None) -> dict:
     return out
 
 
+def _lib_is_fresh(lean_dir: Path, build_lib: Path, lib: dict) -> bool:
+    src_dir = (lean_dir / lib.get('srcDir', '.')).resolve()
+    roots = lib.get('roots', [lib['name']])
+    for root in roots:
+        parts = root.split('.')
+        root_olean = build_lib / Path(*parts).with_suffix('.olean')
+        if not root_olean.is_file():
+            return False
+        root_olean_mtime = root_olean.stat().st_mtime
+        root_lean = src_dir / Path(*parts).with_suffix('.lean')
+        if root_lean.is_file() and root_lean.stat().st_mtime > root_olean_mtime:
+            return False
+        sub_dir = src_dir / Path(*parts)
+        if sub_dir.is_dir():
+            for sub_lean in sub_dir.rglob('*.lean'):
+                sub_olean = build_lib / sub_lean.relative_to(src_dir).with_suffix('.olean')
+                if not sub_olean.is_file() or sub_lean.stat().st_mtime > sub_olean.stat().st_mtime:
+                    return False
+    return True
+
+
+def warm_lake(here: Path | None = None, *, dry_run: bool = False, threads: int = 2, libs: list[str] | None = None) -> dict:
+    """Ensure every `[[lean_lib]]` in `lakefile.toml` is built in `main/.lake/build` (beyond `defaultTargets`)."""
+    source = main_checkout(here or Path.cwd())
+    lean_dir = source / LEAN
+    lakefile = lean_dir / 'lakefile.toml'
+    if not lakefile.is_file():
+        raise ValueError(f'missing lakefile.toml at {lakefile}')
+    cfg = tomllib.loads(lakefile.read_text(encoding='utf-8'))
+    all_libs = cfg.get('lean_lib', [])
+    by_name = {lib['name']: lib for lib in all_libs if 'name' in lib}
+    if libs:
+        unknown = [name for name in libs if name not in by_name]
+        if unknown:
+            raise ValueError(f'unknown lakefile library: {unknown}')
+        selected = [by_name[name] for name in libs]
+    else:
+        selected = [lib for lib in all_libs if 'name' in lib]
+    build_lib = lean_dir / '.lake' / 'build' / 'lib' / 'lean'
+    already_fresh, to_build = [], []
+    for lib in selected:
+        (_fresh := already_fresh if _lib_is_fresh(lean_dir, build_lib, lib) else to_build).append(lib['name'])
+    out: dict = {
+        'main': str(source),
+        'total_libs': len(selected),
+        'already_fresh': already_fresh,
+        'to_build': to_build,
+        'dry_run': dry_run,
+        'threads': max(1, threads),
+    }
+    if not dry_run and to_build:
+        tc_file = lean_dir / 'lean-toolchain'
+        tc = tc_file.read_text(encoding='utf-8').strip() if tc_file.is_file() else ''
+        cmd = ['lake', *(('+' + tc,) if tc else ()), 'build', *to_build]
+        env = dict(os.environ, LEAN_NUM_THREADS=str(max(1, threads)))
+        began = time.monotonic()
+        proc = subprocess.run(cmd, cwd=lean_dir, env=env, text=True)
+        out['seconds'] = round(time.monotonic() - began, 2)
+        out['returncode'] = proc.returncode
+        if proc.returncode != 0:
+            raise ValueError(f'lake build failed with code {proc.returncode}')
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -245,10 +310,16 @@ def main(argv=None) -> int:
     p.add_argument('--lake', action='store_true', help="clone the Lean packages and the Lean build from the main checkout (never a link)")
     s = sub.add_parser('sync-lake', help='clone missing or newer .lake/build files from the main checkout into a worktree')
     s.add_argument('path', nargs='?', default='.', help='worktree path (default: current directory)')
+    w = sub.add_parser('warm-lake', help='build any missing or stale lakefile.toml libraries in the main checkout')
+    w.add_argument('--dry-run', action='store_true')
+    w.add_argument('--threads', type=int, default=2)
+    w.add_argument('--lib', action='append', default=[], help='specific library name(s) to check/build')
     args = parser.parse_args(argv)
     try:
         if args.command == 'sync-lake':
             result = sync_lake(Path(args.path))
+        elif args.command == 'warm-lake':
+            result = warm_lake(dry_run=args.dry_run, threads=args.threads, libs=args.lib or None)
         else:
             result = new(Path(args.path), args.branch, args.start, args.lake)
     except ValueError as exc:

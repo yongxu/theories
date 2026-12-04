@@ -30,7 +30,7 @@ PEOPLE = {'GIT_AUTHOR_NAME': 'Test', 'GIT_AUTHOR_EMAIL': 'test@example.invalid',
           'GIT_COMMITTER_NAME': 'Test', 'GIT_COMMITTER_EMAIL': 'test@example.invalid'}
 CONFIG = {'record_directories': ['theories/becoming/results/records']}
 CACHED = ('files_at', 'manifests', 'pins', 'frozen_paths', 'quoted_paths', 'timed_paths', 'registry_sources',
-          'draft_paths', 'review_reads', 'proof_uses_sources', 'research_tool_deps')
+          'draft_paths', 'review_reads', 'proof_uses_sources', '_direct_tool_imports', 'research_tool_deps')
 PROBE = 'experiments/probe.py'
 
 

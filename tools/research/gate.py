@@ -582,14 +582,94 @@ def base_commit(base: str) -> str:
 CODE = ('tools/research/*.py', '_process/research-config.json')  # fallback when a script or its research-tool deps cannot be traced statically
 
 
-def _resolve_tool_module(name: str) -> Path | None:
+def _resolve_tool_module(root: Path, name: str) -> Path | None:
     if name in ('tools.research', 'tools.publishing') or name.startswith(('tools.research.', 'tools.publishing.')):
-        mod = ROOT.joinpath(*name.split('.'))
+        mod = root.joinpath(*name.split('.'))
         if mod.with_suffix('.py').is_file():
             return mod.with_suffix('.py')
         if (mod / '__init__.py').is_file():
             return mod / '__init__.py'
     return None
+
+
+_DYN_LOADERS = frozenset({
+    '__import__', 'eval', 'exec', 'import_module', 'spec_from_file_location',
+    'find_spec', 'SourceFileLoader', 'SourcelessFileLoader', 'load_module', 'run_module', 'run_path',
+})
+
+
+@lru_cache(maxsize=None)
+def _direct_tool_imports(root_str: str, rel: str) -> tuple[bool, tuple[str, ...]]:
+    """Parse `root/rel` once per process and return `(fallback_to_CODE, direct_next_repo_rels)`."""
+    root = Path(root_str)
+    source = root / rel
+    if not source.is_file():
+        return True, ()
+    is_tool = rel.startswith(('tools/research/', 'tools/publishing/')) and not rel.startswith(TEST_DIR + '/')
+    try:
+        tree = ast.parse(source.read_bytes(), filename=str(source))
+    except (OSError, SyntaxError, ValueError):
+        return True, ()
+    nxt: set[str] = set()
+
+    def add_path(p: Path) -> bool:
+        try:
+            nxt.add(p.relative_to(root).as_posix())
+            return True
+        except ValueError:
+            return False
+
+    for node in ast.walk(tree):
+        if is_tool and isinstance(node, ast.Call):
+            fn = (node.func.id if isinstance(node.func, ast.Name)
+                  else (node.func.attr if isinstance(node.func, ast.Attribute) else ''))
+            if fn in ('import_module', '__import__') and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                target_name = node.args[0].value
+                if target_name in ('tools.research', 'tools.publishing') or target_name.startswith(('tools.research.', 'tools.publishing.')):
+                    m = _resolve_tool_module(root, target_name)
+                    if m is None or not add_path(m):
+                        return True, ()
+                continue
+            if fn == 'spec_from_file_location' and len(node.args) >= 2:
+                arg1 = node.args[1]
+                if (isinstance(arg1, ast.Call) and isinstance(arg1.func, ast.Attribute) and arg1.func.attr == 'with_name'
+                        and arg1.args and isinstance(arg1.args[0], ast.Constant) and isinstance(arg1.args[0].value, str)):
+                    cand = source.parent / arg1.args[0].value
+                    if cand.is_file() and add_path(cand):
+                        continue
+                if isinstance(arg1, ast.Name) and arg1.id in ('TC', 'MEASURE', 'mod_path'):
+                    continue  # external targets already tracked in check.reads
+                return True, ()
+            if fn in _DYN_LOADERS:
+                return True, ()
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if isinstance(node, ast.ImportFrom) and node.level > 0:
+                if node.level > 1:
+                    return True, ()
+                if is_tool:
+                    pkg = '.'.join(source.relative_to(root).parent.parts)
+                    base = f'{pkg}.{node.module}' if node.module else pkg
+                    for alias in node.names:
+                        m = _resolve_tool_module(root, f'{base}.{alias.name}') or _resolve_tool_module(root, base)
+                        if m is None or not add_path(m):
+                            return True, ()
+                    continue
+            for name in test_imports(node):
+                if name == TEST_PACKAGE or name.startswith(TEST_PACKAGE + '.'):
+                    sibling = name.removeprefix(TEST_PACKAGE + '.')
+                    if sibling and sibling.isidentifier():
+                        cand = root / TEST_DIR / f'{sibling}.py'
+                        if cand.is_file() and not add_path(cand):
+                            return True, ()
+                elif name in ('tools.research', 'tools.publishing') or name.startswith(('tools.research.', 'tools.publishing.')):
+                    m = _resolve_tool_module(root, name)
+                    if m is None or not add_path(m):
+                        return True, ()
+                elif rel.startswith(TEST_DIR + '/') and name.split('.')[0].startswith('test_'):
+                    cand = root / TEST_DIR / f"{name.split('.')[0]}.py"
+                    if cand.is_file() and not add_path(cand):
+                        return True, ()
+    return False, tuple(sorted(nxt))
 
 
 @lru_cache(maxsize=None)
@@ -598,82 +678,19 @@ def research_tool_deps(script: str | None) -> tuple[str, ...]:
     Falls back to `CODE` when `script` is absent (inline `-c`) or a tool module uses unresolvable dynamic imports."""
     if not script:
         return CODE
-    start = ROOT / script
-    if not start.is_file():
-        return CODE
-    pending, seen, deps = [start], set(), set()
-    dyn_loaders = {'__import__', 'eval', 'exec', 'import_module', 'spec_from_file_location',
-                   'find_spec', 'SourceFileLoader', 'SourcelessFileLoader', 'load_module', 'run_module', 'run_path'}
+    root_str = str(ROOT)
+    pending, seen, deps = [script], set(), set()
     while pending:
-        source = pending.pop()
-        if source in seen:
+        rel = pending.pop()
+        if rel in seen:
             continue
-        seen.add(source)
-        try:
-            rel = source.relative_to(ROOT).as_posix()
-        except ValueError:
-            return CODE
-        is_tool = rel.startswith(('tools/research/', 'tools/publishing/')) and not rel.startswith(TEST_DIR + '/')
-        if is_tool:
+        seen.add(rel)
+        if rel.startswith(('tools/research/', 'tools/publishing/')) and not rel.startswith(TEST_DIR + '/'):
             deps.add(rel)
-        try:
-            tree = ast.parse(source.read_bytes(), filename=str(source))
-        except (OSError, SyntaxError, ValueError):
+        fallback, nxt = _direct_tool_imports(root_str, rel)
+        if fallback:
             return CODE
-        for node in ast.walk(tree):
-            if is_tool and isinstance(node, ast.Call):
-                fn = (node.func.id if isinstance(node.func, ast.Name)
-                      else (node.func.attr if isinstance(node.func, ast.Attribute) else ''))
-                if fn in ('import_module', '__import__') and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
-                    target_name = node.args[0].value
-                    if target_name in ('tools.research', 'tools.publishing') or target_name.startswith(('tools.research.', 'tools.publishing.')):
-                        m = _resolve_tool_module(target_name)
-                        if m is None:
-                            return CODE
-                        pending.append(m)
-                    continue
-                if fn == 'spec_from_file_location' and len(node.args) >= 2:
-                    arg1 = node.args[1]
-                    if (isinstance(arg1, ast.Call) and isinstance(arg1.func, ast.Attribute) and arg1.func.attr == 'with_name'
-                            and arg1.args and isinstance(arg1.args[0], ast.Constant) and isinstance(arg1.args[0].value, str)):
-                        cand = source.parent / arg1.args[0].value
-                        if cand.is_file():
-                            pending.append(cand)
-                            continue
-                    if isinstance(arg1, ast.Name) and arg1.id in ('TC', 'MEASURE', 'mod_path'):
-                        continue  # external targets already tracked in check.reads
-                    return CODE
-                if fn in dyn_loaders:
-                    return CODE
-            if isinstance(node, (ast.Import, ast.ImportFrom)):
-                if isinstance(node, ast.ImportFrom) and node.level > 0:
-                    if node.level > 1:
-                        return CODE
-                    if is_tool:
-                        pkg = '.'.join(source.relative_to(ROOT).parent.parts)
-                        base = f'{pkg}.{node.module}' if node.module else pkg
-                        for alias in node.names:
-                            m = _resolve_tool_module(f'{base}.{alias.name}') or _resolve_tool_module(base)
-                            if m is None:
-                                return CODE
-                            pending.append(m)
-                        continue
-                for name in test_imports(node):
-                    if name == TEST_PACKAGE or name.startswith(TEST_PACKAGE + '.'):
-                        sibling = name.removeprefix(TEST_PACKAGE + '.')
-                        if sibling and sibling.isidentifier():
-                            cand = ROOT / TEST_DIR / f'{sibling}.py'
-                            if cand.is_file():
-                                pending.append(cand)
-                    elif name in ('tools.research', 'tools.publishing') or name.startswith(('tools.research.', 'tools.publishing.')):
-                        m = _resolve_tool_module(name)
-                        if m is None:
-                            return CODE
-                        pending.append(m)
-                    elif rel.startswith(TEST_DIR + '/') and name.split('.')[0].startswith('test_'):
-                        cand = ROOT / TEST_DIR / f"{name.split('.')[0]}.py"
-                        if cand.is_file():
-                            pending.append(cand)
+        pending.extend(nxt)
     if deps and (ROOT / 'tools/research/__init__.py').is_file():
         deps.add('tools/research/__init__.py')
     return (*sorted(deps), '_process/research-config.json')
