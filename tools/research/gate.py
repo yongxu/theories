@@ -317,6 +317,7 @@ TESTS = {
                        'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
                        LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
     'test_board': ('tools/research/board.py', 'tools/research/moves.py', 'tools/research/stores.py'),
+    'test_daoli_wasm_runner': ('daoli-wasm/tests/run_all.mjs', 'daoli-wasm/Cargo.toml'),
     'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json', DATA + 'daoli-rosetta.json',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',

@@ -122,6 +122,17 @@ class FastCheckTests(unittest.TestCase):
                 else:
                     os.environ["FAST_CHECK_CACHE"] = old_env
 
+    def test_preset_list_and_inner_tier_skip(self) -> None:
+        buf_before = set(fast_check.PRESETS)
+        self.assertIn("paper-collection", buf_before)
+        self.assertIn("paper-catalog-check", buf_before)
+        self.assertIn("daoli-wasm-inner", buf_before)
+        self.assertIn("cga-tampers", buf_before)
+        rc = fast_check.main(["preset", "--list"])
+        self.assertEqual(rc, 0)
+        rc_skip = fast_check.main(["preset", "cga-tampers", "--active-tier", "inner"])
+        self.assertEqual(rc_skip, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
