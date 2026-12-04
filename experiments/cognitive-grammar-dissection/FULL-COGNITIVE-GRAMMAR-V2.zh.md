@@ -72,3 +72,9 @@ Track B 最重要的实证教训是：**同一套认知组合子（`合、闭、
 2. **双后端编译边界**：
    - **纯关系与有限可计算核（$\mathcal{A}_0$ 及有限 `U2/U7` 切片）** → 经 `CGG1` `lowerToUCIC` 编译进冻结 `7`-构造 `daoli-kernel`（零外部依赖 `wasm32` + Lean `0` 公理 `.dcert` 重放）；
    - **高阶连续、量子、随机与博弈层（$\mathcal{A}_1..\mathcal{A}_3$）** → 不污染 `wasm32` 微核 TCB，经由 Lean 4 / Mathlib 宿主机桥接层验真并签发收据。
+
+---
+
+## 五、为什么 `CGG v2.0` 不是终点：通往真正完整形态的四大本质突破
+
+`CGG v2.0` 虽然统合了 `CGG1 × CGG2 × CGG3`，但它仍带着手写菜单 $\mathcal{A}_0..\mathcal{A}_4$ 与静态裁判（$\Gamma \vdash e$）的局限。真正的**完整形态（终点）**以及由 **第一优先级“必然长出来的结构与分层之下的本质突破”** 领衔的四大目标，已正式立档于 [`CGG-NORTH-STAR-OBJECTIVES.zh.md`](CGG-NORTH-STAR-OBJECTIVES.zh.md)（[English](CGG-NORTH-STAR-OBJECTIVES.md)）。

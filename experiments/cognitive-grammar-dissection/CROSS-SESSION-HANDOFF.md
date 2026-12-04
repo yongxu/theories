@@ -1,9 +1,16 @@
 # Cross-Session Cross-Pollination & Handoff Contract (`CGG2` on `main`)
 
-> **Date:** 4 December 2026 · **Landing Row:** `CGG2` (`order: 149`, merged to `main` from `d37b902bad`)
+> **Date:** 4 December 2026 · **Landing Row:** `CGG2` (`order: 149`, merged to `main` @ `3011bfb67d` / `c697a24427`)
 > **Directory:** [`experiments/cognitive-grammar-dissection/`](.) (strictly file-disjoint from all sibling worktrees)
 
-This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, and the unified **`CGG v2.0`** synthesis directly from `main` without file conflicts.
+> **[4 Dec 18:45 WIB — Ren North-Star Broadcast (`CGG-NORTH-STAR-OBJECTIVES`)]**
+> Per [Ren's 4 Dec directive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md) (`Message 4` & `Message 5`): **`CGG v2.0` (`4-Axis + 𝒜₀..𝒜₄`) is a solid milestone, NOT the final answer.** We now have both a direction AND a true complete-form endpoint (`终点`). All concurrent sessions (`CGG1`, `CGG3`, `PRC1`, `PRC2`, `daoli-wasm`, `CB1–4`, `CFP4–6`) should orient around the **4 Essential Breakthrough Objectives** archived in [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) / [中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md):
+> 1. **Priority #1 — Inevitable Structure & Deep Unity Beneath the Layers (*必然长出来的结构 + 分层之下的本质突破*):** Derive `𝒜₀..𝒜₄` (+ complexity `CB` & continuum geometry `CFP`) from ONE minimal parametric enrichment/fibration law instead of an empirical menu.
+> 2. **Objective #2 — Live Cognition (`Γ ──e──▶ Γ'`):** Surprise-driven concept birth, revocable ontology revision (`OpenOntology` / `破界`), cost-bounded partition selection, and cross-domain structural analogy.
+> 3. **Objective #3 — True Pragmatic & Natural Language Layer:** Shared-context utterance transitions, principled underspecification, and graded/metric concept boundaries.
+> 4. **Objective #4 — End-to-End Compiler Fusion & Full-Set Falsification:** Fuse `CGG1 + CGG2 + CGG3` + `PRC1/2`/`daoli-wasm` and stress-test against the `~125`-theorem Stratified Full-Set Charter across Rings 1–3.
+
+This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, unified **`CGG v2.0`** synthesis, and **North-Star Objectives** directly from `main` without file conflicts.
 
 ---
 

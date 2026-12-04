@@ -75,3 +75,9 @@ $$\Gamma \;\vdash\; e \;:\; \tau^{(k)} \;\big|\; \mathcal{A}_i \;\big|\; (\pi_{\
 - **Back-End Split:**
   - $\mathcal{A}_0$ (and finite `U2`/`U7` slices) compiles via `CGG1`'s `lowerToUCIC` into the frozen 7-constructor `daoli-kernel` (`wasm32` + `0`-axiom Lean `.dcert` replay).
   - $\mathcal{A}_1..\mathcal{A}_3$ elaborates into Lean 4 host packages (`OperationalSpace`, `ConstructiveSynthesis`, `SymbolicFlow`, `QuantumOperatorLayer`) and returns verified host receipts without bloating the `wasm32` TCB.
+
+---
+
+## 4. Why `CGG v2.0` Is a Checkpoint, Not the Endpoint → North-Star Charter
+
+`CGG v2.0` unifies `CGG1 × CGG2 × CGG3`, but it is still an empirically patched `𝒜₀..𝒜₄` catalog and a static type checker (`Γ ⊢ e`). The true complete form (`终点`) and the 4 essential breakthroughs driving the next stage—starting with **Priority #1: deriving inevitable structure from deep unity beneath the layers**—are codified in [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) ([中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md)).
