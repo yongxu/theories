@@ -64,16 +64,23 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errors, metrics, _ = dgd.verify_data(data, dgd.ROOT)
         self.assertEqual(errors, [], f"verify_data failed: {errors}")
         self.assertEqual(metrics["roots"], 30)
-        self.assertEqual(metrics["derived"], 203)
-        self.assertEqual(metrics["total_formal"], 233)
+        self.assertEqual(metrics["derived"], 223)
+        self.assertEqual(metrics["total_formal"], 253)
+        self.assertEqual(metrics["pure_grammar"], 16)
+        self.assertEqual(metrics["logic_combinators"], 27)
+        self.assertEqual(metrics["order_polarity"], 4)
+        self.assertEqual(metrics["finite_numerals"], 6)
+        self.assertEqual(metrics["unmapped_yet"], 1)
+        self.assertEqual(metrics["substrate_unobserved"], ["如"])
+        self.assertEqual(metrics["substrate_total"], 54)
         self.assertEqual(metrics["closed_vocab"], 307)
         self.assertEqual(metrics["thm_total"], 88)
         self.assertEqual(metrics["pillars_total"], 12)
         self.assertEqual(metrics["treatise_clauses"], 40)
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
-        self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.4.0")
+        self.assertEqual(metrics["role_counts"], {"map": 153, "projection": 54, "construction": 43, "orientation": 3})
+        self.assertEqual(data.get("schema_version"), "2.5.0")
         self.assertEqual(metrics["reduplicatives_count"], 7)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         compounds = data["compounds"]
@@ -173,8 +180,8 @@ class DaoliGlyphDagTests(unittest.TestCase):
         # 4. Anti-homograph violation (shallow map glyph using construction glyph '解')
         anti = copy.deepcopy(data)
         for d in anti["derived"]:
-            if d["char"] == "环":
-                d["def_expr"] = "从一态由解而更至自态"
+            if d["char"] == "出":
+                d["def_expr"] = "先入其界而解不入其界"
         errs_ah, _, _ = dgd.verify_data(anti, dgd.ROOT, decl_map)
         self.assertTrue(any("Anti-homograph violation" in e for e in errs_ah), errs_ah)
 
@@ -285,6 +292,42 @@ class DaoliGlyphDagTests(unittest.TestCase):
                 b["rosetta_slot"] = "F1"
         errs_swap, _, _ = dgd.verify_data(bad_swap, dgd.ROOT, decl_map)
         self.assertTrue(any("slot-anchor pin mismatch (Check 19)" in e for e in errs_swap), errs_swap)
+
+    def test_rejects_stratified_lexical_substrate_tampers(self):
+        """Check 1 tamper tests: cross-stratum overlap, unobserved char allowed in unmapped_yet, pure_grammar > 20, missing key."""
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+
+        # 1. Cross-stratum duplicate between pure_grammar and logic_combinators, and between pure_grammar and unmapped_yet
+        dup = copy.deepcopy(data)
+        dup["lexical_substrate"]["pure_grammar"] += "且"
+        errs_dup, _, _ = dgd.verify_data(dup, dgd.ROOT, decl_map)
+        self.assertTrue(any("Overlap across lexical_substrate strata" in e for e in errs_dup), errs_dup)
+
+        dup_unmapped = copy.deepcopy(data)
+        dup_unmapped["lexical_substrate"]["pure_grammar"] += "如"
+        errs_dup_u, _, _ = dgd.verify_data(dup_unmapped, dgd.ROOT, decl_map)
+        self.assertTrue(any("Overlap across lexical_substrate strata" in e for e in errs_dup_u), errs_dup_u)
+
+        # 2. Unobserved CJK char in unmapped_yet is allowed (never rejected as "deadwood")
+        unobs = copy.deepcopy(data)
+        unobs["lexical_substrate"]["unmapped_yet"] += "乎"
+        errs_unobs, metrics_unobs, _ = dgd.verify_data(unobs, dgd.ROOT, decl_map)
+        self.assertEqual(errs_unobs, [], errs_unobs)
+        self.assertIn("乎", metrics_unobs["substrate_unobserved"])
+
+        # 3. pure_grammar exceeding 20 chars
+        over = copy.deepcopy(data)
+        over["lexical_substrate"]["pure_grammar"] += "乎哉矣焉耳"
+        errs_over, _, _ = dgd.verify_data(over, dgd.ROOT, decl_map)
+        self.assertTrue(any("lexical_substrate.pure_grammar length" in e and "> 20" in e for e in errs_over), errs_over)
+
+        # 4. Missing required keys in lexical_substrate (including unmapped_yet)
+        for missing_key in ("finite_numerals", "unmapped_yet"):
+            miss = copy.deepcopy(data)
+            del miss["lexical_substrate"][missing_key]
+            errs_miss, _, _ = dgd.verify_data(miss, dgd.ROOT, decl_map)
+            self.assertTrue(any("Missing required lexical_substrate keys" in e for e in errs_miss), errs_miss)
 
     def test_rejects_lean_source_mutations_for_checks_17_to_19(self):
         """Real source-file mutation tamper tests (private Stratum-3 decl, axiom, string-masked sorry,

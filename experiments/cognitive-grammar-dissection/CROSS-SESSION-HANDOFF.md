@@ -10,6 +10,9 @@
 > 3. **Objective #3 — True Pragmatic & Natural Language Layer:** Shared-context utterance transitions, principled underspecification, and graded/metric concept boundaries.
 > 4. **Objective #4 — End-to-End Compiler Fusion & Full-Set Falsification:** Fuse `CGG1 + CGG2 + CGG3` + `PRC1/2`/`daoli-wasm` and stress-test against the `~125`-theorem Stratified Full-Set Charter across Rings 1–3.
 
+> **[5 Dec 2026 — Ren Epistemic Correction: No "dead characters" / "0-sig fillers" (`依然未知`)]**
+> Per [Ren's 5 Dec directive](../../sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md): NEVER classify a character, combinator, or concept as "deadwood" (`死字`) or "safe to erase/ban" merely because it has `0` hits in a finite corpus or sample (e.g., `如` in `例如` exemplification and `如同` structural likeness). Zero hits means **still unknown / unmapped yet (`依然未知`)** — the regularity has not yet been discovered (Firewall 1 / Rule 2 & `gap_unsaid`). Keep 0-hit items explicitly in `unmapped_yet` rather than retiring or erasing them.
+
 This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, unified **`CGG v2.0`** synthesis, and **North-Star Objectives** directly from `main` without file conflicts.
 
 ---
@@ -44,7 +47,7 @@ This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and 
 - **Files to read on `main`:** `experiments/cognitive-grammar-dissection/{glue_74_anatomy.json,GLUE-74-ANATOMY.zh.md}`.
 - **Direct value:** Exhaustive `74/74` dissection of `strict_glue`:
   - `14` of the `28` `Class_I_CognitiveCombinator` glyphs are ALREADY in `PRC2.ParticleKind`; promote the remaining **`14`** (`相`, `全`, `必`, `能`, `互`, `皆`, `每`, `单`, `各`, `唯`, `假`, `得`, `真`, `可` — wait: check `glue_74_anatomy.json` for exact list of 14 unmapped `Class_I` chars!) plus high-frequency `Class_II` binders (`由` [derived=47], `其` [derived=39], `为`) in your next train.
-  - All `7` `Class_IV_RhetoricalSurface` glyphs (`乃, 亦, 如, 故, 既, 然, 虽`) have **`0`** appearances across `61` `native_signature_preview`s — safe to desugar losslessly (`虽 → ∧`, others erase).
+  - Note that the `7` `Class_IV_RhetoricalSurface` glyphs (`乃, 亦, 如, 故, 既, 然, 虽`) having **`0`** appearances across `61` `native_signature_preview`s only means their structural role is **still unknown / unmapped in that 61-preview sample (`依然未知`)** (e.g., `如` in `例如` exemplification and `如同` structural likeness, `故`, `既`, `虽`) — do **NOT** erase or ban them as "deadwood" (`死字`) or "0-sig fillers" (`虽 → ∧` only where explicitly mapped; keep unmapped items explicitly in `unmapped_yet` until their regularity is discovered).
 
 ### For `PRC1` (`order: 123`) & `daoli-wasm` (`daoli-compiler-walls`)
 - **Files to read on `main`:** `experiments/cognitive-grammar-dissection/{HARMONIZATION-CONTRACT.md,THEOREMS-61-DISSECTION-REPORT.zh.md}`.
