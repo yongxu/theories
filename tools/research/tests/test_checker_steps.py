@@ -541,5 +541,30 @@ class EnvironmentAudit(unittest.TestCase):
         self.assertEqual(re.findall(r'logInfo m!"(\w+)', text), ['AXIOMS', 'CONSTANTS'])
 
 
+class ThreadAndSlotDefaults(unittest.TestCase):
+    def test_with_lean_threads_bounds_lean_without_touching_wrappers_or_non_lean(self):
+        from unittest import mock
+        checker = load_checker()
+        with mock.patch.object(checker, 'LEAN_THREADS', 2):
+            self.assertEqual(checker.with_lean_threads(['/bin/lean', '-o', 'A.olean', 'A.lean']),
+                             ['/bin/lean', '-j2', '-o', 'A.olean', 'A.lean'])
+            self.assertEqual(checker.with_lean_threads(['/bin/lean', '+leanprover/lean4:v4.30.0-rc2', 'A.lean']),
+                             ['/bin/lean', '+leanprover/lean4:v4.30.0-rc2', '-j2', 'A.lean'])
+            self.assertEqual(checker.with_lean_threads(['/bin/lean', '--version']), ['/bin/lean', '--version'])
+            self.assertEqual(checker.with_lean_threads(['/bin/lean', '-j1', 'A.lean']), ['/bin/lean', '-j1', 'A.lean'])
+            self.assertEqual(checker.with_lean_threads(['python3', '-c', 'pass']), ['python3', '-c', 'pass'])
+
+    def test_default_lean_slots_respects_ram_budget(self):
+        from unittest import mock
+        checker = load_checker()
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('BECOMING_LEAN_SLOTS', None)
+            with mock.patch.object(os, 'cpu_count', return_value=12), \
+                 mock.patch.object(checker, '_system_ram_gib', return_value=32):
+                self.assertEqual(checker._default_lean_slots(), 5)
+            with mock.patch.dict(os.environ, {'BECOMING_LEAN_SLOTS': '3'}):
+                self.assertEqual(checker._default_lean_slots(), 3)
+
+
 if __name__ == '__main__':
     unittest.main()

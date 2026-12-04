@@ -4588,10 +4588,39 @@ def step_lock(key, quiet=120):
             handle.close()
 
 
+def _system_ram_gib():
+    """Physical RAM in GiB on this host, or None if unavailable."""
+    try:
+        if sys.platform == "darwin":
+            out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=5).strip()
+            return max(1, int(out) // (1024 ** 3))
+        if hasattr(os, "sysconf"):
+            pages = os.sysconf("SC_PHYS_PAGES")
+            page_size = os.sysconf("SC_PAGE_SIZE")
+            if pages > 0 and page_size > 0:
+                return max(1, (pages * page_size) // (1024 ** 3))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def _default_lean_slots():
+    """Default machine-wide Lean process cap: bounded by both CPU cores and ~6 GiB/slot RAM."""
+    given = os.environ.get("BECOMING_LEAN_SLOTS")
+    if given:
+        return max(1, int(given))
+    cpus = os.cpu_count() or 2
+    ram_gib = _system_ram_gib()
+    if ram_gib is not None:
+        return max(1, min(cpus, max(2, ram_gib // 6)))
+    return max(1, cpus)
+
+
 SLOTS = CACHE / "slots"
 # Lean processes run at once by this checker, check_fallible_inquiry.py and scratch_build.py, in every
 # worktree sharing the cache (`BECOMING_LEAN_SLOTS`).
-LEAN_SLOTS = max(1, int(os.environ.get("BECOMING_LEAN_SLOTS") or os.cpu_count() or 2))
+LEAN_SLOTS = _default_lean_slots()
+LEAN_THREADS = max(1, int(os.environ.get("BECOMING_LEAN_THREADS") or max(1, min(2, (os.cpu_count() or 2) // LEAN_SLOTS))))
 
 
 @contextmanager
@@ -4667,11 +4696,25 @@ def lean_step(command, step, base, origin=None, timeout=TIMEOUT, before=None):
         return Outcome(output, None, returncode, passed, seconds)
 
 
+def with_lean_threads(command):
+    """Bound per-process Lean worker threads (`-j`) unless already specified or not a Lean compile."""
+    cmd = list(command)
+    if not cmd or Path(str(cmd[0])).name != "lean":
+        return cmd
+    rest = [str(a) for a in cmd[1:]]
+    if "--version" in rest or any(a.startswith("-j") for a in rest):
+        return cmd
+    pos = 2 if len(cmd) > 1 and str(cmd[1]).startswith("+") else 1
+    cmd.insert(pos, f"-j{LEAN_THREADS}")
+    return cmd
+
+
 def run_lean(command, where, timeout, beat, every=10):
     """Lean in `where` as `subprocess.run` with `timeout` runs it (killed and `TimeoutExpired` raised at
     the timeout, killed on any other exception), calling `beat` every `every` seconds while it runs.
     Returns the exit code and the output, standard error merged."""
-    with subprocess.Popen(command, cwd=where, env={**os.environ, "LEAN_PATH": str(where)}, text=True,
+    cmd = with_lean_threads(command)
+    with subprocess.Popen(cmd, cwd=where, env={**os.environ, "LEAN_PATH": str(where)}, text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as process:
         started = time.monotonic()
         try:
@@ -4682,7 +4725,7 @@ def run_lean(command, where, timeout, beat, every=10):
                     return process.returncode, output
                 except subprocess.TimeoutExpired:
                     if time.monotonic() - started >= timeout:
-                        raise subprocess.TimeoutExpired(command, timeout)
+                        raise subprocess.TimeoutExpired(cmd, timeout)
                     beat()
         except BaseException:
             process.kill()
@@ -4690,7 +4733,7 @@ def run_lean(command, where, timeout, beat, every=10):
 
 
 # Lean steps run at once (`BECOMING_JOBS`); 1 runs them one at a time.
-JOBS = max(1, int(os.environ.get("BECOMING_JOBS") or (os.cpu_count() or 2) // 2))
+JOBS = max(1, int(os.environ.get("BECOMING_JOBS") or min(LEAN_SLOTS, max(1, (os.cpu_count() or 2) // 2))))
 
 
 def run_graph(tasks, jobs=JOBS):
@@ -5192,7 +5235,7 @@ def code_digest(functions):
 # stored under the same key with its own code is not taken. The rest of the checker (what a receipt
 # reports, the locks and slots) is not in it.
 RUNNER_FUNCTIONS = (_require, resolve_lean, source_file, imports_of, _imports, step_key, module_keys, reuse, store,
-                    lean_plan, write_files, lean_step, run_lean)
+                    lean_plan, write_files, lean_step, with_lean_threads, run_lean)
 RUNNER = code_digest(RUNNER_FUNCTIONS)
 
 

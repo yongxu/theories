@@ -558,7 +558,6 @@ def run_module_check(
     digest = core.audit_support.digest
     runner_id = digest(json.dumps({
         "engine": digest(helpers["module_checker.py"]),
-        "check_becoming": digest(helpers["check_becoming.py"]),
         "scanner": digest(helpers["audit_support.py"]),
         "core_runner": core.RUNNER,
     }, sort_keys=True).encode())
@@ -696,7 +695,7 @@ def run_module_check(
                     t0 = time.perf_counter()
                     with core.lean_slot(beat):
                         p = subprocess.run(
-                            command + args,
+                            core.with_lean_threads(command + args),
                             cwd=work,
                             env=env,
                             text=True,

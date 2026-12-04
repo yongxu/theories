@@ -231,6 +231,65 @@ def report(cache: Path) -> dict:
                           'all': trees}}
 
 
+def gate_dir(root: Path = ROOT) -> Path:
+    env_dir = os.environ.get('GATE_DIR')
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    common = git('rev-parse', '--git-common-dir', root=root).strip()
+    path = Path(common) if common else (root / '.git')
+    return (path if path.is_absolute() else (root / path).resolve()) / 'gate'
+
+
+def prune_gate(gdir: Path, days: float = 7.0, apply_prune: bool = False, now: float | None = None) -> dict:
+    """List or remove old `.git/gate/logs/*` and stale `.git/gate/passes/*` directories; never touches `slots/` or `batches/`."""
+    now = time.time() if now is None else now
+    cutoff = days * 86400
+    logs_remove, logs_keep = [], 0
+    logs_dir = gdir / 'logs'
+    if logs_dir.is_dir():
+        for item in sorted(os.scandir(logs_dir), key=lambda e: e.name):
+            if item.is_file(follow_symlinks=False):
+                try:
+                    mtime = item.stat(follow_symlinks=False).st_mtime
+                except OSError:
+                    continue
+                if now - mtime >= cutoff:
+                    logs_remove.append(item.name)
+                else:
+                    logs_keep += 1
+    passes_remove, passes_keep = [], 0
+    passes_dir = gdir / 'passes'
+    if passes_dir.is_dir():
+        for item in sorted(os.scandir(passes_dir), key=lambda e: e.name):
+            if item.is_dir(follow_symlinks=False):
+                try:
+                    newest = max([item.stat(follow_symlinks=False).st_mtime,
+                                  *(e.stat(follow_symlinks=False).st_mtime for e in os.scandir(item.path))])
+                except OSError:
+                    continue
+                if now - newest >= cutoff:
+                    passes_remove.append(item.name)
+                else:
+                    passes_keep += 1
+    out = {'gate_dir': str(gdir), 'days': days, 'applied': False,
+           'logs': {'remove': len(logs_remove), 'keep': logs_keep},
+           'passes': {'remove': len(passes_remove), 'keep': passes_keep}}
+    if apply_prune:
+        errors = []
+        for name in logs_remove:
+            try:
+                (logs_dir / name).unlink(missing_ok=True)
+            except OSError as exc:
+                errors.append(f'logs/{name}: {exc}')
+        for name in passes_remove:
+            target = passes_dir / name
+            if target.is_dir() and not target.is_symlink():
+                shutil.rmtree(target, ignore_errors=True)
+        out['applied'] = True
+        out['errors'] = errors
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -239,7 +298,14 @@ def main(argv=None) -> int:
     p.add_argument('--scratch-hours', type=float, default=12.0)
     p.add_argument('--steps-days', type=float, default=3.0)
     p.add_argument('--apply', action='store_true', help='remove what the plan names; without it nothing is removed')
+    pg = sub.add_parser('prune-gate', help='remove old .git/gate/logs and stale pass directories')
+    pg.add_argument('--days', type=float, default=7.0)
+    pg.add_argument('--apply', action='store_true', help='remove what the plan names; without it nothing is removed')
     args = parser.parse_args(argv)
+    if args.command == 'prune-gate':
+        out = prune_gate(gate_dir(), args.days, args.apply)
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return 1 if out.get('errors') else 0
     cache = cache_root()
     if args.command == 'report':
         print(json.dumps(report(cache), ensure_ascii=False, indent=1))
