@@ -1416,6 +1416,16 @@ def run_check(write_receipt: bool) -> int:
 # ---------------------------------------------------------------------------
 
 CT_DIR = LEAN_DIR / "compiler-target"
+CT_RECEIPT_SCOPE = (
+    "Isolated 3-layer CompilerTarget verification across CompilerTarget (0-axiom Init-only "
+    "relational kernel facade, polymorphic coupledPairScale, and 20 1:1 Daoli.EN.Target ASCII "
+    "mirrors), CompilerTarget.Way (0-axiom SeeingTheWay adapter), CompilerTarget.Periphery "
+    "(Std3 Mathlib bridge), and isolated DaoliDSL provenance/Firewall-2 syntax layer. "
+    "What is not proved: empirical premise recognition on real-world or finite logs "
+    "(PremiseRecognition, Rule 2 correspondence is not checked), unbounded non-finite refutation "
+    "beyond Target B bounds, normative Stratum-3 commitments (ParamIndep / not_entails), and "
+    "Mathlib periphery theorems outside CompilerTarget.Periphery."
+)
 CT_MODULES = (
     "CompilerTarget",
     "CompilerTarget.Way",
@@ -2124,6 +2134,7 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                 "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
                 "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "status": "passed",
+                "scope": CT_RECEIPT_SCOPE,
                 "source_paths": source_paths,
                 "source_sha256": source_sha256,
                 "modules": reports,

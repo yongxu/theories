@@ -20,6 +20,11 @@ sitting cleanly above `Becoming.Kernel.*`, `ConstructiveSynthesis.ReflectiveCapt
   `unsafe`, `implemented_by`.
 - Zero Stratum-3 glyphs (`生`, `计`, `愿`) in any authored declaration or notation name.
 - Every theorem in `Daoli.Target` has a 1:1 exact ASCII mirror in `Daoli.EN.Target`.
+
+What is not proved: empirical premise recognition on real-world or finite logs (`PremiseRecognition`,
+Rule 2 correspondence is not checked), unbounded non-finite refutation beyond Target B bounds,
+normative Stratum-3 commitments (`ParamIndep` / `not_entails` blocks derivation), and Mathlib
+periphery theorems outside `CompilerTarget.Periphery`.
 -/
 
 namespace Daoli.Target

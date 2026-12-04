@@ -4,9 +4,10 @@
   "bridge_module": "CompilerTarget",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T232727.054959Z",
-  "verified_utc": "2026-12-03T23:27:27Z",
+  "utc": "20261204T064908.609696Z",
+  "verified_utc": "2026-12-04T06:49:08Z",
   "status": "passed",
+  "scope": "Isolated 3-layer CompilerTarget verification across CompilerTarget (0-axiom Init-only relational kernel facade, polymorphic coupledPairScale, and 20 1:1 Daoli.EN.Target ASCII mirrors), CompilerTarget.Way (0-axiom SeeingTheWay adapter), CompilerTarget.Periphery (Std3 Mathlib bridge), and isolated DaoliDSL provenance/Firewall-2 syntax layer. What is not proved: empirical premise recognition on real-world or finite logs (PremiseRecognition, Rule 2 correspondence is not checked), unbounded non-finite refutation beyond Target B bounds, normative Stratum-3 commitments (ParamIndep / not_entails), and Mathlib periphery theorems outside CompilerTarget.Periphery.",
   "source_paths": {
     "CompilerTarget": "compiler-target/CompilerTarget.lean",
     "CompilerTarget.Way": "compiler-target/CompilerTarget/Way.lean",
@@ -14,7 +15,7 @@
     "DaoliDSL": "compiler-target/DaoliDSL.lean"
   },
   "source_sha256": {
-    "CompilerTarget": "472ec3a0846f6a2dec981656c2ad9ed433623d6e6100566cd8373f9351271f12",
+    "CompilerTarget": "c44fb42a3c4f2fd76d8a95f83c1c205a9ec073caec23cd683e7f96dd4b804402",
     "CompilerTarget.Way": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
     "CompilerTarget.Periphery": "71542e78509505b22846a885a2e2120638b69264122f88a6bcfe9fee10aeb089",
     "DaoliDSL": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f"
@@ -2547,8 +2548,8 @@
         "Init",
         "OpenOntology.Core"
       ],
-      "source_sha256": "472ec3a0846f6a2dec981656c2ad9ed433623d6e6100566cd8373f9351271f12",
-      "olean_sha256": "2b1eed9f3257a72e12f823622a19dacad2830118a58983ab643d8ffa56ed3aa6"
+      "source_sha256": "c44fb42a3c4f2fd76d8a95f83c1c205a9ec073caec23cd683e7f96dd4b804402",
+      "olean_sha256": "3cda3c03ed939c0c7a6ce84612ee9d5c435ae018b0892cff0e07c4d2913ff04e"
     },
     "CompilerTarget.Way": {
       "closure": [
