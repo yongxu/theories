@@ -2,7 +2,7 @@
 
 > **总认证状态（Firewall 1 / Rule 2）：** `NEVER_CERTIFIED_BY_FINITE_LOGS`
 > **DAG 基线版本：** `schema_version = 2.6.0`
-> **实验二集成状态：** `pending_integration` (`standalone_pre_integration`)
+> **实验二集成状态：** `PASS` (`integrated_verification`)
 
 ---
 
@@ -47,9 +47,10 @@
 
 ## 实验二：Lean Padoa 独立性、归约等价与多义无损编码交叉检验
 
-- **模式：** `standalone_pre_integration` · **状态：** `pending_integration`
-- **收据路径：** `experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json` (`receipt_found = False`)
+- **模式：** `integrated_verification` · **状态：** `PASS`
+- **收据路径：** `experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json` (`receipt_found = True`)
 - **本地归约表校验：** A 级复音 `22` + 单字 `53` · B 级 `2` · 问题 `0`
+- **已审计定理数：** `58` · **公理违规：** `0` · **Padoa 缺失：** `[]`
 
 ---
 

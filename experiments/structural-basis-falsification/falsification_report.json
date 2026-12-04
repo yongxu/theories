@@ -1955,33 +1955,75 @@
   },
   "experiment_2": {
     "experiment": "Experiment 2: Lean Independence & Reduction Cross-Check",
-    "mode": "standalone_pre_integration",
-    "status": "pending_integration",
+    "mode": "integrated_verification",
+    "status": "PASS",
     "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
-    "receipt_found": false,
+    "receipt_sha256": "71a2d86d6a683113d5fdcc0f226fbf96358bbed17335fec4dc917a7ffea0e68d",
+    "receipt_found": true,
+    "theorem_count_audited": 58,
+    "axiom_violations": {},
+    "padoa_independence": {
+      "required_anchors": [
+        "core_not_independent",
+        "core_ought_independent"
+      ],
+      "required_min_count": 11,
+      "matched_anchors": [
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_ought_independent"
+      ],
+      "missing_anchors": [],
+      "all_independent_theorems": [
+        "StructuralBasis.MinimalGenerators.core_and_independent",
+        "StructuralBasis.MinimalGenerators.core_eq_independent",
+        "StructuralBasis.MinimalGenerators.core_factor_independent",
+        "StructuralBasis.MinimalGenerators.core_forall_independent",
+        "StructuralBasis.MinimalGenerators.core_indexical_independent",
+        "StructuralBasis.MinimalGenerators.core_measure_independent",
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_ought_independent",
+        "StructuralBasis.MinimalGenerators.core_reach_independent",
+        "StructuralBasis.MinimalGenerators.core_step_independent",
+        "StructuralBasis.MinimalGenerators.core_zhe_independent"
+      ]
+    },
+    "fiber_polysemy": {
+      "slotDisjoint_iff_lossless_polysemy_found": [
+        "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy"
+      ],
+      "same_slot_clique_causes_fw2_leak_found": [
+        "StructuralBasis.FiberPolysemy.same_slot_clique_causes_fw2_leak"
+      ]
+    },
+    "diagonal_wall_found": [
+      "StructuralBasis.MinimalGenerators.stratified_meta_diagonal_wall"
+    ],
+    "reduction_iff_theorems_found": [
+      "StructuralBasis.FiberPolysemy.lossless_polysemy_iff_closed_fibers",
+      "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy",
+      "StructuralBasis.MinimalGenerators.buran_iff_not_so",
+      "StructuralBasis.MinimalGenerators.er_iff_eryi",
+      "StructuralBasis.MinimalGenerators.fei_iff_not_eq",
+      "StructuralBasis.MinimalGenerators.fouze_iff_not_then",
+      "StructuralBasis.MinimalGenerators.he_iff_why_not",
+      "StructuralBasis.MinimalGenerators.mi_iff_wu",
+      "StructuralBasis.MinimalGenerators.mie_iff_wu",
+      "StructuralBasis.MinimalGenerators.po_iff_not_ke",
+      "StructuralBasis.MinimalGenerators.raner_iff_so_yet",
+      "StructuralBasis.MinimalGenerators.suiran_iff_although_so",
+      "StructuralBasis.MinimalGenerators.wang_iff_wu",
+      "StructuralBasis.MinimalGenerators.wu_prohib_iff_not_ought",
+      "StructuralBasis.MinimalGenerators.yu_variant_iff_yu",
+      "StructuralBasis.MinimalGenerators.zhan_iff_zhi_yan",
+      "StructuralBasis.MinimalGenerators.zhu_iff_zhi_yu",
+      "StructuralBasis.MinimalGenerators.zhu_plural_iff_all"
+    ],
     "reduction_table_check": {
       "a_grade_compound_count": 22,
       "a_grade_single_count": 53,
       "b_grade_disputed_count": 2,
       "issues": [],
       "valid": true
-    },
-    "required_at_integration": {
-      "axioms_expected": [],
-      "padoa_independence_anchors": [
-        "core_not_independent",
-        "core_ought_independent"
-      ],
-      "padoa_independence_min_count": 11,
-      "diagonal_wall": "stratified_meta_diagonal_wall",
-      "fiber_polysemy_theorems": [
-        "slotDisjoint_iff_lossless_polysemy",
-        "same_slot_clique_causes_fw2_leak"
-      ],
-      "boundary_theorems": [
-        "no_upward_leakage_acyclic",
-        "domain_hijack_breaks_polymorphism"
-      ]
     },
     "failures": []
   },
