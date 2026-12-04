@@ -311,6 +311,132 @@ Definitions and types:
 
 </details>
 
+<a id="module-96b4061d5449"></a>
+
+<details>
+<summary>CompilerTarget.lean — 51 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `Becoming.PremiseRecognition`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `OpenOntology.Core`, `DaoliNativeKernel`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Daoli.Target.admissibleHandoffProj_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L97) | 97 |
+| [Daoli.Target.«偶环中和守核_泛»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L136) | 136 |
+| [Daoli.Target.«偶环中和守核»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L163) | 163 |
+| [Daoli.Target.«同盲不可两全»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L166) | 166 |
+| [Daoli.Target.«察转早于三限»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L169) | 169 |
+| [Daoli.Target.«独不推义»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L172) | 172 |
+| [Daoli.Target.«独不推义_定»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L175) | 175 |
+| [Daoli.Target.«窗验不证全»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L178) | 178 |
+| [Daoli.Target.«错局无全序»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L181) | 181 |
+| [Daoli.Target.«返大于守»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L184) | 184 |
+| [Daoli.Target.«撤接保返»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L187) | 187 |
+| [Daoli.Target.«自指无全言»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L190) | 190 |
+
+Definitions and types:
+
+- `abbrev` [Daoli.Target.agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L35) (L35)
+- `abbrev` [Daoli.Target.«际»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L36) (L36)
+- `abbrev` [Daoli.Target.«同»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L37) (L37)
+- `abbrev` [Daoli.Target.«界同»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L38) (L38)
+- `abbrev` [Daoli.Target.«拟确»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L39) (L39)
+- `abbrev` [Daoli.Target.«承»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L40) (L40)
+- `abbrev` [Daoli.Target.«闭»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L41) (L41)
+- `abbrev` [Daoli.Target.«核»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L42) (L42)
+- `abbrev` [Daoli.Target.«守步»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L43) (L43)
+- `abbrev` [Daoli.Target.«独»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L44) (L44)
+- `abbrev` [Daoli.Target.«返»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L45) (L45)
+- `abbrev` [Daoli.Target.«几»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L46) (L46)
+- `abbrev` [Daoli.Target.«解锁»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L47) (L47)
+- `abbrev` [Daoli.Target.«可撤»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L48) (L48)
+- `abbrev` [Daoli.Target.ObsMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L81) (L81)
+- `structure` [Daoli.Target.HandoffMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L85) (L85)
+- `def` [Daoli.Target.admissibleHandoffProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L90) (L90)
+- `abbrev` [Daoli.Target.SimMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L106) (L106)
+- `def` [Daoli.Target.coupledPairScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L120) (L120)
+- `abbrev` [Daoli.EN.Target.agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L201) (L201)
+- `abbrev` [Daoli.EN.Target.window_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L202) (L202)
+- `abbrev` [Daoli.EN.Target.escapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L203) (L203)
+- `abbrev` [Daoli.EN.Target.ObsMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L204) (L204)
+- `abbrev` [Daoli.EN.Target.HandoffMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L205) (L205)
+- `abbrev` [Daoli.EN.Target.admissibleHandoffProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L206) (L206)
+- `abbrev` [Daoli.EN.Target.SimMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L207) (L207)
+- `abbrev` [Daoli.EN.Target.coupledPairScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L208) (L208)
+- `abbrev` [Daoli.EN.Target.admissibleHandoffProj_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L210) (L210)
+- `abbrev` [Daoli.EN.Target.cyclic_pair_scale_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L211) (L211)
+- `abbrev` [Daoli.EN.Target.cyclic_pair_neutral_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L212) (L212)
+- `abbrev` [Daoli.EN.Target.quotient_blindness_no_exact_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L213) (L213)
+- `abbrev` [Daoli.EN.Target.reflective_competing_clocks_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L214) (L214)
+- `abbrev` [Daoli.EN.Target.param_indep_cannot_entail_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L215) (L215)
+- `abbrev` [Daoli.EN.Target.param_indep_cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L216) (L216)
+- `abbrev` [Daoli.EN.Target.finite_prefix_monitor_cannot_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L217) (L217)
+- `abbrev` [Daoli.EN.Target.total_refutes_crossed_relations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L218) (L218)
+- `abbrev` [Daoli.EN.Target.open_future_strictly_stronger_than_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L219) (L219)
+- `abbrev` [Daoli.EN.Target.revocable_handoff_preserves_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L220) (L220)
+- `abbrev` [Daoli.EN.Target.diagonal_unfolds_incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean#L221) (L221)
+
+</details>
+
+<a id="module-d6859d41c5bb"></a>
+
+<details>
+<summary>Periphery.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean`
+
+Imports: `CompilerTarget`, `OperationalSpace.Base`, `OperationalSpace.DonskerVaradhan`, `UmegakiDPI.Core`, `SymbolicFlow.Tripartite`, `DaoliNativePeriphery`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Daoli.Target.Periphery.«渠映取值»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L30) | 30 |
+| [Daoli.Target.Periphery.«险差即熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L36) | 36 |
+| [Daoli.Target.Periphery.umegakiRelEnt_dpi_kraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L42) | 42 |
+| [Daoli.Target.Periphery.residual_passthrough_contracts_and_tracks_moving_ground](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L48) | 48 |
+
+Definitions and types:
+
+- `abbrev` [Daoli.Target.Periphery.«渠映»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L23) (L23)
+- `abbrev` [Daoli.Target.Periphery.«量渠映»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L24) (L24)
+- `abbrev` [Daoli.EN.TargetPeriphery.operationalChannelMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L69) (L69)
+- `abbrev` [Daoli.EN.TargetPeriphery.krausChannelMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L70) (L70)
+- `abbrev` [Daoli.EN.TargetPeriphery.operationalChannelMap_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L71) (L71)
+- `abbrev` [Daoli.EN.TargetPeriphery.dv_gap_eq_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L72) (L72)
+- `abbrev` [Daoli.EN.TargetPeriphery.umegakiRelEnt_dpi_kraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L73) (L73)
+- `abbrev` [Daoli.EN.TargetPeriphery.residual_passthrough_contracts_and_tracks_moving_ground](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean#L74) (L74)
+
+</details>
+
+<a id="module-3891307f27fa"></a>
+
+<details>
+<summary>Way.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean`
+
+Imports: `CompilerTarget`, `SeeingTheWay.NonDualityAndWay`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Daoli.Target.Way.«跨种同道收敛»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L44) | 44 |
+
+Definitions and types:
+
+- `abbrev` [Daoli.Target.Way.«同观»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L16) (L16)
+- `abbrev` [Daoli.Target.Way.«十合见道结论»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L22) (L22)
+- `abbrev` [Daoli.EN.TargetWay.coObservation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L70) (L70)
+- `abbrev` [Daoli.EN.TargetWay.SeeingTheWayBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L71) (L71)
+- `abbrev` [Daoli.EN.TargetWay.cross_species_way_converges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean#L72) (L72)
+
+</details>
+
 <a id="module-b3f5dd8cb3fc"></a>
 
 <details>

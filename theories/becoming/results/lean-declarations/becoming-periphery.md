@@ -11,11 +11,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 167 modules are listed on 2 parts of about equal size, the largest 778,925 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 170 modules are listed on 2 parts of about equal size, the largest 780,229 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/becoming-periphery-part-1.md) | 77, from AffectiveAttractorsCore.lean to AsymmetricZhige.lean | 2,164 |
+| [Part 1 of 2](../lean-declarations/becoming-periphery-part-1.md) | 80, from AffectiveAttractorsCore.lean to AsymmetricZhige.lean | 2,181 |
 | [Part 2 of 2](../lean-declarations/becoming-periphery-part-2.md) | 90, from BasinSelectionFirewall.lean to SlowingDown.lean | 2,265 |
 
 | Module | Page | theorem/lemma |
@@ -24,6 +24,9 @@ This group's 167 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-bc208760b971"></a>[AlignmentReals.lean](../lean-declarations/becoming-periphery-part-1.md#module-bc208760b971) | part 1 | 61 |
 | <a id="module-276654d59928"></a>[BecomingReals.lean](../lean-declarations/becoming-periphery-part-1.md#module-276654d59928) | part 1 | 31 |
 | <a id="module-5b5a065f08cd"></a>[FallibleInquiry.lean](../lean-declarations/becoming-periphery-part-1.md#module-5b5a065f08cd) | part 1 | 31 |
+| <a id="module-96b4061d5449"></a>[CompilerTarget.lean](../lean-declarations/becoming-periphery-part-1.md#module-96b4061d5449) | part 1 | 12 |
+| <a id="module-d6859d41c5bb"></a>[Periphery.lean](../lean-declarations/becoming-periphery-part-1.md#module-d6859d41c5bb) | part 1 | 4 |
+| <a id="module-3891307f27fa"></a>[Way.lean](../lean-declarations/becoming-periphery-part-1.md#module-3891307f27fa) | part 1 | 1 |
 | <a id="module-b3f5dd8cb3fc"></a>[OpenConcern.lean](../lean-declarations/becoming-periphery-part-1.md#module-b3f5dd8cb3fc) | part 1 | 0 |
 | <a id="module-4c8c36b5536b"></a>[Core.lean](../lean-declarations/becoming-periphery-part-1.md#module-4c8c36b5536b) | part 1 | 27 |
 | <a id="module-2874ecb8dd46"></a>[CrossLayerCondensation.lean](../lean-declarations/becoming-periphery-part-1.md#module-2874ecb8dd46) | part 1 | 21 |

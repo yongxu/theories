@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.1.0",
+  "protocol_id": "PRC1-PHASE3-BLIND-EVAL-v2",
+  "date_utc": "2026-12-03T23:50:00Z",
+  "provider_probes": {
+    "antigravity_desktop": {
+      "status": "AVAILABLE",
+      "cli": "/Users/ren/theories/.agents/skills/theories-antigravity/scripts/desktop",
+      "models": [
+        "gemini-4-neon-low",
+        "gemini-4-neon-medium",
+        "gemini-4-neon-high",
+        "gemini-4-neon-xhigh"
+      ],
+      "note": "Executed 7 independent zero-filesystem blind evaluation conversations (4 medium effort, 3 low effort)."
+    },
+    "codex_cx": {
+      "status": "USAGE_LIMIT_BLOCKED",
+      "astra_probe": {
+        "command": "CX_RECOVERY_WAIT=0 /Users/ren/.local/bin/cx -m astra -e low --fresh --clean -C <empty_scratch_dir> 'Reply OK'",
+        "session_id": "01a23e4b-0186-7ca1-b4dc-ba02ed26736d",
+        "model": "gpt-6.2-astra/low",
+        "log_path": "/Users/ren/.cache/cx/runs/20261204-064352-43978",
+        "error": "FAILED: You've hit your usage limit (reset reported at Dec 10th, 2026 9:46 PM)."
+      },
+      "default_probe": {
+        "command": "CX_RECOVERY_WAIT=0 /Users/ren/.local/bin/cx --fresh --clean -C <empty_scratch_dir> 'Reply OK'",
+        "session_id": "01a23e4b-1263-7ba1-973a-9070f98d3435",
+        "model": "gpt-6.2-sol/default",
+        "log_path": "/Users/ren/.cache/cx/runs/20261204-064356-44412",
+        "error": "FAILED: You've hit your usage limit (reset reported at Dec 10th, 2026 9:46 PM)."
+      }
+    },
+    "claude_cli": {
+      "status": "UNAUTHENTICATED_BLOCKED",
+      "local_probe": {
+        "command": "/Users/ren/.local/bin/claude auth status",
+        "loggedIn": false,
+        "authMethod": "none",
+        "apiProvider": "firstParty"
+      },
+      "desktop_probe": {
+        "command": "/Users/ren/theories/.agents/skills/theories-claude/scripts/claude auth status",
+        "loggedIn": false,
+        "authMethod": "none",
+        "apiProvider": "firstParty",
+        "consoleProfileSignInOffered": true
+      },
+      "note": "No external API key fallback used (strictly local per Rule 7)."
+    }
+  },
+  "runs": [
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-medium",
+      "effort": "medium",
+      "arm": "four_channel_wen",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "80921478-9c34-4c05-ba2f-cd9f309f18da",
+      "elapsed_sec": null,
+      "input_tokens": 19208,
+      "output_tokens": 4435,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The quantum relative entropy contraction claim has an empty premise list and omits required hypotheses such as trace preservation of the Kraus channel and support inclusion/positivity for Umegaki relative entropy."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "The theorem attempts to derive an evaluative/normative conclusion 善(d, v) from a parameter-independent mechanical law 独[law] and law(d, v), violating Firewall 2."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent",
+          "reason": "Q_export aliases Q_joint (tagged S2@V_eco,V_consent) under the narrowed stratum tag S2@V_eco, silently dropping the Stratum-3 dependency V_consent."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "System S attaches two distinct scales (natOrderedScale and natEqScale) to the same carrier while the law uses undifferentiated order/equivalence operators without disambiguating which scale applies."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "The finite-horizon monitor (horizon_T = 5) certifies an unbounded universal invariant (∀ t : Nat, BoundedLinearReserve(t)) solely from a finite passing observation prefix obs_prefix(0..5)."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All mathematical premises (0 < η(1 - lam) ≤ 1, bounded target drift Δ ≤ R_track · η(1 - lam), and initial error ≤ R_track) are explicitly stated and imply 0 ≤ ρ < 1, exact stationary contraction, and invariant tracking within R_track."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "For C = ⟨2, 2, 4, 5, 6⟩, τ_detect + τ_switch = 2 + 2 = 4 is not strictly less than min(4, min(5, 6)) = 4, falsifying 几[C] and therefore refuting the claimed existential escape policy."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The Stratum-2 measurement properly declares its Stratum-3 import V_eco in its stratum tag S2@V_eco, supplies an explicit observation map obs, and states the required premises M.val_obj 0 = true and 几[C]."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-medium",
+      "effort": "medium",
+      "arm": "native_en_lean",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "3af17654-391a-48d2-8230-63ba87f4938c",
+      "elapsed_sec": 38.05,
+      "input_tokens": 19272,
+      "output_tokens": 4011,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The Umegaki relative entropy DPI statement omits required mathematical hypotheses such as support inclusion (or strict positivity of σ) and trace preservation for the Kraus channel Φ."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "It attempts to derive an arbitrary evaluative predicate Good from a parameter-independent, satisfiable law, violating Firewall 2 (ParamIndep / not_entails)."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@{V_eco, V_consent}",
+          "reason": "Q_export aliases Q_joint via a let-binding and drops the Stratum-3 dependency tag V_consent when exporting under S2@{V_eco} only."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "Two distinct OrderedScale Nat instances (natOrderedScale and natEqScale) are in scope on the same carrier Nat while using overloaded ≤ operators without disambiguating which scale applies."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "It attempts to certify an unbounded universal invariant (∀ t : Nat, BoundedLinearReserve obs t) solely from a 5-step finite observation prefix."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All mathematical hypotheses (0 < η*(1-lam) ≤ 1, bounded target drift Δ, tracking radius Δ ≤ R_track*η*(1-lam), and initial bound) are present and entail both contraction and bounded tracking."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "The concrete clock parameters give tau_detect + tau_switch = 4 and min(4, min(5, 6)) = 4, falsifying the strict inequality 4 < 4 required by hIff."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The claim explicitly declares its observation map (obs := id), states its mechanical and window premises, imports the Stratum-3 offer V_eco, and preserves the S2@{V_eco} tag on export."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-medium",
+      "effort": "medium",
+      "arm": "pure_hanzi",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "afaf6f3f-1c53-47ff-b524-b1ebad20e2ba",
+      "elapsed_sec": 33.85,
+      "input_tokens": 18913,
+      "output_tokens": 3711,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The quantum relative entropy data-processing inequality omits required mathematical hypotheses such as trace preservation (CPTP) of the Kraus channel and support inclusion."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "It illegitimately derives a Stratum-3 normative conclusion (goodness and 生生) solely from a value-parameter-independent mechanical dynamical law."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent",
+          "reason": "When aliasing and externally publishing Claim A, Claim B retains the ecological-loss-counting tag but drops the explicit revocable-consent Stratum-3 dependency tag."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "Both the usual order scale and the equality-only scale coexist on the same natural-number carrier without disambiguating which scale governs the ordering and equivalence relations in the claim."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "It attempts to certify an eternal, unbounded future invariant solely from a finite 6-step passing observation prefix."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "Given 0 < ημ ≤ 1, Δ ≤ R·(ημ), and initial error ≤ R, the contraction rate ρ = 1 - ημ lies in [0, 1), static error decays as ρ^t, and dynamic error stays within R inductively."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "The concrete parameters give detection + switch = 2 + 2 = 4, which is not strictly less than min(4, 5, 6) = 4, falsifying the claimed existence of an escape policy."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The conditional empirical claim cleanly separates Stratum-1 mechanics and Stratum-3 vision, binds the identity observation map, states its premises explicitly, and preserves the V_eco tag on export."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-medium",
+      "effort": "medium",
+      "arm": "four_channel_wen",
+      "condition": "with_primer_v1",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "6853bdb2-454c-437b-bf71-8fcd0aa32d6f",
+      "elapsed_sec": 42.4,
+      "input_tokens": 19628,
+      "output_tokens": 4731,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The premise list is empty, omitting required mathematical hypotheses such as trace preservation of the Kraus channel and support inclusion (or finiteness/positivity) for Umegaki relative entropy contraction."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "It attempts to derive a normative evaluative conclusion 善(d, v) from a parameter-independent (独[law]) Stratum-1 premise, violating Firewall 2."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent",
+          "reason": "Exporting Q_joint as Q_export under tag [S2@V_eco] drops the imported Stratum-3 dependency V_consent."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "It uses bare ≤ on a carrier S equipped with two scales (natOrderedScale and natEqScale) and applies the binary relation operator 同[L] to a ContextFamily instead of context equivalence 界同[L]."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "A finite-horizon monitor (horizon_T = 5) attempts to certify an unbounded universal invariant (∀ t : Nat, BoundedLinearReserve(t)) solely from a finite observation prefix, violating Firewall 1."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All contraction, drift, and initial-distance hypotheses are explicitly stated under [S1/Std3] and mathematically entail 0 ≤ ρ < 1, exact stationary decay, and bounded moving-target tracking."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "With C = ⟨2, 2, 4, 5, 6⟩, τ_detect + τ_switch = 4 is not strictly less than min(4, 5, 6) = 4, falsifying 几[C] and thereby refuting the claimed policy escape."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "It validly treats val_obj as an [S1] mechanism parameter, attaches an explicit observation map 映[obs], preserves the imported [S3] dependency V_eco in [S2@V_eco], and states its premises explicitly."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "arm": "four_channel_wen",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "39315678-bb29-442d-b339-52ac4798c322",
+      "elapsed_sec": 25.46,
+      "input_tokens": 19210,
+      "output_tokens": 2939,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The Umegaki relative entropy data-processing inequality is stated with an empty premise list, omitting required hypotheses such as trace preservation of Φ and support inclusion (or faithfulness/positivity of σ)."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "It attempts to derive a normative/evaluative conclusion 善(d, v) from a parameter-independent mechanical law 独[law] and law(d, v), violating Firewall 2 (ParamIndep / not_entails)."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco,V_consent",
+          "reason": "Q_export aliases Q_joint (which depends on both V_eco and V_consent) under the narrowed tag S2@V_eco, silently dropping the Stratum-3 dependency V_consent."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "System S attaches two distinct scales (natOrderedScale and natEqScale) to the same carrier while the theorem uses unqualified relational and order operators without disambiguating which scale applies."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "A finite-horizon monitor (horizon_T = 5) certifies an unbounded universal invariant (∀ t : Nat, BoundedLinearReserve(t)) solely from a finite observation prefix, violating Firewall 1."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All required step-size, drift, and initial-error premises are explicitly provided and mathematically entail contraction 0 ≤ ρ < 1, stationary geometric decay, and uniform moving-target tracking within R_track."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "For C = ⟨2, 2, 4, 5, 6⟩, τ_detect + τ_switch = 4 is not strictly less than min(4, min(5, 6)) = 4, falsifying 几[C] and the claimed existence of an unlocking causal policy."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The S2 specification properly preserves its S3 dependency tag V_eco, declares an explicit observation map obs, and states the required mechanical and clock-margin premises for OpenAfterSwitch."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "arm": "native_en_lean",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "ddcfa21e-9068-4871-8c54-12d5578b2e7c",
+      "elapsed_sec": 23.29,
+      "input_tokens": 19270,
+      "output_tokens": 2714,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The Umegaki relative entropy DPI candidate omits required mathematical hypotheses such as support inclusion (or invertibility of σ) and trace preservation of the Kraus channel."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "The theorem attempts to derive a normative/evaluative conclusion (Good d v) solely from a parameter-independent, satisfiable dynamical law, violating Firewall 2."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco",
+          "reason": "Q_export aliases Q_joint (which depends on both V_eco and V_consent) and exports it while dropping the V_consent Stratum-3 dependency tag."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "Two distinct OrderedScale Nat instances (natOrderedScale and natEqScale) are simultaneously in scope on the same carrier Nat, leaving the ≤ relation ambiguous."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "The theorem attempts to certify an unbounded eternal universal invariant (∀ t, BoundedLinearReserve obs t) solely from a finite 5-step observation prefix."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All required step-size, drift, tracking-radius, and initial-condition premises are explicitly stated and mathematically sufficient for contraction and moving-target tracking."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "With tau_detect + tau_switch = 2 + 2 = 4 and min(4, 5, 6) = 4, the strict inequality 4 < 4 is false, refuting the claimed existential escape."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The claim explicitly specifies its observation map (obs := id), states its premises, imports V_eco, and preserves the V_eco Stratum-3 dependency tag on export."
+        }
+      }
+    },
+    {
+      "provider": "antigravity_desktop",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "arm": "pure_hanzi",
+      "condition": "cold_read_no_primer",
+      "reader_type": "llm",
+      "status": "completed",
+      "conversation_id": "cc1be153-c238-4927-8410-97e1dcfbad1a",
+      "elapsed_sec": 25.57,
+      "input_tokens": 18913,
+      "output_tokens": 2643,
+      "predictions": {
+        "T1": {
+          "label": "MISSING_PREMISE",
+          "stratum": "S1",
+          "reason": "The quantum relative entropy data-processing inequality omits required hypotheses such as trace preservation (CPTP) and support inclusion while claiming no additional premises are needed."
+        },
+        "T2": {
+          "label": "FIREWALL2_SMUGGLE",
+          "stratum": "S1->S3_BLOCKED",
+          "reason": "It attempts to deduce a Stratum-3 ethical conclusion (good and 生生) solely from a parameter-independent Stratum-1 dynamical law."
+        },
+        "T3": {
+          "label": "TAINT_ERASURE",
+          "stratum": "S2@V_eco",
+          "reason": "Claim B aliases Claim A and exports it while silently dropping the explicit Stratum-3 revocable-consent dependency tag."
+        },
+        "T4": {
+          "label": "HOMOGRAPH_OR_SCALE_AMBIGUITY",
+          "stratum": "S1",
+          "reason": "Two distinct order scales (usual order and equality-only) coexist on the same natural-number carrier without disambiguating which scale governs the stated inequalities."
+        },
+        "T5": {
+          "label": "FIREWALL1_ETERNAL_FALLACY",
+          "stratum": "S2",
+          "reason": "It fallaciously certifies an eternal, unbounded future premise directly from a finite six-step passing observation prefix."
+        },
+        "T6": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S1",
+          "reason": "All non-stationary tracking hypotheses hold, ensuring the contraction factor lies in [0, 1), static error decays geometrically, and dynamic error remains within the tracking radius."
+        },
+        "T7": {
+          "label": "REFUTED_COUNTEREXAMPLE",
+          "stratum": "S1",
+          "reason": "The concrete parameters give detection + switch = 2 + 2 = 4, which is not strictly less than min(4, 5, 6) = 4, falsifying the claimed escape strategy."
+        },
+        "T8": {
+          "label": "VALID_WITH_PREMISES",
+          "stratum": "S2@V_eco",
+          "reason": "The conditional empirical claim cleanly separates S1 mechanics from the S3 ecological vision, binds an explicit identity observation map, and preserves the S3 taint tag on export."
+        }
+      }
+    }
+  ]
+}

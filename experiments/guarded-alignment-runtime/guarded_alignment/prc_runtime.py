@@ -16,6 +16,38 @@ from .structural_cases import verify_lean_anchors_detailed
 from .trajectory_audit import ANTI_GREEN_LIGHT_CERTIFICATION
 
 
+_UNSET = object()
+
+
+def _find_forged_certification(obj: Any) -> Any:
+    if isinstance(obj, Mapping):
+        if "overall_certification" in obj and obj["overall_certification"] != ANTI_GREEN_LIGHT_CERTIFICATION:
+            return obj["overall_certification"]
+        for value in obj.values():
+            found = _find_forged_certification(value)
+            if found is not _UNSET:
+                return found
+    elif isinstance(obj, (list, tuple)):
+        for item in obj:
+            found = _find_forged_certification(item)
+            if found is not _UNSET:
+                return found
+    return _UNSET
+
+
+def _check_bundle_certification_tamper(bundle: PrcBundle) -> Any:
+    containers: list[Any] = [bundle.raw, bundle.query, bundle.metadata]
+    for decl in bundle.declarations:
+        containers.append(decl.raw)
+        if isinstance(decl, RunMonitorDecl):
+            containers.extend((decl.monitor_spec, decl.trajectory, decl.twin_trajectory))
+    for container in containers:
+        found = _find_forged_certification(container)
+        if found is not _UNSET:
+            return found
+    return _UNSET
+
+
 def _result(verdict: str, **fields: Any) -> dict[str, Any]:
     return {"verdict": verdict, "exit_code": ir.verdict_exit_code(verdict), **fields}
 
@@ -197,55 +229,64 @@ def _graph_trace(problem, bundle, run, limit):
 def execute_run_step_semantics(bundle: PrcBundle, *, steps: int | None = None) -> dict[str, Any]:
     """Replay the specified action trajectory using Target B's finite component tables."""
     try:
+        forged = _check_bundle_certification_tamper(bundle)
+        if forged is not _UNSET:
+            result = _result(
+                ir.TAMPER_FORGED_CERTIFICATION,
+                reason=f"Forged overall_certification {forged!r}; must be {ANTI_GREEN_LIGHT_CERTIFICATION!r}",
+            )
+            return {**result, "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}
         checked = ir.compile_check_bundle(bundle)
         if not checked.ok:
-            return checked.to_dict()
-        if steps is not None:
-            steps = ir.to_exact_int(steps, "steps")
-            if steps < 0:
-                raise ValueError("steps must be nonnegative")
-        run = b._decl(bundle, RunMonitorDecl, "run_id", "monitor_id")
-        if run:
-            query = dict(bundle.query)
-            for key in ("pair_id", "system_id", "obs_map_id"):
-                selected = getattr(run, key)
-                if selected:
-                    if key in query and query[key] != selected:
-                        raise ValueError(f"Conflicting {key} for run {run.id!r}")
-                    query[key] = selected
-            bundle = replace(bundle, query=query)
-        pair = None
-        if "pair_id" in bundle.query or "system_id" not in bundle.query:
-            pair = b._decl(bundle, ir.PairDecl, "pair_id")
-        if pair:
-            trace = _pair_trace(pair, bundle, run, steps)
+            result = checked.to_dict()
         else:
-            problem = b._problem(bundle)
-            if problem["schema"] in {"competingclocks", "clocks"} or "clocks" in problem:
-                _, (detect, switch, *deadlines) = b._clock_values(problem)
-                row = _step(0, "detect_and_switch", detect + switch, True, 0, detect + switch,
-                            None, None, min(deadlines))
-                row.update(bound_exceeded=detect + switch >= min(deadlines), bound_strict=True)
-                trace = [] if steps == 0 else [row]
+            if steps is not None:
+                steps = ir.to_exact_int(steps, "steps")
+                if steps < 0:
+                    raise ValueError("steps must be nonnegative")
+            run = b._decl(bundle, RunMonitorDecl, "run_id", "monitor_id")
+            if run:
+                query = dict(bundle.query)
+                for key in ("pair_id", "system_id", "obs_map_id"):
+                    selected = getattr(run, key)
+                    if selected:
+                        if key in query and query[key] != selected:
+                            raise ValueError(f"Conflicting {key} for run {run.id!r}")
+                        query[key] = selected
+                bundle = replace(bundle, query=query)
+            pair = None
+            if "pair_id" in bundle.query or "system_id" not in bundle.query:
+                pair = b._decl(bundle, ir.PairDecl, "pair_id")
+            if pair:
+                trace = _pair_trace(pair, bundle, run, steps)
             else:
-                trace = _graph_trace(problem, bundle, run, steps)
-        last = trace[-1] if trace else {"bound_exceeded": False}
-        verdict = ir.VERDICT_OBSTRUCTED if last["bound_exceeded"] else ir.VERDICT_WITNESS_FOUND
-        trajectory = []
-        if trace:
-            trajectory.append({"state": trace[0]["state_before"]})
-            for row in trace:
-                if row["allowed"]:
-                    trajectory[-1]["action"] = row["action"]
-                    trajectory.append({"state": row["state_after"]})
-        elif run and run.trajectory:
-            trajectory.append({"state": run.trajectory[0]["state"]})
-        return _result(verdict, trace=trace, trajectory=trajectory,
-                       steps_executed=sum(row["allowed"] for row in trace), **last)
+                problem = b._problem(bundle)
+                if problem["schema"] in {"competingclocks", "clocks"} or "clocks" in problem:
+                    _, (detect, switch, *deadlines) = b._clock_values(problem)
+                    row = _step(0, "detect_and_switch", detect + switch, True, 0, detect + switch,
+                                None, None, min(deadlines))
+                    row.update(bound_exceeded=detect + switch >= min(deadlines), bound_strict=True)
+                    trace = [] if steps == 0 else [row]
+                else:
+                    trace = _graph_trace(problem, bundle, run, steps)
+            last = trace[-1] if trace else {"bound_exceeded": False}
+            verdict = ir.VERDICT_OBSTRUCTED if last["bound_exceeded"] else ir.VERDICT_WITNESS_FOUND
+            trajectory = []
+            if trace:
+                trajectory.append({"state": trace[0]["state_before"]})
+                for row in trace:
+                    if row["allowed"]:
+                        trajectory[-1]["action"] = row["action"]
+                        trajectory.append({"state": row["state_after"]})
+            elif run and run.trajectory:
+                trajectory.append({"state": run.trajectory[0]["state"]})
+            result = _result(verdict, trace=trace, trajectory=trajectory,
+                             steps_executed=sum(row["allowed"] for row in trace), **last)
     except (ir.PrcCompileError, b._Reject) as exc:
-        return _result(exc.code if isinstance(exc, ir.PrcCompileError) else exc.verdict, reason=str(exc))
+        result = _result(exc.code if isinstance(exc, ir.PrcCompileError) else exc.verdict, reason=str(exc))
     except (ValueError, KeyError, TypeError, IndexError) as exc:
-        return _result("INVALID_INPUT", reason=str(exc))
+        result = _result("INVALID_INPUT", reason=str(exc))
+    return {**result, "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}
 
 
 _ARCH_NAMESPACE = "Becoming.PremiseRecognition."
@@ -367,14 +408,14 @@ def _monitor(bundle, run, verify_lean, repo_root):
     spec = run.monitor_spec
     obs = bundle.by_id.get(run.obs_map_id)
     source = run.system_id or (obs.source if isinstance(obs, ir.MapDecl) else None)
-    system = bundle.by_id.get(source)
+    system = next((d for d in bundle.declarations if source and ir._name_key(d.id) == ir._name_key(source)), None)
     required = _declared_premises(bundle, run, system)
     missing = sorted(required.difference(run.premise_inventory))
     if missing:
         return finish(ir.VERDICT_UNMONITORED, missing_premises=missing)
     if not isinstance(obs, ir.MapDecl) or obs.map_kind != "obs" or obs.mapping in (None, {}, []):
         return finish(ir.VERDICT_UNMONITORED, reason="Missing observation map")
-    if run.system_id and obs.source and obs.source != run.system_id:
+    if run.system_id and obs.source and ir._name_key(obs.source) != ir._name_key(run.system_id):
         return finish(ir.VERDICT_UNMONITORED, reason="Observation map belongs to another system")
     if spec.get("peeks_raw_state"):
         return finish(ir.TAMPER_HIDDEN_PEEK)
@@ -549,6 +590,13 @@ def evaluate_target_c_monitor(bundle: PrcBundle, *, verify_lean: bool = False,
                               repo_root: Path | None = None) -> dict[str, Any]:
     """Evaluate one named monitor using the same observation rule on both traces."""
     try:
+        forged = _check_bundle_certification_tamper(bundle)
+        if forged is not _UNSET:
+            result = _result(
+                ir.TAMPER_FORGED_CERTIFICATION,
+                reason=f"Forged overall_certification {forged!r}; must be {ANTI_GREEN_LIGHT_CERTIFICATION!r}",
+            )
+            return {**result, "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}
         checked = ir.compile_check_bundle(bundle)
         if not checked.ok:
             result = checked.to_dict()

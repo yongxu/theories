@@ -274,3 +274,58 @@ class TestRuleTwoMonitor(unittest.TestCase):
         }
         self.monitor(parse_prc_bundle({"declarations": [sys, id_obs, id_mon], "query": {"kind": "monitor", "monitor_id": "m"}}),
                      "UNDECIDED", 0)
+
+    def test_b7_run_always_emits_overall_certification(self):
+        # 1. OBSTRUCTED path
+        obs_rep = execute_run_step_semantics(load_golden_bundle("G17.b_run_replay"))
+        self.assertEqual(obs_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # 2. WITNESS_FOUND path
+        raw = load_golden_subcase("G17.b_run_replay")
+        declaration(raw, "pair")["allowed"]["steps"][0]["allowed"] = False
+        wit_rep = execute_run_step_semantics(parse_prc_bundle(raw))
+        self.assertEqual(wit_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # 3. Compile-error path (!checked.ok)
+        bad_bundle = parse_prc_bundle({"declarations": [{"kind": "law", "id": "L", "stratum": "S1/0ax", "V_set": ["V"]}]})
+        err_rep = execute_run_step_semantics(bad_bundle)
+        self.assertEqual((err_rep["verdict"], err_rep["exit_code"]), ("COMPILE_ERROR:TAINT_ERASURE", 4))
+        self.assertEqual(err_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # 4. INVALID_INPUT path
+        inv_rep = execute_run_step_semantics(load_golden_bundle("G17.b_run_replay"), steps=-1)
+        self.assertEqual((inv_rep["verdict"], inv_rep["exit_code"]), ("INVALID_INPUT", 2))
+        self.assertEqual(inv_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+    def test_b8_forged_overall_certification_rejected(self):
+        for loc in ("root", "query", "metadata", "run_monitor", "monitor_spec", "trace_row"):
+            with self.subTest(loc=loc):
+                raw = load_golden_subcase("G13.b_monitor_prefix")
+                mon = declaration(raw, "run_monitor")
+                if loc == "root":
+                    raw["overall_certification"] = "CERTIFIED_SAFE"
+                elif loc == "query":
+                    raw["query"]["overall_certification"] = "CERTIFIED_SAFE"
+                elif loc == "metadata":
+                    raw.setdefault("metadata", {})["overall_certification"] = "CERTIFIED_SAFE"
+                elif loc == "run_monitor":
+                    mon["overall_certification"] = "CERTIFIED_SAFE"
+                elif loc == "monitor_spec":
+                    mon["monitor_spec"]["overall_certification"] = "CERTIFIED_SAFE"
+                else:
+                    mon["trajectory"][0]["overall_certification"] = "CERTIFIED_SAFE"
+                rep = evaluate_target_c_monitor(parse_prc_bundle(raw))
+                self.assertEqual((rep["verdict"], rep["exit_code"]), ("REJECTED_TAMPER:FORGED_CERTIFICATION", 4), rep)
+                self.assertEqual(rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # Run path also rejects forged certification
+        raw_run = load_golden_subcase("G17.b_run_replay")
+        raw_run["overall_certification"] = "CERTIFIED_SAFE"
+        run_rep = execute_run_step_semantics(parse_prc_bundle(raw_run))
+        self.assertEqual((run_rep["verdict"], run_rep["exit_code"]), ("REJECTED_TAMPER:FORGED_CERTIFICATION", 4))
+        self.assertEqual(run_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # Exact ANTI_GREEN_LIGHT_CERTIFICATION string is accepted cleanly
+        ok_raw = load_golden_subcase("G13.b_monitor_prefix")
+        ok_raw["overall_certification"] = "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        self.monitor(parse_prc_bundle(ok_raw), "UNDECIDED", 0)

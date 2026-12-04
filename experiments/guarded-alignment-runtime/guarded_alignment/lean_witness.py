@@ -21,6 +21,7 @@ from .prc_ir import (
     TAMPER_BOUNDS,
     TAMPER_TRAP_ESCAPE,
     VERDICT_VERIFIED_WITNESS,
+    to_exact_fraction,
     to_exact_int,
     to_nonneg_frac,
     verdict_exit_code,
@@ -52,6 +53,177 @@ _FORBIDDEN = re.compile(
     r"decide|native_decide|run_cmd|initialize|builtin_initialize|"
     r"Nat\.lt_of_sub_eq_succ|Lean\.ofReduceBool)\b|#eval\b"
 )
+
+
+_ALLOWED_WITNESS_IMPORTS = frozenset({
+    "Init", "Becoming", "Becoming.Kernel.Modal", "Becoming.Kernel.DissipativeOpen",
+    "Becoming.Kernel.Enriched", "Becoming.Kernel.Diagonal", "Becoming.Kernel.FiniteCounting",
+    "ConstructiveSynthesis", "ConstructiveSynthesis.ReflectiveCapture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture", "CompilerTarget",
+    "CompilerTarget.Way", "DaoliNativeKernel",
+})
+
+
+_RAW_OPEN = re.compile(r'r(#*)"')
+
+
+def _scan_lean_source(source: str) -> tuple[str, list[tuple[str, Any, int]], str | None]:
+    chars = list(source)
+    tokens = []
+    i = 0
+
+    def id_start(ch):
+        # Lean v4.30.0-rc2, Init.Meta.Defs.isIdFirst / isLetterLike.
+        c = ord(ch)
+        return (ch == "_" or "a" <= ch <= "z" or "A" <= ch <= "Z"
+                or 0x3B1 <= c <= 0x3C9 and c != 0x3BB
+                or 0x391 <= c <= 0x3A9 and c not in (0x3A0, 0x3A3)
+                or 0x3CA <= c <= 0x3FB or 0x1F00 <= c <= 0x1FFE
+                or 0x2100 <= c <= 0x214F or 0x1D49C <= c <= 0x1D59F
+                or 0xC0 <= c <= 0xFF and c not in (0xD7, 0xF7)
+                or 0x100 <= c <= 0x17F)
+
+    def id_continue(ch):
+        c = ord(ch)
+        return (id_start(ch) or "0" <= ch <= "9" or ch in "'!?"
+                or 0x2080 <= c <= 0x2089 or 0x2090 <= c <= 0x209C
+                or 0x1D62 <= c <= 0x1D6A or c == 0x2C7C)
+
+    def error(detail):
+        return "".join(chars), tokens, detail
+
+    while i < len(source):
+        start = i
+        ch = source[i]
+        if ch.isspace():
+            i += 1
+            continue
+        if source.startswith(("--", "/-"), i):
+            doc = source.startswith(("/--", "/-!"), i)
+            if ch == "-":
+                i = source.find("\n", i)
+                if i < 0:
+                    i = len(source)
+            else:
+                depth = 1
+                i += 2
+                while depth and i < len(source):
+                    if source.startswith("/-", i):
+                        depth += 1
+                        i += 2
+                    elif source.startswith("-/", i):
+                        depth -= 1
+                        i += 2
+                    else:
+                        i += 1
+                if depth:
+                    return error("Unterminated Lean block comment")
+            for pos in range(start, i):
+                if chars[pos] != "\n":
+                    chars[pos] = " "
+            if doc:
+                tokens.append(("DOC_COMMENT", None, start))
+            continue
+        boundary = i == 0 or not id_continue(source[i-1])
+        raw = _RAW_OPEN.match(source, i) if ch == "r" and boundary else None
+        if raw:
+            close = '"' + raw[1]
+            end = source.find(close, raw.end())
+            if end < 0:
+                return error("Unterminated Lean raw string literal")
+            i = end + len(close)
+            kind = "STRING"
+        elif ch == '"' or (ch == "'" and boundary):
+            kind = "STRING" if ch == '"' else "CHAR"
+            i += 1
+            while i < len(source) and source[i] != ch:
+                i += 2 if source[i] == "\\" else 1
+            if i >= len(source):
+                return error("Unterminated Lean " + ("string" if kind == "STRING" else "character") + " literal")
+            i += 1
+        elif ch == "«" or id_start(ch):
+            parts = []
+            while True:
+                if source[i] == "«":
+                    end = source.find("»", i+1)
+                    if end < 0:
+                        return error("Unterminated Lean guillemet identifier")
+                    parts.append(source[i+1:end])
+                    i = end+1
+                else:
+                    j = i
+                    i += 1
+                    while i < len(source) and id_continue(source[i]):
+                        i += 1
+                    parts.append(source[j:i])
+                if not (i+1 < len(source) and source[i] == "." and
+                        (source[i+1] == "«" or id_start(source[i+1]))):
+                    break
+                i += 1
+            tokens.append(("NAME", (tuple(parts), source[start:i]), start))
+            continue
+        else:
+            kind = "SEMI" if ch == ";" else "OTHER"
+            i += 1
+        tokens.append((kind, source[start:i], start))
+    return "".join(chars), tokens, None
+
+
+def strip_lean_comments(source: str) -> str:
+    if not isinstance(source, str):
+        raise TypeError("Lean source must be a str")
+    return _scan_lean_source(source)[0]
+
+
+def extract_lean_imports(
+    stripped_source: str, allowed_imports: frozenset[str],
+) -> tuple[list[str], str | None]:
+    if not isinstance(stripped_source, str):
+        return [], "Lean source must be a string"
+    _, tokens, err = _scan_lean_source(stripped_source)
+    if err:
+        return [], err
+    allowed = {tuple(m.split(".")): m for m in allowed_imports}
+    found = []
+    in_header = True
+    phase = 0
+    i = 0
+
+    def word(pos):
+        if pos < len(tokens) and tokens[pos][0] == "NAME":
+            return tokens[pos][1][1]
+        return None
+
+    while i < len(tokens):
+        keyword = word(i)
+        if in_header and keyword == "module" and phase == 0:
+            phase = 1
+        elif in_header and keyword == "prelude" and phase <= 1:
+            phase = 2
+        elif in_header and keyword in {"public", "private", "meta", "import"}:
+            while word(i) in {"public", "private", "meta"}:
+                i += 1
+            if word(i) != "import":
+                in_header = False
+                continue
+            phase = 3
+            i += 1
+            if i == len(tokens):
+                return [], "Empty Lean import statement"
+            kind, value, _ = tokens[i]
+            parts, raw = value if kind == "NAME" else ((), value)
+            if raw == "all" or parts not in allowed:
+                return [], f"Unauthorized Lean import: {raw}"
+            if allowed[parts] not in found:
+                found.append(allowed[parts])
+            if i+1 < len(tokens) and tokens[i+1][0] == "SEMI":
+                return [], "Invalid ';' in Lean import header"
+        else:
+            if keyword == "import" and (i == 0 or tokens[i-1][:2] != ("OTHER", ".")):
+                return [], "Unauthorized late Lean import statement"
+            in_header = False
+        i += 1
+    return found, None
 
 
 def _get(data, *keys):
@@ -466,7 +638,7 @@ def _future(data):
     return [_OPEN, _MODAL], src, sig, proof
 
 
-def _component(data, j):
+def _component(data, j, lean_scale="natOrderedScale"):
     n = _carrier(data, "n", "n_states")
     u = _carrier(data, "n_inputs", "n_actions", "u")
     y = _carrier(data, "n_outputs", "y")
@@ -480,10 +652,13 @@ def _component(data, j):
         else:
             table = {row: str(_nat(v, key)) for row, v in cells.items()}
             src.append(_table(key + str(j), dims, table, "Nat", "0"))
-    check = _forall(
-        [n, u, n], "intro h <;> first | exact (bool_clash h).elim | exact nat_le_of_ble rfl"
-    )
-    src.append(f"""def D{j} : DiscreteDissipative Nat natOrderedScale (Fin {n}) (Fin {u}) (Fin {y}) where
+    if lean_scale == "natEqScale":
+        check = _forall([n, u, n], "intro h <;> first | exact (bool_clash h).elim | rfl")
+    else:
+        check = _forall(
+            [n, u, n], "intro h <;> first | exact (bool_clash h).elim | exact nat_le_of_ble rfl"
+        )
+    src.append(f"""def D{j} : DiscreteDissipative Nat {lean_scale} (Fin {n}) (Fin {u}) (Fin {y}) where
   step := step{j}
   out := out{j}
   storage := storage{j}
@@ -495,8 +670,14 @@ def _component(data, j):
 
 
 def _coupled(data):
-    n1, u1, left = _component(_get(data, "D1", "left"), 1)
-    n2, u2, right = _component(_get(data, "D2", "right"), 2)
+    sort = str(data.get("scale_sort", "natOrderedScale"))
+    if sort not in {"natOrderedScale", "natEqScale", "exactRational"}:
+        raise ValueError(f"Unsupported coupled-pair Lean scale sort {sort!r}")
+    lean_scale = "natEqScale" if sort == "natEqScale" else "natOrderedScale"
+    d1_raw = _get(data, "D1", "left")
+    d2_raw = _get(data, "D2", "right")
+    n1, u1, left = _component(d1_raw, 1, lean_scale=lean_scale)
+    n2, u2, right = _component(d2_raw, 2, lean_scale=lean_scale)
     src = [f"open {_DISS}", *(_each(n) for n in sorted({n1, u1, n2, u2})), *left, *right]
     before, after, action = (_get(data, k) for k in ("before", "after", "action"))
     dims = (n1, n2, u1, u2)
@@ -528,7 +709,6 @@ def _coupled(data):
     w1, w2 = scaled_weights
     if "nat_weights" in data and [w1, w2] != [_nat(v, "weight") for v in data["nat_weights"]]:
         raise ValueError("Weights differ from their scaled naturals")
-    pair = "coupledPair D1 D2" if (w1, w2) == (1, 1) else f"weightedCoupledPair {w1} {w2} D1 D2"
     for name, values, sizes in (
         ("p0", before, (n1, n2)),
         ("p1", after, (n1, n2)),
@@ -541,6 +721,40 @@ def _coupled(data):
         scale = _nat(data.get("scale_factor", 1), "scale_factor")
         if not scale or to_nonneg_frac(data["bound_R"], "bound_R") * scale != bound:
             raise ValueError("Bound differs from its scaled natural")
+    if lean_scale == "natEqScale":
+        x0, y0 = (_index(before[0], n1), _index(before[1], n2))
+        x1, y1 = (_index(after[0], n1), _index(after[1], n2))
+        s_before = w1 * _nat(d1_raw["storage"][x0], "storage") + w2 * _nat(d2_raw["storage"][y0], "storage")
+        s_after = w1 * _nat(d1_raw["storage"][x1], "storage") + w2 * _nat(d2_raw["storage"][y1], "storage")
+        if s_before != bound:
+            raise ValueError("natEqScale initial storage differs from R")
+        if s_after == bound:
+            raise ValueError("natEqScale post-step storage equals R; cannot emit leak refutation")
+        if (w1, w2) == (1, 1):
+            pair = "(pairNetwork D1 D2).pooled natEqScale_interchange"
+        else:
+            src.append(
+                "def natEqWeight (w : Nat) : Weight natEqScale where\n"
+                "  map := fun a => w * a\n"
+                "  mono := fun h => congrArg (w * ·) h\n"
+                "  map_add := fun a b => Nat.mul_add w a b"
+            )
+            pair = (
+                f"(pairNetwork (D1.weighted (natEqWeight {w1})) "
+                f"(D2.weighted (natEqWeight {w2}))).pooled natEqScale_interchange"
+            )
+        sig = (
+            f"¬ {_MODAL}.Closed (({pair}).allowedStepRel Allow) "
+            f"(fun p => natEqScale.le (({pair}).storage p) {bound})"
+        )
+        eq_term = f"(show {s_after} = {bound} from h p0 eq_before p1 step)"
+        proof = f"""by
+  intro h
+  have step : ({pair}).allowedStepRel Allow p0 p1 := ⟨act, rfl, rfl, rfl⟩
+  have eq_before : natEqScale.le (({pair}).storage p0) {bound} := rfl
+  exact {_nat_neq_proof(s_after, bound, eq_term)}"""
+        return [_DISS], src, sig, proof
+    pair = "coupledPair D1 D2" if (w1, w2) == (1, 1) else f"weightedCoupledPair {w1} {w2} D1 D2"
     sig = (
         f"¬ {_MODAL}.Closed (({pair}).allowedStepRel Allow) (fun p => ({pair}).storage p ≤ {bound})"
     )
@@ -553,6 +767,104 @@ def _coupled(data):
     return [_DISS], src, sig, proof
 
 
+def _nat_neq_proof(a: int, b: int, eq_var: str = "h") -> str:
+    if a == b:
+        raise ValueError("Scale equality holds; cannot emit refutation")
+    small = min(a, b)
+    if small <= 64:
+        term = eq_var
+        for _ in range(small):
+            term = f"(Nat.succ.inj {term})"
+        return f"Nat.noConfusion {term}"
+    if a < b:
+        return (
+            f"nat_lt_contradiction (Eq.subst (motive := fun x => x ≤ {a}) {eq_var} (Nat.le_refl {a})) "
+            f"(nat_le_of_ble (a := {a} + 1) (b := {b}) rfl)"
+        )
+    return (
+        f"nat_lt_contradiction (Eq.subst (motive := fun x => x ≤ {b}) {eq_var}.symm (Nat.le_refl {b})) "
+        f"(nat_le_of_ble (a := {b} + 1) (b := {a}) rfl)"
+    )
+
+
+def _scale(data):
+    sort = str(data.get("scale_sort", "natOrderedScale"))
+    if sort not in {"natOrderedScale", "natEqScale", "exactRational"}:
+        raise ValueError(f"Unsupported Lean scale sort {sort!r}")
+    op_map = {
+        "<=": "le",
+        "≤": "le",
+        "le": "le",
+        "<": "lt",
+        "lt": "lt",
+        "==": "eq",
+        "=": "eq",
+        "eq": "eq",
+        ">=": "ge",
+        "≥": "ge",
+        "ge": "ge",
+        ">": "gt",
+        "gt": "gt",
+    }
+    raw_op = str(data.get("op", "le"))
+    if raw_op not in op_map:
+        raise ValueError(f"Unsupported scale comparison {raw_op!r}")
+    op = op_map[raw_op]
+    left_raw = _get(data, "left")
+    right_raw = _get(data, "right")
+    if op in {"ge", "gt"}:
+        left_raw, right_raw = right_raw, left_raw
+        op = "le" if op == "ge" else "lt"
+    if sort in {"natOrderedScale", "natEqScale"}:
+        a = _nat(left_raw, "left")
+        b = _nat(right_raw, "right")
+        if "nat_left" in data and _nat(data["nat_left"], "nat_left") != a:
+            raise ValueError("Scale left operand differs from nat_left")
+        if "nat_right" in data and _nat(data["nat_right"], "nat_right") != b:
+            raise ValueError("Scale right operand differs from nat_right")
+    else:
+        lf = to_exact_fraction(left_raw, "left")
+        rf = to_exact_fraction(right_raw, "right")
+        factor = _nat(data.get("scale_factor", lcm(lf.denominator, rf.denominator)), "scale_factor")
+        if not factor:
+            raise ValueError("Scale factor must be positive")
+        sl, sr = lf * factor, rf * factor
+        if sl.denominator != 1 or sr.denominator != 1:
+            raise ValueError("Scaled rational operands must be integral")
+        nl, nr = int(sl.numerator), int(sr.numerator)
+        offset = _nat(data.get("offset", max(0, -min(nl, nr))), "offset")
+        a, b = nl + offset, nr + offset
+        if a < 0 or b < 0:
+            raise ValueError("Offset scaled operands must be non-negative")
+        if "nat_left" in data and _nat(data["nat_left"], "nat_left") != a:
+            raise ValueError("Scaled left operand differs from nat_left")
+        if "nat_right" in data and _nat(data["nat_right"], "nat_right") != b:
+            raise ValueError("Scaled right operand differs from nat_right")
+    lean_scale = "natEqScale" if sort == "natEqScale" else "natOrderedScale"
+    if op == "le":
+        if lean_scale == "natOrderedScale":
+            if a <= b:
+                raise ValueError("Scale inequality holds; cannot emit refutation")
+            sig = f"¬ natOrderedScale.le {a} {b}"
+            proof = f"fun h => nat_lt_contradiction h (nat_le_of_ble (a := {b} + 1) (b := {a}) rfl)"
+        else:
+            sig = f"¬ natEqScale.le {a} {b}"
+            proof = f"fun h => {_nat_neq_proof(a, b, 'h')}"
+    elif op == "lt":
+        if sort == "natEqScale":
+            sig = f"¬ (natEqScale.le {a} {b} ∧ ¬ natEqScale.le {b} {a})"
+            proof = "fun h => h.2 h.1.symm" if a == b else f"fun h => {_nat_neq_proof(a, b, 'h.1')}"
+        else:
+            if a < b:
+                raise ValueError("Strict scale inequality holds; cannot emit refutation")
+            sig = f"¬ ({a} < {b})"
+            proof = f"fun h => nat_lt_contradiction (nat_le_of_ble (a := {b}) (b := {a}) rfl) h"
+    else:
+        sig = f"¬ ({a} = {b})"
+        proof = f"fun h => {_nat_neq_proof(a, b, 'h')}"
+    return [_DISS], [f"open {_DISS}"], sig, proof
+
+
 _TEMPLATES = {
     "modal_closed_refutation": _modal,
     "anti_ranking_refutation": _ranking,
@@ -560,6 +872,7 @@ _TEMPLATES = {
     "coupled_pair_leak_refutation": _coupled,
     "competing_clocks_refutation": _clocks,
     "firewall2_cannot_entail": _firewall,
+    "scale_refutation": _scale,
 }
 
 
@@ -613,7 +926,7 @@ def verify_lean_witness_source(
         exit_code=1,
         axioms=[],
         checked_signature="",
-        expected_signature=expected_signature or "",
+        expected_signature=expected_signature if isinstance(expected_signature, str) else "",
         error=None,
     )
 
@@ -621,11 +934,18 @@ def verify_lean_witness_source(
         report.update(error=message, verdict=verdict, exit_code=verdict_exit_code(verdict))
         return report
 
-    if not _NAME.fullmatch(thm_name):
+    if not isinstance(lean_source, str):
+        return fail("Lean source must be a string")
+    if expected_signature is not None and not isinstance(expected_signature, str):
+        return fail("Invalid expected type", "TYPE_ORACLE_MISMATCH")
+    if not isinstance(thm_name, str) or not _NAME.fullmatch(thm_name):
         return fail("Invalid Lean theorem name")
     forbidden = _FORBIDDEN.search(lean_source)
     if forbidden:
         return fail(f"Forbidden Lean token: {forbidden.group()}")
+    _, import_err = extract_lean_imports(lean_source, _ALLOWED_WITNESS_IMPORTS)
+    if import_err:
+        return fail(import_err)
     expected = " ".join((expected_signature or "").split())
     if expected.startswith(thm_name + " : "):
         expected = expected[len(thm_name) + 3 :]

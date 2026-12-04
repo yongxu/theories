@@ -1,0 +1,94 @@
+# Phase 4A / 4B Empirical Recommendation Report (`3.5`)
+
+> **Status:** Converged Phase 3 Decision Recommendation (`PRC1` M3.3b `3.5`), aligned 100% with Ren's 3 December WASM + self-hosting roadmap ([3 Dec conversation record](../sources/15-codex-theory-conversations/2026-12-03-premise-refutation-compiler-and-high-density-language.md) & cross-session supplement `c330f9e0`) and [`PREMISE-REFUTATION-COMPILER-PLAN.md`](PREMISE-REFUTATION-COMPILER-PLAN.md) (`v2.1`).  
+> **Recommendation:** **GO for Phase 4A** (Rust `<150 KB wasm32` permanent micro-kernel + Stage 0 compiler & pure-Rust SAT solver differential-tested against Stage -1 `PRC1+PRC2` oracles); **CONDITIONAL GO for Phase 4B** (demand-driven 5-primitive self-hosted `文` → `wasm32` + Lean 4 export, gated on Phase 4A parity and live human A/B cold-read confirmation).
+
+---
+
+## 1. Grounded Phase 1–3 Empirical Metrics (Positive & Negative)
+
+All figures below come directly from verified Phase 1–3 runs in `/Users/ren/theories/.claude/worktrees/prc1-compiler` (`v4.30.0-rc2`, `python3 -B -O`):
+
+### 1.1 Formal Kernel, Compiler Facade & Runtime Footprint
+| Component | Verified Metric | Notes |
+|---|---|---|
+| **Core Lean 4 Spine** (`becoming-verification.json`) | `605` closure modules (`583` core), `39,704` decls, `27,874` theorems, **`0` axioms** | Unchanged; zero refactoring of historical modules |
+| **Verified Lean Periphery** (`periphery-manifest.json`) | `73` modules (`69` Mathlib, `4` non-Mathlib), `73/73` fresh | Includes `CompilerTarget` (`SH1` 4-way lockstep green `3/3`) |
+| **Compiler Facade & DSL** (`CompilerTarget.lean` / `DaoliDSL.lean`) | `CompilerTarget` (`223` LOC, `20` mirrors, `120` core constants, **`0` ax**, `6` fresh consumers); `Way` (`74` LOC, `9` decls, `0` ax); `Periphery` (`79` LOC, `18` decls, `Std3`); `DaoliDSL` (`376` LOC) | Isolated `CompilerTarget` ⊥ `DaoliDSL` verified by `check_daoli_native.py --check-compiler-target` |
+| **Stage -1 Python Implementation** | `16,124` LOC (`prc_surface.py` `4,239`, `target_b.py` `3,655`, `prc_ir.py` `3,128`, `target_a.py` `2,758`, `lean_witness.py` `1,025`, `prc_runtime.py` `613`, `tools/daoli.py` `706`) | Pure Python stdlib (`Fraction`, `-O`-safe, `0` `ast.Assert`, `0` `@unittest.skip`, `0` `_BANNED_WORDS`) |
+| **Runtime & Compiler Test Suites** | **`389`** tests in `experiments/guarded-alignment-runtime/tests/` + **`20/20`** in `test_daoli_compiler_runtime.py` + **`6/6`** in `test_daoli_glyph_dag.py` (`307` vocab intact, `0` OOV) | Covers `20` golden families (`50` subcases `G01–G20`), `5` holdout (`10` subcases `H01–H05`), `5` fresh (`7` subcases `P3F01–P3F05`), `B1–B7` tamper matrix |
+
+### 1.2 Latency, Localization & Periphery Integration (`(3.1)` & `(3.2)`)
+| Benchmark | Result | Latency / Bottleneck |
+|---|---|---|
+| **Blind Localization (`H01–H05` + `P3F01–P3F05`)** | **`17/17` pass** (`10/10` holdout + `7/7` Phase-3-fresh), **`9/9` `REFUTED`** subcases exported `0`-axiom `[]` `Fin n` Lean witnesses (`H04.b` repaired missing `hI`/`hRC` metadata in data only; zero heuristic edits) | Python-only checks (`WITNESS_FOUND`, `ablation`, `TAINT_ERASURE`, `CONE_BLIND_SPOT`): **`0–1 ms`**; live `0`-axiom `Fin n` Lean witness check: **`405–1,220 ms`** each (`8.83s` total for all `17` subcases) |
+| **Zero-Parser-Change Mathlib Periphery (`(3.1)`)** | **`3/3` modules** (`OperationalSpace/DonskerVaradhan.lean`, `UmegakiDPI`, `SymbolicFlow.Tripartite`) lowered via `prc_import_manifest.json` → `CompilerTarget.Periphery` (`Std3`) | **`50.88s`** total for `2` live Lean tests (`~25s` per Mathlib elaboration); Target B cleanly returns `UNBOUNDED_DELEGATE_TO_LEAN` (`0` false positives) |
+| **Host Swap & Concurrency Constraint** | Required strict serialization (`BECOMING_JOBS=1 GATE_JOBS=1`) | Host swap peaked at `34.1 GiB` across sessions (`434–872 MiB` free during M3.3a); parallel `lake` invocations cause timeout/swap pressure |
+| **Local SMT Availability (Layer B2)** | `0/3` external SMT binaries installed (`z3`, `cvc5`, `yices-smt2` absent on host) | All live Target B runs used pure-Python Layer B1; `|S| ≥ 4` general queries without external SMT hit `UNDECIDED_BOUNDED` (`smt_backend_absent`) |
+
+### 1.3 Surface Compression & Local Multi-LLM Blind Eval (`(3.3)`)
+- **Density (`T1–T8`):** `Four-Channel 文` (`1,644` chars, `1,891` UTF-8 bytes, `516` est. tokens) vs `Native EN Lean 4` (`2,441` chars, `2,562` bytes, `555` est. tokens) vs `Pure Hanzi` (`713` chars, `2,139` bytes, `783` est. tokens). `文` compresses source characters by **`32.7%` (`0.673x`)** and UTF-8 bytes by **`26.2%` (`0.738x`)**, while `Pure Hanzi` inflates BPE tokens by **`+41.1%`** (`1.411x`).
+- **Accuracy & Stratum Precision (`gemini-4-neon-medium` & `-low`, `7` zero-filesystem runs):**
+  - `four_channel_wen`: **`8/8` (`100%`)** accuracy (`0%` cold-read error both without and with `Primer v1`), `0/2` false positives (`T6`, `T8`), `8/8` pinpoint keywords, **`8/8` stratum hits** (`medium` & `low`).
+  - `native_en_lean`: `8/8` accuracy, `8/8` keywords, **`7/8` stratum hits** (`medium` & `low`).
+  - `pure_hanzi`: `8/8` accuracy, **`7/8` keywords (`medium`) / `6/8` (`low`)**, `7/8` stratum hits (`low`).
+- **Honest Negative Metrics from `(3.3)`:**
+  1. **Output/thinking token overhead (`+8.3%` to `+10.6%`):** `gemini-4-neon` consumed more output tokens reading `文` (`4,435` medium / `2,939` low; `4,731` with Primer) than `native_en_lean` (`4,011` medium / `2,714` low) and `pure_hanzi` (`3,711` medium / `2,643` low).
+  2. **Modest BPE token savings on formula-heavy specs:** Only **`7.0%`** (`0.930x`) estimated BPE input token reduction vs `native_en_lean`.
+  3. **Ceiling saturation & provider coverage gap (`1/3` local providers):** `gemini-4-neon` saturated at `8/8` even at `low` effort without `Primer v1`; Codex `cx` (`gpt-6.2-astra` / `gpt-6.2-sol`) hit usage cap until Dec 10, 2026 (`USAGE_LIMIT_BLOCKED`) and `claude` CLI was unauthenticated (`loggedIn: false`). Human cold-read timing/error rates remain unmeasured until [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) is run.
+
+---
+
+## 2. Why This Evidence Resolves Phase 4A vs Phase 4B as a Two-Stage Trajectory
+
+The Phase 1–3 measurements falsify two naive extremes:
+1. **Why staying Python + host-CLI only is insufficient long-term:** Target B runs in `<5 ms`, and `0`-axiom `Fin n` Lean witnesses verify in `~0.4–1.2s`, **but** running `lake env lean` requires a multi-gigabyte native Lean 4 toolchain (`34.1 GiB` host swap pressure under concurrent builds), cannot run in a browser, and loses interactive responsiveness whenever external SMT binaries (`z3`/`cvc5`) are absent (`|S| ≥ 4` general bounded search).
+2. **Why abandoning Lean 4 / building a standalone non-Lean kernel from scratch in one leap is wrong:** Mathlib periphery proofs (`OperationalSpace`, `UmegakiDPI`, `SymbolicFlow`) take `~25s` per test on native Lean 4 and sit atop `27,874` core theorems (`39,704` declarations). Re-implementing Mathlib in WASM would sacrifice international formal credibility (`公`) and bloat browser memory.
+
+Therefore, per Ren's 3 December cross-session supplement (`CROSS-SESSION-ARCHITECTURE-SUPPLEMENT-v1.md`), Phase 4 decomposes cleanly into **Stage -1 (complete/converging)** → **Phase 4A (Rust Micro-Kernel + WASM)** → **Phase 4B (Demand-Driven Self-Hosting + Dual Independent Referees)**:
+
+### Stage -1 — Unified `PRC1 + PRC2` Reference Oracle (Current Frozen Foundation)
+- **Role:** Python + Lean 4 canonical Role-Typed IR reference specification and differential test oracle (`G01–G20` + `H01–H05` + `P3F01–P3F05` + `PRC2` `F1–F8`), maintaining the `3`-way commutative invariant across `Four-Channel 文 ⇄ Chinese Native Skeleton ⇄ EN ASCII`.
+- **Hooks Already Landed in `PRC1`:**
+  - **`execution_class` (`wasm_pure` vs `host_lean_only`):** Live in `prc_surface.py`, `prc_ir.py`, `target_a.py`, and `prc_import_manifest.json` (`11` `wasm_pure` core entries vs `3` `host_lean_only` Mathlib periphery entries), enforcing no silent downgrade of `host_lean_only` dependencies to `wasm_pure`.
+  - **`ir_slot_ext` (`型` / `函` Hook):** Live in `prc_ir.py` and `prc_surface.py`, reserving schema-safe slots for inductive ADTs (`型`) and total/`partial` pure functions (`函`) so Phase 4B self-hosting can represent `AST / Combinator / RoleSlot / Lexer / WasmEmitter` without rewriting the IR schema.
+  - **Target C (`B7`) RLHF Observables Contract:** Documented in `HUMAN-AB-BLIND-PROTOCOL.md` linking `FB4`'s 4 non-oracle trust-reserve observables (`canaryDisagreement`, `witnessDivergence`, `auditLoad`, `writeCoupling`) onto `映[obs] : S → Obs` for post-`HC-TRAIN-7` wiring.
+
+### Phase 4A — Rust Micro-Kernel (`<150 KB wasm32`) + Stage 0 Compiler + Pure-Rust SAT (Recommended Immediately Next)
+- **Architecture:**
+  1. **Independent Rust Micro-Kernel (`<150 KB` compiled `wasm32-unknown-unknown`):** ~`1,500–2,500` lines of `#![no_std]`/minimal Rust implementing the permanent **non-self-hosted** finite refutation checker, `[S1]/[S2]/[S2@V]/[S3]/[U]` taint & Firewall 1/2 enforcer, and `Fin n` proof-term verifier; boots in `<20 ms` inside a browser Web Worker.
+  2. **Rust → `wasm32` Stage 0 Compiler & Pure-Rust SAT Target B Solver:** Replaces Python's `target_b.py` + absent `z3`/`cvc5` subprocess dependency with an embedded pure-Rust CDCL SAT solver inside `wasm32`, delivering sub-millisecond `|S| ≥ 4` bounded refutation and `0`-axiom Lean `Fin n` witness emission offline in the browser, differential-tested **100%** against Stage -1 JSON oracles.
+  3. **Thin TypeScript Browser UI Shell:** Editor, 4-channel / Chinese-native input aliases, InfoView diagnostics (`line:col`), and counterexample/SCC graph visualizer — **zero** core semantics, type rules, or floating-point math in JS/TS (exact integer / rational `Fraction` arithmetic stays inside Rust/WASM).
+  4. **Repository Placement:** Sibling directory (`daoli-wasm/` or `compiler/`) reserved cleanly alongside `SH1` Window B's `daoli/` promotion without a second migration.
+
+### Phase 4B — Demand-Driven 5-Primitive Dependent Micro-Kernel + Self-Hosted `文` → `wasm32` + Dual Referees
+- **Architecture (Conditional on 4A):**
+  1. **5-Primitive Dependent Micro-Kernel:** Minimal trusted core supporting `Π/λ`, inductive `型`, universes, total/`partial` termination discipline, and native `[S1]/[S2]/[S2@V]/[S3]/[U]` taint typing.
+  2. **Self-Hosted `文` Compiler Emitting `pure wasm32` + Lean 4 Certificates:** Compiler frontend, IR lowering, and WASM emitter written in `文` itself, achieving bit-exact fixed-point self-compilation (`sha256(stage1.wasm) == sha256(stage2.wasm)`) inside a browser Web Worker **AND** exporting `0`-axiom Lean 4 proof terms against `CompilerTarget.lean`.
+  3. **Permanent Dual Independent Referees (`«自指无全言»` / Trusting Trust):** Self-hosting never certifies its own soundness. Both the non-self-hosted **Rust Micro-Kernel (`wasm32`)** and external **Lean 4 kernel (`公`)** remain permanent independent referees; heavy Mathlib proofs (`OperationalSpace`, `UmegakiDPI`, `SymbolicFlow`, `~25s` elaboration) remain **`host_lean_only`**.
+
+---
+
+## 3. Go / No-Go Criteria
+
+### Gate 1: Stage -1 → Phase 4A (`GO` Recommended Now)
+**Go Criteria (ALL met or scheduled at `HC-TRAIN-6B` freeze):**
+1. Stage -1 unified `PRC1 + PRC2` oracle passes 100% of `G01–G20` (`50`), `H01–H05` (`10`), `P3F01–P3F05` (`7`), `PRC2` `F1–F8`, `3`-way `文 ⇄ 中文骨架 ⇄ EN ASCII` α-equivalence, and `tools/research/gate.py` (`TEST_INFRA`/E2E Tiers 1–4). *(Current `PRC1` status: `17/17` blind, `389` runtime tests, `20/20` compiler runtime tests, `3/3` manifest sync.)*
+2. All Stage -1 golden/blind JSON cases tag `execution_class ∈ {"wasm_pure", "host_lean_only"}` cleanly. *(Live in `prc_import_manifest.json` & `prc_surface.py`.)*
+3. **4A Exit / Acceptance Bar:** Rust micro-kernel binary `<150 KB` `.wasm`, Web Worker cold boot `<20 ms`, `100%` differential verdict/witness parity against Stage -1 JSON oracles (`0` mismatches), embedded pure-Rust SAT solves `G19.b` (`|S|=4`) & `|S| ≥ 4` benchmarks without external `z3`/`cvc5`, and `0`-axiom Lean `Fin n` exports still check cleanly in `lake env lean -DwarningAsError=true`.
+
+### Gate 2: Phase 4A → Phase 4B (`CONDITIONAL GO` / Do Not Start Early)
+**Proceed to Phase 4B ONLY IF ALL 4 hold:**
+1. Phase 4A Rust/WASM differential parity hits `100%` across the full Stage -1 oracle + `FB4` Target C trace monitors (`canaryDisagreement`, `witnessDivergence`, `auditLoad`, `writeCoupling`) with zero browser JS/TS semantic leakage.
+2. Human A/B evaluation ([`HUMAN-AB-BLIND-PROTOCOL.md`](../experiments/prc-phase3-eval/HUMAN-AB-BLIND-PROTOCOL.md)) + multi-LLM coverage (once `cx` / `claude` auth & caps recover) confirms `Form X` onboarding `≤ 15 min`, zero `T6`/`T8` false-positive regression vs `Form Y`, and acceptable reader friction (`≥ Form Y` clarity).
+3. Concrete need established for user-authored inductive types (`型`) and total/`partial` combinators (`函`) inside browser sessions beyond what `CompilerTarget.lean` + 4A SAT handles.
+4. **No-Go Trigger for 4B:** If human cold-read onboarding fails `≤ 15 min` or causes `> Form Y` error rates without `Primer v1`, OR if Stage 0 Rust + Lean 4 export already covers 100% of research workflows without needing in-language compiler self-hosting, **halt at Phase 4A** (permanent Rust/WASM frontend + Lean 4 referee) rather than adding self-hosting complexity.
+
+---
+
+## 4. Honest Limitations & Open Risks
+
+1. **Cold-read learning curve & human validation pending:** LLM accuracy saturated at `8/8` on `gemini-4-neon`, leaving human cold-read error rates, `Primer v1` `<15 min` onboarding time, and qualitative readability unmeasured until Ren/human readers complete [`HUMAN-BLIND-PACKET.md`](../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md).
+2. **LLM thinking-token tax (`+8.3%` to `+10.6%`):** Although `文` shrinks input source characters by `32.7%`, `gemini-4-neon` used more internal thinking tokens decoding compact Unicode glyphs than reading verbose English Lean 4.
+3. **Host-only Mathlib latency (`~25s`/module) & swap ceiling (`34.1 GiB`):** Browser WASM solves `wasm_pure` (`Fin n`, Firewall 1/2, Target B/C) instantaneously, but `host_lean_only` Mathlib proofs will remain server/local-CLI bound.
+4. **Incomplete multi-provider & SMT baselines:** `1/3` local LLMs (`gemini-4-neon`) and `0/3` local SMT binaries (`z3`/`cvc5`/`yices-smt2`) were active during M3.3b evaluation; Phase 4A's embedded pure-Rust SAT directly eliminates the external SMT installation dependency.

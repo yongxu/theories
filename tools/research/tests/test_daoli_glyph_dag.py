@@ -13,6 +13,24 @@ from tools.research import daoli_glyph_dag as dgd
 
 
 class DaoliGlyphDagTests(unittest.TestCase):
+    def test_live_decl_map_ignores_comments_and_strings(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lean_base = root / dgd.LEAN_BASE.relative_to(dgd.ROOT)
+            lean_base.mkdir(parents=True)
+            (lean_base / "Sample.lean").write_text(
+                'def live := 1 -- trailing comment\n'
+                '-- def lineComment := 2\n'
+                '/- outer\nlemma outerComment : True := True.intro\n'
+                '/- nested\ndef innerComment := 3\n-/\n'
+                'def stillComment := 4\n-/\n'
+                'def literal := "text\ndef inString := 5\n"\n'
+                'theorem afterComments : True := True.intro\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(dgd.build_live_lean_decl_map(root),
+                             {"Sample.lean": {"live", "literal", "afterComments"}})
+
     def test_live_full_picture_ssot_passes_all_checks(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
         errors, metrics, _ = dgd.verify_data(data, dgd.ROOT)
@@ -377,6 +395,18 @@ class DaoliGlyphDagTests(unittest.TestCase):
             self.assertTrue(any("env_decls_audited mismatch" in e for e in errs_rec), errs_rec)
             self.assertTrue(any("theorems_type_pinned mismatch" in e for e in errs_rec), errs_rec)
             self.assertTrue(any("mirrors_verified mismatch" in e for e in errs_rec), errs_rec)
+
+    def test_cli_subcommands_include_parse_and_roundtrip(self):
+        self.assertTrue({"parse", "roundtrip"}.issubset(dgd.VALID_DAOLI_CLI_SUBCOMMANDS))
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+        for subcmd in ("parse", "roundtrip"):
+            mutated = copy.deepcopy(data)
+            mutated["situational_awareness_matrix"][0]["daoli_cli_hook"] = (
+                f"python3 tools/daoli.py {subcmd} sample.wen"
+            )
+            errs, _, _ = dgd.verify_data(mutated, dgd.ROOT, decl_map)
+            self.assertEqual(errs, [], f"{subcmd} should be valid in Check 13: {errs}")
 
 
 if __name__ == "__main__":

@@ -407,4 +407,551 @@ class TestPrcIR(unittest.TestCase):
         self.assertEqual(ir.verdict_exit_code(ir.VERDICT_PROVED), 0)
         self.assertEqual(ir.verdict_exit_code(ir.VERDICT_OBLIGATION_EMITTED), 0)
         self.assertEqual(ir.verdict_exit_code(ir.COMPILE_ERR_MISSING_PREMISE), 4)
+        self.assertEqual(ir.verdict_exit_code(ir.COMPILE_ERR_OBS_DOMAIN_MISMATCH), 4)
+        self.assertEqual(ir.verdict_exit_code(ir.TAMPER_FORGED_CERTIFICATION), 4)
         self.assertNotIn("VALID", ir.EXIT_CODES_ZERO)
+
+    def test_b1_pair_proofs_and_scale_ambiguity(self):
+        # Explicit scale_sort: null does not raise ValueError (exit 2); compiles to SCALE_AMBIGUITY (exit 4)
+        null_bundle = ir.parse_prc_bundle({"declarations": [{"kind": "sys", "id": "S", "scale_sort": None}]})
+        self.assertIsNone(null_bundle.by_id["S"].scale_sort)
+        self.assertFalse(null_bundle.by_id["S"].scale_sort_explicit)
+        null_res = ir.compile_check_bundle(null_bundle)
+        self.assertEqual((null_res.ok, null_res.verdict, null_res.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4))
+
+        # Bogus non-empty string scale_sort still raises ValueError (INVALID_INPUT)
+        with self.assertRaises(ValueError):
+            ir.parse_prc_bundle({"declarations": [{"kind": "sys", "id": "S", "scale_sort": "bogusScale"}]})
+
+        # Minimal mock SysDecl without scale_sort and without scale ops remains valid
+        minimal_bundle = ir.parse_prc_bundle({"declarations": [{"kind": "sys", "id": "S"}]})
+        self.assertFalse(minimal_bundle.by_id["S"].scale_sort_explicit)
+        self.assertTrue(ir.compile_check_bundle(minimal_bundle).ok)
+
+        # SysDecl omitting scale_sort with unmarked scale ops, extra_scales, or >1 explicit bundle scale fails
+        for op in ("<=", "≤", "le", "+", "add", "0", "zero"):
+            with self.subTest(op=op):
+                res = check({"kind": "sys", "id": "S", "ops": [{"op": op, "left": 0, "right": 1}]})
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4))
+
+        res_extra = check({"kind": "sys", "id": "S", "extra_scales": ["natEqScale"]})
+        self.assertEqual((res_extra.ok, res_extra.verdict, res_extra.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4))
+
+        res_multi = check(
+            {"kind": "sys", "id": "S_omitted"},
+            {"kind": "sys", "id": "S1", "scale_sort": "natOrderedScale"},
+            {"kind": "sys", "id": "S2", "scale_sort": "natEqScale"},
+        )
+        self.assertEqual((res_multi.ok, res_multi.verdict, res_multi.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4))
+
+        # PairDecl missing scale_sort, null scale_sort, mismatched components, or missing hI/hRC
+        s_ord = {"kind": "sys", "id": "D1", "scale_sort": "natOrderedScale"}
+        s_ord2 = {"kind": "sys", "id": "D2", "scale_sort": "natOrderedScale"}
+        s_eq = {"kind": "sys", "id": "D_eq", "scale_sort": "natEqScale"}
+        valid_proofs = {"interchange_proof": "natOrderedScale_interchange", "right_cancellative_proof": "natOrderedScale_rightCancellative"}
+
+        for bad_pair, expected_verdict in (
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", **valid_proofs}, "COMPILE_ERROR:SCALE_AMBIGUITY"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", "scale_sort": None, **valid_proofs}, "COMPILE_ERROR:SCALE_AMBIGUITY"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D_eq", "scale_sort": "natOrderedScale", **valid_proofs}, "COMPILE_ERROR:SCALE_AMBIGUITY"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", "scale_sort": "natEqScale", **valid_proofs}, "COMPILE_ERROR:SCALE_AMBIGUITY"),
+            ({"kind": "pair", "id": "P", "left_sys": "Missing1", "right_sys": "D2", "scale_sort": "natOrderedScale", **valid_proofs}, "COMPILE_ERROR:MISSING_PREMISE"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", "scale_sort": "natOrderedScale", "right_cancellative_proof": "hRC"}, "COMPILE_ERROR:MISSING_PREMISE"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", "scale_sort": "natOrderedScale", "interchange_proof": "hI"}, "COMPILE_ERROR:MISSING_PREMISE"),
+            ({"kind": "pair", "id": "P", "left_sys": "D1", "right_sys": "D2", "scale_sort": "natOrderedScale", "interchange_proof": " ", "right_cancellative_proof": "hRC"}, "COMPILE_ERROR:MISSING_PREMISE"),
+        ):
+            with self.subTest(bad_pair=bad_pair, expected_verdict=expected_verdict):
+                res = check(s_ord, s_ord2, s_eq, bad_pair)
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, expected_verdict, 4), res)
+
+        # Nested unmarked scale operator inside SysDecl.ops is caught in compile_check_bundle
+        nested_sys = check(
+            {"kind": "sys", "id": "S", "scale_sort": "natOrderedScale", "extra_scales": ["natEqScale"],
+             "ops": [{"op": "not", "arg": {"op": "le", "left": 0, "right": 1}}]}
+        )
+        self.assertEqual((nested_sys.ok, nested_sys.verdict, nested_sys.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4))
+
+        # PairDecl promoting matching natOrderedScale components to exactRational with hI/hRC passes
+        promo = check(s_ord, s_ord2, {"kind": "pair", "id": "P_rat", "left_sys": "D1", "right_sys": "D2", "scale_sort": "exactRational", **valid_proofs})
+        self.assertTrue(promo.ok, promo)
+
+    def test_b2_obs_map_domain_and_attached_to(self):
+        sys_fin3 = {"kind": "sys", "id": "S3", "carrier": {"kind": "Fin", "n": 3}, "scale_sort": "natOrderedScale"}
+        sys_fin3_str = {"kind": "sys", "id": "S3_str", "carrier": {"kind": "Fin", "n": "3"}, "scale_sort": "natOrderedScale"}
+        sys_other = {"kind": "sys", "id": "S_other", "carrier": {"kind": "Fin", "n": 3}, "scale_sort": "natOrderedScale"}
+
+        self.assertTrue(check(sys_fin3, {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "attached_to": "S3", "mapping": [0, 1, 2]}).ok)
+        self.assertTrue(check(sys_fin3, {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": {"0": "a", "1": "b", "2": "c"}}).ok)
+
+        for bad_map in (
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "attached_to": "S_other", "mapping": [0, 1, 2]},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": [0, 1]},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": [0, 1, 2, 3]},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3_str", "mapping": [0, 1]},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": {"0": "a", "1": "b"}},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": {"0": "a", "1": "b", "9": "c"}},
+            {"kind": "map", "id": "obs", "map_kind": "obs", "source": "S3", "mapping": {"00": "a", "1": "b", "2": "c"}},
+        ):
+            with self.subTest(bad_map=bad_map):
+                res = check(sys_fin3, sys_fin3_str, sys_other, bad_map)
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:OBS_DOMAIN_MISMATCH", 4), res)
+
+    def test_b5_law_v_set_and_expr_evaluation(self):
+        offer = {"kind": "offer", "id": "V2", "stratum": "S3"}
+        # LawDecl with its own V_set at [S1] triggers TAINT_ERASURE and propagates downstream
+        law_tainted = {"kind": "law", "id": "L_bad", "stratum": "S1/0ax", "V_set": ["V2"]}
+        res_law = check(offer, law_tainted)
+        self.assertEqual((res_law.ok, res_law.verdict, res_law.exit_code), (False, "COMPILE_ERROR:TAINT_ERASURE", 4), res_law)
+        self.assertEqual(res_law.v_set_map["L_bad"], ("V2",))
+
+        res_downstream = check(offer, law_tainted, {"kind": "claim", "id": "C", "stratum": "S2", "imports": ["L_bad"]})
+        self.assertEqual((res_downstream.ok, res_downstream.verdict, res_downstream.exit_code), (False, "COMPILE_ERROR:TAINT_ERASURE", 4))
+        self.assertEqual(res_downstream.v_set_map["C"], ("V2",))
+
+        # LawDecl.raw["expr"] structured and string evaluation
+        sys_two = {"kind": "sys", "id": "S", "scale_sort": "natOrderedScale", "extra_scales": ["natEqScale"], "predicates": {"L": [True, False]}}
+        self.assertEqual(
+            check(sys_two, {"kind": "law", "id": "L_unmarked", "stratum": "S1/0ax", "expr": {"op": "<=", "left": 0, "right": 1}}).verdict,
+            "COMPILE_ERROR:SCALE_AMBIGUITY",
+        )
+        self.assertTrue(
+            check(sys_two, {"kind": "law", "id": "L_marked", "stratum": "S1/0ax", "expr": {"op": "<=", "left": 0, "right": 1, "scale_sort": "natOrderedScale"}}).ok
+        )
+        self.assertTrue(
+            check(sys_two, {"kind": "law", "id": "L_zero", "stratum": "S1/0ax", "expr": "零[natOrderedScale] ≤[natOrderedScale] 1"}).ok
+        )
+        # Standalone annotated scale expression with literal 0 passes without requiring a SysDecl
+        self.assertTrue(
+            check({"kind": "law", "id": "L_eq", "stratum": "S1/0ax", "expr": "0 ≤[natEqScale] 1"}).ok
+        )
+        self.assertTrue(
+            check({"kind": "law", "id": "L_lt", "stratum": "S1/0ax", "expr": "1 <[natEqScale] 1"}).ok
+        )
+        # Canonical `界同[L]` passes even when L is a live predicate; `同[L]` is rejected
+        self.assertTrue(
+            check(sys_two, {"kind": "law", "id": "L_ctx", "stratum": "S1/0ax", "expr": "界同[L] s t"}).ok
+        )
+        self.assertEqual(
+            check(sys_two, {"kind": "law", "id": "L_homo", "stratum": "S1/0ax", "expr": "同[L] s t"}).verdict,
+            "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY",
+        )
+        # Incomplete scale expression is rejected as OPERATOR_PRECEDENCE
+        self.assertEqual(
+            check(sys_two, {"kind": "law", "id": "L_incomplete", "stratum": "S1/0ax", "expr": "1 ≤"}).verdict,
+            "COMPILE_ERROR:OPERATOR_PRECEDENCE",
+        )
+        self.assertEqual(
+            check(sys_two, {"kind": "law", "id": "L_bare", "stratum": "S1/0ax", "expr": "0 ≤ 1"}).verdict,
+            "COMPILE_ERROR:SCALE_AMBIGUITY",
+        )
+        self.assertTrue(
+            check({"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": "前[False] ⊩ True ↔ False", "expected_bool": True}).ok
+        )
+        for bad_expected in (
+            {"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": "前[False] ⊩ True ↔ False", "expected_bool": False},
+            {"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": False, "expected_bool": True},
+            {"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": {"op": "bool", "value": False}, "expected_bool": True},
+            {"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": "0 ≤[natEqScale] 1", "expected_bool": True},
+            {"kind": "law", "id": "L", "stratum": "S1/0ax", "expr": "前[False] ⊩ ("},
+        ):
+            with self.subTest(bad_expected=bad_expected):
+                res = check(bad_expected)
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:OPERATOR_PRECEDENCE", 4), res)
+
+    def test_unicode_ge_prefix_ops_and_query_scale_ambiguity(self):
+        # LawDecl.raw["expr"] supports Unicode `≥` and bracketed prefix scale ops
+        for expr, expected_bool in (
+            ("1 ≥[natOrderedScale] 0", True),
+            ("1 ge[natOrderedScale] 0", True),
+            ("0 le[natOrderedScale] 1", True),
+            ("0 lt[natOrderedScale] 1", True),
+            ("1 gt[natOrderedScale] 0", True),
+            ("1 eq[natEqScale] 1", True),
+            ("0 add[natOrderedScale] 1 <=[natOrderedScale] 1", True),
+        ):
+            with self.subTest(expr=expr):
+                ok_res = check({"kind": "law", "id": "L_ok", "stratum": "S1/0ax", "expr": expr, "expected_bool": expected_bool})
+                self.assertTrue(ok_res.ok, ok_res)
+                bad_res = check({"kind": "law", "id": "L_bad", "stratum": "S1/0ax", "expr": expr, "expected_bool": not expected_bool})
+                self.assertEqual((bad_res.ok, bad_res.verdict, bad_res.exit_code), (False, "COMPILE_ERROR:OPERATOR_PRECEDENCE", 4), bad_res)
+
+        sys_two = {"kind": "sys", "id": "S", "scale_sort": "natOrderedScale", "extra_scales": ["natEqScale"]}
+        for decls in (
+            ({"kind": "law", "id": "L_ge_bare", "stratum": "S1/0ax", "expr": "0 ≥ 1"},),
+            (sys_two, {"kind": "law", "id": "L_ge_bare", "stratum": "S1/0ax", "expr": "0 ≥ 1"}),
+        ):
+            with self.subTest(decls=decls):
+                res = check(*decls)
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4), res)
+
+        # Unmarked query.expr and query.conclusion must fail compile_check_bundle under empty, mixed, or unannotated-system scales
+        sys_ord = {"kind": "sys", "id": "S_ord", "scale_sort": "natOrderedScale"}
+        sys_eq = {"kind": "sys", "id": "S_eq", "scale_sort": "natEqScale"}
+        sys_unann = {"kind": "sys", "id": "S_unann"}
+        ambiguous_queries = (
+            ([], {"expr": "0 ≤ 1"}),
+            ([], {"expr": "0 ≥ 1"}),
+            ([], {"expr": {"op": "<=", "left": 0, "right": 1}}),
+            ([], {"conclusion": "0 ≤ 1"}),
+            ([], {"conclusion": {"op": "le", "left": 0, "right": 1}}),
+            ([sys_ord, sys_eq], {"expr": "0 ≤ 1"}),
+            ([sys_ord, sys_eq], {"conclusion": "0 ≥ 1"}),
+            ([sys_ord, sys_unann], {"system_id": "S_unann", "expr": "0 ≤ 1"}),
+            ([sys_unann], {"system_id": "S_unann", "expr": "0 ≤ 1"}),
+        )
+        for decls, query in ambiguous_queries:
+            with self.subTest(decls=decls, query=query):
+                res = ir.compile_check_bundle(ir.parse_prc_bundle({"declarations": decls, "query": query}))
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4), res)
+
+        # Annotated query.expr and single-explicit-scale unmarked query.expr pass cleanly
+        for decls, query in (
+            ([sys_ord, sys_eq], {"expr": "0 ≤[natEqScale] 1"}),
+            ([], {"expr": "1 ≥[natOrderedScale] 0"}),
+            ([sys_ord], {"system_id": "S_ord", "expr": "0 ≤ 1"}),
+            ([sys_ord], {"conclusion": {"op": "<=", "left": 0, "right": 1}}),
+        ):
+            with self.subTest(valid_decls=decls, valid_query=query):
+                res = ir.compile_check_bundle(ir.parse_prc_bundle({"declarations": decls, "query": query}))
+                self.assertTrue(res.ok, res)
+                self.assertEqual(res.exit_code, 0)
+
+    def test_nested_string_in_dict_scale_ambiguity(self):
+        sys_ord = {"kind": "sys", "id": "S_ord", "scale_sort": "natOrderedScale"}
+        sys_rat = {"kind": "sys", "id": "S_rat", "scale_sort": "exactRational"}
+        sys_eq = {"kind": "sys", "id": "S_eq", "scale_sort": "natEqScale"}
+        sys_unann = {"kind": "sys", "id": "S_unann"}
+
+        nested_not = {"op": "not", "arg": "0 ≤ 1"}
+        nested_and = {"op": "and", "left": "0 ≤ 1", "right": "1 ≤ 2"}
+        nested_args = {"op": "and", "args": ["0 ≤ 1", "1 ≤ 2"]}
+        nested_pre = {"op": "pre_imp", "premises": ["0 ≤ 1"], "conclusion": "1 ≤ 2"}
+        nested_wrap = {"expr": {"op": "not", "arg": "0 ≤ 1"}}
+
+        for decl_set in ([], [sys_ord, sys_rat], [sys_ord, sys_eq], [sys_unann]):
+            for expr_node in (nested_not, nested_and, nested_args, nested_pre, nested_wrap):
+                for q_field in ("expr", "conclusion"):
+                    with self.subTest(decls=len(decl_set), q_field=q_field, expr=expr_node):
+                        res = ir.compile_check_bundle(
+                            ir.parse_prc_bundle({"declarations": decl_set, "query": {q_field: expr_node}})
+                        )
+                        self.assertEqual(
+                            (res.ok, res.verdict, res.exit_code),
+                            (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4),
+                            res,
+                        )
+                with self.subTest(decls=len(decl_set), law_expr=expr_node):
+                    res_law = check(
+                        *decl_set,
+                        {"kind": "law", "id": "L_nested", "stratum": "S1/0ax", "expr": expr_node},
+                    )
+                    self.assertEqual(
+                        (res_law.ok, res_law.verdict, res_law.exit_code),
+                        (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4),
+                        res_law,
+                    )
+
+        # LawDecl.conclusion and nested arithmetic string term inside comparison dict
+        res_conc = check(
+            sys_ord,
+            sys_rat,
+            {"kind": "law", "id": "L_conc", "stratum": "S1/0ax", "conclusion": nested_not},
+        )
+        self.assertEqual((res_conc.ok, res_conc.verdict, res_conc.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4), res_conc)
+
+        res_term_ambig = check(
+            sys_ord,
+            sys_eq,
+            {"kind": "law", "id": "L_term_bad", "stratum": "S1/0ax", "expr": {"op": "<=", "scale_sort": "natOrderedScale", "left": "0 + 1", "right": "2"}},
+        )
+        self.assertEqual((res_term_ambig.ok, res_term_ambig.verdict, res_term_ambig.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4), res_term_ambig)
+
+        # Annotated nested string-in-dict expressions and single-explicit-scale bundles pass cleanly
+        for decl_set, query in (
+            ([sys_ord, sys_rat], {"expr": {"op": "not", "arg": "0 ≤[natEqScale] 1"}}),
+            ([sys_ord, sys_rat], {"conclusion": {"op": "and", "left": "0 ≤[natOrderedScale] 1", "right": "1 ≤[exactRational] 2"}}),
+            ([sys_ord], {"system_id": "S_ord", "expr": nested_not}),
+            ([sys_ord], {"system_id": "S_ord", "conclusion": nested_and}),
+        ):
+            with self.subTest(valid_query=query):
+                res = ir.compile_check_bundle(ir.parse_prc_bundle({"declarations": decl_set, "query": query}))
+                self.assertTrue(res.ok, res)
+                self.assertEqual(res.exit_code, 0)
+
+        self.assertTrue(
+            check(
+                sys_ord,
+                sys_rat,
+                {"kind": "law", "id": "L_ok_not", "stratum": "S1/0ax", "expr": {"op": "not", "arg": "0 ≤[natOrderedScale] 1"}, "expected_bool": False},
+            ).ok
+        )
+        self.assertEqual(
+            check(
+                sys_ord,
+                sys_rat,
+                {"kind": "law", "id": "L_bad_bool", "stratum": "S1/0ax", "expr": {"op": "not", "arg": "0 ≤[natOrderedScale] 1"}, "expected_bool": True},
+            ).verdict,
+            "COMPILE_ERROR:OPERATOR_PRECEDENCE",
+        )
+        self.assertTrue(
+            check(
+                sys_ord,
+                sys_eq,
+                {"kind": "law", "id": "L_term_ok", "stratum": "S1/0ax", "expr": {"op": "<=", "scale_sort": "natOrderedScale", "left": "0 +[natOrderedScale] 1", "right": "2"}},
+            ).ok
+        )
+
+    def test_unmarked_lt_gt_ge_eq_dict_scale_ambiguity(self):
+        sys_ord = {"kind": "sys", "id": "S_ord", "scale_sort": "natOrderedScale"}
+        sys_rat = {"kind": "sys", "id": "S_rat", "scale_sort": "exactRational"}
+        sys_unann = {"kind": "sys", "id": "S_unann"}
+
+        for op in ("lt", "gt", "ge", "eq"):
+            node = {"op": op, "left": 1, "right": 0}
+            for decl_set in ([], [sys_ord, sys_rat], [sys_unann], [sys_ord, sys_unann]):
+                for q_field in ("expr", "conclusion"):
+                    with self.subTest(op=op, decls=len(decl_set), q_field=q_field):
+                        res = ir.compile_check_bundle(
+                            ir.parse_prc_bundle({"declarations": decl_set, "query": {q_field: node}})
+                        )
+                        self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4), res)
+
+                with self.subTest(op=op, decls=len(decl_set), location="law_expr"):
+                    res_law = check(
+                        *decl_set,
+                        {"kind": "law", "id": "L_unmarked_dict", "stratum": "S1/0ax", "expr": node},
+                    )
+                    self.assertEqual(
+                        (res_law.ok, res_law.verdict, res_law.exit_code),
+                        (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4),
+                        res_law,
+                    )
+
+            with self.subTest(op=op, location="sys_ops_multi"):
+                with self.assertRaises(ir.PrcCompileError) as raised_sys:
+                    ir.parse_prc_bundle(
+                        {"declarations": [{**sys_ord, "extra_scales": ["exactRational"], "ops": [node]}]}
+                    )
+                self.assertEqual(raised_sys.exception.code, "COMPILE_ERROR:SCALE_AMBIGUITY")
+
+            with self.subTest(op=op, location="query_op_check_multi"):
+                res_op_check = ir.compile_check_bundle(
+                    ir.parse_prc_bundle({"declarations": [sys_ord, sys_rat], "query": {"op_check": node}})
+                )
+                self.assertEqual(
+                    (res_op_check.ok, res_op_check.verdict, res_op_check.exit_code),
+                    (False, "COMPILE_ERROR:SCALE_AMBIGUITY", 4),
+                    res_op_check,
+                )
+
+            # Annotated or single-explicit-scale bundles pass cleanly
+            ok_annotated = ir.compile_check_bundle(
+                ir.parse_prc_bundle(
+                    {
+                        "declarations": [sys_ord, sys_rat],
+                        "query": {"expr": {**node, "scale_sort": "natOrderedScale"}},
+                    }
+                )
+            )
+            self.assertTrue(ok_annotated.ok, ok_annotated)
+            ok_single = ir.compile_check_bundle(
+                ir.parse_prc_bundle({"declarations": [sys_ord], "query": {"expr": node}})
+            )
+            self.assertTrue(ok_single.ok, ok_single)
+
+        # Preserve ParamIndep (`d`/`v` variables) and qualified-field `eq` without scale_sort
+        param_indep_ok = ir.compile_check_bundle(
+            ir.parse_prc_bundle(
+                {
+                    "stage": "refute",
+                    "declarations": [
+                        {"kind": "sys", "id": "D", "carrier": {"kind": "Fin", "n": 2}},
+                        {"kind": "sys", "id": "V", "carrier": {"kind": "Fin", "n": 2}},
+                        {
+                            "kind": "law",
+                            "id": "entailment",
+                            "stratum": "S1/0ax",
+                            "premises": [{"op": "ge", "left": "d", "right": 0}],
+                            "conclusion": {"op": "eq", "left": "v", "right": 0},
+                            "params": {"d": "D", "v": "V"},
+                            "param_indep_cert": {"d": 1, "v": 0, "v0": 1},
+                        },
+                    ],
+                    "query": {"kind": "param_indep", "law_id": "entailment", "theorem": "ParamIndep.cannot_entail"},
+                }
+            )
+        )
+        self.assertTrue(param_indep_ok.ok, param_indep_ok)
+        self.assertTrue(ir.compile_check_bundle(load_golden_bundle("G05.b_cert")).ok)
+        self.assertTrue(ir.compile_check_bundle(load_golden_bundle("G20.b_dv")).ok)
+
+    def test_sibling_law_scale_does_not_pollute_selected_law_in_compile_check(self):
+        bundle = ir.parse_prc_bundle(
+            {
+                "stage": "compile",
+                "declarations": [
+                    {"kind": "sys", "id": "parameters", "carrier": {"kind": "Real"}, "scale_sort": "realPeriphery"},
+                    {
+                        "kind": "law",
+                        "id": "dv",
+                        "stratum": "S1/Std3",
+                        "premises": [{"op": "lt", "left": 0, "right": "θ"}],
+                        "conclusion": {"op": "bool", "value": True},
+                    },
+                    {
+                        "kind": "law",
+                        "id": "bad",
+                        "stratum": "S1/0ax",
+                        "scale_sort": "natOrderedScale",
+                        "conclusion": {"op": "le", "left": 1, "right": 0},
+                    },
+                ],
+                "query": {"kind": "continuous_periphery", "system_id": "parameters", "law_id": "dv"},
+            }
+        )
+        res = ir.compile_check_bundle(bundle)
+        self.assertTrue(res.ok, res.diagnostics)
+        self.assertEqual(res.exit_code, 0)
+
+class TestIteration6IR(unittest.TestCase):
+    def test_container_alias_dependencies_and_taint(self):
+        reading = {"kind": "reading", "id": "r", "delta_premise": ["extra"], "src_span": "test"}
+        for kind in ("sys", "pair", "map", "run_monitor"):
+            for aliases in ({"let_aliases": [["a", "r.field", []]]},
+                            {"aliases": {"a": {"op": "call", "name": "r"}}}):
+                with self.subTest(kind=kind, aliases=aliases):
+                    d = {"kind": kind, "id": "d", **aliases}
+                    bundle = ir.parse_prc_bundle({"declarations": [reading, d]})
+                    self.assertIn("r", ir._collect_alias_refs(bundle.by_id["d"], bundle.by_id))
+                    self.assertIn(ir.COMPILE_ERR_READ_IMPORT,
+                                  [x["code"] for x in ir.compile_check_bundle(bundle).diagnostics])
+            tainted = {"kind": kind, "id": "d", "let_aliases": [["a", "True", ["V"]]]}
+            self.assertIn(ir.COMPILE_ERR_TAINT_DROP, [x["code"] for x in check(tainted).diagnostics])
+
+    def test_alias_reference_forms_and_lexical_shadowing(self):
+        for value in ("r.field ∧ True", {"op": "ident", "name": "r"},
+                      {"op": "field", "target": "r", "field": "v"},
+                      {"op": "pair_compose", "left": "r", "right": "S"},
+                      {"op": "domain_op", "indices": ["r"]}):
+            with self.subTest(value=value):
+                self.assertTrue(any(x == "r" or x.startswith("r.") for x in ir._alias_reference_names(value)))
+        d = ir.parse_prc_bundle({"declarations": [{"kind": "sys", "id": "S", "params": {"r": "Prop"},
+            "let_aliases": [["a", "r", []], ["b", "a", []]]}]}).by_id["S"]
+        self.assertEqual(ir._collect_alias_refs(d), ())
+
+    def test_raw_s1_primitives_all_containers_and_payloads(self):
+        payloads = [{"aliases": {"x": "善 ∧ True"}}, {"let_aliases": [["x", "生生 ∧ True", []]]},
+                    {"expr": {"op": "atom", "name": "仁"}}, {"params": {"x": "善 → Prop"}},
+                    {"conclusion": {"op": "atom", "name": "善"}},
+                    {"premises": [{"op": "atom", "name": "善"}]},
+                    {"val_obj_decls": [{"id": "x", "expr": "善"}]}]
+        for kind in ("law", "sys", "pair", "map"):
+            for payload in payloads:
+                with self.subTest(kind=kind, payload=payload):
+                    self.assertIn(ir.COMPILE_ERR_SMUGGLE,
+                                  [d["code"] for d in check({"kind": kind, "id": "d", **payload}).diagnostics])
+        self.assertTrue(check({"kind": "sys", "id": "S", "enums": [".生生"]}).ok)
+        self.assertTrue(check({"kind": "law", "id": "L", "aliases": {"a": "«见道».«道»", "b": "«义»"}}).ok)
+
+    def test_claim_expr_and_qualified_scale_scope(self):
+        systems = [{"kind": "sys", "id": name, "scale_sort": scale} for name, scale in
+                   (("A", "natOrderedScale"), ("B", "natEqScale"))]
+        for kind in ("law", "claim"):
+            decl = {"kind": kind, "id": "t", "params": {"a": "A.State", "b": "B.State"},
+                    "expr": "2 < 1"}
+            self.assertIn(ir.COMPILE_ERR_SCALE_AMBIGUITY, [d["code"] for d in check(*systems, decl).diagnostics])
+        scoped = {"kind": "law", "id": "t", "imports": ["A"], "expr": "2 < 1"}
+        self.assertTrue(check(*systems, scoped).ok)
+        self.assertIn(ir.COMPILE_ERR_HOMOGRAPH, [d["code"] for d in check(
+            {"kind": "sys", "id": "S", "predicates": {"L": [True, False]}},
+            {"kind": "claim", "id": "c", "expr": {"op": "同", "arg": "L"}}).diagnostics])
+
+
+class TestIteration7IR(unittest.TestCase):
+    def test_parameters_commitments_and_conflicts(self):
+        for kind in ("sys", "pair", "map", "law", "claim", "run_monitor"):
+            raw = {"kind": kind, "id": "t", "params": [["x", "Prop"], ["limit", 4]]}
+            with self.subTest(kind=kind):
+                self.assertEqual(ir._parse_decl(raw).params, {"x": "Prop", "limit": 4})
+                for value in (["x"], [["x", "Prop"], ["x", "Prop"]]):
+                    with self.assertRaises(ValueError):
+                        ir._parse_decl({**raw, "params": value})
+                with self.assertRaises(ir.PrcCompileError) as exc:
+                    ir._parse_decl({**raw, "bindings": {"x": "Nat"}})
+                self.assertEqual(exc.exception.code, ir.COMPILE_ERR_SCOPE_COLLISION)
+                with self.assertRaises(ValueError):
+                    ir._parse_decl({**raw, "V_set": [4]})
+                for slots in ({"V_set": [" "]}, {"let_aliases": [["a", "True", [""]]]}):
+                    self.assertIn(ir.COMPILE_ERR_TAINT_DROP, {d["code"] for d in check({**raw, **slots}).diagnostics})
+
+    def test_semantic_slots_and_opaque_data(self):
+        reading = {"kind": "reading", "id": "Read", "src_span": "source", "delta_premise": ["d"]}
+        for key, val in (("params", [["x", "Read.State"]]), ("conclusion", {"op": "atom", "name": "Read"}),
+                         ("expr", {"op": "forall", "var": "x", "var_types": {"x": "Read"}, "body": True}),
+                         ("ir_slot_ext", {"nested": [{"opaque": "Read"}]})):
+            with self.subTest(key=key):
+                self.assertEqual(check(reading, {"kind": "law", "id": "L", key: val}).verdict,
+                                 ir.COMPILE_ERR_READ_IMPORT)
+        bound = {"kind": "law", "id": "L", "conclusion": {"kind": "FORALL", "var": "Read",
+                 "body": {"op": "at", "state": "Read"}}}
+        self.assertTrue(check(reading, bound).ok)
+        for kind, field, val in (
+            ("pair", "interchange_proof", "善"), ("pair", "right_cancellative_proof", "善"),
+            ("map", "mapping", {"field": "善"}), ("map", "revocable_proof", "善"),
+            ("sys", "clocks", {"x": "善"}), ("sys", "relations", {"善": []}),
+            ("sys", "predicates", {"善": []}), ("sys", "bindings", {"x": "善"}),
+            ("sys", "ops", [{"op": "通", "type": "善"}]), ("sys", "ops", [{"op": "gfp", "type": "善"}]),
+            ("law", "premises", [{"op": "善"}]), ("law", "id", "善"),
+        ):
+            with self.subTest(kind=kind, field=field, val=val):
+                self.assertEqual(check({"kind": kind, "id": "t", field: val}).verdict, ir.COMPILE_ERR_SMUGGLE)
+        self.assertTrue(check({"kind": "sys", "id": "D", "enums": [".生生"]}).ok)
+        for stratum, verdict in (("S2", ir.COMPILE_ERR_STRATUM), ("S2@V", ir.COMPILE_ERR_SMUGGLE),
+                                 ("U", ir.COMPILE_ERR_STRATUM), (None, ir.COMPILE_ERR_STRATUM)):
+            self.assertEqual(check({"kind": "law", "id": "L", "val_obj_decls": [
+                {"id": "x", "stratum": stratum, "table": ["善"]}]}).verdict, verdict)
+        self.assertTrue(check({"kind": "law", "id": "L", "val_obj_decls": [{"table": ["善"]}]}).ok)
+
+    def test_revocable_proof_resolution(self):
+        read = {"kind": "reading", "id": "Read", "src_span": "source", "delta_premise": ["d"]}
+        offer = {"kind": "offer", "id": "善"}
+        for name, verdict in (("Read", ir.COMPILE_ERR_READ_IMPORT), ("善", ir.COMPILE_ERR_SMUGGLE),
+                              ("stray", ir.COMPILE_ERR_REVOCABLE), ("pf", ir.VERDICT_PASSED_TYPECHECK),
+                              ("hRev", ir.VERDICT_PASSED_TYPECHECK), ("lemmaA", ir.VERDICT_PASSED_TYPECHECK)):
+            with self.subTest(name=name):
+                handoff = {"kind": "map", "id": "H", "map_kind": "handoff",
+                           "revocable_proof": f"revocable[P,Q,s,c] by {name}"}
+                self.assertEqual(check(read, offer, {"kind": "law", "id": "lemmaA"}, handoff).verdict, verdict)
+        self.assertTrue(ir.is_revocable_evidence("hRev"))
+        self.assertFalse(ir.is_revocable_evidence("hRev", {"hRev": "Nat"}))
+
+    def test_scale_scope_context_and_overlay(self):
+        systems = [{"kind": "sys", "id": k, "scale_sort": scale} for k, scale in
+                   (("A", "natOrderedScale"), ("B", "natEqScale"))]
+        cmp = {"op": "lt", "left": 1, "right": 2}
+        pair = {"kind": "pair", "id": "P", "left_sys": "A", "right_sys": "A", "scale_sort": "natOrderedScale",
+                "interchange_proof": "hI", "right_cancellative_proof": "hRC", "allowed": cmp}
+        self.assertTrue(check(*systems, pair).ok)
+        for key, value in (("mapping", cmp), ("expr", "1 < 2"), ("let_aliases", [["g", "1 < 2", []]])):
+            decl = {"kind": "map", "id": "m", key: value}
+            self.assertEqual(check(*systems, decl).verdict, ir.COMPILE_ERR_SCALE_AMBIGUITY)
+            self.assertTrue(check(*systems, {**decl, "source": "A"}).ok)
+        for wrapper in ("model", "problem"):
+            query = {wrapper: {"law_id": "L", "pair_id": "P", "op_check": cmp}}
+            bundle = ir.parse_prc_bundle({"declarations": [*systems, pair, {"kind": "law", "id": "L", "expr": cmp}],
+                                          "query": query})
+            self.assertTrue(ir.compile_check_bundle(bundle).ok)
+        marked = {"op": "le", "scale_sort": "natOrderedScale", "left": {"op": "const", "value": "0"}, "right": 1}
+        self.assertTrue(check(*systems, {"kind": "law", "id": "L", "expr": marked}).ok)
+        self.assertFalse(ir._parse_decl({**systems[0], "scale_sort_explicit": False}).scale_sort_explicit)
+
+    def test_connective_normalization_preserves_identity_and_scope(self):
+        self.assertEqual(ir.normalize_prop_ast({"kind": "AND", "args": [], "id": "h"}),
+                         {"op": "bool", "value": True, "id": "h"})
+        for op in ("and", "or", "imp", "iff"):
+            with self.assertRaises(ValueError):
+                ir.normalize_prop_ast({"op": op, "left": True, "args": [False]})
+        node = {"kind": "FORALL", "var": "false", "body": {"kind": "ident", "name": "false"}}
+        self.assertEqual(ir.normalize_prop_ast(node)["body"], {"op": "atom", "name": "false"})
+        with self.assertRaises(ValueError):
+            ir.resolve_node_scale({"scale_sort": "natEqScale", "scale": "natOrderedScale"})

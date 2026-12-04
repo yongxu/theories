@@ -1418,6 +1418,42 @@ Definitions and types:
 
 </details>
 
+<a id="module-c5fd635222c6"></a>
+
+<details>
+<summary>DaoliDSL.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean`
+
+Imports: `CompilerTarget`, `Lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `abbrev` [Daoli.DSL.CausalPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L17) (L17)
+- `structure` [Daoli.DSL.Reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L19) (L19)
+- `structure` [Daoli.DSL.Offer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L25) (L25)
+- `structure` [Daoli.DSL.CheckedMonitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L29) (L29)
+- `def` [Daoli.DSL.CheckedMonitor.atTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L34) (L34)
+- `inductive` [Daoli.DSL.Grade](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L60) (L60)
+- `structure` [Daoli.DSL.Origin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L64) (L64)
+- `abbrev` [Daoli.DSL.Marks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L69) (L69)
+- `abbrev` [Daoli.DSL.Entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L70) (L70)
+- `def` [Daoli.DSL.insertMark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L72) (L72)
+- `def` [Daoli.DSL.closeMarks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L78) (L78)
+- `def` [Daoli.DSL.termRefs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L113) (L113)
+- `def` [Daoli.DSL.collectAdoptedOffers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L123) (L123)
+- `inductive` [Daoli.DSL.Check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L143) (L143)
+- `def` [Daoli.DSL.declareChecked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L152) (L152)
+- `def` [Daoli.DSL.suffixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L252) (L252)
+- `def` [Daoli.DSL.sectionRef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L257) (L257)
+- `def` [Daoli.DSL.atomicDecls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean#L268) (L268)
+
+</details>
+
 <a id="module-cb48109db1d1"></a>
 
 <details>

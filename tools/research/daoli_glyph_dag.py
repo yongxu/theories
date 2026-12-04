@@ -393,6 +393,7 @@ STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
     {"check", "diagnose", "colearning", "refute", "run", "monitor", "compile",
+     "parse", "roundtrip",
      "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
 )
 VALID_ROSETTA_SLOTS = frozenset({f"K{i}" for i in range(1, 13)} | {"F1", "F2", "S3"})
@@ -426,7 +427,7 @@ def build_live_lean_decl_map(repo_root: Path = ROOT) -> dict[str, set[str]]:
             continue
         rel = str(p.relative_to(lean_base)).replace("\\", "/")
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        decl_map[rel] = {m.group(1) for m in DECL_RE.finditer(txt)}
+        decl_map[rel] = {m.group(1) for m in DECL_RE.finditer(strip_lean_comments(txt, strip_strings=True))}
     return decl_map
 
 

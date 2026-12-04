@@ -2,7 +2,7 @@
 # Premise & Refutation Compiler & Highest-Information-Density Formal Language — Converged Specification (v2.1)
 
 > **状态**：Phase 0 收敛冻结版 `v2.1`（2026-12-03，`Primer v1` 与 `20+5+5` 黄金/盲测基准已根据实证挑战修补并冻结；严格遵守 Rule 7 纯本地运行）  
-> **实施触发门禁**：`HC-TRAIN-1`（`c8b4ba473f`）与 `HC-TRAIN-2`（`4e815f96ca`，含 `PP1/2/4`, `MC4+MC5`, `SF1/2`, `DL6`）已于本地 `main` 合流；当前由 `HC-TRAIN-3`（`47a9e2a19c`，`JD1 + PP5 (Paper 8) + JD2`）持有 `head`。待 `HC-TRAIN-3` 合流稳态后，[`PRC1`](board/rows/PRC1.md)（`order: 123`，按队列归属 `HC-TRAIN-4` 随 `OF1–OF6`、`EA1` 依次合流）通过 `python3 -B tools/machine/worktree.py new ... --lake` 在独立 APFS CoW worktree 启动 Phase 1–3 与 Phase 4A/4B 实施，绝不重翻 605 个历史 Lean 模块。  
+> **实施触发门禁**：`HC-TRAIN-1`（`c8b4ba473f`）与 `HC-TRAIN-2`（`4e815f96ca`，含 `PP1/2/4`, `MC4+MC5`, `SF1/2`, `DL6`）已于本地 `main` 合流；当前由 `HC-TRAIN-3`（`47a9e2a19c`，`JD1 + PP5 (Paper 8) + JD2`）持有 `head`。待 `HC-TRAIN-3` 合流稳态后，[`PRC1`](BECOMING-WORKBOARD.md)（`order: 123`，按队列归属 `HC-TRAIN-4` 随 `OF1–OF6`、`EA1` 依次合流）通过 `python3 -B tools/machine/worktree.py new ... --lake` 在独立 APFS CoW worktree 启动 Phase 1–3 与 Phase 4A/4B 实施，绝不重翻 605 个历史 Lean 模块。  
 > **来源锚点**：[Ren 2026-12-03 原话记录（Messages 1–8）](../sources/15-codex-theory-conversations/2026-12-03-premise-refutation-compiler-and-high-density-language.md) · [Native Glyph×Math Kernel 原话](../sources/15-codex-theory-conversations/2026-12-03-native-glyph-math-kernel.md) · [Not All Written Wisdom Is Real Wisdom](../sources/15-codex-theory-conversations/2026-12-01-not-all-written-wisdom-is-real-wisdom.md) · [MultiLevelCodes 原话](../sources/15-codex-theory-conversations/2026-12-03-multilevel-optimal-symbol-kernel.md)  
 > **纪律约束**：严格遵守 [AGENTS.md](../AGENTS.md) 全部规则（Rule 1 先证后言、Rule 2 经验谦逊、Rule 4 单源不重复、Rule 6 协同隔离、Rule 7 纯本地绝不外推）。
 
@@ -402,7 +402,7 @@ resolve(parseASCII(printASCII(A)), Γ) ≡α A
 ## 六、完整分阶段执行计划（Phase 0 → Phase 4）与硬验收标准
 
 ### 前置门禁（开工前必须满足）
-- `HC-TRAIN-1`（`c8b4ba473f`）与 `HC-TRAIN-2`（`4e815f96ca`，含 `DL6`, `SF1/2`, `MC4+MC5`, `PP1/2/4`）已在本地 `main` 稳定合流；当前由 `HC-TRAIN-3`（`47a9e2a19c`，`JD1 + PP5 (Paper 8) + JD2`）持有 `head`，待其合流稳态且 `python3 -B tools/research/board.py check` 与全库门禁清绿后，[`PRC1`](board/rows/PRC1.md) 按队列归属 `HC-TRAIN-4`（与 `OF1–OF6`、`EA1` 依次收敛）启动落地；
+- `HC-TRAIN-1`（`c8b4ba473f`）与 `HC-TRAIN-2`（`4e815f96ca`，含 `DL6`, `SF1/2`, `MC4+MC5`, `PP1/2/4`）已在本地 `main` 稳定合流；当前由 `HC-TRAIN-3`（`47a9e2a19c`，`JD1 + PP5 (Paper 8) + JD2`）持有 `head`，待其合流稳态且 `python3 -B tools/research/board.py check` 与全库门禁清绿后，[`PRC1`](BECOMING-WORKBOARD.md) 按队列归属 `HC-TRAIN-4`（与 `OF1–OF6`、`EA1` 依次收敛）启动落地；
 - 使用 `python3 -B tools/machine/worktree.py new <name> --lake` 创建独立 APFS CoW worktree 启动 Phase 1–3，严格遵守 Rule 7（不推送、不发布、不跑付费 API、绝不 `git prune`/`gc --prune`/`git clean`）。
 
 ### Phase 0（本文件 `v2.1` 已收口）：设计收敛、基准冻结与板条登记

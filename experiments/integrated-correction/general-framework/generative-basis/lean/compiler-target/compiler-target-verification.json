@@ -1,8 +1,24 @@
 {
   "schema": "daoli.compiler-target-verification.v1",
+  "package": "CompilerTarget",
+  "bridge_module": "CompilerTarget",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "verified_utc": "2026-12-03T03:37:06Z",
+  "utc": "20261203T232727.054959Z",
+  "verified_utc": "2026-12-03T23:27:27Z",
   "status": "passed",
+  "source_paths": {
+    "CompilerTarget": "compiler-target/CompilerTarget.lean",
+    "CompilerTarget.Way": "compiler-target/CompilerTarget/Way.lean",
+    "CompilerTarget.Periphery": "compiler-target/CompilerTarget/Periphery.lean",
+    "DaoliDSL": "compiler-target/DaoliDSL.lean"
+  },
+  "source_sha256": {
+    "CompilerTarget": "472ec3a0846f6a2dec981656c2ad9ed433623d6e6100566cd8373f9351271f12",
+    "CompilerTarget.Way": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
+    "CompilerTarget.Periphery": "71542e78509505b22846a885a2e2120638b69264122f88a6bcfe9fee10aeb089",
+    "DaoliDSL": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f"
+  },
   "modules": {
     "CompilerTarget": {
       "closure": [
@@ -12248,8 +12264,8 @@
         "Init",
         "Lean"
       ],
-      "source_sha256": "9d1614814151b57e541cf33e6c57e55986e6f9e751ce4cccf870dd35244120e3",
-      "olean_sha256": "4438749456737b73b6f237675f0cf2fb87b85fd083650ced4ed3462e6c4c0874"
+      "source_sha256": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f",
+      "olean_sha256": "52fb7dfbd40fd1a21e63b1b12ddb407e0bbaaafd4644564fef459af0af17eec5"
     }
   },
   "mirrors": {

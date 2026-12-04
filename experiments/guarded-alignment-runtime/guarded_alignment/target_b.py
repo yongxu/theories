@@ -200,99 +200,747 @@ def _key(value):
     return re.sub(r"[\s_.-]", "", str(value)).casefold()
 
 
-def _decl(bundle, kind, *keys):
-    ref = _pick(bundle.query, *keys)
-    if isinstance(ref, str):
-        item = bundle.by_id.get(ref)
-        if not isinstance(item, kind):
-            raise ValueError(f"unknown declaration {ref!r}")
-        return item
+_OBLIGATION_SELECTORS = {
+    "law_id": ir.LawDecl, "claim_id": ir.ClaimDecl, "target_claim_id": ir.ClaimDecl,
+}
+
+
+def _select_target_obligation(bundle):
+    return ir.select_obligation_decl(bundle)
+
+
+def _decl(bundle, kind, *keys, require_unique=True):
+    selected = ir.validate_bundle_selectors(bundle)
+    for key in keys:
+        if key in selected:
+            return selected[key]
     items = [d for d in bundle.declarations if isinstance(d, kind)]
-    if len(items) == 1:
-        return items[0]
-    return None
+    if require_unique and len(items) > 1 and kind in (ir.PairDecl, ir.RunMonitorDecl):
+        raise ValueError("Ambiguous target: provide an explicit selector")
+    return items[0] if len(items) == 1 else None
+
+
+def _check_pair_fields(fields, declared, *, overlay):
+    for key, expected in declared.items():
+        if key not in fields and (overlay or key in {"bound", "scale"}):
+            continue
+        value = fields.get(key)
+        if key == "weights":
+            if value is not None:
+                value = tuple(ir.to_exact_fraction(v, key) for v in _seq(value))
+            elif overlay and expected is None:
+                raise ValueError("query adds undeclared pair weights")
+        elif key in {"bound_R", "bound"} and value is not None:
+            value = ir.to_nonneg_frac(value, key)
+        if not _identical(value, expected):
+            raise ValueError(f"query changes declared pair {key}")
+
+
+_SYS_PROTECTED_KEYS = (
+    "env", "carrier", "scale_sort", "scale", "extra_scales", "ops", "clocks", "clock", "C",
+    "detect", "switch", "deplete", "lockout", "self_blind",
+    "tau_detect", "tau_switch", "tau_deplete", "tau_lockout", "tau_self_blind",
+    "τ_detect", "τ_switch", "τ_deplete", "τ_lockout", "τ_self_blind",
+    "storage", "draw", "supply", "out", "n_inputs", "n_outputs", "step", "steps",
+    "s0", "initial", "initial_state", "targets", "g", "live", "contexts", "J",
+    "le", "F", "center", "boundaries", "actions", "action", "n_actions",
+    "trap", "Trap", "n", "n_states", "size", "action_labels", "summary", "q", "obs",
+    "way", "dao", "«道»", "P", "R", "edges", "relation", "relations", "predicates",
+    "action_count", "is_unbounded_diagonal", "moves_present",
+    "is_continuous_periphery", "higher_order_nonmonotone_gfp",
+)
+_CLOCK_ALIASES = ("clocks", "clock", "C")
+_CLOCK_KEYS = ("detect", "switch", "deplete", "lockout", "self_blind")
+_CLOCK_DECL_KEYS = _CLOCK_ALIASES + tuple(
+    prefix + name for prefix in ("", "tau_", "τ_") for name in _CLOCK_KEYS
+)
+
+
+def _clock_equivalence(law, system):
+    if not law or not system or system.carrier.get("kind") != "CompetingClocks" or law.premises or "expr" in law.raw:
+        return False
+    conc = law.conclusion
+    if not isinstance(conc, Mapping) or set(conc) != {"op", "left", "right"} or conc["op"] != "iff":
+        return False
+    sides = (conc.get("left"), conc.get("right"))
+    if not all(isinstance(s, Mapping) and set(s) == {"op", "clocks"} and s["clocks"] == system.id for s in sides):
+        return False
+    return {side.get("op") for side in sides} == {"exists_escape", "window_open"}
+
+
+def _is_bg_clock_equivalence_law(law_decl, sys_decl, query_map, explicit_law):
+    return (
+        not explicit_law and isinstance(law_decl, ir.LawDecl) and law_decl.id == "clocks_iff"
+        and _clock_equivalence(law_decl, sys_decl)
+        and _key(_pick(query_map, "schema", "query_kind", "kind", "family", default=""))
+        in {"competingclocks", "clocks"}
+        and _key(query_map.get("goal")) == "existsescape"
+    )
+
+
+def _goal_matches_conclusion(goal, conclusion):
+    return _identical(goal, conclusion, proposition=True) or (
+        isinstance(goal, str) and isinstance(conclusion, Mapping)
+        and isinstance(conclusion.get("op"), str)
+        and not any(k in conclusion for k in (
+            "left", "right", "arg", "args", "premises", "conclusion",
+            "scale", "scale_sort", "expr", "value",
+        ))
+        and _key(goal) == _key(conclusion["op"])
+    )
+
+
+def _check_goal_overlays(bundle, law, sys):
+    sources = ir.query_selector_sources(bundle)
+    explicit = any(src.keys() & _OBLIGATION_SELECTORS.keys() for src in sources)
+    # Clock witness queries select one side of the declared clock equivalence.
+    clock_goal = _is_bg_clock_equivalence_law(law, sys, bundle.query, explicit) or (
+        isinstance(law, ir.ClaimDecl) and _clock_equivalence(law, sys)
+        and _key(bundle.query.get("kind")) == "competingclocks"
+        and _key(bundle.query.get("goal")) in {"windowopen", "existsescape"})
+    authored = law.raw if law else (sys.raw if sys else {})
+    goals = [src[field] for src in sources for field in ("expr", "conclusion", "goal")
+             if field in src and not (clock_goal and src is bundle.query and field == "goal")]
+    if not goals:
+        return
+    body = authored.get("conclusion")
+    if body in (None, {}):
+        body = authored.get("expr")
+    if body in (None, {}) and sys and sys.ops:
+        if len(sys.raw_ops) != 1:
+            raise ValueError("Query cannot replace multiple system operations")
+        body = sys.raw_ops[0]
+        if "expr" in body and "op" not in body:
+            body = body["expr"]
+    expected = goals[0] if body in (None, {}) else body
+    for goal in goals:
+        if _goal_matches_conclusion(goal, expected) or _goal_matches_conclusion(expected, goal):
+            continue
+        bound = ir.declaration_bound_names(law or sys)
+        try:
+            matches = ir.same_ir(ir.parse_authored_expr(goal, bound=bound),
+                                 ir.parse_authored_expr(expected, bound=bound), proposition=True)
+        except ir.PrcCompileError as exc:
+            raise ValueError("Incompatible query goal") from exc
+        if not matches:
+            raise ValueError("Query changes the authored goal")
+
+
+def _check_clock_overlays(overlays, declared):
+    sort, values = _clock_values(declared)
+    for fields in overlays:
+        for alias in _CLOCK_ALIASES:
+            if alias in fields and _clock_values({"scale_sort": sort, alias: fields[alias]}) != (sort, values):
+                raise ValueError(f"query changes declared clock alias {alias!r}")
+        clock_fields = [fields, *(fields[a] for a in _CLOCK_ALIASES if isinstance(fields.get(a), Mapping))]
+        for source in clock_fields:
+            for index, name in enumerate(_CLOCK_KEYS):
+                for key in (name, "tau_" + name, "τ_" + name):
+                    if key in source and _number(source[key], sort) != values[index]:
+                        raise ValueError(f"query changes declared clock {key!r}")
+
+
+def _consistent(values, role):
+    """Read a role once, requiring agreement between all supplied spellings."""
+    values = iter(values)
+    first = next(values, None)
+    if any(not _identical(value, first) for value in values):
+        raise ValueError(f"conflicting values for {role!r}")
+    return first
+
+
+def _family(keys, sources, normalize=None):
+    return _consistent(
+        (normalize(k, source[k]) if normalize else source[k]
+         for source in sources for k in keys if k in source), keys[0],
+    )
+
+
+def _resolve_field(key, value, sys, obs, run):
+    if not isinstance(value, str):
+        return value
+    if key == "relation":
+        namespace = {**sys.carrier.get("relations", {}), **sys.relations} if sys else {}
+    elif key in {"live", "predicate"}:
+        namespace = {**sys.carrier.get("predicates", {}), **sys.predicates} if sys else {}
+    elif key == "trace":
+        namespace = {k: run.raw[k] for k in ("trajectory", "twin_trajectory") if run and k in run.raw}
+    elif key == "summary":
+        if obs and obs.map_kind == "obs" and obs.mapping is not None and value in {obs.id, "obs"}:
+            return obs.mapping
+        namespace = sys.raw if sys else {}
+    else:
+        return value
+    if value not in namespace:
+        raise ValueError(f"unknown declared {key} reference {value!r}")
+    return namespace[value]
+
+
+def _overlay_schema(overlays, pair, run):
+    names = []
+    for fields in overlays:
+        for key in ("schema", "query_kind", "kind", "family"):
+            if key not in fields:
+                continue
+            value = fields[key]
+            if not isinstance(value, str) or not _key(value):
+                raise ValueError("invalid query schema")
+            name = _key(value)
+            if (fields is overlays[0] and key == "kind" and name == "modal"
+                    and _key(fields.get("schema")) in _MODAL_KINDS):
+                continue
+            names.append(name)
+    schema = _consistent(names, "query schema")
+    if schema in {"refute", "witness", "checkclaim", "ablation", "run", "monitor", "compile"}:
+        if run and run.twin_trajectory:
+            return "twintrace"
+        if pair:
+            return "coupledpair"
+        return None
+    if schema is not None and pair and schema not in {"coupledpair", "weightedcoupledpair"}:
+        raise ValueError("query schema conflicts with declared pair")
+    if schema is not None and run and run.twin_trajectory and schema not in {"twintrace", "twinprefix"}:
+        raise ValueError("query schema conflicts with declared twin trace")
+    return schema
+
+
+def _law_alias_bindings(law) -> list[tuple[str, Any]]:
+    return [(name, value) for name, value, _ in ir._alias_bindings(law)]
+
+
+_FORMULA_OPS = {"not", "and", "or", "iff", "imp", "preimp", "forall", "exists"}
+_TERM_FIELD_KEYS = {"x", "y", "s", "t", "at", "state", "index", "src", "source", "dst", "target"}
+
+
+def _op_key(node):
+    return _key(_pick(node, "op", "kind", "atom", "name", default=""))
+
+
+def _unwrap_term_value(node):
+    if isinstance(node, Mapping):
+        if _op_key(node) in {"atom", "ident"}:
+            return node["name"]
+        if _op_key(node) in {"const", "num"}:
+            return node["value"]
+    return node
+
+
+_VAR_FIELDS = frozenset({"x", "y", "s", "t", "at", "state", "arg", "args", "index",
+                         "src", "source", "dst", "target", "atom"})
+_VAR_TOKEN = ir._QUALIFIED_PART_RE
+
+
+def _quantifier_vars(node):
+    return ir.quantifier_vars(node)
+
+
+def _free_vars(node: Any) -> set[str]:
+    if isinstance(node, str):
+        return set(_VAR_TOKEN.findall(node))
+    if isinstance(node, (list, tuple)):
+        return {name for child in node for name in _free_vars(child)}
+    if not isinstance(node, Mapping):
+        return set()
+    if _op_key(node) in {"forall", "exists"}:
+        return _free_vars(node.get("body")) - set(_quantifier_vars(node))
+    return {name for key, child in node.items()
+            if key in _VAR_FIELDS or key == "name" and _op_key(node) in {"atom", "ident"}
+            or isinstance(child, (Mapping, list, tuple)) or key in {"body", "expr", "left", "right", "premises", "conclusion"}
+            for name in _free_vars(child)}
+
+
+def _rename_free_var(node: Any, old: str, new: str) -> Any:
+    if isinstance(node, str):
+        return _VAR_TOKEN.sub(lambda m: new if m.group() == old else m.group(), node)
+    if isinstance(node, (list, tuple)):
+        return type(node)(_rename_free_var(child, old, new) for child in node)
+    if not isinstance(node, Mapping):
+        return node
+    if _op_key(node) in {"forall", "exists"} and old in _quantifier_vars(node):
+        return dict(node)
+    return {key: _rename_free_var(child, old, new)
+            if key in _VAR_FIELDS or key == "name" and _op_key(node) in {"atom", "ident"}
+            or isinstance(child, (Mapping, list, tuple)) or key in {"body", "expr", "left", "right", "premises", "conclusion"}
+            else child for key, child in node.items()}
+
+
+def _expand_law_aliases(node: Any, aliases: list[tuple[str, Any]], params: Mapping[str, Any]) -> Any:
+    param_names = set(params or ())
+    expanded: dict[str, Any] = {}
+    pending = {name for name, _ in aliases}
+
+    def expand_node(n: Any, bound: set[str]) -> Any:
+        if isinstance(n, str):
+            if n not in bound and n in expanded:
+                return expanded[n]
+            def substitute(match):
+                token = match.group()
+                value = _unwrap_term_value(expanded.get(token))
+                return str(value) if token not in bound and type(value) in (str, int) else token
+            return _VAR_TOKEN.sub(substitute, n)
+        if isinstance(n, Mapping):
+            op = _op_key(n)
+            if op in {"atom", "ident"}:
+                name = str(n.get("name", ""))
+                if name in bound:
+                    return dict(n)
+                if name in expanded:
+                    val = expanded[name]
+                    if isinstance(val, Mapping):
+                        return {**val, **({"id": n["id"]} if "id" in n else {})}
+                    return val
+                if name in pending and name not in param_names:
+                    raise ValueError(f"Cyclic or unresolved sequential alias: {name!r}")
+                if name not in param_names and name in ir._BOOL_LITERALS:
+                    return ir.normalize_prop_ast(n)
+                return dict(n)
+            if op in ("forall", "exists"):
+                q_vars = set(_quantifier_vars(n))
+                out = dict(n)
+                body = n.get("body")
+                refs = _free_vars(body) - bound - q_vars
+                free_values = {v for ref in refs if ref in expanded for v in _free_vars(expanded[ref])}
+                # Include bound names too: freshness must hold under nested quantifiers.
+                occupied = set(_VAR_TOKEN.findall(str((body, expanded, n.get("var_types"))))) | bound | param_names | q_vars
+                for var in sorted(q_vars & free_values):
+                    fresh = var + "_alias"
+                    while fresh in occupied:
+                        fresh += "_"
+                    occupied.add(fresh)
+                    body = _rename_free_var(body, var, fresh)
+                    if out.get("var") == var:
+                        out["var"] = fresh
+                    if "vars" in out:
+                        out["vars"] = [fresh if v == var else v for v in out["vars"]]
+                    if isinstance(out.get("var_types"), Mapping):
+                        out["var_types"] = {fresh if k == var else k: v for k, v in out["var_types"].items()}
+                if "body" in out:
+                    out["body"] = expand_node(body, bound | set(_quantifier_vars(out)))
+                return out
+            out = {}
+            for k, v in n.items():
+                if isinstance(v, Mapping):
+                    out[k] = expand_node(v, bound)
+                elif isinstance(v, list):
+                    out[k] = [expand_node(item, bound) for item in v]
+                elif isinstance(v, tuple):
+                    out[k] = tuple(expand_node(item, bound) for item in v)
+                elif k in _VAR_FIELDS | {"left", "right", "body", "expr", "conclusion"} and isinstance(v, str):
+                    out[k] = expand_node(v, bound)
+                else:
+                    out[k] = v
+                if k in _TERM_FIELD_KEYS or k in {"arg", "atom"} and op not in _FORMULA_OPS:
+                    out[k] = _unwrap_term_value(out[k])
+                elif k == "args" and op in {"r", "rel", "relat", "edge", "relation"}:
+                    out[k] = [_unwrap_term_value(a) for a in out[k]]
+            return out
+        if isinstance(n, list):
+            return [expand_node(item, bound) for item in n]
+        if isinstance(n, tuple):
+            return tuple(expand_node(item, bound) for item in n)
+        return n
+
+    for name, value in aliases:
+        if isinstance(value, Mapping) and "ref" in value:
+            value = value["ref"]
+        if isinstance(value, str):
+            if value in ir._BOOL_LITERALS or re.fullmatch(r"[^\W\d][\w'.]*", value):
+                parsed = {"op": "atom", "name": value}
+            else:
+                try:
+                    parsed = ir.parse_prop_expr(value, bound=frozenset(param_names) | expanded.keys())
+                except ValueError:
+                    parsed = value
+        else:
+            parsed = value
+        expanded[name] = expand_node(parsed, set())
+        pending.discard(name)
+    return ir.normalize_prop_ast(expand_node(node, set()), bound=frozenset(param_names))
+
+
+def _expanded_law_obligation(law) -> tuple[tuple[Any, ...], Any]:
+    aliases = _law_alias_bindings(law)
+    return (
+        tuple(_expand_law_aliases(p_item, aliases, law.params) for p_item in law.premises),
+        _expand_law_aliases(law.conclusion, aliases, law.params),
+    )
+
+
+def _schema_matches_law(schema, law, pair, run, background, expanded_conclusion=None, expanded_premises=None):
+    raw_conc = law.conclusion if expanded_conclusion is None else expanded_conclusion
+    raw_prem = law.premises if expanded_premises is None else expanded_premises
+    conc = raw_conc if isinstance(raw_conc, Mapping) else {}
+    op = _key(conc.get("op", ""))
+    if schema in _MODAL_KINDS | {"refute", "witness", "checkclaim", "continuousperiphery", "diagonal",
+                                 "typecheck", "compilertypecheck", "schemacheck"}:
+        return True
+    if schema in {"gfp", "finitegfp", "modalgfp"}:
+        if op == "false" or op == "bool" and conc.get("value") is False or raw_conc is False:
+            return False
+        return op in {"gfp", "finitegfp", "modalgfp"} or "F" in law.raw or "expected_set" in law.raw
+    if schema in {"competingclocks", "clocks"}:
+        sides = (conc.get("left"), conc.get("right"))
+        return (background or op in {"competingclocks", "clocks", "existsescape", "windowopen"}
+                or op == "iff" and {_key(s.get("op")) for s in sides if isinstance(s, Mapping)}
+                == {"existsescape", "windowopen"})
+    if schema in _SCALE_SCHEMAS:
+        return _is_scale_problem({**law.params, **law.raw, "premises": raw_prem, "conclusion": raw_conc})
+    if schema in _PARAM_KINDS:
+        return (getattr(law, "param_indep_cert", None) is not None or op in _PARAM_KINDS
+                or any(k in law.params or k in conc or k in conc.values() for k in ("d", "v")))
+    if schema in {"coupledpair", "weightedcoupledpair"}:
+        return pair is not None or op in {"coupledpair", "weightedcoupledpair", "neutral", "neutrality",
+                                          "neutralandbounded", "storagewithinbound", "closedstoragebound"}
+    if schema in _PROFILE_KINDS:
+        adapter = _PROFILE_KINDS[schema]
+        if adapter == "rank":
+            return op in {"rankpreserveslive", "antiranking"}
+        if adapter == "ctx":
+            return op in {"contexteq", "modalcontexteq", "ctxeq"}
+        return op in {"closed", "subset", "quotientblindness", "exactsummary", "observationfidelity"}
+    graph = {"openfuture", "agef", "lasso", "infinitelasso"}
+    if schema in graph:
+        return op in graph
+    standpoint = {"valobj", "standpoint", "crossspecies", "standpointinvariant", "subtrue", "unrestricted"}
+    if schema in standpoint:
+        return bool(getattr(law, "val_obj_decls", ())) or op in standpoint
+    if schema in {"twintrace", "twinprefix"}:
+        return run is not None and bool(run.twin_trajectory) and op in {"twintrace", "twinprefix"}
+    return bool(op) and op == schema
+
+
+def _relevant_systems(bundle, law, pair, run):
+    systems = [d for d in bundle.declarations if isinstance(d, ir.SysDecl)]
+    refs = {source[key] for source in ir.query_selector_sources(bundle) for key in ("system_id", "sys_id")
+            if key in source}
+    if run:
+        refs.add(run.system_id)
+        run_pair = bundle.by_id.get(run.pair_id)
+        if isinstance(run_pair, ir.PairDecl):
+            refs.update((run_pair.left_sys, run_pair.right_sys))
+    if pair:
+        refs.update((pair.left_sys, pair.right_sys))
+    if law:
+        adj = {d.id: ir._collect_alias_refs(d, bundle.by_id) for d in bundle.declarations}
+        refs.update(ir._transitive_closure(law.id, adj))
+        for vo in getattr(law, "val_obj_decls", ()):
+            refs.update(vo.get("source", ()))
+    relevant = [d for d in systems if d.id in refs]
+    if relevant:
+        return relevant
+    # A closed selected law has no implicit model. A relational obligation may
+    # still take its finite tables from the sole system in the bundle.
+    if law and any(k in src for src in ir.query_selector_sources(bundle) for k in _OBLIGATION_SELECTORS):
+        exp_premises, exp_conclusion = _expanded_law_obligation(law)
+        obligation = {**law.raw, "premises": exp_premises, "conclusion": exp_conclusion}
+        if len(systems) != 1 or _is_closed_prop_problem(obligation) or _is_scale_problem(obligation):
+            return []
+    return systems
+
+
+def _add_law_fields(p, law, bundle):
+    if law is None:
+        return {}
+    cert = getattr(law, "param_indep_cert", None)
+    law_sources = (law.raw, law.params, cert or {})
+    for key, value in law.params.items():
+        p.setdefault(key, value)
+    declared_law = {"premises": law.premises, "conclusion": law.conclusion}
+    if "env" in p and "env" in law.raw and not _identical(p["env"], law.raw["env"]):
+        raise ValueError("Conflicting declared environments")
+    if "scale_sort_explicit" in law.raw:
+        declared_law["scale_sort_explicit"] = law.raw["scale_sort_explicit"]
+    if getattr(law, "extra_scales", ()):
+        declared_law["extra_scales"] = law.extra_scales
+    for key in ("env", "expr", "extra_scales", "target_arity", "theorem", "expected_set", "F",
+                "n", "n_states", "size", "x", "arg", "s0", "time_lt",
+                "law", "law_table", "Target", "target", "target_table"):
+        if any(key in src for src in law_sources):
+            declared_law[key] = _family((key,), law_sources)
+    scale = law.scale_sort
+    if scale is not None:
+        declared_law["scale_sort"] = scale
+    for vo in getattr(law, "val_obj_decls", ()):
+        declared_law["val_obj"] = _pick(vo, "mapping", "table")
+        if "source" in vo:
+            positions, world = (bundle.by_id[k] for k in vo["source"])
+            declared_law.update(center=positions.raw["center"], rel=world.relations["rel"],
+                                n_positions=positions.carrier["n"], n_world=world.carrier["n"])
+    for var in ("d", "v"):
+        domain = law.params.get(var)
+        if isinstance(domain, str) and isinstance(bundle.by_id.get(domain), ir.SysDecl):
+            declared_law["n_" + var] = bundle.by_id[domain].carrier["n"]
+            p.pop(var, None)
+    if cert is not None:
+        p.update(cert)
+        p["schema"] = "ParamIndep"
+    declared_law.update({k: p[k] for k in ("n_d", "n_v", "d", "v", "v0") if k in p})
+    p.update(declared_law)
+    return declared_law
+
+
+def _check_role_aliases(sys, law, pair, declared_sys, declared_obs, declared_law, fields, schema):
+    carrier = sys.carrier if sys else {}
+    predicates = declared_sys.get("predicates", {})
+    relations = declared_sys.get("relations", {})
+    size_sources = [carrier, declared_sys, declared_law, fields]
+    if "carrier" in fields:
+        if not isinstance(fields["carrier"], Mapping) or sys and not _identical(fields["carrier"], carrier):
+            raise ValueError("query changes declared carrier")
+        size_sources.append(fields["carrier"])
+    _family(("n", "n_states", "size"), size_sources)
+    _family(("s0", "initial_state", "initial"), [declared_sys, declared_law, fields])
+    graph = ("steps", "step", "edges", "relation", "R")
+    _family(graph, [declared_sys, {k: relations[k] for k in graph if k != "relation" and k in relations}, fields])
+    _family(("targets", "g"), [declared_sys, predicates, fields],
+            lambda k, v: [v] if k == "g" else v)
+    _family(("trap", "Trap"), [declared_sys, fields])
+    _family(("P", "way", "dao", "«道»"), [declared_sys, predicates, fields])
+    observed = _family(("obs", "summary", "q"), [declared_sys, declared_obs, fields])
+    for declared in (declared_sys, declared_law):
+        _family(("scale_sort", "scale"), (declared, fields))
+    labels = None
+    if not pair:
+        action_sources = [declared_sys, fields]
+        counts = ("n_actions", "action_count")
+        count = _family(counts, action_sources)
+        labels = _family(("action_labels", "actions", "action"), action_sources,
+                         lambda k, v: [v] if k == "action" else _seq(v))
+        if labels is not None:
+            if any(k in s for s in action_sources for k in counts) and not _identical(count, len(labels)):
+                raise ValueError("inconsistent action carrier")
+            if (any(k in declared_sys for k in counts)
+                    and not any(k in declared_sys for k in ("action_labels", "actions", "action"))):
+                raise ValueError("query adds undeclared action labels")
+    for keys in (("law", "law_table"), ("Target", "target", "target_table")):
+        if (getattr(law, "param_indep_cert", None) is not None and fields.keys() & set(keys)
+                and not declared_law.keys() & set(keys)):
+            raise ValueError(f"query adds undeclared {keys[0]} table")
+        _family(keys, [declared_law, fields])
+    if any(k in declared_law for k in ("x", "arg", "s0")) or schema in {"gfp", "finitegfp", "modalgfp"}:
+        _family(("x", "arg", "s0"), [declared_law, fields])
+    return observed, labels
 
 
 def _problem(bundle):
     query = bundle.query
+    raw_overlays = ir.query_selector_sources(bundle)
     sys = _decl(bundle, ir.SysDecl, "system_id", "sys_id")
-    law = _decl(bundle, (ir.LawDecl, ir.ClaimDecl), "law_id", "claim_id", "target_claim_id")
+    law = _select_target_obligation(bundle)
     pair = _decl(bundle, ir.PairDecl, "pair_id")
     run = _decl(bundle, ir.RunMonitorDecl, "monitor_id", "run_id")
     obs = _decl(bundle, ir.MapDecl, "obs_map_id")
-    p = {}
+    systems = _relevant_systems(bundle, law, pair, run)
+    if sys is None and len(systems) == 1:
+        sys = systems[0]
+    elif sys and sys not in systems:
+        sys = None
+
+    _check_goal_overlays(bundle, law, sys)
+    sys_raw = sys.raw if sys else {}
+    relations = sys.relations if sys else {}
+    predicates = sys.predicates if sys else {}
+    carrier = sys.carrier if sys else {}
+    declared_sys = {k: _resolve_field(k, sys_raw[k], sys, obs, run)
+                    for k in _SYS_PROTECTED_KEYS if k in sys_raw}
+    p = {**sys_raw, **carrier}
+    for key in ("relations", "predicates"):
+        tables = {}
+        for source in (carrier, sys_raw):
+            group = source.get(key, {})
+            if not isinstance(group, Mapping):
+                raise ValueError(f"{key} must be a table namespace")
+            for name, table in group.items():
+                if any(name in src and not _identical(src[name], table) for src in (p, carrier, sys_raw)):
+                    raise ValueError(f"Conflicting table {name!r}")
+                p[name] = tables[name] = table
+        if tables:
+            p[key] = declared_sys[key] = tables
     if sys:
-        p.update(sys.raw)
-        p.update(sys.carrier)
-        p.update(sys.relations)
-        p.update(sys.predicates)
         p["fixed_relations"] = sys.fixed_relations
-        if isinstance(sys.raw.get("fixed_relations"), Mapping):
-            p.update(sys.raw["fixed_relations"])
-    if obs and obs.map_kind == "obs" and obs.mapping is not None:
-        p["obs"] = obs.mapping
-    if law:
-        for key, value in getattr(law, "params", {}).items():
-            p.setdefault(key, value)
-        p.update(premises=list(law.premises), conclusion=law.conclusion)
-        if isinstance(law, ir.LawDecl):
-            for vo in law.val_obj_decls:
-                p["val_obj"] = _pick(vo, "mapping", "table")
-                if "source" in vo:
-                    positions, world = (bundle.by_id[k] for k in vo["source"])
-                    p.update(center=positions.raw["center"], rel=world.relations["rel"],
-                             n_positions=positions.carrier["n"], n_world=world.carrier["n"])
-            for var in ("d", "v"):
-                domain = law.params.get(var)
-                if isinstance(domain, str) and isinstance(bundle.by_id.get(domain), ir.SysDecl):
-                    p["n_" + var] = bundle.by_id[domain].carrier["n"]
-                    p.pop(var, None)
-            if law.param_indep_cert is not None:
-                p.update(law.param_indep_cert)
-                p["schema"] = "ParamIndep"
+        for source in (carrier, sys_raw):
+            tables = source.get("fixed_relations")
+            if isinstance(tables, Mapping):
+                for name, table in tables.items():
+                    if name in p and not _identical(table, p[name]):
+                        raise ValueError(f"Conflicting fixed relation {name!r}")
+                    p[name] = table
+        if sys.ops:
+            declared_sys["ops"] = list(sys.ops)
+        p.update(declared_sys)
+    declared_obs = {}
+    if obs and obs.map_kind == "obs":
+        declared_obs.update({k: obs.raw[k] for k in (
+            "map_kind", "source", "target", "attached_to", "revocable_proof", "channel_law",
+        ) if k in obs.raw})
+        if obs.mapping is not None:
+            declared_obs["obs"] = p["obs"] = obs.mapping
+        obs_target = bundle.by_id.get(obs.target)
+        if isinstance(obs_target, ir.SysDecl) and "n" in obs_target.carrier:
+            declared_obs["n_obs"] = p["n_obs"] = obs_target.carrier["n"]
+
+    declared_law = _add_law_fields(p, law, bundle)
+
+    pair_fields = {}
     if pair:
+        components = [bundle.by_id[k].raw for k in (pair.left_sys, pair.right_sys)]
+        pair_fields = {k: getattr(pair, k) for k in (
+            "allowed", "left_sys", "right_sys", "weights", "bound_R", "scale_sort",
+            "interchange_proof", "right_cancellative_proof", "step_rel", "desugared_sys_id", "desugared_proc_id",
+        )}
+        pair_fields.update(components=components, bound=pair.bound_R, scale=pair.scale_sort)
         p.update(pair.raw)
-        p["components"] = [bundle.by_id[k].raw for k in (pair.left_sys, pair.right_sys)]
+        p.update(pair_fields)
         p["schema"] = "coupledPair"
+    declared_run = {}
     if run:
+        declared_run = {k: run.raw[k] for k in (
+            "system_id", "pair_id", "obs_map_id", "horizon_T", "trajectory", "twin_trajectory",
+            "monitor_spec", "premise_inventory", "declared_premises", "lean_proof_ref", "V_set", "imports",
+        ) if k in run.raw}
         p.update(run.raw)
+        # Lowered monitors can leave optional references null until a system is selected.
+        for ref in ("system_id", "pair_id", "obs_map_id"):
+            if run.raw.get(ref) is None:
+                declared_run.pop(ref, None)
+                p.pop(ref, None)
         if run.twin_trajectory:
             p["schema"] = "twin_trace"
-    for key, value in query.items():
-        if key in {"live", "summary", "predicate", "relation", "trace"} and isinstance(value, str) and isinstance(p.get(value), (list, tuple)):
-            p[key] = p[value]
-        else:
-            p[key] = value
-    for field in ("problem", "model"):
-        if isinstance(query.get(field), Mapping):
-            for key, value in query[field].items():
-                if key in p and p[key] != value:
-                    raise ValueError(f"model conflicts with {key!r}")
-                p[key] = value
-    schema = _pick(query, "schema", "query_kind", "kind", "family", default=p.get("schema"))
+
+    # Resolve references in their declaration namespaces before comparing or merging any overlays.
+    schema = _overlay_schema(raw_overlays, pair, run)
+    explicit_law = any(k in fields for fields in raw_overlays for k in _OBLIGATION_SELECTORS)
+    is_bg_clock_law = _is_bg_clock_equivalence_law(law, sys, query, explicit_law)
+    selectors = {"system_id": sys, "sys_id": sys, "pair_id": pair, "obs_map_id": obs,
+                 "run_id": run, "monitor_id": run, **dict.fromkeys(_OBLIGATION_SELECTORS, law)}
+    for name in relations.keys() & predicates.keys():
+        if not _identical(relations[name], predicates[name]):
+            raise ValueError(f"relation and predicate have different tables for {name!r}")
+    protected = (declared_sys, relations, predicates, declared_obs, declared_run, declared_law, p)
+    seen = {}
+    for fields in raw_overlays:
+        if pair:
+            _check_pair_fields(fields, pair_fields, overlay=True)
+        for key, raw in fields.items():
+            if key in {"schema", "kind", "query_kind", "family", "problem", "model"}:
+                continue
+            if key in selectors:
+                selected = selectors[key]
+                if (not isinstance(raw, str) or not raw or selected is None or selected.id != raw
+                        or key in _OBLIGATION_SELECTORS and not isinstance(selected, _OBLIGATION_SELECTORS[key])):
+                    raise ValueError(f"invalid {key} selector {raw!r}")
+            value = _resolve_field(key, raw, sys, obs, run)
+            if key not in pair_fields:
+                for source in (*protected, seen):
+                    if key in source and not _identical(source[key], value, proposition=key in {"premises", "conclusion"}):
+                        raise ValueError(f"query changes declared or previously supplied {key!r}")
+            seen[key] = value
+
+    observed, labels = _check_role_aliases(sys, law, pair, declared_sys, declared_obs, declared_law, seen, schema)
+    if labels is not None:
+        p["action_labels"] = labels
+    if any(k in declared_sys for k in _CLOCK_DECL_KEYS):
+        _check_clock_overlays((declared_sys, seen), sys_raw)
+    elif schema in {"competingclocks", "clocks"}:
+        _check_clock_overlays((seen,), {**p, **seen})
+    p.update(seen)
+    if observed is not None:
+        p["obs"] = observed
+    if law:
+        for key in ("premises", "conclusion"):
+            if not _identical(p[key], declared_law[key], proposition=True):
+                raise ValueError("query changes declared obligation")
+        if "expr" in law.raw and any(key in seen for key in (
+            "op_check", "left", "right", "ops", "goal",
+        )):
+            raise ValueError("query substitutes declared expression")
+    if law and "prop_expr" in seen:
+        text = seen["prop_expr"]
+        if not isinstance(text, str) or ir.parse_prop_expr(text, bound=ir.declaration_bound_names(law)) != ir.authored_prop_ast(law):
+            raise ValueError("query.prop_expr conflicts with the authored declaration")
+    if law and law.conclusion not in (None, {}, ()) and not is_bg_clock_law:
+        for key in ("expr", "op_check", "left", "right", "ops"):
+            if key in seen and not any(key in source and _identical(seen[key], source[key])
+                                       for source in (law.raw, sys_raw)):
+                raise ValueError(f"query substitutes declared conclusion with {key!r}")
+    if law:
+        exp_premises, exp_conclusion = _expanded_law_obligation(law)
+        if "expr" in p:
+            expr = p["expr"]
+            if isinstance(expr, str):
+                expr = ir.parse_authored_expr(expr, bound=ir.declaration_bound_names(law))
+            expr = _expand_law_aliases(expr, _law_alias_bindings(law), law.params)
+            if exp_conclusion and not _identical(exp_conclusion, expr):
+                raise ValueError("Law expr conflicts with conclusion")
+            p["expr"] = expr
+            if not exp_conclusion:
+                exp_conclusion = expr
+        p["premises"] = exp_premises
+        p["conclusion"] = exp_conclusion
+        if "prop_expr" in seen:
+            goal = exp_conclusion or p.get("expr")
+            p["prop_expr"] = ({"op": "pre_imp", "premises": list(exp_premises), "conclusion": goal}
+                              if exp_premises else goal)
+    else:
+        exp_premises, exp_conclusion = (), None
+        if "prop_expr" in seen and isinstance(seen["prop_expr"], str) and not _has_scale_string(seen["prop_expr"]):
+            p["prop_expr"] = ir.normalize_prop_ast(ir.parse_prop_expr(seen["prop_expr"]))
+    schema = schema or p.get("schema")
     if schema is None:
-        conclusion = p.get("conclusion") or {}
-        schema = conclusion.get("op", "modal") if isinstance(conclusion, Mapping) else "modal"
+        conclusion = p.get("conclusion")
+        if _is_scale_problem(p):
+            schema = "scalecheck"
+        elif _has_modal_obligation(conclusion):
+            schema = "closed" if isinstance(conclusion, Mapping) and _op_key(conclusion) == "closed" else "modal"
+        elif isinstance(conclusion, Mapping) and conclusion.get("op"):
+            schema = conclusion["op"]
+        elif _is_closed_prop_problem(p):
+            schema = "checkclaim"
+        elif isinstance(p.get("prop_expr"), Mapping):
+            schema = _op_key(p["prop_expr"])
+        else:
+            schema = "modal"
     p["schema"] = _key(schema)
-    if sys:
-        n_decl = sys.carrier.get("n")
-        if type(n_decl) is int and _size(p) != n_decl:
-            raise ValueError("query changes declared state carrier")
-        for name, table in (sys.relations | sys.predicates).items():
-            if table is not None and not _identical(p[name], table):
-                raise ValueError(f"query changes declared table {name!r}")
-        if set(p.get("fixed_relations", ())) != set(sys.fixed_relations):
-            raise ValueError("query changes fixed relations")
-        if isinstance(sys.raw.get("actions"), (list, tuple)):
-            p["action_labels"] = list(sys.raw["actions"])
-        elif "action" in sys.raw:
-            p["action_labels"] = [sys.raw["action"]]
-    if obs and obs.map_kind == "obs" and obs.mapping is not None and not _identical(obs.mapping, p["obs"]):
-        raise ValueError("query changes declared observation")
-    if law and (not _identical(p["premises"], law.premises) or not _identical(p["conclusion"], law.conclusion)):
-        raise ValueError("query changes declared obligation")
-    if "n_obs" not in p and obs and isinstance(bundle.by_id.get(obs.target), ir.SysDecl):
-        p["n_obs"] = bundle.by_id[obs.target].carrier.get("n")
+    if law and bundle.stage in {"check_claim", "witness", "refute", "ablation"}:
+        if not _schema_matches_law(
+            p["schema"],
+            law,
+            pair,
+            run,
+            is_bg_clock_law,
+            expanded_conclusion=exp_conclusion,
+            expanded_premises=exp_premises,
+        ):
+            raise ValueError(f"query schema {schema!r} incompatible with declared obligation")
+    p.pop("_use_query_clock_goal", None)
+    if is_bg_clock_law:
+        p["_use_query_clock_goal"] = True
+    if pair:
+        _check_pair_fields(p, pair_fields, overlay=False)
+    contexts = [*systems, *([pair] if pair else [])]
+    scales = {v for d in contexts for v in d.extra_scales}
+    scales.update(d.scale_sort for d in contexts if d.scale_sort_explicit and d.scale_sort)
+    unannotated = any(not d.scale_sort_explicit or d.scale_sort is None for d in systems)
+    if law:
+        adj = {d.id: ir._collect_alias_refs(d, bundle.by_id) for d in bundle.declarations}
+        scales, _, unannotated = ir.compute_decl_scale_scope(
+            law, bundle.by_id, adj, raw_overlays, {law.id}, (scales, scales, unannotated))
+    p.pop("_bundle_scales", None)
+    p.pop("_has_unannotated_sys", None)
+    if scales:
+        ordered = (s for d in bundle.declarations for s in
+                   (getattr(d, "scale_sort", None), *getattr(d, "extra_scales", ())) if s in scales)
+        p["_bundle_scales"] = tuple(dict.fromkeys(ordered))
+    if unannotated:
+        p["_has_unannotated_sys"] = True
+    p["_system_delegates"] = any(
+        (d.is_unbounded_diagonal and d.moves_present) or d.is_continuous_periphery
+        or d.higher_order_nonmonotone_gfp or d.scale_sort == "realPeriphery"
+        or d.carrier.get("kind") in {"Real", "Complex", "ℝ", "ℂ"} for d in systems
+    )
+    p["_prop_params"] = tuple(name for name, typ in law.params.items() if typ == "Prop") if law else ()
+    p["_bound"] = ir.declaration_bound_names(law or sys)
+    p["_systems"] = {ir._name_key(d.id): d.carrier for d in bundle.declarations if isinstance(d, ir.SysDecl)}
     return p
 
 
@@ -315,11 +963,101 @@ def _term(x, env, n):
     return _index(env.get(x, x), n)
 
 
+class _UnboundedQuantifier(_Reject):
+    def __init__(self, *, symbolic=False):
+        super().__init__(ir.VERDICT_UNDECIDED_BOUNDED, "Quantifier domain exceeds finite evidence")
+        self.symbolic = symbolic
+
+
+def _quantifier_domain(typ, n, env):
+    systems = env.get("_systems", {})
+    if not isinstance(typ, str):
+        raise ValueError("Quantifier type must be text")
+    typ = typ.strip()
+    system = ir._name_key(typ).removesuffix(".State")
+    if system in systems:
+        carrier = systems[system]
+        typ = carrier.get("kind", "")
+        if not isinstance(typ, str):
+            raise _UnboundedQuantifier()
+        if typ == "Fin":
+            size = ir.to_exact_int(carrier["n"], "Fin size")
+            if size < 0:
+                raise ValueError("Fin size must be non-negative")
+            return range(size), True
+    else:
+        finite = re.fullmatch(r"Fin(?:\s+(\d+)|\(\s*(\d+)\s*\))", typ)
+        if finite:
+            return range(int(finite[1] or finite[2])), True
+    if typ in {"", "State", "U", "S"}:
+        return range(n), True
+    if typ in {"Empty", "PEmpty"}:
+        return range(0), True
+    if typ in {"Unit", "PUnit"}:
+        return range(1), True
+    if typ == "Bool":
+        return (False, True), True
+    if typ in {"Real", "Complex", "ℝ", "ℂ"}:
+        raise _Reject(ir.VERDICT_UNBOUNDED_DELEGATE, "Continuous quantifier domain")
+    if typ in {"Nat", "ℕ", "Int", "ℤ"}:
+        return range(n), False
+    raise _UnboundedQuantifier()
+
+
+def _bool_atom_value(node):
+    if type(node) is bool:
+        return node
+    if isinstance(node, str):
+        return ir._BOOL_LITERALS.get(node)
+    if isinstance(node, Mapping):
+        op = _op_key(node)
+        if op == "bool":
+            return ir.require_bool(node, "value")
+        if op in {"ident", "atom"}:
+            return ir._BOOL_LITERALS.get(node.get("name"))
+        if "value" not in node:
+            return ir._BOOL_LITERALS.get(node.get("op", node.get("kind")))
+    return None
+
+
+def _modal_rel_pred_names(spec):
+    indices = spec.get("indices") or ()
+    args = spec.get("args") or ()
+    rel = _pick(spec, "rel", "relation", default=indices[0] if indices else "R")
+    default = args[0] if args and _op_key(spec) == "closed" else indices[1] if len(indices) > 1 else "P"
+    pred = _pick(spec, "predicate", "pred", default=default)
+    literal = _bool_atom_value(pred)
+    return rel, literal if literal is not None else _unwrap_term_value(pred)
+
+
+def _modal_table(data, name, group):
+    fixed = data.get("fixed_relations", ())
+    namespace = data.get(group, {})
+    if not isinstance(namespace, Mapping):
+        raise ValueError(f"{group} must be a table namespace")
+    table = data[name] if name in data else namespace.get(name)
+    if name in fixed:
+        if isinstance(fixed, Mapping):
+            if table is not None and not _identical(fixed[name], table):
+                raise ValueError(f"Conflicting fixed table {name!r}")
+            table = fixed[name]
+        if table is None:
+            raise ValueError(f"Missing fixed table {name!r}")
+    return table
+
+
 def _formula(spec, n, env=None):
     env = env or {}
     if type(spec) is bool:
         return spec
     if isinstance(spec, str):
+        if spec in env:
+            return ir.require_bool(env, spec)
+        if spec in env.get("_bound", ()):
+            raise _Reject(ir.VERDICT_UNDECIDED_BOUNDED, "Unbound proposition")
+        literal = _bool_atom_value(spec)
+        if literal is not None:
+            return literal
         s = spec.strip().strip("()").strip()
         m = re.fullmatch(r"([PR])\s*\(?\s*(\w+)(?:[,\s]+(\w+))?\s*\)?", s)
         if m:
@@ -334,14 +1072,28 @@ def _formula(spec, n, env=None):
     if not isinstance(spec, Mapping):
         raise ValueError("expected a finite formula")
     if "expr" in spec:
+        ir.validate_expr_wrapper(spec)
         return _formula(spec["expr"], n, env)
-    op = _key(_pick(spec, "op", "kind", "atom", "name"))
+    spec = ir.normalize_prop_ast(spec, bound=frozenset(env).union(env.get("_bound", ())))
+    if not isinstance(spec, Mapping):
+        return _formula(spec, n, env)
+    op = _op_key(spec)
     if op == "atom":
         return _formula(spec["name"], n, env)
     if op in {"true", "false"}:
         return op == "true"
     if op == "bool":
         return ir.require_bool(spec, "value")
+    if op == "call" and spec.get("name") in {"P", "R"}:
+        args = [_unwrap_term_value(arg) for arg in spec.get("args", ())]
+        if spec["name"] == "P" and len(args) == 1:
+            return _formula({"op": "at", "state": args[0]}, n, env)
+        if spec["name"] == "R" and len(args) == 2:
+            return _formula({"op": "R", "args": args}, n, env)
+        raise ValueError("Invalid predicate or relation arity")
+    if op == "preimp":
+        pre = _join("and", (_formula(a, n, env) for a in _seq(spec["premises"])))
+        return _join("or", (_join("not", (pre,)), _formula(spec["conclusion"], n, env)))
     if op in {"and", "or", "imp", "iff", "not"}:
         args = spec.get("args")
         if args is None:
@@ -357,19 +1109,45 @@ def _formula(spec, n, env=None):
             raise ValueError("negation needs one argument")
         return _join(op, a)
     if op in {"forall", "exists"} and "body" in spec:
-        return _join("and" if op == "forall" else "or", (
-            _formula(spec["body"], n, {**env, spec["var"]: s}) for s in range(n)
+        q_vars = _quantifier_vars(spec)
+        if not q_vars or any(not isinstance(v, str) or not v for v in q_vars):
+            raise ValueError("quantifier needs one or more variable names")
+        domains = [_quantifier_domain(ir.quantifier_types(spec).get(v, ""), n, env) for v in q_vars]
+        result = _join("and" if op == "forall" else "or", (
+            _formula(spec["body"], n, {**env, **dict(zip(q_vars, values))})
+            for values in product(*(domain for domain, _ in domains))
         ))
+        if not all(complete for _, complete in domains) and result is not (op == "exists"):
+            raise _UnboundedQuantifier(symbolic=type(result) is not bool)
+        return result
     states = range(n)
     data = env.get("_tables", {})
-    rel_name = _pick(spec, "rel", "relation", default="R")
-    pred_name = _pick(spec, "predicate", "pred", default="P")
-    other_rel = None if rel_name == "R" else _edges(data[rel_name], n)
-    other_pred = None if pred_name == "P" else _bits(data[pred_name], n)
+    rel_name, pred_name = _modal_rel_pred_names(spec)
+    rel_data = _modal_table(data, rel_name, "relations")
+    pred_data = _modal_table(data, pred_name, "predicates")
+    if rel_data is None and rel_name != "R" or pred_data is None and pred_name != "P" and type(pred_name) is not bool:
+        raise ValueError("Unknown modal relation or predicate")
+    other_rel = None if rel_data is None else _edges(rel_data, n)
+    other_pred = ((pred_name,) * n if type(pred_name) is bool else
+                  None if pred_data is None else _bits(pred_data, n))
     def r(x, y):
-        return f"r_{x}_{y}" if other_rel is None else (x, y) in other_rel
+        if other_rel is None:
+            if "_open_tables" in env:
+                env["_open_tables"].add("R")
+            return f"r_{x}_{y}"
+        if "_fixed_tables" in env:
+            env["_fixed_tables"].add(rel_name)
+        return (x, y) in other_rel
+
     def pred(x):
-        return f"p_{x}" if other_pred is None else other_pred[x]
+        if other_pred is None:
+            if "_open_tables" in env:
+                env["_open_tables"].add("P")
+            return f"p_{x}"
+        if "_fixed_tables" in env and type(pred_name) is not bool:
+            env["_fixed_tables"].add(pred_name)
+        return other_pred[x]
+
     def box(x):
         return _join("and", (_join("or", (_join("not", [r(x, y)]), pred(y))) for y in states))
     if op == "subset":
@@ -435,38 +1213,61 @@ def _modal_specs(p):
     hs = p.get("premises", ())
     c = p.get("conclusion")
     if c is None or c == {}:
-        c = p.get("goal", {"op": p.get("schema", "modal")})
+        c = p.get("expr", p.get("prop_expr", p.get("goal", {"op": p.get("schema", "modal")})))
         if isinstance(c, Mapping):
             c = {**{k: p[k] for k in ("x", "s", "at", "arg", "state") if k in p}, **c}
     return hs, c
 
 
-def _modal_nodes(p, n):
+def _modal_nodes(p, n, open_tables=None, fixed_tables=None):
     hs, c = _modal_specs(p)
-    return [_formula(h, n, {"_tables": p}) for h in hs], _formula(c, n, {"_tables": p})
+    base_env = {**(p["env"] if isinstance(p.get("env"), Mapping) else {}), "_tables": p,
+                "_systems": p.get("_systems", {}), "_bound": p.get("_bound", ())}
+    if open_tables is not None:
+        base_env["_open_tables"] = open_tables
+    if fixed_tables is not None:
+        base_env["_fixed_tables"] = fixed_tables
+    return [_formula(h, n, base_env) for h in hs], _formula(c, n, base_env)
 
 
-def _closed_schema(p):
-    hs, c = _modal_specs(p)
-    def uses_closed(node):
-        if isinstance(node, Mapping):
-            if _key(node.get("op")) in {"closed", "modalclosed", "closedrp"}:
-                return True
-            return any(uses_closed(node[k]) for k in ("body", "left", "right", "expr", "arg", "args") if k in node)
-        if isinstance(node, (list, tuple)):
-            return any(uses_closed(a) for a in node)
-        return _key(node) in {"closed", "modalclosed", "closedrp"}
-    return p.get("schema") == "modalclosed" or uses_closed(hs) or uses_closed(c)
+def _closed_table_pairs(node):
+    if isinstance(node, (tuple, list)):
+        for child in node:
+            yield from _closed_table_pairs(child)
+    elif isinstance(node, Mapping):
+        if _op_key(node) in {"closed", "modalclosed", "closedrp"}:
+            yield _modal_rel_pred_names(node)
+        for key in ("body", "left", "right", "expr", "arg", "args", "premises", "conclusion"):
+            if key in node:
+                yield from _closed_table_pairs(node[key])
+    elif _key(node) in {"closed", "modalclosed", "closedrp"}:
+        yield "R", "P"
 
 
-def _shield(p, n, edges, bits, stage):
+def _guarded_closed_tables(p):
+    fixed = p.get("fixed_relations", ())
+    for rel, pred in _closed_table_pairs(_modal_specs(p)):
+        if rel in fixed or pred in fixed:
+            continue
+        # Fully supplied cells are checked as authored, even in a mixed formula.
+        if (_modal_table(p, rel, "relations") is not None and
+                (type(pred) is bool or _modal_table(p, pred, "predicates") is not None)):
+            continue
+        yield rel, pred
+
+
+def _shield(p, n, edges, bits, stage, *, synthesizing=True):
     if n < 2:
         return ir.TAMPER_SINGLETON
     if not edges:
         return ir.TAMPER_EMPTY_REL
-    if _closed_schema(p) and not p.get("fixed_relations"):
-        if all(bits) or not any(bits) or not any(s != t and bits[s] for s, t in edges):
-            return "REJECTED_TAMPER:DEGENERATE_CLOSED_MODEL"
+    if synthesizing:
+        for rel, pred in _guarded_closed_tables(p):
+            rel_edges = edges if rel == "R" else _edges(_modal_table(p, rel, "relations"), n)
+            values = ((pred,) * n if type(pred) is bool else bits if pred == "P"
+                      else _bits(_modal_table(p, pred, "predicates"), n))
+            if all(values) or not any(values) or not any(s != t and values[s] for s, t in rel_edges):
+                return "REJECTED_TAMPER:DEGENERATE_CLOSED_MODEL"
     return None
 
 
@@ -481,10 +1282,10 @@ def _finite_model(n, edges, bits):
 
 
 def _fixed(p, n):
-    edges = None if p.get("R") is None else _edges(p["R"], n)
-    bits = None if p.get("P") is None else _bits(p["P"], n)
-    if "R" in p.get("fixed_relations", ()) and edges is None:
-        raise ValueError("fixed R needs its table")
+    rel = _modal_table(p, "R", "relations")
+    pred = _modal_table(p, "P", "predicates")
+    edges = None if rel is None else _edges(rel, n)
+    bits = None if pred is None else _bits(pred, n)
     return edges, bits
 
 
@@ -514,7 +1315,7 @@ def _symmetric(p):
 
 def _relations(n, hs):
     ops = {_key(h.get("op") if isinstance(h, Mapping) else h) for h in hs
-           if not isinstance(h, Mapping) or h.get("rel", "R") == "R"}
+           if not isinstance(h, Mapping) or _modal_rel_pred_names(h)[0] == "R"}
     asymm = bool(ops & {"asymm", "asymmetric", "asymmetry"})
     no_loops = asymm or bool(ops & {"irrefl", "irreflexive"})
     rows = []
@@ -542,7 +1343,9 @@ def _models(p, n, stage, required):
         predicates = [(False,) * (n - k) + (True,) * k for k in range(n + 1)]
     else:
         predicates = product((False, True), repeat=n)
-    closed = _closed_schema(p) and not p.get("fixed_relations")
+    guarded = set(_guarded_closed_tables(p)) if edges is None or bits is None else set()
+    closed = ("R", "P") in guarded
+    named_guard = bool(guarded - {("R", "P")})
     for pred in predicates:
         if closed and (all(pred) or not any(pred)):
             continue
@@ -552,31 +1355,33 @@ def _models(p, n, stage, required):
                 continue
             if closed and not any(s != t and pred[s] for s, t in rel):
                 continue
+            if named_guard and _shield(p, n, rel, pred, stage):
+                continue
             yield rel, pred, _cell_map(n, rel, pred)
 
 
 def _modal_evidence(p, n, edges, bits, stage):
     model = _finite_model(n, edges, bits)
     kind = None
-    if stage == "refute":
-        _, c = _modal_specs(p)
-        spec = c if isinstance(c, Mapping) else {"op": c}
-        c_op = _key(spec.get("op"))
-        if c_op in {"closed", "modalclosed", "closedrp"}:
-            rel_name = spec.get("rel", "R")
-            pred_name = spec.get("predicate", "P")
-            rel = edges if rel_name == "R" else _edges(p[rel_name], n)
-            pred = bits if pred_name == "P" else _bits(p[pred_name], n)
+    _, c = _modal_specs(p)
+    spec = c if isinstance(c, Mapping) else {"op": c}
+    c_op = _op_key(spec)
+    if c_op in {"closed", "modalclosed", "closedrp"}:
+        rel_name, pred_name = _modal_rel_pred_names(spec)
+        rel = edges if rel_name == "R" else _edges(_modal_table(p, rel_name, "relations"), n)
+        pred = ((pred_name,) * n if type(pred_name) is bool else bits if pred_name == "P"
+                else _bits(_modal_table(p, pred_name, "predicates"), n))
+        model = {**_finite_model(n, rel, pred), "relation_name": rel_name, "predicate_name": pred_name}
+        if stage == "refute":
             x, y = next((s, t) for s, t in sorted(rel) if pred[s] and not pred[t])
-            model = {**_finite_model(n, rel, pred), "x": x, "y": y,
-                     "relation_name": rel_name, "predicate_name": pred_name}
+            model.update(x=x, y=y)
             kind = "modal_closed_refutation"
-        elif (c_op in {"forall", "forallp", "allp", "∀x,px"} and "body" not in spec
-              and spec.get("predicate", "P") == "P" and not all(bits)):
-            cells = _cell_map(n, edges, bits)
-            if all(_truth(_formula(op, n), cells) for op in ("irrefl", "serial", "asymm", "closed", "existsP")):
-                model["full_cutoff"] = True
-                kind = "modal_closed_refutation"
+    elif (stage == "refute" and c_op in {"forall", "forallp", "allp", "∀x,px"} and "body" not in spec
+          and spec.get("predicate", "P") == "P" and not all(bits)):
+        cells = _cell_map(n, edges, bits)
+        if all(_truth(_formula(op, n), cells) for op in ("irrefl", "serial", "asymm", "closed", "existsP")):
+            model["full_cutoff"] = True
+            kind = "modal_closed_refutation"
     return _found(stage, model, kind)
 
 
@@ -610,14 +1415,33 @@ def _modal_search(p, stage, bound_n):
         if fixed_r == set():
             return _result(ir.TAMPER_EMPTY_REL)
         if fixed_r is not None and fixed_p is not None:
-            fail = _shield(p, n, fixed_r, fixed_p, stage)
+            fail = _shield(p, n, fixed_r, fixed_p, stage, synthesizing=False)
             if fail:
                 return _result(fail)
+        open_tables = set()
+        try:
+            hypotheses, conclusion = _modal_nodes(p, n, open_tables)
+        except _UnboundedQuantifier as exc:
+            if not exc.symbolic:
+                continue
+            # Only a concrete model can settle a sampled witness or counterexample.
+            hypotheses, conclusion = None, None
+        if hypotheses is not None and not open_tables:
+            if all(hypotheses) and conclusion == (stage == "witness"):
+                edges = fixed_r if fixed_r is not None else {(0, 1)}
+                bits = fixed_p if fixed_p is not None else (True,) + (False,) * (n - 1)
+                return _modal_evidence(p, n, edges, bits, stage)
+            continue
         if n > 4 and (fixed_r is None or fixed_p is None):
             continue
-        hypotheses, conclusion = _modal_nodes(p, n)
         for edges, bits, cells in _models(p, n, stage, hs):
-            if all(_truth(h, cells) for h in hypotheses) and _truth(conclusion, cells) == (stage == "witness"):
+            model_hs, model_c = hypotheses, conclusion
+            if model_hs is None:
+                try:
+                    model_hs, model_c = _modal_nodes({**p, **_finite_model(n, edges, bits)}, n)
+                except _UnboundedQuantifier:
+                    continue
+            if all(_truth(h, cells) for h in model_hs) and _truth(model_c, cells) == (stage == "witness"):
                 return _modal_evidence(p, n, edges, bits, stage)
     return _unknown()
 
@@ -648,8 +1472,10 @@ def _scale_le(a, b, sort):
 
 
 def _pair_premise_truth(spec, step_row, p, sort, default_weights, bound):
-    if type(spec) is bool:
-        return spec
+    spec = ir.normalize_prop_ast(spec)
+    literal = _bool_atom_value(spec)
+    if literal is not None:
+        return literal
     if isinstance(spec, Mapping):
         op = _key(_pick(spec, "op", "kind", "name", "id", default=""))
         if op == "bool":
@@ -872,7 +1698,7 @@ def ablation_report(problem, bound_n=4, bound_k=8):
     idx = labels.index(which) if which in labels else _index(which, len(hs))
     if _size(p) == 0:
         return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="empty_domain")
-    if p.get("schema") in {"coupledpair", "weightedcoupledpair"}:
+    if _key(p.get("schema")) in {"coupledpair", "weightedcoupledpair"} or ("components" in p and "bound_R" in p):
         return _coupled_ablation(p, hs, labels, idx, bound_n, bound_k)
     if "val_obj" in p:
         sig, facts = _standpoint_tables(p)
@@ -896,12 +1722,24 @@ def ablation_report(problem, bound_n=4, bound_k=8):
         fixed_r, fixed_p = _fixed(p, n)
         if fixed_r == set():
             return _result(ir.TAMPER_EMPTY_REL)
-        if n > 4 and (fixed_r is None or fixed_p is None):
+        open_tables = set()
+        fixed_tables = set()
+        try:
+            hypotheses, conclusion = _modal_nodes(p, n, open_tables, fixed_tables)
+        except _UnboundedQuantifier:
             complete = False
             continue
-        hypotheses, conclusion = _modal_nodes(p, n)
         others = [h for i, h in enumerate(hs) if i != idx]
-        for edges, bits, cells in _models(p, n, "ablation", others):
+        if n > 4 and (fixed_r is None or fixed_p is None) and (open_tables or not fixed_tables):
+            complete = False
+            continue
+        if not open_tables:
+            edges = fixed_r if fixed_r is not None else {(0, 1)}
+            bits = fixed_p if fixed_p is not None else (True,) + (False,) * (n - 1)
+            models = [(edges, bits, _cell_map(n, edges, bits))]
+        else:
+            models = _models(p, n, "ablation", others)
+        for edges, bits, cells in models:
             if not edges:
                 continue
             if not all(_truth(h, cells) for i, h in enumerate(hypotheses) if i != idx):
@@ -1032,7 +1870,7 @@ def _graph(p):
         actions = len(labels)
     values = _pick(p, "steps", "step", "edges", "relation", "R")
     if isinstance(values, str):
-        values = p[values]
+        values = p.get("relations", {})[values]
     steps = sorted({_step(row, n, actions, labels) for row in _seq(values)})
     adj = [[] for _ in range(n)]
     back = [[] for _ in range(n)]
@@ -1148,6 +1986,17 @@ def _decision(stage, holds, data, template=None):
 
 
 def _profiles(p, stage, kind):
+    if kind == "summary":
+        _, goal = _modal_specs(p)
+        if isinstance(goal, Mapping):
+            indices = goal.get("indices", ())
+            p = dict(p)
+            for slot, key, i in (("live", "live", 0), ("summary", "obs", 1)):
+                ref = goal.get(slot, indices[i] if i < len(indices) else None)
+                if ref is not None:
+                    if not isinstance(ref, str) or ref not in p:
+                        raise ValueError(f"Unknown {slot} table {ref!r}")
+                    p[key] = p[ref]
     live = _table(p["live"], _size(p)) if "live" in p else None
     if kind in {"quotient", "cross"}:
         pred = _pick(p, "P", "way", "dao", "«道»")
@@ -1175,7 +2024,7 @@ def _profiles(p, stage, kind):
         w["obs"] = obs
         fibers = {(x, y) for x, y in product(range(n), repeat=2) if _identical(obs[x], obs[y])}
         rel_name = p.get("goal", {}).get("rel", "Agree") if isinstance(p.get("goal"), Mapping) else "Agree"
-        if rel_name in p and _edges(p[rel_name], n) != fibers:
+        if rel_name in p and _edges(_modal_table(p, rel_name, "relations"), n) != fibers:
             raise ValueError("observation relation differs from its fibers")
         if p.get("n_obs") is not None:
             for value in obs:
@@ -1188,21 +2037,23 @@ def _profiles(p, stage, kind):
                           if (x, y) in fibers and row[x] and not row[y]), None)
             if split:
                 break
-        if kind == "summary":
-            exact = all(row[x] == row[y] for x, y in fibers for row in rows)
-            return _decision(stage, exact, {**w, "split": split})
         # A named pair is evidence to replay, never a restriction on the
         # universally quantified property being checked.
         holds = all(row[x] == row[y] for x, y in fibers for row in rows)
         cert = _bits(p["C"], n) if "C" in p else tuple(True for _ in range(n))
         closed = all(not cert[x] or cert[y] for x, y in fibers)
-        if p.get("premises"):
+        if p.get("premises") or p.get("conclusion") not in (None, {}, ()):
             data = {**p, "Agree": sorted(fibers)}
-            cells = _cell_map(n, fibers, rows[0])
-            if not all(_truth(_formula(h, n, {"_tables": data}), cells) for h in p["premises"]):
+            cells = _cell_map(n, fibers, _bits(p["P"], n) if "P" in p else rows[0])
+            if not all(_truth(_formula(h, n, {"_tables": data}), cells) for h in p.get("premises", ())):
                 return _unknown("premise_false")
-            if p.get("conclusion"):
-                holds = _truth(_formula(p["conclusion"], n, {"_tables": data}), cells)
+            conclusion = p.get("conclusion")
+            if conclusion not in (None, {}, ()):
+                op = _key(conclusion.get("op")) if isinstance(conclusion, Mapping) else ""
+                if op not in {"quotientblindness", "exactsummary", "observationfidelity"}:
+                    holds = _truth(_formula(conclusion, n, {"_tables": data}), cells)
+        if kind == "summary":
+            return _decision(stage, holds, {**w, "split": split})
         if not holds and split and closed:
             x, y, row = split
             w.update(u1=x, u2=y, P=row, R=sorted(fibers), Agree=sorted(fibers), C=cert,
@@ -1298,9 +2149,6 @@ def _number(value, sort):
     return x
 
 
-_CLOCK_KEYS = ("detect", "switch", "deplete", "lockout", "self_blind")
-
-
 def _clock_values(p):
     keys = _CLOCK_KEYS
     data = _pick(p, "clocks", "clock", "C", default=p)
@@ -1314,6 +2162,13 @@ def _clock_values(p):
     return sort, [_number(v, sort) for v in vals]
 
 
+def _clock_goal(p):
+    conc = p.get("conclusion")
+    if not p.get("_use_query_clock_goal") and conc not in (None, {}, ()):
+        return conc
+    return p.get("goal", "exists_escape")
+
+
 def _clocks(p, stage):
     sort, clocks = _clock_values(p)
     early = clocks[0] + clocks[1] < min(clocks[2:])
@@ -1325,10 +2180,7 @@ def _clocks(p, stage):
     facts = {"existsescape": early, "windowopen": early, "competingclocks": early}
     if not _premises(p, facts):
         return _unknown("premise_false")
-    goal = _pick(p, "goal", "conclusion", default="exists_escape")
-    if goal == {}:
-        goal = "exists_escape"
-    holds = _fact(goal, facts)
+    holds = _fact(_clock_goal(p), facts)
     return _decision(stage, holds, w, None if early else "competing_clocks_refutation")
 
 
@@ -1354,12 +2206,19 @@ def _param(p, stage):
             unary = True
         else:
             target = _table(raw_target, len(law[0]))
+        if len(law) != len(target):
+            raise ValueError("Parameter tables have different dynamics")
+        # A certificate table is evidence for the submitted formulas at every cell.
+        for d, row in enumerate(law):
+            for v, cell in enumerate(row):
+                if p.get("premises") and cell != all(_comparison(h, d, v) for h in p["premises"]):
+                    raise ValueError("Certificate law table differs from authored premises")
+                if p.get("conclusion") not in (None, {}) and target[d][v] != _comparison(p["conclusion"], d, v):
+                    raise ValueError("Certificate target table differs from authored conclusion")
     if unary and len({tuple(row) for row in target}) > 1:
         unary = False
     if len(law[0]) == 1:
         return _result(ir.TAMPER_SINGLETON)
-    if len(law) != len(target):
-        raise ValueError("parameter tables have different dynamics")
     if not all(len(set(row)) == 1 for row in law):
         return _result(ir.COMPILE_ERR_SMUGGLE)
     ds = [_index(p["d"], len(law))] if "d" in p else range(len(law))
@@ -1384,14 +2243,19 @@ def _param(p, stage):
 
 
 def _fact(spec, facts):
-    if type(spec) is bool:
-        return spec
+    spec = ir.normalize_prop_ast(spec)
+    literal = _bool_atom_value(spec)
+    if literal is not None:
+        return literal
     if isinstance(spec, str):
         op = _key(spec)
     else:
         op = _key(spec["op"])
         if op == "bool":
             return ir.require_bool(spec, "value")
+        if op == "preimp":
+            pre = all(_fact(a, facts) for a in _seq(spec["premises"]))
+            return not pre or _fact(spec["conclusion"], facts)
         if op == "not":
             return not _fact(spec["arg"], facts)
         if op in {"and", "or", "iff", "imp"}:
@@ -1412,13 +2276,18 @@ def _premises(p, facts):
 
 
 def _comparison(spec, d, v):
-    if type(spec) is bool:
-        return spec
+    spec = ir.normalize_prop_ast(spec)
+    literal = _bool_atom_value(spec)
+    if literal is not None:
+        return literal
     op = _key(spec["op"])
     if op == "bool":
         return ir.require_bool(spec, "value")
     if op in {"true", "false"}:
         return op == "true"
+    if op in {"imp", "iff"}:
+        left, right = (_comparison(spec[k], d, v) for k in ("left", "right"))
+        return left == right if op == "iff" else not left or right
     if op in {"and", "or"}:
         vals = [_comparison(h, d, v) for h in spec.get("args", (spec.get("left"), spec.get("right")))]
         return all(vals) if op == "and" else any(vals)
@@ -1590,7 +2459,11 @@ def _coupled(p, stage):
                                  storage_after=end, draw=net_draw, supply=net_supply))
     if not admitted:
         return _unknown("no_admitted_step")
-    goal = _key(p.get("goal", "neutral_and_bounded"))
+    conc = p.get("conclusion")
+    goal = conc if conc not in (None, {}, ()) else p.get("goal", "neutral_and_bounded")
+    if isinstance(goal, Mapping) and "op" in goal:
+        goal = goal["op"]
+    goal = _key(goal)
     if goal not in {"neutral", "neutrality", "neutralandbounded", "storagewithinbound"}:
         raise ValueError("unknown coupled pair conclusion")
     eligible = admitted if goal in {"neutrality", "neutral"} else [
@@ -1611,7 +2484,6 @@ def _coupled(p, stage):
         or stage != "refute"
         or not (_scale_le(w["storage_before"], bound, sort) and not _scale_le(w["storage_after"], bound, sort))
         or goal in {"neutral", "neutrality"}
-        or sort == "natEqScale"
     ):
         return _decision(stage, bad is None, w)
     # Clear rational denominators once for quantities, once for weights.
@@ -1641,12 +2513,694 @@ _PROFILE_KINDS = {
 }
 _MODAL_KINDS = {"modal", "modalbox", "modalclosed", "box", "closed", "boundedsynthesis", "ablation"}
 _PARAM_KINDS = {"paramindep", "modalparamindep"}
+_SCALE_CMP_MAP = {
+    "<=": "le",
+    "≤": "le",
+    "le": "le",
+    "<": "lt",
+    "lt": "lt",
+    "==": "eq",
+    "=": "eq",
+    "eq": "eq",
+    ">=": "ge",
+    "≥": "ge",
+    "ge": "ge",
+    ">": "gt",
+    "gt": "gt",
+}
+_SCALE_SCHEMAS = {
+    "scalecheck",
+    "scale",
+    "scaleinequality",
+    "orderedscale",
+    "le",
+    "<=",
+    "≤",
+    "lt",
+    "<",
+    "ge",
+    ">=",
+    "≥",
+    "gt",
+    ">",
+}
+_SCALE_TOKEN_RE = re.compile(
+    r"\s*(?:(pre\[)|(前\[)|(\|-)|(⊩)|(<->|↔)|(->|→)|(/\\|∧)|(\\/|∨)|(~|¬|\bnot\b)"
+    r"|(<=|≤|<|==|=|>=|≥|>|\b(?:le|lt|ge|gt|eq)(?=\[))(?:\[([A-Za-z_][A-Za-z0-9_]*)\])?"
+    r"|(\+|\badd(?=\[))(?:\[([A-Za-z_][A-Za-z0-9_]*)\])?"
+    r"|(?:零|zero|0)\[([A-Za-z_][A-Za-z0-9_]*)\]"
+    r"|(-?\d+(?:/\d+|\.\d+)?)"
+    r"|(\()|(\))|(;)|(\])|(True|true|⊤|False|false|⊥))"
+)
+
+
+def _has_scale_string(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    return bool(
+        re.search(
+            r"(?:<=|≤|<(?![->])|>=|≥|(?<!-)>(?!-)|==|=|零\[|zero\[|0\[|\+\[|\b(?:le|lt|gt|ge|eq|add)\[)",
+            value,
+        )
+    )
+
+
+def _contains_real_periphery(node: Any) -> bool:
+    if isinstance(node, str):
+        return "[realPeriphery]" in node
+    if isinstance(node, Mapping):
+        return (
+            any(t in ("Real", "ℝ", "Complex", "ℂ") for t in ir.quantifier_types(node).values())
+            or node.get("scale_sort") == "realPeriphery" or node.get("scale") == "realPeriphery"
+            or any(_contains_real_periphery(child) for child in node.values())
+        )
+    if isinstance(node, (list, tuple)):
+        return any(_contains_real_periphery(child) for child in node)
+    return False
+
+
+def _is_scale_node(node: Any) -> bool:
+    if isinstance(node, str):
+        return _has_scale_string(node)
+    if not isinstance(node, Mapping):
+        return False
+    if "expr" in node:
+        return _is_scale_node(node["expr"])
+    op = str(node.get("op", ""))
+    if op in _SCALE_CMP_MAP:
+        if "scale" in node or "scale_sort" in node:
+            return True
+        if op in {"<=", "≤", "le", "<", "lt", ">=", "≥", "ge", ">", "gt"}:
+            return True
+        left, right = node.get("left"), node.get("right")
+        return not (left in ("d", "v") or right in ("d", "v"))
+    if op in {"zero", "add", "+", "0[M]", "zero[M]", "零[M]"}:
+        return True
+    if op in {"box", "diamond", "modalbox", "□", "◇", "domain_op"}:
+        return _contains_real_periphery(node) or any(
+            _is_scale_node(child)
+            for value in node.values()
+            for child in (value if isinstance(value, (list, tuple)) else (value,))
+        )
+    if op in {"and", "or", "imp", "iff", "not", "pre_imp"} or (
+        op == "call" and node.get("name") == "not" and len(node.get("args", ())) == 1
+    ):
+        children = []
+        for k in ("arg", "left", "right", "conclusion"):
+            if k in node:
+                children.append(node[k])
+        for k in ("args", "premises"):
+            if isinstance(node.get(k), (list, tuple)):
+                children.extend(node[k])
+        return any(_is_scale_node(ch) for ch in children)
+    return False
+
+
+def _has_periphery_obligation(p):
+    return any(_contains_real_periphery(p.get(k)) for k in
+               ("premises", "conclusion", "expr", "prop_expr", "op_check", "ops"))
+
+
+def _is_scale_problem(p: Mapping[str, Any]) -> bool:
+    for key in ("expr", "prop_expr", "op_check", "conclusion"):
+        if _is_scale_node(p.get(key)):
+            return True
+    for key in ("premises", "ops"):
+        nodes = p.get(key)
+        if isinstance(nodes, (list, tuple)) and any(_is_scale_node(node) for node in nodes):
+            return True
+    return "left" in p and "right" in p and ("scale_sort" in p or "scale" in p)
+
+
+def _is_closed_prop_node(node):
+    node = ir.normalize_prop_ast(node)
+    if type(node) is bool:
+        return True
+    if _bool_atom_value(node) is not None:
+        return True
+    if not isinstance(node, Mapping):
+        return False
+    op = node.get("op")
+    if op in {"true", "false"}:
+        return True
+    if op in {"forall", "exists"} and "body" in node:
+        try:
+            if not all(ir.quantifier_types(node).get(v) for v in _quantifier_vars(node)):
+                return False
+            return type(_formula(node, 2)) is bool
+        except (_Reject, ValueError, KeyError):
+            return False
+    if op == "not":
+        return _is_closed_prop_node(node.get("arg"))
+    if op == "pre_imp":
+        return all(_is_closed_prop_node(a) for a in _seq(node["premises"])) and _is_closed_prop_node(node["conclusion"])
+    if op in {"and", "or", "imp", "iff"}:
+        args = node.get("args", (node.get("left"), node.get("right")))
+        return all(_is_closed_prop_node(a) for a in _seq(args))
+    return False
+
+
+def _is_closed_prop_problem(p):
+    targets = [p[k] for k in ("conclusion", "expr", "prop_expr", "op_check") if p.get(k) not in (None, {}, ())]
+    return bool(targets) and all(_is_closed_prop_node(a) for a in (*targets, *_seq(p.get("premises", ()))))
+
+
+def _tokenize_scale_expr(text: str) -> list[tuple[str, Any, str | None]]:
+    tokens: list[tuple[str, Any, str | None]] = []
+    pos = 0
+    n = len(text)
+    while pos < n:
+        if text[pos].isspace():
+            pos += 1
+            continue
+        m = _SCALE_TOKEN_RE.match(text, pos)
+        if m is None:
+            raise ValueError(f"Unexpected scale expression token near {text[pos:pos + 24]!r}")
+        if m.group(1) or m.group(2):
+            tokens.append(("PRE_OPEN", m.group(0).strip(), None))
+        elif m.group(3) or m.group(4):
+            tokens.append(("TURNSTILE", m.group(0).strip(), None))
+        elif m.group(5):
+            tokens.append(("IFF", m.group(5), None))
+        elif m.group(6):
+            tokens.append(("IMP", m.group(6), None))
+        elif m.group(7):
+            tokens.append(("AND", m.group(7), None))
+        elif m.group(8):
+            tokens.append(("OR", m.group(8), None))
+        elif m.group(9):
+            tokens.append(("NOT", m.group(9), None))
+        elif m.group(10):
+            tokens.append(("CMP", m.group(10), m.group(11)))
+        elif m.group(12):
+            tokens.append(("ADD", m.group(12), m.group(13)))
+        elif m.group(14):
+            tokens.append(("ZERO", "zero", m.group(14)))
+        elif m.group(15):
+            tokens.append(("NUM", m.group(15), None))
+        elif m.group(16):
+            tokens.append(("LPAREN", "(", None))
+        elif m.group(17):
+            tokens.append(("RPAREN", ")", None))
+        elif m.group(18):
+            tokens.append(("SEMI", ";", None))
+        elif m.group(19):
+            tokens.append(("RBRACK", "]", None))
+        else:
+            tokens.append(("BOOL", m.group(20) in {"True", "true", "⊤"}, None))
+        pos = m.end()
+    return tokens
+
+
+class _ScaleExprParser:
+    def __init__(self, tokens: list[tuple[str, Any, str | None]]) -> None:
+        self.tokens = tokens
+        self.idx = 0
+
+    def peek(self) -> tuple[str, Any, str | None] | None:
+        return self.tokens[self.idx] if self.idx < len(self.tokens) else None
+
+    def consume(self, expected: str | None = None) -> tuple[str, Any, str | None]:
+        tok = self.peek()
+        if tok is None:
+            raise ValueError("Unexpected end of scale expression")
+        if expected is not None and tok[0] != expected:
+            raise ValueError(f"Expected {expected}, got {tok[0]} ({tok[1]!r})")
+        self.idx += 1
+        return tok
+
+    def parse_top(self) -> dict[str, Any]:
+        node = self.parse_pre()
+        if self.peek() is not None:
+            raise ValueError(f"Trailing scale tokens starting at {self.peek()!r}")
+        return node
+
+    def parse_pre(self) -> dict[str, Any]:
+        tok = self.peek()
+        if tok is not None and tok[0] == "PRE_OPEN":
+            self.consume("PRE_OPEN")
+            premises: list[dict[str, Any]] = []
+            if self.peek() is not None and self.peek()[0] != "RBRACK":
+                premises.append(self.parse_iff())
+                while self.peek() is not None and self.peek()[0] == "SEMI":
+                    self.consume("SEMI")
+                    if self.peek() is not None and self.peek()[0] == "RBRACK":
+                        break
+                    premises.append(self.parse_iff())
+            self.consume("RBRACK")
+            self.consume("TURNSTILE")
+            conclusion = self.parse_pre()
+            return {"op": "pre_imp", "premises": premises, "conclusion": conclusion}
+        return self.parse_iff()
+
+    def parse_iff(self) -> dict[str, Any]:
+        node = self.parse_imp()
+        while self.peek() is not None and self.peek()[0] == "IFF":
+            self.consume("IFF")
+            node = {"op": "iff", "left": node, "right": self.parse_imp()}
+        return node
+
+    def parse_imp(self) -> dict[str, Any]:
+        node = self.parse_or()
+        if self.peek() is not None and self.peek()[0] == "IMP":
+            self.consume("IMP")
+            return {"op": "imp", "left": node, "right": self.parse_imp()}
+        return node
+
+    def parse_or(self) -> dict[str, Any]:
+        node = self.parse_and()
+        while self.peek() is not None and self.peek()[0] == "OR":
+            self.consume("OR")
+            node = {"op": "or", "left": node, "right": self.parse_and()}
+        return node
+
+    def parse_and(self) -> dict[str, Any]:
+        node = self.parse_unary()
+        while self.peek() is not None and self.peek()[0] == "AND":
+            self.consume("AND")
+            node = {"op": "and", "left": node, "right": self.parse_unary()}
+        return node
+
+    def parse_unary(self) -> dict[str, Any]:
+        tok = self.peek()
+        if tok is not None and tok[0] == "NOT":
+            self.consume("NOT")
+            return {"op": "not", "arg": self.parse_unary()}
+        if tok is not None and tok[0] == "BOOL":
+            self.consume("BOOL")
+            return {"op": "bool", "value": bool(tok[1])}
+        if tok is not None and tok[0] == "LPAREN":
+            saved = self.idx
+            try:
+                self.consume("LPAREN")
+                inner = self.parse_pre()
+                self.consume("RPAREN")
+                nxt = self.peek()
+                if nxt is None or nxt[0] not in {"CMP", "ADD"}:
+                    return inner
+            except ValueError:
+                pass
+            self.idx = saved
+        return self.parse_cmp()
+
+    def parse_cmp(self) -> dict[str, Any]:
+        lhs = self.parse_term()
+        _, cmp_op, cmp_scale = self.consume("CMP")
+        rhs = self.parse_term()
+        node: dict[str, Any] = {"op": cmp_op, "left": lhs, "right": rhs}
+        if cmp_scale is not None:
+            node["scale_sort"] = cmp_scale
+        return node
+
+    def parse_term_top(self) -> Any:
+        term = self.parse_term()
+        if self.peek() is not None:
+            raise ValueError(f"Trailing scale tokens starting at {self.peek()!r}")
+        return term
+
+    def parse_term(self) -> Any:
+        node = self.parse_factor()
+        while self.peek() is not None and self.peek()[0] == "ADD":
+            _, _, add_scale = self.consume("ADD")
+            rhs = self.parse_factor()
+            out: dict[str, Any] = {"op": "add", "left": node, "right": rhs}
+            if add_scale is not None:
+                out["scale_sort"] = add_scale
+            node = out
+        return node
+
+    def parse_factor(self) -> Any:
+        tok = self.peek()
+        if tok is None:
+            raise ValueError("Unexpected end of scale term")
+        if tok[0] == "LPAREN":
+            self.consume("LPAREN")
+            inner = self.parse_term()
+            self.consume("RPAREN")
+            return inner
+        if tok[0] == "ZERO":
+            _, _, zscale = self.consume("ZERO")
+            return {"op": "zero", "scale_sort": zscale}
+        if tok[0] == "NUM":
+            _, val, _ = self.consume("NUM")
+            return val
+        raise ValueError(f"Unexpected scale term token {tok[1]!r}")
+
+
+def _parse_scale_expr(text: str) -> dict[str, Any]:
+    tokens = _tokenize_scale_expr(text)
+    if not tokens:
+        raise ValueError("Empty scale expression")
+    return _ScaleExprParser(tokens).parse_top()
+
+
+def _infer_term_scales(term: Any) -> set[str]:
+    if isinstance(term, str):
+        stripped = term.strip()
+        if any(sym in stripped for sym in ("零[", "zero[", "0[", "+")) or re.search(r"\badd\[", stripped):
+            term = _ScaleExprParser(_tokenize_scale_expr(stripped)).parse_term_top()
+        else:
+            return set()
+    if isinstance(term, Mapping):
+        scales: set[str] = set()
+        s = ir.resolve_node_scale(term)
+        if s is not None:
+            scales.add(ir.validate_scale_sort(str(s), "scale_sort"))
+        for key in ("left", "right", "expr"):
+            if key in term:
+                scales.update(_infer_term_scales(term[key]))
+        return scales
+    return set()
+
+
+def _eval_scale_term(
+    term: Any,
+    sort: str,
+    known_scales: tuple[str, ...],
+    default_sort: str | None = None,
+) -> Fraction:
+    if isinstance(term, str):
+        stripped = term.strip()
+        if (
+            any(sym in stripped for sym in ("零[", "zero[", "0[", "+"))
+            or re.search(r"\badd\[", stripped)
+            or stripped.startswith("(")
+        ):
+            term = _ScaleExprParser(_tokenize_scale_expr(stripped)).parse_term_top()
+    if isinstance(term, Mapping):
+        node_scale = ir.resolve_node_scale(term)
+        if "expr" in term:
+            return _eval_scale_term(term["expr"], sort, known_scales, default_sort)
+        op = str(term.get("op", ""))
+        if node_scale is not None:
+            node_sort = ir.validate_scale_sort(str(node_scale), "scale_sort")
+            if node_sort != sort:
+                raise ValueError(f"Mismatched scale annotation {node_sort!r} inside {sort!r} comparison")
+        elif op in {"zero", "0[M]", "zero[M]", "零[M]", "add", "+"} and (
+            default_sort is None or len(set(known_scales)) > 1
+        ):
+            raise ir.PrcCompileError(
+                ir.COMPILE_ERR_SCALE_AMBIGUITY,
+                f"Unannotated scale term {op!r} is ambiguous across scales {sorted(set(known_scales))}",
+            )
+        if op in {"zero", "0[M]", "zero[M]", "零[M]"}:
+            return Fraction(0)
+        if op in {"add", "+"}:
+            return _eval_scale_term(term["left"], sort, known_scales, default_sort) + _eval_scale_term(
+                term["right"], sort, known_scales, default_sort
+            )
+        if op in {"const", "lit", "num", "nat", "rational"}:
+            return _eval_scale_term(term["value"], sort, known_scales, default_sort)
+        raise ValueError(f"Unsupported scale term {term!r}")
+    if sort in {"natOrderedScale", "natEqScale"}:
+        return _number(term, sort)
+    if sort == "exactRational":
+        return ir.to_exact_fraction(term, "operand")
+    raise ValueError(f"Unsupported scale sort {sort!r}")
+
+
+def _scale_cmp_eval(lhs: Fraction, rhs: Fraction, op: str, sort: str) -> bool:
+    norm = _SCALE_CMP_MAP[op]
+    if norm == "ge":
+        lhs, rhs, norm = rhs, lhs, "le"
+    elif norm == "gt":
+        lhs, rhs, norm = rhs, lhs, "lt"
+    if norm == "le":
+        return lhs == rhs if sort == "natEqScale" else lhs <= rhs
+    if norm == "lt":
+        return False if sort == "natEqScale" else lhs < rhs
+    return lhs == rhs
+
+
+def _scale_witness_payload(lhs: Fraction, rhs: Fraction, op: str, sort: str, holds: bool) -> dict[str, Any]:
+    norm = _SCALE_CMP_MAP[op]
+    if norm == "ge":
+        lhs, rhs, norm = rhs, lhs, "le"
+    elif norm == "gt":
+        lhs, rhs, norm = rhs, lhs, "lt"
+    if sort in {"natOrderedScale", "natEqScale"}:
+        return {
+            "scale_sort": sort,
+            "op": norm,
+            "left": int(lhs),
+            "right": int(rhs),
+            "holds": holds,
+        }
+    factor = lcm(lhs.denominator, rhs.denominator)
+    nl = int((lhs * factor).numerator)
+    nr = int((rhs * factor).numerator)
+    offset = max(0, -min(nl, nr))
+    return {
+        "scale_sort": sort,
+        "op": norm,
+        "left": lhs,
+        "right": rhs,
+        "nat_left": nl + offset,
+        "nat_right": nr + offset,
+        "scale_factor": factor,
+        "offset": offset,
+        "holds": holds,
+    }
+
+
+def _eval_scale_node(
+    node: Any, default_sort: str | None, known_scales: tuple[str, ...],
+    *, bound=frozenset(), env=None, n=2,
+) -> tuple[bool, dict[str, Any] | None, bool]:
+    """Return (holds, witness_payload, is_atomic_or_conjunction_refutable)."""
+    def evaluate(child):
+        return _eval_scale_node(child, default_sort, known_scales, bound=bound, env=env, n=n)
+
+    if isinstance(node, str) and node in bound:
+        node = {"op": "atom", "name": node}
+    node = ir.normalize_prop_ast(node, bound=bound)
+    if isinstance(node, Mapping) and node.get("op") == "atom" and node["name"] in bound:
+        name = node["name"]
+        if env is None or name not in env:
+            raise _Reject(ir.VERDICT_UNDECIDED_BOUNDED, "Unbound proposition")
+        return ir.require_bool(env, name), None, False
+    if isinstance(node, Mapping) and _op_key(node) in {"forall", "exists"}:
+        result = _formula(node, n, env)
+        if type(result) is not bool:
+            raise ValueError("Expected a closed proposition")
+        return result, None, False
+    literal = _bool_atom_value(node)
+    if literal is not None:
+        return literal, None, False
+    if isinstance(node, str):
+        return evaluate(ir.parse_authored_expr(node, bound=bound) if bound else _parse_scale_expr(node))
+    if not isinstance(node, Mapping):
+        raise ValueError("Expected scale expression mapping or string")
+    if "expr" in node and "op" not in node:
+        return evaluate(node["expr"])
+    op = str(node.get("op", ""))
+    if op == "bool":
+        return ir.require_bool(node, "value"), None, False
+    if op in {"true", "false"}:
+        return op == "true", None, False
+    if op in {"box", "diamond", "modalbox", "□", "◇", "domain_op"} and _contains_real_periphery(node):
+        return True, {"scale_sort": "realPeriphery", "delegate": True}, False
+    if op == "not" or (op == "call" and node.get("name") == "not" and len(node.get("args", ())) == 1):
+        child = node["arg"] if op == "not" else node["args"][0]
+        sub, sub_w, _ = evaluate(child)
+        if sub_w and sub_w.get("delegate"):
+            return True, sub_w, False
+        holds = not sub
+        w = {"op": "not", "holds": holds, "sub_witness": sub_w} if sub_w is not None else None
+        return holds, w, False
+    if op in {"and", "or", "imp", "iff"}:
+        raw_args = node.get("args")
+        if raw_args is None:
+            raw_args = (node["left"], node["right"])
+        evaluated = [evaluate(child) for child in raw_args]
+        for _, witness, _ in evaluated:
+            if witness and witness.get("delegate"):
+                return True, witness, False
+        if op == "and":
+            for holds, w, refutable in evaluated:
+                if not holds:
+                    return False, w, refutable
+            return True, next((w for _, w, _ in evaluated if w is not None), None), False
+        if op == "or":
+            holds = any(h for h, _, _ in evaluated)
+            if holds:
+                return True, next((w for h, w, _ in evaluated if h and w is not None), None), False
+            return False, next((w for h, w, _ in evaluated if not h and w is not None), None), False
+        (h_l, _, _), (h_r, w_r, r_r) = evaluated
+        if op == "imp":
+            if not h_l:
+                return True, None, False
+            return h_r, w_r, r_r
+        return (h_l == h_r), None, False
+    if op == "pre_imp":
+        prem_evals = [evaluate(prem)
+                      for prem in node.get("premises", ())]
+        conc_eval = evaluate(node["conclusion"])
+        for _, p_w, _ in (*prem_evals, conc_eval):
+            if p_w and p_w.get("delegate"):
+                return True, p_w, False
+        if any(not p_ok for p_ok, _, _ in prem_evals):
+            return True, None, False
+        return conc_eval
+    if op not in _SCALE_CMP_MAP:
+        raise ValueError(f"Unsupported scale operator {op!r}")
+    inferred = _infer_term_scales(node.get("left")) | _infer_term_scales(node.get("right"))
+    explicit_sort = ir.resolve_node_scale(node)
+    if explicit_sort is not None:
+        sort = ir.validate_scale_sort(str(explicit_sort), "scale_sort")
+        if inferred and inferred != {sort}:
+            raise ValueError(f"Mismatched scale annotations {sorted(inferred)} vs {sort!r}")
+    elif len(inferred) == 1:
+        sort = next(iter(inferred))
+    elif len(inferred) > 1:
+        raise ValueError(f"Conflicting scale annotations {sorted(inferred)}")
+    elif default_sort is not None and len(set(known_scales)) <= 1:
+        sort = ir.validate_scale_sort(default_sort, "scale_sort")
+    else:
+        raise ir.PrcCompileError(
+            ir.COMPILE_ERR_SCALE_AMBIGUITY,
+            f"Unannotated scale inequality {op!r} is ambiguous across scales {sorted(set(known_scales))}",
+        )
+    if sort == "realPeriphery":
+        return True, {"scale_sort": "realPeriphery", "delegate": True}, False
+    lhs = _eval_scale_term(node["left"], sort, known_scales, default_sort)
+    rhs = _eval_scale_term(node["right"], sort, known_scales, default_sort)
+    holds = _scale_cmp_eval(lhs, rhs, op, sort)
+    payload = _scale_witness_payload(lhs, rhs, op, sort, holds)
+    return holds, payload, True
+
+
+def _scale_targets(p):
+    """Select the authored conclusion or its legacy expression/operation form."""
+    targets: list[Any] = []
+    conclusion = p.get("conclusion")
+    if conclusion not in (None, {}, ()):
+        targets.append(conclusion)
+    elif "expr" in p:
+        targets.append(p["expr"])
+    elif "prop_expr" in p:
+        targets.append(p["prop_expr"])
+    elif "op_check" in p:
+        targets.append(p["op_check"])
+    elif "left" in p and "right" in p:
+        targets.append(
+            {
+                "op": p.get("op", "le"),
+                "left": p["left"],
+                "right": p["right"],
+                **({"scale_sort": p["scale_sort"]} if "scale_sort" in p else {}),
+                **({"scale": p["scale"]} if "scale" in p else {}),
+            }
+        )
+    elif p.get("ops"):
+        targets.extend(
+            op for op in _seq(p["ops"])
+            if isinstance(op, str) or (isinstance(op, Mapping) and (
+                "expr" in op or str(op.get("op", "")) in _SCALE_CMP_MAP or _is_scale_node(op)
+            ))
+        )
+    if not targets:
+        raise ValueError("missing scale inequality")
+
+    return targets
+
+
+def _scale_check(p: Mapping[str, Any], stage: str) -> dict[str, Any]:
+    scales_raw: list[str] = []
+    explicit_p_scale = ir.resolve_node_scale({k: p[k] for k in ("scale", "scale_sort") if k in p})
+    if explicit_p_scale is not None:
+        scales_raw.append(ir.validate_scale_sort(str(explicit_p_scale), "scale_sort"))
+    for extra in p.get("extra_scales", ()):
+        scales_raw.append(ir.validate_scale_sort(str(extra), "extra_scales"))
+    for bscale in p.get("_bundle_scales", ()):
+        scales_raw.append(ir.validate_scale_sort(str(bscale), "scale_sort"))
+    known_scales = tuple(dict.fromkeys(scales_raw))
+    has_unannotated_sys = bool(p.get("_has_unannotated_sys"))
+    default_sort = (
+        known_scales[0]
+        if len(known_scales) == 1 and not has_unannotated_sys
+        else None
+    )
+
+    env = {**p.get("env", {}), "_systems": p.get("_systems", {}), "_tables": p, "_bound": p.get("_bound", ())}
+    size = _size(p)
+
+    def evaluate(node):
+        return _eval_scale_node(node, default_sort, known_scales, bound=p.get("_bound", frozenset()),
+                                env=env, n=size if size is not None else 2)
+
+    prem_evals = [evaluate(prem) for prem in p.get("premises", ())]
+    target_evals = [evaluate(target) for target in _scale_targets(p)]
+    if any(w and w.get("delegate") for _, w, _ in (*prem_evals, *target_evals)):
+        return _result(ir.VERDICT_UNBOUNDED_DELEGATE)
+    if any(not holds for holds, _, _ in prem_evals):
+        return _unknown("premise_false")
+
+    clauses = []
+    for holds, w, refutable in target_evals:
+        if not holds:
+            return _decision(stage, False, w or {"scale_sort": default_sort or "natOrderedScale", "holds": False},
+                             "scale_refutation" if refutable and w is not None else None)
+        if w is not None:
+            clauses.append(w)
+    witness = clauses[0] if len(clauses) == 1 else {"clauses": clauses, "holds": True}
+    return _decision(stage, True, witness)
+
+
+def _has_modal_obligation(node, *, tables_only=False):
+    if isinstance(node, str):
+        return bool(re.search(r"\b[RP](?:\s*\(|\s+[^\W])", node))
+    if isinstance(node, Mapping):
+        op = _key(node.get("op", ""))
+        if op in {"p", "pred", "predat", "at", "pat", "predicate", "r", "rel", "relat", "edge",
+                  "relation", "box", "modalbox", "□", "closed", "modalclosed", "subset"}:
+            return True
+        if op in {"forall", "exists"} and not tables_only:
+            return True
+        return any(_has_modal_obligation(v, tables_only=tables_only) for v in node.values())
+    if isinstance(node, (list, tuple)):
+        return any(_has_modal_obligation(v, tables_only=tables_only) for v in node)
+    return False
 
 
 def _solve(p, stage, n, k):
+    if _has_periphery_obligation(p):
+        return _result(ir.VERDICT_UNBOUNDED_DELEGATE)
     schema = p["schema"]
-    if schema in _MODAL_KINDS:
+    if p.get("_prop_params"):
+        premises, goal = _modal_specs(p)
+        bound = frozenset(p["_prop_params"])
+        used = _free_vars([*premises, goal])
+        if used & bound and all(ir.is_prop_ast(node, bound=bound) for node in (*premises, goal)):
+            env = p.get("env", {})
+            if not isinstance(env, Mapping):
+                raise ValueError("Propositional environment must be a mapping")
+            if used - env.keys():
+                return _unknown("unbound_proposition")
+            if any(type(env[name]) is not bool for name in used):
+                raise ValueError("Propositional parameters require Boolean valuations")
+            if not all(ir.eval_prop_expr(h, env) for h in premises):
+                return _unknown("premise_false")
+            return _decision(stage, ir.eval_prop_expr(goal, env), {"env": dict(env)})
+    scalar_scale = _is_scale_problem(p) and not any(
+        _has_modal_obligation(p.get(key), tables_only=True) for key in ("premises", "conclusion", "expr", "prop_expr", "op_check", "ops")
+    )
+    scalar_obligation = scalar_scale or _is_closed_prop_problem(p)
+    modal_conclusion = _modal_specs(p)[1]
+    if (not scalar_scale and _has_modal_obligation(modal_conclusion) and schema in
+            (_FORMULA_OPS | {"at", "p", "r", "edge", "relation", "pred", "predicate", "rel", "relat",
+                             "predat", "pat", "subset", "compile", "refute", "checkclaim", "witness"})):
         return _modal_search(p, stage, n)
+    if schema in _MODAL_KINDS:
+        if schema == "modal" and scalar_obligation:
+            return _scale_check(p, stage)
+        return _modal_search(p, stage, n)
+    if schema in _SCALE_SCHEMAS or (
+        schema in {"eq", "==", "=", "bool", "true", "false", "and", "or", "imp", "iff", "not",
+                   "preimp", "refute", "witness", "checkclaim"}
+        and scalar_obligation
+    ):
+        return _scale_check(p, stage)
     size = _size(p)
     if size == 1:
         return _result(ir.TAMPER_SINGLETON)
@@ -1654,9 +3208,11 @@ def _solve(p, stage, n, k):
         return _unknown("carrier_exceeds_bound")
     if stage == "witness" and p.get("R") == []:
         return _result(ir.TAMPER_EMPTY_REL)
-    special = _PARAM_KINDS | {"competingclocks", "clocks", "valobj", "standpoint", "crossspecies",
-                              "standpointinvariant", "subtrue", "unrestricted"}
-    if schema not in special and _PROFILE_KINDS.get(schema) not in {"quotient", "cross"}:
+    special = _PARAM_KINDS | _SCALE_SCHEMAS | {
+        "competingclocks", "clocks", "valobj", "standpoint", "crossspecies",
+        "standpointinvariant", "subtrue", "unrestricted",
+    }
+    if schema not in special and _PROFILE_KINDS.get(schema) not in {"quotient", "cross", "summary"}:
         if p.get("premises"):
             n_states = _size(p)
             if n_states and "P" in p and "R" in p:
@@ -1697,10 +3253,20 @@ def _solve(p, stage, n, k):
 
 def replay_smt_model(problem, smt_model, stage):
     """Replay a complete assignment. Model fields never change the obligation."""
+    checked = target = monitor = None
     try:
+        if isinstance(problem, PrcBundle):
+            checked = ir.compile_check_bundle(problem)
+            target = _select_target_obligation(problem)
+            monitor = _decl(problem, ir.RunMonitorDecl, "monitor_id", "run_id")
+            result = (replay_smt_model(_problem(problem), smt_model, stage)
+                      if checked.ok else checked.to_dict())
+            return _with_taint(result, checked, target, monitor)
         if stage not in {"refute", "witness"} or not isinstance(smt_model, Mapping):
             raise ValueError("missing model or query polarity")
-        p = _problem(problem) if isinstance(problem, PrcBundle) else dict(problem)
+        p = dict(problem)
+        if p.get("_system_delegates") or _has_periphery_obligation(p):
+            return _result(ir.VERDICT_UNBOUNDED_DELEGATE)
         p["schema"] = _key(_pick(p, "schema", "kind", default="modal"))
         if p["schema"] not in _MODAL_KINDS:
             # Non-modal checkers accept fixed tables. Require the complete
@@ -1735,11 +3301,12 @@ def replay_smt_model(problem, smt_model, stage):
             fixed_r, fixed_p = _fixed(p, n)
             if fixed_r is not None and edges != fixed_r or fixed_p is not None and bits != fixed_p:
                 raise ValueError("model changes fixed cells")
-            fail = _shield(p, n, edges, bits, stage)
+            open_tables = set()
+            hs, c = _modal_nodes(p, n, open_tables)
+            fail = _shield(p, n, edges, bits, stage, synthesizing=bool(open_tables))
             if fail:
                 return _result(fail)
             cells = _cell_map(n, edges, bits)
-            hs, c = _modal_nodes(p, n)
             if not all(_truth(h, cells) for h in hs) or _truth(c, cells) != (stage == "witness"):
                 raise ValueError("assignment fails query polarity")
             result = _modal_evidence(p, n, edges, bits, stage)
@@ -1747,17 +3314,13 @@ def replay_smt_model(problem, smt_model, stage):
             raise ValueError("assignment fails exact replay")
         return {**result, "smt_replayed": True}
     except _Reject as exc:
-        return _result(exc.verdict, reason=str(exc))
+        result = _result(exc.verdict, reason=str(exc))
     except (ValueError, TypeError, KeyError, IndexError) as exc:
-        return _result("REJECTED_TAMPER:SMT_MODEL_REPLAY", reason=str(exc))
+        result = _result("REJECTED_TAMPER:SMT_MODEL_REPLAY", reason=str(exc))
+    return _with_taint(result, checked, target, monitor)
 
 
-def _identical(a, b):
-    if isinstance(b, (list, tuple)):
-        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(_identical(x, y) for x, y in zip(a, b))
-    if isinstance(b, Mapping):
-        return isinstance(a, Mapping) and a.keys() == b.keys() and all(_identical(a[k], b[k]) for k in b)
-    return type(a) is type(b) and a == b
+_identical = ir.same_ir
 
 
 def _fixed_cells(p):
@@ -1787,7 +3350,7 @@ def _fixed_script(p, stage):
         typ = "Bool" if type(value) is bool else "Int"
         lines.extend((f"(declare-fun {name} () {typ})", f"(assert (= {name} {str(value).lower()}))"))
     if p["schema"] in {"competingclocks", "clocks"}:
-        goal = _pick(p, "goal", "conclusion", default="exists_escape")
+        goal = _clock_goal(p)
         if isinstance(goal, Mapping):
             goal = goal.get("op", "exists_escape")
         if _key(goal) not in {"existsescape", "windowopen", "competingclocks"}:
@@ -1830,13 +3393,21 @@ def _replay_keys(p):
         keys = ["n", "R", "steps", "s0", "initial", "targets"]
     elif schema in _PROFILE_KINDS:
         keys = ["n", "obs", "live", "J", "P", "C", "Agree", "obs_rel"]
+    elif schema in _SCALE_SCHEMAS:
+        keys = ["ops", "conclusion", "expr", "prop_expr", "op_check", "left", "right", "scale_sort"]
     else:
         return []
     return [k for k in keys if k in p]
 
 
 def _smt_script(p, n, stage):
-    hs, c = _modal_nodes(p, n)
+    open_tables = set()
+    try:
+        hs, c = _modal_nodes(p, n, open_tables)
+    except _UnboundedQuantifier:
+        return None
+    if not open_tables and any(_closed_table_pairs(_modal_specs(p))) and _fixed(p, n) == (None, None):
+        return None
     edges, bits = _fixed(p, n)
     cells = _cell_map(n, edges or set(), bits or [False] * n)
     lines = ["(set-option :produce-models true)", "(set-logic QF_UF)"]
@@ -1846,10 +3417,13 @@ def _smt_script(p, n, stage):
             hs.append(name if value else _join("not", [name]))
     if stage == "witness":
         hs.append(_join("or", (name for name in cells if name.startswith("r"))))
-    if _closed_schema(p) and not p.get("fixed_relations"):
-        hs.extend((_formula("existsP", n), _join("not", [_formula("forallP", n)])))
-        hs.append(_join("or", (_join("and", [f"p_{s}", f"r_{s}_{t}"])
-                               for s in range(n) for t in range(n) if s != t)))
+    for rel, pred in _guarded_closed_tables(p) if open_tables else ():
+        env = {"_tables": p}
+        values = [_formula({"op": "at", "state": x, "predicate": pred}, n, env) for x in range(n)]
+        hs.extend((_join("or", values), _join("not", [_join("and", values)])))
+        hs.append(_join("or", (_join("and", [values[s], _formula(
+            {"op": "edge", "rel": rel, "x": s, "y": t}, n, env)])
+            for s in range(n) for t in range(n) if s != t)))
     hs.append(c if stage == "witness" else _join("not", [c]))
     lines.extend([f"(assert {_smt_expr(_join('and', hs))})", "(check-sat)",
                   "(get-value (" + " ".join(cells) + "))", "(exit)"])
@@ -1858,7 +3432,7 @@ def _smt_script(p, n, stage):
 
 def _polarity(p, stage, n, k, backend):
     exact = _solve(p, stage, n, k)
-    if backend is None or exact["exit_code"] in {1, 2, 4}:
+    if backend is None or exact["exit_code"] in {1, 2, 4} or exact["verdict"] == ir.VERDICT_UNBOUNDED_DELEGATE:
         return exact
     if backend.reason_unavailable:
         if exact["verdict"] == ir.VERDICT_UNDECIDED_BOUNDED:
@@ -1874,6 +3448,8 @@ def _polarity(p, stage, n, k, backend):
     else:
         return exact
     for original, script in queries:
+        if script is None:
+            continue
         try:
             smt = backend.check_sat(script)
         except (OSError, TimeoutError, ValueError, subprocess.SubprocessError) as exc:
@@ -1914,8 +3490,35 @@ def _expected_type(template, w):
                 "∧ ¬ ConstructiveSynthesis.ReflectiveCapture.OpenFuture proc targets s0")
     if template == "coupled_pair_leak_refutation":
         a, b = w["nat_weights"]
+        if w.get("scale_sort") == "natEqScale":
+            pair = (
+                "(pairNetwork D1 D2).pooled natEqScale_interchange"
+                if (a, b) == (1, 1)
+                else f"(pairNetwork (D1.weighted (natEqWeight {a})) (D2.weighted (natEqWeight {b}))).pooled natEqScale_interchange"
+            )
+            return f"¬ {modal}.Closed (({pair}).allowedStepRel Allow) (fun p => natEqScale.le (({pair}).storage p) {w['R']})"
         pair = "coupledPair D1 D2" if (a, b) == (1, 1) else f"weightedCoupledPair {a} {b} D1 D2"
         return f"¬ {modal}.Closed (({pair}).allowedStepRel Allow) (fun p => ({pair}).storage p ≤ {w['R']})"
+    if template == "scale_refutation":
+        sort = str(w.get("scale_sort", "natOrderedScale"))
+        op = _SCALE_CMP_MAP[str(w.get("op", "le"))]
+        if sort in {"natOrderedScale", "natEqScale"}:
+            a = ir.to_exact_int(w["left"], "left")
+            b = ir.to_exact_int(w["right"], "right")
+        else:
+            a = ir.to_exact_int(w["nat_left"], "nat_left")
+            b = ir.to_exact_int(w["nat_right"], "nat_right")
+        if op in {"ge", "gt"}:
+            a, b = b, a
+            op = "le" if op == "ge" else "lt"
+        lean_scale = "natEqScale" if sort == "natEqScale" else "natOrderedScale"
+        if op == "le":
+            return f"¬ {lean_scale}.le {a} {b}"
+        if op == "lt":
+            if sort == "natEqScale":
+                return f"¬ (natEqScale.le {a} {b} ∧ ¬ natEqScale.le {b} {a})"
+            return f"¬ ({a} < {b})"
+        return f"¬ ({a} = {b})"
     firewall_sig = (
         "¬ (∀ x y, law x y → Target y)"
         if (w.get("target_arity") == 1 or str(w.get("theorem", "")).endswith("cannot_entail"))
@@ -1949,11 +3552,10 @@ def _verify(result, root):
     return {**result, "lean_source": source, "lean_verification": report}
 
 
-def _reading(bundle, verify_lean, root):
-    siblings = bundle.query.get("sub_verdicts", {})
-    if not siblings and "sub_ids" in bundle.query:
+def _reading(bundle, verify_lean, root, smt_mode: str = "auto"):
+    siblings = dict(bundle.query.get("sub_verdicts", {}))
+    if "sub_ids" in bundle.query:
         obligations = bundle.raw.get("subcases", bundle.query.get("obligations", {}))
-        siblings = {}
         for key in _seq(bundle.query["sub_ids"]):
             if key in obligations:
                 child = ir.parse_prc_bundle(obligations[key])
@@ -1963,11 +3565,16 @@ def _reading(bundle, verify_lean, root):
                 child = load_golden_bundle(key)
             if child.stage not in {"witness", "refute"}:
                 raise ValueError("reading requires a solving obligation")
-            answer = evaluate_target_b(child, verify_lean=verify_lean, repo_root=root)
+            answer = evaluate_target_b(child, verify_lean=verify_lean, repo_root=root, smt_mode=smt_mode)
             if answer["exit_code"] in (1, 2, 4):
                 return answer
             siblings[key] = answer["verdict"]
     return ir.evaluate_reading_lock(bundle, sub_verdicts=siblings)
+
+
+def _with_taint(result, checked, *targets):
+    values = {name for target in targets if target and checked for name in checked.v_set_map.get(target.id, ())}
+    return {**result, "taint": sorted(values)} if values else result
 
 
 def evaluate_target_b(bundle: PrcBundle, *, bound_n: int = 4, bound_k: int = 8,
@@ -1975,49 +3582,58 @@ def evaluate_target_b(bundle: PrcBundle, *, bound_n: int = 4, bound_k: int = 8,
                       verify_lean: bool = True, repo_root: Path | None = None) -> dict[str, Any]:
     """Check the requested polarity with bounded finite evidence."""
     stage = bundle.stage
+    selected_target = selected_monitor = checked = None
+    def finish(result):
+        return _with_taint(result, checked, selected_target, selected_monitor)
     try:
+        candidates = [d for d in bundle.declarations if isinstance(d, (ir.LawDecl, ir.ClaimDecl))]
+        if (stage not in {"reading_lock", "compiler_typecheck", "schema_check"} or len(candidates) <= 1
+                or any(src.keys() & _OBLIGATION_SELECTORS.keys() for src in ir.query_selector_sources(bundle))):
+            selected_target = ir.select_obligation_decl(bundle)
+        selected_monitor = _decl(bundle, ir.RunMonitorDecl, "monitor_id", "run_id", require_unique=False)
+        # Declaration mutations are invalid inputs even when the substituted
+        # expression would also fail the static proposition parser.
+        p = _problem(bundle) if stage in {"check_claim", "witness", "refute", "ablation", "witness_verify"} else None
         checked = ir.compile_check_bundle(bundle)
         if not checked.ok:
             # The certificate evaluates the rejected entailment itself. All
             # unrelated static errors still block its evaluation.
-            cert_request = stage == "refute" and _key(_pick(bundle.query, "schema", "kind")) in _PARAM_KINDS
-            law = bundle.by_id.get(bundle.query.get("law_id"))
+            cert_request = stage == "refute" and p is not None and p["schema"] in _PARAM_KINDS
+            law = selected_target
             if not cert_request or not isinstance(law, ir.LawDecl) or law.target_stratum != "S3":
-                return checked.to_dict()
+                return finish(checked.to_dict())
             diagnostic_law = replace(law, target_stratum=None)
             diagnostic_bundle = replace(bundle, declarations=tuple(
                 diagnostic_law if d is law else d for d in bundle.declarations),
                 by_id={**bundle.by_id, law.id: diagnostic_law})
             remaining = ir.compile_check_bundle(diagnostic_bundle)
             if not remaining.ok:
-                return remaining.to_dict()
+                return finish(remaining.to_dict())
         if stage == "reading_lock":
-            return _reading(bundle, verify_lean, repo_root)
+            return finish(_reading(bundle, verify_lean, repo_root, smt_mode=smt_mode))
         if stage in {"compiler_typecheck", "schema_check"}:
             if stage == "compiler_typecheck" and (
                 _key(_pick(bundle.query, "schema", "kind")) in _PARAM_KINDS or
-                any(isinstance(d, ir.LawDecl) and d.param_indep_cert is not None for d in bundle.declarations)
+                isinstance(selected_target, ir.LawDecl) and selected_target.param_indep_cert is not None
             ):
-                return _result(ir.COMPILE_ERR_SMUGGLE)
-            return checked.to_dict()
-        if any((d.is_unbounded_diagonal and d.moves_present) or d.is_continuous_periphery
-               or d.higher_order_nonmonotone_gfp or d.scale_sort == "realPeriphery"
-               or d.carrier.get("kind") in {"Real", "Complex", "ℝ", "ℂ"}
-               for d in bundle.declarations if isinstance(d, ir.SysDecl)):
-            return _result(ir.VERDICT_UNBOUNDED_DELEGATE)
-        p = _problem(bundle)
-        if (p.get("is_unbounded_diagonal") is True and p.get("moves_present") is True
+                return finish(_result(ir.COMPILE_ERR_SMUGGLE))
+            return finish(checked.to_dict())
+        if p is None:
+            p = _problem(bundle)
+        special_stage = stage in {"ablation", "witness_verify"} or p["schema"] in {"twintrace", "twinprefix"}
+        if (p["_system_delegates"] or special_stage and _has_periphery_obligation(p)
+                or p.get("is_unbounded_diagonal") is True and p.get("moves_present") is True
                 or p.get("is_continuous_periphery") is True or p.get("higher_order_nonmonotone_gfp") is True
                 or p.get("scale_sort") == "realPeriphery"):
-            return _result(ir.VERDICT_UNBOUNDED_DELEGATE)
+            return finish(_result(ir.VERDICT_UNBOUNDED_DELEGATE))
         n = min(ir.to_exact_int(bound_n, "bound_n"), ir.to_exact_int(p.get("bound_n", bound_n), "bound_n"))
         k = min(ir.to_exact_int(bound_k, "bound_k"), ir.to_exact_int(p.get("bound_k", bound_k), "bound_k"))
         if n < 1 or k < 0 or smt_mode not in {"auto", "on", "off", "z3", "cvc5", "yices", "yices-smt2"}:
             raise ValueError("invalid search bounds or solver mode")
         if stage == "ablation":
-            return ablation_report(p, n, k)
+            return finish(ablation_report(p, n, k))
         if stage == "witness_verify":
-            return verify_trap_witness(p)
+            return finish(verify_trap_witness(p))
         if stage not in {"check_claim", "witness", "refute"}:
             raise ValueError("unsupported solving stage")
         backend = None
@@ -2026,16 +3642,14 @@ def evaluate_target_b(bundle: PrcBundle, *, bound_n: int = 4, bound_k: int = 8,
             backend = smt_backend if smt_backend is not None else SmtLib2SubprocessBackend(preferred)
         polarity = "refute" if stage == "check_claim" else stage
         if p["schema"] in {"twintrace", "twinprefix"}:
-            return {**_twin(bundle, polarity, k), "bound_n": n, "bound_k": k}
+            return finish({**_twin(bundle, polarity, k), "bound_n": n, "bound_k": k})
         result = _polarity(p, polarity, n, k, backend)
         if stage == "check_claim" and result["verdict"] == ir.VERDICT_UNDECIDED_BOUNDED:
             result = _polarity(p, "witness", n, k, backend)
         if verify_lean:
             result = _verify(result, repo_root)
-        if checked.v_set_map.get(bundle.query.get("claim_id")):
-            result["taint"] = list(checked.v_set_map[bundle.query["claim_id"]])
-        return {**result, "bound_n": n, "bound_k": k}
+        return finish({**result, "bound_n": n, "bound_k": k})
     except (ir.PrcCompileError, _Reject) as exc:
-        return _result(exc.code if isinstance(exc, ir.PrcCompileError) else exc.verdict, reason=str(exc))
+        return finish(_result(exc.code if isinstance(exc, ir.PrcCompileError) else exc.verdict, reason=str(exc)))
     except (ValueError, KeyError, TypeError, IndexError) as exc:
-        return _result("INVALID_INPUT", reason=str(exc))
+        return finish(_result("INVALID_INPUT", reason=str(exc)))

@@ -211,12 +211,17 @@
         "SymbolicFlow",
         "AffectiveAttractors",
         "ImmanentChain",
-        "DaoliL2"
+        "DaoliL2",
+        "DaoliNativeKernel",
+        "CompilerTarget",
+        "DaoliDSL",
+        "CompilerTarget.Periphery",
+        "CompilerTarget.Way"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, concern-emergence, overlapping-boundaries, multilevel-codes, and Dec 2-3 SeeingTheWay / HumanAICoLearning / OpenFrontier / SymbolicFlow / AffectiveAttractors / ImmanentChain / DaoliL2 cores: GenerativeViability (10 submodules + root, 325 theorems / 633 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 115 theorems / 164 declarations), OpenOntology (#23, 5 submodules + root, 171 theorems / 333 declarations across 100 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), OpenConcern (#26, 7 submodules + root, 167 theorems / 366 declarations across 64 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge), OverlappingBoundaries (Rows OB1 + OB2, 4 submodules + root, 36 theorems / 61 declarations across 0-axiom L1 Core & StoppingConflictCore plus Mathlib L2 DynamicsAndRegimes & StoppingConflictDynamics), MultiLevelCodes (Rows MC1 + MC2 + MC5, 3 submodules + root, 128 theorems / 182 declarations across 0-axiom L1 Core & Learning plus Mathlib L2 Dynamics), SeeingTheWay (Row JD1, 0-axiom L1, 5 submodules + root, 78 theorems / 133 declarations), HumanAICoLearning (Row ED1, 0-axiom L1, Core + root, 12 theorems / 23 declarations), OpenFrontier (Row OF1, 8 submodules + root, 167 theorems / 312 declarations across L1 0-axiom & L2 Mathlib), SymbolicFlow (Rows SF1 + SF2, 4 submodules + root, 57 theorems / 97 declarations across L1 0-axiom & L2 Mathlib), AffectiveAttractors (Row EA1 / Paper 9, 2 modules, 37 theorems across L1 0-axiom Core & L2 Mathlib PhaseTransitions), ImmanentChain (Row JD2, 2 modules, 24 theorems across L1 0-axiom Core & L2 Mathlib Dynamics), and DaoliL2 (Row DL6, 3 audited native modules, 61 theorems across 41 0-axiom Kernel + 20 Std3 Periphery/Synthesis).",
+      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, concern-emergence, overlapping-boundaries, multilevel-codes, and Dec 2-3 SeeingTheWay / HumanAICoLearning / OpenFrontier / SymbolicFlow / AffectiveAttractors / ImmanentChain / DaoliL2 cores: GenerativeViability (10 submodules + root, 325 theorems / 633 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 115 theorems / 164 declarations), OpenOntology (#23, 5 submodules + root, 171 theorems / 333 declarations across 100 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), OpenConcern (#26, 7 submodules + root, 167 theorems / 366 declarations across 64 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge), OverlappingBoundaries (Rows OB1 + OB2, 4 submodules + root, 36 theorems / 61 declarations across 0-axiom L1 Core & StoppingConflictCore plus Mathlib L2 DynamicsAndRegimes & StoppingConflictDynamics), MultiLevelCodes (Rows MC1 + MC2 + MC5, 3 submodules + root, 128 theorems / 182 declarations across 0-axiom L1 Core & Learning plus Mathlib L2 Dynamics), SeeingTheWay (Row JD1, 0-axiom L1, 5 submodules + root, 78 theorems / 133 declarations), HumanAICoLearning (Row ED1, 0-axiom L1, Core + root, 12 theorems / 23 declarations), OpenFrontier (Row OF1, 8 submodules + root, 167 theorems / 312 declarations across L1 0-axiom & L2 Mathlib), SymbolicFlow (Rows SF1 + SF2, 4 submodules + root, 57 theorems / 97 declarations across L1 0-axiom & L2 Mathlib), AffectiveAttractors (Row EA1 / Paper 9, 2 modules, 37 theorems across L1 0-axiom Core & L2 Mathlib PhaseTransitions), ImmanentChain (Row JD2, 2 modules, 24 theorems across L1 0-axiom Core & L2 Mathlib Dynamics), DaoliL2 (Row DL6, 3 audited native modules, 61 theorems across 41 0-axiom Kernel + 20 Std3 Periphery/Synthesis), and CompilerTarget (PRC1 0-axiom CompilerTarget facade, Way 0-axiom adapter, Std3 Periphery adapter, isolated DaoliDSL).",
       "modules": [
         "GenerativeViability",
         "ScaleIrreducibility",
@@ -231,7 +236,8 @@
         "SymbolicFlow",
         "AffectiveAttractors",
         "ImmanentChain",
-        "DaoliL2"
+        "DaoliL2",
+        "CompilerTarget"
       ]
     }
   }

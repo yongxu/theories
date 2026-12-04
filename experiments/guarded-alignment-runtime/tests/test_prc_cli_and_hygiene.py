@@ -46,6 +46,17 @@ class TestPrcCLI(unittest.TestCase):
                 if cmd == "run":
                     self.assertEqual((report["storage_after"], report["bound_R"]), (3, 2))
 
+    def test_package_parse_bundle_selects_surface_declaration(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "choices.wen"
+            source.write_text("law first := False\nlaw second := True\n", encoding="utf-8")
+            args = ["parse", source, "--format", "bundle", "--stage", "refute", "--no-verify-lean", "--sub"]
+            for target in ("first", "second"):
+                parsed = self.command(MODULE, [*args, target], 0)
+                self.assertEqual(parsed["bundle"]["query"]["law_id"], target)
+            unknown = self.command(MODULE, [*args, "absent"], 2)
+            self.assertEqual(unknown["verdict"], "INVALID_INPUT")
+
     def test_verifier_failure_and_explicit_opt_out(self):
         key = "G07.a_clock_refute"
         args = ["refute", family(key), "--sub", key, "--smt", "off"]

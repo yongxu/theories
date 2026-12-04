@@ -433,14 +433,25 @@ def _verify_colearning_reports_anchors(
     return verify_lean_anchors_detailed(unique, repo_root=repo_root)
 
 
-def _write_or_print(text: str, out_path: str | None) -> None:
+def _write_or_print(text: str, out_path: str | None) -> int:
     normalized = text.rstrip("\n") + "\n"
     if out_path:
         dest = Path(out_path)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(normalized, encoding="utf-8")
+        try:
+            encoded = normalized.encode("utf-8")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(encoded)
+        except (OSError, UnicodeEncodeError) as exc:
+            payload = {
+                "verdict": "INVALID_INPUT",
+                "exit_code": 2,
+                "reason": f"Failed to write output file {dest}: {exc}",
+            }
+            print(json.dumps(payload, ensure_ascii=False), file=sys.stderr)
+            return 2
     else:
         sys.stdout.write(normalized)
+    return 0
 
 
 def _handle_colearning(args: argparse.Namespace, repo_root: Path) -> int:
@@ -546,7 +557,8 @@ def _handle_colearning(args: argparse.Namespace, repo_root: Path) -> int:
                 anchor_verification=ver,
                 lab_summary=load_lab_summary(repo_root),
             )
-            _write_or_print(guide_md, args.out)
+            if _write_or_print(guide_md, args.out) != 0:
+                return 2
             if missing:
                 return 1
             return 3 if rep.overall_structural_status == "OBSTRUCTED" else 0
@@ -587,7 +599,8 @@ def _handle_colearning(args: argparse.Namespace, repo_root: Path) -> int:
             anchor_verification=ver,
             lab_summary=load_lab_summary(repo_root),
         )
-        _write_or_print(guide_md, args.out)
+        if _write_or_print(guide_md, args.out) != 0:
+            return 2
         return 1 if missing else 0
 
     return 2
@@ -678,7 +691,7 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     parser = build_parser()
     args = parser.parse_args(arg_list)
 
-    if args.command in {"refute", "run", "monitor", "compile"}:
+    if args.command in {"refute", "run", "monitor", "compile", "parse", "roundtrip"}:
         return run_prc_command(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)

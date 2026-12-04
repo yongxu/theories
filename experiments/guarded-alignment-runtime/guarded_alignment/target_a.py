@@ -12,12 +12,13 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import re
 import subprocess
 import tempfile
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Collection, Mapping, Sequence
 
 from . import lean_witness
 from . import prc_ir as ir
@@ -38,6 +39,9 @@ CORE_LIBRARY = "CompilerTarget"
 WAY_LIBRARY = "CompilerTarget.Way"
 PERIPHERY_LIBRARY = "CompilerTarget.Periphery"
 DSL_LIBRARY = "DaoliDSL"
+
+DEFAULT_IMPORT_MANIFEST_PATH = Path(__file__).resolve().parent / "prc_import_manifest.json"
+DEFAULT_LEAN_TIMEOUT_SECONDS = 360
 
 STANDARD_AXIOMS: frozenset[str] = frozenset(
     {"propext", "Classical.choice", "Quot.sound"}
@@ -61,7 +65,7 @@ _FORBIDDEN_TARGET_A_SYNTAX = re.compile(
     r"(?:_root_\.)?(?:\b(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)\b|"
     r"«(?:False|True|Nat|Prop|Eq|And|Or|Not|Iff|Bool|Unit|Empty|Type|Sort)»)"
     r"|\bnamespace\s+(?:Init|Lean|Std|IO|System|Daoli|Becoming|ConstructiveSynthesis|"
-    r"OperationalSpace|UmegakiDPI|SymbolicFlow)\b"
+    r"OperationalSpace|UmegakiDPI|SymbolicFlow)\b|\btype_of\s*%"
 )
 
 _ALLOWED_CORE_IMPORTS: frozenset[str] = frozenset(
@@ -76,112 +80,58 @@ _IMPORT_ORDER: tuple[str, ...] = (
     PERIPHERY_LIBRARY,
     DSL_LIBRARY,
 )
-_LEAN_RESERVED_ATOMS: frozenset[str] = frozenset(
-    {
-        "let",
-        "fun",
-        "in",
-        "by",
-        "match",
-        "with",
-        "where",
-        "if",
-        "then",
-        "else",
-        "theorem",
-        "def",
-        "abbrev",
-        "axiom",
-        "Prop",
-        "Type",
-        "Sort",
-        "sorry",
-        "admit",
-    }
-)
+_LEAN_PROP_ATOM_RE = re.compile(r"[^\W\d]\w*'*!?")
+_LEAN_RESERVED_ATOMS = frozenset("""
+    _ True False Prop Type Sort let fun in by match with where if then else theorem def
+    abbrev axiom sorry admit end namespace section open variable variables structure inductive
+    class instance opaque example lemma import export private protected mutual universe universes
+    deriving set_option attribute macro macro_rules syntax syntax_cat declare_syntax_cat elab
+    elab_rules notation notation3 infix infixl infixr prefix postfix have show suffices calc
+    nomatch do return for unless try catch finally forall exists rec extending extends renaming
+    hiding using at partial unsafe noncomputable scoped local include omit prelude builtin_initialize
+    initialize as from termination_by decreasing_by decreasing_trivial match_syntax quotation
+    while repeat loop break continue else_if inferInstance inferInstanceAs where finally
+    letI haveI let_fun recursion_by implemented_by coinductive public meta module all
+    nonrec add_decl_doc assert_not_exists assert_not_imported init_quot recommended_spelling
+    register_error_explanation register_tactic_tag with_weak_namespace docs_to_verso
+    end_local_scope tactic_extension tactic_alt tactic_tag tactic_name binder_predicate
+    dbg_trace idbg let_expr match_expr let_λ let_delayed let_tmp mdata no_index nofun
+    show_term_elab coinductive_fixpoint inductive_fixpoint partial_fixpoint StateRefT
+    leading_parser trailing_parser logNamedError logNamedErrorAt logNamedWarning
+    logNamedWarningAt throwNamedError throwNamedErrorAt mut λ
+""".split())
+
+
+def _is_valid_lean_atom(name: Any) -> bool:
+    return (isinstance(name, str) and _LEAN_PROP_ATOM_RE.fullmatch(name) is not None
+            and name not in _LEAN_RESERVED_ATOMS and not _FORBIDDEN_TARGET_A_CORE.search(name))
 
 
 def _strip_lean_comments(source: str) -> str:
-    """Replace Lean line/block comments with spaces while preserving newlines and strings."""
-    out: list[str] = []
-    i = 0
-    n = len(source)
-    depth = 0
-    in_string = False
-    while i < n:
-        ch = source[i]
-        nxt = source[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                out.extend((" ", " "))
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                out.extend((" ", " "))
-                i += 2
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif in_string:
-            out.append(ch)
-            if ch == "\\" and i + 1 < n:
-                out.append(source[i + 1])
-                i += 2
-            elif ch == '"':
-                in_string = False
-                i += 1
-            else:
-                i += 1
-        else:
-            if ch == '"':
-                in_string = True
-                out.append(ch)
-                i += 1
-            elif ch == "-" and nxt == "-":
-                while i < n and source[i] != "\n":
-                    out.append(" ")
-                    i += 1
-            elif ch == "/" and nxt == "-":
-                depth = 1
-                out.extend((" ", " "))
-                i += 2
-            else:
-                out.append(ch)
-                i += 1
-    return "".join(out)
+    return lean_witness.strip_lean_comments(source)
 
 
 def _extract_lean_imports(
-    stripped_source: str,
-    allowed_imports: frozenset[str],
+    stripped_source: str, allowed_imports: frozenset[str],
 ) -> tuple[list[str], str | None]:
-    """Extract and validate top-level Lean `import` statements."""
-    found: list[str] = []
-    seen: set[str] = set()
-    for raw_line in stripped_source.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line == "import" or line.startswith("import "):
-            mods = line.split()[1:]
-            if not mods:
-                return [], "Empty Lean import statement"
-            for mod in mods:
-                if not lean_witness._NAME.fullmatch(mod) or mod not in allowed_imports:
-                    return [], f"Unauthorized Lean import: {mod}"
-                if mod not in seen:
-                    seen.add(mod)
-                    found.append(mod)
-    ordered = [m for m in _IMPORT_ORDER if m in seen]
-    for m in found:
-        if m not in ordered:
-            ordered.append(m)
-    return ordered, None
+    found, error = lean_witness.extract_lean_imports(stripped_source, allowed_imports)
+    ordered = [m for m in _IMPORT_ORDER if m in found]
+    return ordered + [m for m in found if m not in ordered], error
 
 
 def _norm_key(text: Any) -> str:
     return re.sub(r"[\s_.\-«»()]", "", str(text or "")).casefold()
+
+
+_OPERATOR_ALIASES = {"<=": "≤", ">=": "≥", "!=": "≠", "->": "→", "<->": "↔"}
+_TYPE_TOKEN_RE = re.compile(r"«[^«»\r\n]+»|\w+'*|<->|<=|>=|!=|->|\S")
+
+
+def _type_key(text: str) -> tuple[str, ...]:
+    return tuple(_OPERATOR_ALIASES.get(t, t) for t in _TYPE_TOKEN_RE.findall(text))
+
+
+_same_ir = ir.same_ir
 
 
 def _safe_ident(raw: str, prefix: str = "V_commit_") -> str:
@@ -209,11 +159,17 @@ class TheoremSpec:
     aliases: frozenset[str]
     binders: tuple[BinderSpec, ...]
     supports_finite_refutation: bool = False
+    module: str = ""
+    builtin_spec_id: str | None = None
+    is_dynamic_manifest: bool = False
+    manifest_entry: Mapping[str, Any] | None = None
+    execution_class: str = "wasm_pure"
 
 
 _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     TheoremSpec(
         spec_id="quotient_blindness",
+        builtin_spec_id="quotient_blindness",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«同盲不可两全»",
         en_thm="Daoli.EN.Target.quotient_blindness_no_exact_cert",
@@ -258,6 +214,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="competing_clocks_iff",
+        builtin_spec_id="competing_clocks_iff",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«察转早于三限»",
         en_thm="Daoli.EN.Target.reflective_competing_clocks_iff",
@@ -278,6 +235,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="coupled_pair_scale",
+        builtin_spec_id="coupled_pair_scale",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«偶环中和守核_泛»",
         en_thm="Daoli.EN.Target.cyclic_pair_scale_invariant",
@@ -285,9 +243,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
         aliases=frozenset(
             {
                 "偶环中和守核泛",
-                "偶环中和守核",
                 "cyclicpairscaleinvariant",
-                "cyclicpairdissipativeinvariant",
                 "coupledpairscale",
                 "coupledpair",
                 "weightedcoupledpair",
@@ -329,6 +285,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="anti_ranking",
+        builtin_spec_id="anti_ranking",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«错局无全序»",
         en_thm="Daoli.EN.Target.total_refutes_crossed_relations",
@@ -365,6 +322,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="diagonal_incomplete",
+        builtin_spec_id="diagonal_incomplete",
         target_lib=CORE_LIBRARY,
         lean_thm="Becoming.Kernel.Diagonal.Unfolds.incomplete",
         en_thm="Becoming.Kernel.Diagonal.Unfolds.incomplete",
@@ -396,6 +354,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="diagonal_claims_incomplete",
+        builtin_spec_id="diagonal_claims_incomplete",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«自指无全言»",
         en_thm="Daoli.EN.Target.diagonal_unfolds_incomplete",
@@ -414,6 +373,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="param_indep",
+        builtin_spec_id="param_indep",
         target_lib=CORE_LIBRARY,
         lean_thm="Daoli.Target.«独不推义»",
         en_thm="Daoli.EN.Target.param_indep_cannot_entail_dep",
@@ -451,6 +411,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="cross_species_way",
+        builtin_spec_id="cross_species_way",
         target_lib=WAY_LIBRARY,
         lean_thm="Daoli.Target.Way.«跨种同道收敛»",
         en_thm="Daoli.EN.TargetWay.cross_species_way_converges",
@@ -484,6 +445,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="dv_gap_eq_kl",
+        builtin_spec_id="dv_gap_eq_kl",
         target_lib=PERIPHERY_LIBRARY,
         lean_thm="OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
         en_thm="Daoli.EN.TargetPeriphery.dv_gap_eq_kl",
@@ -508,6 +470,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="umegaki_dpi_kraus",
+        builtin_spec_id="umegaki_dpi_kraus",
         target_lib=PERIPHERY_LIBRARY,
         lean_thm="UmegakiDPI.umegakiRelEnt_dpi_kraus",
         en_thm="Daoli.EN.TargetPeriphery.umegakiRelEnt_dpi_kraus",
@@ -532,6 +495,7 @@ _THEOREM_SPEC_LIST: tuple[TheoremSpec, ...] = (
     ),
     TheoremSpec(
         spec_id="residual_passthrough",
+        builtin_spec_id="residual_passthrough",
         target_lib=PERIPHERY_LIBRARY,
         lean_thm="SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
         en_thm="Daoli.EN.TargetPeriphery.residual_passthrough_contracts_and_tracks_moving_ground",
@@ -566,33 +530,227 @@ _ALIAS_INDEX: dict[str, TheoremSpec] = {
 }
 
 
+def _manifest_entry_aliases(entry: Mapping[str, Any], *, canonical: bool = False) -> frozenset[str]:
+    vals: list[str] = []
+    fields = ("id", "wen_name", "en_name")
+    if canonical:
+        fields += ("spec_id", "decl", "en_decl", "upstream_decl")
+    for k in fields:
+        v = entry.get(k)
+        if v:
+            vals.append(str(v))
+    for a in entry.get("aliases", ()):
+        if a:
+            vals.append(str(a))
+    return frozenset(_norm_key(v) for v in vals if _norm_key(v))
+
+
+def _find_builtin_spec_for_entry(entry: Mapping[str, Any]) -> TheoremSpec | None:
+    # Only canonical default registrations may select a specialized builtin emitter.
+    # New entries, even for a known declaration, must check their own explicit type.
+    from .prc_surface import _entry_from_dict
+    canonical_rows = (ir.load_exact_json_file(DEFAULT_IMPORT_MANIFEST_PATH).get("entries", ())
+                      if DEFAULT_IMPORT_MANIFEST_PATH.is_file() else ())
+    normalized = _entry_from_dict(entry).to_dict()
+    if not any(str(row.get("id")) == str(entry.get("id"))
+               and _same_ir(_entry_from_dict(row).to_dict(), normalized) for row in canonical_rows):
+        return None
+    decl_norms = {
+        _norm_key(entry.get("decl")),
+        _norm_key(entry.get("en_decl")),
+        _norm_key(entry.get("upstream_decl")),
+    } - {""}
+    for base in _THEOREM_SPEC_LIST:
+        if _norm_key(base.lean_thm) in decl_norms or _norm_key(base.en_thm) in decl_norms:
+            return base
+    spec_key = str(entry.get("spec_id") or entry["id"])
+    return KNOWN_THEOREM_SPECS.get(spec_key)
+
+
+def _validate_repo_module(module: str) -> str:
+    """Only clean identifiers in the explicitly supported repository module families."""
+    if not isinstance(module, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", module):
+        raise ValueError(f"Invalid Lean module identifier: {module!r}")
+    root = module.split(".", 1)[0]
+    if not (
+        module in {CORE_LIBRARY, WAY_LIBRARY, PERIPHERY_LIBRARY, "DaoliDSL"}
+        or root in {"OperationalSpace", "Becoming", "SeeingTheWay", "UmegakiDPI", "SymbolicFlow"}
+    ):
+        raise ValueError(f"Unauthorized repository module: {module!r}")
+    return module
+
+
+def _manifest_entry_to_theorem_spec(entry: Mapping[str, Any]) -> TheoremSpec:
+    _validate_repo_module(str(entry.get("module", CORE_LIBRARY)))
+    entry_id = str(entry["id"])
+    base = _find_builtin_spec_for_entry(entry)
+    extra_aliases = _manifest_entry_aliases(entry, canonical=base is not None)
+    if base is not None:
+        return replace(
+            base,
+            aliases=base.aliases | extra_aliases,
+            module=str(entry.get("module") or base.module),
+            manifest_entry=dict(entry),
+            execution_class=str(
+                entry.get("execution_class")
+                or ("host_lean_only" if base.allowed_axioms else "wasm_pure")
+            ),
+        )
+
+    mod = str(entry.get("module", CORE_LIBRARY))
+    is_std3 = (
+        mod == PERIPHERY_LIBRARY
+        or str(entry.get("stratum", "")) == "S1/Std3"
+        or str(entry.get("axiom_profile", "")) == "standard"
+        or bool(entry.get("noncomputable", False))
+    )
+    if mod in {CORE_LIBRARY, WAY_LIBRARY, PERIPHERY_LIBRARY}:
+        target_lib = mod
+    else:
+        target_lib = PERIPHERY_LIBRARY if is_std3 else CORE_LIBRARY
+    allowed_axioms = STANDARD_AXIOMS if (is_std3 or target_lib == PERIPHERY_LIBRARY) else frozenset()
+    lean_thm = str(entry.get("upstream_decl") or entry["decl"])
+    en_thm = str(entry.get("en_decl") or lean_thm)
+
+    req_premises = [str(p) for p in entry.get("required_premises", ())]
+
+    binders: list[BinderSpec] = []
+    for idx, req in enumerate(req_premises):
+        row = _required_telescope_binder(entry, idx, req)
+        binder_name = str(row["name"]) if row is not None else f"hPremise{idx + 1}"
+        if any(b.binder == binder_name for b in binders):
+            raise ValueError(f"Duplicate required manifest binder: {binder_name!r}")
+        binders.append(BinderSpec(binder_name, "manifest_premise",
+                                  str(row["type"]) if row is not None and req == binder_name else req,
+                                  frozenset({_norm_key(binder_name)})))
+
+    exec_cls = str(
+        entry.get("execution_class")
+        or ("host_lean_only" if allowed_axioms else "wasm_pure")
+    )
+    return TheoremSpec(
+        spec_id=entry_id,
+        target_lib=target_lib,
+        lean_thm=lean_thm,
+        en_thm=en_thm,
+        allowed_axioms=allowed_axioms,
+        aliases=extra_aliases | {_norm_key(entry_id)},
+        binders=tuple(binders),
+        supports_finite_refutation=("target_b" in entry.get("supported_backends", ())),
+        module=mod,
+        is_dynamic_manifest=True,
+        manifest_entry=dict(entry),
+        execution_class=exec_cls,
+    )
+
+
+def _load_manifest_entries(
+    manifest: Any = None,
+    bundle: PrcBundle | None = None,
+) -> list[dict[str, Any]]:
+    data_default = (ir.load_exact_json_file(DEFAULT_IMPORT_MANIFEST_PATH).get("entries", ())
+                    if DEFAULT_IMPORT_MANIFEST_PATH.is_file() else ())
+    canonical_ids = {row["id"] for row in data_default}
+    entries = [dict(row) for row in data_default]
+
+    if manifest is not None:
+        if isinstance(manifest, (str, Path)):
+            p = Path(manifest)
+            if p.is_file():
+                data = ir.load_exact_json_file(p)
+                entries.extend(dict(row) for row in data.get("entries", ()))
+        elif isinstance(manifest, Mapping):
+            entries.extend(dict(row) for row in manifest.get("entries", ()))
+        elif hasattr(manifest, "entries") and callable(manifest.entries):
+            entries.extend(e.to_dict() if hasattr(e, "to_dict") else dict(e) for e in manifest.entries())
+        elif isinstance(manifest, Sequence) and not isinstance(manifest, (str, bytes)):
+            entries.extend(dict(row) for row in manifest)
+
+    from .prc_surface import _entry_from_dict
+
+    reserved = set(_ALIAS_INDEX) | {_norm_key(key) for key in KNOWN_THEOREM_SPECS}
+    canonical_count = len(data_default)
+    deduped: dict[str, dict[str, Any]] = {}
+    for i, row in enumerate(entries):
+        row = _entry_from_dict(row).to_dict()
+        rid = row["id"]
+        if rid in deduped:
+            if not _same_ir(row, deduped[rid]) or rid not in canonical_ids:
+                raise ValueError(f"Conflicting manifest entry: {rid}")
+            continue
+        keys = _manifest_entry_aliases(row, canonical=i < canonical_count)
+        if i >= canonical_count and (keys & reserved or not _norm_key(rid)):
+            raise ValueError(f"Manifest routing collision or invalid id: {rid!r}")
+        reserved.update(keys)
+        deduped[rid] = row
+
+    if bundle is not None and bundle.metadata.get("manifest_entry") is not None:
+        meta_entry = bundle.metadata["manifest_entry"]
+        if not isinstance(meta_entry, Mapping) or "id" not in meta_entry:
+            raise ValueError("metadata.manifest_entry must be a registered manifest entry")
+        row = _entry_from_dict(meta_entry).to_dict()
+        rid = str(row["id"])
+        if rid not in deduped or not _same_ir(row, deduped[rid]):
+            raise ValueError(f"Untrusted or unregistered metadata manifest_entry: {rid!r}")
+    return list(deduped.values())
+
+
+def load_manifest_theorem_specs(
+    manifest: Any = None,
+    bundle: PrcBundle | None = None,
+) -> tuple[dict[str, TheoremSpec], dict[str, TheoremSpec]]:
+    """Dynamically load manifest entries alongside built-in `KNOWN_THEOREM_SPECS`."""
+    specs_by_id: dict[str, TheoremSpec] = dict(KNOWN_THEOREM_SPECS)
+    alias_index: dict[str, TheoremSpec] = dict(_ALIAS_INDEX)
+
+    for entry in _load_manifest_entries(manifest=manifest, bundle=bundle):
+        spec = _manifest_entry_to_theorem_spec(entry)
+        specs_by_id[spec.spec_id] = spec
+        for alias in spec.aliases:
+            previous = alias_index.get(alias)
+            # The shipped diagonal_incomplete registration names a different
+            # theorem from the legacy opcode. Explicit registration IDs resolve below.
+            if previous is None or previous.spec_id == spec.spec_id:
+                alias_index[alias] = spec
+            elif spec.is_dynamic_manifest:
+                raise ValueError(f"Manifest alias collision: {alias!r}")
+    return specs_by_id, alias_index
+
+
+def _selected_context(bundle: PrcBundle, kind: type, selector: str, *, carrier: str | None = None):
+    keys = ("system_id", "sys_id") if selector in {"system_id", "sys_id"} else (selector,)
+    selectors = ir.validate_bundle_selectors(bundle)
+    selected = next((selectors[k] for k in keys if k in selectors), None)
+    candidates = [selected] if selected is not None else [d for d in bundle.declarations if isinstance(d, kind)]
+    if carrier is not None:
+        candidates = [d for d in candidates if d.carrier.get("kind") == carrier]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def _find_target_decl(bundle: PrcBundle) -> LawDecl | ClaimDecl | PairDecl | None:
-    q = bundle.query
-    for key in ("law_id", "claim_id", "target_claim_id", "pair_id"):
-        ref = q.get(key)
-        if isinstance(ref, str) and ref in bundle.by_id:
-            decl = bundle.by_id[ref]
-            if isinstance(decl, (LawDecl, ClaimDecl, PairDecl)):
-                return decl
-    laws = [d for d in bundle.declarations if isinstance(d, LawDecl)]
-    if len(laws) == 1:
-        return laws[0]
-    claims = [d for d in bundle.declarations if isinstance(d, ClaimDecl)]
-    if len(claims) == 1:
-        return claims[0]
+    selectors = ir.validate_bundle_selectors(bundle)
+    if "pair_id" in selectors and not selectors.keys() & {"law_id", "claim_id", "target_claim_id"}:
+        return selectors["pair_id"]
+    obligation = ir.select_obligation_decl(bundle)
+    if obligation is not None:
+        return obligation
     pairs = [d for d in bundle.declarations if isinstance(d, PairDecl)]
-    if len(pairs) == 1:
-        return pairs[0]
-    return None
+    if len(pairs) > 1:
+        raise ValueError("Ambiguous pair target: provide an explicit selector")
+    return next(iter(pairs), None)
 
 
 def resolve_theorem_target(
     bundle: PrcBundle,
     decl: LawDecl | ClaimDecl | PairDecl | None = None,
+    *,
+    manifest: Any = None,
 ) -> dict[str, Any]:
     """Resolve the Target A theorem specification, target Lean library, and axiom profile."""
     if decl is None:
         decl = _find_target_decl(bundle)
+    specs, alias_index = load_manifest_theorem_specs(manifest=manifest, bundle=bundle)
+
     candidates: list[str] = []
     q = bundle.query
     for key in ("theorem", "law", "kind", "schema", "query_kind"):
@@ -609,22 +767,45 @@ def resolve_theorem_target(
     if isinstance(bundle.raw.get("core_law"), str):
         candidates.append(bundle.raw["core_law"])
 
-    matched: TheoremSpec | None = None
-    for cand in candidates:
-        k = _norm_key(cand)
-        if k in _ALIAS_INDEX:
-            matched = _ALIAS_INDEX[k]
-            break
+    registered = {s.manifest_entry["id"]: s for s in specs.values() if s.manifest_entry}
+    entry_id = q.get("manifest_entry_id")
+    meta = bundle.metadata.get("manifest_entry")
+    if entry_id is None and "theorem" in q and meta and q["theorem"] in (
+            meta.get("decl"), meta.get("en_decl"), meta.get("upstream_decl")):
+        entry_id = meta["id"]
+    matched = None
+    if entry_id is not None:
+        if meta is not None and entry_id != meta["id"]:
+            raise ValueError("Manifest entry selector conflicts with metadata.manifest_entry")
+        if not isinstance(entry_id, str) or entry_id not in registered:
+            raise ValueError(f"Unknown manifest entry: {entry_id!r}")
+        matched = registered[entry_id]
+        entry = matched.manifest_entry
+        if "theorem" in q and _norm_key(q["theorem"]) not in (
+            matched.aliases | {_norm_key(entry[k]) for k in ("decl", "en_decl", "upstream_decl") if entry.get(k)}
+        ):
+            raise ValueError("Theorem conflicts with the selected manifest entry")
+    elif "theorem" in q:
+        name = q["theorem"]
+        if not isinstance(name, str) or not name:
+            raise ValueError("query.theorem requires a nonempty name")
+        matched = registered.get(name) or alias_index.get(_norm_key(name))
+        if matched is None:
+            matches = [s for s in registered.values() if name in {
+                s.manifest_entry.get(k) for k in ("decl", "en_decl", "upstream_decl")}]
+            if len(matches) > 1:
+                raise ValueError("Ambiguous proof term: select a manifest_entry_id")
+            matched = matches[0] if matches else None
+    else:
+        matched = next((alias_index[_norm_key(c)] for c in candidates
+                        if _norm_key(c) in alias_index), None)
 
     # Fall back to Periphery detection if any SysDecl/LawDecl marks S1/Std3 or realPeriphery
     if matched is None:
-        is_periphery = any(
-            isinstance(d, SysDecl)
-            and (d.is_continuous_periphery or d.scale_sort == "realPeriphery")
-            for d in bundle.declarations
-        ) or (
-            isinstance(decl, (LawDecl, ClaimDecl)) and decl.stratum == "S1/Std3"
-        )
+        system = _selected_context(bundle, SysDecl, "system_id")
+        is_periphery = (system is not None and (
+            system.is_continuous_periphery or system.scale_sort == "realPeriphery"
+        )) or (isinstance(decl, (LawDecl, ClaimDecl)) and decl.stratum == "S1/Std3")
         if is_periphery:
             return {
                 "spec": None,
@@ -647,177 +828,468 @@ def resolve_theorem_target(
     }
 
 
-def _premise_tokens(prem: Mapping[str, Any]) -> set[str]:
-    toks: set[str] = set()
-    for field in ("id", "op", "kind", "name", "binder"):
-        if field in prem and prem[field] is not None:
-            toks.add(_norm_key(prem[field]))
-    return toks
+def _conclusion_matches_spec(bundle: PrcBundle, law: LawDecl | ClaimDecl | PairDecl, spec: TheoremSpec) -> bool:
+    from .prc_surface import _manifest_conclusion_matches
+
+    if isinstance(law, PairDecl):
+        conc = law.raw.get("conclusion")
+        if conc is None or conc == {}:
+            return not spec.is_dynamic_manifest and spec.builtin_spec_id == "coupled_pair_scale"
+    else:
+        if law.raw.get("expr") is not None:
+            return False
+        conc = law.conclusion
+    if not isinstance(conc, Mapping):
+        return False
+    entry = spec.manifest_entry or {}
+    if _manifest_conclusion_matches(conc, entry):
+        return True
+    # Legacy IR uses theorem/schema opcodes as explicit shorthand references.
+    op = str(conc.get("op", ""))
+    if set(conc) == {"op"} and _norm_key(op) in spec.aliases | {_norm_key(spec.spec_id)}:
+        return True
+    if spec.is_dynamic_manifest:
+        return False
+    if spec.builtin_spec_id == "competing_clocks_iff":
+        if op == "iff" and set(conc) == {"op", "left", "right"}:
+            left, right = conc.get("left", {}), conc.get("right", {})
+            return (isinstance(left, Mapping) and isinstance(right, Mapping)
+                    and set(left) == {"op", "clocks"} and set(right) == {"op", "clocks"}
+                    and left["op"] == "exists_escape" and right["op"] == "window_open"
+                    and isinstance(left["clocks"], str) and _same_ir(left["clocks"], right["clocks"])
+                    and ("system_id" not in bundle.query or left["clocks"] == bundle.query["system_id"]))
+        return False
+    if spec.builtin_spec_id == "diagonal_incomplete":
+        return conc == {"op": "forall_stage_unsaid_gap"}
+    if spec.builtin_spec_id == "cross_species_way":
+        return conc in ({"op": "SeeingTheWayBundle"}, {"op": "TenConjunctionWay"})
+    if spec.builtin_spec_id == "dv_gap_eq_kl":
+        return conc == {"op": "eq", "left": "riskSensitiveValue S π ℓ θ - dvObjective S π ℓ θ q",
+                        "right": "(1 / θ) * divergence S q (tiltedLaw S π ℓ θ)"}
+    return False
+
+
+_is_prop_ast = ir.is_prop_ast
+
+
+def _required_telescope_binder(entry: Mapping[str, Any], index: int, req: str) -> Mapping[str, Any] | None:
+    telescope = entry.get("telescope", ())
+    required_type = _type_key(req)
+    accepted_types = {required_type}
+    # The DV manifest uses these two registered, unqualified predicate heads.
+    # Qualify only the head; all argument tokens must be identical.
+    if required_type and required_type[0] in {"IsFullSupportPrior", "IsSimplexDist"}:
+        accepted_types.add(("OperationalSpace", ".", "DonskerVaradhan", ".", *required_type))
+    candidates = [t for t in telescope if _type_key(t["type"]) in accepted_types]
+    if not candidates:
+        # A proposition parameter P : Prop still requires a witness of P.
+        candidates = [t for t in telescope if req == t["name"] and _type_key(t["type"]) != ("Prop",)]
+
+    templates = entry.get("ir_premises", ())
+    if index < len(templates):
+        template = templates[index]
+        hint_keys = ["binder", "id"]
+        if template.get("op") != "call":
+            hint_keys.append("name")
+        # A required type with no telescope witness creates this explicit binder
+        # in the rendered signature. A template may already name it.
+        generated = f"hPremise{index + 1}"
+        if not candidates and all(t["name"] != generated for t in telescope):
+            if all(template[key] == generated for key in hint_keys if key in template):
+                return None
+        for key in hint_keys:
+            if key in template:
+                candidates = [t for t in candidates if t["name"] == template[key]]
+                if not candidates:
+                    raise ValueError(f"Manifest {key} {template[key]!r} conflicts with required premise {req!r}")
+    if len(candidates) == 1:
+        return candidates[0]
+    if candidates:
+        prior = entry.get("required_premises", ())[:index]
+        occurrence = sum(_type_key(r) == required_type for r in prior)
+        if occurrence < len(candidates):
+            return candidates[occurrence]
+    return None
+
+
+def _elaborate_prop_aliases(
+    node: Mapping[str, Any], aliases: Mapping[str, Any] | Sequence[tuple[str, str, tuple[str, ...]]],
+    params: Mapping[str, Any],
+    declarations: Any = (),
+) -> tuple[dict[str, Any], list[str]]:
+    """Elaborate sequential local proposition aliases without reparsing the authored AST."""
+    def valid_name(name: Any) -> str:
+        if not _is_valid_lean_atom(name):
+            raise ValueError(f"Invalid propositional atom: {name!r}")
+        return name
+
+    ordered = []
+    for name, typ in params.items():
+        valid_name(name)
+        if typ not in ("Prop", "Any"):
+            raise ValueError(f"Propositional parameter {name!r} has non-Prop type {typ!r}")
+        ordered.append(name)
+    if isinstance(declarations, Mapping):
+        declared = dict(declarations)
+    else:
+        declared = {d.id: d for d in declarations}
+    expanded: dict[str, dict[str, Any]] = {}
+    bindings = (list(aliases.items()) if isinstance(aliases, Mapping)
+                else [(name, ref) for name, ref, _ in aliases])
+    pending = {name for name, _ in bindings}
+
+    def expand(n: Mapping[str, Any]) -> dict[str, Any]:
+        bound = frozenset(params) | expanded.keys()
+        n = ir.normalize_prop_ast(n, bound=bound)
+        if not _is_prop_ast(n, bound=bound):
+            raise ValueError("Alias/body is not a proposition")
+        op = n["op"]
+        if op == "atom":
+            name = str(n["name"])
+            if name in expanded:
+                return dict(expanded[name])
+            if name in pending and name not in params:
+                raise ValueError(f"Cyclic or unresolved sequential alias: {name!r}")
+            valid_name(name)
+            if name not in params and name in declared:
+                raise ValueError(f"Declaration {name!r} is not a local Prop parameter")
+            return {"op": "atom", "name": name}
+        if op == "bool":
+            return {"op": "bool", "value": n["value"]}
+        if op == "not":
+            return {"op": op, "arg": expand(n["arg"])}
+        if op == "pre_imp":
+            return {"op": op, "premises": [expand(p) for p in n["premises"]],
+                    "conclusion": expand(n["conclusion"])}
+        return {"op": op, "left": expand(n["left"]), "right": expand(n["right"])}
+
+    for name, value in bindings:
+        valid_name(name)
+        if isinstance(value, Mapping) and "ref" in value:
+            value = value["ref"]
+        if isinstance(value, str):
+            value = ({"op": "atom", "name": value} if _is_valid_lean_atom(value) or value in ir._BOOL_LITERALS
+                     else ir.parse_prop_expr(value, bound=frozenset(params) | expanded.keys()))
+        expanded[name] = expand(value)
+        pending.discard(name)
+    result = expand(node)
+    ordered.extend(a for a in _collect_prop_atoms(result) if a not in ordered)
+    return result, ordered
+
+
+def _render_manifest_signature(entry: Mapping[str, Any]) -> tuple[str, str]:
+    """Render the manifest's independent type claim and an ordered theorem application."""
+    ident = f"(?:{ir._QUALIFIED_PART_RE.pattern})"
+    decl = str(entry.get("upstream_decl") or entry.get("decl", ""))
+
+    def safe_fragment(value: Any) -> str:
+        if not isinstance(value, str) or any(ord(c) < 32 or ord(c) in range(127, 160)
+                                             or c in "\u2028\u2029" for c in value):
+            raise ValueError(f"Invalid manifest Lean fragment: {value!r}")
+        text = value.strip()
+        if (not text or any(x in text for x in ("#", "/-", "-/", "--"))
+                or _FORBIDDEN_TARGET_A_CORE.search(text)
+                or _FORBIDDEN_TARGET_A_SYNTAX.search(text)
+                or re.search(r"\b(?:import|namespace|section|end|set_option|command|example|theorem|lemma|def|abbrev|opaque|structure|inductive|class|instance)\b", text)):
+            raise ValueError(f"Invalid manifest Lean fragment: {text!r}")
+        return text
+
+    for field in ("decl", "upstream_decl", "en_decl"):
+        if entry.get(field) is not None:
+            qualified = safe_fragment(entry[field])
+            if re.fullmatch(ident + r"(?:\." + ident + r")*", qualified) is None:
+                raise ValueError(f"Invalid manifest theorem identifier: {qualified!r}")
+    if not decl:
+        raise ValueError("Missing manifest theorem identifier")
+    conclusion = safe_fragment(entry.get("conclusion_template", ""))
+    rows: list[dict[str, str]] = []
+    names: set[str] = set()
+
+    def valid_binder(name: str) -> None:
+        safe_fragment(name)
+        if re.fullmatch(ident, name) is None or name in _LEAN_RESERVED_ATOMS:
+            raise ValueError(f"Invalid manifest binder: {name!r}")
+
+    def add(name: str, typ: str, kind: str) -> None:
+        valid_binder(name)
+        if name in names:
+            raise ValueError(f"Invalid or duplicate manifest binder: {name!r}")
+        if kind not in {"explicit", "implicit", "instance"}:
+            raise ValueError(f"Invalid manifest binder kind: {kind!r}")
+        names.add(name)
+        rows.append({"name": name, "type": safe_fragment(typ), "kind": kind})
+
+    for t in entry.get("telescope", ()):
+        add(t.get("name", ""), t.get("type", ""), t.get("kind", "explicit"))
+    for i, instance in enumerate(entry.get("instances", ())):
+        if isinstance(instance, Mapping):
+            typ = safe_fragment(instance.get("type", ""))
+            name = instance.get("name", f"inst{i}")
+        else:
+            typ = safe_fragment(instance)
+            name = f"inst{i}"
+        valid_binder(name)
+        if typ in names or any(_type_key(typ) == _type_key(t["type"]) for t in rows):
+            continue
+        # A proof constant is not a typeclass assumption.
+        head = typ.split()[0].split(".")[-1] if typ.split() else ""
+        if not head or not head[0].isupper() or " " not in typ:
+            continue
+        add(name, typ, "instance")
+    for i, req in enumerate(entry.get("required_premises", ())):
+        req = safe_fragment(req)
+        if _required_telescope_binder(entry, i, req) is not None:
+            continue
+        add(f"hPremise{i + 1}", req, "explicit")
+    lets = []
+    for binding in entry.get("let_bindings", ()):
+        binding = safe_fragment(binding).rstrip(";").strip()
+        if re.fullmatch(r"let\s+" + ident + r"(?:\s*:[^;]+)?\s*:=\s*[^;]+", binding) is None:
+            raise ValueError(f"Invalid manifest let binding: {binding!r}")
+        lets.append(binding + "; ")
+    brackets = {"explicit": ("(", ")"), "implicit": ("{", "}"), "instance": ("[", "]")}
+    binders = []
+    fun_binders = []
+    for t in rows:
+        left, right = brackets[t["kind"]]
+        binders.append(f"{left}{t['name']} : {t['type']}{right}")
+        fun_binders.append("{" + t["name"] + "}" if t["kind"] == "implicit" else t["name"])
+    sig = "".join(lets) + conclusion
+    decl_lean = ".".join(
+        f"«{seg}»" if not seg.startswith("«") and any(ord(ch) >= 0x2E80 for ch in seg) else seg
+        for seg in ir.split_qualified_parts(decl)
+    )
+    proof = "@" + decl_lean
+    if rows:
+        ident_tok_re = ir._QUALIFIED_PART_RE
+        used_in_tail = set(ident_tok_re.findall(sig))
+        pending_binders: list[str] = []
+        for t in reversed(rows):
+            name = t["name"]
+            typ = t["type"]
+            kind = t["kind"]
+            if kind == "explicit" and name not in used_in_tail:
+                if pending_binders:
+                    sig = f"∀ {' '.join(pending_binders)}, {sig}"
+                    pending_binders = []
+                needs_parens = any(tok in typ for tok in ("∀", "→", "↔", "->", "<->", "∃", "let "))
+                sig = f"({typ}) → {sig}" if needs_parens else f"{typ} → {sig}"
+            else:
+                left, right = brackets[kind]
+                pending_binders.insert(0, f"{left}{name} : {typ}{right}")
+            used_in_tail.update(ident_tok_re.findall(typ))
+        if pending_binders:
+            sig = f"∀ {' '.join(pending_binders)}, {sig}"
+        proof = f"fun {' '.join(fun_binders)} => {proof} {' '.join(t['name'] for t in rows)}"
+    return sig, proof
+
+
+_QUOTIENT_BINDER_NAMES = {"hR": "hAgree", "hP1": "hYes", "hP2": "hNo", "hC": "hClosed"}
+_STRUCTURED_PREMISES = frozenset({
+    "bool", "not", "and", "or", "imp", "iff", "forall", "exists",
+    "lt", "le", "gt", "ge", "eq", "ne", "call",
+})
+
+
+def _match_premise_binder(premise: Mapping[str, Any], spec: TheoremSpec,
+                          used_binders: set[str], shadowed: Collection[str] = ()) -> str | None:
+    """Return the unique unused binder whose registered premise matches this node."""
+    from .prc_surface import _template_ir
+
+    op = premise.get("op")
+    if not isinstance(op, str):
+        return None
+    keys = set(premise)
+    shadowed = {ir._name_key(name) for name in shadowed}
+    names = {b.binder for b in spec.binders}
+    aliases = (_QUOTIENT_BINDER_NAMES if not spec.is_dynamic_manifest
+               and spec.builtin_spec_id == "quotient_blindness" else {})
+    if op == "atom" and keys == {"op", "name"}:
+        name = premise["name"]
+    elif keys == {"op"}:
+        name = op
+    else:
+        name = None
+    if name is not None:
+        if not isinstance(name, str):
+            return None
+        name = ir._name_key(name)
+        if name in shadowed:
+            return None
+        binder = aliases.get(name, name)
+        return binder if binder in names and binder not in used_binders and binder not in shadowed else None
+
+    raw = op == "raw_premise"
+    if raw:
+        if not {"op", "text"} <= keys <= {"op", "text", "id", "binder"}:
+            return None
+        if not isinstance(premise["text"], str):
+            return None
+        if ir._name_key(premise["text"]) in shadowed:
+            return None
+        text = _type_key(premise["text"])
+    elif op not in _STRUCTURED_PREMISES and keys != {"op", "args"}:
+        return None
+
+    entry = spec.manifest_entry or {}
+    required = entry.get("required_premises", ())
+    templates = entry.get("ir_premises", ())
+    candidates = []
+    for index, binder in enumerate(spec.binders):
+        types = {binder.expected_type}
+        if index < len(required):
+            req = required[index]
+            types.add(req)
+            row = _required_telescope_binder(entry, index, req)
+            if row:
+                types.add(row["type"])
+        if binder.binder in shadowed:
+            continue
+        if raw:
+            if any(premise[k] != binder.binder for k in ("id", "binder") if k in premise):
+                continue
+            matches = (aliases.get(ir._name_key(premise["text"]), ir._name_key(premise["text"])) == binder.binder
+                       or any(text == _type_key(t) for t in types))
+        else:
+            matches = index < len(templates) and _same_ir(premise, templates[index])
+            if not matches and op in _STRUCTURED_PREMISES:
+                matches = any(_same_ir(premise, _template_ir(t)) for t in types)
+            if not matches and keys == {"op", "args"}:
+                # Legacy IR may leave off enclosing namespaces on a predicate.
+                for typ in types:
+                    words = typ.split()
+                    if (len(words) > 1 and re.fullmatch(r"[^\W\d]\w*(?:\.[^\W\d]\w*)*", op)
+                            and (words[0] == op or words[0].endswith("." + op))
+                            and _same_ir(words[1:], premise["args"])):
+                        matches = True
+                        break
+        if matches and binder.binder not in used_binders:
+            candidates.append(binder.binder)
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def _query_law(bundle: PrcBundle) -> LawDecl:
+    premises = bundle.query.get("premises", [])
+    conclusion = bundle.query.get("conclusion", {})
+    if isinstance(conclusion, bool):
+        conclusion = {"op": "bool", "value": conclusion}
+    if (not isinstance(conclusion, Mapping) or not isinstance(premises, (list, tuple))
+            or any(not isinstance(p, Mapping) for p in premises)):
+        raise ValueError("Query premises and conclusion require IR proposition nodes")
+    return ir._parse_decl({"id": "query", "kind": "law", "premises": premises,
+                           "conclusion": conclusion})
+
+
+class _QueryOverride(ValueError):
+    """A compiler obligation override, reported with the static rejection exit code."""
+
+
+def _validate_query_obligation(bundle: PrcBundle, decl: LawDecl | ClaimDecl | PairDecl | None) -> None:
+    sources = ir.query_selector_sources(bundle)
+    envs = ([decl.raw["env"]] if decl is not None and "env" in decl.raw else [])
+    envs.extend(source["env"] for source in sources if "env" in source)
+    if envs and (not isinstance(envs[0], Mapping) or any(not _same_ir(envs[0], env) for env in envs[1:])):
+        raise _QueryOverride("Conflicting query environments")
+    if decl is None:
+        return
+    for source in sources:
+        for key in ("premises", "conclusion", "expr"):
+            if key not in source:
+                continue
+            authored = getattr(decl, key, decl.raw.get(key))
+            if not _same_ir(authored, source[key], proposition=key in {"premises", "conclusion"}):
+                detail = f"query.{key} conflicts with the authored declaration"
+                if source is bundle.query and key in ("premises", "conclusion"):
+                    raise ValueError(detail)
+                raise _QueryOverride(detail)
 
 
 def localize_missing_premises(
     bundle: PrcBundle,
-    law: LawDecl | ClaimDecl | PairDecl,
+    law: LawDecl | ClaimDecl | PairDecl | None = None,
+    *,
+    manifest: Any = None,
 ) -> dict[str, Any]:
     """Check submitted premises against the ordered dependent theorem telescope."""
-    resolved = resolve_theorem_target(bundle, law)
+    law = law or _find_target_decl(bundle)
+    _validate_query_obligation(bundle, law)
+    resolved = resolve_theorem_target(bundle, law, manifest=manifest)
+    return _localize_obligation(bundle, law, resolved)
+
+
+def _localize_obligation(bundle: PrcBundle, law: LawDecl | ClaimDecl | PairDecl | None,
+                         resolved: Mapping[str, Any]) -> dict[str, Any]:
     spec: TheoremSpec | None = resolved["spec"]
     if spec is None:
         return {
-            "theorem": resolved["resolved_theorem"] or law.id,
+            "theorem": resolved["resolved_theorem"] or (law.id if law else ""),
             "target_lib": resolved["target_lib"],
-            "missing_premises": [],
-            "satisfied_binders": [],
-            "complete": True,
+            "missing_premises": [], "satisfied_binders": [],
+            "complete": "theorem" not in bundle.query,
         }
 
-    premises = tuple(law.premises) if isinstance(law, (LawDecl, ClaimDecl)) else ()
-    # Also collect query-level premises if provided there
-    if not premises and isinstance(bundle.query.get("premises"), Sequence):
-        premises = tuple(
-            p if isinstance(p, Mapping) else {"op": str(p)}
-            for p in bundle.query["premises"]
-        )
-
-    present_tokens: list[set[str]] = [_premise_tokens(p) for p in premises]
+    law = law or _query_law(bundle)
+    premises = law.premises if isinstance(law, (LawDecl, ClaimDecl)) else law.raw.get("premises", ())
     missing: list[dict[str, Any]] = []
-    satisfied: list[str] = []
+    used: set[str] = set()
 
-    if spec.spec_id == "coupled_pair_scale":
-        pairs = [d for d in bundle.declarations if isinstance(d, PairDecl)]
-        pair = law if isinstance(law, PairDecl) else (pairs[0] if len(pairs) == 1 else None)
-        for binder in spec.binders:
-            ok = False
-            if binder.role == "interchange":
-                ok = bool(pair and pair.interchange_proof) or any(
-                    bool(t & binder.op_aliases) for t in present_tokens
-                )
-            elif binder.role == "right_cancellative":
-                ok = bool(pair and pair.right_cancellative_proof) or any(
-                    bool(t & binder.op_aliases) for t in present_tokens
-                )
-            elif binder.role == "cyclic_neutral":
-                guard = (pair.allowed.get("guard") if pair else "") or ""
-                ok = guard in {"draw_le_supply", "neutral"} or any(
-                    bool(t & binder.op_aliases) for t in present_tokens
-                )
-            if ok:
-                satisfied.append(binder.binder)
-            else:
-                missing.append(
-                    {
-                        "theorem": spec.lean_thm,
-                        "missing_binder": binder.binder,
-                        "role": binder.role,
-                        "expected_type": binder.expected_type,
-                        "ir_location": pair.id if pair else law.id,
-                    }
-                )
-    elif spec.spec_id == "competing_clocks_iff":
-        # Empty premise gate for biconditional; if claiming bare exists_escape, check window_open or clocks
-        conc = law.conclusion if isinstance(law, (LawDecl, ClaimDecl)) else {}
-        conc_op = _norm_key(conc.get("op") if isinstance(conc, Mapping) else "")
-        goal_op = _norm_key(bundle.query.get("goal", ""))
-        if conc_op == "iff":
-            pass
-        elif "existsescape" in {conc_op, goal_op} and not any(
-            bool(t & {"windowopen", "几", "hwindow"}) for t in present_tokens
-        ):
-            # Check if competing clocks sys satisfies the inequality directly
-            sys_decl = next(
-                (
-                    d
-                    for d in bundle.declarations
-                    if isinstance(d, SysDecl)
-                    and d.carrier.get("kind") == "CompetingClocks"
-                ),
-                None,
-            )
-            clocks_ok = False
-            if sys_decl is not None and isinstance(sys_decl.raw.get("clocks"), Sequence):
-                vals = [ir.to_nonneg_frac(v, "clock") for v in sys_decl.raw["clocks"]]
-                if len(vals) == 5:
-                    clocks_ok = vals[0] + vals[1] < min(vals[2:])
-            if not clocks_ok:
-                missing.append(
-                    {
-                        "theorem": spec.lean_thm,
-                        "missing_binder": "hWindow",
-                        "role": "window_open",
-                        "expected_type": "几[C]",
-                        "ir_location": law.id,
-                    }
-                )
-    elif spec.spec_id == "cross_species_way":
-        # Check standpoint subset vs full cross_species
-        is_standpoint_sub = (
-            _norm_key(bundle.query.get("kind", "")) == "standpoint"
-            or (isinstance(law, LawDecl) and bool(law.val_obj_decls))
-        )
-        active_binders = (
-            tuple(
-                b
-                for b in spec.binders
-                if b.role in {"coverage", "subtrue", "standpointinvariant"}
-            )
-            if is_standpoint_sub
-            else spec.binders
-        )
-        for binder in active_binders:
-            if any(bool(t & binder.op_aliases) for t in present_tokens):
-                satisfied.append(binder.binder)
-            else:
-                missing.append(
-                    {
-                        "theorem": spec.lean_thm,
-                        "missing_binder": binder.binder,
-                        "role": binder.role,
-                        "expected_type": binder.expected_type,
-                        "ir_location": law.id,
-                    }
-                )
-    else:
-        # Ordered dependent telescope match
-        if spec.spec_id == "residual_passthrough":
-            explicit_params: dict[str, Any] = {}
-            if isinstance(law, LawDecl) and law.params:
-                explicit_params.update(law.params)
-            else:
-                for d in bundle.declarations:
-                    if isinstance(d, SysDecl):
-                        raw_params = d.raw.get("params")
-                        if isinstance(raw_params, Mapping) and raw_params:
-                            explicit_params.update(raw_params)
-                        elif d.bindings:
-                            explicit_params.update(d.bindings)
-            if explicit_params:
-                target_type = explicit_params.get("target")
-                target_str = str(target_type or "")
-                if "target" not in explicit_params or (
-                    "→" not in target_str and "->" not in target_str
-                ):
-                    missing.append(
-                        {
-                            "theorem": spec.lean_thm,
-                            "missing_binder": "target",
-                            "role": "parameter",
-                            "expected_type": "Nat → ℝ",
-                            "ir_location": law.id,
-                        }
-                    )
-        for binder in spec.binders:
-            if any(bool(t & binder.op_aliases) for t in present_tokens):
-                satisfied.append(binder.binder)
-            else:
-                missing.append(
-                    {
-                        "theorem": spec.lean_thm,
-                        "missing_binder": binder.binder,
-                        "role": binder.role,
-                        "expected_type": binder.expected_type,
-                        "ir_location": law.id,
-                    }
-                )
+    def record(name: str, role: str, expected: str, location: str) -> None:
+        missing.append({"theorem": spec.lean_thm, "missing_binder": name, "role": role,
+                        "expected_type": expected, "ir_location": location})
+
+    params = getattr(law, "params", {})
+    telescope = {row["name"]: row["type"] for row in (spec.manifest_entry or {}).get("telescope", ())}
+    # Shorthand lowering installs the registered telescope itself as params.
+    shadowed = set(law.aliases) | {name for name, _, _ in law.let_aliases}
+    shadowed.update(ir._decl_bindings(law))
+    shadowed.update(vo["id"] for vo in law.raw.get("val_obj_decls", ()) if isinstance(vo.get("id"), str))
+    if params != telescope:
+        shadowed.update(params)
+    for index, premise in enumerate(premises):
+        match = _match_premise_binder(premise, spec, used, shadowed)
+        if match is None:
+            record("premise_mismatch", "premise_mismatch", "Registered theorem premise",
+                   f"{law.id}.premises[{index}]")
+        else:
+            used.add(match)
+    if isinstance(law, (LawDecl, ClaimDecl, PairDecl)) and not _conclusion_matches_spec(bundle, law, spec):
+        record("conclusion_mismatch", "conclusion_mismatch",
+               (spec.manifest_entry or {}).get("conclusion_template", spec.spec_id), law.id)
+
+    builtin = None if spec.is_dynamic_manifest else spec.builtin_spec_id
+    location = law.id
+    if builtin == "coupled_pair_scale":
+        pair = law if isinstance(law, PairDecl) else _selected_context(bundle, PairDecl, "pair_id")
+        if pair is not None:
+            location = pair.id
+            if pair.interchange_proof:
+                used.add("hI")
+            if pair.right_cancellative_proof:
+                used.add("hRC")
+            if pair.allowed.get("guard") in {"draw_le_supply", "neutral"}:
+                used.add("hCyclicNeutral")
+    elif builtin == "competing_clocks_iff":
+        conc_op = _norm_key(getattr(law, "conclusion", {}).get("op", ""))
+        if conc_op != "iff" and "existsescape" in {conc_op, _norm_key(bundle.query.get("goal"))}:
+            sys_decl = _selected_context(bundle, SysDecl, "system_id", carrier="CompetingClocks")
+            clocks = sys_decl.raw.get("clocks", ()) if sys_decl else ()
+            vals = [ir.to_nonneg_frac(v, "clock") for v in clocks]
+            if len(vals) != 5 or vals[0] + vals[1] >= min(vals[2:]):
+                record("hWindow", "window_open", "几[C]", law.id)
+    elif builtin == "residual_passthrough":
+        params = getattr(law, "params", {})
+        if not params:
+            system = _selected_context(bundle, SysDecl, "system_id")
+            if system:
+                params = system.raw.get("params") or system.bindings
+        if params and not any(arrow in str(params.get("target", "")) for arrow in ("→", "->")):
+            record("target", "parameter", "Nat → ℝ", law.id)
+    satisfied = []
+    for binder in spec.binders:
+        if binder.binder in used:
+            satisfied.append(binder.binder)
+        else:
+            record(binder.binder, binder.role, binder.expected_type, location)
 
     return {
         "theorem": spec.lean_thm,
@@ -850,8 +1322,8 @@ def _prove_prop_ast_lean(node: Mapping[str, Any]) -> str:
     op = str(node["op"])
     if op == "bool" and node["value"]:
         return "True.intro"
-    if op == "not" and node["arg"].get("op") == "bool" and not node["arg"]["value"]:
-        return "False.elim"
+    if op == "not" and not ir.eval_prop_expr(node["arg"]):
+        return f"(fun h => {_prove_false_ast_lean(node['arg'], 'h')})"
     if op == "and":
         return f"⟨{_prove_prop_ast_lean(node['left'])}, {_prove_prop_ast_lean(node['right'])}⟩"
     if op == "or":
@@ -892,11 +1364,11 @@ def _prove_false_ast_lean(node: Mapping[str, Any], var: str) -> str:
         return f"({var} ({_prove_prop_ast_lean(node['arg'])}))"
     if op == "and":
         if not ir.eval_prop_expr(node["left"]):
-            return _prove_false_ast_lean(node["left"], f"{var}.1")
-        return _prove_false_ast_lean(node["right"], f"{var}.2")
+            return _prove_false_ast_lean(node["left"], f"({var}).1")
+        return _prove_false_ast_lean(node["right"], f"({var}).2")
     if op == "or":
         return (
-            f"(Or.elim {var} "
+            f"(Or.elim ({var}) "
             f"(fun hL => {_prove_false_ast_lean(node['left'], 'hL')}) "
             f"(fun hR => {_prove_false_ast_lean(node['right'], 'hR')}))"
         )
@@ -915,11 +1387,11 @@ def _prove_false_ast_lean(node: Mapping[str, Any], var: str) -> str:
     if op == "iff":
         if ir.eval_prop_expr(node["left"]) and not ir.eval_prop_expr(node["right"]):
             return _prove_false_ast_lean(
-                node["right"], f"({var}.mp ({_prove_prop_ast_lean(node['left'])}))"
+                node["right"], f"(({var}).mp ({_prove_prop_ast_lean(node['left'])}))"
             )
         if not ir.eval_prop_expr(node["left"]) and ir.eval_prop_expr(node["right"]):
             return _prove_false_ast_lean(
-                node["left"], f"({var}.mpr ({_prove_prop_ast_lean(node['right'])}))"
+                node["left"], f"(({var}).mpr ({_prove_prop_ast_lean(node['right'])}))"
             )
     raise ValueError(f"Cannot build zero-axiom falsity term for prop AST {node!r}")
 
@@ -1170,8 +1642,9 @@ def _build_core_scale_source(
     use_dsl: bool,
     *,
     allow_refutation: bool = False,
+    comparisons=None,
 ) -> dict[str, Any]:
-    sys_decl = next((d for d in bundle.declarations if isinstance(d, SysDecl)), None)
+    sys_decl = _selected_context(bundle, SysDecl, "system_id")
     if sys_decl is None:
         raise ValueError("Scale obligation requires a SysDecl")
     imports = ["import CompilerTarget"]
@@ -1182,47 +1655,49 @@ def _build_core_scale_source(
         opens.append("open scoped Daoli.DSL")
 
     items: list[dict[str, Any]] = []
-    for op in sys_decl.ops:
-        if op.get("op") in {"<=", "≤"}:
-            sort = str(op.get("scale_sort", sys_decl.scale_sort))
-            left = ir.to_exact_int(op["left"], "left")
-            right = ir.to_exact_int(op["right"], "right")
-            if left < 0 or right < 0:
-                raise ValueError("Nat scale operands must be non-negative")
-            if sort == "natOrderedScale":
-                clause = f"({left} ≤[natOrderedScale] {right})"
-                if left <= right:
-                    if left == 0:
-                        pos_proof = f"Nat.zero_le {right}"
-                    else:
-                        pos_proof = f"(Nat.le_refl {left})"
-                        for _ in range(right - left):
-                            pos_proof = f"(Nat.le_succ_of_le {pos_proof})"
-                    items.append({"clause": clause, "holds": True, "pos": pos_proof, "neg": None})
+    for op in sys_decl.ops if comparisons is None else comparisons:
+        cmp = target_b._SCALE_CMP_MAP.get(op.get("op"))
+        if not cmp:
+            continue
+        sort = ir.resolve_node_scale(op) or sys_decl.scale_sort
+        if sort not in {"natOrderedScale", "natEqScale"}:
+            raise ValueError(f"Unsupported Core scale sort {sort!r}")
+        left, right = (int(target_b._eval_scale_term(op[k], sort, (sort,), sort)) for k in ("left", "right"))
+        if min(left, right) < 0:
+            raise ValueError("Nat scale operands must be non-negative")
+        if cmp in {"ge", "gt"}:
+            left, right = right, left
+            cmp = "le" if cmp == "ge" else "lt"
+        holds = target_b._scale_cmp_eval(left, right, cmp, sort)
+        if cmp == "eq" or sort == "natEqScale" and cmp == "le":
+            clause = f"({left} = {right})" if cmp == "eq" else f"({left} ≤[natEqScale] {right})"
+            proof = "rfl" if holds else f"(fun h => {lean_witness._nat_neq_proof(left, right)})"
+        elif cmp == "lt" and sort == "natEqScale":
+            clause = f"({left} ≤[natEqScale] {right} ∧ ¬ ({right} ≤[natEqScale] {left}))"
+            proof = "(fun h => h.2 h.1.symm)"
+        else:
+            clause = f"({left} < {right})" if cmp == "lt" else f"({left} ≤[natOrderedScale] {right})"
+            lower = left + int(cmp == "lt")
+            if holds:
+                if lower == 0:
+                    proof = f"Nat.zero_le {right}"
+                elif right - lower > 64:
+                    proof = f"(nat_le_of_ble (a := {lower}) (b := {right}) rfl)"
                 else:
-                    term = "h"
-                    for _ in range(right):
-                        term = f"(Nat.le_of_succ_le_succ {term})"
-                    neg_proof = f"(fun h => Nat.not_succ_le_zero {left - right - 1} {term})"
-                    items.append({"clause": clause, "holds": False, "pos": None, "neg": neg_proof})
-            elif sort == "natEqScale":
-                clause = f"({left} ≤[natEqScale] {right})"
-                if left == right:
-                    items.append({"clause": clause, "holds": True, "pos": "rfl", "neg": None})
-                else:
-                    term = "h"
-                    for _ in range(min(left, right)):
-                        term = f"(Nat.succ.inj {term})"
-                    items.append(
-                        {
-                            "clause": clause,
-                            "holds": False,
-                            "pos": None,
-                            "neg": f"(fun h => Nat.noConfusion {term})",
-                        }
-                    )
+                    proof = f"(Nat.le_refl {lower})"
+                    for _ in range(right - lower):
+                        proof = f"(Nat.le_succ_of_le {proof})"
+            elif right > 64:
+                proof = f"(fun h => nat_lt_contradiction h (nat_le_of_ble (a := {right}+1) (b := {lower}) rfl))"
             else:
-                raise ValueError(f"Unsupported Core scale sort {sort!r}")
+                term = "h"
+                for _ in range(right):
+                    term = f"(Nat.le_of_succ_le_succ {term})"
+                proof = f"(fun h => Nat.not_succ_le_zero {lower - right - 1} {term})"
+        if any(helper in proof for helper in ("nat_le_of_ble", "nat_lt_contradiction")) and lean_witness._ARITH not in opens:
+            opens.append(lean_witness._ARITH)
+        items.append({"clause": clause, "holds": holds, "pos": proof if holds else None,
+                      "neg": None if holds else proof})
     if not items:
         raise ValueError("No verifiable scale operations found")
 
@@ -1267,36 +1742,14 @@ def _emit_core_scale_source(bundle: PrcBundle, v_set: Sequence[str], use_dsl: bo
     return str(built["lean_source"]), str(built["expected_signature"])
 
 
-def _emit_theorem_obligation_lean(
-    bundle: PrcBundle,
-    spec: TheoremSpec,
-    decl: LawDecl | ClaimDecl | PairDecl | None,
-    v_set: Sequence[str],
-    use_dsl: bool,
-) -> tuple[str, str]:
-    imports = [f"import {spec.target_lib}"]
-    if use_dsl and spec.target_lib == CORE_LIBRARY:
-        imports.append(f"import {DSL_LIBRARY}")
-    opens: list[str] = []
-    if spec.target_lib == CORE_LIBRARY:
-        opens.append("open scoped Daoli.Target")
-    elif spec.target_lib == WAY_LIBRARY:
-        opens.append("open scoped Daoli.Target.Way")
-    elif spec.target_lib == PERIPHERY_LIBRARY:
-        opens.append("open scoped Daoli.Target.Periphery")
-    if use_dsl and spec.target_lib == CORE_LIBRARY:
-        opens.append("open scoped Daoli.DSL")
+def _theorem_signature_and_proof(spec: TheoremSpec, bundle: PrcBundle | None = None) -> tuple[str, str]:
+    """Render the registered theorem's independent type and its proof term."""
+    if spec.is_dynamic_manifest:
+        return _render_manifest_signature(spec.manifest_entry or {})
 
-    if spec.spec_id == "competing_clocks_iff":
-        sys_decl = next(
-            (
-                d
-                for d in bundle.declarations
-                if isinstance(d, SysDecl)
-                and d.carrier.get("kind") == "CompetingClocks"
-            ),
-            None,
-        )
+    if spec.builtin_spec_id == "competing_clocks_iff":
+        sys_decl = (_selected_context(bundle, SysDecl, "system_id", carrier="CompetingClocks")
+                    if bundle else None)
         if sys_decl is not None and isinstance(sys_decl.raw.get("clocks"), Sequence):
             times = [str(ir.to_exact_int(v, "clock")) for v in sys_decl.raw["clocks"]]
             inner_sig = (
@@ -1323,7 +1776,7 @@ def _emit_theorem_obligation_lean(
             )
             inner_proof = "fun C => Daoli.Target.«察转早于三限» C"
 
-    elif spec.spec_id == "quotient_blindness":
+    elif spec.builtin_spec_id == "quotient_blindness":
         inner_sig = (
             "∀ {U : Type} {R : U → U → Prop} {P C : U → Prop} {u₁ u₂ : U}, "
             "同[R] u₁ u₂ → P u₁ → ¬ P u₂ → 闭[R] C → ¬ (∀ u, C u ↔ P u)"
@@ -1333,12 +1786,12 @@ def _emit_theorem_obligation_lean(
             "Daoli.Target.«同盲不可两全» hAgree hYes hNo hClosed"
         )
 
-    elif spec.spec_id == "coupled_pair_scale":
+    elif spec.builtin_spec_id == "coupled_pair_scale":
         inner_sig = (
             "∀ {V : Type} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V) "
-            "(hI : Becoming.Kernel.DissipativeOpen.Interchange M) "
-            "(hRC : Becoming.Kernel.DissipativeOpen.RightCancellative M) "
-            "{X₁ U₁ Y₁ X₂ U₂ Y₂ : Type} "
+            "(hI : Becoming.Kernel.DissipativeOpen.Interchange M), "
+            "Becoming.Kernel.DissipativeOpen.RightCancellative M → "
+            "∀ {X₁ U₁ Y₁ X₂ U₂ Y₂ : Type} "
             "(D₁ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₁ U₁ Y₁) "
             "(D₂ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₂ U₂ Y₂) "
             "(R : V) (Allow : (X₁ × X₂) → (U₁ × U₂) → Prop), "
@@ -1349,23 +1802,23 @@ def _emit_theorem_obligation_lean(
             "(fun p => D₁.storage p.1 +[M] D₂.storage p.2 ≤[M] R)"
         )
         inner_proof = (
-            "fun M hI hRC D₁ D₂ R Allow hNeutral => "
-            "(Daoli.Target.«偶环中和守核_泛» M hI hRC D₁ D₂ R Allow hNeutral).1"
+            "fun {V} M hI hRC {X₁} {U₁} {Y₁} {X₂} {U₂} {Y₂} D₁ D₂ R Allow hNeutral => "
+            "(@Daoli.Target.«偶环中和守核_泛» V M hI hRC X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ R Allow hNeutral).1"
         )
 
-    elif spec.spec_id == "anti_ranking":
+    elif spec.builtin_spec_id == "anti_ranking":
         inner_sig = (
-            "∀ {C S : Type} (live : C → S → Prop) (le : S → S → Prop) "
-            "(leTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S}, "
+            "∀ {C S : Type} (live : C → S → Prop) (le : S → S → Prop), "
+            "(∀ x y, le x y ∨ le y x) → ∀ {c d : C} {a b : S}, "
             "live c a → ¬ live c b → live d b → ¬ live d a → "
             "¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)"
         )
         inner_proof = (
-            "fun live le leTotal hca hcb hdb hda => "
-            "Becoming.Kernel.Enriched.total_refutes_crossed_relations live le leTotal hca hcb hdb hda"
+            "fun {C} {S} live le leTotal {c} {d} {a} {b} hca hcb hdb hda => "
+            "@Becoming.Kernel.Enriched.total_refutes_crossed_relations C S live le leTotal c d a b hca hcb hdb hda"
         )
 
-    elif spec.spec_id == "diagonal_incomplete":
+    elif spec.builtin_spec_id == "diagonal_incomplete":
         inner_sig = (
             "∀ {A B : Type} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}, "
             "Becoming.Kernel.Diagonal.Unfolds same f φ → "
@@ -1377,26 +1830,26 @@ def _emit_theorem_obligation_lean(
             "Becoming.Kernel.Diagonal.Unfolds.incomplete hUnfolds hMoves n"
         )
 
-    elif spec.spec_id == "diagonal_claims_incomplete":
+    elif spec.builtin_spec_id == "diagonal_claims_incomplete":
         inner_sig = (
             "∀ {A : Type} (ψ : A → A → Prop), "
             "¬ ∀ g : A → Prop, Becoming.Kernel.Diagonal.Says Iff ψ g"
         )
         inner_proof = "fun ψ => Daoli.Target.«自指无全言» ψ"
 
-    elif spec.spec_id == "param_indep":
+    elif spec.builtin_spec_id == "param_indep":
         inner_sig = (
-            "∀ {D V : Type} {law : D → V → Prop} "
-            "(ind : Becoming.Kernel.Modal.ParamIndep law) {Target : D → V → Prop} "
-            "{d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀), "
+            "∀ {D V : Type} {law : D → V → Prop}, "
+            "Becoming.Kernel.Modal.ParamIndep law → ∀ {Target : D → V → Prop} "
+            "{d : D} {v : V}, law d v → ∀ {v₀ : V}, ¬ Target d v₀ → "
             "¬ (∀ d' v', law d' v' → Target d' v')"
         )
         inner_proof = (
-            "fun ind holds fails => "
-            "Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep ind holds fails"
+            "fun {D} {V} {law} ind {Target} {d} {v} holds {v₀} fails => "
+            "@Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep D V law ind Target d v holds v₀ fails"
         )
 
-    elif spec.spec_id == "cross_species_way":
+    elif spec.builtin_spec_id == "cross_species_way":
         inner_sig = (
             "∀ {World Context Agent A C B : Type 0} {Obs View : Agent → Type 0} "
             "(F : «见道».«道场» World Context) "
@@ -1427,7 +1880,7 @@ def _emit_theorem_obligation_lean(
             "hRelEdge hCov hSub hNoSelfOther P Q π targets c₀ hPStep hProjInit hQStep hOpen hRev"
         )
 
-    elif spec.spec_id == "dv_gap_eq_kl":
+    elif spec.builtin_spec_id == "dv_gap_eq_kl":
         inner_sig = (
             "∀ {U : Type} (S : Finset U) (π ℓ q : U → ℝ) (θ : ℝ), "
             "OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → "
@@ -1442,7 +1895,7 @@ def _emit_theorem_obligation_lean(
             "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl S π ℓ q (θ := θ) hπ hq hθ"
         )
 
-    elif spec.spec_id == "umegaki_dpi_kraus":
+    elif spec.builtin_spec_id == "umegaki_dpi_kraus":
         inner_sig = (
             "∀ {ι m n : Type} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] "
             "(Φ : QuantumOperatorLayer.KrausChannel ι m n) "
@@ -1455,7 +1908,7 @@ def _emit_theorem_obligation_lean(
             "fun Φ ρ σ hsupp => UmegakiDPI.umegakiRelEnt_dpi_kraus Φ ρ σ hsupp"
         )
 
-    elif spec.spec_id == "residual_passthrough":
+    elif spec.builtin_spec_id == "residual_passthrough":
         inner_sig = (
             "∀ (η lam θ₀ θ_star Δ R_track : ℝ) (target : Nat → ℝ), "
             "0 < η * (1 - lam) → "
@@ -1477,9 +1930,42 @@ def _emit_theorem_obligation_lean(
     else:
         raise ValueError(f"Unsupported Target A theorem spec {spec.spec_id!r}")
 
+    return inner_sig, inner_proof
+
+
+def _emit_theorem_obligation_lean(
+    bundle: PrcBundle,
+    spec: TheoremSpec,
+    decl: LawDecl | ClaimDecl | PairDecl | None,
+    v_set: Sequence[str],
+    use_dsl: bool,
+) -> tuple[str, str]:
+    if isinstance(decl, (LawDecl, ClaimDecl, PairDecl)) and not _conclusion_matches_spec(bundle, decl, spec):
+        raise ValueError("Cannot emit library theorem for an incompatible obligation")
+    imports = [f"import {spec.target_lib}"]
+    if use_dsl and spec.target_lib == CORE_LIBRARY:
+        imports.append(f"import {DSL_LIBRARY}")
+    opens: list[str] = []
+    if spec.target_lib == CORE_LIBRARY:
+        opens.append("open scoped Daoli.Target")
+    elif spec.target_lib == WAY_LIBRARY:
+        opens.append("open scoped Daoli.Target.Way")
+    elif spec.target_lib == PERIPHERY_LIBRARY:
+        opens.append("open scoped Daoli.Target.Periphery")
+    if use_dsl and spec.target_lib == CORE_LIBRARY:
+        opens.append("open scoped Daoli.DSL")
+
+    if spec.is_dynamic_manifest and spec.module:
+        module = _validate_repo_module(spec.module)
+        if f"import {module}" not in imports:
+            imports.append(f"import {module}")
+    inner_sig, inner_proof = _theorem_signature_and_proof(spec, bundle)
     sig, proof = _wrap_commitments(v_set, inner_sig, inner_proof)
     src = "\n".join([*imports, *opens, "", f"theorem compiled_thm : {sig} := {proof}", ""])
     return src, sig
+
+
+_DISALLOWED_DYNAMIC_PREFIXES: tuple[str, ...] = ("Lean", "Mathlib", "Init", "Std", "IO", "System")
 
 
 def verify_target_a_lean(
@@ -1488,6 +1974,8 @@ def verify_target_a_lean(
     thm_name: str = "compiled_thm",
     expected_signature: str | None = None,
     allowed_axioms: frozenset[str] = frozenset(),
+    extra_allowed_imports: frozenset[str] = frozenset(),
+    timeout_seconds: int | None = None,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Verify Target A Lean source with two-module `.olean` oracle isolation and axiom check."""
@@ -1498,7 +1986,7 @@ def verify_target_a_lean(
         "axioms": [],
         "allowed_axioms": sorted(allowed_axioms),
         "checked_signature": "",
-        "expected_signature": expected_signature or "",
+        "expected_signature": expected_signature if isinstance(expected_signature, str) else "",
         "error": None,
     }
 
@@ -1510,8 +1998,22 @@ def verify_target_a_lean(
         )
         return report
 
-    if not lean_witness._NAME.fullmatch(thm_name):
+    if not isinstance(lean_source, str):
+        return _fail("Lean source must be a string")
+    if expected_signature is not None and not isinstance(expected_signature, str):
+        return _fail("Invalid expected type", "TYPE_ORACLE_MISMATCH")
+    if not isinstance(thm_name, str) or not lean_witness._NAME.fullmatch(thm_name):
         return _fail("Invalid Lean theorem name")
+
+    if timeout_seconds is not None:
+        effective_timeout = max(1, int(timeout_seconds))
+    else:
+        env_to = os.environ.get("PRC_LEAN_TIMEOUT", "").strip()
+        effective_timeout = (
+            max(DEFAULT_LEAN_TIMEOUT_SECONDS, int(env_to))
+            if env_to.isdigit()
+            else DEFAULT_LEAN_TIMEOUT_SECONDS
+        )
 
     stripped_source = _strip_lean_comments(lean_source)
     forbidden_re = (
@@ -1526,10 +2028,13 @@ def verify_target_a_lean(
     if syntax_bad:
         return _fail(f"Forbidden Lean syntax/shadowing token: {syntax_bad.group()}")
 
-    allowed_imports = (
-        _ALLOWED_PERIPHERY_IMPORTS if allowed_axioms else _ALLOWED_CORE_IMPORTS
-    )
-    candidate_imports, import_err = _extract_lean_imports(stripped_source, allowed_imports)
+    try:
+        safe_extra = frozenset(_validate_repo_module(m) for m in extra_allowed_imports)
+    except ValueError as exc:
+        return _fail(str(exc))
+    allowed_imports = ((_ALLOWED_PERIPHERY_IMPORTS if allowed_axioms else _ALLOWED_CORE_IMPORTS)
+                       | safe_extra)
+    candidate_imports, import_err = _extract_lean_imports(lean_source, allowed_imports)
     if import_err:
         return _fail(import_err)
 
@@ -1600,7 +2105,7 @@ def verify_target_a_lean(
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=120,
+                timeout=effective_timeout,
             )
             try:
                 cand_msgs = [json.loads(line) for line in run1.stdout.splitlines() if line.strip()]
@@ -1619,7 +2124,7 @@ def verify_target_a_lean(
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=120,
+                timeout=effective_timeout,
             )
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return _fail(str(exc))
@@ -1680,11 +2185,12 @@ def verify_target_a_lean(
 
 
 def _bundle_v_set(bundle: PrcBundle, checked: ir.CompileCheckResult) -> tuple[str, ...]:
-    q = bundle.query
-    for key in ("claim_id", "monitor_id", "run_id"):
-        cid = q.get(key)
-        if isinstance(cid, str) and checked.v_set_map.get(cid):
-            return checked.v_set_map[cid]
+    target = _find_target_decl(bundle)
+    if target is not None:
+        return tuple(checked.v_set_map.get(target.id, ()))
+    for key in ("monitor_id", "run_id", "system_id"):
+        if key in bundle.query:
+            return tuple(checked.v_set_map.get(bundle.query[key], ()))
     combined: set[str] = set()
     for d in bundle.declarations:
         if isinstance(d, (ClaimDecl, RunMonitorDecl)):
@@ -1697,6 +2203,15 @@ def _maybe_write_lean(emit_lean_path: Path | None, source: str) -> None:
         Path(emit_lean_path).write_text(source, encoding="utf-8")
 
 
+def _refutation_bundle(bundle: PrcBundle) -> PrcBundle:
+    if bundle.stage in {"refute", "check_claim"}:
+        return bundle
+    query = dict(bundle.query)
+    if query.get("kind") == bundle.stage:
+        query["kind"] = "refute"
+    return replace(bundle, stage="refute", query=query, raw={**bundle.raw, "stage": "refute", "query": query})
+
+
 def compile_target_a(
     bundle: PrcBundle,
     *,
@@ -1707,11 +2222,29 @@ def compile_target_a(
     smt_mode: str = "off",
     use_dsl: bool = False,
     emit_lean_path: Path | None = None,
+    manifest: Any = None,
+    timeout_seconds: int | None = None,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Compile a Typed PRC IR bundle targeting `CompilerTarget*` (Target A)."""
     try:
+        ir.validate_bundle_selectors(bundle)
         checked = ir.compile_check_bundle(bundle)
+        if bundle.stage == "reading_lock":
+            if not checked.ok:
+                return checked.to_dict()
+            return target_b._reading(bundle, verify_lean, repo_root, smt_mode=smt_mode)
+        target_decl = _find_target_decl(bundle)
+        _validate_query_obligation(bundle, target_decl)
+        resolved = resolve_theorem_target(bundle, target_decl, manifest=manifest)
+        spec: TheoremSpec | None = resolved["spec"]
+        system = _selected_context(bundle, SysDecl, "system_id")
+        if target_decl is None or isinstance(target_decl, (LawDecl, ClaimDecl)):
+            target_b._check_goal_overlays(bundle, target_decl, system)
+        if target_decl is None and (spec is not None or "theorem" in bundle.query):
+            _query_law(bundle)
+    except _QueryOverride as exc:
+        return {"verdict": "INVALID_INPUT", "exit_code": 4, "detail": str(exc)}
     except ir.PrcCompileError as exc:
         return {
             "verdict": exc.code,
@@ -1719,16 +2252,14 @@ def compile_target_a(
             **exc.to_dict(),
         }
 
-    # Reading-lock delegation
-    if bundle.stage == "reading_lock":
-        return target_b._reading(bundle, verify_lean, repo_root)
+    except (ValueError, TypeError, KeyError) as exc:
+        return {"verdict": "INVALID_INPUT", "exit_code": 2, "detail": str(exc)}
 
     # Schema check for [S3] offers
     if bundle.stage == "schema_check" and checked.ok:
         return checked.to_dict()
 
     # Firewall 2 static block vs explicit ParamIndep counter-parameter certificate
-    target_decl = _find_target_decl(bundle)
     has_param_indep_cert = isinstance(target_decl, LawDecl) and target_decl.param_indep_cert is not None
     is_param_indep_query = target_b._key(bundle.query.get("kind", bundle.query.get("schema", ""))) in {
         "paramindep",
@@ -1771,7 +2302,7 @@ def compile_target_a(
 
     if bundle.stage == "compiler_typecheck" and (
         is_param_indep_query
-        or any(isinstance(d, LawDecl) and d.param_indep_cert is not None for d in bundle.declarations)
+        or has_param_indep_cert
     ):
         return {
             "verdict": ir.COMPILE_ERR_SMUGGLE,
@@ -1779,9 +2310,12 @@ def compile_target_a(
             "firewall2_note": "ParamIndep blocks [S1]/[S2] -> [S3] entailment (`独不推义`).",
         }
 
+    if bundle.stage == "compiler_typecheck":
+        return checked.to_dict()
+
     # Explicit ParamIndep certificate request (e.g., G05.b_cert)
     if (is_param_indep_query or has_param_indep_cert) and bundle.stage in {"refute", "check_claim", "compile"}:
-        ref_bundle = bundle if bundle.stage in {"refute", "check_claim"} else replace(bundle, stage="refute")
+        ref_bundle = _refutation_bundle(bundle)
         res = target_b.evaluate_target_b(
             ref_bundle,
             bound_n=bound_n,
@@ -1797,31 +2331,40 @@ def compile_target_a(
     v_set = _bundle_v_set(bundle, checked)
     taint_info = {"V_set": list(v_set), "v_set_map": {k: list(v) for k, v in checked.v_set_map.items()}}
 
-    # Direct PR1 propositional expression check (`prop_expr` in query)
-    if "prop_expr" in bundle.query:
-        try:
-            ast = ir.parse_prop_expr(str(bundle.query["prop_expr"]))
-        except ir.PrcCompileError as exc:
-            return {
-                "verdict": exc.code,
-                "exit_code": ir.verdict_exit_code(exc.code),
-                "target_lib": CORE_LIBRARY,
-                **exc.to_dict(),
-                "taint": taint_info,
-            }
-        atoms = _collect_prop_atoms(ast)
-        bad_atoms = [
-            a for a in atoms
-            if a in _LEAN_RESERVED_ATOMS or _FORBIDDEN_TARGET_A_CORE.search(a)
-        ]
-        if bad_atoms:
-            return {
-                "verdict": ir.COMPILE_ERR_PRECEDENCE,
-                "exit_code": ir.verdict_exit_code(ir.COMPILE_ERR_PRECEDENCE),
-                "target_lib": CORE_LIBRARY,
-                "detail": f"Reserved propositional atom(s): {bad_atoms}",
-                "taint": taint_info,
-            }
+    # Authored ASTs are the obligation; query text may only repeat that same AST.
+    authored_ast: Mapping[str, Any] | None = None
+    ast: Mapping[str, Any] | None = None
+    try:
+        if isinstance(target_decl, (LawDecl, ClaimDecl)):
+            authored_ast = ir.authored_prop_ast(target_decl)
+        prop_queries = [src["prop_expr"] for src in ir.query_selector_sources(bundle) if "prop_expr" in src]
+        if prop_queries:
+            bound = ir.declaration_bound_names(target_decl)
+            parsed = ir.parse_prop_expr(prop_queries[0], bound=bound)
+            if any(ir.parse_prop_expr(q, bound=bound) != parsed for q in prop_queries[1:]):
+                raise ValueError("Conflicting query propositions")
+            if isinstance(target_decl, (LawDecl, ClaimDecl)):
+                if authored_ast is None or not _same_ir(parsed, authored_ast):
+                    raise ValueError("query.prop_expr conflicts with the authored declaration")
+            elif target_decl is not None or any(isinstance(d, (LawDecl, ClaimDecl)) for d in bundle.declarations):
+                raise ValueError("query.prop_expr cannot override a declaration target")
+            else:
+                ast = parsed
+        if authored_ast is not None:
+            expanded = target_b._expand_law_aliases(authored_ast, target_b._law_alias_bindings(target_decl), target_decl.params)
+            if not target_b._is_scale_node(expanded):
+                ast = authored_ast
+        if ast is not None:
+            ast, atoms = _elaborate_prop_aliases(
+                ast, (target_decl.let_aliases or target_decl.aliases) if isinstance(target_decl, (LawDecl, ClaimDecl)) else {},
+                target_decl.params if isinstance(target_decl, (LawDecl, ClaimDecl)) else {},
+                bundle.declarations,
+            )
+    except (ValueError, TypeError, KeyError, ir.PrcCompileError) as exc:
+        return {"verdict": ir.COMPILE_ERR_PRECEDENCE, "exit_code": 4,
+                "target_lib": CORE_LIBRARY, "detail": str(exc), "taint": taint_info}
+
+    if ast is not None:
         imports = ["import CompilerTarget"] + (["import DaoliDSL"] if use_dsl else [])
         opens = ["open scoped Daoli.Target"] + (["open scoped Daoli.DSL"] if use_dsl else [])
         if not atoms:
@@ -1976,20 +2519,44 @@ def compile_target_a(
         }
 
     # Direct PR3 OrderedScale comparison check on SysDecl ops
-    sys_ops = [
-        op
-        for d in bundle.declarations
-        if isinstance(d, SysDecl)
-        for op in d.ops
-        if op.get("op") in {"<=", "≤"}
-    ]
-    if sys_ops and target_decl is None:
+    if isinstance(target_decl, (LawDecl, ClaimDecl)) and target_b._has_periphery_obligation(
+            {"premises": target_decl.premises, "conclusion": target_decl.conclusion, "expr": target_decl.raw.get("expr")}):
+        return {"verdict": ir.VERDICT_UNBOUNDED_DELEGATE, "exit_code": ir.verdict_exit_code(ir.VERDICT_UNBOUNDED_DELEGATE),
+                "target_lib": PERIPHERY_LIBRARY, "taint": taint_info}
+    if (system and target_decl is None and spec is None and "theorem" not in bundle.query
+            and (system.scale_sort == "realPeriphery" or target_b._is_scale_problem(system.raw))):
+        # Only the direct Nat comparison fragment has a Core proof generator.
+        # Preserve the complete obligation when using the bounded evaluator.
+        try:
+            problem = target_b._problem(bundle)
+            comparisons = []
+            targets = () if problem["_system_delegates"] else target_b._scale_targets(problem)
+            for node in targets:
+                while isinstance(node, Mapping) and "expr" in node and "op" not in node:
+                    node = node["expr"]
+                comparisons.append(ir.parse_authored_expr(node, bound=problem["_bound"]))
+            direct = (not problem.get("premises") and all(
+                isinstance(op, Mapping) and op.get("op") in target_b._SCALE_CMP_MAP and
+                (ir.resolve_node_scale(op) or system.scale_sort) in {"natOrderedScale", "natEqScale"}
+                for op in comparisons))
+        except (KeyError, TypeError, ValueError) as exc:
+            return {"verdict": "INVALID_INPUT", "exit_code": 2, "detail": str(exc)}
+        if not direct or problem["_system_delegates"] or target_b._has_periphery_obligation(problem):
+            evaluation = bundle if bundle.stage == "witness" else _refutation_bundle(bundle)
+            result = target_b.evaluate_target_b(evaluation, bound_n=bound_n, bound_k=bound_k,
+                                                verify_lean=verify_lean, smt_mode=smt_mode, repo_root=repo_root)
+            if result.get("lean_source"):
+                _maybe_write_lean(emit_lean_path, result["lean_source"])
+            return {"taint": taint_info, **result}
+
         allow_scale_refute = bundle.stage == "refute" or (
             allow_refutation_fallback and bundle.stage != "witness"
         )
-        built = _build_core_scale_source(
-            bundle, v_set, use_dsl, allow_refutation=allow_scale_refute
-        )
+        try:
+            built = _build_core_scale_source(bundle, v_set, use_dsl, allow_refutation=allow_scale_refute,
+                                             comparisons=comparisons)
+        except (KeyError, TypeError, ValueError) as exc:
+            return {"verdict": "INVALID_INPUT", "exit_code": 2, "detail": str(exc)}
         src = str(built["lean_source"])
         sig = str(built["expected_signature"])
         if not built["all_hold"]:
@@ -2071,23 +2638,12 @@ def compile_target_a(
             "taint": taint_info,
         }
 
-    resolved = resolve_theorem_target(bundle, target_decl)
-    spec: TheoremSpec | None = resolved["spec"]
     target_lib: str = resolved["target_lib"]
     allowed_axioms: frozenset[str] = resolved["allowed_axioms"]
-
-    # Localize missing premises against ordered dependent telescope
-    localization = (
-        localize_missing_premises(bundle, target_decl)
-        if target_decl is not None
-        else {
-            "theorem": resolved["resolved_theorem"],
-            "target_lib": target_lib,
-            "missing_premises": [],
-            "satisfied_binders": [],
-            "complete": True,
-        }
-    )
+    try:
+        localization = _localize_obligation(bundle, target_decl, resolved)
+    except (ValueError, TypeError, KeyError) as exc:
+        return {"verdict": "INVALID_INPUT", "exit_code": 2, "detail": str(exc)}
 
     # Bounded synthesis / OpenFuture / unproved finite laws delegate to Target B on refute/check_claim
     if spec is None or not localization["complete"]:
@@ -2102,12 +2658,14 @@ def compile_target_a(
                     "ir_location": target_decl.id,
                 }
             ]
-        if allow_refutation_fallback and target_lib != PERIPHERY_LIBRARY:
-            ref_bundle = (
-                bundle
-                if bundle.stage in {"refute", "check_claim"}
-                else replace(bundle, stage="refute")
-            )
+        # A manifest telescope is an abstract obligation. A failed binder match
+        # can be refuted only when the bundle also supplies a finite instance.
+        finite_instance = (isinstance(target_decl, PairDecl) or
+                           system is not None and system.carrier.get("kind") not in {"Nat", "Real"})
+        query_only_theorem = target_decl is None and (spec is not None or "theorem" in bundle.query)
+        if (allow_refutation_fallback and target_lib != PERIPHERY_LIBRARY and not query_only_theorem
+                and (spec is None or finite_instance)):
+            ref_bundle = _refutation_bundle(bundle)
             tb = target_b.evaluate_target_b(
                 ref_bundle,
                 bound_n=bound_n,
@@ -2120,12 +2678,12 @@ def compile_target_a(
                 if tb.get("lean_source"):
                     _maybe_write_lean(emit_lean_path, tb["lean_source"])
                 return {
+                    "taint": taint_info,
                     **tb,
                     "target_lib": target_lib,
                     "missing_premises": missing_list,
-                    "taint": taint_info,
                 }
-            if tb["exit_code"] in (1, 4):
+            if tb["verdict"] == ir.VERDICT_UNBOUNDED_DELEGATE or tb["exit_code"] in (1, 2, 4):
                 return {**tb, "target_lib": target_lib, "missing_premises": missing_list}
         return {
             "verdict": ir.COMPILE_ERR_MISSING_PREMISE,
@@ -2137,23 +2695,27 @@ def compile_target_a(
         }
 
     # Check if a finite instance refutes even when spec matched (e.g. G06 quotient blindness, G07 clocks, G08 anti_ranking, G15.a vs G01.b_rival)
-    if spec.supports_finite_refutation and bundle.stage == "refute" and allow_refutation_fallback:
-        if spec.spec_id in {"quotient_blindness", "competing_clocks_iff", "anti_ranking"}:
-            tb = target_b.evaluate_target_b(
-                bundle,
-                bound_n=bound_n,
-                bound_k=bound_k,
-                smt_mode=smt_mode,
-                verify_lean=verify_lean,
-                repo_root=repo_root,
-            )
-            if tb["verdict"] == ir.VERDICT_REFUTED:
-                if tb.get("lean_source"):
-                    _maybe_write_lean(emit_lean_path, tb["lean_source"])
-                return {**tb, "target_lib": target_lib, "taint": taint_info}
+    check_finite = bundle.stage == "refute" or (
+        bundle.stage == "compile" and system is not None and "clocks" in system.raw
+    )
+    if (allow_refutation_fallback and check_finite and not spec.is_dynamic_manifest
+            and spec.supports_finite_refutation
+            and spec.builtin_spec_id in {"quotient_blindness", "competing_clocks_iff", "anti_ranking"}):
+        ref_bundle = _refutation_bundle(bundle)
+        tb = target_b.evaluate_target_b(
+            ref_bundle, bound_n=bound_n, bound_k=bound_k, smt_mode=smt_mode,
+            verify_lean=verify_lean, repo_root=repo_root,
+        )
+        if tb["verdict"] == ir.VERDICT_REFUTED or tb["exit_code"] in (1, 2, 4):
+            if tb.get("lean_source"):
+                _maybe_write_lean(emit_lean_path, tb["lean_source"])
+            return {"taint": taint_info, **tb, "target_lib": target_lib}
 
     # Emit Lean 4 obligation targeting CompilerTarget / Way / Periphery (+ optional DaoliDSL)
-    src, sig = _emit_theorem_obligation_lean(bundle, spec, target_decl, v_set, use_dsl)
+    try:
+        src, sig = _emit_theorem_obligation_lean(bundle, spec, target_decl, v_set, use_dsl)
+    except (ValueError, TypeError, KeyError) as exc:
+        return {"verdict": "INVALID_INPUT", "exit_code": 2, "detail": str(exc)}
     _maybe_write_lean(emit_lean_path, src)
     if not verify_lean:
         return {
@@ -2168,10 +2730,17 @@ def compile_target_a(
             "taint": taint_info,
         }
 
+    extra_imports = (
+        frozenset({spec.module})
+        if spec.is_dynamic_manifest and spec.module
+        else frozenset()
+    )
     ver = verify_target_a_lean(
         src,
         expected_signature=sig,
         allowed_axioms=allowed_axioms,
+        extra_allowed_imports=extra_imports,
+        timeout_seconds=timeout_seconds,
         repo_root=repo_root,
     )
     return {
@@ -2181,6 +2750,7 @@ def compile_target_a(
         "theorem": spec.lean_thm,
         "en_theorem": spec.en_thm,
         "use_dsl": use_dsl,
+        "execution_class": spec.execution_class,
         "lean_source": src,
         "expected_signature": sig,
         "lean_verification": ver,
