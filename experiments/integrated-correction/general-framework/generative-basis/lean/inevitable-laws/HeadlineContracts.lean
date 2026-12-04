@@ -385,14 +385,6 @@ example : ∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ (s : ℝ), 0 
       (𝓝 (∏ p ∈ S, (1 - (p : ℝ) ^ (-s))⁻¹)) :=
   @InevitableLaws.euler_product_infinite_limit
 
-example : ∀ (facts : Prop), facts → ∀ (verdict : Bool),
-    ¬ ∀ rh : Bool, (facts ∧
-      (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ K s,
-        truncEulerProd S K s = truncSmoothDirichlet S K s) ∧
-      (∀ M : ℕ, 1 ≤ M → ¬ ProjectionAudit.VerbalInvariant (fun n : ℕ => n % M) Nat.Prime)) →
-      rh = verdict :=
-  @InevitableLaws.riemann_fluctuation_open_firewall
-
 /-! ## Root Module: InevitableLaws -/
 
 example : ∀ {X Y : Type*} (π : X → Y) (P : X → Prop),

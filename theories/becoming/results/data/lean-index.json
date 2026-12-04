@@ -30,8 +30,8 @@
       "imported-archive": 23,
       "working-source": 1467
     },
-    "working_named_theorem_lemma_occurrences": 46703,
-    "working_explicit_named_declaration_occurrences": 70426,
+    "working_named_theorem_lemma_occurrences": 46700,
+    "working_explicit_named_declaration_occurrences": 70421,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
@@ -8081,7 +8081,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
-      "sha256": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
+      "sha256": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
@@ -8094,7 +8094,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
-      "sha256": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+      "sha256": "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
@@ -8146,7 +8146,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
-      "sha256": "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236",
+      "sha256": "93248beb6974594aa14275cd25213b5748d33dc0a21e10c8fdbe7a907d8cec3d",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
@@ -20091,7 +20091,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean",
-      "sha256": "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50",
+      "sha256": "e1547ff34d2039f358df561e48acebcdc84ff3652308a3e93ce8c19529f87f14",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20556,7 +20556,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
-      "sha256": "758040c5ee76d4d26e3c977571faf5c7a9899ccf4be9afaf26c6c18bc9b0c9ed",
+      "sha256": "4fc20062ebc853507fb0474c098ccc8036f598c501a1d8cef64a706bbd38fba7",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20565,7 +20565,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
-      "sha256": "3e806215030f71b6b4ef3cd072952a34b314fe44356d24fc7f3d7740c241ad98",
+      "sha256": "1b7f0de5b1273373c43e8fd8f1c491b9e00ab7af793e6f204567dd5b4c86f581",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20577,7 +20577,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean",
-      "sha256": "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6",
+      "sha256": "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20589,7 +20589,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
-      "sha256": "b3b788d1c23e0b99f302ddc2cc7d1d9f28619ca385cd6719edb48eb627daf248",
+      "sha256": "589545e101d1379b779ae67da7ebae485de31d4820b17e32db6a68b307aae319",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20601,7 +20601,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
-      "sha256": "92e3fab67703f92c86f81f07a5033b170994dffdd1750e2bc7b4f664aeea2443",
+      "sha256": "071f30c2575d99b2c4a81460b65c4c7c40d396cfd51309021662153f6d086f12",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20613,7 +20613,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean",
-      "sha256": "1a29f3fa41866dbd103f211fc26f2bb59e4347441f632b65b93b0733f48c71a4",
+      "sha256": "9f280b7de3d7427153a84bd44d6806cdbab0793c36f7ac5cb5f5b68a6d737192",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21426,7 +21426,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
-      "sha256": "4cdc2d42a647451bae9a93a9194a6eb0ca3ec50e0dcc4adad3ca45cdf69f12e5",
+      "sha256": "746094b5e7a88586c3b31b803961a6dc3a87e7119bd8c31b388d78a20e347b12",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -44434,6 +44434,124 @@
         "def": 30,
         "inductive": 2,
         "theorem": 98
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "071f30c2575d99b2c4a81460b65c4c7c40d396cfd51309021662153f6d086f12": {
+      "byte_size": 9187,
+      "line_count": 177,
+      "imports": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Infinite",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "primes_inevitable_fundamental_theorem",
+          "qualified_name_hint": "InevitableLaws.primes_inevitable_fundamental_theorem",
+          "line": 24
+        },
+        {
+          "kind": "def",
+          "name": "CoveredByPrimes",
+          "qualified_name_hint": "InevitableLaws.CoveredByPrimes",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "euclidShift",
+          "qualified_name_hint": "InevitableLaws.euclidShift",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "euclid_diagonal_escapes_finite_catalog",
+          "qualified_name_hint": "InevitableLaws.euclid_diagonal_escapes_finite_catalog",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "prime_catalog_lawvere_incomplete",
+          "qualified_name_hint": "InevitableLaws.prime_catalog_lawvere_incomplete",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_mul_hom_rigid",
+          "qualified_name_hint": "InevitableLaws.nat_add_mul_hom_rigid",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "primeResidues",
+          "qualified_name_hint": "InevitableLaws.primeResidues",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_primes_crt_fiber_independence",
+          "qualified_name_hint": "InevitableLaws.distinct_primes_crt_fiber_independence",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "periodic_additive_projection_blind_to_primality",
+          "qualified_name_hint": "InevitableLaws.periodic_additive_projection_blind_to_primality",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "smoothVal",
+          "qualified_name_hint": "InevitableLaws.smoothVal",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "smoothVal_injective",
+          "qualified_name_hint": "InevitableLaws.smoothVal_injective",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "truncEulerProd",
+          "qualified_name_hint": "InevitableLaws.truncEulerProd",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "truncSmoothDirichlet",
+          "qualified_name_hint": "InevitableLaws.truncSmoothDirichlet",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_euler_product_exact",
+          "qualified_name_hint": "InevitableLaws.finite_euler_product_exact",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "euler_product_infinite_limit",
+          "qualified_name_hint": "InevitableLaws.euler_product_infinite_limit",
+          "line": 166
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -90566,464 +90684,6 @@
       },
       "print_axioms_commands": 0
     },
-    "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50": {
-      "byte_size": 105064,
-      "line_count": 1974,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "Becoming.Evolution",
-        "Becoming.Interdependence",
-        "Becoming.BoundedSignificance",
-        "Becoming.Boundaries",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.PremiseRecognition",
-        "Becoming.EvaluativeIndependence",
-        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "detProcess",
-          "qualified_name_hint": "EvolutionaryWay.detProcess",
-          "line": 127
-        },
-        {
-          "kind": "def",
-          "name": "detOrbit",
-          "qualified_name_hint": "EvolutionaryWay.detOrbit",
-          "line": 131
-        },
-        {
-          "kind": "theorem",
-          "name": "det_orbit_shift",
-          "qualified_name_hint": "EvolutionaryWay.det_orbit_shift",
-          "line": 136
-        },
-        {
-          "kind": "theorem",
-          "name": "det_orbit_add",
-          "qualified_name_hint": "EvolutionaryWay.det_orbit_add",
-          "line": 142
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_det_iff_orbit",
-          "qualified_name_hint": "EvolutionaryWay.reach_det_iff_orbit",
-          "line": 148
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_sub_add_eq",
-          "qualified_name_hint": "EvolutionaryWay.nat_sub_add_eq",
-          "line": 168
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_sub_assoc",
-          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_assoc",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_sub_eq_sub_sub",
-          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_eq_sub_sub",
-          "line": 181
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_lt_add_of_le_of_lt",
-          "qualified_name_hint": "EvolutionaryWay.nat_add_lt_add_of_le_of_lt",
-          "line": 189
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_mul_lt_mul_left",
-          "qualified_name_hint": "EvolutionaryWay.nat_mul_lt_mul_left",
-          "line": 194
-        },
-        {
-          "kind": "structure",
-          "name": "EcoLineageState",
-          "qualified_name_hint": "EvolutionaryWay.EcoLineageState",
-          "line": 209
-        },
-        {
-          "kind": "inductive",
-          "name": "EcoMode",
-          "qualified_name_hint": "EvolutionaryWay.EcoMode",
-          "line": 216
-        },
-        {
-          "kind": "def",
-          "name": "ecoStep",
-          "qualified_name_hint": "EvolutionaryWay.ecoStep",
-          "line": 223
-        },
-        {
-          "kind": "abbrev",
-          "name": "ecoProcess",
-          "qualified_name_hint": "EvolutionaryWay.ecoProcess",
-          "line": 233
-        },
-        {
-          "kind": "abbrev",
-          "name": "ecoOrbit",
-          "qualified_name_hint": "EvolutionaryWay.ecoOrbit",
-          "line": 238
-        },
-        {
-          "kind": "def",
-          "name": "ecoViable",
-          "qualified_name_hint": "EvolutionaryWay.ecoViable",
-          "line": 243
-        },
-        {
-          "kind": "def",
-          "name": "ecoFlourishTarget",
-          "qualified_name_hint": "EvolutionaryWay.ecoFlourishTarget",
-          "line": 247
-        },
-        {
-          "kind": "theorem",
-          "name": "keystone_orbit_closed_form",
-          "qualified_name_hint": "EvolutionaryWay.keystone_orbit_closed_form",
-          "line": 255
-        },
-        {
-          "kind": "theorem",
-          "name": "short_horizon_favors_extractor",
-          "qualified_name_hint": "EvolutionaryWay.short_horizon_favors_extractor",
-          "line": 318
-        },
-        {
-          "kind": "theorem",
-          "name": "long_horizon_eliminates_extractor",
-          "qualified_name_hint": "EvolutionaryWay.long_horizon_eliminates_extractor",
-          "line": 401
-        },
-        {
-          "kind": "theorem",
-          "name": "horizon_crossover_phase_flip",
-          "qualified_name_hint": "EvolutionaryWay.horizon_crossover_phase_flip",
-          "line": 510
-        },
-        {
-          "kind": "inductive",
-          "name": "DiversityMode",
-          "qualified_name_hint": "EvolutionaryWay.DiversityMode",
-          "line": 555
-        },
-        {
-          "kind": "structure",
-          "name": "ShockState",
-          "qualified_name_hint": "EvolutionaryWay.ShockState",
-          "line": 560
-        },
-        {
-          "kind": "def",
-          "name": "shockStep",
-          "qualified_name_hint": "EvolutionaryWay.shockStep",
-          "line": 565
-        },
-        {
-          "kind": "abbrev",
-          "name": "shockProcess",
-          "qualified_name_hint": "EvolutionaryWay.shockProcess",
-          "line": 581
-        },
-        {
-          "kind": "abbrev",
-          "name": "shockOrbit",
-          "qualified_name_hint": "EvolutionaryWay.shockOrbit",
-          "line": 586
-        },
-        {
-          "kind": "theorem",
-          "name": "diverse_keystone_survives_changing_shocks_vs_monoculture",
-          "qualified_name_hint": "EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture",
-          "line": 597
-        },
-        {
-          "kind": "theorem",
-          "name": "join_evolution_selection_and_interdependence",
-          "qualified_name_hint": "EvolutionaryWay.join_evolution_selection_and_interdependence",
-          "line": 734
-        },
-        {
-          "kind": "structure",
-          "name": "BiosphereState",
-          "qualified_name_hint": "EvolutionaryWay.BiosphereState",
-          "line": 752
-        },
-        {
-          "kind": "inductive",
-          "name": "BiospherePolicy",
-          "qualified_name_hint": "EvolutionaryWay.BiospherePolicy",
-          "line": 761
-        },
-        {
-          "kind": "def",
-          "name": "biosphereStep",
-          "qualified_name_hint": "EvolutionaryWay.biosphereStep",
-          "line": 766
-        },
-        {
-          "kind": "abbrev",
-          "name": "biosphereProcess",
-          "qualified_name_hint": "EvolutionaryWay.biosphereProcess",
-          "line": 782
-        },
-        {
-          "kind": "abbrev",
-          "name": "biosphereOrbit",
-          "qualified_name_hint": "EvolutionaryWay.biosphereOrbit",
-          "line": 787
-        },
-        {
-          "kind": "def",
-          "name": "biosphereOpenTarget",
-          "qualified_name_hint": "EvolutionaryWay.biosphereOpenTarget",
-          "line": 792
-        },
-        {
-          "kind": "theorem",
-          "name": "reactive_post_hoc_selection_dies_on_single_biosphere",
-          "qualified_name_hint": "EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere",
-          "line": 801
-        },
-        {
-          "kind": "theorem",
-          "name": "parallel_ensemble_vs_single_biosphere_separation",
-          "qualified_name_hint": "EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation",
-          "line": 943
-        },
-        {
-          "kind": "theorem",
-          "name": "anticipatory_jiandao_preserves_single_biosphere",
-          "qualified_name_hint": "EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere",
-          "line": 991
-        },
-        {
-          "kind": "theorem",
-          "name": "join_mediated_latency_overshoot_wall",
-          "qualified_name_hint": "EvolutionaryWay.join_mediated_latency_overshoot_wall",
-          "line": 1058
-        },
-        {
-          "kind": "theorem",
-          "name": "infinite_horizon_selection_retains_clearer_over_dweller",
-          "qualified_name_hint": "EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller",
-          "line": 1091
-        },
-        {
-          "kind": "theorem",
-          "name": "retired_feeder_excluded_by_dynamic_dependence",
-          "qualified_name_hint": "EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence",
-          "line": 1113
-        },
-        {
-          "kind": "structure",
-          "name": "UncoupledBiosphereState",
-          "qualified_name_hint": "EvolutionaryWay.UncoupledBiosphereState",
-          "line": 1126
-        },
-        {
-          "kind": "inductive",
-          "name": "StrangerPolicy",
-          "qualified_name_hint": "EvolutionaryWay.StrangerPolicy",
-          "line": 1133
-        },
-        {
-          "kind": "def",
-          "name": "strangerStep",
-          "qualified_name_hint": "EvolutionaryWay.strangerStep",
-          "line": 1138
-        },
-        {
-          "kind": "abbrev",
-          "name": "strangerOrbit",
-          "qualified_name_hint": "EvolutionaryWay.strangerOrbit",
-          "line": 1147
-        },
-        {
-          "kind": "def",
-          "name": "InfiniteHorizonCoreViabilityLaw",
-          "qualified_name_hint": "EvolutionaryWay.InfiniteHorizonCoreViabilityLaw",
-          "line": 1152
-        },
-        {
-          "kind": "def",
-          "name": "ProtectUncoupledStranger",
-          "qualified_name_hint": "EvolutionaryWay.ProtectUncoupledStranger",
-          "line": 1159
-        },
-        {
-          "kind": "theorem",
-          "name": "evolutionary_screening_paramIndep_of_uncoupled_stranger",
-          "qualified_name_hint": "EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger",
-          "line": 1169
-        },
-        {
-          "kind": "theorem",
-          "name": "boundaries_decompose_exact_step_to_shengsheng",
-          "qualified_name_hint": "EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng",
-          "line": 1242
-        },
-        {
-          "kind": "structure",
-          "name": "InternalConscience",
-          "qualified_name_hint": "EvolutionaryWay.InternalConscience",
-          "line": 1259
-        },
-        {
-          "kind": "def",
-          "name": "conscienceSelectedMode",
-          "qualified_name_hint": "EvolutionaryWay.conscienceSelectedMode",
-          "line": 1264
-        },
-        {
-          "kind": "def",
-          "name": "UnalienatedConscience",
-          "qualified_name_hint": "EvolutionaryWay.UnalienatedConscience",
-          "line": 1273
-        },
-        {
-          "kind": "theorem",
-          "name": "evolved_conscience_internalizes_long_horizon_viability",
-          "qualified_name_hint": "EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability",
-          "line": 1281
-        },
-        {
-          "kind": "theorem",
-          "name": "conscience_selection_across_generations",
-          "qualified_name_hint": "EvolutionaryWay.conscience_selection_across_generations",
-          "line": 1303
-        },
-        {
-          "kind": "structure",
-          "name": "SubstrateMorphism",
-          "qualified_name_hint": "EvolutionaryWay.SubstrateMorphism",
-          "line": 1346
-        },
-        {
-          "kind": "theorem",
-          "name": "substrate_universal_conscience_simulation",
-          "qualified_name_hint": "EvolutionaryWay.substrate_universal_conscience_simulation",
-          "line": 1358
-        },
-        {
-          "kind": "structure",
-          "name": "ConscienceConfig",
-          "qualified_name_hint": "EvolutionaryWay.ConscienceConfig",
-          "line": 1391
-        },
-        {
-          "kind": "def",
-          "name": "UnalienatedConfig",
-          "qualified_name_hint": "EvolutionaryWay.UnalienatedConfig",
-          "line": 1401
-        },
-        {
-          "kind": "def",
-          "name": "configMode",
-          "qualified_name_hint": "EvolutionaryWay.configMode",
-          "line": 1407
-        },
-        {
-          "kind": "theorem",
-          "name": "configMode_keystone_iff",
-          "qualified_name_hint": "EvolutionaryWay.configMode_keystone_iff",
-          "line": 1419
-        },
-        {
-          "kind": "theorem",
-          "name": "alienation_by_proxy_override_reopens_collapse",
-          "qualified_name_hint": "EvolutionaryWay.alienation_by_proxy_override_reopens_collapse",
-          "line": 1448
-        },
-        {
-          "kind": "theorem",
-          "name": "alienation_by_scale_mismatch_blinds_ancestral_conscience",
-          "qualified_name_hint": "EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience",
-          "line": 1480
-        },
-        {
-          "kind": "theorem",
-          "name": "alienation_by_sealed_feedback_silences_conscience",
-          "qualified_name_hint": "EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience",
-          "line": 1512
-        },
-        {
-          "kind": "theorem",
-          "name": "three_way_alienation_and_de_alienation_dichotomy",
-          "qualified_name_hint": "EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy",
-          "line": 1540
-        },
-        {
-          "kind": "structure",
-          "name": "RecoveryState",
-          "qualified_name_hint": "EvolutionaryWay.RecoveryState",
-          "line": 1573
-        },
-        {
-          "kind": "def",
-          "name": "recoveryStep",
-          "qualified_name_hint": "EvolutionaryWay.recoveryStep",
-          "line": 1578
-        },
-        {
-          "kind": "abbrev",
-          "name": "recoveryProcess",
-          "qualified_name_hint": "EvolutionaryWay.recoveryProcess",
-          "line": 1587
-        },
-        {
-          "kind": "abbrev",
-          "name": "recoveryOrbit",
-          "qualified_name_hint": "EvolutionaryWay.recoveryOrbit",
-          "line": 1591
-        },
-        {
-          "kind": "theorem",
-          "name": "de_alienation_recovery_requires_headroom",
-          "qualified_name_hint": "EvolutionaryWay.de_alienation_recovery_requires_headroom",
-          "line": 1600
-        },
-        {
-          "kind": "theorem",
-          "name": "evolutionary_firewall1_finite_calm_never_certifies",
-          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies",
-          "line": 1785
-        },
-        {
-          "kind": "theorem",
-          "name": "evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
-          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
-          "line": 1874
-        },
-        {
-          "kind": "theorem",
-          "name": "evolutionary_way_core_master_theorem",
-          "qualified_name_hint": "EvolutionaryWay.evolutionary_way_core_master_theorem",
-          "line": 1891
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 9,
-        "def": 16,
-        "inductive": 4,
-        "structure": 8,
-        "theorem": 34
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "18019a38bc150177260583a2ca498a775666f9f09572f51054c64ec209df24d7": {
       "byte_size": 112180,
       "line_count": 1949,
@@ -96703,397 +96363,6 @@
         "def": 19,
         "inductive": 1,
         "theorem": 21
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "1a29f3fa41866dbd103f211fc26f2bb59e4347441f632b65b93b0733f48c71a4": {
-      "byte_size": 29394,
-      "line_count": 666,
-      "imports": [
-        "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
-        "Becoming.Kernel.Modal",
-        "CausalFlowPhysics.DecoherenceAndClassicality",
-        "Mathlib.Analysis.Fourier.ZMod",
-        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
-        "Mathlib.Analysis.Convex.Deriv",
-        "Mathlib.Algebra.QuadraticDiscriminant",
-        "Mathlib.Analysis.InnerProductSpace.PiL2",
-        "Mathlib.Tactic"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "expVal",
-          "qualified_name_hint": "InevitableLaws.expVal",
-          "line": 28
-        },
-        {
-          "kind": "def",
-          "name": "centeredOp",
-          "qualified_name_hint": "InevitableLaws.centeredOp",
-          "line": 30
-        },
-        {
-          "kind": "def",
-          "name": "obsVar",
-          "qualified_name_hint": "InevitableLaws.obsVar",
-          "line": 33
-        },
-        {
-          "kind": "def",
-          "name": "obsCov",
-          "qualified_name_hint": "InevitableLaws.obsCov",
-          "line": 36
-        },
-        {
-          "kind": "def",
-          "name": "obsCommExp",
-          "qualified_name_hint": "InevitableLaws.obsCommExp",
-          "line": 40
-        },
-        {
-          "kind": "theorem",
-          "name": "centeredOp_isHermitian",
-          "qualified_name_hint": "InevitableLaws.centeredOp_isHermitian",
-          "line": 43
-        },
-        {
-          "kind": "theorem",
-          "name": "centeredOp_comm",
-          "qualified_name_hint": "InevitableLaws.centeredOp_comm",
-          "line": 47
-        },
-        {
-          "kind": "theorem",
-          "name": "obsVar_nonneg",
-          "qualified_name_hint": "InevitableLaws.obsVar_nonneg",
-          "line": 51
-        },
-        {
-          "kind": "theorem",
-          "name": "trace_inner_flat",
-          "qualified_name_hint": "InevitableLaws.trace_inner_flat",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "frobenius_cauchy_schwarz",
-          "qualified_name_hint": "InevitableLaws.frobenius_cauchy_schwarz",
-          "line": 71
-        },
-        {
-          "kind": "theorem",
-          "name": "trace_density_reverse",
-          "qualified_name_hint": "InevitableLaws.trace_density_reverse",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "obsCommExp_real_zero",
-          "qualified_name_hint": "InevitableLaws.obsCommExp_real_zero",
-          "line": 86
-        },
-        {
-          "kind": "theorem",
-          "name": "obsCommExp_norm",
-          "qualified_name_hint": "InevitableLaws.obsCommExp_norm",
-          "line": 92
-        },
-        {
-          "kind": "theorem",
-          "name": "centered_trace_re_im",
-          "qualified_name_hint": "InevitableLaws.centered_trace_re_im",
-          "line": 97
-        },
-        {
-          "kind": "theorem",
-          "name": "density_gram_trace",
-          "qualified_name_hint": "InevitableLaws.density_gram_trace",
-          "line": 114
-        },
-        {
-          "kind": "theorem",
-          "name": "schrodinger_robertson_uncertainty",
-          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty",
-          "line": 123
-        },
-        {
-          "kind": "theorem",
-          "name": "schrodinger_robertson_uncertainty_norm",
-          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty_norm",
-          "line": 137
-        },
-        {
-          "kind": "theorem",
-          "name": "heisenberg_robertson_uncertainty",
-          "qualified_name_hint": "InevitableLaws.heisenberg_robertson_uncertainty",
-          "line": 144
-        },
-        {
-          "kind": "theorem",
-          "name": "pauli_xy_uncertainty_saturated",
-          "qualified_name_hint": "InevitableLaws.pauli_xy_uncertainty_saturated",
-          "line": 157
-        },
-        {
-          "kind": "theorem",
-          "name": "commuting_observables_zero_bound",
-          "qualified_name_hint": "InevitableLaws.commuting_observables_zero_bound",
-          "line": 173
-        },
-        {
-          "kind": "theorem",
-          "name": "commuting_eigenstate_zero_variances",
-          "qualified_name_hint": "InevitableLaws.commuting_eigenstate_zero_variances",
-          "line": 177
-        },
-        {
-          "kind": "theorem",
-          "name": "commutator_antiHermitian",
-          "qualified_name_hint": "InevitableLaws.commutator_antiHermitian",
-          "line": 193
-        },
-        {
-          "kind": "theorem",
-          "name": "stdAddChar_conj",
-          "qualified_name_hint": "InevitableLaws.stdAddChar_conj",
-          "line": 204
-        },
-        {
-          "kind": "theorem",
-          "name": "zmod_dft_parseval",
-          "qualified_name_hint": "InevitableLaws.zmod_dft_parseval",
-          "line": 209
-        },
-        {
-          "kind": "def",
-          "name": "dft",
-          "qualified_name_hint": "InevitableLaws.dft",
-          "line": 244
-        },
-        {
-          "kind": "theorem",
-          "name": "dft_succ_eq",
-          "qualified_name_hint": "InevitableLaws.dft_succ_eq",
-          "line": 248
-        },
-        {
-          "kind": "theorem",
-          "name": "dft_parseval",
-          "qualified_name_hint": "InevitableLaws.dft_parseval",
-          "line": 269
-        },
-        {
-          "kind": "def",
-          "name": "finSupport",
-          "qualified_name_hint": "InevitableLaws.finSupport",
-          "line": 286
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_support_norm_sq",
-          "qualified_name_hint": "InevitableLaws.sum_support_norm_sq",
-          "line": 291
-        },
-        {
-          "kind": "theorem",
-          "name": "dft_pointwise_bound",
-          "qualified_name_hint": "InevitableLaws.dft_pointwise_bound",
-          "line": 299
-        },
-        {
-          "kind": "theorem",
-          "name": "donoho_stark_fourier_uncertainty",
-          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty",
-          "line": 338
-        },
-        {
-          "kind": "theorem",
-          "name": "donoho_stark_fourier_uncertainty_nat",
-          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty_nat",
-          "line": 360
-        },
-        {
-          "kind": "def",
-          "name": "deltaZero",
-          "qualified_name_hint": "InevitableLaws.deltaZero",
-          "line": 365
-        },
-        {
-          "kind": "theorem",
-          "name": "dft_delta_saturates",
-          "qualified_name_hint": "InevitableLaws.dft_delta_saturates",
-          "line": 367
-        },
-        {
-          "kind": "def",
-          "name": "binEnt",
-          "qualified_name_hint": "InevitableLaws.binEnt",
-          "line": 406
-        },
-        {
-          "kind": "theorem",
-          "name": "binEnt_eq",
-          "qualified_name_hint": "InevitableLaws.binEnt_eq",
-          "line": 407
-        },
-        {
-          "kind": "def",
-          "name": "entGap",
-          "qualified_name_hint": "InevitableLaws.entGap",
-          "line": 409
-        },
-        {
-          "kind": "def",
-          "name": "entGapDeriv",
-          "qualified_name_hint": "InevitableLaws.entGapDeriv",
-          "line": 410
-        },
-        {
-          "kind": "theorem",
-          "name": "entGap_hasDerivAt",
-          "qualified_name_hint": "InevitableLaws.entGap_hasDerivAt",
-          "line": 413
-        },
-        {
-          "kind": "theorem",
-          "name": "entGapDeriv_hasDerivAt",
-          "qualified_name_hint": "InevitableLaws.entGapDeriv_hasDerivAt",
-          "line": 427
-        },
-        {
-          "kind": "theorem",
-          "name": "entGapDeriv_concave",
-          "qualified_name_hint": "InevitableLaws.entGapDeriv_concave",
-          "line": 440
-        },
-        {
-          "kind": "theorem",
-          "name": "entGap_nonneg",
-          "qualified_name_hint": "InevitableLaws.entGap_nonneg",
-          "line": 458
-        },
-        {
-          "kind": "theorem",
-          "name": "binEnt_ge_quad_log2",
-          "qualified_name_hint": "InevitableLaws.binEnt_ge_quad_log2",
-          "line": 499
-        },
-        {
-          "kind": "theorem",
-          "name": "qubit_offdiag_norm_sq_le",
-          "qualified_name_hint": "InevitableLaws.qubit_offdiag_norm_sq_le",
-          "line": 517
-        },
-        {
-          "kind": "theorem",
-          "name": "qubit_bloch_ball",
-          "qualified_name_hint": "InevitableLaws.qubit_bloch_ball",
-          "line": 545
-        },
-        {
-          "kind": "theorem",
-          "name": "ket0_measurement_probabilities",
-          "qualified_name_hint": "InevitableLaws.ket0_measurement_probabilities",
-          "line": 561
-        },
-        {
-          "kind": "theorem",
-          "name": "plus_measurement_probabilities",
-          "qualified_name_hint": "InevitableLaws.plus_measurement_probabilities",
-          "line": 568
-        },
-        {
-          "kind": "theorem",
-          "name": "binEnt_zero",
-          "qualified_name_hint": "InevitableLaws.binEnt_zero",
-          "line": 576
-        },
-        {
-          "kind": "theorem",
-          "name": "binEnt_one",
-          "qualified_name_hint": "InevitableLaws.binEnt_one",
-          "line": 578
-        },
-        {
-          "kind": "theorem",
-          "name": "binEnt_half",
-          "qualified_name_hint": "InevitableLaws.binEnt_half",
-          "line": 580
-        },
-        {
-          "kind": "theorem",
-          "name": "maassen_uffink_qubit_entropic_uncertainty",
-          "qualified_name_hint": "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
-          "line": 584
-        },
-        {
-          "kind": "abbrev",
-          "name": "ketPlusState",
-          "qualified_name_hint": "InevitableLaws.ketPlusState",
-          "line": 603
-        },
-        {
-          "kind": "theorem",
-          "name": "maassen_uffink_ket0_saturated",
-          "qualified_name_hint": "InevitableLaws.maassen_uffink_ket0_saturated",
-          "line": 605
-        },
-        {
-          "kind": "theorem",
-          "name": "maassen_uffink_ketPlus_saturated",
-          "qualified_name_hint": "InevitableLaws.maassen_uffink_ketPlus_saturated",
-          "line": 611
-        },
-        {
-          "kind": "theorem",
-          "name": "maassen_uffink_operational",
-          "qualified_name_hint": "InevitableLaws.maassen_uffink_operational",
-          "line": 618
-        },
-        {
-          "kind": "theorem",
-          "name": "pointer_decoherence_z_entropy",
-          "qualified_name_hint": "InevitableLaws.pointer_decoherence_z_entropy",
-          "line": 627
-        },
-        {
-          "kind": "def",
-          "name": "DimensionlessUncertaintyLaw",
-          "qualified_name_hint": "InevitableLaws.DimensionlessUncertaintyLaw",
-          "line": 640
-        },
-        {
-          "kind": "theorem",
-          "name": "dimensionless_uncertainty_law",
-          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_law",
-          "line": 647
-        },
-        {
-          "kind": "theorem",
-          "name": "dimensionless_uncertainty_paramIndep",
-          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_paramIndep",
-          "line": 653
-        },
-        {
-          "kind": "theorem",
-          "name": "hbar_scale_firewall",
-          "qualified_name_hint": "InevitableLaws.hbar_scale_firewall",
-          "line": 658
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 12,
-        "theorem": 47
       },
       "textual_markers": {
         "sorry": [],
@@ -103295,6 +102564,161 @@
         "def": 30,
         "inductive": 2,
         "theorem": 105
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1b7f0de5b1273373c43e8fd8f1c491b9e00ab7af793e6f204567dd5b4c86f581": {
+      "byte_size": 17716,
+      "line_count": 344,
+      "imports": [
+        "InevitableLaws.WaveParticleComplementarity",
+        "InevitableLaws.UncertaintyAndFourier",
+        "InevitableLaws.PlanckQuantizationAndRadiation",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "InevitableLaws.PrimesAndArithmeticIncompatibility",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "observation_exact_classifier_iff_not_situational",
+          "qualified_name_hint": "InevitableLaws.observation_exact_classifier_iff_not_situational",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_purified_bell_action",
+          "qualified_name_hint": "InevitableLaws.cz_purified_bell_action",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_purified_records_situational_split",
+          "qualified_name_hint": "InevitableLaws.cz_purified_records_situational_split",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "z_readout_situational_for_x_outcome",
+          "qualified_name_hint": "InevitableLaws.z_readout_situational_for_x_outcome",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "simplexMeanEnergy3",
+          "qualified_name_hint": "InevitableLaws.simplexMeanEnergy3",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "simplexShannonEnt3",
+          "qualified_name_hint": "InevitableLaws.simplexShannonEnt3",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "mean_energy_readout_situational_for_entropy",
+          "qualified_name_hint": "InevitableLaws.mean_energy_readout_situational_for_entropy",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "null_readout_situational_for_metric_shift",
+          "qualified_name_hint": "InevitableLaws.null_readout_situational_for_metric_shift",
+          "line": 168
+        },
+        {
+          "kind": "structure",
+          "name": "EmpiricalScaleAssignment",
+          "qualified_name_hint": "InevitableLaws.EmpiricalScaleAssignment",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "DimensionlessCoreLaws",
+          "qualified_name_hint": "InevitableLaws.DimensionlessCoreLaws",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionlessCoreLaws_hold",
+          "qualified_name_hint": "InevitableLaws.dimensionlessCoreLaws_hold",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_scales_firewall",
+          "qualified_name_hint": "InevitableLaws.empirical_scales_firewall",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "ValidReducedStateLaw",
+          "qualified_name_hint": "InevitableLaws.ValidReducedStateLaw",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "validReducedStateLaw_hold",
+          "qualified_name_hint": "InevitableLaws.validReducedStateLaw_hold",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_dimension_and_preparation_firewall",
+          "qualified_name_hint": "InevitableLaws.empirical_dimension_and_preparation_firewall",
+          "line": 242
+        },
+        {
+          "kind": "structure",
+          "name": "InevitableLawsSystem",
+          "qualified_name_hint": "InevitableLaws.InevitableLawsSystem",
+          "line": 271
+        },
+        {
+          "kind": "structure",
+          "name": "InevitableLawsDomainLaws",
+          "qualified_name_hint": "InevitableLaws.InevitableLawsDomainLaws",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitableLawsDomainLaws_hold",
+          "qualified_name_hint": "InevitableLaws.inevitableLawsDomainLaws_hold",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "inevitableLawsWitness",
+          "qualified_name_hint": "InevitableLaws.inevitableLawsWitness",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitable_laws_firewall_not_entails",
+          "qualified_name_hint": "InevitableLaws.inevitable_laws_firewall_not_entails",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitable_laws_cannot_entail_evaluative_target",
+          "qualified_name_hint": "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target",
+          "line": 335
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 3,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
@@ -169642,6 +169066,73 @@
       },
       "print_axioms_commands": 0
     },
+    "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455": {
+      "byte_size": 4806,
+      "line_count": 89,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "AlgebraicCancellation.AlgebraicBooleanFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "PolynomialSize",
+          "qualified_name_hint": "AlgebraicCancellation.PolynomialSize",
+          "line": 11
+        },
+        {
+          "kind": "def",
+          "name": "benchmarkPrefix",
+          "qualified_name_hint": "AlgebraicCancellation.benchmarkPrefix",
+          "line": 13
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_cannot_classify_superpolynomial_size",
+          "qualified_name_hint": "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size",
+          "line": 17
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicBenchmark",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicBenchmark.vp",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vp",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicBenchmark.vnp",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vnp",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
+          "qualified_name_hint": "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
+          "line": 64
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 1,
+        "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "37922908a1250ea741eab83b107ef39c474f9fdd822138aa1030e4f614889fd4": {
       "byte_size": 11697,
       "line_count": 259,
@@ -187706,161 +187197,6 @@
         "inductive": 2,
         "structure": 1,
         "theorem": 22
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "3e806215030f71b6b4ef3cd072952a34b314fe44356d24fc7f3d7740c241ad98": {
-      "byte_size": 17649,
-      "line_count": 344,
-      "imports": [
-        "InevitableLaws.WaveParticleComplementarity",
-        "InevitableLaws.UncertaintyAndFourier",
-        "InevitableLaws.PlanckQuantizationAndRadiation",
-        "InevitableLaws.HorizonThermodynamicsAndGravity",
-        "InevitableLaws.PrimesAndArithmeticIncompatibility",
-        "Becoming.Kernel.Modal",
-        "ProjectionAudit.Core",
-        "OperationalSpace.Base"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "observation_exact_classifier_iff_not_situational",
-          "qualified_name_hint": "InevitableLaws.observation_exact_classifier_iff_not_situational",
-          "line": 30
-        },
-        {
-          "kind": "theorem",
-          "name": "cz_purified_bell_action",
-          "qualified_name_hint": "InevitableLaws.cz_purified_bell_action",
-          "line": 43
-        },
-        {
-          "kind": "theorem",
-          "name": "cz_purified_records_situational_split",
-          "qualified_name_hint": "InevitableLaws.cz_purified_records_situational_split",
-          "line": 55
-        },
-        {
-          "kind": "theorem",
-          "name": "z_readout_situational_for_x_outcome",
-          "qualified_name_hint": "InevitableLaws.z_readout_situational_for_x_outcome",
-          "line": 76
-        },
-        {
-          "kind": "def",
-          "name": "simplexMeanEnergy3",
-          "qualified_name_hint": "InevitableLaws.simplexMeanEnergy3",
-          "line": 107
-        },
-        {
-          "kind": "def",
-          "name": "simplexShannonEnt3",
-          "qualified_name_hint": "InevitableLaws.simplexShannonEnt3",
-          "line": 111
-        },
-        {
-          "kind": "theorem",
-          "name": "mean_energy_readout_situational_for_entropy",
-          "qualified_name_hint": "InevitableLaws.mean_energy_readout_situational_for_entropy",
-          "line": 117
-        },
-        {
-          "kind": "theorem",
-          "name": "null_readout_situational_for_metric_shift",
-          "qualified_name_hint": "InevitableLaws.null_readout_situational_for_metric_shift",
-          "line": 168
-        },
-        {
-          "kind": "structure",
-          "name": "EmpiricalScaleAssignment",
-          "qualified_name_hint": "InevitableLaws.EmpiricalScaleAssignment",
-          "line": 183
-        },
-        {
-          "kind": "def",
-          "name": "DimensionlessCoreLaws",
-          "qualified_name_hint": "InevitableLaws.DimensionlessCoreLaws",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "dimensionlessCoreLaws_hold",
-          "qualified_name_hint": "InevitableLaws.dimensionlessCoreLaws_hold",
-          "line": 197
-        },
-        {
-          "kind": "theorem",
-          "name": "empirical_scales_firewall",
-          "qualified_name_hint": "InevitableLaws.empirical_scales_firewall",
-          "line": 206
-        },
-        {
-          "kind": "def",
-          "name": "ValidReducedStateLaw",
-          "qualified_name_hint": "InevitableLaws.ValidReducedStateLaw",
-          "line": 231
-        },
-        {
-          "kind": "theorem",
-          "name": "validReducedStateLaw_hold",
-          "qualified_name_hint": "InevitableLaws.validReducedStateLaw_hold",
-          "line": 234
-        },
-        {
-          "kind": "theorem",
-          "name": "empirical_dimension_and_preparation_firewall",
-          "qualified_name_hint": "InevitableLaws.empirical_dimension_and_preparation_firewall",
-          "line": 242
-        },
-        {
-          "kind": "structure",
-          "name": "InevitableLawsSystem",
-          "qualified_name_hint": "InevitableLaws.InevitableLawsSystem",
-          "line": 271
-        },
-        {
-          "kind": "structure",
-          "name": "InevitableLawsDomainLaws",
-          "qualified_name_hint": "InevitableLaws.InevitableLawsDomainLaws",
-          "line": 281
-        },
-        {
-          "kind": "theorem",
-          "name": "inevitableLawsDomainLaws_hold",
-          "qualified_name_hint": "InevitableLaws.inevitableLawsDomainLaws_hold",
-          "line": 296
-        },
-        {
-          "kind": "def",
-          "name": "inevitableLawsWitness",
-          "qualified_name_hint": "InevitableLaws.inevitableLawsWitness",
-          "line": 307
-        },
-        {
-          "kind": "theorem",
-          "name": "inevitable_laws_firewall_not_entails",
-          "qualified_name_hint": "InevitableLaws.inevitable_laws_firewall_not_entails",
-          "line": 326
-        },
-        {
-          "kind": "theorem",
-          "name": "inevitable_laws_cannot_entail_evaluative_target",
-          "qualified_name_hint": "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target",
-          "line": 335
-        }
-      ],
-      "declaration_counts": {
-        "def": 5,
-        "structure": 3,
-        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
@@ -231693,445 +231029,6 @@
       },
       "print_axioms_commands": 0
     },
-    "4cdc2d42a647451bae9a93a9194a6eb0ca3ec50e0dcc4adad3ca45cdf69f12e5": {
-      "byte_size": 102918,
-      "line_count": 1830,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "Becoming.Interdependence",
-        "Becoming.Boundaries",
-        "Becoming.BoundedSignificance",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.EvaluativeIndependence",
-        "Becoming.PremiseRecognition",
-        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "detOrbit",
-          "qualified_name_hint": "InterconnectedBecoming.detOrbit",
-          "line": 111
-        },
-        {
-          "kind": "def",
-          "name": "detProcess",
-          "qualified_name_hint": "InterconnectedBecoming.detProcess",
-          "line": 116
-        },
-        {
-          "kind": "theorem",
-          "name": "det_orbit_shift",
-          "qualified_name_hint": "InterconnectedBecoming.det_orbit_shift",
-          "line": 119
-        },
-        {
-          "kind": "theorem",
-          "name": "det_orbit_add",
-          "qualified_name_hint": "InterconnectedBecoming.det_orbit_add",
-          "line": 124
-        },
-        {
-          "kind": "theorem",
-          "name": "reach_det_iff_orbit",
-          "qualified_name_hint": "InterconnectedBecoming.reach_det_iff_orbit",
-          "line": 129
-        },
-        {
-          "kind": "def",
-          "name": "LivingDance",
-          "qualified_name_hint": "InterconnectedBecoming.LivingDance",
-          "line": 155
-        },
-        {
-          "kind": "theorem",
-          "name": "stasis_never_living_dance",
-          "qualified_name_hint": "InterconnectedBecoming.stasis_never_living_dance",
-          "line": 164
-        },
-        {
-          "kind": "theorem",
-          "name": "collapse_never_living_dance",
-          "qualified_name_hint": "InterconnectedBecoming.collapse_never_living_dance",
-          "line": 182
-        },
-        {
-          "kind": "theorem",
-          "name": "non_self_boundary_relativity_and_whole_collapse",
-          "qualified_name_hint": "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "cognitive_boundary_covers_feeders_and_refutes_blindspot",
-          "qualified_name_hint": "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
-          "line": 222
-        },
-        {
-          "kind": "theorem",
-          "name": "widening_boundary_meets_unrestricted_on_connected_whole",
-          "qualified_name_hint": "InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole",
-          "line": 242
-        },
-        {
-          "kind": "structure",
-          "name": "CoupledSocialState",
-          "qualified_name_hint": "InterconnectedBecoming.CoupledSocialState",
-          "line": 262
-        },
-        {
-          "kind": "inductive",
-          "name": "SocialPolicy",
-          "qualified_name_hint": "InterconnectedBecoming.SocialPolicy",
-          "line": 268
-        },
-        {
-          "kind": "inductive",
-          "name": "WorldCoupling",
-          "qualified_name_hint": "InterconnectedBecoming.WorldCoupling",
-          "line": 277
-        },
-        {
-          "kind": "def",
-          "name": "natMin",
-          "qualified_name_hint": "InterconnectedBecoming.natMin",
-          "line": 282
-        },
-        {
-          "kind": "theorem",
-          "name": "natMin_le_right",
-          "qualified_name_hint": "InterconnectedBecoming.natMin_le_right",
-          "line": 285
-        },
-        {
-          "kind": "theorem",
-          "name": "sub_natMin_eq_sub",
-          "qualified_name_hint": "InterconnectedBecoming.sub_natMin_eq_sub",
-          "line": 291
-        },
-        {
-          "kind": "def",
-          "name": "socialEcoStep",
-          "qualified_name_hint": "InterconnectedBecoming.socialEcoStep",
-          "line": 301
-        },
-        {
-          "kind": "abbrev",
-          "name": "socialEcoOrbit",
-          "qualified_name_hint": "InterconnectedBecoming.socialEcoOrbit",
-          "line": 318
-        },
-        {
-          "kind": "abbrev",
-          "name": "socialEcoProcess",
-          "qualified_name_hint": "InterconnectedBecoming.socialEcoProcess",
-          "line": 322
-        },
-        {
-          "kind": "def",
-          "name": "DecoupledToMAndEgoLaw",
-          "qualified_name_hint": "InterconnectedBecoming.DecoupledToMAndEgoLaw",
-          "line": 327
-        },
-        {
-          "kind": "def",
-          "name": "JointCareTarget",
-          "qualified_name_hint": "InterconnectedBecoming.JointCareTarget",
-          "line": 334
-        },
-        {
-          "kind": "theorem",
-          "name": "decoupled_machiavellian_firewall_witness",
-          "qualified_name_hint": "InterconnectedBecoming.decoupled_machiavellian_firewall_witness",
-          "line": 344
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_machiavellian_destroys_own_viability_and_open_future",
-          "qualified_name_hint": "InterconnectedBecoming.coupled_machiavellian_destroys_own_viability_and_open_future",
-          "line": 430
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_cooperation_preserves_joint_viability_and_open_future",
-          "qualified_name_hint": "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
-          "line": 540
-        },
-        {
-          "kind": "theorem",
-          "name": "local_tom_vs_causal_interdependence_duality",
-          "qualified_name_hint": "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality",
-          "line": 581
-        },
-        {
-          "kind": "structure",
-          "name": "DanceState",
-          "qualified_name_hint": "InterconnectedBecoming.DanceState",
-          "line": 613
-        },
-        {
-          "kind": "inductive",
-          "name": "DanceRegime",
-          "qualified_name_hint": "InterconnectedBecoming.DanceRegime",
-          "line": 627
-        },
-        {
-          "kind": "def",
-          "name": "danceStep",
-          "qualified_name_hint": "InterconnectedBecoming.danceStep",
-          "line": 633
-        },
-        {
-          "kind": "abbrev",
-          "name": "danceOrbit",
-          "qualified_name_hint": "InterconnectedBecoming.danceOrbit",
-          "line": 645
-        },
-        {
-          "kind": "abbrev",
-          "name": "danceProcess",
-          "qualified_name_hint": "InterconnectedBecoming.danceProcess",
-          "line": 649
-        },
-        {
-          "kind": "def",
-          "name": "alternatingEnv",
-          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv",
-          "line": 655
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingEnv_double",
-          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double",
-          "line": 659
-        },
-        {
-          "kind": "theorem",
-          "name": "alternatingEnv_double_succ",
-          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double_succ",
-          "line": 668
-        },
-        {
-          "kind": "def",
-          "name": "constantFalseEnv",
-          "qualified_name_hint": "InterconnectedBecoming.constantFalseEnv",
-          "line": 674
-        },
-        {
-          "kind": "def",
-          "name": "constantTrueEnv",
-          "qualified_name_hint": "InterconnectedBecoming.constantTrueEnv",
-          "line": 677
-        },
-        {
-          "kind": "def",
-          "name": "danceViable",
-          "qualified_name_hint": "InterconnectedBecoming.danceViable",
-          "line": 680
-        },
-        {
-          "kind": "def",
-          "name": "allBoolPhases",
-          "qualified_name_hint": "InterconnectedBecoming.allBoolPhases",
-          "line": 684
-        },
-        {
-          "kind": "theorem",
-          "name": "frozen_monoculture_fails_dance_and_crashes_on_shift",
-          "qualified_name_hint": "InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift",
-          "line": 693
-        },
-        {
-          "kind": "theorem",
-          "name": "diverse_dance_survives_arbitrary_env_shifts",
-          "qualified_name_hint": "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
-          "line": 774
-        },
-        {
-          "kind": "theorem",
-          "name": "collapse_stasis_dance_three_way_separation",
-          "qualified_name_hint": "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
-          "line": 873
-        },
-        {
-          "kind": "theorem",
-          "name": "reexam_joy_static_sufficiency_vs_generative_dance",
-          "qualified_name_hint": "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance",
-          "line": 935
-        },
-        {
-          "kind": "structure",
-          "name": "CoupledEnvyState",
-          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyState",
-          "line": 952
-        },
-        {
-          "kind": "inductive",
-          "name": "CoupledEnvyPolicy",
-          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyPolicy",
-          "line": 956
-        },
-        {
-          "kind": "def",
-          "name": "coupledEnvyStep",
-          "qualified_name_hint": "InterconnectedBecoming.coupledEnvyStep",
-          "line": 960
-        },
-        {
-          "kind": "theorem",
-          "name": "reexam_costless_envy_sabotage_backfires_under_interdependence",
-          "qualified_name_hint": "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence",
-          "line": 977
-        },
-        {
-          "kind": "structure",
-          "name": "SyncDanceState",
-          "qualified_name_hint": "InterconnectedBecoming.SyncDanceState",
-          "line": 1080
-        },
-        {
-          "kind": "def",
-          "name": "syncDanceStep",
-          "qualified_name_hint": "InterconnectedBecoming.syncDanceStep",
-          "line": 1092
-        },
-        {
-          "kind": "theorem",
-          "name": "reexam_paranoia_severs_dance_synchronization",
-          "qualified_name_hint": "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization",
-          "line": 1106
-        },
-        {
-          "kind": "inductive",
-          "name": "CareBoundaryMode",
-          "qualified_name_hint": "InterconnectedBecoming.CareBoundaryMode",
-          "line": 1223
-        },
-        {
-          "kind": "def",
-          "name": "careBoundaryStep",
-          "qualified_name_hint": "InterconnectedBecoming.careBoundaryStep",
-          "line": 1228
-        },
-        {
-          "kind": "theorem",
-          "name": "reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
-          "qualified_name_hint": "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
-          "line": 1254
-        },
-        {
-          "kind": "def",
-          "name": "IsPersistentFeeder",
-          "qualified_name_hint": "InterconnectedBecoming.IsPersistentFeeder",
-          "line": 1368
-        },
-        {
-          "kind": "def",
-          "name": "IsRetiredFeeder",
-          "qualified_name_hint": "InterconnectedBecoming.IsRetiredFeeder",
-          "line": 1375
-        },
-        {
-          "kind": "def",
-          "name": "IsNeverFeeder",
-          "qualified_name_hint": "InterconnectedBecoming.IsNeverFeeder",
-          "line": 1380
-        },
-        {
-          "kind": "theorem",
-          "name": "causal_dependence_three_way_exhaustive_partition",
-          "qualified_name_hint": "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
-          "line": 1391
-        },
-        {
-          "kind": "structure",
-          "name": "DanceWithDownstreamState",
-          "qualified_name_hint": "InterconnectedBecoming.DanceWithDownstreamState",
-          "line": 1418
-        },
-        {
-          "kind": "inductive",
-          "name": "DownstreamPolicy",
-          "qualified_name_hint": "InterconnectedBecoming.DownstreamPolicy",
-          "line": 1425
-        },
-        {
-          "kind": "def",
-          "name": "danceDownstreamStep",
-          "qualified_name_hint": "InterconnectedBecoming.danceDownstreamStep",
-          "line": 1429
-        },
-        {
-          "kind": "def",
-          "name": "OwnLivingDanceLaw",
-          "qualified_name_hint": "InterconnectedBecoming.OwnLivingDanceLaw",
-          "line": 1438
-        },
-        {
-          "kind": "def",
-          "name": "IncludesDownstreamCare",
-          "qualified_name_hint": "InterconnectedBecoming.IncludesDownstreamCare",
-          "line": 1444
-        },
-        {
-          "kind": "theorem",
-          "name": "regime3_uncoupled_and_retired_feeder_limit",
-          "qualified_name_hint": "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit",
-          "line": 1462
-        },
-        {
-          "kind": "structure",
-          "name": "BoundaryTraceState",
-          "qualified_name_hint": "InterconnectedBecoming.BoundaryTraceState",
-          "line": 1608
-        },
-        {
-          "kind": "def",
-          "name": "PermanentlyUncoupled",
-          "qualified_name_hint": "InterconnectedBecoming.PermanentlyUncoupled",
-          "line": 1616
-        },
-        {
-          "kind": "def",
-          "name": "boundaryObs",
-          "qualified_name_hint": "InterconnectedBecoming.boundaryObs",
-          "line": 1620
-        },
-        {
-          "kind": "theorem",
-          "name": "regime4_finite_uncoupling_never_certifies_irrelevance",
-          "qualified_name_hint": "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
-          "line": 1636
-        },
-        {
-          "kind": "theorem",
-          "name": "exact_seat_of_shengsheng_boundary_invariance",
-          "qualified_name_hint": "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
-          "line": 1730
-        },
-        {
-          "kind": "theorem",
-          "name": "interconnected_becoming_complete_picture_master_theorem",
-          "qualified_name_hint": "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
-          "line": 1755
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 4,
-        "def": 24,
-        "inductive": 6,
-        "structure": 6,
-        "theorem": 28
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "4cde6ed0d047d5bfbb031bed6c65ea04492d29327780a564eb9e68adfdffcaf8": {
       "byte_size": 35217,
       "line_count": 637,
@@ -242252,6 +241149,23 @@
       },
       "print_axioms_commands": 0
     },
+    "4fc20062ebc853507fb0474c098ccc8036f598c501a1d8cef64a706bbd38fba7": {
+      "byte_size": 25029,
+      "line_count": 507,
+      "imports": [
+        "InevitableLaws"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "4fd1091925535ec8d685c93021669a74ff09d09d4c1fa3ac401710a818c26699": {
       "byte_size": 6321,
       "line_count": 126,
@@ -246183,229 +245097,6 @@
       ],
       "declaration_counts": {
         "def": 11
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6": {
-      "byte_size": 16428,
-      "line_count": 335,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "CausalFlowPhysics.InternalEntropyProduction",
-        "QuantumOperatorLayer"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "cubeVolume",
-          "qualified_name_hint": "InevitableLaws.cubeVolume",
-          "line": 21
-        },
-        {
-          "kind": "def",
-          "name": "cubeBoundaryArea",
-          "qualified_name_hint": "InevitableLaws.cubeBoundaryArea",
-          "line": 24
-        },
-        {
-          "kind": "def",
-          "name": "boundaryBellEntropy",
-          "qualified_name_hint": "InevitableLaws.boundaryBellEntropy",
-          "line": 26
-        },
-        {
-          "kind": "theorem",
-          "name": "boundary_bell_pair_entropy",
-          "qualified_name_hint": "InevitableLaws.boundary_bell_pair_entropy",
-          "line": 28
-        },
-        {
-          "kind": "structure",
-          "name": "ExteriorRegister",
-          "qualified_name_hint": "InevitableLaws.ExteriorRegister",
-          "line": 35
-        },
-        {
-          "kind": "def",
-          "name": "boundaryBellRegister",
-          "qualified_name_hint": "InevitableLaws.boundaryBellRegister",
-          "line": 43
-        },
-        {
-          "kind": "theorem",
-          "name": "boundary_bell_register_entropy",
-          "qualified_name_hint": "InevitableLaws.boundary_bell_register_entropy",
-          "line": 51
-        },
-        {
-          "kind": "theorem",
-          "name": "horizon_area_law_scales_below_volume",
-          "qualified_name_hint": "InevitableLaws.horizon_area_law_scales_below_volume",
-          "line": 68
-        },
-        {
-          "kind": "theorem",
-          "name": "horizon_crossing_positive_entropy_production",
-          "qualified_name_hint": "InevitableLaws.horizon_crossing_positive_entropy_production",
-          "line": 85
-        },
-        {
-          "kind": "abbrev",
-          "name": "SpacetimeTensor",
-          "qualified_name_hint": "InevitableLaws.SpacetimeTensor",
-          "line": 97
-        },
-        {
-          "kind": "def",
-          "name": "minkowskiEta",
-          "qualified_name_hint": "InevitableLaws.minkowskiEta",
-          "line": 99
-        },
-        {
-          "kind": "def",
-          "name": "IsNullVector",
-          "qualified_name_hint": "InevitableLaws.IsNullVector",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "null_cone_vanishing_iff_proportional_eta",
-          "qualified_name_hint": "InevitableLaws.null_cone_vanishing_iff_proportional_eta",
-          "line": 105
-        },
-        {
-          "kind": "def",
-          "name": "T_unruh",
-          "qualified_name_hint": "InevitableLaws.T_unruh",
-          "line": 148
-        },
-        {
-          "kind": "def",
-          "name": "deltaQ",
-          "qualified_name_hint": "InevitableLaws.deltaQ",
-          "line": 152
-        },
-        {
-          "kind": "def",
-          "name": "deltaS",
-          "qualified_name_hint": "InevitableLaws.deltaS",
-          "line": 154
-        },
-        {
-          "kind": "theorem",
-          "name": "jacobson_clausius_iff_einstein_form",
-          "qualified_name_hint": "InevitableLaws.jacobson_clausius_iff_einstein_form",
-          "line": 159
-        },
-        {
-          "kind": "def",
-          "name": "minkowskiTrace",
-          "qualified_name_hint": "InevitableLaws.minkowskiTrace",
-          "line": 190
-        },
-        {
-          "kind": "theorem",
-          "name": "minkowskiTrace_eta",
-          "qualified_name_hint": "InevitableLaws.minkowskiTrace_eta",
-          "line": 192
-        },
-        {
-          "kind": "def",
-          "name": "einsteinTensor",
-          "qualified_name_hint": "InevitableLaws.einsteinTensor",
-          "line": 198
-        },
-        {
-          "kind": "def",
-          "name": "horizonNewtonConstant",
-          "qualified_name_hint": "InevitableLaws.horizonNewtonConstant",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "jacobson_bianchi_fixes_newton_constant",
-          "qualified_name_hint": "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
-          "line": 204
-        },
-        {
-          "kind": "def",
-          "name": "planckLength",
-          "qualified_name_hint": "InevitableLaws.planckLength",
-          "line": 216
-        },
-        {
-          "kind": "def",
-          "name": "locEnergyMin",
-          "qualified_name_hint": "InevitableLaws.locEnergyMin",
-          "line": 218
-        },
-        {
-          "kind": "def",
-          "name": "schwarzschildRadius",
-          "qualified_name_hint": "InevitableLaws.schwarzschildRadius",
-          "line": 220
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_length_localization_wall",
-          "qualified_name_hint": "InevitableLaws.planck_length_localization_wall",
-          "line": 222
-        },
-        {
-          "kind": "abbrev",
-          "name": "MicroSpacetimeModel",
-          "qualified_name_hint": "InevitableLaws.MicroSpacetimeModel",
-          "line": 241
-        },
-        {
-          "kind": "abbrev",
-          "name": "PositiveHorizonScale",
-          "qualified_name_hint": "InevitableLaws.PositiveHorizonScale",
-          "line": 243
-        },
-        {
-          "kind": "structure",
-          "name": "HorizonParameters",
-          "qualified_name_hint": "InevitableLaws.HorizonParameters",
-          "line": 245
-        },
-        {
-          "kind": "structure",
-          "name": "SemiclassicalHorizonLaws",
-          "qualified_name_hint": "InevitableLaws.SemiclassicalHorizonLaws",
-          "line": 253
-        },
-        {
-          "kind": "theorem",
-          "name": "semiclassical_horizon_laws_hold",
-          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_laws_hold",
-          "line": 273
-        },
-        {
-          "kind": "theorem",
-          "name": "semiclassical_horizon_cannot_entail",
-          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_cannot_entail",
-          "line": 298
-        },
-        {
-          "kind": "theorem",
-          "name": "quantum_gravity_open_boundary_firewall",
-          "qualified_name_hint": "InevitableLaws.quantum_gravity_open_boundary_firewall",
-          "line": 310
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 3,
-        "def": 15,
-        "structure": 3,
-        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -267815,6 +266506,200 @@
       "declaration_counts": {
         "def": 1,
         "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "589545e101d1379b779ae67da7ebae485de31d4820b17e32db6a68b307aae319": {
+      "byte_size": 16540,
+      "line_count": 317,
+      "imports": [
+        "OperationalSpace.DonskerVaradhan",
+        "Becoming.Kernel.Modal",
+        "QuantumOperatorLayer",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "phaseFlow",
+          "qualified_name_hint": "InevitableLaws.phaseFlow",
+          "line": 19
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_isUnitary",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_isUnitary",
+          "line": 22
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_add",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_add",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_hasDerivAt_zero",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_hasDerivAt_zero",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "energy_proportional_to_frequency",
+          "qualified_name_hint": "InevitableLaws.energy_proportional_to_frequency",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "planckPartition",
+          "qualified_name_hint": "InevitableLaws.planckPartition",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "boseEinsteinOcc",
+          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "planckMeanEnergy",
+          "qualified_name_hint": "InevitableLaws.planckMeanEnergy",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "planckPartition_eq",
+          "qualified_name_hint": "InevitableLaws.planckPartition_eq",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "boseEinsteinOcc_eq",
+          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc_eq",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "planckMeanEnergy_eq",
+          "qualified_name_hint": "InevitableLaws.planckMeanEnergy_eq",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "truncatedGibbs",
+          "qualified_name_hint": "InevitableLaws.truncatedGibbs",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "oscillatorObjective",
+          "qualified_name_hint": "InevitableLaws.oscillatorObjective",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "truncated_oscillator_gibbs_unique_optimum",
+          "qualified_name_hint": "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "truncated_planck_tendsto_exact",
+          "qualified_name_hint": "InevitableLaws.truncated_planck_tendsto_exact",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_classical_equipartition_limit",
+          "qualified_name_hint": "InevitableLaws.planck_classical_equipartition_limit",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_strictly_below_equipartition",
+          "qualified_name_hint": "InevitableLaws.planck_strictly_below_equipartition",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_exp_half_bound",
+          "qualified_name_hint": "InevitableLaws.planck_exp_half_bound",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_high_freq_exponential_suppression",
+          "qualified_name_hint": "InevitableLaws.planck_high_freq_exponential_suppression",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "rayleighJeansDensity",
+          "qualified_name_hint": "InevitableLaws.rayleighJeansDensity",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "planckSpectralDensity",
+          "qualified_name_hint": "InevitableLaws.planckSpectralDensity",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "rayleighJeans_uv_catastrophe",
+          "qualified_name_hint": "InevitableLaws.rayleighJeans_uv_catastrophe",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "stefanBoltzmannConst",
+          "qualified_name_hint": "InevitableLaws.stefanBoltzmannConst",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_cubic_exponential_envelope",
+          "qualified_name_hint": "InevitableLaws.planck_cubic_exponential_envelope",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_uv_finite_and_stefan_boltzmann_scaling",
+          "qualified_name_hint": "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "dimensionlessPlanckLaws",
+          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionlessPlanckLaws_hold",
+          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws_hold",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_hbar_firewall",
+          "qualified_name_hint": "InevitableLaws.planck_hbar_firewall",
+          "line": 299
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -349324,6 +348209,445 @@
       },
       "print_axioms_commands": 0
     },
+    "746094b5e7a88586c3b31b803961a6dc3a87e7119bd8c31b388d78a20e347b12": {
+      "byte_size": 102902,
+      "line_count": 1830,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Interdependence",
+        "Becoming.Boundaries",
+        "Becoming.BoundedSignificance",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.detOrbit",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "detProcess",
+          "qualified_name_hint": "InterconnectedBecoming.detProcess",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_shift",
+          "qualified_name_hint": "InterconnectedBecoming.det_orbit_shift",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_add",
+          "qualified_name_hint": "InterconnectedBecoming.det_orbit_add",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_det_iff_orbit",
+          "qualified_name_hint": "InterconnectedBecoming.reach_det_iff_orbit",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "LivingDance",
+          "qualified_name_hint": "InterconnectedBecoming.LivingDance",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "stasis_never_living_dance",
+          "qualified_name_hint": "InterconnectedBecoming.stasis_never_living_dance",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_never_living_dance",
+          "qualified_name_hint": "InterconnectedBecoming.collapse_never_living_dance",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "non_self_boundary_relativity_and_whole_collapse",
+          "qualified_name_hint": "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_boundary_covers_feeders_and_refutes_blindspot",
+          "qualified_name_hint": "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_boundary_meets_unrestricted_on_connected_whole",
+          "qualified_name_hint": "InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole",
+          "line": 242
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledSocialState",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledSocialState",
+          "line": 262
+        },
+        {
+          "kind": "inductive",
+          "name": "SocialPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.SocialPolicy",
+          "line": 268
+        },
+        {
+          "kind": "inductive",
+          "name": "WorldCoupling",
+          "qualified_name_hint": "InterconnectedBecoming.WorldCoupling",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "natMin",
+          "qualified_name_hint": "InterconnectedBecoming.natMin",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_right",
+          "qualified_name_hint": "InterconnectedBecoming.natMin_le_right",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_natMin_eq_sub",
+          "qualified_name_hint": "InterconnectedBecoming.sub_natMin_eq_sub",
+          "line": 291
+        },
+        {
+          "kind": "def",
+          "name": "socialEcoStep",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoStep",
+          "line": 301
+        },
+        {
+          "kind": "abbrev",
+          "name": "socialEcoOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoOrbit",
+          "line": 318
+        },
+        {
+          "kind": "abbrev",
+          "name": "socialEcoProcess",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoProcess",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "DecoupledToMAndEgoLaw",
+          "qualified_name_hint": "InterconnectedBecoming.DecoupledToMAndEgoLaw",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "JointCareTarget",
+          "qualified_name_hint": "InterconnectedBecoming.JointCareTarget",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_extractive_firewall_witness",
+          "qualified_name_hint": "InterconnectedBecoming.decoupled_extractive_firewall_witness",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_extractive_destroys_own_viability_and_open_future",
+          "qualified_name_hint": "InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_cooperation_preserves_joint_viability_and_open_future",
+          "qualified_name_hint": "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
+          "line": 540
+        },
+        {
+          "kind": "theorem",
+          "name": "local_tom_vs_causal_interdependence_duality",
+          "qualified_name_hint": "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality",
+          "line": 581
+        },
+        {
+          "kind": "structure",
+          "name": "DanceState",
+          "qualified_name_hint": "InterconnectedBecoming.DanceState",
+          "line": 613
+        },
+        {
+          "kind": "inductive",
+          "name": "DanceRegime",
+          "qualified_name_hint": "InterconnectedBecoming.DanceRegime",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "danceStep",
+          "qualified_name_hint": "InterconnectedBecoming.danceStep",
+          "line": 633
+        },
+        {
+          "kind": "abbrev",
+          "name": "danceOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.danceOrbit",
+          "line": 645
+        },
+        {
+          "kind": "abbrev",
+          "name": "danceProcess",
+          "qualified_name_hint": "InterconnectedBecoming.danceProcess",
+          "line": 649
+        },
+        {
+          "kind": "def",
+          "name": "alternatingEnv",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "alternatingEnv_double",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double",
+          "line": 659
+        },
+        {
+          "kind": "theorem",
+          "name": "alternatingEnv_double_succ",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double_succ",
+          "line": 668
+        },
+        {
+          "kind": "def",
+          "name": "constantFalseEnv",
+          "qualified_name_hint": "InterconnectedBecoming.constantFalseEnv",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "constantTrueEnv",
+          "qualified_name_hint": "InterconnectedBecoming.constantTrueEnv",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "danceViable",
+          "qualified_name_hint": "InterconnectedBecoming.danceViable",
+          "line": 680
+        },
+        {
+          "kind": "def",
+          "name": "allBoolPhases",
+          "qualified_name_hint": "InterconnectedBecoming.allBoolPhases",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_monoculture_fails_dance_and_crashes_on_shift",
+          "qualified_name_hint": "InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "diverse_dance_survives_arbitrary_env_shifts",
+          "qualified_name_hint": "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_stasis_dance_three_way_separation",
+          "qualified_name_hint": "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
+          "line": 873
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_joy_static_sufficiency_vs_generative_dance",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance",
+          "line": 935
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledEnvyState",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyState",
+          "line": 952
+        },
+        {
+          "kind": "inductive",
+          "name": "CoupledEnvyPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyPolicy",
+          "line": 956
+        },
+        {
+          "kind": "def",
+          "name": "coupledEnvyStep",
+          "qualified_name_hint": "InterconnectedBecoming.coupledEnvyStep",
+          "line": 960
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_costless_envy_sabotage_backfires_under_interdependence",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence",
+          "line": 977
+        },
+        {
+          "kind": "structure",
+          "name": "SyncDanceState",
+          "qualified_name_hint": "InterconnectedBecoming.SyncDanceState",
+          "line": 1080
+        },
+        {
+          "kind": "def",
+          "name": "syncDanceStep",
+          "qualified_name_hint": "InterconnectedBecoming.syncDanceStep",
+          "line": 1092
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_closed_channel_severs_dance_synchronization",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization",
+          "line": 1106
+        },
+        {
+          "kind": "inductive",
+          "name": "CareBoundaryMode",
+          "qualified_name_hint": "InterconnectedBecoming.CareBoundaryMode",
+          "line": 1223
+        },
+        {
+          "kind": "def",
+          "name": "careBoundaryStep",
+          "qualified_name_hint": "InterconnectedBecoming.careBoundaryStep",
+          "line": 1228
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse",
+          "line": 1254
+        },
+        {
+          "kind": "def",
+          "name": "IsPersistentFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsPersistentFeeder",
+          "line": 1368
+        },
+        {
+          "kind": "def",
+          "name": "IsRetiredFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsRetiredFeeder",
+          "line": 1375
+        },
+        {
+          "kind": "def",
+          "name": "IsNeverFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsNeverFeeder",
+          "line": 1380
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_dependence_three_way_exhaustive_partition",
+          "qualified_name_hint": "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+          "line": 1391
+        },
+        {
+          "kind": "structure",
+          "name": "DanceWithDownstreamState",
+          "qualified_name_hint": "InterconnectedBecoming.DanceWithDownstreamState",
+          "line": 1418
+        },
+        {
+          "kind": "inductive",
+          "name": "DownstreamPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.DownstreamPolicy",
+          "line": 1425
+        },
+        {
+          "kind": "def",
+          "name": "danceDownstreamStep",
+          "qualified_name_hint": "InterconnectedBecoming.danceDownstreamStep",
+          "line": 1429
+        },
+        {
+          "kind": "def",
+          "name": "OwnLivingDanceLaw",
+          "qualified_name_hint": "InterconnectedBecoming.OwnLivingDanceLaw",
+          "line": 1438
+        },
+        {
+          "kind": "def",
+          "name": "IncludesDownstreamCare",
+          "qualified_name_hint": "InterconnectedBecoming.IncludesDownstreamCare",
+          "line": 1444
+        },
+        {
+          "kind": "theorem",
+          "name": "regime3_uncoupled_and_retired_feeder_limit",
+          "qualified_name_hint": "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit",
+          "line": 1462
+        },
+        {
+          "kind": "structure",
+          "name": "BoundaryTraceState",
+          "qualified_name_hint": "InterconnectedBecoming.BoundaryTraceState",
+          "line": 1608
+        },
+        {
+          "kind": "def",
+          "name": "PermanentlyUncoupled",
+          "qualified_name_hint": "InterconnectedBecoming.PermanentlyUncoupled",
+          "line": 1616
+        },
+        {
+          "kind": "def",
+          "name": "boundaryObs",
+          "qualified_name_hint": "InterconnectedBecoming.boundaryObs",
+          "line": 1620
+        },
+        {
+          "kind": "theorem",
+          "name": "regime4_finite_uncoupling_never_certifies_irrelevance",
+          "qualified_name_hint": "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
+          "line": 1636
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_seat_of_shengsheng_boundary_invariance",
+          "qualified_name_hint": "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
+          "line": 1730
+        },
+        {
+          "kind": "theorem",
+          "name": "interconnected_becoming_complete_picture_master_theorem",
+          "qualified_name_hint": "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
+          "line": 1755
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 4,
+        "def": 24,
+        "inductive": 6,
+        "structure": 6,
+        "theorem": 28
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "747929335d04ce9703070af7cfc309bb996a4695f19e96ff5d6dd6392c743141": {
       "byte_size": 21109,
       "line_count": 453,
@@ -355742,23 +355066,6 @@
       },
       "print_axioms_commands": 0
     },
-    "758040c5ee76d4d26e3c977571faf5c7a9899ccf4be9afaf26c6c18bc9b0c9ed": {
-      "byte_size": 25437,
-      "line_count": 515,
-      "imports": [
-        "InevitableLaws"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "75e43506e78e2f629af51e953696f610940f7663ae8e978ff4ac5a8a99ca428a": {
       "byte_size": 32819,
       "line_count": 663,
@@ -359736,23 +359043,6 @@
         "structure": 1,
         "theorem": 40
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236": {
-      "byte_size": 11004,
-      "line_count": 208,
-      "imports": [
-        "AlgebraicCancellation"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -430557,130 +429847,6 @@
       },
       "print_axioms_commands": 0
     },
-    "92e3fab67703f92c86f81f07a5033b170994dffdd1750e2bc7b4f664aeea2443": {
-      "byte_size": 10437,
-      "line_count": 197,
-      "imports": [
-        "Becoming.Kernel.Diagonal",
-        "Becoming.Kernel.Modal",
-        "ProjectionAudit.Core",
-        "Mathlib.Data.Nat.Factorization.Basic",
-        "Mathlib.Data.Nat.ModEq",
-        "Mathlib.Data.Nat.Prime.Infinite",
-        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
-        "Mathlib.Analysis.SpecificLimits.Basic"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "primes_inevitable_fundamental_theorem",
-          "qualified_name_hint": "InevitableLaws.primes_inevitable_fundamental_theorem",
-          "line": 24
-        },
-        {
-          "kind": "def",
-          "name": "CoveredByPrimes",
-          "qualified_name_hint": "InevitableLaws.CoveredByPrimes",
-          "line": 34
-        },
-        {
-          "kind": "def",
-          "name": "euclidShift",
-          "qualified_name_hint": "InevitableLaws.euclidShift",
-          "line": 36
-        },
-        {
-          "kind": "theorem",
-          "name": "euclid_diagonal_escapes_finite_catalog",
-          "qualified_name_hint": "InevitableLaws.euclid_diagonal_escapes_finite_catalog",
-          "line": 39
-        },
-        {
-          "kind": "theorem",
-          "name": "prime_catalog_lawvere_incomplete",
-          "qualified_name_hint": "InevitableLaws.prime_catalog_lawvere_incomplete",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_mul_hom_rigid",
-          "qualified_name_hint": "InevitableLaws.nat_add_mul_hom_rigid",
-          "line": 60
-        },
-        {
-          "kind": "def",
-          "name": "primeResidues",
-          "qualified_name_hint": "InevitableLaws.primeResidues",
-          "line": 75
-        },
-        {
-          "kind": "theorem",
-          "name": "distinct_primes_crt_fiber_independence",
-          "qualified_name_hint": "InevitableLaws.distinct_primes_crt_fiber_independence",
-          "line": 79
-        },
-        {
-          "kind": "theorem",
-          "name": "periodic_additive_projection_blind_to_primality",
-          "qualified_name_hint": "InevitableLaws.periodic_additive_projection_blind_to_primality",
-          "line": 104
-        },
-        {
-          "kind": "def",
-          "name": "smoothVal",
-          "qualified_name_hint": "InevitableLaws.smoothVal",
-          "line": 120
-        },
-        {
-          "kind": "theorem",
-          "name": "smoothVal_injective",
-          "qualified_name_hint": "InevitableLaws.smoothVal_injective",
-          "line": 124
-        },
-        {
-          "kind": "def",
-          "name": "truncEulerProd",
-          "qualified_name_hint": "InevitableLaws.truncEulerProd",
-          "line": 141
-        },
-        {
-          "kind": "def",
-          "name": "truncSmoothDirichlet",
-          "qualified_name_hint": "InevitableLaws.truncSmoothDirichlet",
-          "line": 144
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_euler_product_exact",
-          "qualified_name_hint": "InevitableLaws.finite_euler_product_exact",
-          "line": 148
-        },
-        {
-          "kind": "theorem",
-          "name": "euler_product_infinite_limit",
-          "qualified_name_hint": "InevitableLaws.euler_product_infinite_limit",
-          "line": 166
-        },
-        {
-          "kind": "theorem",
-          "name": "riemann_fluctuation_open_firewall",
-          "qualified_name_hint": "InevitableLaws.riemann_fluctuation_open_firewall",
-          "line": 180
-        }
-      ],
-      "declaration_counts": {
-        "def": 6,
-        "theorem": 10
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f": {
       "byte_size": 27788,
       "line_count": 558,
@@ -430998,6 +430164,23 @@
         "def": 3,
         "theorem": 14
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "93248beb6974594aa14275cd25213b5748d33dc0a21e10c8fdbe7a907d8cec3d": {
+      "byte_size": 10553,
+      "line_count": 199,
+      "imports": [
+        "AlgebraicCancellation"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -461756,6 +460939,397 @@
       },
       "print_axioms_commands": 0
     },
+    "9f280b7de3d7427153a84bd44d6806cdbab0793c36f7ac5cb5f5b68a6d737192": {
+      "byte_size": 29551,
+      "line_count": 668,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "Mathlib.Analysis.Fourier.ZMod",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "expVal",
+          "qualified_name_hint": "InevitableLaws.expVal",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "centeredOp",
+          "qualified_name_hint": "InevitableLaws.centeredOp",
+          "line": 30
+        },
+        {
+          "kind": "def",
+          "name": "obsVar",
+          "qualified_name_hint": "InevitableLaws.obsVar",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "obsCov",
+          "qualified_name_hint": "InevitableLaws.obsCov",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "obsCommExp",
+          "qualified_name_hint": "InevitableLaws.obsCommExp",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredOp_isHermitian",
+          "qualified_name_hint": "InevitableLaws.centeredOp_isHermitian",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredOp_comm",
+          "qualified_name_hint": "InevitableLaws.centeredOp_comm",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "obsVar_nonneg",
+          "qualified_name_hint": "InevitableLaws.obsVar_nonneg",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_inner_flat",
+          "qualified_name_hint": "InevitableLaws.trace_inner_flat",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "frobenius_cauchy_schwarz",
+          "qualified_name_hint": "InevitableLaws.frobenius_cauchy_schwarz",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_density_reverse",
+          "qualified_name_hint": "InevitableLaws.trace_density_reverse",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "obsCommExp_real_zero",
+          "qualified_name_hint": "InevitableLaws.obsCommExp_real_zero",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "obsCommExp_norm",
+          "qualified_name_hint": "InevitableLaws.obsCommExp_norm",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "centered_trace_re_im",
+          "qualified_name_hint": "InevitableLaws.centered_trace_re_im",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "density_gram_trace",
+          "qualified_name_hint": "InevitableLaws.density_gram_trace",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "schrodinger_robertson_uncertainty",
+          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "schrodinger_robertson_uncertainty_norm",
+          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty_norm",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "heisenberg_robertson_uncertainty",
+          "qualified_name_hint": "InevitableLaws.heisenberg_robertson_uncertainty",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_xy_uncertainty_saturated",
+          "qualified_name_hint": "InevitableLaws.pauli_xy_uncertainty_saturated",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "commuting_observables_zero_bound",
+          "qualified_name_hint": "InevitableLaws.commuting_observables_zero_bound",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "commuting_eigenstate_zero_variances",
+          "qualified_name_hint": "InevitableLaws.commuting_eigenstate_zero_variances",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "commutator_antiHermitian",
+          "qualified_name_hint": "InevitableLaws.commutator_antiHermitian",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "stdAddChar_conj",
+          "qualified_name_hint": "InevitableLaws.stdAddChar_conj",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod_dft_parseval",
+          "qualified_name_hint": "InevitableLaws.zmod_dft_parseval",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "dft",
+          "qualified_name_hint": "InevitableLaws.dft",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_succ_eq",
+          "qualified_name_hint": "InevitableLaws.dft_succ_eq",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_parseval",
+          "qualified_name_hint": "InevitableLaws.dft_parseval",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "finSupport",
+          "qualified_name_hint": "InevitableLaws.finSupport",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_support_norm_sq",
+          "qualified_name_hint": "InevitableLaws.sum_support_norm_sq",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_pointwise_bound",
+          "qualified_name_hint": "InevitableLaws.dft_pointwise_bound",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "donoho_stark_fourier_uncertainty",
+          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "donoho_stark_fourier_uncertainty_nat",
+          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty_nat",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "deltaZero",
+          "qualified_name_hint": "InevitableLaws.deltaZero",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_delta_saturates",
+          "qualified_name_hint": "InevitableLaws.dft_delta_saturates",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "binEnt",
+          "qualified_name_hint": "InevitableLaws.binEnt",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_eq",
+          "qualified_name_hint": "InevitableLaws.binEnt_eq",
+          "line": 407
+        },
+        {
+          "kind": "def",
+          "name": "entGap",
+          "qualified_name_hint": "InevitableLaws.entGap",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "entGapDeriv",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "entGap_hasDerivAt",
+          "qualified_name_hint": "InevitableLaws.entGap_hasDerivAt",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "entGapDeriv_hasDerivAt",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv_hasDerivAt",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "entGapDeriv_concave",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv_concave",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "entGap_nonneg",
+          "qualified_name_hint": "InevitableLaws.entGap_nonneg",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_ge_quad_log2",
+          "qualified_name_hint": "InevitableLaws.binEnt_ge_quad_log2",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_offdiag_norm_sq_le",
+          "qualified_name_hint": "InevitableLaws.qubit_offdiag_norm_sq_le",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_bloch_ball",
+          "qualified_name_hint": "InevitableLaws.qubit_bloch_ball",
+          "line": 545
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0_measurement_probabilities",
+          "qualified_name_hint": "InevitableLaws.ket0_measurement_probabilities",
+          "line": 561
+        },
+        {
+          "kind": "theorem",
+          "name": "plus_measurement_probabilities",
+          "qualified_name_hint": "InevitableLaws.plus_measurement_probabilities",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_zero",
+          "qualified_name_hint": "InevitableLaws.binEnt_zero",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_one",
+          "qualified_name_hint": "InevitableLaws.binEnt_one",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_half",
+          "qualified_name_hint": "InevitableLaws.binEnt_half",
+          "line": 580
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_qubit_entropic_uncertainty",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+          "line": 584
+        },
+        {
+          "kind": "abbrev",
+          "name": "ketPlusState",
+          "qualified_name_hint": "InevitableLaws.ketPlusState",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_ket0_saturated",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_ket0_saturated",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_ketPlus_saturated",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_ketPlus_saturated",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_operational",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_operational",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "pointer_decoherence_z_entropy",
+          "qualified_name_hint": "InevitableLaws.pointer_decoherence_z_entropy",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "DimensionlessUncertaintyLaw",
+          "qualified_name_hint": "InevitableLaws.DimensionlessUncertaintyLaw",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionless_uncertainty_law",
+          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_law",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionless_uncertainty_paramIndep",
+          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_paramIndep",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "hbar_scale_firewall",
+          "qualified_name_hint": "InevitableLaws.hbar_scale_firewall",
+          "line": 660
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 12,
+        "theorem": 47
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9f3f4aaf9d6ffa45b0e5cf63a23b57a7341c3a2b5be059fae2430c2f45e1bb4f": {
       "byte_size": 12677,
       "line_count": 247,
@@ -471763,6 +471337,131 @@
       ],
       "declaration_counts": {
         "def": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4": {
+      "byte_size": 6979,
+      "line_count": 130,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "FormalProofArtifact",
+          "qualified_name_hint": "AlgebraicCancellation.FormalProofArtifact",
+          "line": 13
+        },
+        {
+          "kind": "def",
+          "name": "machineView",
+          "qualified_name_hint": "AlgebraicCancellation.machineView",
+          "line": 18
+        },
+        {
+          "kind": "def",
+          "name": "IsFaithful",
+          "qualified_name_hint": "AlgebraicCancellation.IsFaithful",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "interpretedTruth",
+          "qualified_name_hint": "AlgebraicCancellation.interpretedTruth",
+          "line": 25
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_verdict_situational_for_interpreted_truth",
+          "qualified_name_hint": "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "machine_view_cannot_certify_interpreted_truth",
+          "qualified_name_hint": "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "machine_view_closed_classifier",
+          "qualified_name_hint": "AlgebraicCancellation.machine_view_closed_classifier",
+          "line": 48
+        },
+        {
+          "kind": "inductive",
+          "name": "CancellationExperiment",
+          "qualified_name_hint": "AlgebraicCancellation.CancellationExperiment",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "cancellationPrediction",
+          "qualified_name_hint": "AlgebraicCancellation.cancellationPrediction",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicCancellationLaw",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationLaw",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraicCancellationLaw_holds",
+          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationLaw_holds",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicCancellationSystem",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationSystem",
+          "line": 82
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicSystemLaw",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicSystemLaw",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "algebraicCancellationWitness",
+          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationWitness",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_cancellation_firewall_not_entails",
+          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_cancellation_cannot_entail_target",
+          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_cannot_entail_target",
+          "line": 125
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "structure": 3,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -481852,73 +481551,6 @@
         "def": 25,
         "structure": 1,
         "theorem": 38
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9": {
-      "byte_size": 4784,
-      "line_count": 89,
-      "imports": [
-        "AlgebraicCancellation.ArithmeticCircuits",
-        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
-        "AlgebraicCancellation.BosonSamplingPermanent",
-        "AlgebraicCancellation.AlgebraicBooleanFirewall"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "PolynomialSize",
-          "qualified_name_hint": "AlgebraicCancellation.PolynomialSize",
-          "line": 11
-        },
-        {
-          "kind": "def",
-          "name": "benchmarkPrefix",
-          "qualified_name_hint": "AlgebraicCancellation.benchmarkPrefix",
-          "line": 13
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_prefix_cannot_classify_superpolynomial_size",
-          "qualified_name_hint": "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size",
-          "line": 17
-        },
-        {
-          "kind": "structure",
-          "name": "AlgebraicBenchmark",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark",
-          "line": 52
-        },
-        {
-          "kind": "def",
-          "name": "AlgebraicBenchmark.vp",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vp",
-          "line": 56
-        },
-        {
-          "kind": "def",
-          "name": "AlgebraicBenchmark.vnp",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vnp",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
-          "qualified_name_hint": "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
-          "line": 64
-        }
-      ],
-      "declaration_counts": {
-        "def": 4,
-        "structure": 1,
-        "theorem": 2
       },
       "textual_markers": {
         "sorry": [],
@@ -518357,200 +517989,6 @@
         "abbrev": 1,
         "def": 10,
         "theorem": 25
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "b3b788d1c23e0b99f302ddc2cc7d1d9f28619ca385cd6719edb48eb627daf248": {
-      "byte_size": 16487,
-      "line_count": 317,
-      "imports": [
-        "OperationalSpace.DonskerVaradhan",
-        "Becoming.Kernel.Modal",
-        "QuantumOperatorLayer",
-        "Mathlib.Analysis.SpecificLimits.Normed",
-        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
-        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "phaseFlow",
-          "qualified_name_hint": "InevitableLaws.phaseFlow",
-          "line": 19
-        },
-        {
-          "kind": "theorem",
-          "name": "phaseFlow_isUnitary",
-          "qualified_name_hint": "InevitableLaws.phaseFlow_isUnitary",
-          "line": 22
-        },
-        {
-          "kind": "theorem",
-          "name": "phaseFlow_add",
-          "qualified_name_hint": "InevitableLaws.phaseFlow_add",
-          "line": 30
-        },
-        {
-          "kind": "theorem",
-          "name": "phaseFlow_hasDerivAt_zero",
-          "qualified_name_hint": "InevitableLaws.phaseFlow_hasDerivAt_zero",
-          "line": 37
-        },
-        {
-          "kind": "theorem",
-          "name": "energy_proportional_to_frequency",
-          "qualified_name_hint": "InevitableLaws.energy_proportional_to_frequency",
-          "line": 44
-        },
-        {
-          "kind": "def",
-          "name": "planckPartition",
-          "qualified_name_hint": "InevitableLaws.planckPartition",
-          "line": 53
-        },
-        {
-          "kind": "def",
-          "name": "boseEinsteinOcc",
-          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc",
-          "line": 56
-        },
-        {
-          "kind": "def",
-          "name": "planckMeanEnergy",
-          "qualified_name_hint": "InevitableLaws.planckMeanEnergy",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "planckPartition_eq",
-          "qualified_name_hint": "InevitableLaws.planckPartition_eq",
-          "line": 61
-        },
-        {
-          "kind": "theorem",
-          "name": "boseEinsteinOcc_eq",
-          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc_eq",
-          "line": 67
-        },
-        {
-          "kind": "theorem",
-          "name": "planckMeanEnergy_eq",
-          "qualified_name_hint": "InevitableLaws.planckMeanEnergy_eq",
-          "line": 78
-        },
-        {
-          "kind": "def",
-          "name": "truncatedGibbs",
-          "qualified_name_hint": "InevitableLaws.truncatedGibbs",
-          "line": 83
-        },
-        {
-          "kind": "def",
-          "name": "oscillatorObjective",
-          "qualified_name_hint": "InevitableLaws.oscillatorObjective",
-          "line": 87
-        },
-        {
-          "kind": "theorem",
-          "name": "truncated_oscillator_gibbs_unique_optimum",
-          "qualified_name_hint": "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
-          "line": 94
-        },
-        {
-          "kind": "theorem",
-          "name": "truncated_planck_tendsto_exact",
-          "qualified_name_hint": "InevitableLaws.truncated_planck_tendsto_exact",
-          "line": 134
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_classical_equipartition_limit",
-          "qualified_name_hint": "InevitableLaws.planck_classical_equipartition_limit",
-          "line": 158
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_strictly_below_equipartition",
-          "qualified_name_hint": "InevitableLaws.planck_strictly_below_equipartition",
-          "line": 175
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_exp_half_bound",
-          "qualified_name_hint": "InevitableLaws.planck_exp_half_bound",
-          "line": 185
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_high_freq_exponential_suppression",
-          "qualified_name_hint": "InevitableLaws.planck_high_freq_exponential_suppression",
-          "line": 193
-        },
-        {
-          "kind": "def",
-          "name": "rayleighJeansDensity",
-          "qualified_name_hint": "InevitableLaws.rayleighJeansDensity",
-          "line": 208
-        },
-        {
-          "kind": "def",
-          "name": "planckSpectralDensity",
-          "qualified_name_hint": "InevitableLaws.planckSpectralDensity",
-          "line": 209
-        },
-        {
-          "kind": "theorem",
-          "name": "rayleighJeans_uv_catastrophe",
-          "qualified_name_hint": "InevitableLaws.rayleighJeans_uv_catastrophe",
-          "line": 211
-        },
-        {
-          "kind": "def",
-          "name": "stefanBoltzmannConst",
-          "qualified_name_hint": "InevitableLaws.stefanBoltzmannConst",
-          "line": 225
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_cubic_exponential_envelope",
-          "qualified_name_hint": "InevitableLaws.planck_cubic_exponential_envelope",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_uv_finite_and_stefan_boltzmann_scaling",
-          "qualified_name_hint": "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
-          "line": 240
-        },
-        {
-          "kind": "def",
-          "name": "dimensionlessPlanckLaws",
-          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws",
-          "line": 285
-        },
-        {
-          "kind": "theorem",
-          "name": "dimensionlessPlanckLaws_hold",
-          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws_hold",
-          "line": 292
-        },
-        {
-          "kind": "theorem",
-          "name": "planck_hbar_firewall",
-          "qualified_name_hint": "InevitableLaws.planck_hbar_firewall",
-          "line": 299
-        }
-      ],
-      "declaration_counts": {
-        "def": 10,
-        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -579323,6 +578761,229 @@
       },
       "print_axioms_commands": 0
     },
+    "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b": {
+      "byte_size": 16492,
+      "line_count": 335,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "QuantumOperatorLayer"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cubeVolume",
+          "qualified_name_hint": "InevitableLaws.cubeVolume",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "cubeBoundaryArea",
+          "qualified_name_hint": "InevitableLaws.cubeBoundaryArea",
+          "line": 24
+        },
+        {
+          "kind": "def",
+          "name": "boundaryBellEntropy",
+          "qualified_name_hint": "InevitableLaws.boundaryBellEntropy",
+          "line": 26
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_bell_pair_entropy",
+          "qualified_name_hint": "InevitableLaws.boundary_bell_pair_entropy",
+          "line": 28
+        },
+        {
+          "kind": "structure",
+          "name": "ExteriorRegister",
+          "qualified_name_hint": "InevitableLaws.ExteriorRegister",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "boundaryBellRegister",
+          "qualified_name_hint": "InevitableLaws.boundaryBellRegister",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_bell_register_entropy",
+          "qualified_name_hint": "InevitableLaws.boundary_bell_register_entropy",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_area_law_scales_below_volume",
+          "qualified_name_hint": "InevitableLaws.horizon_area_law_scales_below_volume",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_crossing_positive_entropy_production",
+          "qualified_name_hint": "InevitableLaws.horizon_crossing_positive_entropy_production",
+          "line": 85
+        },
+        {
+          "kind": "abbrev",
+          "name": "SpacetimeTensor",
+          "qualified_name_hint": "InevitableLaws.SpacetimeTensor",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiEta",
+          "qualified_name_hint": "InevitableLaws.minkowskiEta",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "IsNullVector",
+          "qualified_name_hint": "InevitableLaws.IsNullVector",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "null_cone_vanishing_iff_proportional_eta",
+          "qualified_name_hint": "InevitableLaws.null_cone_vanishing_iff_proportional_eta",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "T_unruh",
+          "qualified_name_hint": "InevitableLaws.T_unruh",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "deltaQ",
+          "qualified_name_hint": "InevitableLaws.deltaQ",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "deltaS",
+          "qualified_name_hint": "InevitableLaws.deltaS",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "jacobson_clausius_iff_einstein_form",
+          "qualified_name_hint": "InevitableLaws.jacobson_clausius_iff_einstein_form",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiTrace",
+          "qualified_name_hint": "InevitableLaws.minkowskiTrace",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_eta",
+          "qualified_name_hint": "InevitableLaws.minkowskiTrace_eta",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "einsteinTensor",
+          "qualified_name_hint": "InevitableLaws.einsteinTensor",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "horizonNewtonConstant",
+          "qualified_name_hint": "InevitableLaws.horizonNewtonConstant",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "jacobson_bianchi_fixes_newton_constant",
+          "qualified_name_hint": "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "planckLength",
+          "qualified_name_hint": "InevitableLaws.planckLength",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "locEnergyMin",
+          "qualified_name_hint": "InevitableLaws.locEnergyMin",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRadius",
+          "qualified_name_hint": "InevitableLaws.schwarzschildRadius",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_length_localization_wall",
+          "qualified_name_hint": "InevitableLaws.planck_length_localization_wall",
+          "line": 222
+        },
+        {
+          "kind": "abbrev",
+          "name": "MicroSpacetimeModel",
+          "qualified_name_hint": "InevitableLaws.MicroSpacetimeModel",
+          "line": 241
+        },
+        {
+          "kind": "abbrev",
+          "name": "PositiveHorizonScale",
+          "qualified_name_hint": "InevitableLaws.PositiveHorizonScale",
+          "line": 243
+        },
+        {
+          "kind": "structure",
+          "name": "HorizonParameters",
+          "qualified_name_hint": "InevitableLaws.HorizonParameters",
+          "line": 245
+        },
+        {
+          "kind": "structure",
+          "name": "SemiclassicalHorizonLaws",
+          "qualified_name_hint": "InevitableLaws.SemiclassicalHorizonLaws",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "semiclassical_horizon_laws_hold",
+          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_laws_hold",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "semiclassical_horizon_cannot_entail",
+          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_cannot_entail",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_gravity_open_boundary_firewall",
+          "qualified_name_hint": "InevitableLaws.quantum_gravity_open_boundary_firewall",
+          "line": 310
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 15,
+        "structure": 3,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c6d9b6da53dab174664fa94c1610e4a01b4fc662eedc2958af3b5d6b603b9e79": {
       "byte_size": 84901,
       "line_count": 1578,
@@ -589076,155 +588737,6 @@
         "abbrev": 1,
         "def": 3,
         "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b": {
-      "byte_size": 7859,
-      "line_count": 153,
-      "imports": [
-        "AlgebraicCancellation.ArithmeticCircuits",
-        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
-        "AlgebraicCancellation.BosonSamplingPermanent",
-        "Becoming.Kernel.Modal",
-        "Becoming.FinitePrefixFirewall",
-        "ProjectionAudit.Core",
-        "OperationalSpace.Base"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "ComplexityWorld",
-          "qualified_name_hint": "AlgebraicCancellation.ComplexityWorld",
-          "line": 13
-        },
-        {
-          "kind": "def",
-          "name": "BurgisserImplication",
-          "qualified_name_hint": "AlgebraicCancellation.BurgisserImplication",
-          "line": 19
-        },
-        {
-          "kind": "theorem",
-          "name": "algebraic_sep_cannot_entail_boolean_sep",
-          "qualified_name_hint": "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep",
-          "line": 23
-        },
-        {
-          "kind": "theorem",
-          "name": "burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
-          "qualified_name_hint": "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
-          "line": 35
-        },
-        {
-          "kind": "structure",
-          "name": "FormalProofArtifact",
-          "qualified_name_hint": "AlgebraicCancellation.FormalProofArtifact",
-          "line": 40
-        },
-        {
-          "kind": "def",
-          "name": "machineView",
-          "qualified_name_hint": "AlgebraicCancellation.machineView",
-          "line": 45
-        },
-        {
-          "kind": "def",
-          "name": "IsFaithful",
-          "qualified_name_hint": "AlgebraicCancellation.IsFaithful",
-          "line": 49
-        },
-        {
-          "kind": "def",
-          "name": "interpretedTruth",
-          "qualified_name_hint": "AlgebraicCancellation.interpretedTruth",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "kernel_verdict_situational_for_interpreted_truth",
-          "qualified_name_hint": "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth",
-          "line": 57
-        },
-        {
-          "kind": "theorem",
-          "name": "machine_view_cannot_certify_interpreted_truth",
-          "qualified_name_hint": "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "machine_view_closed_classifier",
-          "qualified_name_hint": "AlgebraicCancellation.machine_view_closed_classifier",
-          "line": 75
-        },
-        {
-          "kind": "inductive",
-          "name": "CancellationExperiment",
-          "qualified_name_hint": "AlgebraicCancellation.CancellationExperiment",
-          "line": 85
-        },
-        {
-          "kind": "def",
-          "name": "cancellationPrediction",
-          "qualified_name_hint": "AlgebraicCancellation.cancellationPrediction",
-          "line": 91
-        },
-        {
-          "kind": "def",
-          "name": "AlgebraicCancellationLaw",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationLaw",
-          "line": 100
-        },
-        {
-          "kind": "theorem",
-          "name": "algebraicCancellationLaw_holds",
-          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationLaw_holds",
-          "line": 102
-        },
-        {
-          "kind": "structure",
-          "name": "AlgebraicCancellationSystem",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationSystem",
-          "line": 109
-        },
-        {
-          "kind": "structure",
-          "name": "AlgebraicSystemLaw",
-          "qualified_name_hint": "AlgebraicCancellation.AlgebraicSystemLaw",
-          "line": 113
-        },
-        {
-          "kind": "def",
-          "name": "algebraicCancellationWitness",
-          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationWitness",
-          "line": 125
-        },
-        {
-          "kind": "theorem",
-          "name": "algebraic_cancellation_firewall_not_entails",
-          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails",
-          "line": 142
-        },
-        {
-          "kind": "theorem",
-          "name": "algebraic_cancellation_cannot_entail_target",
-          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_cannot_entail_target",
-          "line": 148
-        }
-      ],
-      "declaration_counts": {
-        "def": 7,
-        "inductive": 1,
-        "structure": 4,
-        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -651131,6 +650643,464 @@
         "def": 77,
         "inductive": 1,
         "theorem": 212
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "e1547ff34d2039f358df561e48acebcdc84ff3652308a3e93ce8c19529f87f14": {
+      "byte_size": 105083,
+      "line_count": 1974,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Evolution",
+        "Becoming.Interdependence",
+        "Becoming.BoundedSignificance",
+        "Becoming.Boundaries",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detProcess",
+          "qualified_name_hint": "EvolutionaryWay.detProcess",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "detOrbit",
+          "qualified_name_hint": "EvolutionaryWay.detOrbit",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_shift",
+          "qualified_name_hint": "EvolutionaryWay.det_orbit_shift",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_add",
+          "qualified_name_hint": "EvolutionaryWay.det_orbit_add",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_det_iff_orbit",
+          "qualified_name_hint": "EvolutionaryWay.reach_det_iff_orbit",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_eq",
+          "qualified_name_hint": "EvolutionaryWay.nat_sub_add_eq",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_assoc",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_assoc",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_eq_sub_sub",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_eq_sub_sub",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_lt_add_of_le_of_lt",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_lt_add_of_le_of_lt",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_lt_mul_left",
+          "qualified_name_hint": "EvolutionaryWay.nat_mul_lt_mul_left",
+          "line": 194
+        },
+        {
+          "kind": "structure",
+          "name": "EcoLineageState",
+          "qualified_name_hint": "EvolutionaryWay.EcoLineageState",
+          "line": 209
+        },
+        {
+          "kind": "inductive",
+          "name": "EcoMode",
+          "qualified_name_hint": "EvolutionaryWay.EcoMode",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "ecoStep",
+          "qualified_name_hint": "EvolutionaryWay.ecoStep",
+          "line": 223
+        },
+        {
+          "kind": "abbrev",
+          "name": "ecoProcess",
+          "qualified_name_hint": "EvolutionaryWay.ecoProcess",
+          "line": 233
+        },
+        {
+          "kind": "abbrev",
+          "name": "ecoOrbit",
+          "qualified_name_hint": "EvolutionaryWay.ecoOrbit",
+          "line": 238
+        },
+        {
+          "kind": "def",
+          "name": "ecoViable",
+          "qualified_name_hint": "EvolutionaryWay.ecoViable",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "ecoFlourishTarget",
+          "qualified_name_hint": "EvolutionaryWay.ecoFlourishTarget",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "keystone_orbit_closed_form",
+          "qualified_name_hint": "EvolutionaryWay.keystone_orbit_closed_form",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "short_horizon_favors_extractor",
+          "qualified_name_hint": "EvolutionaryWay.short_horizon_favors_extractor",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "long_horizon_eliminates_extractor",
+          "qualified_name_hint": "EvolutionaryWay.long_horizon_eliminates_extractor",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_crossover_phase_flip",
+          "qualified_name_hint": "EvolutionaryWay.horizon_crossover_phase_flip",
+          "line": 510
+        },
+        {
+          "kind": "inductive",
+          "name": "DiversityMode",
+          "qualified_name_hint": "EvolutionaryWay.DiversityMode",
+          "line": 555
+        },
+        {
+          "kind": "structure",
+          "name": "ShockState",
+          "qualified_name_hint": "EvolutionaryWay.ShockState",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "shockStep",
+          "qualified_name_hint": "EvolutionaryWay.shockStep",
+          "line": 565
+        },
+        {
+          "kind": "abbrev",
+          "name": "shockProcess",
+          "qualified_name_hint": "EvolutionaryWay.shockProcess",
+          "line": 581
+        },
+        {
+          "kind": "abbrev",
+          "name": "shockOrbit",
+          "qualified_name_hint": "EvolutionaryWay.shockOrbit",
+          "line": 586
+        },
+        {
+          "kind": "theorem",
+          "name": "diverse_keystone_survives_changing_shocks_vs_monoculture",
+          "qualified_name_hint": "EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "join_evolution_selection_and_interdependence",
+          "qualified_name_hint": "EvolutionaryWay.join_evolution_selection_and_interdependence",
+          "line": 734
+        },
+        {
+          "kind": "structure",
+          "name": "BiosphereState",
+          "qualified_name_hint": "EvolutionaryWay.BiosphereState",
+          "line": 752
+        },
+        {
+          "kind": "inductive",
+          "name": "BiospherePolicy",
+          "qualified_name_hint": "EvolutionaryWay.BiospherePolicy",
+          "line": 761
+        },
+        {
+          "kind": "def",
+          "name": "biosphereStep",
+          "qualified_name_hint": "EvolutionaryWay.biosphereStep",
+          "line": 766
+        },
+        {
+          "kind": "abbrev",
+          "name": "biosphereProcess",
+          "qualified_name_hint": "EvolutionaryWay.biosphereProcess",
+          "line": 782
+        },
+        {
+          "kind": "abbrev",
+          "name": "biosphereOrbit",
+          "qualified_name_hint": "EvolutionaryWay.biosphereOrbit",
+          "line": 787
+        },
+        {
+          "kind": "def",
+          "name": "biosphereOpenTarget",
+          "qualified_name_hint": "EvolutionaryWay.biosphereOpenTarget",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "reactive_post_hoc_selection_dies_on_single_biosphere",
+          "qualified_name_hint": "EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "parallel_ensemble_vs_single_biosphere_separation",
+          "qualified_name_hint": "EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation",
+          "line": 943
+        },
+        {
+          "kind": "theorem",
+          "name": "anticipatory_jiandao_preserves_single_biosphere",
+          "qualified_name_hint": "EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere",
+          "line": 991
+        },
+        {
+          "kind": "theorem",
+          "name": "join_mediated_latency_overshoot_wall",
+          "qualified_name_hint": "EvolutionaryWay.join_mediated_latency_overshoot_wall",
+          "line": 1058
+        },
+        {
+          "kind": "theorem",
+          "name": "infinite_horizon_selection_retains_clearer_over_dweller",
+          "qualified_name_hint": "EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller",
+          "line": 1091
+        },
+        {
+          "kind": "theorem",
+          "name": "retired_feeder_excluded_by_dynamic_dependence",
+          "qualified_name_hint": "EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence",
+          "line": 1113
+        },
+        {
+          "kind": "structure",
+          "name": "UncoupledBiosphereState",
+          "qualified_name_hint": "EvolutionaryWay.UncoupledBiosphereState",
+          "line": 1126
+        },
+        {
+          "kind": "inductive",
+          "name": "StrangerPolicy",
+          "qualified_name_hint": "EvolutionaryWay.StrangerPolicy",
+          "line": 1133
+        },
+        {
+          "kind": "def",
+          "name": "strangerStep",
+          "qualified_name_hint": "EvolutionaryWay.strangerStep",
+          "line": 1138
+        },
+        {
+          "kind": "abbrev",
+          "name": "strangerOrbit",
+          "qualified_name_hint": "EvolutionaryWay.strangerOrbit",
+          "line": 1147
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteHorizonCoreViabilityLaw",
+          "qualified_name_hint": "EvolutionaryWay.InfiniteHorizonCoreViabilityLaw",
+          "line": 1152
+        },
+        {
+          "kind": "def",
+          "name": "ProtectUncoupledStranger",
+          "qualified_name_hint": "EvolutionaryWay.ProtectUncoupledStranger",
+          "line": 1159
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_screening_paramIndep_of_uncoupled_stranger",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger",
+          "line": 1169
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaries_decompose_exact_step_to_shengsheng",
+          "qualified_name_hint": "EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng",
+          "line": 1242
+        },
+        {
+          "kind": "structure",
+          "name": "InternalConscience",
+          "qualified_name_hint": "EvolutionaryWay.InternalConscience",
+          "line": 1259
+        },
+        {
+          "kind": "def",
+          "name": "conscienceSelectedMode",
+          "qualified_name_hint": "EvolutionaryWay.conscienceSelectedMode",
+          "line": 1264
+        },
+        {
+          "kind": "def",
+          "name": "UnalienatedConscience",
+          "qualified_name_hint": "EvolutionaryWay.UnalienatedConscience",
+          "line": 1273
+        },
+        {
+          "kind": "theorem",
+          "name": "evolved_conscience_internalizes_long_horizon_viability",
+          "qualified_name_hint": "EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability",
+          "line": 1281
+        },
+        {
+          "kind": "theorem",
+          "name": "conscience_selection_across_generations",
+          "qualified_name_hint": "EvolutionaryWay.conscience_selection_across_generations",
+          "line": 1303
+        },
+        {
+          "kind": "structure",
+          "name": "SubstrateMorphism",
+          "qualified_name_hint": "EvolutionaryWay.SubstrateMorphism",
+          "line": 1346
+        },
+        {
+          "kind": "theorem",
+          "name": "substrate_universal_conscience_simulation",
+          "qualified_name_hint": "EvolutionaryWay.substrate_universal_conscience_simulation",
+          "line": 1358
+        },
+        {
+          "kind": "structure",
+          "name": "ConscienceConfig",
+          "qualified_name_hint": "EvolutionaryWay.ConscienceConfig",
+          "line": 1391
+        },
+        {
+          "kind": "def",
+          "name": "UnalienatedConfig",
+          "qualified_name_hint": "EvolutionaryWay.UnalienatedConfig",
+          "line": 1401
+        },
+        {
+          "kind": "def",
+          "name": "configMode",
+          "qualified_name_hint": "EvolutionaryWay.configMode",
+          "line": 1407
+        },
+        {
+          "kind": "theorem",
+          "name": "configMode_keystone_iff",
+          "qualified_name_hint": "EvolutionaryWay.configMode_keystone_iff",
+          "line": 1419
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_proxy_override_reopens_collapse",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_proxy_override_reopens_collapse",
+          "line": 1448
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_scale_mismatch_blinds_ancestral_conscience",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience",
+          "line": 1480
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_sealed_feedback_silences_conscience",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience",
+          "line": 1512
+        },
+        {
+          "kind": "theorem",
+          "name": "three_way_alienation_and_de_alienation_dichotomy",
+          "qualified_name_hint": "EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy",
+          "line": 1540
+        },
+        {
+          "kind": "structure",
+          "name": "RecoveryState",
+          "qualified_name_hint": "EvolutionaryWay.RecoveryState",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "recoveryStep",
+          "qualified_name_hint": "EvolutionaryWay.recoveryStep",
+          "line": 1578
+        },
+        {
+          "kind": "abbrev",
+          "name": "recoveryProcess",
+          "qualified_name_hint": "EvolutionaryWay.recoveryProcess",
+          "line": 1587
+        },
+        {
+          "kind": "abbrev",
+          "name": "recoveryOrbit",
+          "qualified_name_hint": "EvolutionaryWay.recoveryOrbit",
+          "line": 1591
+        },
+        {
+          "kind": "theorem",
+          "name": "de_alienation_recovery_requires_headroom",
+          "qualified_name_hint": "EvolutionaryWay.de_alienation_recovery_requires_headroom",
+          "line": 1600
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_firewall1_finite_calm_never_certifies",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies",
+          "line": 1785
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_firewall2_selection_never_entails_unrestricted",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted",
+          "line": 1874
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_way_core_master_theorem",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_way_core_master_theorem",
+          "line": 1891
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 9,
+        "def": 16,
+        "inductive": 4,
+        "structure": 8,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],

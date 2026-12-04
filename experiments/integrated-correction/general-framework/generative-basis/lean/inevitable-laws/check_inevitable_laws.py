@@ -57,7 +57,6 @@ EXPECTED = {
         prime_catalog_lawvere_incomplete nat_add_mul_hom_rigid
         distinct_primes_crt_fiber_independence periodic_additive_projection_blind_to_primality
         smoothVal_injective finite_euler_product_exact euler_product_infinite_limit
-        riemann_fluctuation_open_firewall
     '''.split(),
     PACKAGE: '''
         observation_exact_classifier_iff_not_situational cz_purified_bell_action
@@ -235,7 +234,7 @@ def check_frozen(evidence):
             f"branch edits or dirty frozen paths: {evidence['diff_merge_base'] + evidence['status']}")
 
 
-def lean_context(build, jobs=1):
+def lean_context(build, jobs=2):
     toolchain = (LEAN_ROOT / 'lean-toolchain').read_text().strip()
     env = dict(os.environ)
     env.pop('LEAN_PATH', None)
@@ -326,13 +325,13 @@ def lake_no_build_check(targets: list[str], lean_root: Path = LEAN_ROOT) -> tupl
 
 def compute_lake_file_hashes(paths: list[Path], context) -> dict[Path, str]:
     """Compute Lake's `UInt64` file hash directly from on-disk bytes (never reading `.hash` sidecars)."""
-    binary, env, _ = context
+    binary, env, jobs = context
     lines = ['import Lake.Build.Trace', 'open Lake in', '#eval show IO Unit from do']
     for idx, p in enumerate(paths):
         escaped = str(p).replace('\\', '\\\\').replace('"', '\\"')
         lines.append(f'  let h{idx} ← computeFileHash "{escaped}"')
         lines.append(f'  IO.println s!"{idx}\\t{{h{idx}.toString}}"')
-    proc = subprocess.run([binary, '--stdin'], input='\n'.join(lines) + '\n',
+    proc = subprocess.run([binary, f'-j{jobs}', '--stdin'], input='\n'.join(lines) + '\n',
                           env=env, capture_output=True, text=True)
     require(proc.returncode == 0, f'Lake.computeFileHash failed:\n{proc.stdout}{proc.stderr}')
     out = {}
@@ -597,8 +596,10 @@ def audit_environment(build, context, modules, declarations, decl_lines=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--skip-tampers', action='store_true')
-    parser.add_argument('--jobs', type=int, default=1)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--skip-tampers', action='store_true')
+    modes.add_argument('--check-only', action='store_true', help='repeat verification without replacing the receipt')
+    parser.add_argument('--jobs', type=int, default=2)
     args = parser.parse_args()
     receipt = {
         'row': 'CFP3',
@@ -644,6 +645,18 @@ def main():
             receipt['status'] = 'passed'
     except (OSError, RuntimeError, ValueError, KeyError) as error:
         receipt['error'] = str(error)
+    if args.check_only:
+        if receipt['status'] != 'passed':
+            print(receipt['error'])
+            return 1
+        saved = json.loads((HERE / 'inevitable-laws-verification.json').read_text())
+        check_frozen(saved['frozen'])
+        # A receipt can be replayed from another checkout or after main advances.
+        for key in ('repo_root', 'main', 'head', 'diff_main_tip'):
+            receipt['frozen'][key] = saved['frozen'][key]
+        require(saved == receipt, 'stored receipt differs from live verification')
+        print('InevitableLaws receipt checked against live compilation and tamper controls.')
+        return 0
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=HERE, delete=False) as out:
         json.dump(receipt, out, ensure_ascii=False, indent=2, sort_keys=True)
         out.write('\n')

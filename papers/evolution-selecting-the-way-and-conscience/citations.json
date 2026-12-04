@@ -5,7 +5,7 @@
   "path_base": "repository root",
   "header_convention": "Whitespace-normalized complete declaration before the outer proof delimiter; nested let assignments retained.",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-  "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80",
+  "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4",
   "anchors": [
     {
       "id": "E1.1",
@@ -17,7 +17,7 @@
       "axioms": [],
       "header_signature": "theorem keystone_orbit_closed_form (floor renew rExt rKey dExt dKey pop₀ pool₀ popTarget : Nat) (hFloor : floor ≤ pool₀) (hSust : dKey ≤ renew) (hGrow : 0 < rKey) : (∀ t : Nat, ecoOrbit .keystone floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t = ⟨pop₀ + t * rKey, pool₀ + t * (renew - dKey)⟩) ∧ Viability.Kernel (ecoProcess .keystone floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ OpenFuture (ecoProcess .keystone floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.2",
@@ -29,7 +29,7 @@
       "axioms": [],
       "header_signature": "theorem short_horizon_favors_extractor (floor renew rExt rKey dExt dKey pop₀ pool₀ H : Nat) (hFaster : rKey < rExt) (hOver : renew < dExt) (hSust : dKey ≤ renew) (hBuf : floor + H * (dExt - renew) ≤ pool₀) : (∀ t : Nat, t ≤ H → ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t = ⟨pop₀ + t * rExt, pool₀ - t * (dExt - renew)⟩ ∧ floor ≤ (ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t).pool) ∧ (∀ t : Nat, 1 ≤ t → t ≤ H → (ecoOrbit .keystone floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t).pop < (ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t).pop)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.3",
@@ -41,7 +41,7 @@
       "axioms": [],
       "header_signature": "theorem long_horizon_eliminates_extractor (floor renew rExt rKey dExt dKey pop₀ pool₀ K popTarget : Nat) (hFloorPos : 0 < floor) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : (∀ m : Nat, ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m) = ⟨0, 0⟩) ∧ ¬ Viability.Kernel (ecoProcess .extractor floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ ¬ OpenFuture (ecoProcess .extractor floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.4",
@@ -53,7 +53,7 @@
       "axioms": [],
       "header_signature": "theorem horizon_crossover_phase_flip (floor renew rExt rKey dExt dKey pop₀ pool₀ H_short K popTarget : Nat) (hFloorPos : 0 < floor) (hGrowKey : 0 < rKey) (hFaster : rKey < rExt) (hOver : renew < dExt) (hSust : dKey ≤ renew) (hShortBuf : floor + H_short * (dExt - renew) ≤ pool₀) (hLongExceed : pool₀ < floor + K * (dExt - renew)) : (∀ t : Nat, 1 ≤ t → t ≤ H_short → (ecoOrbit .keystone floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t).pop < (ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ t).pop) ∧ (∀ m : Nat, (ecoOrbit .extractor floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m)).pop = 0 ∧ 0 < (ecoOrbit .keystone floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m)).pop) ∧ (Viability.Kernel (ecoProcess .keystone floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ OpenFuture (ecoProcess .keystone floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩) ∧ (¬ Viability.Kernel (ecoProcess .extractor floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ ¬ OpenFuture (ecoProcess .extractor floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.5",
@@ -65,7 +65,7 @@
       "axioms": [],
       "header_signature": "theorem diverse_keystone_survives_changing_shocks_vs_monoculture (shock : Nat → Bool) (floor gMono gDiv mass₀ H tShock : Nat) (hFloorPos : 0 < floor) (hMass : floor ≤ mass₀) (hMonoFast : gDiv < gMono) (hCalm : ∀ k : Nat, k < H → shock k = false) (hHit : shock tShock = true) : (∀ t : Nat, 1 ≤ t → t ≤ H → (shockOrbit .diverseKeystone shock gMono gDiv ⟨0, mass₀⟩ t).mass < (shockOrbit .monoculture shock gMono gDiv ⟨0, mass₀⟩ t).mass) ∧ (∀ m : Nat, (shockOrbit .monoculture shock gMono gDiv ⟨0, mass₀⟩ (tShock + 1 + m)).mass = 0) ∧ ¬ Viability.Kernel (shockProcess .monoculture shock gMono gDiv) (fun s => floor ≤ s.mass) ⟨0, mass₀⟩ ∧ Viability.Kernel (shockProcess .diverseKeystone shock gMono gDiv) (fun s => floor ≤ s.mass) ⟨0, mass₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.6",
@@ -77,7 +77,7 @@
       "axioms": [],
       "header_signature": "theorem join_evolution_selection_and_interdependence {α : Type} (ps : List α) (kids : α → List α) (a b : α → Nat) : (offspring ps kids b + lowered ps kids a b = selected ps kids a + raised ps kids a b) ∧ (∀ f g, Overshoot.flow.WithinFeeding Overshoot.web f g) ∧ (∀ n f, ¬ Overshoot.web.Supported (n + 2) f) ∧ (∀ n f x, ¬ Overshoot.flow.DescendsAt Overshoot.web (n + 2) x f) ∧ (∀ t f, Overshoot.steadyWeb.active t f ∧ Overshoot.steadyWeb.Supported t f)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.7",
@@ -93,7 +93,7 @@
       ],
       "header_signature": "theorem geometric_sum_identity (γ : ℝ) (T : ℕ) (hγ : γ ≠ 1) : ∑ t ∈ Finset.range T, γ ^ t = (1 - γ ^ T) / (1 - γ)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.8",
@@ -109,7 +109,7 @@
       ],
       "header_signature": "theorem horizon_discounted_fitness_crossover (γ gKey gExt : ℝ) (T : ℕ) (hγ1 : γ < 1) (hKey : 0 < gKey) (hExt : gKey < gExt) : (V_ext γ T gExt < V_key γ gKey ↔ 1 - gKey / gExt < γ ^ T) ∧ (V_key γ gKey < V_ext γ T gExt ↔ γ ^ T < 1 - gKey / gExt)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.9",
@@ -125,7 +125,7 @@
       ],
       "header_signature": "theorem concrete_horizon_crossover_witness : V_key (1/2) 1 = 2 ∧ V_ext (1/2) 2 2 = 3 ∧ V_key (1/2) 1 < V_ext (1/2) 2 2 ∧ V_ext (4/5) 2 2 = 18/5 ∧ V_key (4/5) 1 = 5 ∧ V_ext (4/5) 2 2 < V_key (4/5) 1",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E1.10",
@@ -141,7 +141,7 @@
       ],
       "header_signature": "theorem monoculture_vs_diverse_keystone_multiplicative_viability (mass a b c : ℝ) (k : ℕ) (hm : 0 < mass) (hb : 1 < b) (ha : b < a) (hc : 0 < c) (hcycle : 1 < b ^ k * c) : (∀ t : ℕ, 0 < t → t < k → mass * b ^ t < monoPop mass a k t) ∧ (∀ t : ℕ, k ≤ t → monoPop mass a k t = 0) ∧ (∀ n : ℕ, 0 < diversePop mass b c k n) ∧ (∀ M : ℝ, ∃ n : ℕ, M < diversePop mass b c k n)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.1",
@@ -153,7 +153,7 @@
       "axioms": [],
       "header_signature": "theorem reactive_post_hoc_selection_dies_on_single_biosphere (floor renew dExt dKey switchCost pool₀ K : Nat) (hFloorPos : 0 < floor) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : (∀ m : Nat, (biosphereOrbit .reactiveTrial floor renew dExt dKey switchCost ⟨.extractor, pool₀⟩ (K + 1 + m)).pool = 0) ∧ ¬ Viability.Kernel (biosphereProcess .reactiveTrial floor renew dExt dKey switchCost) (fun s => floor ≤ s.pool) ⟨.extractor, pool₀⟩ ∧ ¬ OpenFuture (biosphereProcess .reactiveTrial floor renew dExt dKey switchCost) (biosphereOpenTarget floor) ⟨.extractor, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.2",
@@ -165,7 +165,7 @@
       "axioms": [],
       "header_signature": "theorem parallel_ensemble_vs_single_biosphere_separation (floor renew dExt dKey switchCost pool₀ K : Nat) (hFloorPos : 0 < floor) (hFloor : floor ≤ pool₀) (hOver : renew < dExt) (hSust : dKey ≤ renew) (hExceed : pool₀ < floor + K * (dExt - renew)) : (∀ t : Nat, floor ≤ (biosphereOrbit .reactiveTrial floor renew dExt dKey switchCost ⟨.keystone, pool₀⟩ t).pool) ∧ (∀ m : Nat, (biosphereOrbit .reactiveTrial floor renew dExt dKey switchCost ⟨.extractor, pool₀⟩ (K + 1 + m)).pool = 0) ∧ ¬ OpenFuture (biosphereProcess .reactiveTrial floor renew dExt dKey switchCost) (biosphereOpenTarget floor) ⟨.extractor, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.3",
@@ -177,7 +177,7 @@
       "axioms": [],
       "header_signature": "theorem anticipatory_jiandao_preserves_single_biosphere (floor renew dExt dKey switchCost pool₀ : Nat) (hHead : floor + switchCost ≤ pool₀) (hSust : dKey ≤ renew) : (∀ t : Nat, biosphereOrbit .anticipatoryJianDao floor renew dExt dKey switchCost ⟨.extractor, pool₀⟩ (t + 1) = ⟨.keystone, (pool₀ - switchCost) + t * (renew - dKey)⟩) ∧ Viability.Kernel (biosphereProcess .anticipatoryJianDao floor renew dExt dKey switchCost) (fun s => floor ≤ s.pool) ⟨.extractor, pool₀⟩ ∧ OpenFuture (biosphereProcess .anticipatoryJianDao floor renew dExt dKey switchCost) (biosphereOpenTarget floor) ⟨.extractor, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.4",
@@ -189,7 +189,7 @@
       "axioms": [],
       "header_signature": "theorem join_mediated_latency_overshoot_wall {S' Dist : Type} (S : DownstreamConcernAndMediatedReturn.MediatedChainSpec) (M : CausalConeDownstream.AdaptiveMech S' (Option Bool) Bool Dist) (δ : Nat → Dist) : (DownstreamConcernAndMediatedReturn.mediatedLatency S + 1 ≤ 2 * S.reserve → (∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S) true) (CausalConeDownstream.hedgeLatchMech S.reserve) (fun _ => ()) 0 (S.reserve + 1) t).d) ∧ (∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S) false) (CausalConeDownstream.hedgeLatchMech S.reserve) (fun _ => ()) 0 (S.reserve + 1) t).d)) ∧ (2 * S.reserve + 1 ≤ DownstreamConcernAndMediatedReturn.mediatedLatency S + 1 → ¬ ((∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S) true) M δ 0 (S.reserve + 1) t).d) ∧ (∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S) false) M δ 0 (S.reserve + 1) t).d)))",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.5",
@@ -205,7 +205,7 @@
       ],
       "header_signature": "theorem precommit_reserve_closed_form (r₀ floor renew dKey : ℝ) (hFloor : floor ≤ r₀) (hCap : dKey ≤ renew) : (∀ n : ℕ, iterMap (fun r : ℝ => r + (renew - dKey)) n r₀ = r₀ + (n : ℝ) * (renew - dKey)) ∧ (∀ t : ℝ, 0 ≤ t → floor ≤ r₀ + t * (renew - dKey)) ∧ Viability.Kernel (OperationalSpace.detProcess (fun r : ℝ => r + (renew - dKey))) (fun r => floor ≤ r) r₀",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E2.6",
@@ -221,7 +221,7 @@
       ],
       "header_signature": "theorem fast_iteration_latency_overshoot_wall (r₀ floor v τ renew dKey : ℝ) (hv : 0 < v) (hτ : 0 < τ) (hFloor : floor ≤ r₀) (hOver : r₀ - floor < v * τ) (hCap : dKey ≤ renew) : r₀ - v * τ < floor ∧ (∃ t : ℝ, 0 < t ∧ t < τ ∧ r₀ - v * t < floor) ∧ (∀ n : ℕ, iterMap (fun r : ℝ => r + (renew - dKey)) n r₀ = r₀ + (n : ℝ) * (renew - dKey)) ∧ (∀ t : ℝ, 0 ≤ t → floor ≤ r₀ + t * (renew - dKey)) ∧ Viability.Kernel (OperationalSpace.detProcess (fun r : ℝ => r + (renew - dKey))) (fun r => floor ≤ r) r₀",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E3.1",
@@ -233,7 +233,7 @@
       "axioms": [],
       "header_signature": "theorem infinite_horizon_selection_retains_clearer_over_dweller {Pos : Type} {l : Nat → Clearing.Place → Nat} (without : Clearing.flow.WithheldLevels Clearing.clearerPart Clearing.web l) {sig : Pos → Nat → Clearing.Formation → Prop} (unrestricted : Unrestricted sig) (p : Pos) : (∀ t f, Clearing.flow.WithinFeeding Clearing.web .clearer f → Clearing.web.Supported t f) ∧ (∀ t, Clearing.web.active t .clearer) ∧ (∀ n, ¬ Clearing.web.Supported (n + 2) .dweller) ∧ ¬ Clearing.flow.WithinFeeding Clearing.web .clearer .dweller ∧ Clearing.web.Retains (bounded (Clearing.flow.WithinFeeding Clearing.web)) .clearer Clearing.web.level l ∧ ¬ Clearing.web.Retains sig p Clearing.web.level l",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E3.2",
@@ -245,7 +245,7 @@
       "axioms": [],
       "header_signature": "theorem retired_feeder_excluded_by_dynamic_dependence {F C : Type} {L : Flow F C} {W : Web F C} {sig : F → Nat → F → Prop} (unrestricted : Unrestricted sig) {p h : F} (ne : p ≠ h) {T : Nat} (quits : ∀ t x c, T ≤ t → W.requires t x c → h ∈ L.present t → ¬ 0 < L.give t h c) {l l' : Nat → C → Nat} (only : ∀ t f, W.Admits (l' t) t f → W.Admits (l t) t f ∨ (f = h ∧ T ≤ t)) {t : Nat} (admits : W.Admits (l' t) t h) (lost : ¬ W.Admits (l t) t h) : W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l' ∧ ¬ W.Retains sig p l l'",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E3.3",
@@ -257,7 +257,7 @@
       "axioms": [],
       "header_signature": "theorem evolutionary_screening_paramIndep_of_uncoupled_stranger (floor rEgo rKey rStr : Nat) (hFloorPos : 0 < floor) (hEgo : floor ≤ rEgo) (hKey : floor ≤ rKey) (hStr : floor ≤ rStr) : (∀ pol : StrangerPolicy, InfiniteHorizonCoreViabilityLaw floor rEgo rKey rStr () pol) ∧ ProtectUncoupledStranger floor rEgo rKey rStr .protectStranger ∧ (strangerOrbit .extractStranger ⟨rEgo, rKey, rStr⟩ rStr).strangerPool = 0 ∧ ¬ ProtectUncoupledStranger floor rEgo rKey rStr .extractStranger ∧ ParamIndep (InfiniteHorizonCoreViabilityLaw floor rEgo rKey rStr) ∧ ¬ (∀ d pol, InfiniteHorizonCoreViabilityLaw floor rEgo rKey rStr d pol → ProtectUncoupledStranger floor rEgo rKey rStr pol)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E3.4",
@@ -269,7 +269,7 @@
       "axioms": [],
       "header_signature": "theorem boundaries_decompose_exact_step_to_shengsheng {F Pos : Type} (rel : F → F → Prop) (center : Pos → F) {sig : Pos → Nat → F → Prop} (centers : ∀ g, ∃ q, WithinClosure rel (center q) g) (presupposed : ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) : (Unrestricted sig ↔ ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p) ∧ BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ∧ ((∀ p, BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ↔ StandpointInvariant sig)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E4.1",
@@ -281,7 +281,7 @@
       "axioms": [],
       "header_signature": "theorem evolved_conscience_internalizes_long_horizon_viability (c : InternalConscience) (hUnal : UnalienatedConscience c) (floor renew rExt rKey dExt dKey pop₀ pool₀ popTarget : Nat) (hFloor : floor ≤ pool₀) (hSust : dKey ≤ renew) (hGrow : 0 < rKey) : conscienceSelectedMode c = .keystone ∧ Viability.Kernel (ecoProcess (conscienceSelectedMode c) floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ OpenFuture (ecoProcess (conscienceSelectedMode c) floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E4.2",
@@ -293,7 +293,7 @@
       "axioms": [],
       "header_signature": "theorem conscience_selection_across_generations (cGood cMyopic : InternalConscience) (hGood : UnalienatedConscience cGood) (hMyopic : cMyopic.approves .extractor = true) (floor renew rExt rKey dExt dKey pop₀ pool₀ K : Nat) (hFloorPos : 0 < floor) (hFloor : floor ≤ pool₀) (hGrow : 0 < rKey) (hOver : renew < dExt) (hSust : dKey ≤ renew) (hExceed : pool₀ < floor + K * (dExt - renew)) : ∀ m : Nat, (ecoOrbit (conscienceSelectedMode cMyopic) floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m)).pop = 0 ∧ 0 < (ecoOrbit (conscienceSelectedMode cGood) floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m)).pop ∧ floor ≤ (ecoOrbit (conscienceSelectedMode cGood) floor renew rExt rKey dExt dKey ⟨pop₀, pool₀⟩ (K + 1 + m)).pool",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E4.3",
@@ -305,7 +305,7 @@
       "axioms": [],
       "header_signature": "theorem substrate_universal_conscience_simulation {S₁ S₂ : Type} {step₁ : S₁ → S₁} {V₁ : S₁ → Prop} {step₂ : S₂ → S₂} {V₂ : S₂ → Prop} (φ : SubstrateMorphism step₁ V₁ step₂ V₂) (s₀ : S₁) : (∀ t : Nat, φ.map (detOrbit step₁ s₀ t) = detOrbit step₂ (φ.map s₀) t) ∧ (Viability.Kernel (detProcess step₁) V₁ s₀ ↔ Viability.Kernel (detProcess step₂) V₂ (φ.map s₀))",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E4.4",
@@ -321,7 +321,7 @@
       ],
       "header_signature": "theorem conscience_horizon_compression_bound (γ gExt gKey penalty : ℝ) (T : ℕ) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hKey : 0 < gKey) (hPenalty : gExt - gKey < penalty) (hT : 1 ≤ T) : gExt - penalty < gKey ∧ V_ext_penalized γ T gExt penalty < V_key γ gKey",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.1",
@@ -333,7 +333,7 @@
       "axioms": [],
       "header_signature": "theorem alienation_by_proxy_override_reopens_collapse (cfg : ConscienceConfig) (hOpen : cfg.channelOpen = true) (hRad : cfg.rAction ≤ cfg.rPerceived) (hOverride : cfg.wC * cfg.harmSignal < cfg.wP * cfg.proxyGain) (floor renew rExt rKey dExt dKey pop₀ pool₀ K popTarget : Nat) (hFloorPos : 0 < floor) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : configMode cfg = .extractor ∧ ¬ Viability.Kernel (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ ¬ OpenFuture (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.2",
@@ -345,7 +345,7 @@
       "axioms": [],
       "header_signature": "theorem alienation_by_scale_mismatch_blinds_ancestral_conscience (cfg : ConscienceConfig) (hOpen : cfg.channelOpen = true) (hScale : cfg.rPerceived < cfg.rAction) (hWeight : cfg.wP * cfg.proxyGain ≤ cfg.wC * cfg.harmSignal) (floor renew rExt rKey dExt dKey pop₀ pool₀ K popTarget : Nat) (hFloorPos : 0 < floor) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : configMode cfg = .extractor ∧ ¬ Viability.Kernel (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ ¬ OpenFuture (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.3",
@@ -357,7 +357,7 @@
       "axioms": [],
       "header_signature": "theorem alienation_by_sealed_feedback_silences_conscience (cfg : ConscienceConfig) (hClosed : cfg.channelOpen = false) (hRad : cfg.rAction ≤ cfg.rPerceived) (hWeight : cfg.wP * cfg.proxyGain ≤ cfg.wC * cfg.harmSignal) (floor renew rExt rKey dExt dKey pop₀ pool₀ K popTarget : Nat) (hFloorPos : 0 < floor) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : configMode cfg = .extractor ∧ ¬ Viability.Kernel (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩ ∧ ¬ OpenFuture (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.4",
@@ -369,7 +369,7 @@
       "axioms": [],
       "header_signature": "theorem three_way_alienation_and_de_alienation_dichotomy (cfg : ConscienceConfig) (floor renew rExt rKey dExt dKey pop₀ pool₀ K popTarget : Nat) (hFloorPos : 0 < floor) (hFloor : floor ≤ pool₀) (hGrow : 0 < rKey) (hSust : dKey ≤ renew) (hOver : renew < dExt) (hExceed : pool₀ < floor + K * (dExt - renew)) : (UnalienatedConfig cfg ↔ Viability.Kernel (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoViable floor) ⟨pop₀, pool₀⟩) ∧ (UnalienatedConfig cfg → OpenFuture (ecoProcess (configMode cfg) floor renew rExt rKey dExt dKey) (ecoFlourishTarget floor popTarget) ⟨pop₀, pool₀⟩)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.5",
@@ -381,7 +381,7 @@
       "axioms": [],
       "header_signature": "theorem de_alienation_recovery_requires_headroom (tTurn floor renew dExt dKey pool₀ : Nat) (hFloorPos : 0 < floor) (hSust : dKey ≤ renew) (hOver : renew < dExt) : (floor + tTurn * (dExt - renew) ≤ pool₀ → Viability.Kernel (recoveryProcess tTurn floor renew dExt dKey) (fun s => floor ≤ s.pool) ⟨0, pool₀⟩) ∧ (pool₀ < floor + tTurn * (dExt - renew) → (∀ m : Nat, (recoveryOrbit tTurn floor renew dExt dKey ⟨0, pool₀⟩ (tTurn + 1 + m)).pool = 0) ∧ ¬ Viability.Kernel (recoveryProcess tTurn floor renew dExt dKey) (fun s => floor ≤ s.pool) ⟨0, pool₀⟩)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.6",
@@ -397,7 +397,7 @@
       ],
       "header_signature": "theorem quantitative_alienation_threshold_dichotomy (wP wC proxyExt proxyKey harmExt harmKey : ℝ) : (wP * proxyExt - wC * harmExt > wP * proxyKey - wC * harmKey ↔ wP * (proxyExt - proxyKey) > wC * (harmExt - harmKey)) ∧ (wP * proxyKey - wC * harmKey ≥ wP * proxyExt - wC * harmExt ↔ wP * (proxyExt - proxyKey) ≤ wC * (harmExt - harmKey))",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.7",
@@ -413,7 +413,7 @@
       ],
       "header_signature": "theorem de_alienation_continuous_headroom_window (r₀ floor renew dExt dKey : ℝ) (tTurn : ℕ) (hCap : dKey ≤ renew) (hExt : renew < dExt) : (Viability.Kernel (OperationalSpace.detProcess (fun n : ℕ => n + 1)) (fun n => floor ≤ recoveryReserve r₀ renew dExt dKey tTurn n) 0 ↔ (tTurn : ℝ) * (dExt - renew) ≤ r₀ - floor) ∧ ((tTurn : ℝ) * (dExt - renew) ≤ r₀ - floor → ∀ t : ℝ, 0 ≤ t → floor ≤ recoveryReserve r₀ renew dExt dKey tTurn t) ∧ (r₀ - floor < (tTurn : ℝ) * (dExt - renew) → recoveryReserve r₀ renew dExt dKey tTurn tTurn < floor)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E5.8",
@@ -429,7 +429,7 @@
       ],
       "header_signature": "theorem anytime_alienation_monitoring_bridge (K : List Bool → ObservationalFidelity.FinDist Bool) (p₀ α : ℝ) (hα : 0 < α) (hp0 : 0 < p₀) (hp1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) : ProbeSeparation ∧ AnytimeBound K p₀ α",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E6.1",
@@ -441,19 +441,19 @@
       "axioms": [],
       "header_signature": "theorem evolutionary_firewall1_finite_calm_never_certifies (upStream : Nat → Nat) (drainMax T : Nat) : ∃ trGood trBad : Nat → PremiseRecognition.ConePlantState, (∀ t, PremiseRecognition.conePlantUpObs (trGood t) = upStream t) ∧ (∀ t, PremiseRecognition.conePlantUpObs (trBad t) = upStream t) ∧ (∀ t, t ≤ T → trGood t = trBad t) ∧ PremiseRecognition.conePlantPremise drainMax trGood ∧ (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧ (trBad (T + 1 + k)).downBreach = false ∧ (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ drainMax)) ∧ (∀ m : PremiseRecognition.PremiseMonitor Nat, PremiseRecognition.MonitorSound (PremiseRecognition.conePlantPremise drainMax) PremiseRecognition.conePlantUpObs m → ∀ t, t ≤ T → m.refutes (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf PremiseRecognition.conePlantUpObs trBad) t) = false ∧ PremiseRecognition.monitorVerdict m (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf PremiseRecognition.conePlantUpObs trBad) t) = Undecided.Value.u)",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E6.2",
       "module": "EvolutionaryWayCore",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean",
-      "full_name": "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
+      "full_name": "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted",
       "kind": "theorem",
       "line": 1874,
       "axioms": [],
-      "header_signature": "theorem evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality {D V : Type} {law : D → V → Prop} {Target : V → Prop} (hInd : ParamIndep law) {d : D} {v v₀ : V} (hSat : law d v) (hCounter : ¬ Target v₀) : ¬ (∀ d' v', law d' v' → Target v')",
+      "header_signature": "theorem evolutionary_firewall2_selection_never_entails_unrestricted {D V : Type} {law : D → V → Prop} {Target : V → Prop} (hInd : ParamIndep law) {d : D} {v v₀ : V} (hSat : law d v) (hCounter : ¬ Target v₀) : ¬ (∀ d' v', law d' v' → Target v')",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E6.3",
@@ -465,7 +465,7 @@
       "axioms": [],
       "header_signature": "theorem evolutionary_way_core_master_theorem : ((∀ t : Nat, 1 ≤ t → t ≤ 3 → (ecoOrbit .keystone 2 1 3 1 2 1 ⟨1, 5⟩ t).pop < (ecoOrbit .extractor 2 1 3 1 2 1 ⟨1, 5⟩ t).pop) ∧ (∀ m : Nat, (ecoOrbit .extractor 2 1 3 1 2 1 ⟨1, 5⟩ (4 + 1 + m)).pop = 0 ∧ 0 < (ecoOrbit .keystone 2 1 3 1 2 1 ⟨1, 5⟩ (4 + 1 + m)).pop)) ∧ ((∀ t : Nat, 1 ≤ t → t ≤ 2 → (shockOrbit .diverseKeystone (fun n => Nat.ble 2 n) 3 1 ⟨0, 2⟩ t).mass < (shockOrbit .monoculture (fun n => Nat.ble 2 n) 3 1 ⟨0, 2⟩ t).mass) ∧ ¬ Viability.Kernel (shockProcess .monoculture (fun n => Nat.ble 2 n) 3 1) (fun s => 2 ≤ s.mass) ⟨0, 2⟩ ∧ Viability.Kernel (shockProcess .diverseKeystone (fun n => Nat.ble 2 n) 3 1) (fun s => 2 ≤ s.mass) ⟨0, 2⟩) ∧ (¬ OpenFuture (biosphereProcess .reactiveTrial 2 1 2 1 1) (biosphereOpenTarget 2) ⟨.extractor, 5⟩ ∧ Viability.Kernel (biosphereProcess .anticipatoryJianDao 2 1 2 1 1) (fun s => 2 ≤ s.pool) ⟨.extractor, 5⟩ ∧ OpenFuture (biosphereProcess .anticipatoryJianDao 2 1 2 1 1) (biosphereOpenTarget 2) ⟨.extractor, 5⟩) ∧ (¬ (∀ d pol, InfiniteHorizonCoreViabilityLaw 2 4 4 4 d pol → ProtectUncoupledStranger 2 4 4 4 pol)) ∧ (Viability.Kernel (ecoProcess (configMode ⟨true, 5, 3, 2, 4, 1, 5⟩) 2 1 3 1 2 1) (ecoViable 2) ⟨1, 5⟩ ∧ ¬ Viability.Kernel (ecoProcess (configMode ⟨true, 5, 3, 1, 4, 2, 5⟩) 2 1 3 1 2 1) (ecoViable 2) ⟨1, 5⟩ ∧ ¬ Viability.Kernel (ecoProcess (configMode ⟨true, 2, 3, 2, 4, 1, 5⟩) 2 1 3 1 2 1) (ecoViable 2) ⟨1, 5⟩ ∧ ¬ Viability.Kernel (ecoProcess (configMode ⟨false, 5, 3, 2, 4, 1, 5⟩) 2 1 3 1 2 1) (ecoViable 2) ⟨1, 5⟩ ∧ Viability.Kernel (recoveryProcess 3 2 1 2 1) (fun s => 2 ≤ s.pool) ⟨0, 5⟩ ∧ ¬ Viability.Kernel (recoveryProcess 4 2 1 2 1) (fun s => 2 ≤ s.pool) ⟨0, 5⟩) ∧ (∃ trGood trBad : Nat → PremiseRecognition.ConePlantState, (∀ t, t ≤ 3 → trGood t = trBad t) ∧ PremiseRecognition.conePlantPremise 1 trGood ∧ (∀ k, ¬ (0 < (trBad (3 + 1 + k)).downReserve ∧ (trBad (3 + 1 + k)).downBreach = false ∧ (trBad (3 + 1 + k)).downReserve - (trBad (3 + 1 + k + 1)).downReserve ≤ 1)))",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     },
     {
       "id": "E6.4",
@@ -481,7 +481,7 @@
       ],
       "header_signature": "theorem evolutionary_way_dynamics_master_synthesis (K : List Bool → ObservationalFidelity.FinDist Bool) (p₀ α r₀ floor renew dKey : ℝ) (hα : 0 < α) (hp0 : 0 < p₀) (hp1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) (hFloor : floor ≤ r₀) (hCap : dKey ≤ renew) : (V_key (1/2) 1 < V_ext (1/2) 2 2 ∧ V_ext (4/5) 2 2 < V_key (4/5) 1) ∧ (∀ γ : ℝ, 0 ≤ γ → γ < 1 → ∀ T : ℕ, 1 ≤ T → V_ext_penalized γ T 2 2 < V_key γ 1) ∧ Viability.Kernel (OperationalSpace.detProcess (fun r : ℝ => r + (renew - dKey))) (fun r => floor ≤ r) r₀ ∧ (∀ n : ℕ, 0 < diversePop 1 2 (1/2) 2 n) ∧ (∀ M : ℝ, ∃ n : ℕ, M < diversePop 1 2 (1/2) 2 n) ∧ (∀ t : ℕ, 2 ≤ t → monoPop 1 3 2 t = 0) ∧ (∃ t : ℝ, 0 < t ∧ t < 2 ∧ 5 - 2 * t < 2) ∧ Viability.Kernel (OperationalSpace.detProcess (fun n : ℕ => n + 1)) (fun n => 2 ≤ recoveryReserve 5 1 2 1 3 n) 0 ∧ recoveryReserve 5 1 2 1 4 4 < 2 ∧ ((2 : ℝ) * 3 - 1 * 2 > 2 * 1 - 1 * 1) ∧ ProbeSeparation ∧ AnytimeBound K p₀ α",
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
-      "receipt_sha256": "78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80"
+      "receipt_sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
     }
   ]
 }

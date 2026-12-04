@@ -13,7 +13,7 @@ def PolynomialSize (s : ℕ → ℕ) : Prop := ∃ a d : ℕ, ∀ n, s n ≤ a *
 def benchmarkPrefix (t : ℕ) (s : ℕ → ℕ) : Fin t → ℕ := fun i => s i.val
 
 /-- Every observed prefix extends both to a polynomially bounded and to a superpolynomial
-profile. Even exact size measurements on a finite suite cannot certify separation. -/
+profile. The prefix projection therefore leaves polynomial boundedness of a model profile undetermined. -/
 theorem finite_prefix_cannot_classify_superpolynomial_size (t : ℕ) (sample : Fin t → ℕ)
     (cert : (Fin t → ℕ) → Prop) :
     ¬ ((∀ s, benchmarkPrefix t s = sample → ¬ PolynomialSize s → cert (benchmarkPrefix t s)) ∧
@@ -59,8 +59,8 @@ def AlgebraicBenchmark.vp {Family : Type*} (w : AlgebraicBenchmark Family) : Set
 def AlgebraicBenchmark.vnp {Family : Type*} (w : AlgebraicBenchmark Family) : Set Family :=
   w.vp ∪ w.witnessed
 
-/-- Even in a one-family benchmark model where VNP membership is known, the equality of
-the two classes can split beyond every finite list of exact circuit-size observations. -/
+/-- In the one-family benchmark, equality of the two defined sets can differ between
+extensions of any finite size prefix. The profiles range over arbitrary natural sequences. -/
 theorem finite_benchmark_prefix_cannot_certify_vp_ne_vnp (t : ℕ) (sample : Fin t → ℕ)
     (cert : (Fin t → ℕ) → Prop) :
     ¬ ((∀ w : AlgebraicBenchmark Unit, benchmarkPrefix t (w.minimumSize ()) = sample →

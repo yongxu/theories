@@ -655,6 +655,8 @@ theorem dimensionless_uncertainty_paramIndep :
   intro ρ v w h
   exact h
 
+/-- At fixed state the dimensionless law ignores its real scale parameter. Both the
+proposed scale and its successor satisfy the same formal constraints. -/
 theorem hbar_scale_firewall (target : ℝ) :
     ¬ ∀ ρ hbar, DimensionlessUncertaintyLaw ρ hbar → hbar = target := by
   apply Becoming.Kernel.Modal.ParamIndep.cannot_entail

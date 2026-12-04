@@ -3,10 +3,10 @@
   "paper": "inevitable-laws-and-information-loss",
   "row": "CFP3",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
-  "receipt_sha256": "fe05dfdd8577c7afe8d701e68bedea6555744359c6c555e9a41f49fc77121a86",
+  "receipt_sha256": "36b98cbf74410f73f0273f855abf0defc04f54de4531493f8743d3b0a4bc72e3",
   "contracts_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
-  "total_authored_theorems_in_package": 137,
-  "headline_contract_count": 74,
+  "total_authored_theorems_in_package": 136,
+  "headline_contract_count": 73,
   "projection_contract_count": 4,
   "anchors": [
     {
@@ -224,7 +224,7 @@
       "module": "InevitableLaws.UncertaintyAndFourier",
       "file": "inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean",
       "full_name": "InevitableLaws.hbar_scale_firewall",
-      "line": 658,
+      "line": 660,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -580,20 +580,6 @@
       ],
       "source_header": "theorem euler_product_infinite_limit (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p) (s : ℝ) (hs : 0 < s) : Filter.Tendsto (fun K => truncEulerProd S K s) Filter.atTop (𝓝 (∏ p ∈ S, (1 - (p : ℝ) ^ (-s))⁻¹))",
       "claim": "Theorem 6.4: fixed finite prime-set K → ∞ convergence for all s > 0"
-    },
-    {
-      "id": "L5.9",
-      "module": "InevitableLaws.PrimesAndArithmeticIncompatibility",
-      "file": "inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
-      "full_name": "InevitableLaws.riemann_fluctuation_open_firewall",
-      "line": 180,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "source_header": "theorem riemann_fluctuation_open_firewall (facts : Prop) (hfacts : facts) (verdict : Bool) : ¬ ∀ rh : Bool, (facts ∧ (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ K s, truncEulerProd S K s = truncSmoothDirichlet S K s) ∧ (∀ M : ℕ, 1 ≤ M → ¬ ProjectionAudit.VerbalInvariant (fun n : ℕ => n % M) Nat.Prime)) → rh = verdict",
-      "claim": "Free-Boolean-label firewall for an unspecified RH verdict"
     },
     {
       "id": "L6.1",

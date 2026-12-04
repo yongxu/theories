@@ -305,8 +305,8 @@ theorem semiclassical_horizon_cannot_entail (target : HorizonParameters → Prop
   · exact semiclassical_horizon_laws_hold _ _
   · exact fails
 
-/-- Each proposed value can be changed separately, holding all other
-coordinates fixed and preserving the semiclassical laws. -/
+/-- In the semiclassical model each parameter can vary with the other coordinates fixed.
+The formal balance and localization laws hold at each assignment, including its recalibrated scales. -/
 theorem quantum_gravity_open_boundary_firewall (proposed : HorizonParameters) :
     (¬ ∀ hbar p, SemiclassicalHorizonLaws hbar p → p.micro = proposed.micro) ∧
     (¬ ∀ hbar p, SemiclassicalHorizonLaws hbar p → p.G = proposed.G) ∧
