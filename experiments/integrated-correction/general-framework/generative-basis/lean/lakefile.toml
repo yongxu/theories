@@ -488,3 +488,8 @@ roots = ["TransitionEscape"]
 name = "ScopeOrderFormation"
 srcDir = "scope-order-formation"
 roots = ["ScopeOrderFormation"]
+
+[[lean_lib]]
+name = "CharacterPolymorphism"
+srcDir = "character-polymorphism"
+roots = ["CharacterPolymorphism"]

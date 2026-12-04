@@ -1,0 +1,3853 @@
+{
+  "schema": "character-polymorphism-annotations/1",
+  "description": "Verbatim local-corpus sense annotations for CP1 (11 target characters + 如 v2.5.0 unmapped_yet boundary probe + failure-boundary passages). Every snippet is machine-verified as an exact substring of its cited local corpus file.",
+  "min_sense_count": 5,
+  "target_characters": {
+    "通": {
+      "group": "polymorphic",
+      "shared_operator": "unobstructed_traversal_continuity",
+      "senses": {
+        "physical_channel_flow": {
+          "role": "operator_on_physical_or_physiological_channel",
+          "count": 8
+        },
+        "epistemic_comprehension": {
+          "role": "operator_on_cognitive_or_conceptual_structure",
+          "count": 8
+        },
+        "relational_communication_rule": {
+          "role": "operator_on_bidirectional_interface_or_general_rule",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "通_physical_channel_flow_01",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "躬。呼吸出入，上下於中，因息遊布，津液流通。隨時動作，效象形容，春弦秋浮，冬沉夏洪",
+          "raw_text": "躬。呼吸出入，上下於中，因息遊布，津液流通。隨時動作，效象形容，春弦秋浮，冬沉夏洪"
+        },
+        {
+          "id": "通_physical_channel_flow_02",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "矣，耳聰矣，鼻臭矣，口敏矣，三百六十節皆通利矣。若此人者：不言而信，不謀而當，不慮",
+          "raw_text": "矣，耳聰矣，鼻臭矣，口敏矣，三百六十節皆通利矣。若此人者：不言而信，不謀而當，不慮"
+        },
+        {
+          "id": "通_physical_channel_flow_03",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "蓋所謂情性者。雖其分域之不同。然其脈絡之通。各有攸屬者。則曷嘗離絶而不相管哉。吾方",
+          "raw_text": "蓋所謂情性者。雖其分域之不同。然其脈絡之通。各有攸屬者。則曷嘗離絶而不相管哉。吾方"
+        },
+        {
+          "id": "通_physical_channel_flow_04",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/禮記__月令.json",
+          "char_offset_in_snippet": 20,
+          "text": "行國邑，周視原野，脩利隄防，道達溝瀆，开通道路，毋有障塞。田獵罝罘、羅罔、畢翳、餧",
+          "raw_text": "行國邑，周視原野，脩利隄防，道達溝瀆，開通道路，毋有障塞。田獵罝罘、羅罔、畢翳、餧"
+        },
+        {
+          "id": "通_physical_channel_flow_05",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-FH.txt",
+          "char_offset_in_snippet": 20,
+          "text": "人號曰求名，貪著利養，雖復讀誦眾經，而不通利，多所忘失，故號求名。是人亦以種諸善根",
+          "raw_text": "人號曰求名，貪著利養，雖復讀誦眾經，而不通利，多所忘失，故號求名。是人亦以種諸善根"
+        },
+        {
+          "id": "通_physical_channel_flow_06",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/ru2/RU2-S-XZ14.txt",
+          "char_offset_in_snippet": 20,
+          "text": "樹落則糞本，〈謂木葉落，糞其根也。〉弟子通利則思師。〈思其厚於己也。〉《詩》曰：「",
+          "raw_text": "樹落則糞本，〈謂木葉落，糞其根也。〉弟子通利則思師。〈思其厚於己也。〉《詩》曰：「"
+        },
+        {
+          "id": "通_physical_channel_flow_07",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/ru2/RU2-S-XZ25.txt",
+          "char_offset_in_snippet": 20,
+          "text": "「君法明」，二也；「刑稱陳」，三也；「上通利」至「莫敢恣」，五也。〉臣下職，莫游食",
+          "raw_text": "「君法明」，二也；「刑稱陳」，三也；「上通利」至「莫敢恣」，五也。〉臣下職，莫游食"
+        },
+        {
+          "id": "通_epistemic_comprehension_01",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "十七，頗曉書疏。教其鮮卑語及彈琵琶，稍欲通解。以此伏事公卿，無不寵愛。吾時俯而不答",
+          "raw_text": "十七，頗曉書疏。教其鮮卑語及彈琵琶，稍欲通解。以此伏事公卿，無不寵愛。吾時俯而不答"
+        },
+        {
+          "id": "通_epistemic_comprehension_02",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "此人者：不言而信，不謀而當，不慮而得；精通乎天地，神覆乎宇宙；其於物無不受也，無不",
+          "raw_text": "此人者：不言而信，不謀而當，不慮而得；精通乎天地，神覆乎宇宙；其於物無不受也，無不"
+        },
+        {
+          "id": "通_epistemic_comprehension_03",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "。純一無僞而已。謂之赤子心。純一無僞而能通達萬變。謂之大人心。生於形氣。謂之人心。",
+          "raw_text": "。純一無僞而已。謂之赤子心。純一無僞而能通達萬變。謂之大人心。生於形氣。謂之人心。"
+        },
+        {
+          "id": "通_epistemic_comprehension_04",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "3. **同一因果网内的活认知与语用贯通：** 单一 8 字段极小生成基底",
+          "raw_text": "3. **同一因果网内的活认知与语用贯通：** 单一 8 字段极小生成基底"
+        },
+        {
+          "id": "通_epistemic_comprehension_05",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-06-dao-and-generative-grounding.md",
+          "char_offset_in_snippet": 16,
+          "text": "助手回应认为，当前研究确实追问贯通生成、认识与行动的根本条理，但“研究对象",
+          "raw_text": "助手回应认为，当前研究确实追问贯通生成、认识与行动的根本条理，但“研究对象"
+        },
+        {
+          "id": "通_epistemic_comprehension_06",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/漢書__卷021.json",
+          "char_offset_in_snippet": 20,
+          "text": "為規也。中央者，陰陽之內，四方之中，經緯通達，乃能端直，於時為四季。土稼嗇蕃息。信",
+          "raw_text": "為規也。中央者，陰陽之內，四方之中，經緯通達，乃能端直，於時為四季。土稼嗇蕃息。信"
+        },
+        {
+          "id": "通_epistemic_comprehension_07",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 11,
+          "text": "初天地开辟，自太聖人各通達於一面，誠真知之，不復有疑也。故能各作",
+          "raw_text": "初天地開辟，自太聖人各通達於一面，誠真知之，不復有疑也。故能各作"
+        },
+        {
+          "id": "通_epistemic_comprehension_08",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "epistemic_comprehension",
+          "operator_or_homonym_role": "operator_on_cognitive_or_conceptual_structure",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "，卒之滅七國者，梁王力也。孰謂洛陽年少，通達國體，識時知務如此哉！至今讀其書，猶想",
+          "raw_text": "，卒之滅七國者，梁王力也。孰謂洛陽年少，通達國體，識時知務如此哉！至今讀其書，猶想"
+        },
+        {
+          "id": "通_relational_communication_rule_01",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "矣。當此之世，賢智并列，良將行其師，賢相通其謀，然困於阻險而不能進，秦乃延入戰而為",
+          "raw_text": "矣。當此之世，賢智并列，良將行其師，賢相通其謀，然困於阻險而不能進，秦乃延入戰而為"
+        },
+        {
+          "id": "通_relational_communication_rule_02",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 20,
+          "text": "涼，冬王當寒，是王德也。夫王氣與帝王氣相通，相氣與宰輔相應，微氣與小吏相應，休氣與",
+          "raw_text": "涼，冬王當寒，是王德也。夫王氣與帝王氣相通，相氣與宰輔相應，微氣與小吏相應，休氣與"
+        },
+        {
+          "id": "通_relational_communication_rule_03",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "假使當時有此事。以世宗之聖智仁孝。必已變通而行之。不應膠執於一說。以至今日也。以此",
+          "raw_text": "假使當時有此事。以世宗之聖智仁孝。必已變通而行之。不應膠執於一說。以至今日也。以此"
+        },
+        {
+          "id": "通_relational_communication_rule_04",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "随机、非短视、社会聚合与语境依赖评估器的通用参数独立性定理（记录）， （ ）与",
+          "raw_text": "随机、非短视、社会聚合与语境依赖评估器的通用参数独立性定理（记录）， （ ）与"
+        },
+        {
+          "id": "通_relational_communication_rule_05",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 14,
+          "text": "这是 Wamotopia 的通用货币。 普通聚会是索取（买票、消费），",
+          "raw_text": "这是 Wamotopia 的通用货币。 普通聚会是索取（买票、消费），"
+        },
+        {
+          "id": "通_relational_communication_rule_06",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷074.json",
+          "char_offset_in_snippet": 20,
+          "text": "謂九州也。於是有裨海環之，人民禽獸莫能相通者，如一區中者，乃為一州。如此者九，乃有",
+          "raw_text": "謂九州也。於是有裨海環之，人民禽獸莫能相通者，如一區中者，乃為一州。如此者九，乃有"
+        },
+        {
+          "id": "通_relational_communication_rule_07",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__要略.json",
+          "char_offset_in_snippet": 20,
+          "text": "、《說林》者，所以竅窕穿鑿百事之壅遏，而通行貫扃萬物之窒塞者也。假譬取象，異類殊形",
+          "raw_text": "、《說林》者，所以竅窕穿鑿百事之壅遏，而通行貫扃萬物之窒塞者也。假譬取象，異類殊形"
+        },
+        {
+          "id": "通_relational_communication_rule_08",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "relational_communication_rule",
+          "operator_or_homonym_role": "operator_on_bidirectional_interface_or_general_rule",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V7AE01.txt",
+          "char_offset_in_snippet": 15,
+          "text": "秦客难曰：“夫观气采色，天下之通用也。心变于内而色应于外，较然可见，故吾",
+          "raw_text": "秦客难曰：“夫观气采色，天下之通用也。心变于内而色应于外，较然可见，故吾"
+        },
+        {
+          "id": "通_physical_channel_flow_08",
+          "char": "通",
+          "surface_char": "通",
+          "sense_label": "physical_channel_flow",
+          "operator_or_homonym_role": "operator_on_physical_or_physiological_channel",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "或腹痛，或干嘔，或咽痛，或利止脈不出者，通脈四逆湯主之。",
+          "raw_text": "或腹痛，或乾嘔，或咽痛，或利止脈不出者，通脈四逆湯主之。"
+        }
+      ]
+    },
+    "理": {
+      "group": "polymorphic",
+      "shared_operator": "structured_grain_invariant_coherence",
+      "senses": {
+        "material_grain_texture": {
+          "role": "operator_on_physical_or_biological_grain",
+          "count": 8
+        },
+        "principle_invariant_reason": {
+          "role": "operator_on_epistemic_or_formal_invariants",
+          "count": 8
+        },
+        "governance_ordering_manage": {
+          "role": "operator_on_institutional_or_operational_ordering",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "理_material_grain_texture_01",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "甚。時氣不和，便當早言，尋其邪由，及在腠理，以時治之，罕有不愈者。患人忍之，數日乃",
+          "raw_text": "甚。時氣不和，便當早言，尋其邪由，及在腠理，以時治之，罕有不愈者。患人忍之，數日乃"
+        },
+        {
+          "id": "理_material_grain_texture_02",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "不起，不可以從我始。無變天之道，無絕地之理，無亂人之紀。",
+          "raw_text": "不起，不可以從我始。無變天之道，無絕地之理，無亂人之紀。"
+        },
+        {
+          "id": "理_material_grain_texture_03",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "間。澹以整之。或省舊愆。或紬新得。次第條理。瞭然默識。本旣立矣。昧爽乃興。盥櫛衣冠",
+          "raw_text": "間。澹以整之。或省舊愆。或紬新得。次第條理。瞭然默識。本旣立矣。昧爽乃興。盥櫛衣冠"
+        },
+        {
+          "id": "理_material_grain_texture_04",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "如同素数一样并非发明、而是一直嵌在事物肌理里的延续、盲区、暗耗、锁定与跨尺度组合不",
+          "raw_text": "如同素数一样并非发明、而是一直嵌在事物肌理里的延续、盲区、暗耗、锁定与跨尺度组合不"
+        },
+        {
+          "id": "理_material_grain_texture_05",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-06-dao-and-generative-grounding.md",
+          "char_offset_in_snippet": 20,
+          "text": "研究确实追问贯通生成、认识与行动的根本条理，但“研究对象是道”与“现有理论已经就是",
+          "raw_text": "研究确实追问贯通生成、认识与行动的根本条理，但“研究对象是道”与“现有理论已经就是"
+        },
+        {
+          "id": "理_material_grain_texture_06",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/難經本義__卷下.json",
+          "char_offset_in_snippet": 20,
+          "text": "複始，其不覆溢。人氣內溫于藏府，外濡於腠理。",
+          "raw_text": "複始，其不覆溢。人氣內溫于藏府，外濡於腠理。"
+        },
+        {
+          "id": "理_material_grain_texture_07",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__要略.json",
+          "char_offset_in_snippet": 20,
+          "text": "不足以窮道德之意。故著書二十篇，則天地之理究矣，人間之事接矣，帝王之道備矣！",
+          "raw_text": "不足以窮道德之意。故著書二十篇，則天地之理究矣，人間之事接矣，帝王之道備矣！"
+        },
+        {
+          "id": "理_material_grain_texture_08",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "material_grain_texture",
+          "operator_or_homonym_role": "operator_on_physical_or_biological_grain",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5DY001.txt",
+          "char_offset_in_snippet": 20,
+          "text": "蓋師是而无非，師治而无亂乎！是未明天地之理、萬物之情者也。是猶師天而无地，師陰而无",
+          "raw_text": "蓋師是而无非，師治而无亂乎！是未明天地之理、萬物之情者也。是猶師天而无地，師陰而无"
+        },
+        {
+          "id": "理_principle_invariant_reason_01",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "紀。以明人事，合同父子。聖智仁義，顯白道理。東撫東土，以省卒士。事已大畢，乃臨于海",
+          "raw_text": "紀。以明人事，合同父子。聖智仁義，顯白道理。東撫東土，以省卒士。事已大畢，乃臨于海"
+        },
+        {
+          "id": "理_principle_invariant_reason_02",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/春秋繁露__卷11.json",
+          "char_offset_in_snippet": 20,
+          "text": "成；人之血氣，化天志而仁；人之德行，化天理而義；人之好惡，化天之暖清；人之喜怒，化",
+          "raw_text": "成；人之血氣，化天志而仁；人之德行，化天理而義；人之好惡，化天之暖清；人之喜怒，化"
+        },
+        {
+          "id": "理_principle_invariant_reason_03",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "中。東應西答。而心體自如。因其平昔斷置事理分明故也。不先窮理。而每事臨時商量。則商",
+          "raw_text": "中。東應西答。而心體自如。因其平昔斷置事理分明故也。不先窮理。而每事臨時商量。則商"
+        },
+        {
+          "id": "理_principle_invariant_reason_04",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "· 总图   · 智慧地图   · 道理对照表   · 对齐基础   · 生生之",
+          "raw_text": "· 总图   · 智慧地图   · 道理对照表   · 对齐基础   · 生生之"
+        },
+        {
+          "id": "理_principle_invariant_reason_05",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 8,
+          "text": "Waca 需要物理载体。你不需要买地，你需要“黑入”城市。",
+          "raw_text": "Waca 需要物理载体。你不需要买地，你需要“黑入”城市。"
+        },
+        {
+          "id": "理_principle_invariant_reason_06",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "歲之衰周，繼暴秦之餘弊，貪饕險詖，不閑義理。觀夫史之所錄，無非功名勢利之人，筆札喉",
+          "raw_text": "歲之衰周，繼暴秦之餘弊，貪饕險詖，不閑義理。觀夫史之所錄，無非功名勢利之人，筆札喉"
+        },
+        {
+          "id": "理_principle_invariant_reason_07",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "？其勢不可也。夫推而不可為之勢，而不修道理之數，雖神聖人不能以成其功，而況當世之主",
+          "raw_text": "？其勢不可也。夫推而不可為之勢，而不修道理之數，雖神聖人不能以成其功，而況當世之主"
+        },
+        {
+          "id": "理_principle_invariant_reason_08",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "principle_invariant_reason",
+          "operator_or_homonym_role": "operator_on_epistemic_or_formal_invariants",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "入，而以為主於其內而童心失。其長也，有道理從聞見而入，而以為主於其內而童心失。其久",
+          "raw_text": "入，而以為主於其內而童心失。其長也，有道理從聞見而入，而以為主於其內而童心失。其久"
+        },
+        {
+          "id": "理_governance_ordering_manage_01",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "望廣麗，從臣咸念，原道至明。聖法初興，清理疆內，外誅暴彊。武威旁暢，振動四極，禽滅",
+          "raw_text": "望廣麗，從臣咸念，原道至明。聖法初興，清理疆內，外誅暴彊。武威旁暢，振動四極，禽滅"
+        },
+        {
+          "id": "理_governance_ordering_manage_02",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 18,
+          "text": "九川問：「自省念慮，或涉邪妄，或預料理天下事，思到極處，井井有味，便繾綣難屏，",
+          "raw_text": "九川問：「自省念慮，或涉邪妄，或預料理天下事，思到極處，井井有味，便繾綣難屏，"
+        },
+        {
+          "id": "理_governance_ordering_manage_03",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "。不肯與臣下同心同德。誠意交孚。以共成治理。膏澤不下於民。比如陽氣亢極而不下交。則",
+          "raw_text": "。不肯與臣下同心同德。誠意交孚。以共成治理。膏澤不下於民。比如陽氣亢極而不下交。則"
+        },
+        {
+          "id": "理_governance_ordering_manage_04",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "experiments/cgg-empirical-falsification/bf1_nl_corpus.json#modern_formal_alignment",
+          "char_offset_in_snippet": 19,
+          "text": "在本框架中作 ill-formed 处理。本书所有 metric 与 idiom",
+          "raw_text": "在本框架中作 ill-formed 处理。本书所有 metric 与 idiom"
+        },
+        {
+          "id": "理_governance_ordering_manage_05",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 20,
+          "text": "与远见者（去中心化科学/DeSci, 治理, 未来研究）",
+          "raw_text": "与远见者（去中心化科学/DeSci, 治理, 未来研究）"
+        },
+        {
+          "id": "理_governance_ordering_manage_06",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/封建論_(柳宗元).json",
+          "char_offset_in_snippet": 20,
+          "text": "可見矣。列侯驕盈，黷貨事戎，大凡亂國多，理國寡。侯伯不得變其政，天子不得變其君，私",
+          "raw_text": "可見矣。列侯驕盈，黷貨事戎，大凡亂國多，理國寡。侯伯不得變其政，天子不得變其君，私"
+        },
+        {
+          "id": "理_governance_ordering_manage_07",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-zhong.json",
+          "char_offset_in_snippet": 20,
+          "text": "此，而欲以外求，是猶目之不明者不務服藥調理以治其目，而徒倀倀然求明於其外；明豈可以",
+          "raw_text": "此，而欲以外求，是猶目之不明者不務服藥調理以治其目，而徒倀倀然求明於其外；明豈可以"
+        },
+        {
+          "id": "理_governance_ordering_manage_08",
+          "char": "理",
+          "surface_char": "理",
+          "sense_label": "governance_ordering_manage",
+          "operator_or_homonym_role": "operator_on_institutional_or_operational_ordering",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/zhuang/ZH1-S14.txt",
+          "char_offset_in_snippet": 20,
+          "text": "之以人事，順之以天理，應之以自然，然後調理四時，太和萬物。）四時迭起，萬物循生，一",
+          "raw_text": "之以人事，順之以天理，應之以自然，然後調理四時，太和萬物。）四時迭起，萬物循生，一"
+        }
+      ]
+    },
+    "生": {
+      "group": "polymorphic",
+      "shared_operator": "generative_emergence_unfolding",
+      "senses": {
+        "generate_produce_arise": {
+          "role": "operator_of_causal_or_ontological_generation",
+          "count": 8
+        },
+        "living_vitality_existence": {
+          "role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "count": 8
+        },
+        "raw_nascent_scholar": {
+          "role": "operator_of_unprocessed_or_nascent_learner_state",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "生_generate_produce_arise_01",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷129.json",
+          "char_offset_in_snippet": 20,
+          "text": "同苦樂，趨時若猛獸摯鳥之發。故曰：「吾治生產，猶伊尹、呂尚之謀，孫吳用兵，商鞅行法",
+          "raw_text": "同苦樂，趨時若猛獸摯鳥之發。故曰：「吾治生產，猶伊尹、呂尚之謀，孫吳用兵，商鞅行法"
+        },
+        {
+          "id": "生_generate_produce_arise_02",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 20,
+          "text": "者。六極之中，無道不能變化。元氣行道，以生萬物，天地大小，無不由道而生者也。故元氣",
+          "raw_text": "者。六極之中，無道不能變化。元氣行道，以生萬物，天地大小，無不由道而生者也。故元氣"
+        },
+        {
+          "id": "生_generate_produce_arise_03",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "？余是以益懼不類，而切倚仗於君焉。吾聞君生長劍門，既壯而仕，經太華，而獨觀昭曠於衡",
+          "raw_text": "？余是以益懼不類，而切倚仗於君焉。吾聞君生長劍門，既壯而仕，經太華，而獨觀昭曠於衡"
+        },
+        {
+          "id": "生_generate_produce_arise_04",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "experiments/cgg-empirical-falsification/bf1_nl_corpus.json#modern_formal_alignment",
+          "char_offset_in_snippet": 1,
+          "text": "再生产、积累和正反馈本身没有预定的价值方向…",
+          "raw_text": "再生产、积累和正反馈本身没有预定的价值方向…"
+        },
+        {
+          "id": "生_generate_produce_arise_05",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "experiments/cgg-empirical-falsification/bf1_nl_corpus.json#vernacular_dialogue",
+          "char_offset_in_snippet": 20,
+          "text": "就来自于这种奉献……／那你意思说，你给它生物奴隶编程？／不不不不不，这只是它的一种",
+          "raw_text": "就来自于这种奉献……／那你意思说，你给它生物奴隶编程？／不不不不不，这只是它的一种"
+        },
+        {
+          "id": "生_generate_produce_arise_06",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "得橐中裝，賣千金，分其子，子二百金，令其生產。陸生常安車駟馬，從歌舞琴瑟侍者十人，",
+          "raw_text": "得橐中裝，賣千金，分其子，子二百金，令其生產。陸生常安車駟馬，從歌舞琴瑟侍者十人，"
+        },
+        {
+          "id": "生_generate_produce_arise_07",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/春秋繁露__卷11.json",
+          "char_offset_in_snippet": 20,
+          "text": "之大數畢於十旬，旬天地之間，十而畢反，旬生長之功，十而畢成，十者，天數之所止也。古",
+          "raw_text": "之大數畢於十旬，旬天地之間，十而畢反，旬生長之功，十而畢成，十者，天數之所止也。古"
+        },
+        {
+          "id": "生_generate_produce_arise_08",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "generate_produce_arise",
+          "operator_or_homonym_role": "operator_of_causal_or_ontological_generation",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "合而凝。干道成男。坤道成女。二氣交感。化生萬物。萬物生生。而變化無窮焉。惟人也得其",
+          "raw_text": "合而凝。乾道成男。坤道成女。二氣交感。化生萬物。萬物生生。而變化無窮焉。惟人也得其"
+        },
+        {
+          "id": "生_living_vitality_existence_01",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "，為陰絕。此皆不治，決死也。若計其餘命死生之期，期以月節剋之也。",
+          "raw_text": "，為陰絕。此皆不治，決死也。若計其餘命死生之期，期以月節剋之也。"
+        },
+        {
+          "id": "生_living_vitality_existence_02",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "窺之于堂；有殊弗知慎者。夫弗知慎者，是死生存亡可不可，未始有别也。未始有别者，其所",
+          "raw_text": "窺之于堂；有殊弗知慎者。夫弗知慎者，是死生存亡可不可，未始有別也。未始有別者，其所"
+        },
+        {
+          "id": "生_living_vitality_existence_03",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "席之誠乎。國家之命脈。其不在此歟。百萬蒼生。在漏船之上。其命懸於一人。而一人之成德",
+          "raw_text": "席之誠乎。國家之命脈。其不在此歟。百萬蒼生。在漏船之上。其命懸於一人。而一人之成德"
+        },
+        {
+          "id": "生_living_vitality_existence_04",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "2 生物读解）：** 在形式模型中，交叉生态情境反驳任何**单一语境无关全序**或",
+          "raw_text": "2 生物读解）：** 在形式模型中，交叉生态情境反驳任何**单一语境无关全序**或"
+        },
+        {
+          "id": "生_living_vitality_existence_05",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "experiments/cgg-empirical-falsification/bf1_nl_corpus.json#vernacular_dialogue",
+          "char_offset_in_snippet": 20,
+          "text": "太空的方式，来给整个地球降温。而人类只能生活在一些小的泡泡的温室里面。然后这就是",
+          "raw_text": "太空的方式，来给整个地球降温。而人类只能生活在一些小的泡泡的温室里面。然后这就是"
+        },
+        {
+          "id": "生_living_vitality_existence_06",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 16,
+          "text": "懷公從晉來。享國四年。葬櫟圉氏。生靈公。諸臣圍懷公，懷公自殺。",
+          "raw_text": "懷公從晉來。享國四年。葬櫟圉氏。生靈公。諸臣圍懷公，懷公自殺。"
+        },
+        {
+          "id": "生_living_vitality_existence_07",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷二.json",
+          "char_offset_in_snippet": 20,
+          "text": "之，帝王之功，聖人之餘事也，非所以完身養生之道也。今世俗之君子，危身棄生以徇物，彼",
+          "raw_text": "之，帝王之功，聖人之餘事也，非所以完身養生之道也。今世俗之君子，危身棄生以徇物，彼"
+        },
+        {
+          "id": "生_living_vitality_existence_08",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "living_vitality_existence",
+          "operator_or_homonym_role": "operator_of_ongoing_biological_or_ethical_vitality",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "兩，不生於一，明矣。而又謂一能生二，迎能生氣，太極能生兩儀，何歟？夫厥初生人，惟是",
+          "raw_text": "兩，不生於一，明矣。而又謂一能生二，迎能生氣，太極能生兩儀，何歟？夫厥初生人，惟是"
+        },
+        {
+          "id": "生_raw_nascent_scholar_01",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "三兩（去皮）　芍藥三兩　甘草二兩（炙）　生薑三兩（切）　大棗十二枚（擘）",
+          "raw_text": "三兩（去皮）　芍藥三兩　甘草二兩（炙）　生薑三兩（切）　大棗十二枚（擘）"
+        },
+        {
+          "id": "生_raw_nascent_scholar_02",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "鉅子腹𪏆，居秦，其子殺人。秦惠王曰：「先生之年長矣，非有他子也，寡人已令吏弗誅矣，",
+          "raw_text": "鉅子腹𪏆，居秦，其子殺人。秦惠王曰：「先生之年長矣，非有他子也，寡人已令吏弗誅矣，"
+        },
+        {
+          "id": "生_raw_nascent_scholar_03",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 1,
+          "text": "先生曾問珥曰。敬者。主一無適。如或事物齊頭來",
+          "raw_text": "先生曾問珥曰。敬者。主一無適。如或事物齊頭來"
+        },
+        {
+          "id": "生_raw_nascent_scholar_04",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "反应式开放未来失败而先行式安全且开放；陌生者不蕴含；一个未异化配置与三个隔离失效配",
+          "raw_text": "反应式开放未来失败而先行式安全且开放；陌生者不蕴含；一个未异化配置与三个隔离失效配"
+        },
+        {
+          "id": "生_raw_nascent_scholar_05",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-08-generative-alignment-priority.md",
+          "char_offset_in_snippet": 8,
+          "text": "## 继续推进陌生生活的辨认",
+          "raw_text": "## 继续推进陌生生活的辨认"
+        },
+        {
+          "id": "生_raw_nascent_scholar_06",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "，始皇東行郡縣，上鄒嶧山。立石，與魯諸儒生議，刻石頌秦德，議封禪望祭山川之事。乃遂",
+          "raw_text": "，始皇東行郡縣，上鄒嶧山。立石，與魯諸儒生議，刻石頌秦德，議封禪望祭山川之事。乃遂"
+        },
+        {
+          "id": "生_raw_nascent_scholar_07",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十五.json",
+          "char_offset_in_snippet": 16,
+          "text": "田贊衣補衣而見荊王。荊王曰：“先生之衣何其惡也？”田贊對曰：“衣又有惡於此",
+          "raw_text": "田贊衣補衣而見荊王。荊王曰：“先生之衣何其惡也？”田贊對曰：“衣又有惡於此"
+        },
+        {
+          "id": "生_raw_nascent_scholar_08",
+          "char": "生",
+          "surface_char": "生",
+          "sense_label": "raw_nascent_scholar",
+          "operator_or_homonym_role": "operator_of_unprocessed_or_nascent_learner_state",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "乃假館受徒。館復十余月，乃得缺，稱國子先生，如舊官。未幾，竹軒大父訃又至。是日也，",
+          "raw_text": "乃假館受徒。館復十余月，乃得缺，稱國子先生，如舊官。未幾，竹軒大父訃又至。是日也，"
+        }
+      ]
+    },
+    "打": {
+      "group": "polymorphic",
+      "shared_operator": "directed_kinetic_or_interventional_impact",
+      "senses": {
+        "physical_strike_break": {
+          "role": "operator_of_physical_kinetic_strike_or_shatter",
+          "count": 8
+        },
+        "structural_open_unify": {
+          "role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "count": 8
+        },
+        "procedural_polish_pack_score": {
+          "role": "operator_of_directed_procedural_craft_or_action",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "打_physical_strike_break_01",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+          "char_offset_in_snippet": 20,
+          "text": "皆殺害，無有慈愍心，是為領群特。若殺縛椎打，聚落及城邑，無道以切責，當知領群特。住",
+          "raw_text": "皆殺害，無有慈愍心，是為領群特。若殺縛椎打，聚落及城邑，無道以切責，當知領群特。住"
+        },
+        {
+          "id": "打_physical_strike_break_02",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "者内一条损失批注翻转选择（  对  ），打破按类计数评判池桥接。",
+          "raw_text": "者内一条损失批注翻转选择（  对  ），打破按类计数评判池桥接。"
+        },
+        {
+          "id": "打_physical_strike_break_03",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/HS08.txt",
+          "char_offset_in_snippet": 2,
+          "text": "慧，打破五蘊煩惱塵勞。如此修行，定成佛道，",
+          "raw_text": "慧，打破五蘊煩惱塵勞。如此修行，定成佛道，"
+        },
+        {
+          "id": "打_physical_strike_break_04",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P",
+          "raw_text": "救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P"
+        },
+        {
+          "id": "打_physical_strike_break_05",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-SA.txt",
+          "char_offset_in_snippet": 20,
+          "text": "、刀劍、疾妬、相殘、損減、衰耗、繫縛、搥打、惡瘡、癰疽、利刺、煩惱、讁罰、陰蓋、過",
+          "raw_text": "、刀劍、疾妬、相殘、損減、衰耗、繫縛、搥打、惡瘡、癰疽、利刺、煩惱、讁罰、陰蓋、過"
+        },
+        {
+          "id": "打_physical_strike_break_06",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "）；具象信道上单次主动观察以正 KL 打破被动   盲区（两错各  ）（ ）。",
+          "raw_text": "）；具象信道上单次主动观察以正 KL 打破被动   盲区（两错各  ）（ ）。"
+        },
+        {
+          "id": "打_physical_strike_break_07",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-FH.txt",
+          "char_offset_in_snippet": 20,
+          "text": "聚落，身體疥癩，又無一目。為諸童子，之所打擲，受諸苦痛，或時致死。於此死已，更受蟒",
+          "raw_text": "聚落，身體疥癩，又無一目。為諸童子，之所打擲，受諸苦痛，或時致死。於此死已，更受蟒"
+        },
+        {
+          "id": "打_physical_strike_break_08",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "physical_strike_break",
+          "operator_or_homonym_role": "operator_of_physical_kinetic_strike_or_shatter",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "；主动私探配二元分支 KT/Ville 打破被动全盲。 | 易名不改界则妄，开隙私",
+          "raw_text": "；主动私探配二元分支 KT/Ville 打破被动全盲。 | 易名不改界则妄，开隙私"
+        },
+        {
+          "id": "打_structural_open_unify_01",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 20,
+          "text": "明耳，何故說泄？此是人人自有的，覺來甚不打緊一般。然與不用實功人說，亦甚輕忽可惜，",
+          "raw_text": "明耳，何故說泄？此是人人自有的，覺來甚不打緊一般。然與不用實功人說，亦甚輕忽可惜，"
+        },
+        {
+          "id": "打_structural_open_unify_02",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "曰。人生氣稟。理有善惡。此曉人深切。八字打开處也。其所謂理者。指其乘氣流行之理。而",
+          "raw_text": "曰。人生氣稟。理有善惡。此曉人深切。八字打開處也。其所謂理者。指其乘氣流行之理。而"
+        },
+        {
+          "id": "打_structural_open_unify_03",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+          "char_offset_in_snippet": 15,
+          "text": "1. **阅读单述记录：** 打开  ，核对 Law 5、*Condit",
+          "raw_text": "1. **阅读单述记录：** 打开  ，核对 Law 5、*Condit"
+        },
+        {
+          "id": "打_structural_open_unify_04",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/in2/IN2-S02.txt",
+          "char_offset_in_snippet": 20,
+          "text": "「義」，便是「仁義」之「義」，如何把虛空打做兩截！』」僩",
+          "raw_text": "「義」，便是「仁義」之「義」，如何把虛空打做兩截！』」僩"
+        },
+        {
+          "id": "打_structural_open_unify_05",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "境智慧（ ）时，对称互依处会在均衡结构上打开公正与克制（*they get the",
+          "raw_text": "境智慧（ ）时，对称互依处会在均衡结构上打开公正与克制（*they get the"
+        },
+        {
+          "id": "打_structural_open_unify_06",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/ru2/RU2-S-S18.txt",
+          "char_offset_in_snippet": 18,
+          "text": "夫子以仁发明斯道其言浑无罅缝孟子十字打开",
+          "raw_text": "夫子以仁发明斯道其言浑无罅缝孟子十字打开"
+        },
+        {
+          "id": "打_structural_open_unify_07",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ONE-PAGE.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "配以 T8 的看法：看每个进程取用什么、打开与关上什么、由谁承担（T8）。",
+          "raw_text": "配以 T8 的看法：看每个进程取用什么、打开与关上什么、由谁承担（T8）。"
+        },
+        {
+          "id": "打_structural_open_unify_08",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "structural_open_unify",
+          "operator_or_homonym_role": "operator_of_structural_opening_or_unifying_breakthrough",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "在其中），一种看法，看每一进程取用什么、打开什么又关上什么、由谁承担；关于抉择的结",
+          "raw_text": "在其中），一种看法，看每一进程取用什么、打开什么又关上什么、由谁承担；关于抉择的结"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_01",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/in1/IN1-S05.txt",
+          "char_offset_in_snippet": 20,
+          "text": "宴坐。荷澤每斥凝心。曹溪見人結跏曾自將杖打起。今問。汝每因教誡即勸坐禪。禪菴羅列遍",
+          "raw_text": "宴坐。荷澤每斥凝心。曹溪見人結跏曾自將杖打起。今問。汝每因教誡即勸坐禪。禪菴羅列遍"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_02",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "时兑现 160 项。查询和派送次数相同，打乱身份对应后只兑现了 143 项；此前每",
+          "raw_text": "时兑现 160 项。查询和派送次数相同，打乱身份对应后只兑现了 143 项；此前每"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_03",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 17,
+          "text": "- 我们主持简短通话，探索契合度并打磨概念",
+          "raw_text": "- 我们主持简短通话，探索契合度并打磨概念"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_04",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/in2/IN2-S04.txt",
+          "char_offset_in_snippet": 1,
+          "text": "凡打坐者，非言形體端然，瞑目合眼，此是假坐也",
+          "raw_text": "凡打坐者，非言形體端然，瞑目合眼，此是假坐也"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_05",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2",
+          "raw_text": "mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_06",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-19-zhonghua-edition.md",
+          "char_offset_in_snippet": 17,
+          "text": "> 已完成独立内容复核、网页实测和打包校验；未读篇章与待补注疏明确保留。",
+          "raw_text": "> 已完成独立内容复核、网页实测和打包校验；未读篇章与待补注疏明确保留。"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_07",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "什么猫、狗、海豚普遍有之，且不能压成一维打分",
+          "raw_text": "什么猫、狗、海豚普遍有之，且不能压成一维打分"
+        },
+        {
+          "id": "打_procedural_polish_pack_score_08",
+          "char": "打",
+          "surface_char": "打",
+          "sense_label": "procedural_polish_pack_score",
+          "operator_or_homonym_role": "operator_of_directed_procedural_craft_or_action",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-12-03-anti-alienation-human-ai-colearning-priority.md",
+          "char_offset_in_snippet": 20,
+          "text": "COLEARNING-SA.zh.md 打磨成一套「普通人 5 分钟能建立态势感知",
+          "raw_text": "COLEARNING-SA.zh.md 打磨成一套「普通人 5 分钟能建立态势感知"
+        }
+      ]
+    },
+    "开": {
+      "group": "polymorphic",
+      "shared_operator": "unsealing_boundary_expansion",
+      "senses": {
+        "spatial_unseal_unlock": {
+          "role": "operator_of_physical_or_spatial_unsealing",
+          "count": 8
+        },
+        "temporal_initiate_found": {
+          "role": "operator_of_temporal_or_process_initiation",
+          "count": 8
+        },
+        "relational_open_expand": {
+          "role": "operator_of_systemic_or_epistemic_openness",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "开_spatial_unseal_unlock_01",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "灑灑然毛聳，手足逆冷，小有勞，身即熱，口开，前板齒燥。若發汗，則惡寒甚；加溫針，則",
+          "raw_text": "灑灑然毛聳，手足逆冷，小有勞，身即熱，口開，前板齒燥。若發汗，則惡寒甚；加溫針，則"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_02",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷二.json",
+          "char_offset_in_snippet": 20,
+          "text": "月也，日夜分。雷乃發聲，始電。蟄蟲咸動，开戶始出。先雷三日，奮鐸以令于兆民曰：「雷",
+          "raw_text": "月也，日夜分。雷乃發聲，始電。蟄蟲咸動，開戶始出。先雷三日，奮鐸以令于兆民曰：「雷"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_03",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "驚蝴蝶之夢周，怪鐵杵之啖廣。和尚不覺矍然开眼而問曰：「子何笑？」曰：「吾笑此時有三",
+          "raw_text": "驚蝴蝶之夢周，怪鐵杵之啖廣。和尚不覺矍然開眼而問曰：「子何笑？」曰：「吾笑此時有三"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_04",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "付费修复且   保   vs   端口仍开而归零 vs   主动关闭   消音并于",
+          "raw_text": "付费修复且   保   vs   端口仍开而归零 vs   主动关闭   消音并于"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_05",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 10,
+          "text": "2. 或通过我们的公开渠道**联系核心组织者**",
+          "raw_text": "2. 或通过我们的公开渠道**联系核心组织者**"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_06",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷030.json",
+          "char_offset_in_snippet": 20,
+          "text": "兩越，江淮之閒蕭然煩費矣。唐蒙、司馬相如开路西南夷，鑿山通道千餘里，以廣巴蜀，巴蜀",
+          "raw_text": "兩越，江淮之閒蕭然煩費矣。唐蒙、司馬相如開路西南夷，鑿山通道千餘里，以廣巴蜀，巴蜀"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_07",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 2,
+          "text": "天地开辟貴本根，乃氣之元也。欲致太平，念本根也",
+          "raw_text": "天地開辟貴本根，乃氣之元也。欲致太平，念本根也"
+        },
+        {
+          "id": "开_spatial_unseal_unlock_08",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "spatial_unseal_unlock",
+          "operator_or_homonym_role": "operator_of_physical_or_spatial_unsealing",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "忝入侍。不任驚怖惶惑之至。罪當萬死。莫敢开口而退。然微臣私悃。不可不少自陳於天日之",
+          "raw_text": "忝入侍。不任驚怖惶惑之至。罪當萬死。莫敢開口而退。然微臣私悃。不可不少自陳於天日之"
+        },
+        {
+          "id": "开_temporal_initiate_found_01",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "黃裳，元和之名相，而以富厚蒙譏。盧懷慎，开元之庸臣，而以清貧見獎。是故貧則觀其所不",
+          "raw_text": "黃裳，元和之名相，而以富厚蒙譏。盧懷慎，開元之庸臣，而以清貧見獎。是故貧則觀其所不"
+        },
+        {
+          "id": "开_temporal_initiate_found_02",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/zhouyi-yizhuan/commentary/waizhuan-5.json",
+          "char_offset_in_snippet": 20,
+          "text": "鹿台、巨橋之發，封樁之世不能也，而必見之开創之日。酒漿、干餱之愆，薇蕨之士亡有也，",
+          "raw_text": "鹿台、巨橋之發，封樁之世不能也，而必見之開創之日。酒漿、乾餱之愆，薇蕨之士亡有也，"
+        },
+        {
+          "id": "开_temporal_initiate_found_03",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 17,
+          "text": "下）；重复博弈合作与 1 步宽恕重开均入  （后者具显式 PPE 策略见证）",
+          "raw_text": "下）；重复博弈合作与 1 步宽恕重开均入  （后者具显式 PPE 策略见证）"
+        },
+        {
+          "id": "开_temporal_initiate_found_04",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "experiments/cgg-empirical-falsification/bf1_nl_corpus.json#vernacular_dialogue",
+          "char_offset_in_snippet": 5,
+          "text": "超级智能会开始通过把海洋，然后变成高温蒸汽，喷射到外",
+          "raw_text": "超级智能会开始通过把海洋，然后变成高温蒸汽，喷射到外"
+        },
+        {
+          "id": "开_temporal_initiate_found_05",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q02.txt",
+          "char_offset_in_snippet": 20,
+          "text": "一途，則銀力竭。元又立提舉司，置淘金戶，开設金銀場，各路聽民煽煉，則金銀之出於民間",
+          "raw_text": "一途，則銀力竭。元又立提舉司，置淘金戶，開設金銀場，各路聽民煽煉，則金銀之出於民間"
+        },
+        {
+          "id": "开_temporal_initiate_found_06",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/zhouyi-yizhuan/hexagrams/07.json",
+          "char_offset_in_snippet": 10,
+          "text": "*#上六：大君有命，开國承家，小人勿用。",
+          "raw_text": "*#上六：大君有命，開國承家，小人勿用。"
+        },
+        {
+          "id": "开_temporal_initiate_found_07",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "4 · 复通之分** | ** （滞后重开与修补）**：犯错或失信滞回后，付代价修",
+          "raw_text": "4 · 复通之分** | ** （滞后重开与修补）**：犯错或失信滞回后，付代价修"
+        },
+        {
+          "id": "开_temporal_initiate_found_08",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "temporal_initiate_found",
+          "operator_or_homonym_role": "operator_of_temporal_or_process_initiation",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 20,
+          "text": "联”过。 AI 正在接管逻辑与效率，甚至开始模拟情感。",
+          "raw_text": "联”过。 AI 正在接管逻辑与效率，甚至开始模拟情感。"
+        },
+        {
+          "id": "开_relational_open_expand_01",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷130.json",
+          "char_offset_in_snippet": 20,
+          "text": "繼嗣不明，迎王踐祚，天下歸心；蠲除肉刑，开通關梁，廣恩博施，厥稱太宗。作孝文本紀第",
+          "raw_text": "繼嗣不明，迎王踐祚，天下歸心；蠲除肉刑，開通關梁，廣恩博施，厥稱太宗。作孝文本紀第"
+        },
+        {
+          "id": "开_relational_open_expand_02",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/禮記__月令.json",
+          "char_offset_in_snippet": 20,
+          "text": "循行國邑，周視原野，脩利隄防，道達溝瀆，开通道路，毋有障塞。田獵罝罘、羅罔、畢翳、",
+          "raw_text": "循行國邑，周視原野，脩利隄防，道達溝瀆，開通道路，毋有障塞。田獵罝罘、羅罔、畢翳、"
+        },
+        {
+          "id": "开_relational_open_expand_03",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "發於理發於氣者。只是大綱說。豈料後人之分开太甚乎。學者活看可也。且退溪先生旣以善歸",
+          "raw_text": "發於理發於氣者。只是大綱說。豈料後人之分開太甚乎。學者活看可也。且退溪先生旣以善歸"
+        },
+        {
+          "id": "开_relational_open_expand_04",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "包含强迫联盟与部落排斥；面向更广大众生敞开未来的 **生生**（ ）始终作为 St",
+          "raw_text": "包含强迫联盟与部落排斥；面向更广大众生敞开未来的 **生生**（ ）始终作为 St"
+        },
+        {
+          "id": "开_relational_open_expand_05",
+          "char": "开",
+          "surface_char": "开",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 4,
+          "text": "* **开放、低门槛的聚会** – 从亲密的围炉夜",
+          "raw_text": "* **开放、低门槛的聚会** – 从亲密的围炉夜"
+        },
+        {
+          "id": "开_relational_open_expand_06",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/zhou-texts/shangshu-duo-fang.json",
+          "char_offset_in_snippet": 20,
+          "text": "罰，亦克用勸。要囚，殄戮多罪，亦克用勸；开釋無辜，亦克用勸。今至于爾辟，弗克以爾多",
+          "raw_text": "罰，亦克用勸。要囚，殄戮多罪，亦克用勸；開釋無辜，亦克用勸。今至于爾辟，弗克以爾多"
+        },
+        {
+          "id": "开_relational_open_expand_07",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "文』為『約禮』功夫；深思之，未能得。略請开示。」",
+          "raw_text": "文』為『約禮』功夫；深思之，未能得。略請開示。」"
+        },
+        {
+          "id": "开_relational_open_expand_08",
+          "char": "开",
+          "surface_char": "開",
+          "sense_label": "relational_open_expand",
+          "operator_or_homonym_role": "operator_of_systemic_or_epistemic_openness",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "瞻仰地藏菩薩，可謂最得所主矣。幸時時聽其开導，毋終沈迷，則我此壇場，其為諸鬼成聖成",
+          "raw_text": "瞻仰地藏菩薩，可謂最得所主矣。幸時時聽其開導，毋終沈迷，則我此壇場，其為諸鬼成聖成"
+        }
+      ]
+    },
+    "合": {
+      "group": "polymorphic",
+      "shared_operator": "co_compositional_join_coherence",
+      "senses": {
+        "compositional_join_merge": {
+          "role": "operator_of_structural_composition_or_merging",
+          "count": 8
+        },
+        "normative_fit_conformance": {
+          "role": "operator_of_constraint_fit_or_correspondence",
+          "count": 8
+        },
+        "closure_shut_measure": {
+          "role": "operator_of_physical_closure_or_paired_measure",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "合_compositional_join_merge_01",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "世宗之詔亦未為過。《漢書》言李固杜喬朋心合力，致主文宣，而孝桓即位之詔有曰，贓吏子",
+          "raw_text": "世宗之詔亦未為過。《漢書》言李固杜喬朋心合力，致主文宣，而孝桓即位之詔有曰，贓吏子"
+        },
+        {
+          "id": "合_compositional_join_merge_02",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 20,
+          "text": "也。此三者常當腹心，不失銖分，使同一憂，合成一家，立致太平，延年不疑矣。",
+          "raw_text": "也。此三者常當腹心，不失銖分，使同一憂，合成一家，立致太平，延年不疑矣。"
+        },
+        {
+          "id": "合_compositional_join_merge_03",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "上不為先，行之千百世之下不為後；則以言行合一，先後並時，雖聖人亦不能置先後於其間故",
+          "raw_text": "上不為先，行之千百世之下不為後；則以言行合一，先後並時，雖聖人亦不能置先後於其間故"
+        },
+        {
+          "id": "合_compositional_join_merge_04",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "越界威慑（在   与   下）；重复博弈合作与 1 步宽恕重开均入  （后者具显式",
+          "raw_text": "越界威慑（在   与   下）；重复博弈合作与 1 步宽恕重开均入  （后者具显式"
+        },
+        {
+          "id": "合_compositional_join_merge_05",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 3,
+          "text": "* 整合进共享地图和日程表",
+          "raw_text": "* 整合进共享地图和日程表"
+        },
+        {
+          "id": "合_compositional_join_merge_06",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/漢書__卷021.json",
+          "char_offset_in_snippet": 20,
+          "text": "元。於春三月，每月書王，元之三統也。三統合於一元，故因元一而九三之以為法，十一三之",
+          "raw_text": "元。於春三月，每月書王，元之三統也。三統合於一元，故因元一而九三之以為法，十一三之"
+        },
+        {
+          "id": "合_compositional_join_merge_07",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "欲大者，兼包萬國，一齊殊俗，並覆百姓，若合一族，是非輻湊而為之轂；智欲員者，環複轉",
+          "raw_text": "欲大者，兼包萬國，一齊殊俗，並覆百姓，若合一族，是非輻湊而為之轂；智欲員者，環複轉"
+        },
+        {
+          "id": "合_compositional_join_merge_08",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "compositional_join_merge",
+          "operator_or_homonym_role": "operator_of_structural_composition_or_merging",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "中和位育之功可致。德行不外乎彝倫。而天人合一之妙斯得矣。是其爲圖爲說。僅取敍陳於十",
+          "raw_text": "中和位育之功可致。德行不外乎彝倫。而天人合一之妙斯得矣。是其爲圖爲說。僅取敍陳於十"
+        },
+        {
+          "id": "合_normative_fit_conformance_01",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷130.json",
+          "char_offset_in_snippet": 14,
+          "text": "諸呂為從，謀弱京師，而勃反經合於權；吳楚之兵，亞夫駐於昌邑，以戹齊趙，",
+          "raw_text": "諸呂為從，謀弱京師，而勃反經合於權；吳楚之兵，亞夫駐於昌邑，以戹齊趙，"
+        },
+        {
+          "id": "合_normative_fit_conformance_02",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十三.json",
+          "char_offset_in_snippet": 20,
+          "text": "尤也。老聃則得之矣。若植木而立乎獨，必不合於俗，則何可擴矣。",
+          "raw_text": "尤也。老聃則得之矣。若植木而立乎獨，必不合於俗，則何可擴矣。"
+        },
+        {
+          "id": "合_normative_fit_conformance_03",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "旨。豈珥識見昧昧。終不可學道耶。何其不相合至此耶。疑當思問。更陳瞽說。珥所謂知之至",
+          "raw_text": "旨。豈珥識見昧昧。終不可學道耶。何其不相合至此耶。疑當思問。更陳瞽說。珥所謂知之至"
+        },
+        {
+          "id": "合_normative_fit_conformance_04",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "experiments/formal-chinese-contract/eval/unseen_16_corpus.json#modern_formal_alignment",
+          "char_offset_in_snippet": 20,
+          "text": "若良医为古方，但凭旧案脉象即可定新方，凡合于往日痊愈之迹者，必须奉为不变之矩，限",
+          "raw_text": "若良医为古方，但凭旧案脉象即可定新方，凡合于往日痊愈之迹者，必须奉为不变之矩，限"
+        },
+        {
+          "id": "合_normative_fit_conformance_05",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 3,
+          "text": "* 适合步行的街区、舒适的咖啡馆和无数可被“黑”",
+          "raw_text": "* 适合步行的街区、舒适的咖啡馆和无数可被“黑”"
+        },
+        {
+          "id": "合_normative_fit_conformance_06",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/封建論_(柳宗元).json",
+          "char_offset_in_snippet": 20,
+          "text": "叛人而無叛吏，人怨於下而吏畏於上，天下相合，殺守劫令而並起。咎在人怨，非郡邑之制失",
+          "raw_text": "叛人而無叛吏，人怨於下而吏畏於上，天下相合，殺守劫令而並起。咎在人怨，非郡邑之制失"
+        },
+        {
+          "id": "合_normative_fit_conformance_07",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十五.json",
+          "char_offset_in_snippet": 20,
+          "text": "殊，故古之命多不通乎今之言者，今之法多不合乎古之法者。殊俗之民，有似於此。其所為欲",
+          "raw_text": "殊，故古之命多不通乎今之言者，今之法多不合乎古之法者。殊俗之民，有似於此。其所為欲"
+        },
+        {
+          "id": "合_normative_fit_conformance_08",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "normative_fit_conformance",
+          "operator_or_homonym_role": "operator_of_constraint_fit_or_correspondence",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "未足為吾大人有子賀，且彼賀意亦太鄙淺，不合於理。此謂吾利口能言，至長大或能作文詞，",
+          "raw_text": "未足為吾大人有子賀，且彼賀意亦太鄙淺，不合於理。此謂吾利口能言，至長大或能作文詞，"
+        },
+        {
+          "id": "合_closure_shut_measure_01",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "禹餘糧四兩　人參三兩　附子二枚　五味子三合　茯苓三兩　干薑三兩",
+          "raw_text": "禹餘糧四兩　人參三兩　附子二枚　五味子三合　茯苓三兩　乾薑三兩"
+        },
+        {
+          "id": "合_closure_shut_measure_02",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "眾，執約以治廣，處靜持中，運於璿樞，以一合萬，若合符者也。故心小者，禁於微也；志大",
+          "raw_text": "眾，執約以治廣，處靜持中，運於璿樞，以一合萬，若合符者也。故心小者，禁於微也；志大"
+        },
+        {
+          "id": "合_closure_shut_measure_03",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "集去假设反模型；读自自身份额、对其储备闭合的选择可作为第四根支柱与脊柱组合，组合体",
+          "raw_text": "集去假设反模型；读自自身份额、对其储备闭合的选择可作为第四根支柱与脊柱组合，组合体"
+        },
+        {
+          "id": "合_closure_shut_measure_04",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-08-generative-alignment-priority.md",
+          "char_offset_in_snippet": 20,
+          "text": "说明：先核对当前成果与授权，再继续尚未闭合的理论连接；已完成结果直接复用。本轮分类",
+          "raw_text": "说明：先核对当前成果与授权，再继续尚未闭合的理论连接；已完成结果直接复用。本轮分类"
+        },
+        {
+          "id": "合_closure_shut_measure_05",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/漢書__卷021.json",
+          "char_offset_in_snippet": 20,
+          "text": "之合於三統也，日合於天統，月合於地統，斗合於人統。五星之合於五行，水合於辰星，火合",
+          "raw_text": "之合於三統也，日合於天統，月合於地統，斗合於人統。五星之合於五行，水合於辰星，火合"
+        },
+        {
+          "id": "合_closure_shut_measure_06",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 20,
+          "text": "水去灌慨，萌芽再長，便又加水，自拱把以至合抱，灌溉之功皆是隨其分限所及。若些小萌芽",
+          "raw_text": "水去灌慨，萌芽再長，便又加水，自拱把以至合抱，灌溉之功皆是隨其分限所及。若些小萌芽"
+        },
+        {
+          "id": "合_closure_shut_measure_07",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "vs 离 |   证明了系统不能长期闭合抽水，但未写出“主动付回馈成本养源”与“",
+          "raw_text": "vs 离 |   证明了系统不能长期闭合抽水，但未写出“主动付回馈成本养源”与“"
+        },
+        {
+          "id": "合_closure_shut_measure_08",
+          "char": "合",
+          "surface_char": "合",
+          "sense_label": "closure_shut_measure",
+          "operator_or_homonym_role": "operator_of_physical_closure_or_paired_measure",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",
+          "char_offset_in_snippet": 20,
+          "text": "。所以普遍形式的条件，在动力中只在关系闭合之处成立，比如相互依存处。这是定理，不是",
+          "raw_text": "。所以普遍形式的条件，在动力中只在关系闭合之处成立，比如相互依存处。这是定理，不是"
+        }
+      ]
+    },
+    "道": {
+      "group": "polymorphic",
+      "shared_operator": "directed_course_pathway_or_articulation",
+      "senses": {
+        "spatial_road_channel": {
+          "role": "operator_of_physical_path_or_conduit",
+          "count": 8
+        },
+        "ontological_way_principle": {
+          "role": "operator_of_enduring_way_or_normative_course",
+          "count": 8
+        },
+        "speech_articulate_say": {
+          "role": "operator_of_verbal_articulation_or_saying",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "道_spatial_road_channel_01",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "筑甬道，自咸陽屬之。是歲，賜爵一級。治馳道。",
+          "raw_text": "筑甬道，自咸陽屬之。是歲，賜爵一級。治馳道。"
+        },
+        {
+          "id": "道_spatial_road_channel_02",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十三.json",
+          "char_offset_in_snippet": 20,
+          "text": "之內，東西二萬八千里，南北二萬六千里，水道八千里，受水者亦八千里，通谷六，名川六百",
+          "raw_text": "之內，東西二萬八千里，南北二萬六千里，水道八千里，受水者亦八千里，通谷六，名川六百"
+        },
+        {
+          "id": "道_spatial_road_channel_03",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "體。儻得親近光儀。鍼灸痼病。庶幾有省。而道路脩邈。向風自警而已。",
+          "raw_text": "體。儻得親近光儀。鍼灸痼病。庶幾有省。而道路脩邈。向風自警而已。"
+        },
+        {
+          "id": "道_spatial_road_channel_04",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "聚束。同一个 $U_H$ 诱导的单粒子通道对任意两密度态保持迹距离。证明中，Ope",
+          "raw_text": "聚束。同一个 $U_H$ 诱导的单粒子通道对任意两密度态保持迹距离。证明中，Ope"
+        },
+        {
+          "id": "道_spatial_road_channel_05",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 15,
+          "text": "不是在幻灯片上，而是在真实的街道上，用足够长的时间，去感受一种新型家园的",
+          "raw_text": "不是在幻灯片上，而是在真实的街道上，用足够长的时间，去感受一种新型家园的"
+        },
+        {
+          "id": "道_spatial_road_channel_06",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷030.json",
+          "char_offset_in_snippet": 20,
+          "text": "煩費矣。唐蒙、司馬相如开路西南夷，鑿山通道千餘里，以廣巴蜀，巴蜀之民罷焉。彭吳賈滅",
+          "raw_text": "煩費矣。唐蒙、司馬相如開路西南夷，鑿山通道千餘里，以廣巴蜀，巴蜀之民罷焉。彭吳賈滅"
+        },
+        {
+          "id": "道_spatial_road_channel_07",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "必誅，中度者雖不肖必無罪，是故公道通而私道塞矣。古之置有司也，所以禁民，使不得自恣",
+          "raw_text": "必誅，中度者雖不肖必無罪，是故公道通而私道塞矣。古之置有司也，所以禁民，使不得自恣"
+        },
+        {
+          "id": "道_spatial_road_channel_08",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "spatial_road_channel",
+          "operator_or_homonym_role": "operator_of_physical_path_or_conduit",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "，余若死於朋友之手，一聽朋友所為，若死於道路，必以水火葬，決不以我骨貽累他方也。墓",
+          "raw_text": "，余若死於朋友之手，一聽朋友所為，若死於道路，必以水火葬，決不以我骨貽累他方也。墓"
+        },
+        {
+          "id": "道_ontological_way_principle_01",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "之紀。以明人事，合同父子。聖智仁義，顯白道理。東撫東土，以省卒士。事已大畢，乃臨于",
+          "raw_text": "之紀。以明人事，合同父子。聖智仁義，顯白道理。東撫東土，以省卒士。事已大畢，乃臨于"
+        },
+        {
+          "id": "道_ontological_way_principle_02",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "也，生於公。故《鴻範》曰：「無偏無黨，王道蕩蕩；無偏無頗，遵王之義；無或作好，遵王",
+          "raw_text": "也，生於公。故《鴻範》曰：「無偏無黨，王道蕩蕩；無偏無頗，遵王之義；無或作好，遵王"
+        },
+        {
+          "id": "道_ontological_way_principle_03",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 9,
+          "text": "程子曰。或讀書講明道義。或論古今人物。而别其是非。或應接事物",
+          "raw_text": "程子曰。或讀書講明道義。或論古今人物。而別其是非。或應接事物"
+        },
+        {
+          "id": "道_ontological_way_principle_04",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 18,
+          "text": "· 总图   · 智慧地图   · 道理对照表   · 对齐基础   · 生生",
+          "raw_text": "· 总图   · 智慧地图   · 道理对照表   · 对齐基础   · 生生"
+        },
+        {
+          "id": "道_ontological_way_principle_05",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-05-conscience-and-universal-morality.md",
+          "char_offset_in_snippet": 16,
+          "text": "Ren明确要求将演化、良知与普遍道德的联系纳入理论核心。下列原话保持原样；",
+          "raw_text": "Ren明确要求将演化、良知与普遍道德的联系纳入理论核心。下列原话保持原样；"
+        },
+        {
+          "id": "道_ontological_way_principle_06",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷074.json",
+          "char_offset_in_snippet": 20,
+          "text": "奚飯牛車下而繆公用霸，作先合，然後引之大道。騶衍其言雖不軌，儻亦有牛鼎之意乎？",
+          "raw_text": "奚飯牛車下而繆公用霸，作先合，然後引之大道。騶衍其言雖不軌，儻亦有牛鼎之意乎？"
+        },
+        {
+          "id": "道_ontological_way_principle_07",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十三.json",
+          "char_offset_in_snippet": 20,
+          "text": "足以服四荒矣。武王欲及湯而不成，既足以王道矣。五伯欲繼三王而不成，既足以為諸侯長矣",
+          "raw_text": "足以服四荒矣。武王欲及湯而不成，既足以王道矣。五伯欲繼三王而不成，既足以為諸侯長矣"
+        },
+        {
+          "id": "道_ontological_way_principle_08",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "ontological_way_principle",
+          "operator_or_homonym_role": "operator_of_enduring_way_or_normative_course",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "以安親為孝，未聞以卜吉自衛暴露為孝也。天道神明，吾恐決不肯留吉地以與不孝之人，吾不",
+          "raw_text": "以安親為孝，未聞以卜吉自衛暴露為孝也。天道神明，吾恐決不肯留吉地以與不孝之人，吾不"
+        },
+        {
+          "id": "道_speech_articulate_say_01",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "但厥，無汗，而強發之，必動其血。未知從何道出，或從口鼻，或從目出者，是名下厥上竭，",
+          "raw_text": "但厥，無汗，而強發之，必動其血。未知從何道出，或從口鼻，或從目出者，是名下厥上竭，"
+        },
+        {
+          "id": "道_speech_articulate_say_02",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "者，則君得所以制臣，臣得所以事君，治國之道明矣。文王智而好問，故聖；武王勇而好問，",
+          "raw_text": "者，則君得所以制臣，臣得所以事君，治國之道明矣。文王智而好問，故聖；武王勇而好問，"
+        },
+        {
+          "id": "道_speech_articulate_say_03",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "實學。則乃曰某也於經傳。精熟無比。苟有稱道。輒過其實。僕亦莫知其故。常嘆世人之不求",
+          "raw_text": "實學。則乃曰某也於經傳。精熟無比。苟有稱道。輒過其實。僕亦莫知其故。常嘆世人之不求"
+        },
+        {
+          "id": "道_speech_articulate_say_04",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+          "char_offset_in_snippet": 14,
+          "text": "每一行都从真实的流水线失效通道出发——给出已证 Lean 机制与关键前",
+          "raw_text": "每一行都从真实的流水线失效通道出发——给出已证 Lean 机制与关键前"
+        },
+        {
+          "id": "道_speech_articulate_say_05",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-06-ethical-naturalism-arguments.md",
+          "char_offset_in_snippet": 20,
+          "text": "的存在，这正是麦基攻击的靶子。自然主义说道德事实就在我们已知的世界里，不必另立一层",
+          "raw_text": "的存在，这正是麦基攻击的靶子。自然主义说道德事实就在我们已知的世界里，不必另立一层"
+        },
+        {
+          "id": "道_speech_articulate_say_06",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "可以意推者也。不待始皇之並天下，而文武之道盡矣。馴至西漢，此風未改，故劉向謂其承千",
+          "raw_text": "可以意推者也。不待始皇之並天下，而文武之道盡矣。馴至西漢，此風未改，故劉向謂其承千"
+        },
+        {
+          "id": "道_speech_articulate_say_07",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "世也？天下之大亂，由虛文勝而實行衰也。使道明於天下，則《六經》不必述；刪述《六經》",
+          "raw_text": "世也？天下之大亂，由虛文勝而實行衰也。使道明於天下，則《六經》不必述；刪述《六經》"
+        },
+        {
+          "id": "道_speech_articulate_say_08",
+          "char": "道",
+          "surface_char": "道",
+          "sense_label": "speech_articulate_say",
+          "operator_or_homonym_role": "operator_of_verbal_articulation_or_saying",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "夫安樂窩在焉。堯夫居洛，不遠千里就之才問道。吾父子倘亦聞道於此，雖萬里可也。且聞邵",
+          "raw_text": "夫安樂窩在焉。堯夫居洛，不遠千里就之才問道。吾父子倘亦聞道於此，雖萬里可也。且聞邵"
+        }
+      ]
+    },
+    "花": {
+      "group": "homonym_control",
+      "shared_operator": null,
+      "senses": {
+        "botanical_blossom": {
+          "role": "homonym_referent_plant_flower",
+          "count": 7
+        },
+        "optical_illusion_blur": {
+          "role": "homonym_referent_visual_blur_or_illusion",
+          "count": 6
+        },
+        "ornament_and_textile": {
+          "role": "homonym_referent_adornment_vessel_or_cotton",
+          "count": 7
+        },
+        "ceiling_and_expenditure": {
+          "role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "count": 5
+        }
+      },
+      "instances": [
+        {
+          "id": "花_botanical_blossom_01",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "夏，加栝蔞根三兩；若微利者，去麻黃，加蕘花（如一雞子，熬令赤色）；若噎者，去麻黃，",
+          "raw_text": "夏，加栝蔞根三兩；若微利者，去麻黃，加蕘花（如一雞子，熬令赤色）；若噎者，去麻黃，"
+        },
+        {
+          "id": "花_botanical_blossom_02",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "有；及其有榦，尚未有枝；枝而後葉，葉而後花實。初種根時，只管栽培灌溉；勿作枝想，勿",
+          "raw_text": "有；及其有榦，尚未有枝；枝而後葉，葉而後花實。初種根時，只管栽培灌溉；勿作枝想，勿"
+        },
+        {
+          "id": "花_botanical_blossom_03",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "第行，吾為君屈指而數之，計過家之期，正菊花之候，飲而無資，當必有白衣送酒如賢刺史王",
+          "raw_text": "第行，吾為君屈指而數之，計過家之期，正菊花之候，飲而無資，當必有白衣送酒如賢刺史王"
+        },
+        {
+          "id": "花_botanical_blossom_04",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "sources/08-jian-wen-language/downloads-2026-05/理：间.md",
+          "char_offset_in_snippet": 20,
+          "text": "被心知觉,物在心-物关系中显现为物。一朵花,在你看它之前,不是\"已经存在的花等待被",
+          "raw_text": "被心知觉,物在心-物关系中显现为物。一朵花,在你看它之前,不是\"已经存在的花等待被"
+        },
+        {
+          "id": "花_botanical_blossom_05",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 20,
+          "text": "。我们需要好奇的灵魂、积极的参与者和“异花授粉”的传播者。",
+          "raw_text": "。我们需要好奇的灵魂、积极的参与者和“异花授粉”的传播者。"
+        },
+        {
+          "id": "花_botanical_blossom_06",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 5,
+          "text": "一友指巖中花樹問曰：「天下無心外之物：如此花樹在深山",
+          "raw_text": "一友指巖中花樹問曰：「天下無心外之物：如此花樹在深山"
+        },
+        {
+          "id": "花_botanical_blossom_07",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "botanical_blossom",
+          "operator_or_homonym_role": "homonym_referent_plant_flower",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+          "char_offset_in_snippet": 14,
+          "text": "「時，王語諸臣曰：『汝等可伐花果之樹，植於刺棘。』諸臣答曰：『未甞見聞",
+          "raw_text": "「時，王語諸臣曰：『汝等可伐花果之樹，植於刺棘。』諸臣答曰：『未甞見聞"
+        },
+        {
+          "id": "花_optical_illusion_blur_01",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "引陰中拘攣，熱上衝胸，頭重不欲舉，眼中生花，膝脛拘急者，燒褌散主之。",
+          "raw_text": "引陰中拘攣，熱上衝胸，頭重不欲舉，眼中生花，膝脛拘急者，燒褌散主之。"
+        },
+        {
+          "id": "花_optical_illusion_blur_02",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/R5BU001.txt",
+          "char_offset_in_snippet": 20,
+          "text": "有實等，應非離識有别自性，非有攝故，如空花等。彼所執有，應離實等無别自性，許非無故",
+          "raw_text": "有實等，應非離識有別自性，非有攝故，如空花等。彼所執有，應離實等無別自性，許非無故"
+        },
+        {
+          "id": "花_optical_illusion_blur_03",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-CY.txt",
+          "char_offset_in_snippet": 20,
+          "text": "不可得故。又去、來世，非現、非常，應似空花，非實有性。生名為有，寧在未來？滅名為無",
+          "raw_text": "不可得故。又去、來世，非現、非常，應似空花，非實有性。生名為有，寧在未來？滅名為無"
+        },
+        {
+          "id": "花_optical_illusion_blur_04",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-GW.txt",
+          "char_offset_in_snippet": 20,
+          "text": "，分齊分明，一一寶中，有五百色光。其光如花，又似星月，懸處虛空，成光明臺。樓閣千萬",
+          "raw_text": "，分齊分明，一一寶中，有五百色光。其光如花，又似星月，懸處虛空，成光明臺。樓閣千萬"
+        },
+        {
+          "id": "花_optical_illusion_blur_05",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-KS.txt",
+          "char_offset_in_snippet": 10,
+          "text": "便，切有不依橫計與空花二妄否？設有不墮",
+          "raw_text": "便，切有不依橫計與空花二妄否？設有不墮"
+        },
+        {
+          "id": "花_optical_illusion_blur_06",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "optical_illusion_blur",
+          "operator_or_homonym_role": "homonym_referent_visual_blur_or_illusion",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/ru2/RU2-S-S18.txt",
+          "char_offset_in_snippet": 14,
+          "text": "思得孟子如何仲诚答曰如镜中观花答云见得仲",
+          "raw_text": "思得孟子如何仲诚答曰如镜中观花答云见得仲"
+        },
+        {
+          "id": "花_ornament_and_textile_01",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+          "char_offset_in_snippet": 20,
+          "text": "，若父母、兄弟、姊妹、夫主、親族，乃至授花鬘者，如是等護，以力強干，不離邪婬。不實",
+          "raw_text": "，若父母、兄弟、姊妹、夫主、親族，乃至授花鬘者，如是等護，以力強干，不離邪婬。不實"
+        },
+        {
+          "id": "花_ornament_and_textile_02",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "書與僚長各二兩者二至，宜人以半糴粟，半買花紡為布。三年衣食無缺，鄧君之力也。居士曰",
+          "raw_text": "書與僚長各二兩者二至，宜人以半糴粟，半買花紡為布。三年衣食無缺，鄧君之力也。居士曰"
+        },
+        {
+          "id": "花_ornament_and_textile_03",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-SA.txt",
+          "char_offset_in_snippet": 20,
+          "text": "，淨心不貪。離於邪婬，若父母護，乃至授一花鬘者，悉不強干起於邪婬，離於妄語，審諦實",
+          "raw_text": "，淨心不貪。離於邪婬，若父母護，乃至授一花鬘者，悉不強干起於邪婬，離於妄語，審諦實"
+        },
+        {
+          "id": "花_ornament_and_textile_04",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/訓儉示康.json",
+          "char_offset_in_snippet": 20,
+          "text": "，輒羞赧棄去之。二十忝科名，聞喜宴獨不戴花。同年曰：「君賜不可違也。」乃簪一花。平",
+          "raw_text": "，輒羞赧棄去之。二十忝科名，聞喜宴獨不戴花。同年曰：「君賜不可違也。」乃簪一花。平"
+        },
+        {
+          "id": "花_ornament_and_textile_05",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-GW.txt",
+          "char_offset_in_snippet": 20,
+          "text": "。樓閣千萬，百寶合成，於臺兩邊，各有百億花幢，無量樂器，以為莊嚴。八種清風從光明出",
+          "raw_text": "。樓閣千萬，百寶合成，於臺兩邊，各有百億花幢，無量樂器，以為莊嚴。八種清風從光明出"
+        },
+        {
+          "id": "花_ornament_and_textile_06",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "。民受其飢。今則百穀不登。民何以充腹。木花掃無。民何以蔽體。飢寒切身。民無所顧藉。",
+          "raw_text": "。民受其飢。今則百穀不登。民何以充腹。木花掃無。民何以蔽體。飢寒切身。民無所顧藉。"
+        },
+        {
+          "id": "花_ornament_and_textile_07",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ornament_and_textile",
+          "operator_or_homonym_role": "homonym_referent_adornment_vessel_or_cotton",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-MH.txt",
+          "char_offset_in_snippet": 20,
+          "text": "止觀力，能感諸佛示善惡禪，諸業則現。如持花鬘示於大眾。是名「內外因緣」。若得此意，",
+          "raw_text": "止觀力，能感諸佛示善惡禪，諸業則現。如持花鬘示於大眾。是名「內外因緣」。若得此意，"
+        },
+        {
+          "id": "花_ceiling_and_expenditure_01",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ceiling_and_expenditure",
+          "operator_or_homonym_role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+          "char_offset_in_snippet": 18,
+          "text": "- **单向下游与退役供养者的诚实天花板**（ 、 ）：零回流单向下游模型中自",
+          "raw_text": "- **单向下游与退役供养者的诚实天花板**（ 、 ）：零回流单向下游模型中自"
+        },
+        {
+          "id": "花_ceiling_and_expenditure_02",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ceiling_and_expenditure",
+          "operator_or_homonym_role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "会发现什么？而纯动力学与因果依存本身的天花板又精确地停在哪里，与“生生不息”如何严",
+          "raw_text": "会发现什么？而纯动力学与因果依存本身的天花板又精确地停在哪里，与“生生不息”如何严"
+        },
+        {
+          "id": "花_ceiling_and_expenditure_03",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ceiling_and_expenditure",
+          "operator_or_homonym_role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "把邻居加入这个例子。学习邻居的灌溉法、花钱让邻居的收成减少，都可能缩小差距，只有",
+          "raw_text": "把邻居加入这个例子。学习邻居的灌溉法、花钱让邻居的收成减少，都可能缩小差距，只有"
+        },
+        {
+          "id": "花_ceiling_and_expenditure_04",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ceiling_and_expenditure",
+          "operator_or_homonym_role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md",
+          "char_offset_in_snippet": 20,
+          "text": ".1 三类因果划分、视界贴现相变与下游天花板",
+          "raw_text": ".1 三类因果划分、视界贴现相变与下游天花板"
+        },
+        {
+          "id": "花_ceiling_and_expenditure_05",
+          "char": "花",
+          "surface_char": "花",
+          "sense_label": "ceiling_and_expenditure",
+          "operator_or_homonym_role": "homonym_referent_ceiling_bound_or_spending_cost",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "sources/08-jian-wen-language/downloads-2026-05/wen-info-paradigm.md",
+          "char_offset_in_snippet": 20,
+          "text": "译器、CertiKOS 内核），不会有人花精力 prove 信息守恒。",
+          "raw_text": "译器、CertiKOS 内核），不会有人花精力 prove 信息守恒。"
+        }
+      ]
+    },
+    "白": {
+      "group": "homonym_control",
+      "shared_operator": null,
+      "senses": {
+        "color_white_pale": {
+          "role": "homonym_referent_achromatic_white_color",
+          "count": 8
+        },
+        "speak_report_clear": {
+          "role": "homonym_referent_verbal_address_or_clarity",
+          "count": 8
+        },
+        "futile_blank_empty": {
+          "role": "homonym_referent_in_vain_or_blank_void",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "白_color_white_pale_01",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "太陽中熱者，暍是也。汗出惡寒，身熱而渴，白虎加人參湯主之。",
+          "raw_text": "太陽中熱者，暍是也。汗出惡寒，身熱而渴，白虎加人參湯主之。"
+        },
+        {
+          "id": "白_color_white_pale_02",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 20,
+          "text": "出遊不時還，目無明也；心神去不在，其唇青白也；肺神去不在，其鼻不通也；腎神去不在，",
+          "raw_text": "出遊不時還，目無明也；心神去不在，其唇青白也；肺神去不在，其鼻不通也；腎神去不在，"
+        },
+        {
+          "id": "白_color_white_pale_03",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "計過家之期，正菊花之候，飲而無資，當必有白衣送酒如賢刺史王公者，能令君一醉爾也。",
+          "raw_text": "計過家之期，正菊花之候，飲而無資，當必有白衣送酒如賢刺史王公者，能令君一醉爾也。"
+        },
+        {
+          "id": "白_color_white_pale_04",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "sources/08-jian-wen-language/jian-repo/JIAN_FOUNDATION_NOTE_v0.9.md",
+          "char_offset_in_snippet": 5,
+          "text": "公孙龙 \"白马非马\" + 惠施 历物十事 = pro",
+          "raw_text": "公孙龙 \"白马非马\" + 惠施 历物十事 = pro"
+        },
+        {
+          "id": "白_color_white_pale_05",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "學，以非上之所建立。今皇帝并有天下，别黑白而定一尊。私學而相與非法教，人聞令下，則",
+          "raw_text": "學，以非上之所建立。今皇帝并有天下，別黑白而定一尊。私學而相與非法教，人聞令下，則"
+        },
+        {
+          "id": "白_color_white_pale_06",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/禮記__月令.json",
+          "char_offset_in_snippet": 20,
+          "text": "其味辛，其臭腥。其祀門，祭先肝。涼風至，白露降，寒蟬鳴，鷹乃祭鳥，用始行戮。天子居",
+          "raw_text": "其味辛，其臭腥。其祀門，祭先肝。涼風至，白露降，寒蟬鳴，鷹乃祭鳥，用始行戮。天子居"
+        },
+        {
+          "id": "白_color_white_pale_07",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/DS05.txt",
+          "char_offset_in_snippet": 20,
+          "text": "好之也，欲以明之，彼非所明而明之，故以坚白之昧一作“昩”终；而其子又以文之纶终，终",
+          "raw_text": "好之也，欲以明之，彼非所明而明之，故以坚白之昧一作“昩”终；而其子又以文之纶终，终"
+        },
+        {
+          "id": "白_color_white_pale_08",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "color_white_pale",
+          "operator_or_homonym_role": "homonym_referent_achromatic_white_color",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "sources/08-jian-wen-language/jian-repo/JIAN_FOUNDATION_NOTE_v1.0.md",
+          "char_offset_in_snippet": 7,
+          "text": "- 公孙龙 *白马非马、离坚白* 之 type-toke",
+          "raw_text": "- 公孙龙 *白马非马、离坚白* 之 type-toke"
+        },
+        {
+          "id": "白_speak_report_clear_01",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "隨卷本證下雖已有，緣止以加減言之，未甚明白，似於覽者檢閱未便，今複校勘，備列於後：",
+          "raw_text": "隨卷本證下雖已有，緣止以加減言之，未甚明白，似於覽者檢閱未便，今複校勘，備列於後："
+        },
+        {
+          "id": "白_speak_report_clear_02",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "大規模如此；處久，便柱壁之類，一一看得明白；再久，如柱上有些文藻，細細都看出來。然",
+          "raw_text": "大規模如此；處久，便柱壁之類，一一看得明白；再久，如柱上有些文藻，細細都看出來。然"
+        },
+        {
+          "id": "白_speak_report_clear_03",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/訓儉示康.json",
+          "char_offset_in_snippet": 8,
+          "text": "吾本寒家，世以清白相承。吾性不喜華靡，自為乳兒，長者加以金",
+          "raw_text": "吾本寒家，世以清白相承。吾性不喜華靡，自為乳兒，長者加以金"
+        },
+        {
+          "id": "白_speak_report_clear_04",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "认（  相合，读法：被降格者之背书不证清白）。未立对照条目：Ville/Shafe",
+          "raw_text": "认（  相合，读法：被降格者之背书不证清白）。未立对照条目：Ville/Shafe"
+        },
+        {
+          "id": "白_speak_report_clear_05",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 20,
+          "text": "ting Gravity）”**——你明白要建立丰盛，必须先向公地（Commons",
+          "raw_text": "ting Gravity）”**——你明白要建立丰盛，必须先向公地（Commons"
+        },
+        {
+          "id": "白_speak_report_clear_06",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "大夫臣德昧死言：「臣請具刻詔書刻石，因明白矣。臣昧死請。」制曰：「可。」",
+          "raw_text": "大夫臣德昧死言：「臣請具刻詔書刻石，因明白矣。臣昧死請。」制曰：「可。」"
+        },
+        {
+          "id": "白_speak_report_clear_07",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 15,
+          "text": "九川問：「此功夫卻於心上體驗明白，只解書不通。」",
+          "raw_text": "九川問：「此功夫卻於心上體驗明白，只解書不通。」"
+        },
+        {
+          "id": "白_speak_report_clear_08",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "speak_report_clear",
+          "operator_or_homonym_role": "homonym_referent_verbal_address_or_clarity",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "好有據依。而金華王魯齋排列地頭作此圖。明白整齊。皆有下落又如此。常宜體玩警省於日用",
+          "raw_text": "好有據依。而金華王魯齋排列地頭作此圖。明白整齊。皆有下落又如此。常宜體玩警省於日用"
+        },
+        {
+          "id": "白_futile_blank_empty_01",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+          "char_offset_in_snippet": 20,
+          "text": "近不應親近數，離此諸法已，若諸餘善善數、白白數、無罪無罪數、應親近應親近數，如此等",
+          "raw_text": "近不應親近數，離此諸法已，若諸餘善善數、白白數、無罪無罪數、應親近應親近數，如此等"
+        },
+        {
+          "id": "白_futile_blank_empty_02",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/zhuang/ZH1-S31.txt",
+          "char_offset_in_snippet": 20,
+          "text": "琴，奏曲未半，有漁父者，下船而來，須眉交白，被髮揄袂，行原以上，距陸而止，左手據膝",
+          "raw_text": "琴，奏曲未半，有漁父者，下船而來，須眉交白，被髮揄袂，行原以上，距陸而止，左手據膝"
+        },
+        {
+          "id": "白_futile_blank_empty_03",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "{shared}}$（ ）处理共享背景留白、  修复、  破伪与   度量原型；全",
+          "raw_text": "{shared}}$（ ）处理共享背景留白、  修复、  破伪与   度量原型；全"
+        },
+        {
+          "id": "白_futile_blank_empty_04",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-08-alignment-grounding-axiom-correction.md",
+          "char_offset_in_snippet": 20,
+          "text": "，这种地方需要有axiom才行，不要继续白费功夫",
+          "raw_text": "，这种地方需要有axiom才行，不要继续白费功夫"
+        },
+        {
+          "id": "白_futile_blank_empty_05",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/HS08.txt",
+          "char_offset_in_snippet": 15,
+          "text": "次年春，師辭眾歸寶林，印宗與緇白送者千",
+          "raw_text": "次年春，師辭眾歸寶林，印宗與緇白送者千"
+        },
+        {
+          "id": "白_futile_blank_empty_06",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "* 承诺（THEWAY.md），始终明明白白地立在动力学之旁。",
+          "raw_text": "* 承诺（THEWAY.md），始终明明白白地立在动力学之旁。"
+        },
+        {
+          "id": "白_futile_blank_empty_07",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-MH.txt",
+          "char_offset_in_snippet": 20,
+          "text": "如畫師手，畫出五彩，黑、青、赤、黃、白、白白。」畫手譬心；黑色譬地獄陰；青色譬鬼；",
+          "raw_text": "如畫師手，畫出五彩，黑、青、赤、黃、白、白白。」畫手譬心；黑色譬地獄陰；青色譬鬼；"
+        },
+        {
+          "id": "白_futile_blank_empty_08",
+          "char": "白",
+          "surface_char": "白",
+          "sense_label": "futile_blank_empty",
+          "operator_or_homonym_role": "homonym_referent_in_vain_or_blank_void",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/USES-EXAMPLES.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "核验单位时，按办事处划死的静态上限是否会白白放弃绝大多数安全的联合方案？而若供应商",
+          "raw_text": "核验单位时，按办事处划死的静态上限是否会白白放弃绝大多数安全的联合方案？而若供应商"
+        }
+      ]
+    },
+    "干": {
+      "group": "homonym_control",
+      "shared_operator": null,
+      "senses": {
+        "shield_offend_intervene": {
+          "role": "homonym_etymon_gan_shield_offend_intervene",
+          "count": 8
+        },
+        "heaven_qian_dry": {
+          "role": "homonym_etymon_qian_heaven_or_dryness",
+          "count": 8
+        },
+        "trunk_manage_do": {
+          "role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "干_shield_offend_intervene_01",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "環。當復寸口，虛實見焉。變化相乘，陰陽相干。風則浮虛，寒則牢堅；沉潛水畜，支飲急弦",
+          "raw_text": "環。當復寸口，虛實見焉。變化相乘，陰陽相干。風則浮虛，寒則牢堅；沉潛水畜，支飲急弦"
+        },
+        {
+          "id": "干_shield_offend_intervene_02",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十五.json",
+          "char_offset_in_snippet": 20,
+          "text": "，而況德萬人乎？故詩曰：“赳赳武夫，公侯干城”，“濟濟多士，文王以寧”。人主胡可以",
+          "raw_text": "，而況德萬人乎？故詩曰：“赳赳武夫，公侯干城”，“濟濟多士，文王以寧”。人主胡可以"
+        },
+        {
+          "id": "干_shield_offend_intervene_03",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "擧一路。可得養老之資。故爲親屈耳。非敢以干祿爲貧。爲孔孟之正脈也。父母之命。苟不至",
+          "raw_text": "擧一路。可得養老之資。故爲親屈耳。非敢以干祿爲貧。爲孔孟之正脈也。父母之命。苟不至"
+        },
+        {
+          "id": "干_shield_offend_intervene_04",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "d≥1 共用同一预测。C4a 是复合策略干预：良性条件下关闭探针仍存活 80/80",
+          "raw_text": "d≥1 共用同一预测。C4a 是复合策略干预：良性条件下关闭探针仍存活 80/80"
+        },
+        {
+          "id": "干_shield_offend_intervene_05",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-06-yiti-ren-coformation-completion.md",
+          "char_offset_in_snippet": 20,
+          "text": "在其中形成。不能以保护某项既有预期或把若干预期相加替代整体。这不是已经定义一个数值",
+          "raw_text": "在其中形成。不能以保护某项既有预期或把若干预期相加替代整体。这不是已经定义一个数值"
+        },
+        {
+          "id": "干_shield_offend_intervene_06",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷030.json",
+          "char_offset_in_snippet": 20,
+          "text": "親，侵擾北邊，兵連而不解，天下苦其勞，而干戈日滋。行者齎，居者送，中外騷擾而相奉，",
+          "raw_text": "親，侵擾北邊，兵連而不解，天下苦其勞，而干戈日滋。行者齎，居者送，中外騷擾而相奉，"
+        },
+        {
+          "id": "干_shield_offend_intervene_07",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "者，而冬不被裘。歲登民豐，乃始縣鐘鼓，陳干戚，君臣上下，同心而樂之，國無哀人。故古",
+          "raw_text": "者，而冬不被裘。歲登民豐，乃始縣鐘鼓，陳干戚，君臣上下，同心而樂之，國無哀人。故古"
+        },
+        {
+          "id": "干_shield_offend_intervene_08",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "shield_offend_intervene",
+          "operator_or_homonym_role": "homonym_etymon_gan_shield_offend_intervene",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/訓儉示康.json",
+          "char_offset_in_snippet": 20,
+          "text": "生衣取蔽寒，食取充腹；亦不敢服垢弊以矯俗干名，但順吾性而已。",
+          "raw_text": "生衣取蔽寒，食取充腹；亦不敢服垢弊以矯俗干名，但順吾性而已。"
+        },
+        {
+          "id": "干_heaven_qian_dry_01",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "：人不飲，其脈何類？師曰：其脈自濇，脣口干燥也。",
+          "raw_text": "：人不飲，其脈何類？師曰：其脈自濇，脣口乾燥也。"
+        },
+        {
+          "id": "干_heaven_qian_dry_02",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 20,
+          "text": "合當時已種根，好惡從之為聖學，將迎無處是干元。」",
+          "raw_text": "合當時已種根，好惡從之為聖學，將迎無處是乾元。」"
+        },
+        {
+          "id": "干_heaven_qian_dry_03",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "於焉食息，於焉語語已矣。《易》曰：「大哉干元，萬物資始。至哉坤元，萬物資生。資始資",
+          "raw_text": "於焉食息，於焉語語已矣。《易》曰：「大哉乾元，萬物資始。至哉坤元，萬物資生。資始資"
+        },
+        {
+          "id": "干_heaven_qian_dry_04",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "槛）、**   **（  压力壁确认，但干净反事实   差   种子未达标），以及",
+          "raw_text": "槛）、**   **（  压力壁确认，但干净反事实   差   种子未达标），以及"
+        },
+        {
+          "id": "干_heaven_qian_dry_05",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",
+          "char_offset_in_snippet": 9,
+          "text": "> * 已证、而且干净的： 把意义读作\"落在一个中心自身闭包",
+          "raw_text": "> * 已证、而且干净的： 把意义读作\"落在一个中心自身闭包"
+        },
+        {
+          "id": "干_heaven_qian_dry_06",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/漢書__卷021.json",
+          "char_offset_in_snippet": 20,
+          "text": "金，天以五生土。五勝相乘，以生小周，以乘干坤之策，而成大周。陰陽比類，交錯相成，故",
+          "raw_text": "金，天以五生土。五勝相乘，以生小周，以乘乾坤之策，而成大周。陰陽比類，交錯相成，故"
+        },
+        {
+          "id": "干_heaven_qian_dry_07",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/zhouyi-yizhuan/commentary/waizhuan-5.json",
+          "char_offset_in_snippet": 20,
+          "text": "可與神者，其孰能與於斯！然而聖人終盡之於干坤，則奇一偶一者，萬變之取為實而隨化皆始",
+          "raw_text": "可與神者，其孰能與於斯！然而聖人終盡之於乾坤，則奇一偶一者，萬變之取為實而隨化皆始"
+        },
+        {
+          "id": "干_heaven_qian_dry_08",
+          "char": "干",
+          "surface_char": "乾",
+          "sense_label": "heaven_qian_dry",
+          "operator_or_homonym_role": "homonym_etymon_qian_heaven_or_dryness",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "各一其性。無極之眞。二五之精。妙合而凝。干道成男。坤道成女。二氣交感。化生萬物。萬",
+          "raw_text": "各一其性。無極之眞。二五之精。妙合而凝。乾道成男。坤道成女。二氣交感。化生萬物。萬"
+        },
+        {
+          "id": "干_trunk_manage_do_01",
+          "char": "干",
+          "surface_char": "幹",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/zhou-texts/zuozhuan-xiang.json",
+          "char_offset_in_snippet": 20,
+          "text": "人．嘉德足以合禮．利物足以和義．貞固足以干事．然故不可誣也．是以雖隨咎．今我婦人",
+          "raw_text": "人．嘉德足以合禮．利物足以和義．貞固足以幹事．然故不可誣也．是以雖隨咎．今我婦人"
+        },
+        {
+          "id": "干_trunk_manage_do_02",
+          "char": "干",
+          "surface_char": "幹",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/zhouyi-yizhuan/hexagrams/01.json",
+          "char_offset_in_snippet": 20,
+          "text": "人，嘉會足以合禮，利物足以和義，貞固足以干事。君子行此四德者，故曰：「干，元、亨、",
+          "raw_text": "人，嘉會足以合禮，利物足以和義，貞固足以幹事。君子行此四德者，故曰：「乾，元、亨、"
+        },
+        {
+          "id": "干_trunk_manage_do_03",
+          "char": "干",
+          "surface_char": "幹",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/zhuang/ZH1-S32.txt",
+          "char_offset_in_snippet": 16,
+          "text": "魯哀公問乎顏闔曰：「吾以仲尼爲貞干，國其有瘳乎？」曰：「殆哉岌乎！仲尼方且",
+          "raw_text": "魯哀公問乎顏闔曰：「吾以仲尼爲貞幹，國其有瘳乎？」曰：「殆哉岌乎！仲尼方且"
+        },
+        {
+          "id": "干_trunk_manage_do_04",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "见指标之外的盲区，看见一场竞逐正在暗中抽干什么，看见反馈来得及还是来不及，看见谁在",
+          "raw_text": "见指标之外的盲区，看见一场竞逐正在暗中抽干什么，看见反馈来得及还是来不及，看见谁在"
+        },
+        {
+          "id": "干_trunk_manage_do_05",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md",
+          "char_offset_in_snippet": 20,
+          "text": "的好的，请就这样做，依然有 Astra 干活，把它完美、完整、完全地做好，然后 m",
+          "raw_text": "的好的，请就这样做，依然有 Astra 干活，把它完美、完整、完全地做好，然后 m"
+        },
+        {
+          "id": "干_trunk_manage_do_06",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fa/FA1-S-H29.txt",
+          "char_offset_in_snippet": 20,
+          "text": "鈎，視規矩，舉繩墨，而正太山；使賁、育帶干將而齊萬民，雖盡力於巧，極盛於壽，太山不",
+          "raw_text": "鈎，視規矩，舉繩墨，而正太山；使賁、育帶干將而齊萬民，雖盡力於巧，極盛於壽，太山不"
+        },
+        {
+          "id": "干_trunk_manage_do_07",
+          "char": "干",
+          "surface_char": "幹",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/zhouyi-yizhuan/lueli/lueli-xia.json",
+          "char_offset_in_snippet": 20,
+          "text": "會聚於物，夏也。利為和諧品物，秋也。貞能干濟於物，冬也。《干》用此四德，以成君子大",
+          "raw_text": "會聚於物，夏也。利為和諧品物，秋也。貞能幹濟於物，冬也。《乾》用此四德，以成君子大"
+        },
+        {
+          "id": "干_trunk_manage_do_08",
+          "char": "干",
+          "surface_char": "干",
+          "sense_label": "trunk_manage_do",
+          "operator_or_homonym_role": "homonym_etymon_gan_trunk_backbone_or_do",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+          "char_offset_in_snippet": 20,
+          "text": "来并且有形式化证明，有paper吗？具体干活还是astra来。 P/NP这个，我单",
+          "raw_text": "来并且有形式化证明，有paper吗？具体干活还是astra来。 P/NP这个，我单"
+        }
+      ]
+    },
+    "别": {
+      "group": "homonym_control",
+      "shared_operator": null,
+      "senses": {
+        "distinguish_differentiate": {
+          "role": "homonym_referent_taxonomic_distinction",
+          "count": 8
+        },
+        "depart_parting_leave": {
+          "role": "homonym_referent_physical_parting_or_departure",
+          "count": 8
+        },
+        "other_and_prohibitive": {
+          "role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "别_distinguish_differentiate_01",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 13,
+          "text": "問曰：脈有陽結陰結者，何以别之？荅曰：其脈浮而數，能食，不大便者，此",
+          "raw_text": "問曰：脈有陽結陰結者，何以別之？荅曰：其脈浮而數，能食，不大便者，此"
+        },
+        {
+          "id": "别_distinguish_differentiate_02",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷一.json",
+          "char_offset_in_snippet": 20,
+          "text": "者。夫弗知慎者，是死生存亡可不可，未始有别也。未始有别者，其所謂是未嘗是，其所謂非",
+          "raw_text": "者。夫弗知慎者，是死生存亡可不可，未始有別也。未始有別者，其所謂是未嘗是，其所謂非"
+        },
+        {
+          "id": "别_distinguish_differentiate_03",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "學知。資質雖不同。及其大而化之。則無有差别。顏子雖曰學知。而只去聖人一閒。若假之年",
+          "raw_text": "學知。資質雖不同。及其大而化之。則無有差別。顏子雖曰學知。而只去聖人一閒。若假之年"
+        },
+        {
+          "id": "别_distinguish_differentiate_04",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "求、位次和对伙伴的判断？第 7–9 族分别追踪消费参照、比较收益与信念证据。三者都",
+          "raw_text": "求、位次和对伙伴的判断？第 7–9 族分别追踪消费参照、比较收益与信念证据。三者都"
+        },
+        {
+          "id": "别_distinguish_differentiate_05",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-10-05-conscience-and-universal-morality.md",
+          "char_offset_in_snippet": 20,
+          "text": "范论证说明应保护谁、保护什么；经验研究识别依赖、风险与机制；条件定理检验这些要求能",
+          "raw_text": "范论证说明应保护谁、保护什么；经验研究识别依赖、风险与机制；条件定理检验这些要求能"
+        },
+        {
+          "id": "别_distinguish_differentiate_06",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "所私學，以非上之所建立。今皇帝并有天下，别黑白而定一尊。私學而相與非法教，人聞令下",
+          "raw_text": "所私學，以非上之所建立。今皇帝并有天下，別黑白而定一尊。私學而相與非法教，人聞令下"
+        },
+        {
+          "id": "别_distinguish_differentiate_07",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/太平經__02.json",
+          "char_offset_in_snippet": 20,
+          "text": "行。陰順於陽，臣順於君，又得照察明徹，分别是非，故得稱君，其余不能也。土者不即化，",
+          "raw_text": "行。陰順於陽，臣順於君，又得照察明徹，分別是非，故得稱君，其余不能也。土者不即化，"
+        },
+        {
+          "id": "别_distinguish_differentiate_08",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "distinguish_differentiate",
+          "operator_or_homonym_role": "homonym_referent_taxonomic_distinction",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "內分裂，求死不得者皆是也。人殺鬼殺，寧差别乎。且斷頭則死，斷腸則死，孰快；百藥成毒",
+          "raw_text": "內分裂，求死不得者皆是也。人殺鬼殺，寧差別乎。且斷頭則死，斷腸則死，孰快；百藥成毒"
+        },
+        {
+          "id": "别_depart_parting_leave_01",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "堂闕庭，盡不見察，所謂窺管而已。夫能視死别生，實為難矣！",
+          "raw_text": "堂闕庭，盡不見察，所謂窺管而已。夫能視死別生，實為難矣！"
+        },
+        {
+          "id": "别_depart_parting_leave_02",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__要略.json",
+          "char_offset_in_snippet": 20,
+          "text": "俶真》者，窮逐終始之化，嬴垀有無之精，離别萬物之變，合同死生之形。使人遺物反己，審",
+          "raw_text": "俶真》者，窮逐終始之化，嬴垀有無之精，離別萬物之變，合同死生之形。使人遺物反己，審"
+        },
+        {
+          "id": "别_depart_parting_leave_03",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "曰：吾猶及見卓吾居士，能論其大略雲。居士别號非一，卓吾特其一號耳。卓又不一，居士自",
+          "raw_text": "曰：吾猶及見卓吾居士，能論其大略雲。居士別號非一，卓吾特其一號耳。卓又不一，居士自"
+        },
+        {
+          "id": "别_depart_parting_leave_04",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 7,
+          "text": "Airbnb/别墅： 把你的客厅变成沙龙，把泳池边变成讲",
+          "raw_text": "Airbnb/别墅： 把你的客厅变成沙龙，把泳池边变成讲"
+        },
+        {
+          "id": "别_depart_parting_leave_05",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/日知錄集釋__13.json",
+          "char_offset_in_snippet": 20,
+          "text": "崔寬，劍南西川節度使寧之弟。家富於財，有别墅在皇城之南，池館臺榭，當時第一，寬即日",
+          "raw_text": "崔寬，劍南西川節度使寧之弟。家富於財，有別墅在皇城之南，池館臺榭，當時第一，寬即日"
+        },
+        {
+          "id": "别_depart_parting_leave_06",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+          "char_offset_in_snippet": 19,
+          "text": "癸末春，鄒謙之來越問學，居數日，先生送别於浮峰。是夕與希淵諸友移舟宿延壽寺。秉燭",
+          "raw_text": "癸末春，鄒謙之來越問學，居數日，先生送別於浮峰。是夕與希淵諸友移舟宿延壽寺。秉燭"
+        },
+        {
+          "id": "别_depart_parting_leave_07",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 14,
+          "text": "公寓、咖啡馆、屋顶、工作室、别墅。每一个都会变身为一个**Wamo 营",
+          "raw_text": "公寓、咖啡馆、屋顶、工作室、别墅。每一个都会变身为一个**Wamo 营"
+        },
+        {
+          "id": "别_depart_parting_leave_08",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "depart_parting_leave",
+          "operator_or_homonym_role": "homonym_referent_physical_parting_or_departure",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/黃帝內經__靈樞第十卷.json",
+          "char_offset_in_snippet": 20,
+          "text": "焉至而入。六府之輸於身者，余願盡聞，少序别離之處，離而入陰，别而入陽，此何道而從行",
+          "raw_text": "焉至而入。六府之輸於身者，余願盡聞，少序別離之處，離而入陰，別而入陽，此何道而從行"
+        },
+        {
+          "id": "别_other_and_prohibitive_01",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/LS07.txt",
+          "char_offset_in_snippet": 20,
+          "text": "非王贤力今时，而使后世为王用乎？然则非圣别说，而听圣人难也。",
+          "raw_text": "非王贤力今时，而使后世为王用乎？然则非圣别说，而听圣人难也。"
+        },
+        {
+          "id": "别_other_and_prohibitive_02",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "入道的，緣何舍了聖人禮、樂、刑、政之教，别說出一段戒慎恐懼工夫？卻是聖人之教為虛設",
+          "raw_text": "入道的，緣何舍了聖人禮、樂、刑、政之教，別說出一段戒慎恐懼工夫？卻是聖人之教為虛設"
+        },
+        {
+          "id": "别_other_and_prohibitive_03",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 6,
+          "text": "是可殺也。長别人誌氣，滅自己威風。不殺更又何待！」持刀",
+          "raw_text": "是可殺也。長別人誌氣，滅自己威風。不殺更又何待！」持刀"
+        },
+        {
+          "id": "别_other_and_prohibitive_04",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": "，严格   公理  ；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开",
+          "raw_text": "，严格   公理  ；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开"
+        },
+        {
+          "id": "别_other_and_prohibitive_05",
+          "char": "别",
+          "surface_char": "别",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/wamo_camp_chinese.md",
+          "char_offset_in_snippet": 3,
+          "text": "我们特别期待这样的营地：",
+          "raw_text": "我们特别期待这样的营地："
+        },
+        {
+          "id": "别_other_and_prohibitive_06",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/civilization-thought-v1.0/evidence/additions/fa/FA1-S-SV4.txt",
+          "char_offset_in_snippet": 20,
+          "text": "非王賢力今時，而使後世為王用乎？然則非聖别說，而聽聖人難也。",
+          "raw_text": "非王賢力今時，而使後世為王用乎？然則非聖別說，而聽聖人難也。"
+        },
+        {
+          "id": "别_other_and_prohibitive_07",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/daxuewen.json",
+          "char_offset_in_snippet": 20,
+          "text": "易切實，而聖智神化之機固已躍然，不必更爲别說，匪徒惑人，衹以自誤，無益也。",
+          "raw_text": "易切實，而聖智神化之機固已躍然，不必更爲別說，匪徒惑人，衹以自誤，無益也。"
+        },
+        {
+          "id": "别_other_and_prohibitive_08",
+          "char": "别",
+          "surface_char": "別",
+          "sense_label": "other_and_prohibitive",
+          "operator_or_homonym_role": "homonym_referent_other_entity_or_prohibitive_do_not",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/退溪先生文集__卷之七.json",
+          "char_offset_in_snippet": 20,
+          "text": "於此十字。勿徒認作，橫渠之自我。亦勿讓與别人之謂我。皆當自任以爲己事看。方得夫西銘",
+          "raw_text": "於此十字。勿徒認作，橫渠之自我。亦勿讓與別人之謂我。皆當自任以爲己事看。方得夫西銘"
+        }
+      ]
+    }
+  },
+  "boundary_probe": {
+    "如": {
+      "group": "boundary_probe_unmapped_yet_v250",
+      "shared_operator": "context_governed_mapping_probe",
+      "senses": {
+        "simile_structural_likeness": {
+          "role": "boundary_simile_or_structural_homomorphism",
+          "count": 8
+        },
+        "conditional_hypothetical": {
+          "role": "boundary_conditional_or_supposition",
+          "count": 8
+        },
+        "exemplification_citation": {
+          "role": "boundary_exemplification_or_instance_citation",
+          "count": 8
+        }
+      },
+      "instances": [
+        {
+          "id": "如_simile_structural_likeness_01",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 14,
+          "text": "脈浮而緊者，名曰弦也。弦者狀如弓弦，按之不移也。脈緊者，如轉索無常也。",
+          "raw_text": "脈浮而緊者，名曰弦也。弦者狀如弓弦，按之不移也。脈緊者，如轉索無常也。"
+        },
+        {
+          "id": "如_simile_structural_likeness_02",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/春秋繁露__卷11.json",
+          "char_offset_in_snippet": 20,
+          "text": "養生而謹送終，就天之制也。以子而迎成養，如火之樂木也；喪父，如水之剋金也；事君，若",
+          "raw_text": "養生而謹送終，就天之制也。以子而迎成養，如火之樂木也；喪父，如水之剋金也；事君，若"
+        },
+        {
+          "id": "如_simile_structural_likeness_03",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "一一窮理。而各知其當然之則。則臨時應接。如鏡照物。不動其中。東應西答。而心體自如。",
+          "raw_text": "一一窮理。而各知其當然之則。則臨時應接。如鏡照物。不動其中。東應西答。而心體自如。"
+        },
+        {
+          "id": "如_simile_structural_likeness_04",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+          "char_offset_in_snippet": 20,
+          "text": " 域（经验接触与对齐护轨器）的落地——把如同素数一样本来就在那里的延续、盲区、暗耗",
+          "raw_text": " 域（经验接触与对齐护轨器）的落地——把如同素数一样本来就在那里的延续、盲区、暗耗"
+        },
+        {
+          "id": "如_simile_structural_likeness_05",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md",
+          "char_offset_in_snippet": 14,
+          "text": "> 你看，这就是个例子，还有如同",
+          "raw_text": "> 你看，这就是个例子，还有如同"
+        },
+        {
+          "id": "如_simile_structural_likeness_06",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷006.json",
+          "char_offset_in_snippet": 20,
+          "text": "梁人尉繚來，說秦王曰：「以秦之彊，諸侯譬如郡縣之君，臣但恐諸侯合從，翕而出不意，此",
+          "raw_text": "梁人尉繚來，說秦王曰：「以秦之彊，諸侯譬如郡縣之君，臣但恐諸侯合從，翕而出不意，此"
+        },
+        {
+          "id": "如_simile_structural_likeness_07",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/神滅論.json",
+          "char_offset_in_snippet": 20,
+          "text": "言之？木之質無知也，人之質有知也；人旣有如木之質，而有異木之知，豈非木有一、人有二",
+          "raw_text": "言之？木之質無知也，人之質有知也；人旣有如木之質，而有異木之知，豈非木有一、人有二"
+        },
+        {
+          "id": "如_simile_structural_likeness_08",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "simile_structural_likeness",
+          "operator_or_homonym_role": "boundary_simile_or_structural_homomorphism",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "眼盲矣。若見我不歸，必死。」語未終，淚下如雨。居士正色不顧，宜人亦知終不能迕也，收",
+          "raw_text": "眼盲矣。若見我不歸，必死。」語未終，淚下如雨。居士正色不顧，宜人亦知終不能迕也，收"
+        },
+        {
+          "id": "如_conditional_hypothetical_01",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 20,
+          "text": "水二升，煮取一升，溫，頓服之。一宿乃下。如不下，更服，取下為效。禁如藥法。",
+          "raw_text": "水二升，煮取一升，溫，頓服之。一宿乃下。如不下，更服，取下為效。禁如藥法。"
+        },
+        {
+          "id": "如_conditional_hypothetical_02",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/春秋繁露__卷11.json",
+          "char_offset_in_snippet": 20,
+          "text": "若土之敬天也；可謂有行人矣。五行之隨，各如其序；五行之官，各致其能。是故木居東方而",
+          "raw_text": "若土之敬天也；可謂有行人矣。五行之隨，各如其序；五行之官，各致其能。是故木居東方而"
+        },
+        {
+          "id": "如_conditional_hypothetical_03",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "子但取其一事云云。固亦知張子本意之所在。如此則於林圖。亦當以此意看了。",
+          "raw_text": "子但取其一事云云。固亦知張子本意之所在。如此則於林圖。亦當以此意看了。"
+        },
+        {
+          "id": "如_conditional_hypothetical_04",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "experiments/formal-chinese-contract/eval/unseen_16_corpus.json#modern_formal_alignment",
+          "char_offset_in_snippet": 5,
+          "text": "风控条款：如果外部信道比率 1/5 <= 1/2 且",
+          "raw_text": "风控条款：如果外部信道比率 1/5 <= 1/2 且"
+        },
+        {
+          "id": "如_conditional_hypothetical_05",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 20,
+          "text": "什么？ 是体温。是凝视。是在场。 是那种如果你不在那里，就无法被算法复制的“共同经",
+          "raw_text": "什么？ 是体温。是凝视。是在场。 是那种如果你不在那里，就无法被算法复制的“共同经"
+        },
+        {
+          "id": "如_conditional_hypothetical_06",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/史記__卷030.json",
+          "char_offset_in_snippet": 20,
+          "text": "，直三百。令縣官銷半兩錢，更鑄三銖錢，文如其重。盜鑄諸金錢罪皆死，而吏民之盜鑄白金",
+          "raw_text": "，直三百。令縣官銷半兩錢，更鑄三銖錢，文如其重。盜鑄諸金錢罪皆死，而吏民之盜鑄白金"
+        },
+        {
+          "id": "如_conditional_hypothetical_07",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/淮南子__主術訓.json",
+          "char_offset_in_snippet": 20,
+          "text": "其處之不宜，適足以輔偽飾非，伎藝之眾，不如其寡也。故有野心者，不可借便勢；有愚質者",
+          "raw_text": "其處之不宜，適足以輔偽飾非，伎藝之眾，不如其寡也。故有野心者，不可借便勢；有愚質者"
+        },
+        {
+          "id": "如_conditional_hypothetical_08",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "conditional_hypothetical",
+          "operator_or_homonym_role": "boundary_conditional_or_supposition",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "不歸，亦不敢怨。」遂收拾行李托室買田種作如其願。",
+          "raw_text": "不歸，亦不敢怨。」遂收拾行李托室買田種作如其願。"
+        },
+        {
+          "id": "如_exemplification_citation_01",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/傷寒論.json",
+          "char_offset_in_snippet": 19,
+          "text": "服桂枝湯，大汗出，脈洪大者，與桂枝湯，如前法。若形似瘧，一日再發者，汗出必解，宜",
+          "raw_text": "服桂枝湯，大汗出，脈洪大者，與桂枝湯，如前法。若形似瘧，一日再發者，汗出必解，宜"
+        },
+        {
+          "id": "如_exemplification_citation_02",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷十五.json",
+          "char_offset_in_snippet": 20,
+          "text": "夏命其卒’。”湯謂伊尹曰：“若告我曠夏盡如詩。”湯與伊尹盟，以示必滅夏。伊尹又復往",
+          "raw_text": "夏命其卒’。”湯謂伊尹曰：“若告我曠夏盡如詩。”湯與伊尹盟，以示必滅夏。伊尹又復往"
+        },
+        {
+          "id": "如_exemplification_citation_03",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/栗谷先生全書__卷九.json",
+          "char_offset_in_snippet": 20,
+          "text": "爲善。可矣。勿憂其爲荀卿也。道孤之說。誠如下諭。深恨深恨。但愚意恨無朋友講磨相長之",
+          "raw_text": "爲善。可矣。勿憂其爲荀卿也。道孤之說。誠如下諭。深恨深恨。但愚意恨無朋友講磨相長之"
+        },
+        {
+          "id": "如_exemplification_citation_04",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "modern_formal_alignment",
+          "corpus_file": "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+          "char_offset_in_snippet": 19,
+          "text": "，当下有限语料中出现   次的字符（例如  ：  举证、  结构同态/比况）**",
+          "raw_text": "，当下有限语料中出现   次的字符（例如  ：  举证、  结构同态/比况）**"
+        },
+        {
+          "id": "如_exemplification_citation_05",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "vernacular_dialogue",
+          "corpus_file": "sources/02-wamotopia/2025-wamo-protocol/manifesto-wamo2.md",
+          "char_offset_in_snippet": 19,
+          "text": "任务： 用一句话描述你的 Waca。例如：“这里是只有深夜才会开启的AI哲学酒馆",
+          "raw_text": "任务： 用一句话描述你的 Waca。例如：“这里是只有深夜才会开启的AI哲学酒馆"
+        },
+        {
+          "id": "如_exemplification_citation_06",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_medicine_history",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/漢書__卷025下.json",
+          "char_offset_in_snippet": 20,
+          "text": "其後令帶奉祠候神物。復還泰山，修五年之禮如前，而加禪祠石閭。石閭者，在泰山下阯南方",
+          "raw_text": "其後令帶奉祠候神物。復還泰山，修五年之禮如前，而加禪祠石閭。石閭者，在泰山下阯南方"
+        },
+        {
+          "id": "如_exemplification_citation_07",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_philosophy",
+          "corpus_file": "sources/wang-yangming/chuanxilu-shang.json",
+          "char_offset_in_snippet": 20,
+          "text": "面『治國平天下』處，皆於『新』字無發明。如云『君子賢其賢而親其親，小人樂其樂而利其",
+          "raw_text": "面『治國平天下』處，皆於『新』字無發明。如云『君子賢其賢而親其親，小人樂其樂而利其"
+        },
+        {
+          "id": "如_exemplification_citation_08",
+          "char": "如",
+          "surface_char": "如",
+          "sense_label": "exemplification_citation",
+          "operator_or_homonym_role": "boundary_exemplification_or_instance_citation",
+          "domain": "classical_poetry_lit",
+          "corpus_file": "sources/world-traditions-texts/zh.wikisource.org/焚書__卷3.json",
+          "char_offset_in_snippet": 20,
+          "text": "道以後，遞相傳授，每令門弟於看其氣象為例如者也。子由乃獨得微言於殘篇斷簡之中，宜其",
+          "raw_text": "道以後，遞相傳授，每令門弟於看其氣象為例如者也。子由乃獨得微言於殘篇斷簡之中，宜其"
+        }
+      ]
+    }
+  },
+  "failure_boundaries": [
+    {
+      "id": "FB01_classical_superposition_daokedao",
+      "char": "道",
+      "failure_type": "controlled_high_dim_superposition",
+      "active_senses": [
+        "ontological_way_principle",
+        "speech_articulate_say"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/wenli-shengsheng-v0.4/research/corpus/corpus.json",
+      "text": "道可道，非常道，名可名，非常名；無名，天地之始，有名，萬物之母。故常無",
+      "rule2_note": "Laozi ch.1 intentionally activates both noun-way (道1, 道3) and verb-speak (道2) simultaneously in one 6-char clause; single-sense decoding collapses the philosophical point (Law 1/Failure Boundary 4)."
+    },
+    {
+      "id": "FB02_classical_superposition_heshanggong",
+      "char": "道",
+      "failure_type": "controlled_high_dim_superposition",
+      "active_senses": [
+        "ontological_way_principle",
+        "speech_articulate_say"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/LC-HS-UP.txt",
+      "text": "〈谓经术政教之道也。〉",
+      "rule2_note": "Heshanggong commentary glosses 道可道 as both statecraft doctrine and speakable rule, contrasting it against natural 常道."
+    },
+    {
+      "id": "FB03_poetic_philosophical_flower_mind",
+      "char": "花",
+      "failure_type": "poetic_multi_sense_resonance",
+      "active_senses": [
+        "botanical_blossom",
+        "optical_illusion_blur"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+      "text": "先生曰：「你未看此花時，此花與汝心同歸於寂；你來看此花時，則此花顏色一時明白起來。便知此花不在你的",
+      "rule2_note": "Wang Yangming Nanzhen rock-flower dialogue couples literal botanical blossom with perceptual-phenomenological appearing."
+    },
+    {
+      "id": "FB04_classical_life_boundary_zhuangzi",
+      "char": "生",
+      "failure_type": "controlled_high_dim_superposition",
+      "active_senses": [
+        "living_vitality_existence",
+        "generate_produce_arise"
+      ],
+      "domain": "classical_poetry_lit",
+      "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/DS06.txt",
+      "text": "吾生也有涯，而知也无涯。以有涯随无涯，殆已。已而为知者，殆而已矣。为善无近名，",
+      "rule2_note": "Zhuangzi Yangshengzhu invokes 生 simultaneously as finite biological lifespan and ongoing vital unfolding."
+    },
+    {
+      "id": "FB05_simplified_merger_gan_qian",
+      "char": "干",
+      "failure_type": "script_merger_homonym_collision",
+      "active_senses": [
+        "heaven_qian_dry",
+        "shield_offend_intervene"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/YD-HX01.txt",
+      "text": "大哉干元，萬物資始，乃統天。雲行雨施，品物流形。大明終始，六位時成。時乘六",
+      "rule2_note": "Traditional 乾元 (Qian heaven-origin) collapses into Simplified 干元; without dual-script tracking, 干 merges three unrelated etymons (干/乾/幹)."
+    },
+    {
+      "id": "FB06_simplified_merger_gan_trunk",
+      "char": "干",
+      "failure_type": "script_merger_homonym_collision",
+      "active_senses": [
+        "trunk_manage_do",
+        "heaven_qian_dry"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/YD-OW-WY.txt",
+      "text": "之會也。利者，義之和也。貞者，事之干也。」",
+      "rule2_note": "Traditional 事之幹也 (backbone/trunk of affairs) collapses into Simplified 干 in the same Wenyan chapter that opens with 乾文言."
+    },
+    {
+      "id": "FB07_false_isomorphism_white_horse",
+      "char": "白",
+      "failure_type": "false_isomorphism_conceptual_boundary",
+      "active_senses": [
+        "color_white_pale",
+        "speak_report_clear"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS21.txt",
+      "text": "“白马非马，可乎？”曰：“可。”〈夫阐微言，明王道，莫不立宾主，致",
+      "rule2_note": "Gongsun Long White Horse Paradox isolates color predicate 白 from form predicate 马; accidental homonym transfer to 白 (speak/in-vain) fails completely."
+    },
+    {
+      "id": "FB08_truncated_context_open_close",
+      "char": "开",
+      "failure_type": "context_underdetermination_w1",
+      "active_senses": [
+        "spatial_unseal_unlock",
+        "temporal_initiate_found"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+      "text": "外之物：如此花樹在深山中自开自落，於我心亦何相關？」",
+      "rule2_note": "At window w=1 (自_自), local character context under-determines botanical blooming vs boundary opening; full clause (花樹在深山中自开自落) resolves it."
+    },
+    {
+      "id": "FB09_unmapped_yet_ru_simile_cond",
+      "char": "如",
+      "failure_type": "v250_unmapped_yet_boundary",
+      "active_senses": [
+        "simile_structural_likeness",
+        "exemplification_citation"
+      ],
+      "domain": "classical_philosophy",
+      "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+      "text": "如是我聞：",
+      "rule2_note": "Aligned with daoli-glyph-dag.json v2.5.0 (unmapped_yet: 如): 如 operates across simile, structural likeness (如同), exemplification (例如), and conditional frames."
+    },
+    {
+      "id": "FB10_unmapped_yet_ru_rutong",
+      "char": "如",
+      "failure_type": "v250_unmapped_yet_boundary",
+      "active_senses": [
+        "simile_structural_likeness",
+        "exemplification_citation"
+      ],
+      "domain": "modern_formal_alignment",
+      "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+      "text": "经验接触与对齐护轨器）的落地——把如同素数一样本来就在那里的延续、盲区、暗耗",
+      "rule2_note": "Modern formal alignment prose uses 如同 for structural likeness / homomorphism, explicitly noted in Ren 5 Dec Rule 2 anchor against deadwood inference."
+    }
+  ]
+}
