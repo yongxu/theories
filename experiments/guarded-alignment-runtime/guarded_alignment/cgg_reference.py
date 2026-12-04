@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 import json
+from pathlib import Path
+import re
 from typing import Any
 
 MAX_SURFACE_BYTES = 65_536
@@ -69,6 +71,10 @@ class Taint:
     @staticmethod
     def s3_offer(offer_id: int) -> Taint:
         return Taint(Stratum.S3, frozenset((offer_id,)), frozenset())
+
+    @staticmethod
+    def s3_ethics() -> Taint:
+        return Taint(Stratum.S3, frozenset(), frozenset())
 
     def join(self, other: Taint) -> Taint:
         return Taint(
@@ -855,7 +861,8 @@ class _Parser:
 
         base = _expand_zh_morphology(v) if self.lang == SurfaceLang.ZH else None
         if base is None:
-            base = Expr("root", (v, Taint.clean_s1()))
+            taint = Taint.s3_ethics() if _is_s3_boundary_term(v) else Taint.clean_s1()
+            base = Expr("root", (v, taint))
         if self.peek()[0] == "LP":
             arg = self._p1(depth)
             return Expr("role_app", ("subject", base, arg))
@@ -3060,3 +3067,116 @@ def compiler_bridge_manifest(v31: bool = False) -> dict[str, Any]:
             "classical_pluralism": True,
         })
     return base
+
+
+# ---------------------------------------------------------------------------
+# Boundary Calculus 6-Layer x 12-Operator x 65-Word Lexicon Bridge (Row BC1)
+# ---------------------------------------------------------------------------
+
+_BOUNDARY_CATALOG_CACHE: dict[str, Any] | None = None
+_BOUNDARY_S1_PROTECTED: frozenset[str] = frozenset({
+    "生", "生生", "止", "止戈", "和", "同", "信", "忠", "礼", "敬", "理", "道", "器", "明界", "破界",
+})
+
+
+def _catalog_path() -> Path:
+    return (
+        Path(__file__).resolve().parents[3]
+        / "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-catalog.json"
+    )
+
+
+def _load_boundary_catalog() -> dict[str, Any]:
+    global _BOUNDARY_CATALOG_CACHE
+    if _BOUNDARY_CATALOG_CACHE is None:
+        cat_path = _catalog_path()
+        if cat_path.is_file():
+            _BOUNDARY_CATALOG_CACHE = json.loads(cat_path.read_text(encoding="utf-8"), parse_float=Fraction)
+        else:
+            _BOUNDARY_CATALOG_CACHE = {"layers": [], "operators": [], "gaps_closed": [], "words": []}
+    return _BOUNDARY_CATALOG_CACHE
+
+
+def _extract_entry_terms(entry: dict[str, Any]) -> list[str]:
+    terms: list[str] = []
+    for field_name in ("zh", "en"):
+        raw = str(entry.get(field_name, ""))
+        for part in raw.split("/"):
+            clean = part.strip()
+            if "(" in clean:
+                clean = clean.split("(", 1)[0].strip()
+            if "（" in clean:
+                clean = clean.split("（", 1)[0].strip()
+            if clean and clean not in terms:
+                terms.append(clean)
+    return terms
+
+
+def _s3_boundary_terms() -> frozenset[str]:
+    cat = _load_boundary_catalog()
+    out: set[str] = set()
+    for entry in cat.get("words", []):
+        if entry.get("stratum3_choice") is True:
+            for term in _extract_entry_terms(entry):
+                if term not in _BOUNDARY_S1_PROTECTED:
+                    out.add(term)
+                    if term.isascii():
+                        out.add(term.lower())
+    return frozenset(out)
+
+
+def _is_s3_boundary_term(token: str) -> bool:
+    s3_terms = _s3_boundary_terms()
+    return token in s3_terms or (token.isascii() and token.lower() in s3_terms)
+
+
+def resolve_boundary_words(source: str = "", prose: str = "") -> list[dict[str, Any]]:
+    """Resolve all 6-Layer x 12-Operator Boundary Calculus words appearing in `source` or `prose`."""
+    combined = f"{source}\n{prose}".strip()
+    if not combined:
+        return []
+    cat = _load_boundary_catalog()
+    matches: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for entry in cat.get("words", []):
+        wid = str(entry.get("id", ""))
+        if not wid or wid in seen_ids:
+            continue
+        matched_term: str | None = None
+        for term in _extract_entry_terms(entry):
+            if term.isascii():
+                if len(term) >= 2 and re.search(rf"\b{re.escape(term)}\b", combined, re.IGNORECASE):
+                    matched_term = term
+                    break
+            else:
+                if term in combined:
+                    matched_term = term
+                    break
+        if matched_term is not None:
+            seen_ids.add(wid)
+            matches.append({
+                "id": wid,
+                "zh": entry.get("zh"),
+                "en": entry.get("en"),
+                "matched_term": matched_term,
+                "layer": entry.get("layer"),
+                "op": entry.get("op"),
+                "polarity": entry.get("polarity"),
+                "compiler_verdict": entry.get("compiler_verdict"),
+                "stratum3_choice": bool(entry.get("stratum3_choice")),
+                "lean_anchor": entry.get("lean_anchor"),
+            })
+    return matches
+
+
+def boundary_lexicon_summary() -> dict[str, Any]:
+    """Return summary counts and operator/layer coverage of the integrated Boundary Calculus lexicon."""
+    cat = _load_boundary_catalog()
+    return {
+        "present": bool(cat.get("words")),
+        "layers": len(cat.get("layers", [])),
+        "operators": len(cat.get("operators", [])),
+        "words": len(cat.get("words", [])),
+        "gaps_closed": len(cat.get("gaps_closed", [])),
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    }

@@ -1,12 +1,12 @@
 {
   "schema_version": 3,
   "package": "BoundaryCalculus",
-  "bridge_module": "BoundaryCalculusCore",
+  "bridge_module": "BoundaryCalculus",
   "row": "BC1",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T183010.490153Z",
+  "utc": "20261204T185143.612621Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {

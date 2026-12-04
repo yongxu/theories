@@ -21,6 +21,10 @@
 
 > 同时这些边界对于我们的整个编译集合检查器来说也非常之重要。它之所以可以 work 的原因之一就是我们把整个 map 中所有的边界都 map 出来了，包括这些 higher order 的，包括这些 cognitive psychological 的。 
 
+### Message 5 (`2026-12-05T01:33:35+07:00`)
+
+> 请把你自己的分支 merge 到 main，并且让编译器也把你的这些文都集成进去。 
+
 ## AI context (not Ren's words)
 
 - AI-written context note (5 December 2026, Row `BC1` on branch `antigravity/bc1-boundary-calculus-20261205`):

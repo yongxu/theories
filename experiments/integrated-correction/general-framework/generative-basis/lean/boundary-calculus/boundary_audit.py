@@ -109,11 +109,13 @@ class BoundaryCheckQuery:
         )
         for bk in bool_keys:
             require(isinstance(raw.get(bk), bool), f"Expected bool for {bk}")
+        action_raw = raw["action_draw"] if "action_draw" in raw else raw.get("action_cost")
+        audit_raw = raw["audit_draw"] if "audit_draw" in raw else raw.get("audit_cost")
         return cls(
             floor=_to_exact_num(raw.get("floor"), "floor"),
             reserve=_to_exact_num(raw.get("reserve"), "reserve"),
-            action_cost=_to_exact_num(raw.get("action_cost"), "action_cost"),
-            audit_cost=_to_exact_num(raw.get("audit_cost"), "audit_cost"),
+            action_cost=_to_exact_num(action_raw, "action_draw"),
+            audit_cost=_to_exact_num(audit_raw, "audit_draw"),
             elapsed=_to_exact_num(raw.get("elapsed"), "elapsed"),
             window_deadline=_to_exact_num(raw.get("window_deadline"), "window_deadline"),
             other_survives_exit=raw["other_survives_exit"],
@@ -124,6 +126,33 @@ class BoundaryCheckQuery:
             partner_honors_low_audit=raw["partner_honors_low_audit"],
             claims_s1_entails_s3=raw["claims_s1_entails_s3"],
         )
+
+
+def load_boundary_catalog(catalog_path: Path | None = None) -> dict[str, Any]:
+    """Load the 6-Layer x 12-Operator x 65-Word boundary catalog with exact Fractions."""
+    cat_p = catalog_path or (HERE / "boundary-calculus-catalog.json")
+    return _load_json_exact(cat_p)
+
+
+def index_boundary_words(catalog_path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Build a normalized lookup index from every ZH/EN boundary term to its catalog record."""
+    cat = load_boundary_catalog(catalog_path)
+    out: dict[str, dict[str, Any]] = {}
+    for entry in cat.get("words", []):
+        terms: list[str] = []
+        for field in (entry.get("zh", ""), entry.get("en", "")):
+            for chunk in field.split("/"):
+                clean = chunk.strip()
+                if "(" in clean:
+                    clean = clean.split("(", 1)[0].strip()
+                if "（" in clean:
+                    clean = clean.split("（", 1)[0].strip()
+                if clean:
+                    terms.append(clean)
+        for t in terms:
+            out[t.lower()] = dict(entry)
+            out[t] = dict(entry)
+    return out
 
 
 def check_boundary_contract(q: BoundaryCheckQuery) -> str:

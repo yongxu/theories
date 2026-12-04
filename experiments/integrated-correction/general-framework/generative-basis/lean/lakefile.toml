@@ -368,3 +368,8 @@ roots = ["ProjectionAudit"]
 name = "FrontierB"
 srcDir = "frontier-b"
 roots = ["FrontierB"]
+
+[[lean_lib]]
+name = "BoundaryCalculus"
+srcDir = "boundary-calculus"
+roots = ["BoundaryCalculusCore"]

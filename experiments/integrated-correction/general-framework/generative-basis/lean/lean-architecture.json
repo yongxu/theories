@@ -227,7 +227,8 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "BoundaryCalculus"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -253,7 +254,8 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "BoundaryCalculus"
       ]
     }
   }
