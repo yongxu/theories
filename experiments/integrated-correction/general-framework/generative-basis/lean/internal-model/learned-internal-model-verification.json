@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261130T215213.880401Z",
+  "utc": "20261203T225016.635914Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/learned-internal-model-checks/20261130T215213.880401Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/learned-internal-model-checks/20261203T225016.635914Z",
   "bridge_module": "LearnedInternalModel",
   "compile_order": [
     "LinearInternalModel",
@@ -24,17 +24,17 @@
   },
   "checker_sha256": {
     "check_learned_internal_model.py": "041e7ca43b9711a74f66f9e151731600b4a9cbe0f169d6a6212ad90ae451db55",
-    "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "907fb2c5316744d0762f5ac425d5a9cf166793417db9cece0b72384fc27337ff",
-    "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
+    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
+    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
+    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
   },
-  "runner_sha256": "50ecea2ed8fc531fea23f0d24f5b8f4a62d88720e84af8265ae7c7d2a42e75a0",
+  "runner_sha256": "9b22fd6cfbc1ee7dd36b18c94ef8b680ea4482dcbae66d5ec77c87bdea67e83c",
   "source_commit": {
-    "main": "cdddd52751dbd52d639ee270fe7b87fe6fa828d9",
+    "main": "ac8a86ad1749d3267b38515c1e1c38b03ffb7af5",
     "copied": [
-      "LearnedInternalModel.lean",
+      "audit_support.py",
       "check_becoming.py",
-      "check_learned_internal_model.py"
+      "module_checker.py"
     ]
   },
   "scope": "Over a field, on vector spaces in discrete time, adding a component (M,N0) that carries the model of S to any linear controller (F,G) preserves carrying under the step (z,v) -> (M z,F v + H z) and the error input y -> (N0 y,G y), for every linear feed H from the added state to the original state. The companion of any monic b of positive degree with b(S) = 0 gives such a component. For a sequence o, p at the forward shift has residual at t equal to the sum of p_i o(t+i) for i from zero through natDegree p. A sequence killed by a monic a is zero if its first natDegree a samples vanish. If some monic a of degree at most d kills o, every polynomial b whose residual vanishes for t < d kills o everywhere. With natDegree b <= d, the weighted sum on a record of length 2*d equals that residual for t < d when the record is the prefix of o. Equal prefixes give equal residuals at those times. Under the signal bound a least-degree monic among bounded passing candidates exists. The first 2*d samples determine a monic generator of the signal annihilator ideal in the following sense. There exists a monic b of degree at most d that passes the d checks and divides exactly the polynomials killing the whole signal. The proof takes a least-degree bounded passing monic. For every monic b and window length N the scalar unit impulse at N + natDegree b has residual zero for t < N and one at N, so b does not kill it. For the orbit output o_w(t) = Gamma(S^t w), p at the shift gives the output from p(S)w. If p(S)w = 0, p kills the signal for every readout. If p(S) = 0, this holds for every readout and start. If only zero in the orbit span has identically zero future output, p kills the signal exactly when p(S)w = 0. Under the same observability premise, p kills the signal exactly when it kills S restricted to the orbit span, even when the span is proper. If the orbit also spans W, this is equivalent to p(S) = 0. For finite-dimensional W with finrank W <= d, the minimal polynomial of S is monic of degree at most d and kills the signal for every readout and start. On an observable spanning orbit with a monic signal annihilator of degree at most d, a monic b with 0 < natDegree b <= d passing all d checks on the first 2*d samples kills S. Its error-driven companion and every controller augmented by it as above carry the model. For any linear plant maps A,B,C and any linear output map K on the augmented controller, if the resulting closed-loop step is nonresonant with S, every pair of linear world couplings into the plant and the error admits a linear invariant course with zero error. If b is nonzero, kills a signal and has degree at most that of every monic killing that signal, then b divides p exactly when p kills the signal. Finding the bound from data, an executable identification algorithm, synthesis of a controller making a prescribed loop nonresonant, noise, stability and continuous time are outside the proof.",
@@ -43,13 +43,20 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "LinearInternalModel.log",
-      "RobustInternalModel.log",
       "LearnedInternalModel.log",
       "LearnedInternalModelAxiomAudit.log",
       "LearnedInternalModelSignatures.log"
     ],
-    "reused": {},
+    "reused": {
+      "LinearInternalModel.log": {
+        "utc": "20261203T224954.188304Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261203T224954.188304Z"
+      },
+      "RobustInternalModel.log": {
+        "utc": "20261203T225008.074160Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261203T225008.074160Z"
+      }
+    },
     "keys": {
       "LinearInternalModel.log": "a988fd865728e8d13b6a71f46f9a78cc7014a78d04561050b004d66e70aa87b2",
       "RobustInternalModel.log": "a8683cc34131e81551cf598616a79da3a1a73159e6da14a43b6eade0662cca4c",
@@ -58,14 +65,12 @@
       "LearnedInternalModelSignatures.log": "261e86f7d6c61a35014387cbd382da97ad736343050977f4a82edc37f3a521aa"
     },
     "seconds": {
-      "version.log": 0.048,
-      "LinearInternalModel.log": 9.566,
-      "RobustInternalModel.log": 12.286,
-      "LearnedInternalModel.log": 8.157,
-      "LearnedInternalModelAxiomAudit.log": 3.049,
-      "LearnedInternalModelSignatures.log": 3.079
+      "version.log": 0.049,
+      "LearnedInternalModel.log": 4.946,
+      "LearnedInternalModelAxiomAudit.log": 2.32,
+      "LearnedInternalModelSignatures.log": 2.181
     },
-    "wall_seconds": 33.162
+    "wall_seconds": 10.629
   },
   "inherited_receipts": {
     "LinearInternalModel": [
@@ -318,7 +323,6 @@
     }
   ],
   "artifact_sha256": {
-    "LearnedInternalModel.lean": "c74e383f0cc508a9d6c4eaf5f7c76292143722be9a5d5212e414f185fa6ded81",
     "LearnedInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "LearnedInternalModelAxiomAudit.lean": "e102eba3b877765f276cebf520aafd8b7221d2abd9ff83d3697a18f4a187d167",
     "LearnedInternalModelAxiomAudit.log": "f5ff2f1e573ad2f3d110428ebd6c235b63eec1bebf4bd33fdd71ebbd0d13d303",
@@ -326,8 +330,9 @@
     "LearnedInternalModelSignatures.log": "4f1ec777802ff70842fbceddd25a38afd36f03a551f22863b46ec0c15aca9cc3",
     "LinearInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RobustInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "907fb2c5316744d0762f5ac425d5a9cf166793417db9cece0b72384fc27337ff",
-    "check_learned_internal_model.py": "041e7ca43b9711a74f66f9e151731600b4a9cbe0f169d6a6212ad90ae451db55",
+    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21",
+    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
+    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

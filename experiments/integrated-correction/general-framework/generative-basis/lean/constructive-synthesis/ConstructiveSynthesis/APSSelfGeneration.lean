@@ -221,24 +221,24 @@ theorem unilateralIC_of_coalitionStrongIC {n : ℕ} {A : Fin n → Type} {Y : Ty
     invariant box `BoxVec n G.bound`. -/
 def apsOp {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) (W : Set (BoxVec n G.bound)) : Set (BoxVec n G.bound) :=
+    (G : PublicGame n A Y) (k : ℕ+) (W : Set (BoxVec n G.bound)) : Set (BoxVec n G.bound) :=
   { v | ∃ (α : ∀ i, A i) (w : Y → BoxVec n G.bound),
       (∀ y, w y ∈ W) ∧
       (∀ i, v.1 i = evalReturn G α w i) ∧
       UnilateralIC G α w ∧
-      (1 ≤ k → CoalitionStrongIC G k α w) }
+      CoalitionStrongIC G k α w }
 
 /-- Monotonicity of the APS operator `W₁ ⊆ W₂ → B_k(W₁) ⊆ B_k(W₂)`. -/
 theorem apsOp_mono {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) : Monotone (apsOp G k) := by
+    (G : PublicGame n A Y) (k : ℕ+) : Monotone (apsOp G k) := by
   intro W₁ W₂ hsub v ⟨α, w, hw, heq, hU, hC⟩
   exact ⟨α, w, fun y => hsub (hw y), heq, hU, hC⟩
 
 /-- Bundled monotone order homomorphism on the complete lattice `Set (BoxVec n G.bound)`. -/
 def apsOrderHom {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) :
+    (G : PublicGame n A Y) (k : ℕ+) :
     Set (BoxVec n G.bound) →o Set (BoxVec n G.bound) where
   toFun := apsOp G k
   monotone' := apsOp_mono G k
@@ -246,13 +246,13 @@ def apsOrderHom {n : ℕ} {A : Fin n → Type} {Y : Type}
 /-- Greatest self-generating value set `E_k(G) := gfp(B_k)` via Knaster–Tarski (`OrderHom.gfp`). -/
 def SelfGenSet {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) : Set (BoxVec n G.bound) :=
+    (G : PublicGame n A Y) (k : ℕ+) : Set (BoxVec n G.bound) :=
   OrderHom.gfp (apsOrderHom G k)
 
 /-- Fixed-point equation `SelfGenSet G k = apsOp G k (SelfGenSet G k)`. -/
 theorem selfGenSet_eq_apsOp {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) :
+    (G : PublicGame n A Y) (k : ℕ+) :
     SelfGenSet G k = apsOp G k (SelfGenSet G k) :=
   (apsOrderHom G k).map_gfp.symm
 
@@ -260,42 +260,42 @@ theorem selfGenSet_eq_apsOp {n : ℕ} {A : Fin n → Type} {Y : Type}
     contained in the greatest self-generating set `SelfGenSet G k`. -/
 theorem aps_self_generation_subset {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) {W : Set (BoxVec n G.bound)}
+    (G : PublicGame n A Y) (k : ℕ+) {W : Set (BoxVec n G.bound)}
     (hW : W ⊆ apsOp G k W) : W ⊆ SelfGenSet G k :=
   (apsOrderHom G k).le_gfp hW
 
 /-- `SelfGenSet G k` is the greatest postfixed point of `apsOp G k`. -/
 theorem selfGenSet_isGreatest_postfixed {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) :
+    (G : PublicGame n A Y) (k : ℕ+) :
     IsGreatest { W : Set (BoxVec n G.bound) | W ⊆ apsOp G k W } (SelfGenSet G k) :=
   (apsOrderHom G k).isGreatest_gfp_le
 
 /-- `SelfGenSet G k` is the greatest fixed point of `apsOp G k`. -/
 theorem selfGenSet_isGreatest_fixed {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) :
+    (G : PublicGame n A Y) (k : ℕ+) :
     IsGreatest (Function.fixedPoints (apsOp G k)) (SelfGenSet G k) :=
   (apsOrderHom G k).isGreatest_gfp
 
 /-- Increasing the protected coalition size shrinks `apsOp G k W`. -/
 theorem apsOp_anti_coalition {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) {k₁ k₂ : ℕ} (hk1 : 1 ≤ k₁) (hk : k₁ ≤ k₂)
+    (G : PublicGame n A Y) {k₁ k₂ : ℕ+} (hk : k₁ ≤ k₂)
     (W : Set (BoxVec n G.bound)) :
     apsOp G k₂ W ⊆ apsOp G k₁ W := by
   intro v ⟨α, w, hw, heq, hU, hC⟩
-  exact ⟨α, w, hw, heq, hU, fun _ => coalitionStrongIC_of_le hk (hC (le_trans hk1 hk))⟩
+  exact ⟨α, w, hw, heq, hU, coalitionStrongIC_of_le (show (k₁ : ℕ) ≤ (k₂ : ℕ) from hk) hC⟩
 
 /-- Increasing the protected coalition size shrinks `SelfGenSet G k`. -/
 theorem selfGenSet_anti_coalition {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) {k₁ k₂ : ℕ} (hk1 : 1 ≤ k₁) (hk : k₁ ≤ k₂) :
+    (G : PublicGame n A Y) {k₁ k₂ : ℕ+} (hk : k₁ ≤ k₂) :
     SelfGenSet G k₂ ⊆ SelfGenSet G k₁ := by
   refine aps_self_generation_subset G k₁ ?_
   calc SelfGenSet G k₂
       = apsOp G k₂ (SelfGenSet G k₂) := selfGenSet_eq_apsOp G k₂
-    _ ⊆ apsOp G k₁ (SelfGenSet G k₂) := apsOp_anti_coalition G hk1 hk (SelfGenSet G k₂)
+    _ ⊆ apsOp G k₁ (SelfGenSet G k₂) := apsOp_anti_coalition G hk (SelfGenSet G k₂)
 
 /-- Every static pure Nash equilibrium stage return vector belongs to `SelfGenSet G 1`. -/
 theorem static_nash_in_selfGenSet {n : ℕ} {A : Fin n → Type} {Y : Type}
@@ -319,7 +319,7 @@ theorem static_nash_in_selfGenSet {n : ℕ} {A : Fin n → Type} {Y : Type}
       have h1δ : 0 ≤ 1 - G.δ := by linarith [G.hδ1]
       linarith [mul_le_mul_of_nonneg_left (hnash i a') h1δ]
     refine ⟨α, fun _ => v, fun _ => Set.mem_singleton v, fun i => ?_, hU,
-      fun _ => (coalitionStrongIC_one_iff_unilateralIC G α (fun _ => v)).mpr hU⟩
+      (coalitionStrongIC_one_iff_unilateralIC G α (fun _ => v)).mpr hU⟩
     rw [heval α i]
     ring
   exact aps_self_generation_subset G 1 hW (Set.mem_singleton v)
@@ -414,10 +414,10 @@ def IsPublicPerfectEq {n : ℕ} {A : Fin n → Type} {Y : Type}
     obeying one-period `k`-strong coalition IC after every public history `h`. -/
 def IsOnePeriodCoalitionPPE {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) (σ : PublicStrategy G)
+    (G : PublicGame n A Y) (k : ℕ+) (σ : PublicStrategy G)
     (V : List Y → BoxVec n G.bound) : Prop :=
   IsPublicPerfectEq G σ V ∧
-  (∀ h, 1 ≤ k → CoalitionStrongIC G k (σ h) (fun y => V (h ++ [y])))
+  (∀ h, CoalitionStrongIC G k (σ h) (fun y => V (h ++ [y])))
 
 /-- At `k = 1`, `IsOnePeriodCoalitionPPE G 1` coincides with `IsPublicPerfectEq G`. -/
 theorem isOnePeriodCoalitionPPE_one_iff {n : ℕ} {A : Fin n → Type} {Y : Type}
@@ -427,7 +427,7 @@ theorem isOnePeriodCoalitionPPE_one_iff {n : ℕ} {A : Fin n → Type} {Y : Type
   constructor
   · exact And.left
   · intro hPPE
-    exact ⟨hPPE, fun h _ => (coalitionStrongIC_one_iff_unilateralIC G _ _).mpr (hPPE.2 h)⟩
+    exact ⟨hPPE, fun h => (coalitionStrongIC_one_iff_unilateralIC G _ _).mpr (hPPE.2 h)⟩
 
 /-- **Exact Geometric Tail Bound:** whenever `V` satisfies the one-step Bellman decomposition
     along `σ` at every public history `h`, the `T`-horizon truncation error is at most
@@ -604,7 +604,7 @@ theorem one_shot_deviation_principle {n : ℕ} {A : Fin n → Type} {Y : Type}
     and `IsOnePeriodCoalitionPPE G k σ V`. -/
 theorem aps_self_generation_extracts_coalition_ppe {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) {W : Set (BoxVec n G.bound)}
+    (G : PublicGame n A Y) (k : ℕ+) {W : Set (BoxVec n G.bound)}
     (hW : W ⊆ apsOp G k W) {v₀ : BoxVec n G.bound} (hv₀ : v₀ ∈ W) :
     ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound),
       V [] = v₀ ∧ (∀ h, V h ∈ W) ∧ IsOnePeriodCoalitionPPE G k σ V := by
@@ -616,7 +616,7 @@ theorem aps_self_generation_extracts_coalition_ppe {n : ℕ} {A : Fin n → Type
       (∀ y, contOf x y ∈ W) ∧
       (∀ i, x.1.1 i = evalReturn G (actOf x) (contOf x) i) ∧
       UnilateralIC G (actOf x) (contOf x) ∧
-      (1 ≤ k → CoalitionStrongIC G k (actOf x) (contOf x)) :=
+      CoalitionStrongIC G k (actOf x) (contOf x) :=
     fun x => Classical.choose_spec (Classical.choose_spec (hW x.2))
   let stepState : S → Y → S := fun x y => ⟨contOf x y, (hSpec x).1 y⟩
   let stateAt : List Y → S := fun h => h.foldl stepState ⟨v₀, hv₀⟩
@@ -638,10 +638,10 @@ theorem aps_self_generation_extracts_coalition_ppe {n : ℕ} {A : Fin n → Type
     have hfun : (fun y => V (h ++ [y])) = contOf (stateAt h) := funext (hStep h)
     rw [hfun]
     exact (hSpec (stateAt h)).2.2.1
-  · intro h hk
+  · intro h
     have hfun : (fun y => V (h ++ [y])) = contOf (stateAt h) := funext (hStep h)
     rw [hfun]
-    exact (hSpec (stateAt h)).2.2.2 hk
+    exact (hSpec (stateAt h)).2.2.2
 
 /-- **Flagship APS Self-Generation Extraction Theorem:** every postfixed set `W ⊆ apsOp G 1 W`
     extracts a genuine repeated-game Public Perfect Equilibrium `(σ, V)` from any `v₀ ∈ W` with
@@ -659,7 +659,7 @@ theorem aps_self_generation_extracts_ppe {n : ℕ} {A : Fin n → Type} {Y : Typ
     is self-generating, hence `V [] ∈ SelfGenSet G k`. -/
 theorem coalition_ppe_values_self_generating {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound)
+    (G : PublicGame n A Y) (k : ℕ+) (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound)
     (hCPPE : IsOnePeriodCoalitionPPE G k σ V) :
     let W : Set (BoxVec n G.bound) := { u | ∃ h : List Y, V h = u }
     W ⊆ apsOp G k W ∧ V [] ∈ SelfGenSet G k := by
@@ -686,7 +686,7 @@ theorem ppe_values_self_generating {n : ℕ} {A : Fin n → Type} {Y : Type}
     the initial value of a one-period `k`-strong coalition PPE `(σ, V)`. -/
 theorem mem_selfGenSet_iff_coalition_ppe {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) (v₀ : BoxVec n G.bound) :
+    (G : PublicGame n A Y) (k : ℕ+) (v₀ : BoxVec n G.bound) :
     v₀ ∈ SelfGenSet G k ↔
       ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound),
         V [] = v₀ ∧ IsOnePeriodCoalitionPPE G k σ V := by
@@ -1016,11 +1016,11 @@ theorem always_defect_not_in_grand_coalition_selfGenSet (P : GuardedCommons2Spec
     gc2DefectVec P ∉ SelfGenSet (gc2Game P) 2 := by
   intro hmem
   have hsub : SelfGenSet (gc2Game P) 2 ⊆ SelfGenSet (gc2Game P) 1 :=
-    selfGenSet_anti_coalition (gc2Game P) (by decide) (by decide)
+    selfGenSet_anti_coalition (gc2Game P) (by decide)
   have haps : gc2DefectVec P ∈ apsOp (gc2Game P) 2 (SelfGenSet (gc2Game P) 2) := by
     rwa [← selfGenSet_eq_apsOp (gc2Game P) 2]
   rcases haps with ⟨α, w, hw, heq, _, hC⟩
-  have hC2 := hC (by decide) Finset.univ (by decide) (by decide) (pairAct true true)
+  have hC2 := hC Finset.univ (by decide) (by decide) (pairAct true true)
     (fun j hj => False.elim (hj (Finset.mem_univ j)))
   apply hC2
   intro i _
@@ -1136,7 +1136,7 @@ theorem coop_grim_trigger_coalition2_step (P : GuardedCommons2Spec)
           mul_le_mul_of_nonneg_left hsumCont (le_of_lt P.hδ0)
         linarith
       linarith
-  exact ⟨pairAct true true, w, hw, fun i => (hEvalCoop i).symm, hU, fun _ => hC2⟩
+  exact ⟨pairAct true true, w, hw, fun i => (hEvalCoop i).symm, hU, hC2⟩
 
 /-- **Result 2B (Cooperation Self-Generation Above Threshold):** whenever
     `(1 - δ) * g ≤ δ * (1 - γ)`, `(1, 1) ∈ SelfGenSet (gc2Game P) 1`. -/
@@ -1149,7 +1149,7 @@ theorem coop_in_selfGenSet_of_threshold (P : GuardedCommons2Spec)
     intro u hu
     rcases hu with rfl | hself
     · have hstep2 := coop_grim_trigger_coalition2_step P hth
-      have hstep1 := apsOp_anti_coalition (gc2Game P) (k₁ := 1) (k₂ := 2) (by decide) (by decide)
+      have hstep1 := apsOp_anti_coalition (gc2Game P) (k₁ := 1) (k₂ := 2) (by decide)
         {gc2CoopVec P, gc2DefectVec P} hstep2
       refine apsOp_mono (gc2Game P) 1 ?_ hstep1
       intro z hz
@@ -1477,7 +1477,7 @@ theorem gc3_always_defect_in_coalition2_selfGenSet (P : GuardedCommons3Spec) :
       apsOp (gc3Game P) 2 {gc3DefectVec P} := by
     intro u hu
     rcases Set.mem_singleton_iff.mp hu with rfl
-    exact ⟨α, w, fun _ => Set.mem_singleton _, fun i => (hEvalα i).symm, hU, fun _ => hC2⟩
+    exact ⟨α, w, fun _ => Set.mem_singleton _, fun i => (hEvalα i).symm, hU, hC2⟩
   exact aps_self_generation_subset (gc3Game P) 2 hW (Set.mem_singleton _)
 
 /-- **Proper-Coalition (`k = 2 < n = 3`) Anti-Collusion Coexistence:** above the exact same
@@ -1563,7 +1563,7 @@ theorem gc3_coalition2_coexistence (P : GuardedCommons3Spec)
   have hW : W ⊆ apsOp (gc3Game P) 2 W := by
     intro u hu
     rcases hu with rfl | hself
-    · refine ⟨α, w, ?_, fun i => (hEvalα i).symm, hU, fun _ => hC2⟩
+    · refine ⟨α, w, ?_, fun i => (hEvalα i).symm, hU, hC2⟩
       intro y
       cases y
       · exact Or.inr hDef

@@ -51,6 +51,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import tomllib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -180,7 +181,7 @@ SYNTH_EXPECTED_MATCHERS: tuple[str, ...] = ()
 SYNTH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandWinBelief", "信核", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)", "_root_.Daoli.NativeSynthesis.«信核» G"),
     ("unexpandSafeFrom", "守策", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)", "_root_.Daoli.NativeSynthesis.«守策» G B₀ π"),
-    ("unexpandSelfGen", "自复", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
+    ("unexpandSelfGen", "自复", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : PNat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
     ("unexpandPPE", "共衡", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G) (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound)", "_root_.Daoli.NativeSynthesis.«共衡» G σ V"),
     ("unexpandDeltaCrit", "折限", "fun (g γ : _root_.Real)", "_root_.Daoli.NativeSynthesis.«折限» g γ"),
     ("unexpandTreeProb", "阶率", "fun (Obs : Type) [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs) (E : List Obs → Prop) (h : List Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«阶率» K E h T"),
@@ -585,7 +586,7 @@ example {X : Type u} {Act : Type v} {Obs : Type w} (G : _root_.ConstructiveSynth
     (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act) :
     (守策[G, B₀] π) = _root_.Daoli.NativeSynthesis.«守策» G B₀ π := rfl
 example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
-    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat) :
+    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : PNat) :
     (自复[G, k]) = _root_.Daoli.NativeSynthesis.«自复» G k := rfl
 example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
     (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G)
@@ -968,6 +969,53 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def local_dependencies(lean_bin: str, roots: dict[str, Path]) -> dict[str, Path]:
+    """Follow the same import headers Lake reads, without compiling the sources."""
+    with (LEAN_DIR / "lakefile.toml").open("rb") as config:
+        libraries = tomllib.load(config)["lean_lib"]
+    src_dirs = {LEAN_DIR / lib.get("srcDir", ".") for lib in libraries}
+    dependencies: dict[str, Path] = {}
+    pending = roots
+    while pending:
+        headers = subprocess.run(
+            [lean_bin, "--deps-json", *pending.values()], capture_output=True, text=True, check=True
+        )
+        next_batch = {}
+        for path, header in zip(pending.values(), json.loads(headers.stdout)["imports"], strict=True):
+            if header["errors"]:
+                raise ValueError(f"{path}: {'; '.join(header['errors'])}")
+            for entry in header["result"]["imports"]:
+                mod = entry["module"]
+                if mod.partition(".")[0] in {"Init", "Std", "Lean", "Mathlib"} or mod in dependencies:
+                    continue
+                rel = Path(*mod.split(".")).with_suffix(".lean")
+                matches = [src / rel for src in src_dirs if (src / rel).is_file()]
+                if len(matches) != 1:
+                    raise ValueError(f"{path}: expected one local source for {mod}, found {matches}")
+                dependencies[mod] = matches[0]
+                if mod not in roots:
+                    next_batch[mod] = matches[0]
+        pending = next_batch
+    return dependencies
+
+
+def local_dependency_edges(lean_bin: str, tracked: dict[str, Path]) -> dict[str, list[str]]:
+    """Return direct local import edges for each tracked module via one `lean --deps-json` call."""
+    if not tracked:
+        return {}
+    headers = subprocess.run(
+        [lean_bin, "--deps-json", *tracked.values()], capture_output=True, text=True, check=True
+    )
+    edges: dict[str, list[str]] = {}
+    for (mod, path), header in zip(tracked.items(), json.loads(headers.stdout)["imports"], strict=True):
+        if header["errors"]:
+            raise ValueError(f"{path}: {'; '.join(header['errors'])}")
+        edges[mod] = [
+            entry["module"] for entry in header["result"]["imports"] if entry["module"] in tracked
+        ]
+    return edges
+
+
 def _is_allowed_core_mod(mod: str) -> bool:
     for pref in ALLOWED_ZERO_AXIOM_CORE_IMPORTS:
         if pref.endswith("."):
@@ -1302,6 +1350,32 @@ def run_check(write_receipt: bool) -> int:
 
     lake_cwd = find_lake_cwd()
     lean_bin, lake_lean_path = resolve_lean_toolchain(lake_cwd)
+    roots = {Path(rel).stem: LEAN_DIR / rel for rel, *_ in FILE_SPECS}
+    try:
+        dependencies = local_dependencies(lean_bin, roots)
+        tracked_paths = dict(sorted((dependencies | roots).items()))
+        dep_edges = local_dependency_edges(lean_bin, tracked_paths)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"FAILED to resolve local imports: {exc}")
+        return 1
+    stale = []
+    for mod, src in sorted(dependencies.items()):
+        olean = lake_cwd / ".lake/build/lib/lean" / Path(*mod.split(".")).with_suffix(".olean")
+        if not olean.is_file() or olean.stat().st_mtime_ns < src.stat().st_mtime_ns:
+            stale.append(f"+{mod}")
+            continue
+        for dep_mod in dep_edges.get(mod, ()):
+            if dep_mod in dependencies:
+                dep_olean = lake_cwd / ".lake/build/lib/lean" / Path(*dep_mod.split(".")).with_suffix(".olean")
+                if not dep_olean.is_file() or olean.stat().st_mtime_ns < dep_olean.stat().st_mtime_ns:
+                    stale.append(f"+{mod}")
+                    break
+    if stale:
+        print(f"FAILED: missing or stale local .olean files. Run in {lake_cwd}:")
+        print("lake build", *stale)
+        return 1
+    pre_source_sha256 = {mod: sha256_file(path) for mod, path in tracked_paths.items()}
+    pre_lean_bin_sha = sha256_file(Path(lean_bin))
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
@@ -1346,18 +1420,34 @@ def run_check(write_receipt: bool) -> int:
             print(" -", e)
         return 1
 
+    post_source_sha256 = {mod: sha256_file(path) for mod, path in tracked_paths.items()}
+    post_lean_bin_sha = sha256_file(Path(lean_bin))
+    source_unchanged = (
+        post_source_sha256 == pre_source_sha256
+        and post_lean_bin_sha == pre_lean_bin_sha
+        and all(
+            files_report[rel]["sha256"] == pre_source_sha256[Path(rel).stem]
+            for rel in files_report
+        )
+    )
+    if not source_unchanged:
+        print("FAILED: source or Lean compiler changed during verification")
+        return 1
+
     now_utc = datetime.now(timezone.utc)
-    source_paths = {
-        "DaoliL2": "daoli-l2/DaoliNativeKernel.lean",
-        "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
-        "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
-        "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean",
-    }
+    root_paths = {mod: os.path.relpath(path, LEAN_DIR) for mod, path in sorted(roots.items())}
+    source_paths = {**root_paths, "DaoliL2": root_paths["DaoliNativeKernel"]}
     source_sha256 = {
-        "DaoliL2": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
-        "DaoliNativeKernel": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
-        "DaoliNativePeriphery": files_report["daoli-l2/DaoliNativePeriphery.lean"]["sha256"],
-        "DaoliNativeSynthesis": files_report["daoli-l2/DaoliNativeSynthesis.lean"]["sha256"],
+        mod: pre_source_sha256[mod if mod != "DaoliL2" else "DaoliNativeKernel"]
+        for mod in source_paths
+    }
+    transitive_import_artifact_paths = {
+        mod: os.path.relpath(path, LEAN_DIR)
+        for mod, path in sorted(dependencies.items())
+        if mod not in roots
+    }
+    transitive_import_artifact_sha256 = {
+        mod: pre_source_sha256[mod] for mod in transitive_import_artifact_paths
     }
     module_entries: list[dict] = []
     all_decls: list[dict] = []
@@ -1395,8 +1485,23 @@ def run_check(write_receipt: bool) -> int:
         "status": "passed",
         "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
         "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "scope": (
+            "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom "
+            "theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in "
+            "DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum "
+            "no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems "
+            "in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, "
+            "moving-target SGD), each with a 1:1 ASCII mirror (61/61), alongside 58 pinned glyph "
+            "abbreviations and 52 scoped-notation app_unexpander roundtrips (52/52). Not proved: "
+            "no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative "
+            "claims), and whether any physical, neural, or social system satisfies these theorem premises "
+            "is an empirical correspondence, not checked."
+        ),
+        "source_unchanged_during_check": True,
         "source_paths": source_paths,
         "source_sha256": source_sha256,
+        "transitive_import_artifact_paths": transitive_import_artifact_paths,
+        "transitive_import_artifact_sha256": transitive_import_artifact_sha256,
         "modules": module_entries,
         "total_theorems": sum(v["theorem_count"] for v in files_report.values()),
         "total_abbrevs_pinned": sum(v["abbrevs_pinned"] for v in files_report.values()),
@@ -1407,6 +1512,28 @@ def run_check(write_receipt: bool) -> int:
     if write_receipt:
         RECEIPT_PATH.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote SHA-256 verification receipt: {RECEIPT_PATH}")
+    else:
+        if not RECEIPT_PATH.is_file():
+            print(f"FAILED: missing verification receipt: {RECEIPT_PATH}")
+            return 1
+        try:
+            existing = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"FAILED: unreadable verification receipt {RECEIPT_PATH}: {exc}")
+            return 1
+        parity_checks = (
+            ("status", existing.get("status") == "passed"),
+            ("source_unchanged_during_check", existing.get("source_unchanged_during_check") is True),
+            ("source_paths", existing.get("source_paths") == source_paths),
+            ("source_sha256", existing.get("source_sha256") == source_sha256),
+            ("transitive_import_artifact_paths", existing.get("transitive_import_artifact_paths") == transitive_import_artifact_paths),
+            ("transitive_import_artifact_sha256", existing.get("transitive_import_artifact_sha256") == transitive_import_artifact_sha256),
+            ("files", existing.get("files") == files_report),
+        )
+        mismatched = [field for field, ok in parity_checks if not ok]
+        if mismatched:
+            print(f"FAILED: on-disk receipt {RECEIPT_PATH} does not match current verification ({', '.join(mismatched)})")
+            return 1
     return 0
 
 

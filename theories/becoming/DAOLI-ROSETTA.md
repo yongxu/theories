@@ -33,19 +33,19 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Applies only when the real selector or monitor strictly factors through the declared quotient and satisfies `Rising`, `Room`, and attained `Frontier`; refuted as a blanket claim where function-approximation leakage couples unread features indirectly (`EM1`) or hard constraints eliminate trade-off room.
 - **Empirical Failure-First Strip:** failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2's former wording failed: the pupae and adults, a class of fewer variables, did better.; `EM1` (mixed): Contrasts X1, X2 and X4 failed and X3 and X5 passed; E1 failed and E2 and E3 passed. Three of ele...; `MQ1 (simulation)` (mixed): Blind draw predicted which cells an exact optimizer spends to its need, and failed for learners s... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L131-L136)
+  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L130-L135)
     ```lean
     theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
     ```
-  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L120-L122)
+  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L119-L121)
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L300-L302)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L299-L301)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
-  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L160-L168)
+  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L159-L167)
     ```lean
     theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
     ```
@@ -99,7 +99,7 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.
 - **Empirical Failure-First Strip:** mixed=5 — `CAH` (mixed): On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility...; `CAHR` (mixed): The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false gu...; `CG3 (round 2)` (mixed): Round two's threshold failed: two of six conditions and contrast Z1 failed. Its early-start contr... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L569-L572)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L568-L571)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
@@ -130,15 +130,15 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Scalar collapse holds only when viability genuinely crosses contexts (`total_safe_iff_nested`; nested contexts admit a total preorder), while adjacent-plateau rank stabilization separately requires rank-chain monotonicity (`BoundedRankChain`). In `VD1`, every frozen rule on human/LLM valuer agreement across widenings vs. mixed pairs failed, while `UE31b` empirically refuted a 3-number macro summary on flour-beetle life stages.
 - **Empirical Failure-First Strip:** failed=2, mixed=1, passed=1 — `UE31b` (failed): T2's former wording failed: the pupae and adults, a class of fewer variables, did better.; `VD1` (failed): Every frozen rule failed.; `VD2` (mixed): Three frozen rules passed and three failed. ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L328-L333)
+  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L327-L332)
     ```lean
     theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
     ```
-  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L359-L363)
+  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L358-L362)
     ```lean
     theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
     ```
-  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L455-L456)
+  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L454-L455)
     ```lean
     theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) : ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
     ```
@@ -146,7 +146,7 @@
     ```lean
     theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) {ε : ℝ} (hεHalf : ε < 1 / 2) {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q) (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes) (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) : (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)
     ```
-  - `Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean` L1496-L1496)
+  - `Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean` L1402-L1402)
     ```lean
     theorem alikeWithinDepthSeparatedAtNext_holds (k : Nat) : AlikeWithinDepthSeparatedAtNext k
     ```
@@ -161,7 +161,7 @@
 - **Rule 2 Empirical Caveat / Falsifier:** `pace_law` governs uniform worst-case output-course identification across all held `N`-bounded rules (particular pairs can separate earlier, while unbounded latent modes make `2N - 1` insufficient); similarly `coprime_phase_hits_overlap_from` proves the `(2, 3)` coprime period case (non-coprime periodic schedules can remain disjoint forever). In `NASL-B1`, nonlinear learners (`mlp_q`, `reinforce_mlp`) broke exact tabular pace-margin boundaries via switch inertia, and in `WL-B123`, B1 all-horizon block contraction failed.
 - **Empirical Failure-First Strip:** mixed=2, no-verdict=1, passed=1 — `MQ5` (mixed): On 69 fish stocks not read before, six of eight passed: the state and the lag (S1 to S4, P1, P2) ...; `WL-B123` (mixed): Two pre-registered checks failed under SHA-locked evaluation: B1 all-horizon contraction failed (...; `NASL-B1` (no-verdict): Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Diagonal.gap_unsaid` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean` L46-L47)
+  - `Becoming.Kernel.Diagonal.gap_unsaid` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean` L44-L45)
     ```lean
     theorem gap_unsaid {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) : ¬ Says same ψ (gap f ψ)
     ```

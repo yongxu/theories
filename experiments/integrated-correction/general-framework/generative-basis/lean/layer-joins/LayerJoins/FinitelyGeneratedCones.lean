@@ -270,13 +270,3 @@ theorem square_not_classical_equiv :
     square_strictUnit).2 h e f)
 
 end LayerJoins
-
-#print axioms LayerJoins.exists_unit_presentation
-#print axioms LayerJoins.exists_exposed_presentation
-#print axioms LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated
-#print axioms LayerJoins.strictUnit_needed
-#print axioms LayerJoins.square_not_classical_equiv
-#print axioms LayerJoins.classical_finitelyGenerated
-#print axioms LayerJoins.classical_strictUnit
-#print axioms LayerJoins.GeneratedBy.strictUnit
-#print axioms LayerJoins.strictUnit_of_classical_equiv

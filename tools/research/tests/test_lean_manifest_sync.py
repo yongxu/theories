@@ -58,6 +58,13 @@ STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset({
     "daoli-ucic-metatheory",
 })
 
+# Non-package directories under lean/ that intentionally hold .lean files without a receipt.
+# Do NOT add new package directories here.
+NON_PACKAGE_LEAN_DIRS: frozenset[str] = frozenset({
+    "becoming-spec",
+    "periphery-mathlib-pin",
+})
+
 
 def _parse_lake_libs(text: str) -> list[tuple[str, str]]:
     """Return (name, srcDir) pairs for every [[lean_lib]] block in lakefile.toml."""
@@ -134,7 +141,9 @@ class LeanManifestSyncTest(unittest.TestCase):
             name = entry.name
             if name in {".lake", "history", "becoming"} or name in FROZEN_LEGACY_RECEIPT_DIRS or name in STANDALONE_SUBPACKAGE_DIRS:
                 continue
-            if not list(entry.glob("*verification.json")):
+            has_verif = bool(list(entry.glob("*verification.json")))
+            has_lean = any(entry.rglob("*.lean"))
+            if not has_verif and (not has_lean or name in NON_PACKAGE_LEAN_DIRS):
                 continue
             # lakefile.toml coverage is 100% strict with zero exemptions.
             if name not in lake_top_dirs:

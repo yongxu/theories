@@ -671,32 +671,3 @@ theorem square_not_classical (ρ : QuantumOperatorLayer.DensityState (Fin 4)) :
   linarith
 
 end LayerJoins
-
-#print axioms LayerJoins.classical_respects_none
-#print axioms LayerJoins.classical_not_sure
-#print axioms LayerJoins.classical_some_context_unsure
-#print axioms LayerJoins.classical_no_square
-#print axioms LayerJoins.toComplex_mul
-#print axioms LayerJoins.quantum_square_lines
-#print axioms LayerJoins.cproj_hermitian
-#print axioms LayerJoins.cproj_idem
-#print axioms LayerJoins.cproj_add
-#print axioms LayerJoins.cobs_mul_cproj
-#print axioms LayerJoins.cproj_line_commute
-#print axioms LayerJoins.lineProj_isPosSemidef
-#print axioms LayerJoins.lineProj_sum
-#print axioms LayerJoins.lineProj_marginal
-#print axioms LayerJoins.lineProj_eq_zero_of_parity
-#print axioms LayerJoins.lineProj_eq_zero_of_not_support
-#print axioms LayerJoins.quantum_line_sure
-#print axioms LayerJoins.square_joint_iff_commute_obs
-#print axioms LayerJoins.square_on_line_joint
-#print axioms LayerJoins.square_off_line_not_joint
-#print axioms LayerJoins.square_joint_iff_same_line
-#print axioms LayerJoins.cproj_orth
-#print axioms LayerJoins.lineProj_orth
-#print axioms LayerJoins.lineProj_isOrthoProjFamily
-#print axioms LayerJoins.lineDist_eq_orthoProjDist
-#print axioms LayerJoins.lineDist_marginal
-#print axioms LayerJoins.lineDist_agree
-#print axioms LayerJoins.square_not_classical

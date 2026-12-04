@@ -48,6 +48,7 @@ class VerifierDashOSafetyTests(unittest.TestCase):
             LEAN_ROOT / "becoming/scratch_build.py",
             LEAN_ROOT / "module_checker.py",
             LEAN_ROOT / "check_periphery.py",
+            LEAN_ROOT / "audit_support.py",
             LEAN_ROOT / "universal-ethics/generative-capacity/check.py",
             ROOT / "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py",
             ROOT / "tools/research/check_foundation_freeze.py",

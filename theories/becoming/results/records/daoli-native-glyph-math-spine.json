@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-03T07:30:00+00:00",
+  "reviewed_at_utc": "2026-12-03T16:15:16+00:00",
   "statement": {
     "en": "A closed paradigm-free glyph-and-math Lean 4 formal spine proves all twelve Rosetta pillars and both firewalls across sixty-one machine-checked theorems with exact 1:1 ASCII mirrors and roundtripping notation unexpanders, separating forty-one zero-axiom relational theorems from twenty real-valued operational and constructive synthesis theorems."
   },
@@ -36,11 +36,11 @@
       "en": "Ten operational-space native theorems formalize base-norm data processing, commuting-versus-noncommuting quantum broadcasting, exact Petz recovery at zero gap, Donsker-Varadhan risk-sensitive entropy duality, critical slowing down, and cyclic small-gain invariance versus escape.",
       "declarations": [
         "Daoli.NativePeriphery.«正渠不增距»",
-        "Daoli.NativePeriphery.«非易孤不可传»",
+        "Daoli.NativePeriphery.«不对易混态不可传»",
         "Daoli.NativePeriphery.«对易即相通»",
         "Daoli.NativePeriphery.«无差确可挽»",
         "Daoli.NativePeriphery.«险差即熵»",
-        "Daoli.NativePeriphery.«潜即熵差»",
+        "Daoli.NativePeriphery.«自由能即相对熵»",
         "Daoli.NativePeriphery.«趋拐缓升»",
         "Daoli.NativePeriphery.«小耦环守核»",
         "Daoli.NativePeriphery.«逾耦环必逸»"
@@ -54,7 +54,7 @@
         "Daoli.NativeSynthesis.«自复即共衡»",
         "Daoli.NativeSynthesis.«折足自协»",
         "Daoli.NativeSynthesis.«正鞅随限误»",
-        "Daoli.NativeSynthesis.«止时下界熵»",
+        "Daoli.NativeSynthesis.«止时不低于熵率»",
         "Daoli.NativeSynthesis.«势障限穿率»",
         "Daoli.NativeSynthesis.«协步界守核»",
         "Daoli.NativeSynthesis.«逾步必逸»"
@@ -133,7 +133,7 @@
       "path": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "7c504473731b1683e4d294c544a12c01ed9bfb375af38856ac30ff1399274d64"
+      "sha256": "08cec94cb1af7662f805d807e1237dbcf17cf2eec792a48ceae713e264a178ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
@@ -161,16 +161,16 @@
       "role": "proof",
       "declarations": [
         "Daoli.NativePeriphery.«正渠不增距»",
-        "Daoli.NativePeriphery.«非易孤不可传»",
+        "Daoli.NativePeriphery.«不对易混态不可传»",
         "Daoli.NativePeriphery.«对易即相通»",
         "Daoli.NativePeriphery.«无差确可挽»",
         "Daoli.NativePeriphery.«险差即熵»",
-        "Daoli.NativePeriphery.«潜即熵差»",
+        "Daoli.NativePeriphery.«自由能即相对熵»",
         "Daoli.NativePeriphery.«趋拐缓升»",
         "Daoli.NativePeriphery.«小耦环守核»",
         "Daoli.NativePeriphery.«逾耦环必逸»"
       ],
-      "sha256": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106"
+      "sha256": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
@@ -181,30 +181,33 @@
         "Daoli.NativeSynthesis.«自复即共衡»",
         "Daoli.NativeSynthesis.«折足自协»",
         "Daoli.NativeSynthesis.«正鞅随限误»",
-        "Daoli.NativeSynthesis.«止时下界熵»",
+        "Daoli.NativeSynthesis.«止时不低于熵率»",
         "Daoli.NativeSynthesis.«势障限穿率»",
         "Daoli.NativeSynthesis.«协步界守核»",
         "Daoli.NativeSynthesis.«逾步必逸»"
       ],
-      "sha256": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008"
+      "sha256": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "eabf0addae9a51f8d237570f6e7350869d2f105d191de5d2ea1659db6fcf2572"
+      "sha256": "353542741bd59545553164641bcfeb29244949f4862a5ba301277722a0becd29"
     },
     {
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "0dd355489f4944587f618593be4286f47184822fe84b6aabd582322686d4e86d"
+      "sha256": "5d18725c783525427f4951c18b4c68cf328c8658b3d8126daec2c9f7d2b5f656"
     }
   ],
   "related": [],
   "history": [
     {
       "en": "3 December 2026: Registered DaoliL2 (Rows DL5-DL6, 61 native glyph-math theorems across Kernel, Periphery, and Synthesis) into unified periphery-manifest.json and canonical result records. AI-written."
+    },
+    {
+      "en": "3 December 2026: Updated three native theorem names to match the Lean declarations for mixed-state no-broadcasting, free energy as relative entropy, and the stopping-time lower bound."
     }
   ],
   "counterexamples": [

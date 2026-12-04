@@ -20,43 +20,39 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean`
 
-Imports: `Std`
-
 | Theorem or lemma | Line |
 |---|---:|
-| [Generative.trace_nil_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L41) | 41 |
-| [Generative.trace_cons_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L50) | 50 |
-| [Generative.trace_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L59) | 59 |
-| [Generative.trace_append_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L71) | 71 |
-| [Generative.enabled_iff_singleton_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L91) | 91 |
-| [Generative.enabled_difference_implies_state_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L101) | 101 |
-| [Generative.feasible_append_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L112) | 112 |
-| [Generative.feasible_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L121) | 121 |
-| [Generative.enabled_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L132) | 132 |
-| [Generative.trace_product_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L141) | 141 |
-| [Generative.trace_product_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L148) | 148 |
-| [Generative.trace_product_mk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L155) | 155 |
-| [Generative.trace_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L168) | 168 |
-| [Generative.feasible_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L178) | 178 |
-| [Generative.trace_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L188) | 188 |
-| [Generative.trace_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L199) | 199 |
-| [Generative.projected_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L215) | 215 |
-| [Generative.projection_exact_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L229) | 229 |
-| [Generative.local_exact_iff_trace_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L248) | 248 |
-| [Generative.enabled_projection_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L268) | 268 |
-| [Generative.feasible_projection_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L283) | 283 |
-| [Generative.feasible_difference_implies_projection_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L298) | 298 |
-| [Generative.trace_faithful_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L310) | 310 |
+| [Generative.trace_nil_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L39) | 39 |
+| [Generative.trace_cons_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L48) | 48 |
+| [Generative.trace_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L57) | 57 |
+| [Generative.trace_append_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L69) | 69 |
+| [Generative.enabled_iff_singleton_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L89) | 89 |
+| [Generative.enabled_difference_implies_state_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L99) | 99 |
+| [Generative.feasible_append_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L110) | 110 |
+| [Generative.feasible_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L119) | 119 |
+| [Generative.enabled_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L130) | 130 |
+| [Generative.trace_product_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L139) | 139 |
+| [Generative.trace_product_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L146) | 146 |
+| [Generative.trace_product_mk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L153) | 153 |
+| [Generative.trace_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L166) | 166 |
+| [Generative.feasible_product_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L176) | 176 |
+| [Generative.trace_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L186) | 186 |
+| [Generative.trace_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L197) | 197 |
+| [Generative.projected_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L213) | 213 |
+| [Generative.projection_exact_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L227) | 227 |
+| [Generative.local_exact_iff_trace_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L246) | 246 |
+| [Generative.enabled_projection_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L266) | 266 |
+| [Generative.feasible_projection_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L281) | 281 |
+| [Generative.feasible_difference_implies_projection_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L296) | 296 |
+| [Generative.trace_faithful_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L308) | 308 |
 
 Definitions and types:
 
-- `structure` [Generative.Process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L23) (L23)
-- `def` [Generative.Enabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L27) (L27)
-- `inductive` [Generative.Trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L32) (L32)
-- `def` [Generative.Feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L108) (L108)
-- `def` [Generative.productProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L128) (L128)
-
-Contains 18 textual `#print axioms` commands; their results belong to the original verification records.
+- `structure` [Generative.Process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L21) (L21)
+- `def` [Generative.Enabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L25) (L25)
+- `inductive` [Generative.Trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L30) (L30)
+- `def` [Generative.Feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L106) (L106)
+- `def` [Generative.productProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean#L126) (L126)
 
 </details>
 

@@ -88,6 +88,21 @@ def audit_entry(entry: dict, workspace_toolchain: str | None = None) -> dict:
             elif sha256(f) != expected_hashes.get(mod):
                 kind = "own-source" if rel == own_rel else "dependency"
                 problems.append(f"stale {kind}: {rel}")
+        if "transitive_import_artifact_paths" in data or "transitive_import_artifact_sha256" in data:
+            t_paths = data.get("transitive_import_artifact_paths")
+            t_hashes = data.get("transitive_import_artifact_sha256")
+            if not isinstance(t_paths, dict) or not isinstance(t_hashes, dict) or set(t_paths) != set(t_hashes):
+                problems.append("malformed transitive_import_artifact metadata")
+            else:
+                for mod, rel in t_paths.items():
+                    if not isinstance(rel, str):
+                        problems.append(f"invalid transitive-dependency path for {mod!r}")
+                        continue
+                    f = LEAN_ROOT / rel
+                    if not f.is_file():
+                        problems.append(f"missing {rel}")
+                    elif sha256(f) != t_hashes.get(mod):
+                        problems.append(f"stale transitive-dependency: {rel}")
     return {
         "module": entry["module"],
         "layer": entry.get("layer"),
@@ -156,15 +171,19 @@ def read_before(targets: list[dict]) -> dict[str, set[str]]:
         except ValueError:
             # Invalid bindings are rejected by audit_entry; do not invent dependencies.
             receipt = {}
-        paths, hashes = receipt.get("source_paths"), receipt.get("source_sha256")
-        paths, hashes = (paths if isinstance(paths, dict) else {}), (hashes if isinstance(hashes, dict) else {})
         changed = set()
-        for module, rel in paths.items():
-            if not isinstance(rel, str):
-                continue
-            f = LEAN_ROOT / rel
-            if not f.is_file() or sha256(f) != hashes.get(module):
-                changed.add(rel)
+        for path_key, hash_key in (
+            ("source_paths", "source_sha256"),
+            ("transitive_import_artifact_paths", "transitive_import_artifact_sha256"),
+        ):
+            paths, hashes = receipt.get(path_key), receipt.get(hash_key)
+            paths, hashes = (paths if isinstance(paths, dict) else {}), (hashes if isinstance(hashes, dict) else {})
+            for module, rel in paths.items():
+                if not isinstance(rel, str):
+                    continue
+                f = LEAN_ROOT / rel
+                if not f.is_file() or sha256(f) != hashes.get(module):
+                    changed.add(rel)
         folders = {_top(p) for p in changed}
         out[a["module"]] = {b["module"] for b in targets if b is not a and (
             b["source"] in changed or (_top(b["source"]) in folders and _top(b["source"]) != _top(a["source"])))}
@@ -173,7 +192,7 @@ def read_before(targets: list[dict]) -> dict[str, set[str]]:
 
 def run_checker(entry: dict, tampers: bool, env: dict) -> dict:
     checker = LEAN_ROOT / entry["checker"]
-    command = [sys.executable, "-B", str(checker), *(["--with-tampers"] if tampers else [])]
+    command = [sys.executable, "-B", "-O", str(checker), *(["--with-tampers"] if tampers else [])]
     proc = subprocess.run(command, cwd=str(LEAN_ROOT), env=env, text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""

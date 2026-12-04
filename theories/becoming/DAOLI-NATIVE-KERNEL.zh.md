@@ -77,12 +77,12 @@
 | # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
-| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)` |
+| 2 | `«不对易混态不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)` |
 | 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `易[A, B] ↔ A * B = B * A` |
 | 4 | `«非易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬易[pauliX, pauliZ]` |
 | 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `[(∀x, 0<q.w x) ∧ (∀y, 0<(Kq).w y) ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p = 挽[q,K](Kp)` |
 | 6 | `«险差即熵»` | `dv_gap_eq_kl` | `backend_bridge` | `K6` | `[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])` |
-| 7 | `«潜即熵差»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
+| 7 | `«自由能即相对熵»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
 | 8 | `«趋拐缓升»` | `stationary_variance_tendsto` | `backend_bridge` | `K10` | `0 < s → Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (< 1)) atTop` |
 | 9 | `«小耦环守核»` | `quadratic_small_gain_certifies_kernel` | `backend_bridge` | `K2` | `[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂` |
 | 10 | `«逾耦环必逸»` | `small_gain_gt_one_escapes` | `backend_bridge` | `K2` | `[γ₁,γ₂,w₁,w₂>0 ∧ 1<γ₁γ₂ ∧ x₀≠(0,0)] ⊢ ∀R∈ℝ, (∃k, Reach P x₀ x₂ₖ ∧ R<W(x₂ₖ)) ∧ ¬Kernel P (fun x => W(x)≤R) x₀，P=交耦[gainComp γ₁,gainComp γ₂]，x₂ₖ 为 gainLoopRun 的第 2k 态，W=w₁储₁+w₂储₂` |
@@ -97,7 +97,7 @@
 | 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `[共衡[G](σ,V) ∧ (∀h j, j≠i → σ′ h j = σ h j) ∧ InfiniteReturn G σ′ h v′] ⊢ v′ i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
 | 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
-| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
+| 7 | `«止时不低于熵率»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
 | 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `[0<β ∧ (∀h 未穿障, IsFullSupportPrior univ (K h).w) ∧ (∀h 未穿障, ∀q∈simplex(univ), dvObjective univ (K h).w (fun o => V(o::h)−V(h)) β q ≤ 0)] ⊢ ∀T, 阶率[K,T](穿障[V,U],[]) ≤ exp(−β*(U−V []))` |
 | 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `[μ≤L ∧ 0≤η ∧ (∀wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) ∧ 步缩(μ,L,η)*R+η*b_noise+δ_drift≤R] ⊢ trackingGuard R 自身构成证书，球内任意初态 s 均入追核[gradAt,η,b_noise,δ_drift,R]，任意逐时可容扰动的整条历史均在球内` |
 | 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖` |

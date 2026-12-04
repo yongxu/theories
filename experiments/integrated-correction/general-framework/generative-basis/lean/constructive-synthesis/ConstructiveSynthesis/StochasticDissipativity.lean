@@ -351,74 +351,100 @@ theorem finset_stochastic_sublevel_exit_bound {Obs ι : Type*} [Fintype Obs] [Fi
 
 /-! ### A non-vacuous witness: the bound holds for the pair and not for a part
 
-On a fair coin, two components pass a unit of storage back and forth by the parity of the history
-length. Component 1 holds `0` at even length and `2` at odd length; component 2 the reverse. Each
-alone rises in expectation at some history (it is not a supermartingale, and its own draw exceeds
-its own supply there), but the pair is pooled-neutral and its summed storage is the constant `2`. -/
+On a fair coin, two components exchange 2 units of storage (0 ↔ 2) depending on the latest coin flip `o : Bool`:
+initially at `[]` component 1 holds `0` and component 2 holds `2`; after `o :: _` component 1 holds
+`2` if `o = true` and `0` if `o = false`, while component 2 holds `0` if `o = true` and `2` if
+`o = false`. Thus each component's next storage genuinely depends on the coin flip (`pingV₁ [true] = 2 ≠ 0 = pingV₁ [false]`)
+and has conditional expectation `1` at every history, so each alone rises in expectation at some
+history (`pingV₁ [] = 0 < 1`, `pingV₂ [true] = 0 < 1`, not a supermartingale, and its own draw
+exceeds its own supply there), while the pair is pooled-neutral and its summed storage is the
+constant `2`. -/
 
 /-- The fair coin on `Bool`, the same kernel at every history. -/
 noncomputable def fairCoin : List Bool → ObservationalFidelity.FinDist Bool :=
   fun _ => bernoulliDist (1 / 2) (by norm_num) (by norm_num)
 
-/-- Storage of component 1: `0` at even history length, `2` at odd. -/
-noncomputable def pingV₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
-/-- Storage of component 2: `2` at even history length, `0` at odd. -/
-noncomputable def pingV₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
-/-- Component 1 draws `2` at even length (it receives) and nothing at odd. -/
-noncomputable def pingDraw₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
-/-- Component 1 supplies `2` at odd length (it passes the unit on) and nothing at even. -/
-noncomputable def pingSupply₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
-/-- Component 2 draws `2` at odd length. -/
-noncomputable def pingDraw₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
-/-- Component 2 supplies `2` at even length. -/
-noncomputable def pingSupply₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
+/-- Storage of component 1: `0` at `[]`, `2` after `true`, `0` after `false`. -/
+noncomputable def pingV₁ : List Bool → ℝ
+  | [] => 0
+  | o :: _ => if o then 2 else 0
+/-- Storage of component 2: `2` at `[]`, `0` after `true`, `2` after `false`. -/
+noncomputable def pingV₂ : List Bool → ℝ
+  | [] => 2
+  | o :: _ => if o then 0 else 2
+/-- Component 1 draws `1` at `[]` or after `false`, and `0` after `true`. -/
+noncomputable def pingDraw₁ : List Bool → ℝ
+  | [] => 1
+  | o :: _ => if o then 0 else 1
+/-- Component 1 supplies `1` after `true`, and `0` at `[]` or after `false`. -/
+noncomputable def pingSupply₁ : List Bool → ℝ
+  | [] => 0
+  | o :: _ => if o then 1 else 0
+/-- Component 2 draws `1` after `true`, and `0` at `[]` or after `false`. -/
+noncomputable def pingDraw₂ : List Bool → ℝ
+  | [] => 0
+  | o :: _ => if o then 1 else 0
+/-- Component 2 supplies `1` at `[]` or after `false`, and `0` after `true`. -/
+noncomputable def pingSupply₂ : List Bool → ℝ
+  | [] => 1
+  | o :: _ => if o then 0 else 1
 
-theorem parity_cons (o : Bool) (h : List Bool) :
-    ((o :: h).length % 2 = 0) ↔ ¬ (h.length % 2 = 0) := by
-  simp only [List.length_cons]
-  omega
+theorem fairCoin_stepExp_pingV₁ (h : List Bool) :
+    (∑ o : Bool, (fairCoin h).w o * pingV₁ (o :: h)) = 1 := by
+  simp only [Fintype.sum_bool, fairCoin, bernoulliDist, pingV₁, ↓reduceIte, Bool.false_eq_true]
+  norm_num
 
-theorem stepExp_const_of {Obs : Type*} [Fintype Obs]
-    (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) (h : List Obs) (r : ℝ)
-    (hV : ∀ o, V (o :: h) = r) :
-    (∑ o : Obs, (K h).w o * V (o :: h)) = r := by
-  simp only [hV, ← Finset.sum_mul, (K h).sum_eq_one, one_mul]
+theorem fairCoin_stepExp_pingV₂ (h : List Bool) :
+    (∑ o : Bool, (fairCoin h).w o * pingV₂ (o :: h)) = 1 := by
+  simp only [Fintype.sum_bool, fairCoin, bernoulliDist, pingV₂, ↓reduceIte, Bool.false_eq_true]
+  norm_num
 
 theorem ping₁_expectedDissipative :
     ExpectedDissipative fairCoin pingV₁ pingDraw₁ pingSupply₁ := by
-  refine ⟨fun h => by unfold pingV₁; split_ifs <;> norm_num, fun h => ?_⟩
-  by_cases he : h.length % 2 = 0
-  · rw [stepExp_const_of fairCoin pingV₁ h 2 fun o => by
-      unfold pingV₁; rw [if_neg ((parity_cons o h).not.mpr (not_not.mpr he))]]
-    unfold pingV₁ pingDraw₁ pingSupply₁; simp only [if_pos he]; norm_num
-  · rw [stepExp_const_of fairCoin pingV₁ h 0 fun o => by
-      unfold pingV₁; rw [if_pos ((parity_cons o h).mpr he)]]
-    unfold pingV₁ pingDraw₁ pingSupply₁; simp only [if_neg he]; norm_num
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · cases h with
+    | nil => simp [pingV₁]
+    | cons o h' => cases o <;> simp [pingV₁]
+  · rw [fairCoin_stepExp_pingV₁ h]
+    cases h with
+    | nil => simp [pingV₁, pingDraw₁, pingSupply₁]
+    | cons o h' =>
+        cases o
+        · simp [pingV₁, pingDraw₁, pingSupply₁]
+        · simp [pingV₁, pingDraw₁, pingSupply₁]; norm_num
 
 theorem ping₂_expectedDissipative :
     ExpectedDissipative fairCoin pingV₂ pingDraw₂ pingSupply₂ := by
-  refine ⟨fun h => by unfold pingV₂; split_ifs <;> norm_num, fun h => ?_⟩
-  by_cases he : h.length % 2 = 0
-  · rw [stepExp_const_of fairCoin pingV₂ h 0 fun o => by
-      unfold pingV₂; rw [if_neg ((parity_cons o h).not.mpr (not_not.mpr he))]]
-    unfold pingV₂ pingDraw₂ pingSupply₂; simp only [if_pos he]; norm_num
-  · rw [stepExp_const_of fairCoin pingV₂ h 2 fun o => by
-      unfold pingV₂; rw [if_pos ((parity_cons o h).mpr he)]]
-    unfold pingV₂ pingDraw₂ pingSupply₂; simp only [if_neg he]; norm_num
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · cases h with
+    | nil => simp [pingV₂]
+    | cons o h' => cases o <;> simp [pingV₂]
+  · rw [fairCoin_stepExp_pingV₂ h]
+    cases h with
+    | nil => simp [pingV₂, pingDraw₂, pingSupply₂]; norm_num
+    | cons o h' =>
+        cases o
+        · simp [pingV₂, pingDraw₂, pingSupply₂]; norm_num
+        · simp [pingV₂, pingDraw₂, pingSupply₂]
 
 /-- **The pair is pooled-neutral** at every history (with equality). -/
 theorem ping_pooled_neutral :
     ∀ h, pingDraw₁ h + pingDraw₂ h ≤ pingSupply₁ h + pingSupply₂ h := by
   intro h
-  unfold pingDraw₁ pingDraw₂ pingSupply₁ pingSupply₂
-  split_ifs <;> norm_num
+  cases h with
+  | nil => simp [pingDraw₁, pingDraw₂, pingSupply₁, pingSupply₂]
+  | cons o h' => cases o <;> simp [pingDraw₁, pingDraw₂, pingSupply₁, pingSupply₂]
+
+/-- **Each component genuinely depends on the coin flip `o : Bool`.** -/
+theorem ping_depends_on_coin :
+    pingV₁ [true] ≠ pingV₁ [false] ∧ pingV₂ [true] ≠ pingV₂ [false] := by
+  simp [pingV₁, pingV₂]
 
 /-- **Neither part is neutral alone**: component 1's draw exceeds its supply at `[]`, component 2's
-at every one-step history. -/
+at `[true]`. -/
 theorem ping_parts_not_neutral :
-    pingSupply₁ [] < pingDraw₁ [] ∧ ∀ o : Bool, pingSupply₂ [o] < pingDraw₂ [o] := by
-  refine ⟨by unfold pingSupply₁ pingDraw₁; norm_num, fun o => ?_⟩
-  unfold pingSupply₂ pingDraw₂; norm_num
+    pingSupply₁ [] < pingDraw₁ [] ∧ pingSupply₂ [true] < pingDraw₂ [true] := by
+  simp [pingSupply₁, pingDraw₁, pingSupply₂, pingDraw₂]
 
 /-- **Neither part is a supermartingale** under the fair coin. -/
 theorem ping_parts_not_supermartingale :
@@ -426,12 +452,14 @@ theorem ping_parts_not_supermartingale :
   constructor
   · rintro ⟨_, hsm⟩
     have h0 := hsm []
-    rw [stepExp_const_of fairCoin pingV₁ [] 2 fun o => by unfold pingV₁; norm_num] at h0
-    unfold pingV₁ at h0; norm_num at h0
+    rw [fairCoin_stepExp_pingV₁ []] at h0
+    simp [pingV₁] at h0
+    norm_num at h0
   · rintro ⟨_, hsm⟩
     have h0 := hsm [true]
-    rw [stepExp_const_of fairCoin pingV₂ [true] 2 fun o => by unfold pingV₂; norm_num] at h0
-    unfold pingV₂ at h0; norm_num at h0
+    rw [fairCoin_stepExp_pingV₂ [true]] at h0
+    simp [pingV₂] at h0
+    norm_num at h0
 
 /-- **The bound holds for the sum** (`ping_pair_exit_bound`): by
 `coupled_stochastic_sublevel_exit_bound`, the probability that `pingV₁ + pingV₂` reaches `c > 0`
@@ -444,16 +472,22 @@ theorem ping_pair_exit_bound {c : ℝ} (hc : 0 < c) (T : ℕ) :
 
 /-- **The same bound fails for a part** (`ping_part_exit_bound_fails`): component 1 starts at
 `pingV₁ [] = 0`, so its own Ville bound would be `0 / 1 = 0`, yet it reaches `1` within one step
-with probability `1`. -/
+with probability `1 / 2 > 0`. -/
 theorem ping_part_exit_bound_fails :
     pingV₁ [] / 1 < treeProb fairCoin (crossed pingV₁ 1) [] 1 := by
-  have hcr : ∀ o : Bool, (if crossed pingV₁ 1 [o] then (1 : ℝ) else 0) = 1 := fun o =>
-    if_pos (crossed_of_ge pingV₁ 1 (by unfold pingV₁; norm_num))
-  have hP : treeProb fairCoin (crossed pingV₁ 1) [] 1 = 1 :=
-    stepExp_const_of fairCoin (fun h => if crossed pingV₁ 1 h then (1 : ℝ) else 0) [] 1 hcr
+  have hP : treeProb fairCoin (crossed pingV₁ 1) [] 1 = 1 / 2 := by
+    have htrue : crossed pingV₁ 1 [true] :=
+      crossed_of_ge pingV₁ 1 (by simp [pingV₁])
+    have hfalse : ¬ crossed pingV₁ 1 [false] := by
+      simp [crossed, pingV₁]
+    unfold treeProb
+    rw [treeExp_succ]
+    simp only [treeExp_zero, Fintype.sum_bool, fairCoin, bernoulliDist, ↓reduceIte,
+      Bool.false_eq_true]
+    rw [if_pos htrue, if_neg hfalse]
+    norm_num
   rw [hP]
-  unfold pingV₁
-  norm_num
+  simp [pingV₁]
 
 /-- **The three facts together (`stochastic_pair_nonvacuous_witness`).** On the fair coin:
 (1) each part is expected-dissipative, yet neither is neutral alone nor a supermartingale;
@@ -461,7 +495,7 @@ theorem ping_part_exit_bound_fails :
 theorem stochastic_pair_nonvacuous_witness :
     (ExpectedDissipative fairCoin pingV₁ pingDraw₁ pingSupply₁ ∧
       ExpectedDissipative fairCoin pingV₂ pingDraw₂ pingSupply₂ ∧
-      pingSupply₁ [] < pingDraw₁ [] ∧ (∀ o : Bool, pingSupply₂ [o] < pingDraw₂ [o]) ∧
+      pingSupply₁ [] < pingDraw₁ [] ∧ pingSupply₂ [true] < pingDraw₂ [true] ∧
       ¬ IsNonnegSupermartingale fairCoin pingV₁ ∧ ¬ IsNonnegSupermartingale fairCoin pingV₂) ∧
     (∀ h, pingDraw₁ h + pingDraw₂ h ≤ pingSupply₁ h + pingSupply₂ h) ∧
     ((∀ {c : ℝ}, 0 < c → ∀ T : ℕ,

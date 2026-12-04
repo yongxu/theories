@@ -278,7 +278,7 @@ theorem forgiving_zhige_reopening_in_selfGenSet (P : GuardedCommons2Spec)
             linarith
           · rw [hEvalC 1]
       exact ⟨pairAct true true, wC, hwC, fun i => (hEvalC i).symm, hUC,
-        fun _ => (coalitionStrongIC_one_iff_unilateralIC (gc2Game P) (pairAct true true) wC).mpr hUC⟩
+        (coalitionStrongIC_one_iff_unilateralIC (gc2Game P) (pairAct true true) wC).mpr hUC⟩
     · -- Case 2: `v = zhigeHoldVec P`, action `(D, D)`, continuation `w _ = (1, 1)` (reopening!)
       let wH : Bool → BoxVec 2 (gc2Game P).bound := fun _ => gc2CoopVec P
       have hwH : ∀ y, wH y ∈ W_zhige := fun _ => Or.inl rfl
@@ -324,7 +324,7 @@ theorem forgiving_zhige_reopening_in_selfGenSet (P : GuardedCommons2Spec)
             · simp [gc2Game, gc2StageReturn, pairAct]; linarith [P.hg, P.hgl]
         nlinarith
       exact ⟨pairAct false false, wH, hwH, fun i => (hEvalH i).symm, hUH,
-        fun _ => (coalitionStrongIC_one_iff_unilateralIC (gc2Game P) (pairAct false false) wH).mpr hUH⟩
+        (coalitionStrongIC_one_iff_unilateralIC (gc2Game P) (pairAct false false) wH).mpr hUH⟩
   have hCoopMem : gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 :=
     aps_self_generation_subset (gc2Game P) 1 hW (Or.inl rfl)
   have hHoldMem : zhigeHoldVec P ∈ SelfGenSet (gc2Game P) 1 :=

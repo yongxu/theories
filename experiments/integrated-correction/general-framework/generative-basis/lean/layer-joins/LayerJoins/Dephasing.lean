@@ -170,15 +170,3 @@ theorem partialPinch_zx_joint_iff (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     fin_cases i <;> fin_cases j <;> simp [projZ0, Matrix.mul_diagonal, Matrix.diagonal_mul]
 
 end LayerJoins
-
-#print axioms LayerJoins.pinch_apply
-#print axioms LayerJoins.pinch_state
-#print axioms LayerJoins.pinch_range
-#print axioms LayerJoins.pinch_traceDist
-#print axioms LayerJoins.riesz_pullback
-#print axioms LayerJoins.pinch_pullback_matrix
-#print axioms LayerJoins.pinched_effects_joint
-#print axioms LayerJoins.recording_reduces_to_pinch
-#print axioms LayerJoins.partial_same_diag_distance
-#print axioms LayerJoins.partialPinch_pullback_matrix
-#print axioms LayerJoins.partialPinch_zx_joint_iff

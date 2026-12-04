@@ -133,13 +133,13 @@
         "HumanAICoLearning.Core.colearning_mechanics_never_entail_normative_ends",
         "HumanAICoLearning.Core.revocable_scaffold_never_entails_normative_ends"
       ],
-      "sha256": "19c8ad61f225962cbaf7d565201c646fa00306c4ecd727205717cb191b810466"
+      "sha256": "ea2f0e487b499f337b0ca55cba1207d06d9436b3b57f1b9ad01b9249ddf6f899"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/human-ai-colearning-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "fc1f631873767c7fecc0e052f5373c2ef688923e974949b332c9d2021e7dfbc7"
+      "sha256": "b08fdbbf629199bcf31544151a631513719239b9204f632306f751995d5cfbb5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/test_human_ai_colearning_tampers.py",

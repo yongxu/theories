@@ -478,16 +478,3 @@ theorem square_has_incompatible_pair :
       fun e f => not_not.1 fun hef => hne ⟨e, f, hef⟩)
 
 end LayerJoins
-
-#print axioms LayerJoins.jointEffectCompatible_iff_tableAt
-#print axioms LayerJoins.all_pairs_joint_iff_linearIndependent
-#print axioms LayerJoins.classical_all_pairs_of_linearIndependent
-#print axioms LayerJoins.square_has_incompatible_pair
-#print axioms LayerJoins.square_coordinates_incompatible
-#print axioms LayerJoins.GeneratedBy.state_iff
-#print axioms LayerJoins.uniqueDecomposition_iff_linearIndependent
-#print axioms LayerJoins.all_pairs_joint_iff_uniqueDecomposition
-#print axioms LayerJoins.exists_classical_equiv
-#print axioms LayerJoins.all_pairs_joint_iff_classical
-#print axioms LayerJoins.all_pairs_joint_of_classical_equiv
-#print axioms LayerJoins.GeneratedBy.state_existsUnique

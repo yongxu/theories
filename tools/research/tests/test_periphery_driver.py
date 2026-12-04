@@ -228,5 +228,39 @@ class TamperTests(Case):
         self.assertEqual((code, out['stale'], out['tampers_owed']), (0, [], ['never']))
 
 
+class TransitiveArtifactTests(Case):
+    def test_stale_and_read_before_detect_transitive_import_artifact_changes(self):
+        dep_source = self.package('dep')
+        extra_dep = 'dep/Extra.lean'
+        (self.root / extra_dep).write_text('-- extra\n')
+        consumer_source = self.package('consumer')
+        extra_sha = hashlib.sha256((self.root / extra_dep).read_bytes()).hexdigest()
+        consumer_sha = hashlib.sha256((self.root / consumer_source).read_bytes()).hexdigest()
+        (self.root / 'consumer/receipt.json').write_text(json.dumps({
+            'status': 'passed',
+            'toolchain': TOOLCHAIN,
+            'source_paths': {'Consumer': consumer_source},
+            'source_sha256': {'Consumer': consumer_sha},
+            'transitive_import_artifact_paths': {'DepExtra': extra_dep},
+            'transitive_import_artifact_sha256': {'DepExtra': extra_sha},
+        }))
+
+        code, out = self.run_driver('--check-stale')
+        self.assertEqual((code, out['stale']), (0, []))
+        self.assertEqual(self.driver.read_before(self.entries), {'dep': set(), 'consumer': set()})
+
+        (self.root / extra_dep).write_text('-- modified transitive import\n')
+        self.assertEqual(self.driver.read_before(self.entries), {'dep': set(), 'consumer': {'dep'}})
+
+        code, out = self.run_driver('--check-stale')
+        self.assertEqual((code, out['stale']), (1, ['consumer']))
+        consumer_audit = next(m for m in out['modules'] if m['module'] == 'consumer')
+        self.assertIn(f'stale transitive-dependency: {extra_dep}', consumer_audit['problems'])
+
+        (self.root / dep_source).write_text('-- modified dep\n')
+        code, out = self.run_driver('--stale-only', '--jobs', '2')
+        self.assertEqual((code, out['ran']), (0, ['dep', 'consumer']))
+
+
 if __name__ == '__main__':
     unittest.main()

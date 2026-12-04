@@ -198,7 +198,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean",
       "role": "proof",
-      "sha256": "ebafd81c1af218bbc98a78c47b1d49dc249e76102df30a030d8e26498b348436",
+      "sha256": "f3643d7c7dee16f4d71f9b5ac7c939ed52c05fd1f3844ddd89b4969924db8211",
       "declarations": [
         "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
         "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
@@ -211,13 +211,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "afbd7d4e7689f07febb95045d4f29d5044c26abc4fa1a657aa8d1779b708d6d7",
+      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "679c807859433ad2294f47a563781c234e52670146fec74c4a34ada565a9bf35",
+      "sha256": "e18418a7dda5026d67abf3ca87c5e342b50c7620e35c3a0d3fc4596fb9065f71",
       "declarations": []
     }
   ],

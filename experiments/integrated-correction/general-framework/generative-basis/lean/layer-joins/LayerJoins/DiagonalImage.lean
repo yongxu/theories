@@ -87,8 +87,3 @@ theorem diagState_injective {U : Type*} [Fintype U] [DecidableEq U] :
   exact_mod_cast h'
 
 end LayerJoins
-
-#print axioms LayerJoins.diagonal_iff_classical
-#print axioms LayerJoins.commute_basisProj_iff_offDiag_zero
-#print axioms LayerJoins.commutes_with_diagonals_iff_classical
-#print axioms LayerJoins.diagState_injective

@@ -300,25 +300,25 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "8b7d87a33eae562fd4ff2712e9346a737cdf2936a9847285e1bc3bd879386a3b",
+      "sha256": "040a826fc9585ad1014ac2dca43c008a49ef13ed3e820dad190de34c552c9170",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "c56d0ed249a6ddedbbe2db8002a49867e896c923b47961731d7e7e0ff278b758",
+      "sha256": "2215ec36cda74c9d9e441670ecda491e85899136fd8f2ae55300ee59c4969786",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "b629779d99c3f9c58e8df7c08762aea25dc856c71b816aa4c8f67f424351e489",
+      "sha256": "d7ed3653469652bdc97b3c0c747050aa64a667431938372c2537559d3f6d2b73",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "9ca2c1e619f224658595f34e3828892b36588d25900287d91545cdc3e7cb5b14",
+      "sha256": "b2890da0f598d8a12cd709c8db8e75e20008ea0d3324172ca57eb9eebec3bccb",
       "declarations": []
     }
   ],

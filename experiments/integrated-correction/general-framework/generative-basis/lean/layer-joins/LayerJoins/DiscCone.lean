@@ -382,10 +382,3 @@ theorem disc_has_incompatible_pair :
     disc_not_finitelyGenerated
 
 end LayerJoins
-
-#print axioms LayerJoins.disc_boundedStates
-#print axioms LayerJoins.disc_dualClosed
-#print axioms LayerJoins.disc_coordinates_incompatible
-#print axioms LayerJoins.disc_not_classical_equiv
-#print axioms LayerJoins.disc_not_finitelyGenerated
-#print axioms LayerJoins.disc_has_incompatible_pair

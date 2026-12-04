@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261202T164633.825741Z",
- "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
+ "core_receipt": "20261203T133131.197834Z",
+ "core_sources_sha256": "61ff954cfb23fa18fe839ec575f98c5f4c9feb6eef87bb10e5c14118394e4804",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -19130,22 +19130,22 @@
     "law": 2,
     "declarations": [
      "Daoli.NativePeriphery.«正渠不增距»",
-     "Daoli.NativePeriphery.«非易孤不可传»",
+     "Daoli.NativePeriphery.«不对易混态不可传»",
      "Daoli.NativePeriphery.«对易即相通»",
      "Daoli.NativePeriphery.«无差确可挽»",
      "Daoli.NativePeriphery.«险差即熵»",
-     "Daoli.NativePeriphery.«潜即熵差»",
+     "Daoli.NativePeriphery.«自由能即相对熵»",
      "Daoli.NativePeriphery.«趋拐缓升»",
      "Daoli.NativePeriphery.«小耦环守核»",
      "Daoli.NativePeriphery.«逾耦环必逸»"
     ],
     "outside": [
      "Daoli.NativePeriphery.«正渠不增距»",
-     "Daoli.NativePeriphery.«非易孤不可传»",
+     "Daoli.NativePeriphery.«不对易混态不可传»",
      "Daoli.NativePeriphery.«对易即相通»",
      "Daoli.NativePeriphery.«无差确可挽»",
      "Daoli.NativePeriphery.«险差即熵»",
-     "Daoli.NativePeriphery.«潜即熵差»",
+     "Daoli.NativePeriphery.«自由能即相对熵»",
      "Daoli.NativePeriphery.«趋拐缓升»",
      "Daoli.NativePeriphery.«小耦环守核»",
      "Daoli.NativePeriphery.«逾耦环必逸»"
@@ -19159,7 +19159,7 @@
      "Daoli.NativeSynthesis.«自复即共衡»",
      "Daoli.NativeSynthesis.«折足自协»",
      "Daoli.NativeSynthesis.«正鞅随限误»",
-     "Daoli.NativeSynthesis.«止时下界熵»",
+     "Daoli.NativeSynthesis.«止时不低于熵率»",
      "Daoli.NativeSynthesis.«势障限穿率»",
      "Daoli.NativeSynthesis.«协步界守核»",
      "Daoli.NativeSynthesis.«逾步必逸»"
@@ -19170,7 +19170,7 @@
      "Daoli.NativeSynthesis.«自复即共衡»",
      "Daoli.NativeSynthesis.«折足自协»",
      "Daoli.NativeSynthesis.«正鞅随限误»",
-     "Daoli.NativeSynthesis.«止时下界熵»",
+     "Daoli.NativeSynthesis.«止时不低于熵率»",
      "Daoli.NativeSynthesis.«势障限穿率»",
      "Daoli.NativeSynthesis.«协步界守核»",
      "Daoli.NativeSynthesis.«逾步必逸»"
@@ -85572,7 +85572,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "6ab1a426a82fc782313d68b8e24b232c807ca8cef89a7cc723c1cfa52a47dd88",
+   "modules_sha256": "80c890d23662b4cc755249381a2eab5575a7709a27d0f4d84345365cd6b8d599",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

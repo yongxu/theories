@@ -5533,10 +5533,11 @@
       ],
       "glyphs": [
         "拟",
+        "界",
         "同",
         "分"
       ],
-      "l2_display": "ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 同[live](s, t)"
+      "l2_display": "ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 界同[live](s, t)"
     },
     {
       "theorem": "l2_gfp_fixed",
@@ -11041,7 +11042,7 @@
       "signature_preview": "距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)"
     },
     {
-      "theorem": "非易孤不可传",
+      "theorem": "不对易混态不可传",
       "ascii_mirror": "no_faithful_qubit_pair_broadcasting",
       "split_file": "daoli-l2/DaoliNativePeriphery.lean",
       "expected_axioms": "standard",
@@ -11086,7 +11087,7 @@
       "signature_preview": "[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])"
     },
     {
-      "theorem": "潜即熵差",
+      "theorem": "自由能即相对熵",
       "ascii_mirror": "free_energy_eq_divergence",
       "split_file": "daoli-l2/DaoliNativePeriphery.lean",
       "expected_axioms": "standard",
@@ -11176,7 +11177,7 @@
       "signature_preview": "0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α"
     },
     {
-      "theorem": "止时下界熵",
+      "theorem": "止时不低于熵率",
       "ascii_mirror": "wald_chernoff_lower_bound",
       "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
       "expected_axioms": "standard",

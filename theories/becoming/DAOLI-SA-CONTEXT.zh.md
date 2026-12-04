@@ -57,7 +57,7 @@
 | :--- | :---: | :---: | :--- | :--- |
 | `l2_agree_refutes_closed_cert` | `Core · 0-ax` | `C02` | 同 闭 证 | `[Agree u₁ u₂ ∧ PropU u₁ ∧ ¬PropU u₂ ∧ 闭[Agree] C] ⊢ ((∀u, C u → PropU u) → ¬C u₁) ∧ ((∀u, PropU u → C u) → C u₂) ∧ ¬((∀u, PropU u → C u) ∧ (∀u, C u → PropU u))` |
 | `l2_widening_refines_separates` | `Core · 0-ax` | `C02` `C17` | 宽 界 同 证 | `[R′ ⊆ R ∧ R u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ (∃C, Closed R′ C ∧ ∀u, C u ↔ P u)] ⊢ (∀C, Closed R C → Closed R′ C) ∧ ¬(∃C, Closed R C ∧ ∀u, C u ↔ P u) ∧ ¬R′ u₁ u₂ ∧ (∃x y, R x y ∧ ¬R′ x y)` |
-| `l2_exactSummary_iff_fibers` | `Core · 0-ax` | `C02` | 拟 同 分 | `ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 同[live](s, t)` |
+| `l2_exactSummary_iff_fibers` | `Core · 0-ax` | `C02` | 拟 界 同 分 | `ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 界同[live](s, t)` |
 | `l2_gfp_fixed` | `Core · 0-ax` | `C01` | 核 守 闭 | `[MonotoneOp(F)] ⊢ ∀x, 核[F](x) ↔ F(核[F])(x)` |
 | `l2_gap_unsaid` | `Core · 0-ax` | `C05` | 遗 言 移 | `[Moves(same, f)] ⊢ ¬言[same, ψ](遗[f, ψ])` |
 | `l2_claims_incomplete` | `Core · 0-ax` | `C05` | 言 指 遗 | `∀ψ : A → A → Prop, ¬(∀g : A → Prop, 言[↔, ψ](g))` |
