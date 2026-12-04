@@ -60,7 +60,7 @@ theorem IsHermitian.eq {n : Type*} {A : Matrix n n ℂ} (hA : IsHermitian A) : A
 
 theorem IsHermitian.apply_conj {n : Type*} {A : Matrix n n ℂ} (hA : IsHermitian A) (i j : n) :
     A j i = star (A i j) :=
-  (Matrix.IsHermitian.apply hA i j).symm
+  (Matrix.IsHermitian.apply hA j i).symm
 
 theorem isHermitian_zero {n : Type*} : IsHermitian (0 : Matrix n n ℂ) :=
   Matrix.isHermitian_zero
@@ -148,7 +148,7 @@ theorem IsHermitian.diag_im_zero {n : Type*} {A : Matrix n n ℂ}
 
 theorem IsHermitian.trace_im_zero {n : Type*} [Fintype n] {A : Matrix n n ℂ}
     (hA : IsHermitian A) : A.trace.im = 0 :=
-  Complex.conj_eq_iff_im.mp (by rw [← Matrix.trace_conjTranspose, hA.eq])
+  Complex.conj_eq_iff_im.mp (by rw [← Complex.star_def, ← Matrix.trace_conjTranspose, hA.eq])
 
 theorem IsHermitian.trace_re_eq {n : Type*} [Fintype n] {A : Matrix n n ℂ}
     (hA : IsHermitian A) : (A.trace.re : ℂ) = A.trace :=
@@ -383,7 +383,8 @@ theorem IsPosSemidef.one_add_of_one_sub_sq {n : Type*} [Fintype n] [DecidableEq 
     IsPosSemidef (1 + A) := by
   have h1 : (1 + A)ᴴ * (1 + A) + (1 - A * A) = (2 : ℂ) • (1 + A) := by
     rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one, hA.eq,
-      Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one]
+      Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one,
+      Matrix.one_mul]
     ext i j
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
     ring
@@ -566,8 +567,8 @@ noncomputable def SpectralWitness.ofHermitian {n : Type*} [Fintype n] [Decidable
   eigs := Matrix.IsHermitian.eigenvalues hA
   decomp := by
     have h := Matrix.IsHermitian.spectral_theorem hA
-    rw [Unitary.conjStarAlgAut_apply, Unitary.coe_star, Matrix.star_eq_conjTranspose] at h
-    exact h
+    rw [Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose] at h
+    simpa [Function.comp_def] using h
 
 noncomputable def SpectralWitness.funcApply {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℂ}
     (w : SpectralWitness A) (f : ℝ → ℝ) : Matrix n n ℂ :=

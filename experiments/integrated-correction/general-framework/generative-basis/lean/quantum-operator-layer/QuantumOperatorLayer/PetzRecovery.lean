@@ -389,7 +389,7 @@ theorem sqrtPos_sq {n : Type*} [Fintype n] [DecidableEq n]
     by_cases hi : 0 < w.eigs i
     · simp [hi, Real.mul_self_sqrt (le_of_lt hi)]
     · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
-      simp [hi, h0]
+      simp [h0]
   rw [hcongr, w.funcApply_id]
 
 theorem pinvSqrtPos_mul_sqrtPos {n : Type*} [Fintype n] [DecidableEq n]
@@ -436,27 +436,29 @@ theorem pinvSqrtPos_mul_self_mul_pinvSqrtPos {n : Type*} [Fintype n] [DecidableE
 theorem supportProj_mul_self {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
     supportProj w * A = A := by
-  conv_lhs => rw [← w.funcApply_id]
+  rw [show supportProj w * A = supportProj w * w.funcApply id from
+    congrArg (supportProj w * ·) w.funcApply_id.symm]
   rw [supportProj, SpectralWitness.supportProj, w.funcApply_mul]
   have hcongr : w.funcApply (fun x => (if 0 < x then 1 else 0) * id x) = w.funcApply id := by
     refine w.funcApply_congr fun i => ?_
     by_cases hi : 0 < w.eigs i
     · simp [hi]
     · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
-      simp [hi, h0]
+      simp [h0]
   rw [hcongr, w.funcApply_id]
 
 theorem self_mul_supportProj {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
     A * supportProj w = A := by
-  conv_lhs => rw [← w.funcApply_id]
+  rw [show A * supportProj w = w.funcApply id * supportProj w from
+    congrArg (· * supportProj w) w.funcApply_id.symm]
   rw [supportProj, SpectralWitness.supportProj, w.funcApply_mul]
   have hcongr : w.funcApply (fun x => id x * (if 0 < x then 1 else 0)) = w.funcApply id := by
     refine w.funcApply_congr fun i => ?_
     by_cases hi : 0 < w.eigs i
     · simp [hi]
     · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
-      simp [hi, h0]
+      simp [h0]
   rw [hcongr, w.funcApply_id]
 
 theorem one_sub_supportProj_mul_self {n : Type*} [Fintype n] [DecidableEq n]
@@ -472,29 +474,33 @@ theorem self_mul_one_sub_supportProj {n : Type*} [Fintype n] [DecidableEq n]
 theorem pinvPos_mul_self {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
     pinvPos w * A = supportProj w := by
-  conv_lhs => rw [← w.funcApply_id]
+  rw [show pinvPos w * A = pinvPos w * w.funcApply id from
+    congrArg (pinvPos w * ·) w.funcApply_id.symm]
   rw [pinvPos, SpectralWitness.pinvPos, w.funcApply_mul, supportProj, SpectralWitness.supportProj]
   refine w.funcApply_congr fun i => ?_
   by_cases hi : 0 < w.eigs i
   · simp [hi, inv_mul_cancel₀ (ne_of_gt hi)]
   · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
-    simp [hi, h0]
+    simp [h0]
 
 theorem self_mul_pinvPos {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (w : SpectralWitness A) (hA : IsPosSemidef A) :
     A * pinvPos w = supportProj w := by
-  conv_lhs => rw [← w.funcApply_id]
+  rw [show A * pinvPos w = w.funcApply id * pinvPos w from
+    congrArg (· * pinvPos w) w.funcApply_id.symm]
   rw [pinvPos, SpectralWitness.pinvPos, w.funcApply_mul, supportProj, SpectralWitness.supportProj]
   refine w.funcApply_congr fun i => ?_
   by_cases hi : 0 < w.eigs i
   · simp [hi, mul_inv_cancel₀ (ne_of_gt hi)]
   · have h0 : w.eigs i = 0 := le_antisymm (not_lt.mp hi) (w.eigs_nonneg_of_psd hA i)
-    simp [hi, h0]
+    simp [h0]
 
 theorem pinvOfHermitian_eq_pinvPos {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (hA : IsHermitian A) (w : SpectralWitness A) :
-    pinvOfHermitian hA = pinvPos w :=
-  SpectralWitness.funcApply_eq_of_witnesses (SpectralWitness.ofHermitian hA) w _
+    pinvOfHermitian hA = pinvPos w := by
+  rw [pinvOfHermitian, pinvPos, SpectralWitness.pinvPos]
+  exact SpectralWitness.funcApply_eq_of_witnesses (SpectralWitness.ofHermitian hA) w
+    (fun x => if 0 < x then x⁻¹ else 0)
 
 theorem pinvOfHermitian_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (hA : IsHermitian A) :
@@ -586,7 +592,7 @@ theorem one_sub_supportProj_mul_eq_zero_of_supportSub {n : Type*} [Fintype n] [D
     have hqA_re : (star (Q *ᵥ u) ⬝ᵥ (A *ᵥ (Q *ᵥ u))).re = 0 := by rw [hqA]; rfl
     have hqX := hsupp (Q *ᵥ u) hqA_re
     have hEq : star u ⬝ᵥ ((Q * X * Q) *ᵥ u) = star (Q *ᵥ u) ⬝ᵥ (X *ᵥ (Q *ᵥ u)) := by
-      simpa [hQh] using (quadForm_conj Q X u).symm
+      simpa [hQh] using quadForm_conj Q X u
     rw [hEq, hqX]
   have hQXQ_herm : IsHermitian (Q * X * Q) := by
     simpa only [hQh] using hX.1.conj_right Q
@@ -1220,8 +1226,14 @@ theorem petzSupportChannel_apply_of_supportProj {ι m n : Type*} [Fintype ι] [F
     rw [hterm, hQYQ, Matrix.zero_apply, mul_zero]
   have hσh : (sqrtPos σw)ᴴ = sqrtPos σw := (sqrtPos_isHermitian σw).eq
   have hτh : (pinvSqrtPos τw)ᴴ = pinvSqrtPos τw := (pinvSqrtPos_isHermitian τw).eq
-  simp only [KrausChannel.apply, KrausChannel.adjoint, petzSupportChannel, Fintype.sum_sum_type]
-  rw [Finset.sum_eq_zero (fun j _ => hInr0 j), add_zero]
+  simp only [KrausChannel.apply, KrausChannel.adjoint, Fintype.sum_sum_type]
+  have hSumInr0 :
+      (∑ j : n,
+        (petzSupportChannel Φ σw τw hσ hτ).kraus (Sum.inr j) * Y *
+          ((petzSupportChannel Φ σw τw hσ hτ).kraus (Sum.inr j))ᴴ) = 0 :=
+    Finset.sum_eq_zero fun j _ => hInr0 j
+  rw [hSumInr0, add_zero]
+  change ∑ k : ι, petzSupportKraus Φ σw τw k * Y * (petzSupportKraus Φ σw τw k)ᴴ = _
   calc
     ∑ k : ι, petzSupportKraus Φ σw τw k * Y * (petzSupportKraus Φ σw τw k)ᴴ
         = ∑ k : ι, sqrtPos σw * ((Φ.K k)ᴴ * (pinvSqrtPos τw * Y * pinvSqrtPos τw) * Φ.K k) * sqrtPos σw := by
@@ -1288,7 +1300,7 @@ theorem petzSupport_fixes_reference_mat {ι m n : Type*} [Fintype ι] [Fintype m
     simp only [Q, KrausChannel.adjoint, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one,
       Finset.sum_sub_distrib]
     congr 1
-    exact Φ.adjoint_one
+    exact Φ.tp
   rw [hAdj_sub, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, sqrtPos_sq σw hσ] at hProd_zero
   exact (sub_eq_zero.mp hProd_zero).symm
 
@@ -1403,11 +1415,13 @@ theorem petzSupport_condExp_exact_recovery {Λ : Type*} [Fintype Λ] [DecidableE
   let τw' : SpectralWitness σ.mat :=
     { U := τw.U, unitary := τw.unitary, eigs := τw.eigs, decomp := hτ_eq.symm.trans τw.decomp }
   have hτinv : pinvSqrtPos τw = pinvSqrtPos σw := by
-    change τw'.funcApply _ = σw.funcApply _
-    exact SpectralWitness.funcApply_eq_of_witnesses τw' σw _
+    have h1 : pinvSqrtPos τw = τw'.funcApply (fun x => if 0 < x then (Real.sqrt x)⁻¹ else 0) := by
+      simp only [pinvSqrtPos, SpectralWitness.pinvSqrtPos, SpectralWitness.funcApply, τw']
+    exact h1.trans (SpectralWitness.funcApply_eq_of_witnesses τw' σw _)
   have hτproj : supportProj τw = supportProj σw := by
-    change τw'.funcApply _ = σw.funcApply _
-    exact SpectralWitness.funcApply_eq_of_witnesses τw' σw _
+    have h1 : supportProj τw = τw'.funcApply (fun x => if 0 < x then 1 else 0) := by
+      simp only [supportProj, SpectralWitness.supportProj, SpectralWitness.funcApply, τw']
+    exact h1.trans (SpectralWitness.funcApply_eq_of_witnesses τw' σw _)
   have hρ_proj : supportProj σw * ρ * supportProj σw = ρ :=
     supportProj_conj_eq_self_of_supportSub hρ_psd σ.psd hsupp σw
   have hY_proj : supportProj τw * ((sectorCondExpKraus I J).apply ρ) * supportProj τw =
@@ -1425,6 +1439,22 @@ theorem petzSupport_condExp_exact_recovery {Λ : Type*} [Fintype Λ] [DecidableE
     _ = supportProj σw * ρ * supportProj σw := by
       rw [sqrtPos_mul_pinvSqrtPos, pinvSqrtPos_mul_sqrtPos]
     _ = ρ := hρ_proj
+
+/-- Qubit amplitude damping channel `Φ_γ` at damping parameter `γ = 1/2`. -/
+noncomputable def ampDampHalfChannel : KrausChannel Bool (Fin 2) (Fin 2) where
+  kraus b :=
+    if b then !![0, (1 / Real.sqrt 2 : ℂ); 0, 0]
+    else !![1, 0; 0, (1 / Real.sqrt 2 : ℂ)]
+  tp := by
+    have h2 : ((Real.sqrt 2 : ℝ) : ℂ) * ((Real.sqrt 2 : ℝ) : ℂ) = 2 := by
+      rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
+    have h2sq : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by rw [sq, h2]
+    have h2ne : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.mpr (by norm_num)))
+    ext i j
+    simp only [Fintype.sum_bool, Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> (simp; try (field_simp [h2ne]; simp [h2sq]; norm_num))
 
 /-- Rank-deficient Petz witness on `Fin 2`: `σ = |0⟩⟨0|` is NOT positive definite, yet
 `petzSupportChannel` recovers `σ` exactly from `ampDampHalfChannel(σ)`. -/
@@ -1446,7 +1476,7 @@ theorem petzSupport_fixes_rank_deficient_witness :
     simp at hpos
   have hσ_mat : σ.mat = !![(1 : ℂ), 0; 0, 0] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [σ, DensityState.pure, Matrix.vecMulVec_apply]
+    fin_cases i <;> fin_cases j <;> simp [σ, DensityState.pure]
   have hτ_mat : ampDampHalfChannel.apply σ.mat = σ.mat := by
     rw [hσ_mat]
     ext i j
@@ -1470,22 +1500,6 @@ theorem petzSupport_fixes_rank_deficient_witness :
         ext i j
         fin_cases i <;> fin_cases j <;> simp }
   exact ⟨hNotPos, σw, τw, petzSupport_fixes_reference ampDampHalfChannel σ σw τw⟩
-
-/-- Qubit amplitude damping channel `Φ_γ` at damping parameter `γ = 1/2`. -/
-noncomputable def ampDampHalfChannel : KrausChannel Bool (Fin 2) (Fin 2) where
-  kraus b :=
-    if b then !![0, (1 / Real.sqrt 2 : ℂ); 0, 0]
-    else !![1, 0; 0, (1 / Real.sqrt 2 : ℂ)]
-  tp := by
-    have h2 : ((Real.sqrt 2 : ℝ) : ℂ) * ((Real.sqrt 2 : ℝ) : ℂ) = 2 := by
-      rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
-    have h2sq : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by rw [sq, h2]
-    have h2ne : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.mpr (by norm_num)))
-    ext i j
-    simp only [Fintype.sum_bool, Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fin.sum_univ_two]
-    fin_cases i <;> fin_cases j <;> (simp; try (field_simp [h2ne]; simp [h2sq]; norm_num))
 
 /-- Explicit amplitude-damping irreversibility witness (`γ = 1/2`, `σ = I₂/2`, `ρ = |1⟩⟨1|`):
 Petz recovery fails to recover `|1⟩⟨1|`, leaving exact trace distance `1/3 > 0`. -/
@@ -2290,7 +2304,9 @@ theorem kTilde_eq_zero_of_eig_zero {ι m n : Type*} [Fintype ι]
       _ = Matrix.diagonal (fun b' => ((if 0 < wτ.eigs b' then (0 : ℝ) else 1 : ℝ) : ℂ)) := by
         rw [wτ.unitary.1, Matrix.one_mul, Matrix.mul_one]
   have hDσ : wσ.Uᴴ * σmat * wσ.U = Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) := by
-    conv_lhs => rw [wσ.decomp]
+    rw [show wσ.Uᴴ * σmat * wσ.U =
+        wσ.Uᴴ * (wσ.U * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * wσ.Uᴴ) * wσ.U from
+      congrArg (fun M => wσ.Uᴴ * M * wσ.U) wσ.decomp]
     calc
       wσ.Uᴴ * (wσ.U * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * wσ.Uᴴ) * wσ.U
           = (wσ.Uᴴ * wσ.U) * Matrix.diagonal (fun a' => (wσ.eigs a' : ℂ)) * (wσ.Uᴴ * wσ.U) := by
@@ -2402,8 +2418,8 @@ theorem bkSupportZ_le_one {ι ι' m n : Type*}
       simp only [bkSupportAop, show ¬ (0 < wσ.eigs a * wτ.eigs b) from hst, ↓reduceIte, zero_mul,
         star_zero, mul_zero]
       rcases mul_eq_zero.mp hst0 with hsa | htb
-      · rw [hsa, Real.sqrt_zero, Complex.ofReal_zero, zero_mul]
-      · rw [htb, Real.sqrt_zero, Complex.ofReal_zero, zero_mul, mul_zero]
+      · simp [hsa]
+      · simp [htb]
   have hCS_a : ∀ j j',
       ‖∑ a : m, (Real.sqrt (s a) : ℂ) * W (a, j) (a, j')‖ ^ 2 ≤
         (∑ a : m, s a) * (∑ a : m, ‖W (a, j) (a, j')‖ ^ 2) := fun j j' => by
@@ -2556,7 +2572,7 @@ theorem bkSupportPetzTrace_eq {ι m n : Type*}
           by_cases ha : 0 < wσ.eigs a
           · simp [ha]
           · have h0 : wσ.eigs a = 0 := le_antisymm (not_lt.mp ha) (hs_nn a)
-            simp [ha, h0]
+            simp [h0]
         _ = wσ.U * Matrix.diagonal (fun a => ((s a * Real.sqrt (s a) : ℝ) : ℂ)) * wσ.Uᴴ := rfl
     have hτinvDef : pinvSqrtPos wτ =
         wτ.U * Matrix.diagonal (fun b => ((if 0 < t b then (Real.sqrt (t b))⁻¹ else 0 : ℝ) : ℂ)) *
@@ -2680,7 +2696,7 @@ theorem bkSupportX_eq {ι m n : Type*}
     simp
   rw [hInr0, add_zero, Finset.sum_comm]
   refine Finset.sum_congr rfl fun k₁ _ => Finset.sum_congr rfl fun k₂ _ => ?_
-  rw [bkSupportPetzTrace_eq Φ σ wσ wτ hτ k₁ k₂]
+  rw [bkSupportPetzTrace_eq Φ σ wσ wτ hτ k₂ k₁]
 
 /-- **Generalized Rank-Deficient Barnum–Knill Bound (`barnum_knill_petz_support_bound`):**
 For every competitor CPTP recovery `R : KrausChannel ι' n m` and arbitrary (possibly rank-deficient)
@@ -2779,7 +2795,7 @@ theorem barnum_knill_petz_support_bound {ι ι' m n : Type*}
         · rw [hsa]; simp
         · by_cases ha : 0 < s a
           · have hK0 := kTilde_eq_zero_of_eig_zero Φ σ.psd wσ wτ k ha htb
-            dsimp only [Ktilde] at hK0
+            dsimp only [Ktilde]
             rw [hK0, mul_zero]
           · have ha0 : s a = 0 := le_antisymm (not_lt.mp ha) (hs_nn a)
             rw [ha0]; simp
@@ -3063,7 +3079,7 @@ theorem fromBlocks_pinv_schur_factor_isPosSemidef {l m : Type*} [Fintype l] [Dec
   let L : Matrix (l ⊕ m) (m ⊕ m) ℂ :=
     Matrix.fromBlocks (B * pinvSqrtPos wD) (0 : Matrix l m ℂ) (sqrtPos wD) (0 : Matrix m m ℂ)
   have hEq : Matrix.fromBlocks (B * pinvPos wD * Bᴴ) B Bᴴ D = L * Lᴴ := by
-    rw [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
+    simp only [L, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
     have h11 : (B * pinvSqrtPos wD) * (B * pinvSqrtPos wD)ᴴ + (0 : Matrix l m ℂ) * (0 : Matrix m l ℂ) =
         B * pinvPos wD * Bᴴ := by
       rw [Matrix.mul_zero, add_zero, Matrix.conjTranspose_mul, (pinvSqrtPos_isHermitian wD).eq]
@@ -3107,7 +3123,7 @@ theorem fromBlocks_isPosSemidef_sub_pinv_schur {l m : Type*} [Fintype l] [Decida
       · rw [Matrix.zero_mul, Matrix.one_mul, zero_add]
       · rw [Matrix.zero_mul, Matrix.one_mul, zero_add]
     rw [hStep1, Matrix.fromBlocks_conjTranspose]
-    simp only [X, Matrix.conjTranspose_one, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply,
+    simp only [Matrix.conjTranspose_one, Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply,
       Matrix.toBlocks_fromBlocks₁₁, Matrix.mul_one, Matrix.zero_mul, add_zero]
   rw [← h11]
   exact hCong.toBlocks₁₁
