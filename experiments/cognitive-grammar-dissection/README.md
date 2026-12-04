@@ -13,6 +13,8 @@
 | [`dissection_61_theorems.json`](dissection_61_theorems.json) / [`THEOREMS-61-DISSECTION-REPORT.zh.md`](THEOREMS-61-DISSECTION-REPORT.zh.md) | Exhaustive `61/61` empirical dissection of `DaoliNativeKernel` (`41`), `DaoliNativePeriphery` (`10`), and `DaoliNativeSynthesis` (`10`) |
 | [`FULL-COGNITIVE-GRAMMAR-V2.md`](FULL-COGNITIVE-GRAMMAR-V2.md) / [中文版](FULL-COGNITIVE-GRAMMAR-V2.zh.md) | **Full Set (Rings 0–3) + Cross-Pollination (`CGG1 × CGG2 × CGG3 × PRC1/2 × daoli-wasm`) + Complete `CGG v2.0` 4-Axis Judgment Calculus** |
 | [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) / [中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md) | **North-Star Objectives & Complete-Form Target**: Priority #1 (inevitable structure beneath layers), Live Cognition (`Γ → Γ'`), Pragmatics, Full-Set Falsification (co-equal with `CB`/`CFP`/Alignment/`生生`) |
+| [`PRIORITY1-UNITY-BENEATH-LAYERS.md`](PRIORITY1-UNITY-BENEATH-LAYERS.md) / [中文版](PRIORITY1-UNITY-BENEATH-LAYERS.zh.md) | **Priority #1 Breakthrough (`CognitiveSubstrate` `0`-axiom Lean 4):** Unifies `𝒜₀..𝒜₄` under `ValueBase V` + 4 Proved Phase Splits (`240` decls, `82` thms, `28` flagships, `0` axioms, `3/3` tampers) |
+| [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) / [`lean/verify_cognitive_substrate.py`](lean/verify_cognitive_substrate.py) | Standalone `Init`-only `0`-axiom Lean 4 package (`ValueBase`, `PhaseSplits`, `UniversalCombinators`) + `Lean.collectAxioms` receipt [`cognitive-substrate-verification.json`](lean/cognitive-substrate-verification.json) |
 | [`HARMONIZATION-CONTRACT.md`](HARMONIZATION-CONTRACT.md) / [`CROSS-SESSION-HANDOFF.md`](CROSS-SESSION-HANDOFF.md) | Zero-overlap crosswalk & actionable cross-session handoff + North-Star broadcast on `main` |
 | [`verify_cgg_dissection.py`](verify_cgg_dissection.py) / [`test_cgg_dissection.py`](test_cgg_dissection.py) | `-B -O`-safe parity verifier & 6-test adversarial tamper suite |
 | [`dissection-verification-receipt.json`](dissection-verification-receipt.json) | SHA-256 verification receipt (`74/74` glue, `61/61` theorems, `0` Firewall 2 violations) |
@@ -22,4 +24,5 @@
 ```bash
 python3 -B -O experiments/cognitive-grammar-dissection/verify_cgg_dissection.py
 python3 -B -O -m unittest -v experiments/cognitive-grammar-dissection/test_cgg_dissection.py
+python3 -B -O experiments/cognitive-grammar-dissection/lean/verify_cognitive_substrate.py
 ```

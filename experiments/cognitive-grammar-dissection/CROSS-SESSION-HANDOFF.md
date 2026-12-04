@@ -54,5 +54,6 @@ This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and 
 
 ---
 
-## 3. Suggested Next Cross-Session Train (Stratified Full-Set Expansion)
-Once `CGG1`, `CGG2`, and `CGG3` all sit on `main`, a single lightweight validation script can test **`CGG v2.0` (`4-Axis` + `𝒜₀..𝒜₄`)** across the **Stratified Full-Set Charter (~125 representative theorems across Rings 1–3)** documented in [`FULL-COGNITIVE-GRAMMAR-V2.md` §1](FULL-COGNITIVE-GRAMMAR-V2.md).
+## 3. Suggested Next Cross-Session Train (Priority #1 Substrate + Stratified Full-Set)
+- **Priority #1 (`CognitiveSubstrate` now landed on `main`!):** See [`PRIORITY1-UNITY-BENEATH-LAYERS.md`](PRIORITY1-UNITY-BENEATH-LAYERS.md) ([中文版](PRIORITY1-UNITY-BENEATH-LAYERS.zh.md)) and [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) (`240` declarations, `82` theorems, `28/28` flagships, `0` axioms `[]`, `3/3` tamper checks). Replace the empirical `𝒜₀..𝒜₄` fiber menu with **`ValueBase V` + 4 Inevitable Phase Splits** (`Idempotent?`, `RightCancellative?`, `Interchange?`, `TotalOrder?`).
+- Once `CGG1`, `CGG2`, and `CGG3` all sit on `main`, a lightweight validation script can test **`CGG v2.0` (`4-Axis` + `ValueBase V`)** across the **Stratified Full-Set Charter (~125 representative theorems across Rings 1–3)** documented in [`FULL-COGNITIVE-GRAMMAR-V2.md` §1](FULL-COGNITIVE-GRAMMAR-V2.md).
