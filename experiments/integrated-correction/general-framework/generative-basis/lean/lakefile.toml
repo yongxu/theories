@@ -373,3 +373,8 @@ roots = ["FrontierB"]
 name = "BoundaryCalculus"
 srcDir = "boundary-calculus"
 roots = ["BoundaryCalculusCore"]
+
+[[lean_lib]]
+name = "StructuralBasis"
+srcDir = "structural-basis"
+roots = ["StructuralBasis"]
