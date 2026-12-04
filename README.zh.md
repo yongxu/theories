@@ -4,9 +4,11 @@
 
 [English](README.md) · **首页** · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 12 月 4 日的[英文版](README.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 > 见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）——打破自盲吸锁与人机对齐的可核验公共地图。
 
-*首屏约 5–6 分钟，全页约 8–11 分钟；各入口另注耗时。*
+*首屏约 5–7 分钟，全页约 9–11 分钟；各入口另注耗时。*
 
 > **什么在维系它继续？哪些变化能到达决策？何时还能改变结果？**
 

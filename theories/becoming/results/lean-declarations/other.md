@@ -2498,6 +2498,158 @@ Definitions and types:
 
 </details>
 
+<a id="module-1e2f526ed444"></a>
+
+<details>
+<summary>FormalChineseContract.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found
+
+`experiments/formal-chinese-contract/lean/FormalChineseContract.lean`
+
+Imports: `FormalChineseContract.Syntax`, `FormalChineseContract.ExecutableContract`, `FormalChineseContract.XRayDichotomy`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.formal_chinese_contract_master_theorem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L53) | 53 |
+
+Definitions and types:
+
+- `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L23) (L23)
+- `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L31) (L31)
+- `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean#L35) (L35)
+
+</details>
+
+<a id="module-8fc49a661f4a"></a>
+
+<details>
+<summary>ExecutableContract.lean — 25 explicit declarations</summary>
+
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found
+
+`experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean`
+
+Imports: `FormalChineseContract.Syntax`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.compiledEffect_honest_of_verify_true](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L211) | 211 |
+| [FormalChineseContract.verify_false_and_nonRenewal_of_selfReplay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L304) | 304 |
+| [FormalChineseContract.sidecar_sticker_bypassed](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L473) | 473 |
+| [FormalChineseContract.rt02_sidecar_bypass_witness](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L483) | 483 |
+| [FormalChineseContract.prose_redefinition_inert](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L490) | 490 |
+| [FormalChineseContract.self_replay_spec_rejected_and_visible](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L497) | 497 |
+| [FormalChineseContract.what_you_read_is_what_executes](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L509) | 509 |
+
+Definitions and types:
+
+- `inductive` [FormalChineseContract.ProseEffect](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L33) (L33)
+- `def` [FormalChineseContract.ProseEffect.combine](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L38) (L38)
+- `inductive` [FormalChineseContract.ChineseSummaryFlag](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L46) (L46)
+- `def` [FormalChineseContract.ChineseSummaryFlag.isNonRenewal](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L51) (L51)
+- `def` [FormalChineseContract.ChineseSummaryFlag.combine](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L56) (L56)
+- `structure` [FormalChineseContract.ProseDraft](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L64) (L64)
+- `structure` [FormalChineseContract.SidecarSystem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L71) (L71)
+- `structure` [FormalChineseContract.CompiledContractSystem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L77) (L77)
+- `def` [FormalChineseContract.verifyTerm](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L86) (L86)
+- `def` [FormalChineseContract.compiledEffect](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L119) (L119)
+- `def` [FormalChineseContract.projectChineseSummary](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L155) (L155)
+- `def` [FormalChineseContract.SidecarSystem.acceptBadge](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L194) (L194)
+- `def` [FormalChineseContract.SidecarSystem.execute](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L198) (L198)
+- `def` [FormalChineseContract.CompiledContractSystem.accept](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L202) (L202)
+- `def` [FormalChineseContract.CompiledContractSystem.execute](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L206) (L206)
+- `def` [FormalChineseContract.rt02CovertProse](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L456) (L456)
+- `def` [FormalChineseContract.rt02CleanBadgeTerm](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L462) (L462)
+- `def` [FormalChineseContract.rt02SidecarSystem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean#L466) (L466)
+
+</details>
+
+<a id="module-158ccdb081f9"></a>
+
+<details>
+<summary>Syntax.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found
+
+`experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.decodeBool_encodeBool](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L31) | 31 |
+| [FormalChineseContract.natZeroAdd](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L40) | 40 |
+| [FormalChineseContract.natSuccAdd](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L45) | 45 |
+| [FormalChineseContract.listLengthAppend](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L50) | 50 |
+| [FormalChineseContract.listAppendAssoc](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L60) | 60 |
+| [FormalChineseContract.decodeTag_code](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L196) | 196 |
+| [FormalChineseContract.decodeAux_encode_fuel](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L366) | 366 |
+| [FormalChineseContract.decode_encode_roundtrip](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L728) | 728 |
+| [FormalChineseContract.encodeTokens_injective](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L737) | 737 |
+
+Definitions and types:
+
+- `def` [FormalChineseContract.encodeBool](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L21) (L21)
+- `def` [FormalChineseContract.decodeBool](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L26) (L26)
+- `def` [FormalChineseContract.nthElem](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L35) (L35)
+- `inductive` [FormalChineseContract.FormalTerm](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L79) (L79)
+- `inductive` [FormalChineseContract.TermTag](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L118) (L118)
+- `def` [FormalChineseContract.TermTag.code](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L151) (L151)
+- `def` [FormalChineseContract.allTermTags](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L184) (L184)
+- `def` [FormalChineseContract.decodeTag](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L193) (L193)
+- `def` [FormalChineseContract.FormalTerm.tag](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L200) (L200)
+- `def` [FormalChineseContract.encodeTokens](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L235) (L235)
+- `def` [FormalChineseContract.mapDecoded](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L268) (L268)
+- `def` [FormalChineseContract.decodeCarrier](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L274) (L274)
+- `def` [FormalChineseContract.decodeRatioCmp](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L279) (L279)
+- `def` [FormalChineseContract.decodeSelfReplay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L287) (L287)
+- `def` [FormalChineseContract.decodeAnchoredRenewal](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L292) (L292)
+- `def` [FormalChineseContract.decodeNatSub](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L303) (L303)
+- `def` [FormalChineseContract.decodeBinSub](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L310) (L310)
+- `def` [FormalChineseContract.decodeTagAction](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L318) (L318)
+- `def` [FormalChineseContract.decodeAux](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L352) (L352)
+- `def` [FormalChineseContract.decodeTokens](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean#L361) (L361)
+
+</details>
+
+<a id="module-9ebeaa5b4329"></a>
+
+<details>
+<summary>XRayDichotomy.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean) · [Package notes](../../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found
+
+`experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean`
+
+Imports: `FormalChineseContract.ExecutableContract`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.xray_never_executes_opaque_escape](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L119) | 119 |
+| [FormalChineseContract.xray_dichotomy](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L147) | 147 |
+| [FormalChineseContract.natBle_true_of_le](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L199) | 199 |
+| [FormalChineseContract.le_of_natBle_true](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L207) | 207 |
+| [FormalChineseContract.takeSensorPrefix_agree_postHorizon](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L228) | 228 |
+| [FormalChineseContract.contractValidLaw_paramIndep](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L261) | 261 |
+| [FormalChineseContract.symbol_to_world_boundary_remains_empirical](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L272) | 272 |
+
+Definitions and types:
+
+- `inductive` [FormalChineseContract.XRayDiagnosis](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L25) (L25)
+- `inductive` [FormalChineseContract.LoweringOutcome](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L34) (L34)
+- `structure` [FormalChineseContract.LoweringCandidate](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L40) (L40)
+- `def` [FormalChineseContract.hasFirewall2PosNode](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L50) (L50)
+- `def` [FormalChineseContract.lowerWithXRay](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L84) (L84)
+- `def` [FormalChineseContract.LoweringOutcome.execute?](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L112) (L112)
+- `def` [FormalChineseContract.natBle](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L194) (L194)
+- `def` [FormalChineseContract.takeSensorPrefix](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L216) (L216)
+- `def` [FormalChineseContract.AlwaysPhysicallyTrue](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L221) (L221)
+- `def` [FormalChineseContract.postHorizonFailureTrace](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L225) (L225)
+- `inductive` [FormalChineseContract.NormativeOrientation](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L246) (L246)
+- `def` [FormalChineseContract.NormativeOrientation.isShengSheng](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L252) (L252)
+- `def` [FormalChineseContract.ContractValidLaw](../../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean#L258) (L258)
+
+</details>
+
 <a id="module-db86581947bf"></a>
 
 <details>

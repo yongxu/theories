@@ -2,7 +2,7 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **设计目标**：在不牺牲一丝一毫 Lean 4 数学严格性的前提下，保留中文单字高密度、跨尺度拓扑可见性。本规范确立 **四阶无损中文形式塔：`字（30 极核 → 233 单字，分 Map / Projection / Construction / Orientation 四角色；另于 DAOLI-WISDOM-LEXICON.zh.md 在 Δ|ROOTS|=0 下延展 198 古典智慧字与自动防火墙双分）→ 词（AA 叠词态势 / AB 复合词收束与整合，Δ|GLYPHS|=0）→ 句（L1 密文 ↔ L2 汉字+下标/符号无损陈述）→ 证（L3 完整 12/12 Rosetta 原生字数脊梁：DaoliNativeKernel.lean 41 条 0-公理 + DaoliNativePeriphery.lean 10 条操作空间 + DaoliNativeSynthesis.lean 10 条构造综合 = 61 条，配 52 个 @[app_unexpander] 与 1:1 Daoli.EN 镜像，并存历史 DaoliL2Core/Periphery 与 27 条零公理 WisdomFirewallBifurcation 声明）`** 之间的同构映射规则与不可跨越的双防火墙协议；[`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) Check 14–19 自动锁死 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`l2_lean_bindings` / `classical_wisdom_map` / `wisdom_firewall_theorems` / `native_kernel_bindings`）与实仓 `.lean` 之间的 1:1 双向同步、Firewall 2 词法锁、`0 OOV` 闭集与 `12/12` 槽位覆盖约束。
+> **设计目标**：在不牺牲一丝一毫 Lean 4 数学严格性的前提下，保留中文单字高密度、跨尺度拓扑可见性。本规范确立 **四阶无损中文形式塔：`字（30 极核 → 233 单字，分 Map / Projection / Construction / Orientation 四角色；另于 DAOLI-WISDOM-LEXICON.zh.md 在 Δ|ROOTS|=0 下延展 198 古典智慧字与自动二不推双分）→ 词（AA 叠词态势 / AB 复合词收束与整合，Δ|GLYPHS|=0）→ 句（L1 密文 ↔ L2 汉字+下标/符号无损陈述）→ 证（L3 完整 12/12 Rosetta 原生字数脊梁：DaoliNativeKernel.lean 41 条 0-公理 + DaoliNativePeriphery.lean 10 条算析拓域操作空间 + DaoliNativeSynthesis.lean 10 条构造综合 = 61 条，配 52 个 @[app_unexpander] 与 1:1 Daoli.EN 镜像，并存历史 DaoliL2Core/Periphery 与 27 条零公理 WisdomFirewallBifurcation 声明）`** 之间的同构映射规则与不可跨越的**二不推**协议；[`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) Check 14–19 自动锁死 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`l2_lean_bindings` / `classical_wisdom_map` / `wisdom_firewall_theorems` / `native_kernel_bindings`）与实仓 `.lean` 之间的 1:1 双向同步、`独` 词法锁、`0 OOV` 闭集与 `12/12` 槽位覆盖约束。
 
 ---
 
@@ -13,7 +13,7 @@
 | **L1a（字层）** | **四角色单字与 DAG**<br>`30` 极核 → `233` 形式字 + `74` 胶水（`307` 闭集） | **高密拓扑基底** | 严分 `Map(133)`、`Projection(54)`、`Construction(43)`、`Orientation(3)`，确立 `AA/AB` 无新增字构词原料。 | 不可把 `Projection` 混成通用规律，不可用 `Construction` 取代 `Orientation`。 |
 | **L1b（词与句层）** | **叠词 `AA` + 复合词 `AB` + L1《道理经》密文** | **有损高密态势索引**<br>（压缩比 ~2.3×–10×） | `AA` 叠词刻画持续迭代态势（`步步/代代/阶阶/缓缓/生生`）；`AB` 复合词做边界收束与结构整合（`晦锁/枯锁/察转/止戈/私探/撤扶`），构成随身态势感知上下文。 | 绝不可单独充当证明或实证绿灯；缺少量词顺序、定量阈值与参数前提。 |
 | **L2** | **汉字 + 下标/符号无损陈述层**<br>人读下标式（L2-Display）↔ Lean 前端式（L2-Lean） | **对定理陈述 `100%` 无损** | 以 L1 字/词宏为词干，用符号与下标精确补全：**(1) 量词作用域**、**(2) 定量前提契约**、**(3) 推导门 `[前提] ⊢ 结论`**。 | 不内嵌 Lean 完整策略证明项；L2 仅保证“说了精确的话”，真伪仍由 L3 验算。 |
-| **L3** | **Lean 4 证明内核层**<br>[`DaoliL2Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean)（`0` 公理快编） + [`DaoliL2Periphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean)（Mathlib） | **`100%` 机器可检真相** | `Core` 层秒级验算 `12` 条严格 `0` 公理定理；`Periphery` 层接入连续/量子模块；双层合并由 `DaoliL2.lean` 统一导出。 | 人眼难快速鸟瞰 700+ 文件全局结构，须借助 L1/L2 向上折叠索引。 |
+| **L3** | **Lean 4 证明内核层**<br>[`DaoliL2Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean)（`0` 公理快编） + [`DaoliL2Periphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean)（Mathlib） | **`100%` 机器可检真相** | `Core` 层秒级验算 `12` 条严格 `0` 公理定理；算析拓域（`DaoliL2Periphery.lean`）接入连续/量子模块；双层合并由 `DaoliL2.lean` 统一导出。 | 人眼难快速鸟瞰 700+ 文件全局结构，须借助 L1/L2 向上折叠索引。 |
 
 ### 三个根本缺口的精确处理结论
 
@@ -22,7 +22,7 @@
 2. **定量前提与参数阈值（Premises）→ 通过前提门 `[H₁ ; H₂ ; ...] ⊢ C` + 下标契约无损补全**
    - 定量前提是真信息，受不可压缩性约束——不能通过记号“免费消除”，但可以用 **L1 单字宏 + 下标包**把长英文记录折叠 3–6 倍，同时保持前提零遗漏。
 3. **构造性证明项（Proof Terms）→ 不强行汉字化，全权委派给 L3 Lean 内核**
-   - L2 定理语句在 Lean 中直接编译为其真实类型（`Prop`）；L3 给出完整证明并用 `#print axioms` 审计零自定义公理（核心层 `0` axioms，外围数学扩展按 `periphery-manifest.json` 审计）。
+   - L2 定理语句在 Lean 中直接编译为其真实类型（`Prop`）；L3 给出完整证明并用 `#print axioms` 审计零自定义公理（核心层 `0` axioms，算析拓域数学扩展按 `periphery-manifest.json` 审计）。
 
 ---
 
@@ -33,9 +33,9 @@
 ### 2.1 形式文法（BNF）
 
 ```bnf
-<Statement>  ::= <Stratum3Stmt>
+<Statement>  ::= <XiangStmt>
                | [ "[" <Premises> "]" "⊢" ] <Binders> <Prop>
-<Stratum3Stmt> ::= <Glyph> "[∅_dyn]" [ "::" <Note> ]
+<XiangStmt>  ::= <Glyph> "[∅_dyn]" [ "::" <Note> ]
                  | "⌈验_" <Expr> "⌉ ⊬ 永立"
 
 <Premises>   ::= <Premise> ( ";" <Premise> )*
@@ -71,40 +71,40 @@
 
 ---
 
-## 三、全图核心算子与下标双射对照表（跨核心与外围支柱）
+## 三、全图核心算子与下标双射对照表（跨零公理核与算析拓域支柱）
 
 | L1 单字宏 | 所属域 | L2-Display（人读下标） | L2-Lean（可编译 `scoped notation`） | L3 对应 Lean 原语（实名锚点） |
 | :---: | :--- | :--- | :--- | :--- |
-| **闭** | Core Kernel I | `闭_R(P)` | `闭[R] P` | `Becoming.Kernel.Modal.Closed R P` |
-| **核** | Core Kernel I | `核_F(x)` | `核[F] x` | `Becoming.Kernel.Modal.Gfp F x` |
-| **控** | Core Kernel I | `控_P(G, s)` | `控[P, G] s` | `Becoming.ControlKernel.CtrlKernel P G s` |
-| **同** | Core Kernel I | `同_L(s, t)` / `同_q(x, y)` | `同[L] s t` | `Becoming.Kernel.Modal.ContextEq L s t` |
-| **细** | Core Kernel I | `细(W, C)` | `细[W, C]` | `∀ x y, W x y → C x y` |
-| **盲** | Core Kernel I | `盲(Agree, P, C)` | `盲[Agree, P] C` | `Agree u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ 闭[Agree] C` |
-| **遗** | Core Kernel I | `遗(f, ψ)` | `遗[f, ψ]` | `Becoming.Kernel.Diagonal.gap f ψ` |
-| **耗/补/储** | Dissipative | `枯(L, W, ds, T, n, d)` | `枯[L, W, ds, T, n, d]` | `Becoming.UnifiedDrawdown.deficit_bounded_within` |
-| **距 / 渠 / 缩** | Core Kernel II | `距_B(ρ, σ)` / `渠_Φ` | `距[B](ρ, σ)` / `渠[Φ]` | `OperationalSpace.BaseNormSpace.baseDist`, `OperationalChannel.baseDist_dpi` |
-| **传 / 孤** | Core Kernel II | `传_Φ(ρ, σ)` / `孤` | `孤[Φ]` | `OperationalSpace.l3_no_faithful_qubit_pair_broadcasting` |
-| **贯** | L2·PassThrough | `贯_Φ(s, δ)` | `贯[Φ](s, δ)` | `PassThrough.OperationalDichotomy.residualChannel` |
-| **潜 / 惊 / 惑** | L2·FreeEnergy | `潜_π(q)` / `惊(p)` / `惑_读` | `潜[π] q` | `Becoming.FreeEnergy.freeEnergy`, `ExpectedFreeEnergyReals.ambiguity` |
-| **易 / 纠 / 枢** | L3·QuantumOp | `易(A, B)` / `纠_Bell` / `枢(A)` | `易[A, B]` | `QuantumOperatorLayer.IncompatibleObservables.comm`, `BellBlindness`, `SubalgebraBoundary` |
-| **挽 / 锐 / 锥** | L3·LayerJoins | `挽_Petz` / `锐_η(X, Z)` / `锥` | `挽[k, π]` | `QuantumOperatorLayer.PetzRecovery.bayesRecover`, `LayerJoins.unsharp_xz_joint_iff` |
-| **返** | Constructive | `返_{P, T}(s)` | `返[P, T] s` | `ConstructiveSynthesis.ReflectiveCapture.OpenFuture P T s` |
-| **时 / 几** | Constructive | `几_C` | `几[C]` | `C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)` |
-| **扶 / 占** | Viability | `扶_{cp, m}` / `占_{cp, m}` | `扶[cp, m]` / `占[cp, m]` | `GenerativeViability.NonPossessive` / `Possessive` |
-| **叠 / 戈 / 和** | Overlapping | `叠(B₁, B₂)` / `和(止戈)` | `和[p, θ]` | `OverlappingBoundaries.Core.BoundarySystem`, `StoppingConflictDynamics.zhigePush_deters_of_gt` |
-| **验** | **Firewall 1** | `验_M` / `⌈验_T⌉ ⊬ 永立` | `验[M]` | `Becoming.PremiseRecognition.PremiseMonitor` & `passing_finite_monitors_never_entails_eternal_premise` |
-| **独 / 推** | **Firewall 2** | `独_律` / `独[律] ⊢ 律 ⊬ 义` | `独[律]` | `Becoming.Kernel.Modal.ParamIndep law` & `Independent.not_entails` |
-| **生 / 计 / 愿** | **Stratum 3** | `生[∅_dyn]` / `计[∅_dyn]` / `愿[∅_dyn]` | *刻意不映射为动力学 Lean 定理* | **零动力学锚点**（由 `独` 保护） |
+| **闭** | 关系素核 (`理`) | `闭_R(P)` | `闭[R] P` | `Becoming.Kernel.Modal.Closed R P` |
+| **核** | 关系素核 (`理`) | `核_F(x)` | `核[F] x` | `Becoming.Kernel.Modal.Gfp F x` |
+| **控** | 关系素核 (`理`) | `控_P(G, s)` | `控[P, G] s` | `Becoming.ControlKernel.CtrlKernel P G s` |
+| **同** | 关系素核 (`理`) | `同_L(s, t)` / `同_q(x, y)` | `同[L] s t` | `Becoming.Kernel.Modal.ContextEq L s t` |
+| **细** | 关系素核 (`理`) | `细(W, C)` | `细[W, C]` | `∀ x y, W x y → C x y` |
+| **盲** | 关系素核 (`理`) | `盲(Agree, P, C)` | `盲[Agree, P] C` | `Agree u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ 闭[Agree] C` |
+| **遗** | 关系素核 (`理`) | `遗(f, ψ)` | `遗[f, ψ]` | `Becoming.Kernel.Diagonal.gap f ψ` |
+| **耗/补/储** | 耗散循环 (`理`) | `枯(L, W, ds, T, n, d)` | `枯[L, W, ds, T, n, d]` | `Becoming.UnifiedDrawdown.deficit_bounded_within` |
+| **距 / 渠 / 缩** | 操作算核 (`理`) | `距_B(ρ, σ)` / `渠_Φ` | `距[B](ρ, σ)` / `渠[Φ]` | `OperationalSpace.BaseNormSpace.baseDist`, `OperationalChannel.baseDist_dpi` |
+| **传 / 孤** | 操作算核 (`理`) | `传_Φ(ρ, σ)` / `孤` | `孤[Φ]` | `OperationalSpace.l3_no_faithful_qubit_pair_broadcasting` |
+| **贯** | 算析拓域 · `PassThrough` | `贯_Φ(s, δ)` | `贯[Φ](s, δ)` | `PassThrough.OperationalDichotomy.residualChannel` |
+| **潜 / 惊 / 惑** | 算析拓域 · `FreeEnergy` | `潜_π(q)` / `惊(p)` / `惑_读` | `潜[π] q` | `Becoming.FreeEnergy.freeEnergy`, `ExpectedFreeEnergyReals.ambiguity` |
+| **易 / 纠 / 枢** | 算析拓域 · `QuantumOp` | `易(A, B)` / `纠_Bell` / `枢(A)` | `易[A, B]` | `QuantumOperatorLayer.IncompatibleObservables.comm`, `BellBlindness`, `SubalgebraBoundary` |
+| **挽 / 锐 / 锥** | 算析拓域 · `LayerJoins` | `挽_Petz` / `锐_η(X, Z)` / `锥` | `挽[k, π]` | `QuantumOperatorLayer.PetzRecovery.bayesRecover`, `LayerJoins.unsharp_xz_joint_iff` |
+| **返** | 构造法 (`构`) | `返_{P, T}(s)` | `返[P, T] s` | `ConstructiveSynthesis.ReflectiveCapture.OpenFuture P T s` |
+| **时 / 几** | 构造法 (`构`) | `几_C` | `几[C]` | `C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)` |
+| **扶 / 占** | 存活性 (`构`) | `扶_{cp, m}` / `占_{cp, m}` | `扶[cp, m]` / `占[cp, m]` | `GenerativeViability.NonPossessive` / `Possessive` |
+| **叠 / 戈 / 和** | 叠界 (`用`) | `叠(B₁, B₂)` / `和(止戈)` | `和[p, θ]` | `OverlappingBoundaries.Core.BoundarySystem`, `StoppingConflictDynamics.zhigePush_deters_of_gt` |
+| **验** | **一不推 · 验（`验 ⊭`）** | `验_M` / `⌈验_T⌉ ⊬ 永立` | `验[M]` | `Becoming.PremiseRecognition.PremiseMonitor` & `passing_finite_monitors_never_entails_eternal_premise` |
+| **独 / 推** | **二不推 · 独（`独 ⊭`）** | `独_律` / `独[律] ⊢ 律 ⊬ 义` | `独[律]` | `Becoming.Kernel.Modal.ParamIndep law` & `Independent.not_entails` |
+| **生 / 计 / 愿** | **向〔生〕（`∅_dyn`）** | `生[∅_dyn]` / `计[∅_dyn]` / `愿[∅_dyn]` | *刻意不映射为动力学 Lean 定理* | **零动力学锚点**（由 `独` 保护） |
 
 ---
 
-## 四、双防火墙与 Stratum-3 在 L2 中的机械硬约束
+## 四、二不推与向〔生〕在 L2 中的机械硬约束
 
-1. **Firewall 1（Rule 2 经验对应不可证永立）**
+1. **一不推 · 验（Rule 2 经验对应不可证永立）**
    - 任何涉及 `验[M]`（有限视界健全检核器）在时间窗 `0..T` 均未拒真的实证记录，其 L2 推导门只能输出：
      `[验_M 健全 ; ∀t ≤ T, ¬拒(M, trace_t)] ⊢ ⌈验_T⌉ ⊬ 永立`
    - 绝不允许出现 `[验_M 通过有限前缀] ⊢ 永真` 或 `安全认证`。
-2. **Firewall 2（Evaluative Independence & `∅_dyn`）**
+2. **二不推 · 独（Evaluative Independence & `∅_dyn`）**
    - 任何动力学定律 `律(d, v)` 凡满足 `独[律] := ∀ d v v', 律 d v → 律 d v'`，且存在持有见证 `律 d₀ v₁` 与反参量 `¬Target d₀ v₀`，必得否定推出：`[独[律] ; 律 d₀ v₁ ; ¬Target d₀ v₀] ⊢ ¬(∀ d v, 律 d v → Target d v)`。
-   - **Stratum-3 强制隔离标记 `∅_dyn`**：所有 `生 / 计 / 愿` 规范句在 L2 必须显式带 `∅_dyn` 下标（如 `生[∅_dyn]`），向人与解析器双重声明“此句不归属任何力学方程的蕴涵结果”；在 L3 校验脚本 `tools/research/daoli_glyph_dag.py` 中，凡标为 `Stratum-3` 者强制断言 `anchors == []` 且禁止 Stratum-1/2 密文误用 `生`。
+   - **向〔生〕强制隔离标记 `∅_dyn`**：所有 `生 / 计 / 愿` 规范句在 L2 必须显式带 `∅_dyn` 下标（如 `生[∅_dyn]`），向人与解析器双重声明“此句不归属任何力学方程的蕴涵结果”；在 L3 校验脚本 `tools/research/daoli_glyph_dag.py` 中，凡标为 `向〔生〕`（存储键 `normative` / `Stratum-3`）者强制断言 `anchors == []` 且禁止 `理 / 用` 密文误用 `生`。

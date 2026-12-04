@@ -14,10 +14,10 @@
    "english_commit": "0d8f38f382"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-12-04",
-   "english": "9c9e1e77263061aec28ff3da373a115f6a10a5ecf594d1c1380885f338d0da4b",
-   "chinese": "75c32012c44a963cdd9b66ecfc8da8baa6d6823f5b0f3e0bf5f3f8ecc65d778b",
-   "english_commit": "09ecf72f9e"
+   "revised": "2026-12-05",
+   "english": "24c2f63e3ffe9bc70d87d05159452dc7b2479c0aecdcaeda5403eae05eb0c94c",
+   "chinese": "ef860cae00f974874565767d2b9e0e09218357b85ec84bdd05a282319eb077a9",
+   "english_commit": "2d0ce4d611"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-04",
@@ -38,10 +38,10 @@
    "english_commit": "09ecf72f9e"
   },
   "theories/becoming/review/README.zh.md": {
-   "revised": "2026-12-04",
-   "english": "8371ff35a6ccf851379896614e0fc51fb242acb42011643d3d72df212f58326e",
-   "chinese": "bd163fbb6beee7069b019d26a5a8e3b2dd00375efd2c541a54801f9b7165bd8c",
-   "english_commit": "09ecf72f9e"
+   "revised": "2026-12-05",
+   "english": "192a78b3158f337f01242e6a6815e46ba050f9d326307be6b3958364275e02ce",
+   "chinese": "d6d31dcf07c00751ec8eb318bd68fadc14e50458722be367c8028295cf972501",
+   "english_commit": "2d0ce4d611"
   },
   "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md": {
    "revised": "2026-12-04",

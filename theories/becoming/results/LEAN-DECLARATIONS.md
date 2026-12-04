@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 189 | 3,550 |
-| [Other formal studies](lean-declarations/other.md) | 98 | 1,548 |
+| [Other formal studies](lean-declarations/other.md) | 102 | 1,572 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -437,6 +437,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ExcessElsewhere.lean](lean-declarations/becoming-core-part-3.md#module-243f8ba26960) | Becoming pure core |
 | [ExchangePremises.lean](lean-declarations/becoming-core-part-3.md#module-81dc71a2da11) | Becoming pure core |
 | [Exclusion.lean](lean-declarations/becoming-core-part-3.md#module-31e87f74b962) | Becoming pure core |
+| [ExecutableContract.lean](lean-declarations/other.md#module-8fc49a661f4a) | Other formal studies |
 | [Exhaustion.lean](lean-declarations/becoming-core-part-3.md#module-7704443258f7) | Becoming pure core |
 | [ExpandingInquiry.lean](lean-declarations/other.md#module-1f53d52a1db7) | Other formal studies |
 | [ExpectedFreeEnergyReals.lean](lean-declarations/becoming-periphery-part-1.md#module-08914cd7e653) | Becoming active periphery |
@@ -529,6 +530,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Flow.lean](lean-declarations/becoming-core-part-3.md#module-1ab3e6b83532) | Becoming pure core |
 | [FlowCenters.lean](lean-declarations/becoming-core-part-3.md#module-3c07105e81a2) | Becoming pure core |
 | [FoldBifurcation.lean](lean-declarations/becoming-periphery-part-3.md#module-daa761f686b4) | Becoming active periphery |
+| [FormalChineseContract.lean](lean-declarations/other.md#module-1e2f526ed444) | Other formal studies |
 | [FormationAccounts.lean](lean-declarations/shared.md#module-411df828cbbe) | Organizational formation through revisable evaluation |
 | [FormationClosure.lean](lean-declarations/inquiry.md#module-d330223ee429) | Attainable inquiry, contact and process laws |
 | [FormationDraw.lean](lean-declarations/inquiry.md#module-1d28de9ca37e) | Attainable inquiry, contact and process laws |
@@ -1413,6 +1415,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [SymbolicDynamics.lean](lean-declarations/learning.md#module-0146a609b532) | Learning, prediction and dynamics |
 | [SymbolicFlow.lean](lean-declarations/other.md#module-d6940879bafb) | Other formal studies |
 | [SymbolicFlow.lean](lean-declarations/becoming-periphery-part-3.md#module-cfd6d23f54b4) | Becoming active periphery |
+| [Syntax.lean](lean-declarations/other.md#module-158ccdb081f9) | Other formal studies |
 | [Syntax.lean](lean-declarations/core-part-1.md#module-5abb48e4dc1d) | Generative core and relational structure |
 | [Syntax.lean](lean-declarations/core-part-1.md#module-9d3246d9ced5) | Generative core and relational structure |
 | [Synthesis.lean](lean-declarations/becoming-periphery-part-2.md#module-7c5fbb3e2e2b) | Becoming active periphery |
@@ -1545,6 +1548,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Witnesses.lean](lean-declarations/becoming-core-part-10.md#module-a2a40d448b25) | Becoming pure core |
 | [World.lean](lean-declarations/becoming-core-part-10.md#module-7d8b73829c63) | Becoming pure core |
 | [WorldRepresentation.lean](lean-declarations/becoming-core-part-10.md#module-9ee3e643d082) | Becoming pure core |
+| [XRayDichotomy.lean](lean-declarations/other.md#module-9ebeaa5b4329) | Other formal studies |
 | [boundary_check.lean](lean-declarations/other.md#module-9c753b6e9d67) | Other formal studies |
 | [delegated_umegaki.lean](lean-declarations/other.md#module-e6d09b454c8e) | Other formal studies |
 | [export_FiniteWitnessSoundness.lean](lean-declarations/other.md#module-bd9c52933048) | Other formal studies |

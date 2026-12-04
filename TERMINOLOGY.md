@@ -21,7 +21,7 @@
 | **`Empirical Contact` (`用`, `▷`)** | Failure-first ledger (`TESTS.md`) & universal breakage patterns (`tools/daoli.py diagnose`) | Pre-registered **Boundary Trials** (`试界场`, neural & domain labs) + 6D situational awareness (`DAOLI-SA-CONTEXT`) | **Alignment Guard** (`护轨`, `tools/daoli.py`, `guarded-alignment-runtime/`, `daoli-wasm/`) |
 | **Non-Entailment 2 — `Is–Ought Boundary` (`独`, `Dynamics ⊭ Orientation` / `律 ⊭ 义`)** | *Evaluative Independence (`ParamIndep.cannot_entail`)*: dynamics-only laws carry `∅_dyn` arrow into orientation (`normative` entries locked to `lean_anchors == []`) | | |
 | **`Normative Orientation` (`向〔生〕`, `∅_dyn`)** | [`THEWAY.md`](THEWAY.md) (Ren's unedited open ethical essay held beside dynamics across `ParamIndep.not_entails`, zero `lean_anchors` — an open ethical offer, not a theorem or speculative metaphysics) | `生` (keep diverse futures open for life, AI within it) | `计` (count irreversible losses & bearers) · `愿` (non-coercive commitment) |
-| **`Common Ground` (`公`, `⇄`)** | `DaoliNativeKernel` (`L1`, `0-ax`) & `WisdomFirewallBifurcation` | `DAOLI-ROSETTA` & `CROSSWALK` (`1,187` entries) | Strict authority order: **`Lean signatures ≻ controlled EN/ZH ≻ minimal glyphs & classical wisdom`** |
+| **`Common Ground` (`公`, `⇄`)** | `DaoliNativeKernel` (`L1`, `0-ax`) | `DAOLI-ROSETTA` & `CROSSWALK` (`1,187` entries) | Strict authority order: **`Lean signatures ≻ controlled EN/ZH ≻ minimal glyphs & classical wisdom`** |
 
 ---
 

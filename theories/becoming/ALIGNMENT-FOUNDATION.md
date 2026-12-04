@@ -92,7 +92,7 @@ Full tables and commands: [`experiments/neural-alignment-stress-lab/RESULTS.md`]
 - **Frozen Historical Empirical Refutations ([`TESTS.md`](../../TESTS.md), [`08-METHOD.md#theses`](chapters/08-METHOD.md#theses)):** `MQ3` (`0/4` across `113` fish stocks), `UE31b` (refuted `T2`'s former wording on flour beetles: `0.83` vs. `0.004` residual variance removed), `EM1` (FA leakage), `IN1` (`0/10` unseen mussel beds), and `LA2` (one loss-note reversed choices `50/50` vs. `60/60`, breaking the pool bridge).
 
 <a id="4-prior-literature-placement--building-on-established-foundations"></a>
-### C. Prior Literature Placement & Four Hard Boundaries
+### C. Prior Literature Placement & Three Hard Boundaries
 
 We build openly on established results ([08-METHOD.md#known-results](chapters/08-METHOD.md#known-results), [`DEBTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kd-known-results-debts/DEBTS.md)): Manheim & Garrabrant (2018), Zhuang & Hadfield-Menell (2020), Skalse et al. (2022), Gao et al. (2023), Casper et al. (2023), Coste et al. (2023), Eisenstein et al. (2023), Moore (1956), Paz (1971), Hubinger et al. (2019), Everitt et al. (2017, 2021), Carey (2018), Soares et al. (2015), Hadfield-Menell et al. (2017), Arthur (1989), Stigler (1971), Hardin (1968), and Gordon (1954) / Dasgupta & Heal (1979).
 

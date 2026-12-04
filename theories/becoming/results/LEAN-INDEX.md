@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,690 `.lean` paths and 2,309 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,694 `.lean` paths and 2,313 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,690 `.lean` paths and 2,309 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,496 |
+| Working source | 1,500 |
 
-The working-source and audit entries contain **47,135 explicit theorem/lemma occurrences** and 71,256 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **47,159 explicit theorem/lemma occurrences** and 71,334 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 189 |
-| [Other formal studies](#group-other) | 98 |
+| [Other formal studies](#group-other) | 102 |
 
 <a id="group-becoming-core"></a>
 
@@ -1681,6 +1681,10 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [OwedSchedule](../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean) · [Names](lean-declarations/other.md#module-5d6d5ce23008) | 4 | 6 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [OwedUpgrade](../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean) · [Names](lean-declarations/other.md#module-fb2553eadb47) | 8 | 9 | [Package notes](../../../experiments/README.md) |
 | [EmpiricalLoopCracks](../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Names](lean-declarations/other.md#module-4f163d2d5ad0) | 30 | 2 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
+| [FormalChineseContract](../../../experiments/formal-chinese-contract/lean/FormalChineseContract.lean) · [Names](lean-declarations/other.md#module-1e2f526ed444) | 1 | 3 | [Package notes](../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found |
+| [ExecutableContract](../../../experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean) · [Names](lean-declarations/other.md#module-8fc49a661f4a) | 7 | 18 | [Package notes](../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found |
+| [Syntax](../../../experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean) · [Names](lean-declarations/other.md#module-158ccdb081f9) | 9 | 20 | [Package notes](../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found |
+| [XRayDichotomy](../../../experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean) · [Names](lean-declarations/other.md#module-9ebeaa5b4329) | 7 | 13 | [Package notes](../../../experiments/formal-chinese-contract/README.md) · No direct module-documentation link found |
 | [Driver](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean) · [Names](lean-declarations/other.md#module-db86581947bf) | 0 | 5 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/README.md) |
 | [FiniteSupportObstruction](../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean) · [Names](lean-declarations/other.md#module-805a098f4dbd) | 17 | 5 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../experiments/market-generativity/formal/README.md) |
 | [MarketGenerativity](../../../experiments/market-generativity/formal/MarketGenerativity.lean) · [Names](lean-declarations/other.md#module-e2e5c347dc5a) | 39 | 32 | [Theory](../history/ARGUMENTS-M-Z-2026-10-08.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-LEAN-REVIEW.md) · [Package notes](../../../experiments/market-generativity/formal/README.md) |

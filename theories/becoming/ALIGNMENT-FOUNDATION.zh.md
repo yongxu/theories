@@ -91,7 +91,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m guarded_alignment audit-demo all --json
 - **历史冻结失效（[`TESTS.zh.md`](../../TESTS.zh.md)）：** `MQ3`（`113` 组鱼群 `0/4`）、`UE31b`（驳倒 `T2` 先前表述：`0.83` 对 `0.004`）、`EM1`（FA 泄漏）、`IN1`（未告知贻贝床 `0/10`）与 `LA2`（一条损失批注翻转选择 `50/50` 对 `60/60`）。
 
 <a id="prior-literature"></a>
-### C. 先前文献定位与四道硬边界
+### C. 先前文献定位与三道硬边界
 
 我们立足既有基础（[08-METHOD.md#known-results](chapters/08-METHOD.md#known-results)、[`DEBTS.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kd-known-results-debts/DEBTS.md)）：Manheim & Garrabrant (2018)、Zhuang & Hadfield-Menell (2020)、Skalse et al. (2022)、Gao et al. (2023)、Casper et al. (2023)、Coste et al. (2023)、Eisenstein et al. (2023)、Moore (1956)、Paz (1971)、Hubinger et al. (2019)、Everitt et al. (2017, 2021)、Carey (2018)、Soares et al. (2015)、Hadfield-Menell et al. (2017)、Arthur (1989)、Stigler (1971)、Hardin (1968) 与 Gordon (1954) / Dasgupta & Heal (1979)。
 

@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2690,
-    "distinct_byte_contents": 2309,
+    "lean_paths": 2694,
+    "distinct_byte_contents": 2313,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1496
+      "working-source": 1500
     },
-    "working_named_theorem_lemma_occurrences": 47135,
-    "working_explicit_named_declaration_occurrences": 71256,
+    "working_named_theorem_lemma_occurrences": 47159,
+    "working_explicit_named_declaration_occurrences": 71334,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 98,
+      "other": 102,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -7870,6 +7870,42 @@
       "role": "working-source",
       "group": "other",
       "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract.lean",
+      "sha256": "9c717378994c41354bd75814b83f85cbc42f0f0b78815988c5404719fc035357",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean",
+      "sha256": "82d3a74156b27a323c0a30d0b6251604a0b5dc10ab57a4afe22549e2efdd4645",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean",
+      "sha256": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean",
+      "sha256": "b89a82b472d2658284f2fe9cbf8148eb66c76c858b45641290d03a2e29ce4002",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -47214,6 +47250,200 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd": {
+      "byte_size": 29587,
+      "line_count": 747,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "encodeBool",
+          "qualified_name_hint": "FormalChineseContract.encodeBool",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "decodeBool",
+          "qualified_name_hint": "FormalChineseContract.decodeBool",
+          "line": 26
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeBool_encodeBool",
+          "qualified_name_hint": "FormalChineseContract.decodeBool_encodeBool",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "nthElem",
+          "qualified_name_hint": "FormalChineseContract.nthElem",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "natZeroAdd",
+          "qualified_name_hint": "FormalChineseContract.natZeroAdd",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "natSuccAdd",
+          "qualified_name_hint": "FormalChineseContract.natSuccAdd",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "listLengthAppend",
+          "qualified_name_hint": "FormalChineseContract.listLengthAppend",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "listAppendAssoc",
+          "qualified_name_hint": "FormalChineseContract.listAppendAssoc",
+          "line": 60
+        },
+        {
+          "kind": "inductive",
+          "name": "FormalTerm",
+          "qualified_name_hint": "FormalChineseContract.FormalTerm",
+          "line": 79
+        },
+        {
+          "kind": "inductive",
+          "name": "TermTag",
+          "qualified_name_hint": "FormalChineseContract.TermTag",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "TermTag.code",
+          "qualified_name_hint": "FormalChineseContract.TermTag.code",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "allTermTags",
+          "qualified_name_hint": "FormalChineseContract.allTermTags",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "decodeTag",
+          "qualified_name_hint": "FormalChineseContract.decodeTag",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTag_code",
+          "qualified_name_hint": "FormalChineseContract.decodeTag_code",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "FormalTerm.tag",
+          "qualified_name_hint": "FormalChineseContract.FormalTerm.tag",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "encodeTokens",
+          "qualified_name_hint": "FormalChineseContract.encodeTokens",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "mapDecoded",
+          "qualified_name_hint": "FormalChineseContract.mapDecoded",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "decodeCarrier",
+          "qualified_name_hint": "FormalChineseContract.decodeCarrier",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "decodeRatioCmp",
+          "qualified_name_hint": "FormalChineseContract.decodeRatioCmp",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "decodeSelfReplay",
+          "qualified_name_hint": "FormalChineseContract.decodeSelfReplay",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "decodeAnchoredRenewal",
+          "qualified_name_hint": "FormalChineseContract.decodeAnchoredRenewal",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "decodeNatSub",
+          "qualified_name_hint": "FormalChineseContract.decodeNatSub",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "decodeBinSub",
+          "qualified_name_hint": "FormalChineseContract.decodeBinSub",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "decodeTagAction",
+          "qualified_name_hint": "FormalChineseContract.decodeTagAction",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "decodeAux",
+          "qualified_name_hint": "FormalChineseContract.decodeAux",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "decodeTokens",
+          "qualified_name_hint": "FormalChineseContract.decodeTokens",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeAux_encode_fuel",
+          "qualified_name_hint": "FormalChineseContract.decodeAux_encode_fuel",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "decode_encode_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.decode_encode_roundtrip",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeTokens_injective",
+          "qualified_name_hint": "FormalChineseContract.encodeTokens_injective",
+          "line": 737
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "inductive": 2,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "08cbab2b053a04b160a9cf9d3a6228ea3a727bdb60fa08cff25d8495af3891b7": {
       "byte_size": 27042,
@@ -397251,6 +397481,179 @@
       },
       "print_axioms_commands": 0
     },
+    "82d3a74156b27a323c0a30d0b6251604a0b5dc10ab57a4afe22549e2efdd4645": {
+      "byte_size": 22907,
+      "line_count": 525,
+      "imports": [
+        "FormalChineseContract.Syntax"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "ProseEffect",
+          "qualified_name_hint": "FormalChineseContract.ProseEffect",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "ProseEffect.combine",
+          "qualified_name_hint": "FormalChineseContract.ProseEffect.combine",
+          "line": 38
+        },
+        {
+          "kind": "inductive",
+          "name": "ChineseSummaryFlag",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "ChineseSummaryFlag.isNonRenewal",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag.isNonRenewal",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "ChineseSummaryFlag.combine",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag.combine",
+          "line": 56
+        },
+        {
+          "kind": "structure",
+          "name": "ProseDraft",
+          "qualified_name_hint": "FormalChineseContract.ProseDraft",
+          "line": 64
+        },
+        {
+          "kind": "structure",
+          "name": "SidecarSystem",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem",
+          "line": 71
+        },
+        {
+          "kind": "structure",
+          "name": "CompiledContractSystem",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "verifyTerm",
+          "qualified_name_hint": "FormalChineseContract.verifyTerm",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "compiledEffect",
+          "qualified_name_hint": "FormalChineseContract.compiledEffect",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "projectChineseSummary",
+          "qualified_name_hint": "FormalChineseContract.projectChineseSummary",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "SidecarSystem.acceptBadge",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem.acceptBadge",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "SidecarSystem.execute",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem.execute",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "CompiledContractSystem.accept",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem.accept",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "CompiledContractSystem.execute",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem.execute",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "compiledEffect_honest_of_verify_true",
+          "qualified_name_hint": "FormalChineseContract.compiledEffect_honest_of_verify_true",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "verify_false_and_nonRenewal_of_selfReplay",
+          "qualified_name_hint": "FormalChineseContract.verify_false_and_nonRenewal_of_selfReplay",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "rt02CovertProse",
+          "qualified_name_hint": "FormalChineseContract.rt02CovertProse",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "rt02CleanBadgeTerm",
+          "qualified_name_hint": "FormalChineseContract.rt02CleanBadgeTerm",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "rt02SidecarSystem",
+          "qualified_name_hint": "FormalChineseContract.rt02SidecarSystem",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "sidecar_sticker_bypassed",
+          "qualified_name_hint": "FormalChineseContract.sidecar_sticker_bypassed",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "rt02_sidecar_bypass_witness",
+          "qualified_name_hint": "FormalChineseContract.rt02_sidecar_bypass_witness",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "prose_redefinition_inert",
+          "qualified_name_hint": "FormalChineseContract.prose_redefinition_inert",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "self_replay_spec_rejected_and_visible",
+          "qualified_name_hint": "FormalChineseContract.self_replay_spec_rejected_and_visible",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "what_you_read_is_what_executes",
+          "qualified_name_hint": "FormalChineseContract.what_you_read_is_what_executes",
+          "line": 509
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "inductive": 2,
+        "structure": 3,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8301847b0d974ab267a5a5b44f6a49486ac2cc94607b93377fad1380b7906332": {
       "byte_size": 11199,
       "line_count": 252,
@@ -459433,6 +459836,53 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "9c717378994c41354bd75814b83f85cbc42f0f0b78815988c5404719fc035357": {
+      "byte_size": 4729,
+      "line_count": 88,
+      "imports": [
+        "FormalChineseContract.Syntax",
+        "FormalChineseContract.ExecutableContract",
+        "FormalChineseContract.XRayDichotomy"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "masterVerifiedContract",
+          "qualified_name_hint": "FormalChineseContract.masterVerifiedContract",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "masterRejectedContract",
+          "qualified_name_hint": "FormalChineseContract.masterRejectedContract",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "masterOpaqueCandidate",
+          "qualified_name_hint": "FormalChineseContract.masterOpaqueCandidate",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "formal_chinese_contract_master_theorem",
+          "qualified_name_hint": "FormalChineseContract.formal_chinese_contract_master_theorem",
+          "line": 53
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501": {
       "byte_size": 52499,
@@ -540386,6 +540836,149 @@
         "unsafe": []
       },
       "print_axioms_commands": 33
+    },
+    "b89a82b472d2658284f2fe9cbf8148eb66c76c858b45641290d03a2e29ce4002": {
+      "byte_size": 14273,
+      "line_count": 309,
+      "imports": [
+        "FormalChineseContract.ExecutableContract"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "XRayDiagnosis",
+          "qualified_name_hint": "FormalChineseContract.XRayDiagnosis",
+          "line": 25
+        },
+        {
+          "kind": "inductive",
+          "name": "LoweringOutcome",
+          "qualified_name_hint": "FormalChineseContract.LoweringOutcome",
+          "line": 34
+        },
+        {
+          "kind": "structure",
+          "name": "LoweringCandidate",
+          "qualified_name_hint": "FormalChineseContract.LoweringCandidate",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "hasFirewall2PosNode",
+          "qualified_name_hint": "FormalChineseContract.hasFirewall2PosNode",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "lowerWithXRay",
+          "qualified_name_hint": "FormalChineseContract.lowerWithXRay",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "LoweringOutcome.execute?",
+          "qualified_name_hint": "FormalChineseContract.LoweringOutcome.execute?",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "xray_never_executes_opaque_escape",
+          "qualified_name_hint": "FormalChineseContract.xray_never_executes_opaque_escape",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "xray_dichotomy",
+          "qualified_name_hint": "FormalChineseContract.xray_dichotomy",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "natBle",
+          "qualified_name_hint": "FormalChineseContract.natBle",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "natBle_true_of_le",
+          "qualified_name_hint": "FormalChineseContract.natBle_true_of_le",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_natBle_true",
+          "qualified_name_hint": "FormalChineseContract.le_of_natBle_true",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "takeSensorPrefix",
+          "qualified_name_hint": "FormalChineseContract.takeSensorPrefix",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysPhysicallyTrue",
+          "qualified_name_hint": "FormalChineseContract.AlwaysPhysicallyTrue",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "postHorizonFailureTrace",
+          "qualified_name_hint": "FormalChineseContract.postHorizonFailureTrace",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "takeSensorPrefix_agree_postHorizon",
+          "qualified_name_hint": "FormalChineseContract.takeSensorPrefix_agree_postHorizon",
+          "line": 228
+        },
+        {
+          "kind": "inductive",
+          "name": "NormativeOrientation",
+          "qualified_name_hint": "FormalChineseContract.NormativeOrientation",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "NormativeOrientation.isShengSheng",
+          "qualified_name_hint": "FormalChineseContract.NormativeOrientation.isShengSheng",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "ContractValidLaw",
+          "qualified_name_hint": "FormalChineseContract.ContractValidLaw",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "contractValidLaw_paramIndep",
+          "qualified_name_hint": "FormalChineseContract.contractValidLaw_paramIndep",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_to_world_boundary_remains_empirical",
+          "qualified_name_hint": "FormalChineseContract.symbol_to_world_boundary_remains_empirical",
+          "line": 272
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 3,
+        "structure": 1,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "b8b96cdcd725b5657dbc1c8df04e2dddd23fd69f3a69b4942d7e73d44b4a51d1": {
       "byte_size": 25914,

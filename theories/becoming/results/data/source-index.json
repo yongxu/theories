@@ -3479,7 +3479,10 @@
         "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+        "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
       ]
     },
     "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.zh.md": {
@@ -3507,7 +3510,10 @@
         "experiments/cognitive-grammar-alignment/lean/verify_cga_lean.py",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md",
         "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+        "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+        "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
       ]
     },
     "experiments/cognitive-grammar-dissection/CGG-V4-UNIFIED-SUBSTRATE.md": {
@@ -3825,6 +3831,18 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/check_encounter_entry.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/encounter-entry-verification.json"
+      ]
+    },
+    "experiments/formal-chinese-contract/README.md": {
+      "title": "Formal Chinese (`形式中文` / `道言·契证`) Executable Contract Language (`CGG6`)",
+      "local_links": [
+        "_process/board/rows/CGG6.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md",
+        "experiments/formal-chinese-contract/eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md",
+        "sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md"
       ]
     },
     "experiments/formations-that-read/DESIGN.md": {
