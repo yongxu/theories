@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2697,
-    "distinct_byte_contents": 2316,
+    "lean_paths": 2710,
+    "distinct_byte_contents": 2329,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1503
+      "working-source": 1516
     },
-    "working_named_theorem_lemma_occurrences": 47307,
-    "working_explicit_named_declaration_occurrences": 71619,
+    "working_named_theorem_lemma_occurrences": 47679,
+    "working_explicit_named_declaration_occurrences": 72183,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 253,
+      "becoming-periphery": 264,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 168,
+      "core": 170,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -23161,6 +23161,75 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/HeadlineContracts.lean",
+      "sha256": "39102901eb812a867a531ace8d924ef4234b4f8277fe7d73504139a14c42d8ce",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "sha256": "98b659c11782a60d028fb0aeabfb1eec57d6da372bd1717ae41c9a8d61311491",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean",
+      "sha256": "70198177f6fd64bbeb3034b44b16791df4c5b13e70f1e4e576fa54b2fcd46d45",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean",
+      "sha256": "7738418a26565e131bbac17258f4449983456f563956b5f056d2387cc7a840b4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean",
+      "sha256": "7f74610489facefa1e62761cfa8a28487009396f4923f4ff034f7ef2c489362e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean",
+      "sha256": "7df005825374c05c2edd03f478ae6b5b3a180865ddbb2255922a96c5b1a1f38c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "sha256": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
       "role": "working-source",
@@ -23239,6 +23308,69 @@
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/HeadlineContracts.lean",
+      "sha256": "2be31ce6feff571ce6d52e401e06e9523c40d8e5a6b25bd5ca6bfd2c97ee7443",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
+      "sha256": "8e04e92335723532a23553d8bebf12c44e90eb4ae386818b6835e3ee0a29bf54",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean",
+      "sha256": "64686b03b37aa722daafc7fed88ff6b4392d5fa03594119dc8dfbeec1a590b61",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "sha256": "24139984f5030243e4d3318e3e48c3cc6dd56d9b0e55d532fd5945b7923362de",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean",
+      "sha256": "1dbc7edc37948c3368e676a3ac68760d346c337766967af1c5919a6c593b42f0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean",
+      "sha256": "75f3f334c589308e3381143c01337f98a8e2ee181a39969cb93a2ee23ef7b09b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean",
+      "sha256": "f3120d2b7315fd842ed011a14d83ad8d5072cbc347e398c423a2d0de9d559d5a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -111928,6 +112060,273 @@
       },
       "print_axioms_commands": 5
     },
+    "1dbc7edc37948c3368e676a3ac68760d346c337766967af1c5919a6c593b42f0": {
+      "byte_size": 39145,
+      "line_count": 711,
+      "imports": [
+        "FrontierB.PostQuantumUniversality",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "InevitableLaws.UncertaintyAndFourier",
+        "OperationalSpace.Models.QuantumL3",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "gbitMeasEnt",
+          "qualified_name_hint": "QuantumUniqueness.gbitMeasEnt",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitEffX_vertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitEffX_vertex",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitEffY_vertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitEffY_vertex",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_vertex_measEnt_zero",
+          "qualified_name_hint": "QuantumUniqueness.gbit_vertex_measEnt_zero",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_center_val",
+          "qualified_name_hint": "QuantumUniqueness.gbit_center_val",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_center_measEnt_log2",
+          "qualified_name_hint": "QuantumUniqueness.gbit_center_measEnt_log2",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipOutcomeProb",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipOutcomeProb",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBipOutcomeProb_nonneg",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipOutcomeProb_nonneg",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipMeasEntAt",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipMeasEntAt",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipMinMeasEnt",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipMinMeasEnt",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBipMinMeasEnt_le",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipMinMeasEnt_le",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_outcomeProb",
+          "qualified_name_hint": "QuantumUniqueness.prBox_outcomeProb",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_measEntAt",
+          "qualified_name_hint": "QuantumUniqueness.prBox_measEntAt",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_minMeasEnt",
+          "qualified_name_hint": "QuantumUniqueness.prBox_minMeasEnt",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitAxisEffect_vertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitAxisEffect_vertex",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_vertex_measEntAt_zero",
+          "qualified_name_hint": "QuantumUniqueness.prod_vertex_measEntAt_zero",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_vertex_minMeasEnt_zero",
+          "qualified_name_hint": "QuantumUniqueness.prod_vertex_minMeasEnt_zero",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_eq_prBox_of_zero_forbidden",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_eq_prBox_of_zero_forbidden",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_isExtremeState",
+          "qualified_name_hint": "QuantumUniqueness.prBox_isExtremeState",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "bellPhiPlusVec",
+          "qualified_name_hint": "QuantumUniqueness.bellPhiPlusVec",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlusVec_norm",
+          "qualified_name_hint": "QuantumUniqueness.bellPhiPlusVec_norm",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_eq_pure",
+          "qualified_name_hint": "QuantumUniqueness.bellPhiPlus_eq_pure",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_vonNeumannEnt_zero",
+          "qualified_name_hint": "QuantumUniqueness.bellPhiPlus_vonNeumannEnt_zero",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_pure_state_nonzero_measEnt",
+          "qualified_name_hint": "QuantumUniqueness.prBox_pure_state_nonzero_measEnt",
+          "line": 336
+        },
+        {
+          "kind": "structure",
+          "name": "ConsistentCausalEntropyOnPRBox",
+          "qualified_name_hint": "QuantumUniqueness.ConsistentCausalEntropyOnPRBox",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "ConsistentCausalEntropyOnPRBox.info_A0A1_BM_le",
+          "qualified_name_hint": "QuantumUniqueness.ConsistentCausalEntropyOnPRBox.info_A0A1_BM_le",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "ConsistentCausalEntropyOnPRBox.ssa_mutual_info_superadditive",
+          "qualified_name_hint": "QuantumUniqueness.ConsistentCausalEntropyOnPRBox.ssa_mutual_info_superadditive",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "no_consistent_causal_entropy_on_prBox",
+          "qualified_name_hint": "QuantumUniqueness.no_consistent_causal_entropy_on_prBox",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "classicalSingleBitH",
+          "qualified_name_hint": "QuantumUniqueness.classicalSingleBitH",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_single_bit_entropy_witness",
+          "qualified_name_hint": "QuantumUniqueness.classical_single_bit_entropy_witness",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_tsirelson_information_causality_bound",
+          "qualified_name_hint": "QuantumUniqueness.quantum_tsirelson_information_causality_bound",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "shannonEnt",
+          "qualified_name_hint": "QuantumUniqueness.shannonEnt",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "shannonEnt_le_log_card",
+          "qualified_name_hint": "QuantumUniqueness.shannonEnt_le_log_card",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "margL",
+          "qualified_name_hint": "QuantumUniqueness.margL",
+          "line": 502
+        },
+        {
+          "kind": "def",
+          "name": "margR",
+          "qualified_name_hint": "QuantumUniqueness.margR",
+          "line": 506
+        },
+        {
+          "kind": "theorem",
+          "name": "shannonEnt_subadd",
+          "qualified_name_hint": "QuantumUniqueness.shannonEnt_subadd",
+          "line": 509
+        },
+        {
+          "kind": "structure",
+          "name": "ClassicalJointPRDist",
+          "qualified_name_hint": "QuantumUniqueness.ClassicalJointPRDist",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_joint_dist_contradiction",
+          "qualified_name_hint": "QuantumUniqueness.prBox_joint_dist_contradiction",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_composite_reeb_wolf_balance",
+          "qualified_name_hint": "QuantumUniqueness.quantum_composite_reeb_wolf_balance",
+          "line": 649
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_satisfies_causal_entropy_balance",
+          "qualified_name_hint": "QuantumUniqueness.quantum_satisfies_causal_entropy_balance",
+          "line": 672
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 2,
+        "theorem": 29
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1dbef098b4640337d092165e7b5477e5535baa634e4f8955428ce2148b0f62da": {
       "byte_size": 26552,
       "line_count": 487,
@@ -129145,6 +129544,528 @@
         "def": 21,
         "structure": 3,
         "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "24139984f5030243e4d3318e3e48c3cc6dd56d9b0e55d532fd5945b7923362de": {
+      "byte_size": 102531,
+      "line_count": 1987,
+      "imports": [
+        "FrontierB.PostQuantumUniversality",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "Mathlib.Analysis.Convex.Cone.InnerDual",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RevAuto",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "RevAuto.id",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.id",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "RevAuto.symm",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.symm",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "RevAuto.comp",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.comp",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.applyState_left_inv",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.applyState_left_inv",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.applyState_right_inv",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.applyState_right_inv",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.maps_pos_iff",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.maps_pos_iff",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.eval_pullback",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.eval_pullback",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.preserves_zero_iff",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.preserves_zero_iff",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "RevAuto.preserves_isExtremeState",
+          "qualified_name_hint": "QuantumUniqueness.RevAuto.preserves_isExtremeState",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "IsRevAuto",
+          "qualified_name_hint": "QuantumUniqueness.IsRevAuto",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_isExtremeState_iff",
+          "qualified_name_hint": "QuantumUniqueness.gbit_isExtremeState_iff",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_revAuto_permutes_vertices",
+          "qualified_name_hint": "QuantumUniqueness.gbit_revAuto_permutes_vertices",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "d4LinearMap",
+          "qualified_name_hint": "QuantumUniqueness.d4LinearMap",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "d4LinearMap_pos",
+          "qualified_name_hint": "QuantumUniqueness.d4LinearMap_pos",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "d4RevAuto",
+          "qualified_name_hint": "QuantumUniqueness.d4RevAuto",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitVertex_sum_eq_two_t",
+          "qualified_name_hint": "QuantumUniqueness.gbitVertex_sum_eq_two_t",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitVertex_all_sum",
+          "qualified_name_hint": "QuantumUniqueness.gbitVertex_all_sum",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_revAuto_is_d4",
+          "qualified_name_hint": "QuantumUniqueness.gbit_revAuto_is_d4",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "d4LinearMap_entry_discrete",
+          "qualified_name_hint": "QuantumUniqueness.d4LinearMap_entry_discrete",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_no_continuous_revAuto_path",
+          "qualified_name_hint": "QuantumUniqueness.gbit_no_continuous_revAuto_path",
+          "line": 508
+        },
+        {
+          "kind": "def",
+          "name": "gbitRayEff",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayEff_coord",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff_coord",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayEff_pair_sum_01",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff_pair_sum_01",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayEff_pair_sum_23",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff_pair_sum_23",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "gbit_effect_eq_nonneg_sum_rays",
+          "qualified_name_hint": "QuantumUniqueness.gbit_effect_eq_nonneg_sum_rays",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_add_left",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdForm_add_left",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_smul_left",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdForm_smul_left",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_add_right",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdForm_add_right",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdForm_smul_right",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdForm_smul_right",
+          "line": 675
+        },
+        {
+          "kind": "def",
+          "name": "gbitProdRay",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_pos_iff_sixteen_rays",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_pos_iff_sixteen_rays",
+          "line": 706
+        },
+        {
+          "kind": "abbrev",
+          "name": "GbitBipEuc",
+          "qualified_name_hint": "QuantumUniqueness.GbitBipEuc",
+          "line": 759
+        },
+        {
+          "kind": "def",
+          "name": "gbitBipToEuc",
+          "qualified_name_hint": "QuantumUniqueness.gbitBipToEuc",
+          "line": 762
+        },
+        {
+          "kind": "def",
+          "name": "gbitFormToEuc",
+          "qualified_name_hint": "QuantumUniqueness.gbitFormToEuc",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_expand",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_expand",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "inner_gbitFormToEuc",
+          "qualified_name_hint": "QuantumUniqueness.inner_gbitFormToEuc",
+          "line": 783
+        },
+        {
+          "kind": "def",
+          "name": "gbitRayVec",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayVec",
+          "line": 798
+        },
+        {
+          "kind": "def",
+          "name": "gbitUnitTable",
+          "qualified_name_hint": "QuantumUniqueness.gbitUnitTable",
+          "line": 802
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_unitTable",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_unitTable",
+          "line": 805
+        },
+        {
+          "kind": "theorem",
+          "name": "inner_gbitRayVec_unitTable",
+          "qualified_name_hint": "QuantumUniqueness.inner_gbitRayVec_unitTable",
+          "line": 818
+        },
+        {
+          "kind": "def",
+          "name": "gbitSepCone",
+          "qualified_name_hint": "QuantumUniqueness.gbitSepCone",
+          "line": 823
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_every_effect_separable",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_every_effect_separable",
+          "line": 898
+        },
+        {
+          "kind": "def",
+          "name": "gbitWitness00",
+          "qualified_name_hint": "QuantumUniqueness.gbitWitness00",
+          "line": 934
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_witness00_zero",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_witness00_zero",
+          "line": 941
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_witness00_other",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_witness00_other",
+          "line": 948
+        },
+        {
+          "kind": "def",
+          "name": "gbitRayLift",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayLift",
+          "line": 959
+        },
+        {
+          "kind": "def",
+          "name": "gbitRayPermIdx",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayPermIdx",
+          "line": 967
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayPermIdx_eq_zero_iff",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayPermIdx_eq_zero_iff",
+          "line": 983
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayEff_comp_lift",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff_comp_lift",
+          "line": 987
+        },
+        {
+          "kind": "def",
+          "name": "gbitWitness",
+          "qualified_name_hint": "QuantumUniqueness.gbitWitness",
+          "line": 996
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_witness_eval",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_witness_eval",
+          "line": 1000
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_witness_self",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_witness_self",
+          "line": 1046
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_witness_other",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_witness_other",
+          "line": 1053
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_sixteen_rays_extreme",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_sixteen_rays_extreme",
+          "line": 1066
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_nonneg_degen_forced",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_nonneg_degen_forced",
+          "line": 1086
+        },
+        {
+          "kind": "theorem",
+          "name": "revAuto_maps_extreme_effect_ray",
+          "qualified_name_hint": "QuantumUniqueness.revAuto_maps_extreme_effect_ray",
+          "line": 1140
+        },
+        {
+          "kind": "def",
+          "name": "revAutoRayPerm",
+          "qualified_name_hint": "QuantumUniqueness.revAutoRayPerm",
+          "line": 1274
+        },
+        {
+          "kind": "theorem",
+          "name": "revAutoRayPerm_spec",
+          "qualified_name_hint": "QuantumUniqueness.revAutoRayPerm_spec",
+          "line": 1306
+        },
+        {
+          "kind": "def",
+          "name": "zeroRayCount",
+          "qualified_name_hint": "QuantumUniqueness.zeroRayCount",
+          "line": 1313
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_revAuto_preserves_zeroRayCount",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_revAuto_preserves_zeroRayCount",
+          "line": 1317
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitProdRay_eval_prodState",
+          "qualified_name_hint": "QuantumUniqueness.gbitProdRay_eval_prodState",
+          "line": 1330
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitRayEff_eval_vertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitRayEff_eval_vertex",
+          "line": 1335
+        },
+        {
+          "kind": "theorem",
+          "name": "zeroRayCount_prodVertex",
+          "qualified_name_hint": "QuantumUniqueness.zeroRayCount_prodVertex",
+          "line": 1347
+        },
+        {
+          "kind": "theorem",
+          "name": "zeroRayCount_prBoxState",
+          "qualified_name_hint": "QuantumUniqueness.zeroRayCount_prBoxState",
+          "line": 1367
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_no_reversible_entangling_gate",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_no_reversible_entangling_gate",
+          "line": 1384
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_zeroRayCount_twelve_eq_prodVertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_zeroRayCount_twelve_eq_prodVertex",
+          "line": 1394
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_revAuto_maps_prodVertex_to_prodVertex",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_revAuto_maps_prodVertex_to_prodVertex",
+          "line": 1686
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitState_eq_convex_vertices",
+          "qualified_name_hint": "QuantumUniqueness.gbitState_eq_convex_vertices",
+          "line": 1695
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_revAuto_preserves_separable",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_revAuto_preserves_separable",
+          "line": 1724
+        },
+        {
+          "kind": "theorem",
+          "name": "gbitBip_no_product_to_nonlocal_chsh",
+          "qualified_name_hint": "QuantumUniqueness.gbitBip_no_product_to_nonlocal_chsh",
+          "line": 1807
+        },
+        {
+          "kind": "def",
+          "name": "unitaryOperationalChannel",
+          "qualified_name_hint": "QuantumUniqueness.unitaryOperationalChannel",
+          "line": 1826
+        },
+        {
+          "kind": "def",
+          "name": "unitaryRevAuto",
+          "qualified_name_hint": "QuantumUniqueness.unitaryRevAuto",
+          "line": 1851
+        },
+        {
+          "kind": "def",
+          "name": "hadamardMat",
+          "qualified_name_hint": "QuantumUniqueness.hadamardMat",
+          "line": 1875
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardMat_isHermitian",
+          "qualified_name_hint": "QuantumUniqueness.hadamardMat_isHermitian",
+          "line": 1878
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardMat_sq",
+          "qualified_name_hint": "QuantumUniqueness.hadamardMat_sq",
+          "line": 1882
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardMat_isUnitary",
+          "qualified_name_hint": "QuantumUniqueness.hadamardMat_isUnitary",
+          "line": 1888
+        },
+        {
+          "kind": "def",
+          "name": "bellPrepUnitary",
+          "qualified_name_hint": "QuantumUniqueness.bellPrepUnitary",
+          "line": 1893
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPrepUnitary_isUnitary",
+          "qualified_name_hint": "QuantumUniqueness.bellPrepUnitary_isUnitary",
+          "line": 1896
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPrepUnitary_maps_plusPlus_to_bellPhiPlus",
+          "qualified_name_hint": "QuantumUniqueness.bellPrepUnitary_maps_plusPlus_to_bellPhiPlus",
+          "line": 1913
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_has_reversible_entangling_gate",
+          "qualified_name_hint": "QuantumUniqueness.quantum_has_reversible_entangling_gate",
+          "line": 1938
+        },
+        {
+          "kind": "theorem",
+          "name": "boxworld_vs_quantum_dynamical_contrast",
+          "qualified_name_hint": "QuantumUniqueness.boxworld_vs_quantum_dynamical_contrast",
+          "line": 1969
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 23,
+        "structure": 1,
+        "theorem": 57
       },
       "textual_markers": {
         "sorry": [],
@@ -146573,6 +147494,23 @@
         "Becoming.Reserve",
         "Becoming.PatternPassing",
         "Becoming.Persistence"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2be31ce6feff571ce6d52e401e06e9523c40d8e5a6b25bd5ca6bfd2c97ee7443": {
+      "byte_size": 24906,
+      "line_count": 510,
+      "imports": [
+        "QuantumUniqueness"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -177166,6 +178104,23 @@
         "inductive": 1,
         "theorem": 36
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "39102901eb812a867a531ace8d924ef4234b4f8277fe7d73504139a14c42d8ce": {
+      "byte_size": 14379,
+      "line_count": 286,
+      "imports": [
+        "QuantumOnticFoundations"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -307692,6 +308647,563 @@
       },
       "print_axioms_commands": 0
     },
+    "64686b03b37aa722daafc7fed88ff6b4392d5fa03594119dc8dfbeec1a590b61": {
+      "byte_size": 80011,
+      "line_count": 1635,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.ClassicalL2",
+        "OperationalSpace.Models.QuantumL3",
+        "CausalSpaceProjection.ComplexNecessity",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "InevitableLaws.UncertaintyAndFourier",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "operationalChannel_ext",
+          "qualified_name_hint": "QuantumUniqueness.operationalChannel_ext",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "operationalChannel_iso_baseNorm",
+          "qualified_name_hint": "QuantumUniqueness.operationalChannel_iso_baseNorm",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "operationalChannel_iso_baseDist",
+          "qualified_name_hint": "QuantumUniqueness.operationalChannel_iso_baseDist",
+          "line": 71
+        },
+        {
+          "kind": "abbrev",
+          "name": "BallVec",
+          "qualified_name_hint": "QuantumUniqueness.BallVec",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "ballRadiusSq",
+          "qualified_name_hint": "QuantumUniqueness.ballRadiusSq",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "ballUnit",
+          "qualified_name_hint": "QuantumUniqueness.ballUnit",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "ballUnit_apply",
+          "qualified_name_hint": "QuantumUniqueness.ballUnit_apply",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "IsUnitVec",
+          "qualified_name_hint": "QuantumUniqueness.IsUnitVec",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "ballPureVec",
+          "qualified_name_hint": "QuantumUniqueness.ballPureVec",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "ballRadiusSq_nonneg",
+          "qualified_name_hint": "QuantumUniqueness.ballRadiusSq_nonneg",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "ballRadiusSq_smul",
+          "qualified_name_hint": "QuantumUniqueness.ballRadiusSq_smul",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "ballRadiusSq_add",
+          "qualified_name_hint": "QuantumUniqueness.ballRadiusSq_add",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "ballRadiusSq_sub",
+          "qualified_name_hint": "QuantumUniqueness.ballRadiusSq_sub",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "ball_spatial_inner_abs_le",
+          "qualified_name_hint": "QuantumUniqueness.ball_spatial_inner_abs_le",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "ballPosPart",
+          "qualified_name_hint": "QuantumUniqueness.ballPosPart",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "ballNegPart",
+          "qualified_name_hint": "QuantumUniqueness.ballNegPart",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "ballPosPart_pos",
+          "qualified_name_hint": "QuantumUniqueness.ballPosPart_pos",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "ballNegPart_pos",
+          "qualified_name_hint": "QuantumUniqueness.ballNegPart_pos",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "ballPosPart_sub_ballNegPart",
+          "qualified_name_hint": "QuantumUniqueness.ballPosPart_sub_ballNegPart",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "ballPosPart_add_ballNegPart_unit",
+          "qualified_name_hint": "QuantumUniqueness.ballPosPart_add_ballNegPart_unit",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "ballBaseNormSpace",
+          "qualified_name_hint": "QuantumUniqueness.ballBaseNormSpace",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "ball_baseNorm_eq",
+          "qualified_name_hint": "QuantumUniqueness.ball_baseNorm_eq",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "ball_isSeparated",
+          "qualified_name_hint": "QuantumUniqueness.ball_isSeparated",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_self_dual",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_self_dual",
+          "line": 324
+        },
+        {
+          "kind": "def",
+          "name": "ballOrthogonalMap",
+          "qualified_name_hint": "QuantumUniqueness.ballOrthogonalMap",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "ballOrthogonalMap_unit",
+          "qualified_name_hint": "QuantumUniqueness.ballOrthogonalMap_unit",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "ballOrthogonalMap_radiusSq",
+          "qualified_name_hint": "QuantumUniqueness.ballOrthogonalMap_radiusSq",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "ballOrthogonalChannel",
+          "qualified_name_hint": "QuantumUniqueness.ballOrthogonalChannel",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "ballOrthogonalChannel_inv",
+          "qualified_name_hint": "QuantumUniqueness.ballOrthogonalChannel_inv",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_orthogonal_pure_transitive",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_orthogonal_pure_transitive",
+          "line": 438
+        },
+        {
+          "kind": "def",
+          "name": "ballPlanarRot",
+          "qualified_name_hint": "QuantumUniqueness.ballPlanarRot",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "ballPlanarRot_unit",
+          "qualified_name_hint": "QuantumUniqueness.ballPlanarRot_unit",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "ballPlanarRot_radiusSq",
+          "qualified_name_hint": "QuantumUniqueness.ballPlanarRot_radiusSq",
+          "line": 573
+        },
+        {
+          "kind": "def",
+          "name": "ballGPT_rotChannel",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_rotChannel",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_rotChannel_zero",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_rotChannel_zero",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_rotChannel_comp_neg",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_rotChannel_comp_neg",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_rotChannel_neg_comp",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_rotChannel_neg_comp",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_rotChannel_continuous",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_rotChannel_continuous",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_continuous_reversible_ge_two",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_continuous_reversible_ge_two",
+          "line": 710
+        },
+        {
+          "kind": "def",
+          "name": "ballOneToBitMap",
+          "qualified_name_hint": "QuantumUniqueness.ballOneToBitMap",
+          "line": 810
+        },
+        {
+          "kind": "def",
+          "name": "bitToBallOneMap",
+          "qualified_name_hint": "QuantumUniqueness.bitToBallOneMap",
+          "line": 819
+        },
+        {
+          "kind": "def",
+          "name": "ballOneToBitChannel",
+          "qualified_name_hint": "QuantumUniqueness.ballOneToBitChannel",
+          "line": 828
+        },
+        {
+          "kind": "def",
+          "name": "bitToBallOneChannel",
+          "qualified_name_hint": "QuantumUniqueness.bitToBallOneChannel",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_one_iso_classicalBit",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_one_iso_classicalBit",
+          "line": 856
+        },
+        {
+          "kind": "def",
+          "name": "ballTwoToRealRebitMap",
+          "qualified_name_hint": "QuantumUniqueness.ballTwoToRealRebitMap",
+          "line": 884
+        },
+        {
+          "kind": "def",
+          "name": "realRebitToBallTwoMap",
+          "qualified_name_hint": "QuantumUniqueness.realRebitToBallTwoMap",
+          "line": 898
+        },
+        {
+          "kind": "theorem",
+          "name": "realRebit_psd_iff_ballTwo_pos",
+          "qualified_name_hint": "QuantumUniqueness.realRebit_psd_iff_ballTwo_pos",
+          "line": 907
+        },
+        {
+          "kind": "theorem",
+          "name": "realRebitToBallTwo_ballTwoToRealRebit",
+          "qualified_name_hint": "QuantumUniqueness.realRebitToBallTwo_ballTwoToRealRebit",
+          "line": 976
+        },
+        {
+          "kind": "theorem",
+          "name": "ballTwoToRealRebit_realRebitToBallTwo",
+          "qualified_name_hint": "QuantumUniqueness.ballTwoToRealRebit_realRebitToBallTwo",
+          "line": 981
+        },
+        {
+          "kind": "def",
+          "name": "ballTwoToRealRebitChannel",
+          "qualified_name_hint": "QuantumUniqueness.ballTwoToRealRebitChannel",
+          "line": 989
+        },
+        {
+          "kind": "def",
+          "name": "realRebitToBallTwoChannel",
+          "qualified_name_hint": "QuantumUniqueness.realRebitToBallTwoChannel",
+          "line": 1000
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_two_iso_realRebit",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_two_iso_realRebit",
+          "line": 1008
+        },
+        {
+          "kind": "def",
+          "name": "ballThreeToQubitMap",
+          "qualified_name_hint": "QuantumUniqueness.ballThreeToQubitMap",
+          "line": 1038
+        },
+        {
+          "kind": "def",
+          "name": "qubitToBallThreeMap",
+          "qualified_name_hint": "QuantumUniqueness.qubitToBallThreeMap",
+          "line": 1054
+        },
+        {
+          "kind": "theorem",
+          "name": "qubitToBallThree_ballThreeToQubit",
+          "qualified_name_hint": "QuantumUniqueness.qubitToBallThree_ballThreeToQubit",
+          "line": 1064
+        },
+        {
+          "kind": "theorem",
+          "name": "ballThreeToQubit_qubitToBallThree",
+          "qualified_name_hint": "QuantumUniqueness.ballThreeToQubit_qubitToBallThree",
+          "line": 1069
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_psd_iff_ballThree_pos",
+          "qualified_name_hint": "QuantumUniqueness.qubit_psd_iff_ballThree_pos",
+          "line": 1082
+        },
+        {
+          "kind": "def",
+          "name": "ballThreeToQubitChannel",
+          "qualified_name_hint": "QuantumUniqueness.ballThreeToQubitChannel",
+          "line": 1174
+        },
+        {
+          "kind": "def",
+          "name": "qubitToBallThreeChannel",
+          "qualified_name_hint": "QuantumUniqueness.qubitToBallThreeChannel",
+          "line": 1185
+        },
+        {
+          "kind": "theorem",
+          "name": "ballGPT_three_iso_complexQubit",
+          "qualified_name_hint": "QuantumUniqueness.ballGPT_three_iso_complexQubit",
+          "line": 1193
+        },
+        {
+          "kind": "abbrev",
+          "name": "BallBip",
+          "qualified_name_hint": "QuantumUniqueness.BallBip",
+          "line": 1237
+        },
+        {
+          "kind": "def",
+          "name": "ballProdMat",
+          "qualified_name_hint": "QuantumUniqueness.ballProdMat",
+          "line": 1240
+        },
+        {
+          "kind": "def",
+          "name": "ballOuterBilinear",
+          "qualified_name_hint": "QuantumUniqueness.ballOuterBilinear",
+          "line": 1244
+        },
+        {
+          "kind": "def",
+          "name": "ballBipInner",
+          "qualified_name_hint": "QuantumUniqueness.ballBipInner",
+          "line": 1259
+        },
+        {
+          "kind": "def",
+          "name": "ballBipInnerBilinear",
+          "qualified_name_hint": "QuantumUniqueness.ballBipInnerBilinear",
+          "line": 1263
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBipInner_prodMat",
+          "qualified_name_hint": "QuantumUniqueness.ballBipInner_prodMat",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "single_isUnitVec",
+          "qualified_name_hint": "QuantumUniqueness.single_isUnitVec",
+          "line": 1305
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_single_isUnitVec",
+          "qualified_name_hint": "QuantumUniqueness.neg_single_isUnitVec",
+          "line": 1313
+        },
+        {
+          "kind": "theorem",
+          "name": "unit_basis_zero_eq",
+          "qualified_name_hint": "QuantumUniqueness.unit_basis_zero_eq",
+          "line": 1321
+        },
+        {
+          "kind": "theorem",
+          "name": "unit_basis_succ_eq",
+          "qualified_name_hint": "QuantumUniqueness.unit_basis_succ_eq",
+          "line": 1329
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBip_pairing_unique",
+          "qualified_name_hint": "QuantumUniqueness.ballBip_pairing_unique",
+          "line": 1342
+        },
+        {
+          "kind": "def",
+          "name": "ballEPRMat",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat",
+          "line": 1434
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_prod_bounds",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_prod_bounds",
+          "line": 1437
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_self_pairing",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_self_pairing",
+          "line": 1474
+        },
+        {
+          "kind": "theorem",
+          "name": "selfDual_ballBip_epr_forces_D_eq_three",
+          "qualified_name_hint": "QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three",
+          "line": 1506
+        },
+        {
+          "kind": "def",
+          "name": "IsSelfDualAnsatzEPRCandidate",
+          "qualified_name_hint": "QuantumUniqueness.IsSelfDualAnsatzEPRCandidate",
+          "line": 1534
+        },
+        {
+          "kind": "theorem",
+          "name": "selfDual_ansatz_epr_candidate_forces_D_eq_three",
+          "qualified_name_hint": "QuantumUniqueness.selfDual_ansatz_epr_candidate_forces_D_eq_three",
+          "line": 1542
+        },
+        {
+          "kind": "theorem",
+          "name": "selfDual_bilinear_epr_forces_D_eq_three",
+          "qualified_name_hint": "QuantumUniqueness.selfDual_bilinear_epr_forces_D_eq_three",
+          "line": 1550
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_D3_is_selfDual_ansatz_candidate",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_D3_is_selfDual_ansatz_candidate",
+          "line": 1564
+        },
+        {
+          "kind": "def",
+          "name": "ballBellRefl",
+          "qualified_name_hint": "QuantumUniqueness.ballBellRefl",
+          "line": 1572
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBellRefl_orthogonal_det_neg_one",
+          "qualified_name_hint": "QuantumUniqueness.ballBellRefl_orthogonal_det_neg_one",
+          "line": 1579
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_zero_zero",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_zero_zero",
+          "line": 1587
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_zero_succ",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_zero_succ",
+          "line": 1590
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_succ_zero",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_succ_zero",
+          "line": 1593
+        },
+        {
+          "kind": "theorem",
+          "name": "ballEPRMat_succ_succ",
+          "qualified_name_hint": "QuantumUniqueness.ballEPRMat_succ_succ",
+          "line": 1596
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBipInner_epr_epr",
+          "qualified_name_hint": "QuantumUniqueness.ballBipInner_epr_epr",
+          "line": 1599
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBip_D3_bell_basis_orthonormal",
+          "qualified_name_hint": "QuantumUniqueness.ballBip_D3_bell_basis_orthonormal",
+          "line": 1615
+        },
+        {
+          "kind": "theorem",
+          "name": "ballBip_D3_chiral_exclusion",
+          "qualified_name_hint": "QuantumUniqueness.ballBip_D3_chiral_exclusion",
+          "line": 1626
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 30,
+        "theorem": 56
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "64ee41012a257fbeb39e453fb9a2c95153300a85bfc21496591bfe5c3fbd7bc2": {
       "byte_size": 31827,
       "line_count": 607,
@@ -338927,6 +340439,325 @@
       },
       "print_axioms_commands": 0
     },
+    "70198177f6fd64bbeb3034b44b16791df4c5b13e70f1e4e576fa54b2fcd46d45": {
+      "byte_size": 45992,
+      "line_count": 924,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "IsEffectMatrix",
+          "qualified_name_hint": "QuantumOnticFoundations.IsEffectMatrix",
+          "line": 43
+        },
+        {
+          "kind": "structure",
+          "name": "EffectProbabilityMeasure",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "isEffectMatrix_zero",
+          "qualified_name_hint": "QuantumOnticFoundations.isEffectMatrix_zero",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "isEffectMatrix_one",
+          "qualified_name_hint": "QuantumOnticFoundations.isEffectMatrix_one",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "isEffectMatrix_one_sub",
+          "qualified_name_hint": "QuantumOnticFoundations.isEffectMatrix_one_sub",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "isEffectMatrix_sub_of_le",
+          "qualified_name_hint": "QuantumOnticFoundations.isEffectMatrix_sub_of_le",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "isEffectMatrix_smul",
+          "qualified_name_hint": "QuantumOnticFoundations.isEffectMatrix_smul",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_zero",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_zero",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_le_one",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_le_one",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_mono",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_mono",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_nsmul_aux",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul_aux",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_nsmul",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_rat_smul",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_rat_smul",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "EffectProbabilityMeasure.eval_smul_unit",
+          "qualified_name_hint": "QuantumOnticFoundations.EffectProbabilityMeasure.eval_smul_unit",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_one_eq_sum_norm_sq",
+          "qualified_name_hint": "QuantumOnticFoundations.quadForm_one_eq_sum_norm_sq",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_gram_left_re",
+          "qualified_name_hint": "QuantumOnticFoundations.trace_gram_left_re",
+          "line": 331
+        },
+        {
+          "kind": "theorem",
+          "name": "psd_le_trace_smul_one",
+          "qualified_name_hint": "QuantumOnticFoundations.psd_le_trace_smul_one",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "psd_scaled_isEffectMatrix",
+          "qualified_name_hint": "QuantumOnticFoundations.psd_scaled_isEffectMatrix",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "coneVal",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_eq_of_scale",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_eq_of_scale",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_nonneg",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_nonneg",
+          "line": 453
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_zero",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_zero",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_add",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_add",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_smul",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_smul",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_of_effect",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_of_effect",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "coneVal_sub_well_defined",
+          "qualified_name_hint": "QuantumOnticFoundations.coneVal_sub_well_defined",
+          "line": 531
+        },
+        {
+          "kind": "def",
+          "name": "hermExtFun",
+          "qualified_name_hint": "QuantumOnticFoundations.hermExtFun",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "hermExtFun_eq_of_split",
+          "qualified_name_hint": "QuantumOnticFoundations.hermExtFun_eq_of_split",
+          "line": 553
+        },
+        {
+          "kind": "def",
+          "name": "hermExtLinearMap",
+          "qualified_name_hint": "QuantumOnticFoundations.hermExtLinearMap",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "hermExtLinearMap_nonneg",
+          "qualified_name_hint": "QuantumOnticFoundations.hermExtLinearMap_nonneg",
+          "line": 607
+        },
+        {
+          "kind": "theorem",
+          "name": "hermExtLinearMap_effect",
+          "qualified_name_hint": "QuantumOnticFoundations.hermExtLinearMap_effect",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "busch_born_rule_exists_unique",
+          "qualified_name_hint": "QuantumOnticFoundations.busch_born_rule_exists_unique",
+          "line": 624
+        },
+        {
+          "kind": "structure",
+          "name": "OperationalEffectProbability",
+          "qualified_name_hint": "QuantumOnticFoundations.OperationalEffectProbability",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "rieszHerm_effect_isEffectMatrix",
+          "qualified_name_hint": "QuantumOnticFoundations.rieszHerm_effect_isEffectMatrix",
+          "line": 678
+        },
+        {
+          "kind": "theorem",
+          "name": "effectOfMatrix_rieszHerm",
+          "qualified_name_hint": "QuantumOnticFoundations.effectOfMatrix_rieszHerm",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "busch_operational_effect_born_rule",
+          "qualified_name_hint": "QuantumOnticFoundations.busch_operational_effect_born_rule",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "blochZ",
+          "qualified_name_hint": "QuantumOnticFoundations.blochZ",
+          "line": 743
+        },
+        {
+          "kind": "def",
+          "name": "nonBornProjectiveVal",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal",
+          "line": 748
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_zero",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_zero",
+          "line": 754
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_one",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_one",
+          "line": 757
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_mem_zero_one",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_mem_zero_one",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_projZ0",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_projZ0",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_projXPlus",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_projXPlus",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "starProjection_scalar_diag_zero_or_one",
+          "qualified_name_hint": "QuantumOnticFoundations.starProjection_scalar_diag_zero_or_one",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_add_complement",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_add_complement",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "nonBornProjectiveVal_not_born",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveVal_not_born",
+          "line": 841
+        },
+        {
+          "kind": "structure",
+          "name": "OrthogonalProjectorValuation",
+          "qualified_name_hint": "QuantumOnticFoundations.OrthogonalProjectorValuation",
+          "line": 898
+        },
+        {
+          "kind": "def",
+          "name": "nonBornProjectiveValuation",
+          "qualified_name_hint": "QuantumOnticFoundations.nonBornProjectiveValuation",
+          "line": 906
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_projective_nonborn_valuation_exists",
+          "qualified_name_hint": "QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists",
+          "line": 917
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 3,
+        "theorem": 39
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "70199646e488cb29e4fed6681299739dc4ad1336fee1f6e46cf8709a03e7d02e": {
       "byte_size": 3159421,
       "line_count": 12348,
@@ -358919,6 +360750,339 @@
       },
       "print_axioms_commands": 0
     },
+    "75f3f334c589308e3381143c01337f98a8e2ee181a39969cb93a2ee23ef7b09b": {
+      "byte_size": 30522,
+      "line_count": 632,
+      "imports": [
+        "FrontierB.PostQuantumUniversality",
+        "InevitableLaws.UncertaintyAndFourier",
+        "OperationalSpace.Classicality",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "NSBox",
+          "qualified_name_hint": "QuantumUniqueness.NSBox",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "NSBox.ext",
+          "qualified_name_hint": "QuantumUniqueness.NSBox.ext",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "NSBox.le_one",
+          "qualified_name_hint": "QuantumUniqueness.NSBox.le_one",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "chshCorr",
+          "qualified_name_hint": "QuantumUniqueness.chshCorr",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_chshCorr_le_one",
+          "qualified_name_hint": "QuantumUniqueness.abs_chshCorr_le_one",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "chshScore",
+          "qualified_name_hint": "QuantumUniqueness.chshScore",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_chshScore_le_four",
+          "qualified_name_hint": "QuantumUniqueness.abs_chshScore_le_four",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_chshScore_div_four_le_one",
+          "qualified_name_hint": "QuantumUniqueness.abs_chshScore_div_four_le_one",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "prBoxTable",
+          "qualified_name_hint": "QuantumUniqueness.prBoxTable",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "prBoxTable_chsh_eq_four",
+          "qualified_name_hint": "QuantumUniqueness.prBoxTable_chsh_eq_four",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "isotropicBox",
+          "qualified_name_hint": "QuantumUniqueness.isotropicBox",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "isotropicBox_chsh_eq",
+          "qualified_name_hint": "QuantumUniqueness.isotropicBox_chsh_eq",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "gbitSettingEffect",
+          "qualified_name_hint": "QuantumUniqueness.gbitSettingEffect",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "gbitOutcomeEffect",
+          "qualified_name_hint": "QuantumUniqueness.gbitOutcomeEffect",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "prBoxState_matches_prBoxTable",
+          "qualified_name_hint": "QuantumUniqueness.prBoxState_matches_prBoxTable",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "depolarizeTableFun",
+          "qualified_name_hint": "QuantumUniqueness.depolarizeTableFun",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "depolarizeTableFun_eq_isotropic",
+          "qualified_name_hint": "QuantumUniqueness.depolarizeTableFun_eq_isotropic",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "depolarizeBox",
+          "qualified_name_hint": "QuantumUniqueness.depolarizeBox",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "depolarize_nsBox_isotropic",
+          "qualified_name_hint": "QuantumUniqueness.depolarize_nsBox_isotropic",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "chshScore_depolarizeBox",
+          "qualified_name_hint": "QuantumUniqueness.chshScore_depolarizeBox",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "flipAliceBox",
+          "qualified_name_hint": "QuantumUniqueness.flipAliceBox",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "chshScore_flipAliceBox",
+          "qualified_name_hint": "QuantumUniqueness.chshScore_flipAliceBox",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "absDepolarizeBox",
+          "qualified_name_hint": "QuantumUniqueness.absDepolarizeBox",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_chshScore_div_four_abs_le_one",
+          "qualified_name_hint": "QuantumUniqueness.abs_chshScore_div_four_abs_le_one",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "absDepolarize_nsBox_isotropic",
+          "qualified_name_hint": "QuantumUniqueness.absDepolarize_nsBox_isotropic",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "vanDamBoxCount",
+          "qualified_name_hint": "QuantumUniqueness.vanDamBoxCount",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDamBoxCount_zero",
+          "qualified_name_hint": "QuantumUniqueness.vanDamBoxCount_zero",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDamBoxCount_succ",
+          "qualified_name_hint": "QuantumUniqueness.vanDamBoxCount_succ",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDam_pair_correct_iff",
+          "qualified_name_hint": "QuantumUniqueness.vanDam_pair_correct_iff",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "isotropicBox_pair_success",
+          "qualified_name_hint": "QuantumUniqueness.isotropicBox_pair_success",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "isotropicBox_pair_marginal_indep",
+          "qualified_name_hint": "QuantumUniqueness.isotropicBox_pair_marginal_indep",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "vanDamTreeSuccess",
+          "qualified_name_hint": "QuantumUniqueness.vanDamTreeSuccess",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDam_tree_bias_eq",
+          "qualified_name_hint": "QuantumUniqueness.vanDam_tree_bias_eq",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDam_tree_abs_bias_eq",
+          "qualified_name_hint": "QuantumUniqueness.vanDam_tree_abs_bias_eq",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "vanDamTreeSuccess_bounds",
+          "qualified_name_hint": "QuantumUniqueness.vanDamTreeSuccess_bounds",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "capGap",
+          "qualified_name_hint": "QuantumUniqueness.capGap",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "capGapDeriv",
+          "qualified_name_hint": "QuantumUniqueness.capGapDeriv",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "capGap_even",
+          "qualified_name_hint": "QuantumUniqueness.capGap_even",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "capGap_hasDerivAt",
+          "qualified_name_hint": "QuantumUniqueness.capGap_hasDerivAt",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "capGapDeriv_hasDerivAt",
+          "qualified_name_hint": "QuantumUniqueness.capGapDeriv_hasDerivAt",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "capGapDeriv_nonneg_on_Ico",
+          "qualified_name_hint": "QuantumUniqueness.capGapDeriv_nonneg_on_Ico",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "capGap_nonneg_on_Icc",
+          "qualified_name_hint": "QuantumUniqueness.capGap_nonneg_on_Icc",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_sub_binEnt_ge_half_sq",
+          "qualified_name_hint": "QuantumUniqueness.log2_sub_binEnt_ge_half_sq",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "SatisfiesDepolarizedVanDamIC",
+          "qualified_name_hint": "QuantumUniqueness.SatisfiesDepolarizedVanDamIC",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "depolarized_vanDam_ic_iff_tsirelson",
+          "qualified_name_hint": "QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson",
+          "line": 476
+        },
+        {
+          "kind": "theorem",
+          "name": "depolarized_ic_implies_chsh_le_tsirelson",
+          "qualified_name_hint": "QuantumUniqueness.depolarized_ic_implies_chsh_le_tsirelson",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_violates_depolarized_ic_at_depth_one",
+          "qualified_name_hint": "QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "allcockBiasedBox",
+          "qualified_name_hint": "QuantumUniqueness.allcockBiasedBox",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "allcockBiasedBox_corr",
+          "qualified_name_hint": "QuantumUniqueness.allcockBiasedBox_corr",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "allcockBiasedBox_chsh_eq",
+          "qualified_name_hint": "QuantumUniqueness.allcockBiasedBox_chsh_eq",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "allcock_biased_box_passes_depolarized_ic_exceeds_uffink",
+          "qualified_name_hint": "QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink",
+          "line": 614
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 1,
+        "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "762bc2a8b53535d1b429e9bf86563b05971a712b38113d93500f7cedb5127d7d": {
       "byte_size": 30847,
       "line_count": 512,
@@ -364213,6 +366377,400 @@
         "def": 14,
         "structure": 2,
         "theorem": 32
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7738418a26565e131bbac17258f4449983456f563956b5f056d2387cc7a840b4": {
+      "byte_size": 35581,
+      "line_count": 723,
+      "imports": [
+        "Becoming.Context",
+        "Becoming.Gluing",
+        "Becoming.LinearGluing",
+        "Becoming.Quantum",
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "CausalSpaceProjection.SituationalDiscrimination"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "mat4ToComplex",
+          "qualified_name_hint": "QuantumOnticFoundations.mat4ToComplex",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "mat4ToComplex_one",
+          "qualified_name_hint": "QuantumOnticFoundations.mat4ToComplex_one",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "mat4ToComplex_neg",
+          "qualified_name_hint": "QuantumOnticFoundations.mat4ToComplex_neg",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "mat4ToComplex_mul",
+          "qualified_name_hint": "QuantumOnticFoundations.mat4ToComplex_mul",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "mat4ToComplex_of_same",
+          "qualified_name_hint": "QuantumOnticFoundations.mat4ToComplex_of_same",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "msObs",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_eq_mat4ToComplex",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_eq_mat4ToComplex",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_int_symm",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_int_symm",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_isHermitian",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_isHermitian",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_sq_eq_one",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_sq_eq_one",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_involution",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_involution",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_row_commute",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_row_commute",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_col_commute",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_col_commute",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_row_product",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_row_product",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_col_product",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_col_product",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "msObs_line_product",
+          "qualified_name_hint": "QuantumOnticFoundations.msObs_line_product",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "msRowProd",
+          "qualified_name_hint": "QuantumOnticFoundations.msRowProd",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "msColProd",
+          "qualified_name_hint": "QuantumOnticFoundations.msColProd",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "msContextProd",
+          "qualified_name_hint": "QuantumOnticFoundations.msContextProd",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "msContextProd_eq_mat4ToComplex",
+          "qualified_name_hint": "QuantumOnticFoundations.msContextProd_eq_mat4ToComplex",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "msContextProd_eq_signed_one",
+          "qualified_name_hint": "QuantumOnticFoundations.msContextProd_eq_signed_one",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "msContextProd_isHermitian",
+          "qualified_name_hint": "QuantumOnticFoundations.msContextProd_isHermitian",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "msContextProd_sq_eq_one",
+          "qualified_name_hint": "QuantumOnticFoundations.msContextProd_sq_eq_one",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "msLineSign",
+          "qualified_name_hint": "QuantumOnticFoundations.msLineSign",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "peresMerminQuantumScore",
+          "qualified_name_hint": "QuantumOnticFoundations.peresMerminQuantumScore",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "peresMerminQuantumScore_eq_explicit",
+          "qualified_name_hint": "QuantumOnticFoundations.peresMerminQuantumScore_eq_explicit",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_context_term_eq_one",
+          "qualified_name_hint": "QuantumOnticFoundations.quantum_context_term_eq_one",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_state_independent_six",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_state_independent_six",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "IsSignAssignment",
+          "qualified_name_hint": "QuantumOnticFoundations.IsSignAssignment",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "assignmentToBool",
+          "qualified_name_hint": "QuantumOnticFoundations.assignmentToBool",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "classicalLineProd",
+          "qualified_name_hint": "QuantumOnticFoundations.classicalLineProd",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "peresMerminClassicalScore",
+          "qualified_name_hint": "QuantumOnticFoundations.peresMerminClassicalScore",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "sign_assignmentToBool",
+          "qualified_name_hint": "QuantumOnticFoundations.sign_assignmentToBool",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "classicalLineProd_eq_sign_parity",
+          "qualified_name_hint": "QuantumOnticFoundations.classicalLineProd_eq_sign_parity",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "paritySystem_met_eq_true_iff_support",
+          "qualified_name_hint": "QuantumOnticFoundations.paritySystem_met_eq_true_iff_support",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "classicalLineTerm_eq_cond",
+          "qualified_name_hint": "QuantumOnticFoundations.classicalLineTerm_eq_cond",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_ite_one_neg_one",
+          "qualified_name_hint": "QuantumOnticFoundations.list_sum_ite_one_neg_one",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "peresMerminClassicalScore_eq_met_count",
+          "qualified_name_hint": "QuantumOnticFoundations.peresMerminClassicalScore_eq_met_count",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_noncontextual_le_four",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_noncontextual_le_four",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_no_noncontextual_assignment",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_no_noncontextual_assignment",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_list_mixture_le_four",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_list_mixture_le_four",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_convex_mixture_le_four",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_convex_mixture_le_four",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "magicSquare_linearGluing_not_glues",
+          "qualified_name_hint": "QuantumOnticFoundations.magicSquare_linearGluing_not_glues",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "magicSquareLineWitness",
+          "qualified_name_hint": "QuantumOnticFoundations.magicSquareLineWitness",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "magicSquare_indexed_world_not_glues",
+          "qualified_name_hint": "QuantumOnticFoundations.magicSquare_indexed_world_not_glues",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "fiveContextBoolAssignment",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextBoolAssignment",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "fiveContextAssignment",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextAssignment",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "fiveContextAssignment_isSign",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextAssignment_isSign",
+          "line": 502
+        },
+        {
+          "kind": "def",
+          "name": "lineEq",
+          "qualified_name_hint": "QuantumOnticFoundations.lineEq",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "lineEq_eq_true_iff",
+          "qualified_name_hint": "QuantumOnticFoundations.lineEq_eq_true_iff",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "fiveContextBoolAssignment_support_all",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextBoolAssignment_support_all",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "fiveContextBoolAssignment_fails_dropped",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextBoolAssignment_fails_dropped",
+          "line": 562
+        },
+        {
+          "kind": "theorem",
+          "name": "assignmentToBool_fiveContextAssignment",
+          "qualified_name_hint": "QuantumOnticFoundations.assignmentToBool_fiveContextAssignment",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_five_contexts_satisfiable",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_five_contexts_satisfiable",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "fiveContextAssignment_fails_dropped_line",
+          "qualified_name_hint": "QuantumOnticFoundations.fiveContextAssignment_fails_dropped_line",
+          "line": 636
+        },
+        {
+          "kind": "inductive",
+          "name": "MagicSquareModel",
+          "qualified_name_hint": "QuantumOnticFoundations.MagicSquareModel",
+          "line": 651
+        },
+        {
+          "kind": "def",
+          "name": "msModelLineExpectation",
+          "qualified_name_hint": "QuantumOnticFoundations.msModelLineExpectation",
+          "line": 656
+        },
+        {
+          "kind": "def",
+          "name": "msModelScore",
+          "qualified_name_hint": "QuantumOnticFoundations.msModelScore",
+          "line": 661
+        },
+        {
+          "kind": "def",
+          "name": "magicSquareFiveContextSplit",
+          "qualified_name_hint": "QuantumOnticFoundations.magicSquareFiveContextSplit",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_operational_situational_split",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_operational_situational_split",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "peres_mermin_refutes_five_context_classifier",
+          "qualified_name_hint": "QuantumOnticFoundations.peres_mermin_refutes_five_context_classifier",
+          "line": 709
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "inductive": 1,
+        "theorem": 42
       },
       "textual_markers": {
         "sorry": [],
@@ -380820,6 +383378,415 @@
       },
       "print_axioms_commands": 0
     },
+    "7df005825374c05c2edd03f478ae6b5b3a180865ddbb2255922a96c5b1a1f38c": {
+      "byte_size": 50379,
+      "line_count": 967,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Topology.Order.IntermediateValue"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "ketProd",
+          "qualified_name_hint": "QuantumOnticFoundations.ketProd",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "ketProd_norm",
+          "qualified_name_hint": "QuantumOnticFoundations.ketProd_norm",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "densityPure_ketProd_eq_kronecker",
+          "qualified_name_hint": "QuantumOnticFoundations.densityPure_ketProd_eq_kronecker",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "pureProj_mul_pureState_trace",
+          "qualified_name_hint": "QuantumOnticFoundations.pureProj_mul_pureState_trace",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "pureProj_mul_pureState_trace_re_eq_zero",
+          "qualified_name_hint": "QuantumOnticFoundations.pureProj_mul_pureState_trace_re_eq_zero",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "isOrthoProjFamily_of_orthonormal_equiv",
+          "qualified_name_hint": "QuantumOnticFoundations.isOrthoProjFamily_of_orthonormal_equiv",
+          "line": 100
+        },
+        {
+          "kind": "structure",
+          "name": "OnticProductModel",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticProductModel",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "OnticProductModel.prodWeight",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticProductModel.prodWeight",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "OnticProductModel.prodWeight_nonneg",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticProductModel.prodWeight_nonneg",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "OnticProductModel.ReproducesBorn",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticProductModel.ReproducesBorn",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "OnticProductModel.reproduces_of_fintype",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticProductModel.reproduces_of_fintype",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "OnticOverlapWitness",
+          "qualified_name_hint": "QuantumOnticFoundations.OnticOverlapWitness",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "onticOverlapWitness_of_fintype_min_sum",
+          "qualified_name_hint": "QuantumOnticFoundations.onticOverlapWitness_of_fintype_min_sum",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "no_epistemic_overlap_of_antidistinguishable",
+          "qualified_name_hint": "QuantumOnticFoundations.no_epistemic_overlap_of_antidistinguishable",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "pbrTwoCopyBasisKet",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyBasisKet",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrTwoCopyBasisKet_eval",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyBasisKet_eval",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_two_copy_basis_orthonormal",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_two_copy_basis_orthonormal",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "pbrTwoCopyProj",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyProj",
+          "line": 290
+        },
+        {
+          "kind": "def",
+          "name": "fin4EquivFin2Prod",
+          "qualified_name_hint": "QuantumOnticFoundations.fin4EquivFin2Prod",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_two_copy_proj_complete",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_two_copy_proj_complete",
+          "line": 301
+        },
+        {
+          "kind": "def",
+          "name": "pbrTwoCopyInputKet",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyInputKet",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "pbrTwoCopyInputState",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyInputState",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrTwoCopyInputKet_norm",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyInputKet_norm",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrTwoCopyInputState_mat_eq",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyInputState_mat_eq",
+          "line": 321
+        },
+        {
+          "kind": "def",
+          "name": "pbrTwoCopyIndex",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrTwoCopyIndex",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_two_copy_antidistinguishable",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_two_copy_antidistinguishable",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_two_copy_no_epistemic_overlap",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_two_copy_no_epistemic_overlap_fintype",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap_fintype",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "one_add_mul_le_pow_nonneg",
+          "qualified_name_hint": "QuantumOnticFoundations.one_add_mul_le_pow_nonneg",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_exists_n_and_phase",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_exists_n_and_phase",
+          "line": 402
+        },
+        {
+          "kind": "def",
+          "name": "hadamardEntry",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardEntry",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "hadamardN",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardN",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardEntry_sum_mul",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardEntry_sum_mul",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardN_isHermitian",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardN_isHermitian",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardN_mul_self",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardN_mul_self",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardN_isUnitary",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardN_isUnitary",
+          "line": 509
+        },
+        {
+          "kind": "def",
+          "name": "hammingWeight",
+          "qualified_name_hint": "QuantumOnticFoundations.hammingWeight",
+          "line": 513
+        },
+        {
+          "kind": "def",
+          "name": "diagPhaseEntry",
+          "qualified_name_hint": "QuantumOnticFoundations.diagPhaseEntry",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "diagPhase",
+          "qualified_name_hint": "QuantumOnticFoundations.diagPhase",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "star_mul_self_of_norm_eq_one",
+          "qualified_name_hint": "QuantumOnticFoundations.star_mul_self_of_norm_eq_one",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "diagPhase_isUnitary",
+          "qualified_name_hint": "QuantumOnticFoundations.diagPhase_isUnitary",
+          "line": 533
+        },
+        {
+          "kind": "def",
+          "name": "pbrGeneralUnitary",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralUnitary",
+          "line": 580
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrGeneralUnitary_isUnitary",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralUnitary_isUnitary",
+          "line": 585
+        },
+        {
+          "kind": "def",
+          "name": "pbrGeneralBasisKet",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralBasisKet",
+          "line": 606
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrGeneralBasisKet_orthonormal",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralBasisKet_orthonormal",
+          "line": 611
+        },
+        {
+          "kind": "def",
+          "name": "pbrGeneralProj",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralProj",
+          "line": 622
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_general_proj_complete",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_general_proj_complete",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "pbrAngleKet",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrAngleKet",
+          "line": 633
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrAngleKet_norm",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrAngleKet_norm",
+          "line": 637
+        },
+        {
+          "kind": "def",
+          "name": "pbrProdKet",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrProdKet",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrProdKet_norm",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrProdKet_norm",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardEntry_mul_pbrAngleKet",
+          "qualified_name_hint": "QuantumOnticFoundations.hadamardEntry_mul_pbrAngleKet",
+          "line": 682
+        },
+        {
+          "kind": "theorem",
+          "name": "pbrGeneralBasisKet_orthogonal_of_phase",
+          "qualified_name_hint": "QuantumOnticFoundations.pbrGeneralBasisKet_orthogonal_of_phase",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_general_angle_antidistinguishable",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_general_angle_antidistinguishable",
+          "line": 764
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_general_angle_no_epistemic_overlap",
+          "qualified_name_hint": "QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap",
+          "line": 785
+        },
+        {
+          "kind": "def",
+          "name": "singleCopyMu",
+          "qualified_name_hint": "QuantumOnticFoundations.singleCopyMu",
+          "line": 809
+        },
+        {
+          "kind": "def",
+          "name": "singleCopyRespZ",
+          "qualified_name_hint": "QuantumOnticFoundations.singleCopyRespZ",
+          "line": 814
+        },
+        {
+          "kind": "def",
+          "name": "singleCopyRespX",
+          "qualified_name_hint": "QuantumOnticFoundations.singleCopyRespX",
+          "line": 819
+        },
+        {
+          "kind": "def",
+          "name": "singleCopyZModel",
+          "qualified_name_hint": "QuantumOnticFoundations.singleCopyZModel",
+          "line": 824
+        },
+        {
+          "kind": "def",
+          "name": "singleCopyXModel",
+          "qualified_name_hint": "QuantumOnticFoundations.singleCopyXModel",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "single_copy_epistemic_overlap_min_sum",
+          "qualified_name_hint": "QuantumOnticFoundations.single_copy_epistemic_overlap_min_sum",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "single_copy_epistemic_overlap_possible",
+          "qualified_name_hint": "QuantumOnticFoundations.single_copy_epistemic_overlap_possible",
+          "line": 863
+        },
+        {
+          "kind": "def",
+          "name": "deterministicOnticPBRModel",
+          "qualified_name_hint": "QuantumOnticFoundations.deterministicOnticPBRModel",
+          "line": 924
+        },
+        {
+          "kind": "theorem",
+          "name": "deterministicOnticPBRModel_reproducesBorn",
+          "qualified_name_hint": "QuantumOnticFoundations.deterministicOnticPBRModel_reproducesBorn",
+          "line": 944
+        }
+      ],
+      "declaration_counts": {
+        "def": 26,
+        "structure": 1,
+        "theorem": 37
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7df5297d602e8ea3693d7e661715f8255d1163d82b926e657af24e5fcf821f11": {
       "byte_size": 2623,
       "line_count": 49,
@@ -382698,6 +385665,222 @@
         "def": 4,
         "structure": 3,
         "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7f74610489facefa1e62761cfa8a28487009396f4923f4ff034f7ef2c489362e": {
+      "byte_size": 33251,
+      "line_count": 636,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "CausalSpaceProjection.SituationalDiscrimination",
+        "InevitableLaws.WaveParticleComplementarity",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "collapseEnvProb",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseEnvProb",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseEnvProb_bounds",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseEnvProb_bounds",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseEnvProb_lt_one",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseEnvProb_lt_one",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_complex_sqrt_sq",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_complex_sqrt_sq",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "collapseChannel",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "collapseApply",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseApply",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseChannel_apply_entry",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel_apply_entry",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseChannel_diag",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel_diag",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseChannel_offdiag",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel_offdiag",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseChannel_zero_eq_id",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel_zero_eq_id",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseChannel_semigroup",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseChannel_semigroup",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "collapseEnvBath",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseEnvBath",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_visibility_eq_exp_neg",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_visibility_eq_exp_neg",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_traceDist_from_unitary",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_traceDist_from_unitary",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_rate_upper_bound_from_visibility",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_rate_upper_bound_from_visibility",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_stinespring_cz_realization",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_stinespring_cz_realization",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_entropy_production_pos",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_entropy_production_pos",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "collapseHeatingDrift",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseHeatingDrift",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "collapseHeating_pos",
+          "qualified_name_hint": "QuantumOnticFoundations.collapseHeating_pos",
+          "line": 450
+        },
+        {
+          "kind": "structure",
+          "name": "CollapseModelParams",
+          "qualified_name_hint": "QuantumOnticFoundations.CollapseModelParams",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "CollapseModelParams.planckScale",
+          "qualified_name_hint": "QuantumOnticFoundations.CollapseModelParams.planckScale",
+          "line": 472
+        },
+        {
+          "kind": "theorem",
+          "name": "CollapseModelParams.planckScale_pos",
+          "qualified_name_hint": "QuantumOnticFoundations.CollapseModelParams.planckScale_pos",
+          "line": 475
+        },
+        {
+          "kind": "structure",
+          "name": "UnitaryDynamicsContext",
+          "qualified_name_hint": "QuantumOnticFoundations.UnitaryDynamicsContext",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "PureUnitaryStructureLaw",
+          "qualified_name_hint": "QuantumOnticFoundations.PureUnitaryStructureLaw",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "pureUnitaryStructureLaw_holds",
+          "qualified_name_hint": "QuantumOnticFoundations.pureUnitaryStructureLaw_holds",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_scale_paramIndep_firewall",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_scale_paramIndep_firewall",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "ketPlus_projXPlus_eval",
+          "qualified_name_hint": "QuantumOnticFoundations.ketPlus_projXPlus_eval",
+          "line": 537
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_ketPlus_projXPlus_eval",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_ketPlus_projXPlus_eval",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "collapsePointerSplit",
+          "qualified_name_hint": "QuantumOnticFoundations.collapsePointerSplit",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_label_vs_falsifiable_collapse_dichotomy",
+          "qualified_name_hint": "QuantumOnticFoundations.pure_label_vs_falsifiable_collapse_dichotomy",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_blind_on_pointer_only_or_zero_time",
+          "qualified_name_hint": "QuantumOnticFoundations.collapse_blind_on_pointer_only_or_zero_time",
+          "line": 616
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 2,
+        "theorem": 21
       },
       "textual_markers": {
         "sorry": [],
@@ -425347,6 +428530,198 @@
       },
       "print_axioms_commands": 0
     },
+    "8e04e92335723532a23553d8bebf12c44e90eb4ae386818b6835e3ee0a29bf54": {
+      "byte_size": 21139,
+      "line_count": 368,
+      "imports": [
+        "QuantumUniqueness.LocalOrthogonality",
+        "QuantumUniqueness.InformationCausality",
+        "QuantumUniqueness.EntropicObstruction",
+        "QuantumUniqueness.BlochBallUniqueness",
+        "QuantumUniqueness.BoxworldDynamicalTriviality",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "QuantumUniquenessSystem",
+          "qualified_name_hint": "QuantumUniqueness.QuantumUniquenessSystem",
+          "line": 80
+        },
+        {
+          "kind": "structure",
+          "name": "QuantumUniquenessLaw",
+          "qualified_name_hint": "QuantumUniqueness.QuantumUniquenessLaw",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_abs_le_one",
+          "qualified_name_hint": "QuantumUniqueness.inv_sqrt_two_abs_le_one",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "quantumUniquenessSystemWitness",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessSystemWitness",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_inhabited",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_inhabited",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_forces_tsirelson_and_dim",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_forces_tsirelson_and_dim",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_iso_lo2_clique",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_iso_lo2_clique",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_preserves_gbit_separability",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_preserves_gbit_separability",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_forbids_dim_four",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_forbids_dim_four",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumUniquenessLaw_forbids_prBox_state",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessLaw_forbids_prBox_state",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_inadmissible_under_uniqueness_law",
+          "qualified_name_hint": "QuantumUniqueness.prBox_inadmissible_under_uniqueness_law",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_joint_ic_and_entropy_refutation",
+          "qualified_name_hint": "QuantumUniqueness.prBox_joint_ic_and_entropy_refutation",
+          "line": 199
+        },
+        {
+          "kind": "abbrev",
+          "name": "BoxTrace",
+          "qualified_name_hint": "QuantumUniqueness.BoxTrace",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "boxPrefixOf",
+          "qualified_name_hint": "QuantumUniqueness.boxPrefixOf",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysDepolarizedIC",
+          "qualified_name_hint": "QuantumUniqueness.AlwaysDepolarizedIC",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "uniformBoxTrace",
+          "qualified_name_hint": "QuantumUniqueness.uniformBoxTrace",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "prReleaseTrace",
+          "qualified_name_hint": "QuantumUniqueness.prReleaseTrace",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformBoxTrace_always_depolarized_ic",
+          "qualified_name_hint": "QuantumUniqueness.uniformBoxTrace_always_depolarized_ic",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "prReleaseTrace_agrees",
+          "qualified_name_hint": "QuantumUniqueness.prReleaseTrace_agrees",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "prReleaseTrace_not_always_depolarized_ic",
+          "qualified_name_hint": "QuantumUniqueness.prReleaseTrace_not_always_depolarized_ic",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "EmpiricalPrefixMonitor",
+          "qualified_name_hint": "QuantumUniqueness.EmpiricalPrefixMonitor",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_prefix_monitor_sound_never_certifies",
+          "qualified_name_hint": "QuantumUniqueness.empirical_prefix_monitor_sound_never_certifies",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_uniqueness_firewall1_prefix_wall",
+          "qualified_name_hint": "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_uniqueness_open_frontier_wall",
+          "qualified_name_hint": "QuantumUniqueness.quantum_uniqueness_open_frontier_wall",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "quantumUniquenessFirewallWitness",
+          "qualified_name_hint": "QuantumUniqueness.quantumUniquenessFirewallWitness",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_uniqueness_firewall_not_entails",
+          "qualified_name_hint": "QuantumUniqueness.quantum_uniqueness_firewall_not_entails",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_uniqueness_param_indep_firewall",
+          "qualified_name_hint": "QuantumUniqueness.quantum_uniqueness_param_indep_firewall",
+          "line": 358
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 7,
+        "structure": 2,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8e072829c209edb0cfba24cabe017efbb008ed77f8c41087828cb452679c2490": {
       "byte_size": 928,
       "line_count": 12,
@@ -450807,6 +454182,102 @@
       "declaration_counts": {
         "def": 5,
         "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "98b659c11782a60d028fb0aeabfb1eec57d6da372bd1717ae41c9a8d61311491": {
+      "byte_size": 13357,
+      "line_count": 240,
+      "imports": [
+        "QuantumOnticFoundations.PBRTheorem",
+        "QuantumOnticFoundations.ContextualityMagicSquare",
+        "QuantumOnticFoundations.BornRuleUniqueness",
+        "QuantumOnticFoundations.ObjectiveCollapseBounds",
+        "Becoming.Kernel.Modal",
+        "Becoming.LinearGluing",
+        "OperationalSpace.Base",
+        "CausalSpaceProjection",
+        "ProjectionAudit.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "QuantumOnticConfig",
+          "qualified_name_hint": "QuantumOnticFoundations.QuantumOnticConfig",
+          "line": 60
+        },
+        {
+          "kind": "structure",
+          "name": "QuantumOnticLaw",
+          "qualified_name_hint": "QuantumOnticFoundations.QuantumOnticLaw",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumOnticLaw_holds",
+          "qualified_name_hint": "QuantumOnticFoundations.quantumOnticLaw_holds",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "plusEffectMeasure",
+          "qualified_name_hint": "QuantumOnticFoundations.plusEffectMeasure",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "quantumOnticConfigWitness",
+          "qualified_name_hint": "QuantumOnticFoundations.quantumOnticConfigWitness",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumOnticLaw_inhabited",
+          "qualified_name_hint": "QuantumOnticFoundations.quantumOnticLaw_inhabited",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_ontic_collapse_undetectability_window",
+          "qualified_name_hint": "QuantumOnticFoundations.quantum_ontic_collapse_undetectability_window",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_ontic_firewall1_empirical_correspondence",
+          "qualified_name_hint": "QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "quantumOnticFirewallWitness",
+          "qualified_name_hint": "QuantumOnticFoundations.quantumOnticFirewallWitness",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_ontic_firewall2_not_entails",
+          "qualified_name_hint": "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_ontic_cannot_entail_target",
+          "qualified_name_hint": "QuantumOnticFoundations.quantum_ontic_cannot_entail_target",
+          "line": 231
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "structure": 2,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -708259,6 +711730,392 @@
       "declaration_counts": {
         "def": 12,
         "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f3120d2b7315fd842ed011a14d83ad8d5072cbc347e398c423a2d0de9d559d5a": {
+      "byte_size": 37826,
+      "line_count": 766,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LOEvent",
+          "qualified_name_hint": "QuantumUniqueness.LOEvent",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "LocallyOrthogonal",
+          "qualified_name_hint": "QuantumUniqueness.LocallyOrthogonal",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "locallyOrthogonal_symm",
+          "qualified_name_hint": "QuantumUniqueness.locallyOrthogonal_symm",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "PairwiseLO",
+          "qualified_name_hint": "QuantumUniqueness.PairwiseLO",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "prBoxProb1",
+          "qualified_name_hint": "QuantumUniqueness.prBoxProb1",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "prBoxEventProb1",
+          "qualified_name_hint": "QuantumUniqueness.prBoxEventProb1",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "prBoxEventProb2",
+          "qualified_name_hint": "QuantumUniqueness.prBoxEventProb2",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "isoBoxProb1",
+          "qualified_name_hint": "QuantumUniqueness.isoBoxProb1",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "isoBoxEventProb2",
+          "qualified_name_hint": "QuantumUniqueness.isoBoxEventProb2",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "prBoxValid1",
+          "qualified_name_hint": "QuantumUniqueness.prBoxValid1",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "prBoxEventProb1_eq_of_valid",
+          "qualified_name_hint": "QuantumUniqueness.prBoxEventProb1_eq_of_valid",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "prBoxEventProb1_eq_of_invalid",
+          "qualified_name_hint": "QuantumUniqueness.prBoxEventProb1_eq_of_invalid",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "prBoxEventProb1_sum_eq_filter_length",
+          "qualified_name_hint": "QuantumUniqueness.prBoxEventProb1_sum_eq_filter_length",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_triple_ne_impossible",
+          "qualified_name_hint": "QuantumUniqueness.bool_triple_ne_impossible",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_eq_of_ne_left",
+          "qualified_name_hint": "QuantumUniqueness.bool_eq_of_ne_left",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_eq_ne_impossible",
+          "qualified_name_hint": "QuantumUniqueness.xor_eq_ne_impossible",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox1_lo_triple_impossible",
+          "qualified_name_hint": "QuantumUniqueness.prBox1_lo_triple_impossible",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox1_valid_pairwise_length_le_two",
+          "qualified_name_hint": "QuantumUniqueness.prBox1_valid_pairwise_length_le_two",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_satisfies_lo1",
+          "qualified_name_hint": "QuantumUniqueness.prBox_satisfies_lo1",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "vec4",
+          "qualified_name_hint": "QuantumUniqueness.vec4",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "mkLOEvent4",
+          "qualified_name_hint": "QuantumUniqueness.mkLOEvent4",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "lo2Clique",
+          "qualified_name_hint": "QuantumUniqueness.lo2Clique",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "lo2Clique_pairwise_lo",
+          "qualified_name_hint": "QuantumUniqueness.lo2Clique_pairwise_lo",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "lo2Clique_prBox_sum",
+          "qualified_name_hint": "QuantumUniqueness.lo2Clique_prBox_sum",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "prBox_two_copies_violates_lo2",
+          "qualified_name_hint": "QuantumUniqueness.prBox_two_copies_violates_lo2",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "lo2Clique_iso_sum",
+          "qualified_name_hint": "QuantumUniqueness.lo2Clique_iso_sum",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "isotropic_lo2_threshold",
+          "qualified_name_hint": "QuantumUniqueness.isotropic_lo2_threshold",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "tsirelson_satisfies_lo2_clique",
+          "qualified_name_hint": "QuantumUniqueness.tsirelson_satisfies_lo2_clique",
+          "line": 328
+        },
+        {
+          "kind": "def",
+          "name": "tensorProdMatrix",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorProdMatrix_mul",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix_mul",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorProdMatrix_conjTranspose",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix_conjTranspose",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorProdMatrix_eq_zero_of_factor",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix_eq_zero_of_factor",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorProdMatrix_isStarProjection",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix_isStarProjection",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "loTensorProj",
+          "qualified_name_hint": "QuantumUniqueness.loTensorProj",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "loTensorProj_isStarProjection",
+          "qualified_name_hint": "QuantumUniqueness.loTensorProj_isStarProjection",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "loTensorProj_mul_eq_zero",
+          "qualified_name_hint": "QuantumUniqueness.loTensorProj_mul_eq_zero",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_list_sum_eq_zero",
+          "qualified_name_hint": "QuantumUniqueness.mul_list_sum_eq_zero",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_mul_eq_zero",
+          "qualified_name_hint": "QuantumUniqueness.list_sum_mul_eq_zero",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_map_sum_mul_re",
+          "qualified_name_hint": "QuantumUniqueness.trace_map_sum_mul_re",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_pairwise_ortho_starProj",
+          "qualified_name_hint": "QuantumUniqueness.sum_pairwise_ortho_starProj",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_projective_satisfies_lo",
+          "qualified_name_hint": "QuantumUniqueness.quantum_projective_satisfies_lo",
+          "line": 500
+        },
+        {
+          "kind": "abbrev",
+          "name": "BipartiteTable",
+          "qualified_name_hint": "QuantumUniqueness.BipartiteTable",
+          "line": 536
+        },
+        {
+          "kind": "def",
+          "name": "IsNormalizedNonneg",
+          "qualified_name_hint": "QuantumUniqueness.IsNormalizedNonneg",
+          "line": 539
+        },
+        {
+          "kind": "def",
+          "name": "IsNoSignaling",
+          "qualified_name_hint": "QuantumUniqueness.IsNoSignaling",
+          "line": 543
+        },
+        {
+          "kind": "def",
+          "name": "SatisfiesLO1",
+          "qualified_name_hint": "QuantumUniqueness.SatisfiesLO1",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "SatisfiesLO2",
+          "qualified_name_hint": "QuantumUniqueness.SatisfiesLO2",
+          "line": 553
+        },
+        {
+          "kind": "def",
+          "name": "tableChshCorr",
+          "qualified_name_hint": "QuantumUniqueness.tableChshCorr",
+          "line": 559
+        },
+        {
+          "kind": "def",
+          "name": "chshValue",
+          "qualified_name_hint": "QuantumUniqueness.chshValue",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "SatisfiesTsirelsonCeiling",
+          "qualified_name_hint": "QuantumUniqueness.SatisfiesTsirelsonCeiling",
+          "line": 568
+        },
+        {
+          "kind": "def",
+          "name": "StaticLOAndTsirelson",
+          "qualified_name_hint": "QuantumUniqueness.StaticLOAndTsirelson",
+          "line": 573
+        },
+        {
+          "kind": "def",
+          "name": "staticLawWithModelTag",
+          "qualified_name_hint": "QuantumUniqueness.staticLawWithModelTag",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "staticLawWithModelTag_paramIndep",
+          "qualified_name_hint": "QuantumUniqueness.staticLawWithModelTag_paramIndep",
+          "line": 585
+        },
+        {
+          "kind": "def",
+          "name": "compBasisProj",
+          "qualified_name_hint": "QuantumUniqueness.compBasisProj",
+          "line": 590
+        },
+        {
+          "kind": "def",
+          "name": "compBasisFamily",
+          "qualified_name_hint": "QuantumUniqueness.compBasisFamily",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "compBasisFamily_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumUniqueness.compBasisFamily_isOrthoProjFamily",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorProdMatrix_compBasis_trace_maxMixed",
+          "qualified_name_hint": "QuantumUniqueness.tensorProdMatrix_compBasis_trace_maxMixed",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "compBasis_prob_independent_of_settings",
+          "qualified_name_hint": "QuantumUniqueness.compBasis_prob_independent_of_settings",
+          "line": 664
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformBox_satisfies_staticLOAndTsirelson",
+          "qualified_name_hint": "QuantumUniqueness.uniformBox_satisfies_staticLOAndTsirelson",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "almost_quantum_lo_boundary_firewall",
+          "qualified_name_hint": "QuantumUniqueness.almost_quantum_lo_boundary_firewall",
+          "line": 740
+        },
+        {
+          "kind": "theorem",
+          "name": "almost_quantum_static_law_cannot_separate",
+          "qualified_name_hint": "QuantumUniqueness.almost_quantum_static_law_cannot_separate",
+          "line": 755
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 24,
+        "structure": 1,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],
