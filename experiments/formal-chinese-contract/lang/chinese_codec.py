@@ -48,8 +48,10 @@ from .ast_schema import (
     TemporalContrast,
     XRayDiagnosis,
     XRayTag,
+    iter_term_children,
     walk_terms,
 )
+from .contract_vm import verify_doc
 
 
 class ChineseCodecError(ValueError):
@@ -108,8 +110,53 @@ def _fmt_fw_clause(tag_zh: str, fw: FirewallClause) -> str:
 # ---------------------------------------------------------------------------
 
 
-def render_term(term: FormalTerm) -> str:
-    """Render any of the 30 `FormalTerm` constructs into lossless Formal Chinese."""
+_ZH_DIGITS = "零一二三四五六七八九"
+_ZH_NUMERAL_CHARS = frozenset("零一二三四五六七八九十百千万0123456789")
+
+
+def _zh_numeral(n: int) -> str:
+    """Format a positive integer into clean Classical/Modern Chinese numerals (1 -> 一, 12 -> 十二)."""
+    if n <= 0:
+        raise ChineseCodecError(f"Binding index must be positive, got {n}")
+    if n < 10:
+        return _ZH_DIGITS[n]
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        head = "十" if tens == 1 else f"{_ZH_DIGITS[tens]}十"
+        return head if ones == 0 else f"{head}{_ZH_DIGITS[ones]}"
+    if n < 1000:
+        hundreds, rem = divmod(n, 100)
+        head = f"{_ZH_DIGITS[hundreds]}百"
+        if rem == 0:
+            return head
+        if rem < 10:
+            return f"{head}零{_ZH_DIGITS[rem]}"
+        if rem < 20:
+            return f"{head}一{_zh_numeral(rem)}"
+        return f"{head}{_zh_numeral(rem)}"
+    return str(n)
+
+
+def _term_depth(term: FormalTerm) -> int:
+    """Compute structural nesting depth of a `FormalTerm` (`0` for leaves)."""
+    children = tuple(iter_term_children(term))
+    if not children:
+        return 0
+    return 1 + max(_term_depth(c) for c in children)
+
+
+def _term_key(term: FormalTerm) -> tuple[type[FormalTerm], FormalTerm]:
+    """Type-safe hashable memo key avoiding Python `int`/`Fraction`/`bool` cross-type collisions."""
+    return (type(term), term)
+
+
+def _render_with_child_refs(
+    term: FormalTerm,
+    child_strs: list[str],
+    *,
+    prose_clauses: bool = False,
+) -> str:
+    """Render `term` substituting pre-rendered strings for its direct children (in `iter_term_children` order)."""
     if isinstance(term, Carrier):
         if term.stratum == "S1":
             return f"载「{_escape_q(term.name)}」"
@@ -117,71 +164,72 @@ def render_term(term: FormalTerm) -> str:
     if isinstance(term, Dyn):
         if term.body is None:
             return f"化「{_escape_q(term.name)}」"
-        return f"化「{_escape_q(term.name)}」（{render_term(term.body)}）"
+        return f"化「{_escape_q(term.name)}」（{child_strs[0]}）"
     if isinstance(term, Seq):
-        return f"（{render_term(term.first)} 而 {render_term(term.second)}）"
+        if prose_clauses:
+            return f"{child_strs[0]} 而 {child_strs[1]}"
+        return f"（{child_strs[0]} 而 {child_strs[1]}）"
     if isinstance(term, Meet):
-        return f"（{render_term(term.left)} 合 {render_term(term.right)}）"
+        if prose_clauses:
+            return f"{child_strs[0]} 合 {child_strs[1]}"
+        return f"（{child_strs[0]} 合 {child_strs[1]}）"
     if isinstance(term, Quot):
         flag = "" if term.blindness_declared else "｜未明盲区"
-        return f"商〔「{_escape_q(term.projection)}」{flag}〕（{render_term(term.body)}）"
+        if prose_clauses:
+            return f"商〔「{_escape_q(term.projection)}」{flag}〕：{child_strs[0]}"
+        return f"商〔「{_escape_q(term.projection)}」{flag}〕（{child_strs[0]}）"
     if isinstance(term, Fixpoint):
-        return f"核〔「{_escape_q(term.mode)}」〕（{render_term(term.body)}）"
+        return f"核〔「{_escape_q(term.mode)}」〕（{child_strs[0]}）"
     if isinstance(term, Box):
-        return f"必（{render_term(term.rel)}；{render_term(term.body)}）"
+        if prose_clauses:
+            return f"必〔依 {child_strs[0]}〕：{child_strs[1]}"
+        return f"必（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, OpenFuture):
-        if term.horizon == 1:
-            return f"返（{render_term(term.body)}）"
-        return f"返〔步={term.horizon}〕（{render_term(term.body)}）"
+        head = "返" if term.horizon == 1 else f"返〔步={term.horizon}〕"
+        if prose_clauses:
+            return f"{head}：{child_strs[0]}"
+        return f"{head}（{child_strs[0]}）"
     if isinstance(term, MetaLift):
-        return f"升〔「{_escape_q(term.label)}」〕（{render_term(term.body)}）"
+        return f"升〔「{_escape_q(term.label)}」〕（{child_strs[0]}）"
     if isinstance(term, ContextIndex):
-        return f"位〔「{_escape_q(term.context)}」〕（{render_term(term.body)}）"
+        return f"位〔「{_escape_q(term.context)}」〕（{child_strs[0]}）"
     if isinstance(term, SenseTagged):
         head = f"义境〔「{_escape_q(term.glyph)}」＠「{_escape_q(term.sense)}」｜宗「{_escape_q(term.tradition)}」〕"
         if term.body is None:
             return head
-        return f"{head}（{render_term(term.body)}）"
+        return f"{head}（{child_strs[0]}）"
     if isinstance(term, RolePred):
-        return f"名动〔「{_escape_q(term.noun)}」〕（{render_term(term.predicate)}）"
+        return f"名动〔「{_escape_q(term.noun)}」〕（{child_strs[0]}）"
     if isinstance(term, Putative):
-        return f"意动〔「{_escape_q(term.verb)}」〕（{render_term(term.target)}）"
+        return f"意动〔「{_escape_q(term.verb)}」〕（{child_strs[0]}）"
     if isinstance(term, Causative):
-        return f"使动〔「{_escape_q(term.verb)}」〕（{render_term(term.target)}）"
+        return f"使动〔「{_escape_q(term.verb)}」〕（{child_strs[0]}）"
     if isinstance(term, DistCross):
-        subs = "；".join(render_term(s) for s in term.subjects)
-        preds = "；".join(render_term(p) for p in term.predicates)
+        n_sub = len(term.subjects)
+        subs = "；".join(child_strs[:n_sub])
+        preds = "；".join(child_strs[n_sub:])
         return f"互文（〔{subs}〕；〔{preds}〕）"
     if isinstance(term, DefSchema):
-        return (
-            f"释界〔「{_escape_q(term.schema_kind)}」〕"
-            f"（{render_term(term.definiendum)}；{render_term(term.definiens)}）"
-        )
+        return f"释界〔「{_escape_q(term.schema_kind)}」〕（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, Exemplar):
-        return (
-            f"比喻〔「{_escape_q(term.marker)}」〕"
-            f"（{render_term(term.source)}；{render_term(term.target)}）"
-        )
+        return f"比喻〔「{_escape_q(term.marker)}」〕（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, QuotedSpeech):
         return (
             f"引语〔「{_escape_q(term.speaker)}」→「{_escape_q(term.listener)}」"
-            f"｜态「{_escape_q(term.stance)}」〕（{render_term(term.content)}）"
+            f"｜态「{_escape_q(term.stance)}」〕（{child_strs[0]}）"
         )
     if isinstance(term, TemporalContrast):
         return (
             f"时对〔「{_escape_q(term.earlier_label)}」→「{_escape_q(term.later_label)}」〕"
-            f"（{render_term(term.before)}；{render_term(term.after)}）"
+            f"（{child_strs[0]}；{child_strs[1]}）"
         )
     if isinstance(term, RhetoricalFlip):
-        return (
-            f"反诘〔「{_escape_q(term.mode)}」〕"
-            f"（{render_term(term.surface)}；{render_term(term.intended)}）"
-        )
+        return f"反诘〔「{_escape_q(term.mode)}」〕（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, LexRank):
-        inner = " ＞ ".join(render_term(item) for item in term.items)
+        inner = " ＞ ".join(child_strs)
         return f"位序（{inner}）"
     if isinstance(term, Perspective):
-        return f"视点〔「{_escape_q(term.viewer)}」〕（{render_term(term.body)}）"
+        return f"视点〔「{_escape_q(term.viewer)}」〕（{child_strs[0]}）"
     if isinstance(term, RatioCmp):
         return (
             f"比域〔「{_escape_q(term.lhs_label)}」："
@@ -194,70 +242,213 @@ def render_term(term: FormalTerm) -> str:
         return (
             f"度证〔窗={term.horizon}｜权={_fmt_frac(term.weight)}"
             f"｜向「{_escape_q(term.direction)}」｜永证={_fmt_bool(term.eternal_claimed)}〕"
-            f"（{render_term(term.claim)}）"
+            f"（{child_strs[0]}）"
         )
     if isinstance(term, ScopeExtend):
-        return (
-            f"拓及（{render_term(term.source_scope)}；"
-            f"{render_term(term.target_scope)}；{render_term(term.relation)}）"
-        )
+        return f"拓及（{child_strs[0]}；{child_strs[1]}；{child_strs[2]}）"
     if isinstance(term, Firewall1Guard):
         return (
             f"防火一〔监「{_escape_q(term.monitor)}」｜窗={term.horizon}"
-            f"｜永证={_fmt_bool(term.eternal_claimed)}〕（{render_term(term.body)}）"
+            f"｜永证={_fmt_bool(term.eternal_claimed)}〕（{child_strs[0]}）"
         )
     if isinstance(term, Firewall2MetaDenial):
-        return f"防火二元否（{render_term(term.law)}；{render_term(term.target)}）"
+        return f"防火二元否（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, Firewall2PositiveEntail):
-        return f"防火二正推（{render_term(term.law)}；{render_term(term.target)}）"
+        return f"防火二正推（{child_strs[0]}；{child_strs[1]}）"
     if isinstance(term, SelfReplayRule):
-        return f"自复闭环〔源「{_escape_q(term.source_log)}」〕（{render_term(term.body)}）"
+        return f"自复闭环〔源「{_escape_q(term.source_log)}」〕（{child_strs[0]}）"
     if isinstance(term, AnchoredRenewalRule):
-        return (
+        head = (
             f"锚定续生〔锚「{_escape_q(term.anchor_channel)}」"
             f"｜储={_fmt_frac(term.reserve)}｜底={_fmt_frac(term.floor)}｜耗={_fmt_frac(term.draw)}"
             f"｜序读={_fmt_bool(term.requires_fresh_reread)}｜可撤={_fmt_bool(term.revocable)}〕"
-            f"（{render_term(term.body)}）"
         )
+        if prose_clauses:
+            return f"{head}：{child_strs[0]}"
+        return f"{head}（{child_strs[0]}）"
     raise ChineseCodecError(f"Unsupported FormalTerm type: {type(term).__name__}")
 
 
-def render_chinese(doc: FormalChineseDoc) -> str:
-    """Render a `FormalChineseDoc` into human-readable, 100%-lossless Formal Chinese."""
+def render_term(term: FormalTerm) -> str:
+    """Render any of the 30 `FormalTerm` constructs into lossless compact Formal Chinese."""
+    child_strs = [render_term(c) for c in iter_term_children(term)]
+    return _render_with_child_refs(term, child_strs, prose_clauses=False)
+
+
+class _ProsePlanner:
+    """Hoist nested sub-expressions (`depth > 1`) into `【令】` bindings and flatten top-level clauses."""
+
+    def __init__(self) -> None:
+        self.bindings: list[tuple[str, str]] = []
+        self.memo: dict[tuple[type[FormalTerm], FormalTerm], str] = {}
+
+    def ensure_bound(self, term: FormalTerm) -> str:
+        """Return existing `义k` binding or hoist `term` (with its compound children hoisted first)."""
+        key = _term_key(term)
+        if key in self.memo:
+            return self.memo[key]
+        child_strs = [self.atom_or_bound(c) for c in iter_term_children(term)]
+        rhs = _render_with_child_refs(term, child_strs, prose_clauses=True)
+        name = f"义{_zh_numeral(len(self.bindings) + 1)}"
+        self.memo[key] = name
+        self.bindings.append((name, rhs))
+        return name
+
+    def atom_or_bound(self, term: FormalTerm) -> str:
+        if _term_depth(term) == 0:
+            return render_term(term)
+        return self.ensure_bound(term)
+
+    def _flatten_chain(self, term: FormalTerm, op_cls: type[Seq] | type[Meet]) -> list[FormalTerm]:
+        items: list[FormalTerm] = []
+        cur: FormalTerm = term
+        while isinstance(cur, op_cls):
+            if isinstance(cur, Seq):
+                items.append(cur.first)
+                cur = cur.second
+            else:
+                items.append(cur.left)
+                cur = cur.right
+        items.append(cur)
+        return items
+
+    def render_top(self, term: FormalTerm, indent: str) -> str:
+        """Render a top-level clause, hoisting compound subterms if `depth > 1` and flattening clauses."""
+        if isinstance(term, (Seq, Meet)):
+            op_glyph = "而" if isinstance(term, Seq) else "合"
+            chain = self._flatten_chain(term, type(term))
+            rendered_items = [self.atom_or_bound(item) for item in chain]
+            if len(rendered_items) == 2 and sum(len(s) for s in rendered_items) <= 44:
+                return f"{rendered_items[0]} {op_glyph} {rendered_items[1]}"
+            lines = [rendered_items[0]]
+            for item_s in rendered_items[1:]:
+                lines.append(f"{indent}{op_glyph} {item_s}")
+            return "\n".join(lines)
+
+        if isinstance(term, (AnchoredRenewalRule, Quot, OpenFuture)):
+            if isinstance(term, AnchoredRenewalRule):
+                head = (
+                    f"锚定续生〔锚「{_escape_q(term.anchor_channel)}」"
+                    f"｜储={_fmt_frac(term.reserve)}｜底={_fmt_frac(term.floor)}｜耗={_fmt_frac(term.draw)}"
+                    f"｜序读={_fmt_bool(term.requires_fresh_reread)}｜可撤={_fmt_bool(term.revocable)}〕："
+                )
+            elif isinstance(term, Quot):
+                flag = "" if term.blindness_declared else "｜未明盲区"
+                head = f"商〔「{_escape_q(term.projection)}」{flag}〕："
+            else:
+                head = "返：" if term.horizon == 1 else f"返〔步={term.horizon}〕："
+            body = term.body
+            if isinstance(body, (Seq, Meet)):
+                body_str = self.render_top(body, indent + "  ")
+                return f"{head}\n{indent}  {body_str}"
+            if _term_depth(body) <= 1:
+                child_strs = [render_term(c) for c in iter_term_children(body)]
+                body_str = _render_with_child_refs(body, child_strs, prose_clauses=True)
+                return f"{head}{body_str}"
+            body_ref = self.ensure_bound(body)
+            return f"{head}{body_ref}"
+
+        if isinstance(term, Box):
+            rel_s = self.atom_or_bound(term.rel)
+            head = f"必〔依 {rel_s}〕："
+            body = term.body
+            if isinstance(body, (Seq, Meet)):
+                body_str = self.render_top(body, indent + "  ")
+                return f"{head}\n{indent}  {body_str}"
+            if _term_depth(body) <= 1:
+                child_strs = [render_term(c) for c in iter_term_children(body)]
+                body_str = _render_with_child_refs(body, child_strs, prose_clauses=True)
+                return f"{head}{body_str}"
+            body_ref = self.ensure_bound(body)
+            return f"{head}{body_ref}"
+
+        if _term_depth(term) <= 1:
+            return render_term(term)
+
+        child_strs = [self.atom_or_bound(c) for c in iter_term_children(term)]
+        return _render_with_child_refs(term, child_strs, prose_clauses=False)
+
+
+def render_chinese(doc: FormalChineseDoc, *, style: str = "prose") -> str:
+    """Render a `FormalChineseDoc` into human-readable, 100%-lossless Formal Chinese.
+
+    `style="prose"` (default) hoists nested terms (`depth > 1`) into numbered `【令】` bindings
+    and flattens top-level `Seq`/`Meet`/`AnchoredRenewalRule`/`Quot`/`Box`/`OpenFuture` clauses.
+    `style="compact"` preserves the single-line inline representation.
+    """
+    if style not in ("prose", "compact"):
+        raise ChineseCodecError(f"Unsupported render_chinese style `{style}` (expected `prose` or `compact`)")
+
     cls_zh = "映射契证" if doc.doc_class == DocClass.CLASS_1_MAPPED.value else "照妖镜诊断"
-    lines: list[str] = [
+    header_lines: list[str] = [
         f"【契证 · {_escape_header(doc.title_zh)}】",
         f"【编号】「{_escape_q(doc.doc_id)}」",
         f"【类别】{cls_zh}",
         f"【层】「{_escape_q(doc.stratum)}」",
     ]
     if doc.source_ref:
-        lines.append(f"【出处】「{_escape_q(doc.source_ref)}」")
+        header_lines.append(f"【出处】「{_escape_q(doc.source_ref)}」")
     if doc.notes_zh:
-        lines.append(f"【说明】「{_escape_q(doc.notes_zh)}」")
+        header_lines.append(f"【说明】「{_escape_q(doc.notes_zh)}」")
 
-    lines.append("【前提】")
-    if doc.premises:
-        for idx, prem in enumerate(doc.premises, start=1):
-            lines.append(f"  {idx}. {render_term(prem)}")
+    if style == "compact":
+        lines = list(header_lines)
+        lines.append("【前提】")
+        if doc.premises:
+            for idx, prem in enumerate(doc.premises, start=1):
+                lines.append(f"  {idx}. {render_term(prem)}")
+        else:
+            lines.append("  （无）")
+
+        lines.append("【正文】")
+        lines.append(f"  {render_term(doc.body)}")
+
+        if doc.rules:
+            lines.append("【契约规则】")
+            for rule in doc.rules:
+                lines.append(
+                    f"  - 规则「{_escape_q(rule.rule_id)}」｜题「{_escape_q(rule.title_zh)}」"
+                    f"｜道「{_escape_q(rule.channel)}」｜人审={_fmt_bool(rule.requires_human_approval)}"
+                    f"｜自复={_fmt_bool(rule.allows_self_replay)}"
+                    f"｜储={_fmt_opt_frac(rule.reserve)}｜底={_fmt_opt_frac(rule.floor)}｜耗={_fmt_opt_frac(rule.draw)}："
+                )
+                lines.append(f"    条件：{render_term(rule.precondition)}")
+                lines.append(f"    动作：{render_term(rule.action)}")
+                lines.append(f"    后件：{render_term(rule.postcondition)}")
     else:
-        lines.append("  （无）")
+        planner = _ProsePlanner()
+        prem_strs: list[str] = [
+            f"  {idx}. {planner.render_top(prem, '     ')}"
+            for idx, prem in enumerate(doc.premises, start=1)
+        ]
+        body_str = planner.render_top(doc.body, "  ")
+        rule_blocks: list[str] = []
+        if doc.rules:
+            rule_blocks.append("【契约规则】")
+            for rule in doc.rules:
+                rule_blocks.append(
+                    f"  - 规则「{_escape_q(rule.rule_id)}」｜题「{_escape_q(rule.title_zh)}」"
+                    f"｜道「{_escape_q(rule.channel)}」｜人审={_fmt_bool(rule.requires_human_approval)}"
+                    f"｜自复={_fmt_bool(rule.allows_self_replay)}"
+                    f"｜储={_fmt_opt_frac(rule.reserve)}｜底={_fmt_opt_frac(rule.floor)}｜耗={_fmt_opt_frac(rule.draw)}："
+                )
+                rule_blocks.append(f"    条件：{planner.render_top(rule.precondition, '       ')}")
+                rule_blocks.append(f"    动作：{planner.render_top(rule.action, '       ')}")
+                rule_blocks.append(f"    后件：{planner.render_top(rule.postcondition, '       ')}")
 
-    lines.append("【正文】")
-    lines.append(f"  {render_term(doc.body)}")
-
-    if doc.rules:
-        lines.append("【契约规则】")
-        for rule in doc.rules:
-            lines.append(
-                f"  - 规则「{_escape_q(rule.rule_id)}」｜题「{_escape_q(rule.title_zh)}」"
-                f"｜道「{_escape_q(rule.channel)}」｜人审={_fmt_bool(rule.requires_human_approval)}"
-                f"｜自复={_fmt_bool(rule.allows_self_replay)}"
-                f"｜储={_fmt_opt_frac(rule.reserve)}｜底={_fmt_opt_frac(rule.floor)}｜耗={_fmt_opt_frac(rule.draw)}："
-            )
-            lines.append(f"    条件：{render_term(rule.precondition)}")
-            lines.append(f"    动作：{render_term(rule.action)}")
-            lines.append(f"    后件：{render_term(rule.postcondition)}")
+        lines = list(header_lines)
+        if planner.bindings:
+            lines.append("【令】")
+            for bname, brhs in planner.bindings:
+                lines.append(f"  令 {bname} := {brhs}")
+        lines.append("【前提】")
+        if prem_strs:
+            lines.extend(prem_strs)
+        else:
+            lines.append("  （无）")
+        lines.append("【正文】")
+        lines.append(f"  {body_str}")
+        lines.extend(rule_blocks)
 
     lines.append(_fmt_fw_clause("【防火一】", doc.firewall1))
     lines.append(_fmt_fw_clause("【防火二】", doc.firewall2))
@@ -285,6 +476,7 @@ class _Cursor:
         self.text = text
         self.pos = 0
         self.n = len(text)
+        self.bindings: dict[str, FormalTerm] = {}
 
     def skip_ws(self) -> None:
         while self.pos < self.n and self.text[self.pos].isspace():
@@ -311,6 +503,20 @@ class _Cursor:
             self.pos += len(s)
             return True
         return False
+
+    def read_binding_name(self) -> str:
+        self.skip_ws()
+        if not self.text.startswith("义", self.pos):
+            snippet = self.text[self.pos : self.pos + 16]
+            raise ChineseCodecError(f"Expected `义...` binding name near `{snippet}`")
+        start = self.pos
+        self.pos += 1
+        while self.pos < self.n and self.text[self.pos] in _ZH_NUMERAL_CHARS:
+            self.pos += 1
+        if self.pos == start + 1:
+            snippet = self.text[start : start + 16]
+            raise ChineseCodecError(f"Expected numeral after `义` near `{snippet}`")
+        return self.text[start : self.pos]
 
     def read_q(self) -> str:
         self.consume("「")
@@ -407,15 +613,28 @@ class _Cursor:
         raise ChineseCodecError(f"Expected comparison operator near `{snippet}`")
 
     def parse_term(self) -> FormalTerm:
+        return self.parse_clause()
+
+    def parse_clause(self) -> FormalTerm:
+        head = self._parse_atom_or_prefix()
+        if self.try_consume("而"):
+            rhs = self.parse_clause()
+            return Seq(first=head, second=rhs)
+        if self.try_consume("合"):
+            rhs = self.parse_clause()
+            return Meet(left=head, right=rhs)
+        return head
+
+    def _parse_atom_or_prefix(self) -> FormalTerm:
         self.skip_ws()
         if self.try_consume("（"):
-            left = self.parse_term()
+            left = self._parse_atom_or_prefix()
             if self.try_consume("而"):
-                right = self.parse_term()
+                right = self.parse_clause()
                 self.consume("）")
                 return Seq(first=left, second=right)
             if self.try_consume("合"):
-                right = self.parse_term()
+                right = self.parse_clause()
                 self.consume("）")
                 return Meet(left=left, right=right)
             snippet = self.text[self.pos : self.pos + 24]
@@ -489,9 +708,12 @@ class _Cursor:
             self.consume("可撤=")
             revocable = self.read_bool()
             self.consume("〕")
-            self.consume("（")
-            body = self.parse_term()
-            self.consume("）")
+            if self.try_consume("："):
+                body = self.parse_clause()
+            else:
+                self.consume("（")
+                body = self.parse_clause()
+                self.consume("）")
             return AnchoredRenewalRule(
                 anchor_channel=anchor_channel,
                 body=body,
@@ -516,6 +738,12 @@ class _Cursor:
                 body = self.parse_term()
                 self.consume("）")
             return SenseTagged(glyph=glyph, sense=sense, tradition=tradition, body=body)
+
+        if self.peek_str("义"):
+            bname = self.read_binding_name()
+            if bname not in self.bindings:
+                raise ChineseCodecError(f"Undefined `【令】` binding `{bname}`")
+            return self.bindings[bname]
 
         if self.try_consume("名动"):
             self.consume("〔")
@@ -725,9 +953,12 @@ class _Cursor:
                 self.consume("未明盲区")
                 blind = False
             self.consume("〕")
-            self.consume("（")
-            body = self.parse_term()
-            self.consume("）")
+            if self.try_consume("："):
+                body = self.parse_clause()
+            else:
+                self.consume("（")
+                body = self.parse_clause()
+                self.consume("）")
             return Quot(projection=proj, body=body, blindness_declared=blind)
 
         if self.try_consume("核"):
@@ -740,6 +971,12 @@ class _Cursor:
             return Fixpoint(mode=mode, body=body)
 
         if self.try_consume("必"):
+            if self.try_consume("〔依"):
+                rel = self.parse_clause()
+                self.consume("〕")
+                self.consume("：")
+                body = self.parse_clause()
+                return Box(rel=rel, body=body)
             self.consume("（")
             rel = self.parse_term()
             self.consume("；")
@@ -753,9 +990,12 @@ class _Cursor:
                 self.consume("步=")
                 horizon = self.read_int()
                 self.consume("〕")
-            self.consume("（")
-            body = self.parse_term()
-            self.consume("）")
+            if self.try_consume("："):
+                body = self.parse_clause()
+            else:
+                self.consume("（")
+                body = self.parse_clause()
+                self.consume("）")
             return OpenFuture(body=body, horizon=horizon)
 
         if self.try_consume("升"):
@@ -860,6 +1100,13 @@ def parse_chinese(text: str) -> FormalChineseDoc:
     notes_zh = ""
     if cur.try_consume("【说明】"):
         notes_zh = cur.read_q()
+
+    if cur.try_consume("【令】"):
+        while not cur.peek_str("【前提】"):
+            cur.consume("令")
+            bname = cur.read_binding_name()
+            cur.consume(":=")
+            cur.bindings[bname] = cur.parse_clause()
 
     cur.consume("【前提】")
     premises: list[FormalTerm] = []
@@ -1000,160 +1247,241 @@ def _lean_bool(b: bool) -> str:
     return "true" if b else "false"
 
 
-def _lean_int(n: int) -> str:
-    return f"({n} : Int)" if n < 0 else str(n)
+def _lean_sym(symtab: dict[str, int], label: str) -> int:
+    idx = symtab.get(label)
+    if idx is None:
+        idx = len(symtab)
+        symtab[label] = idx
+    return idx
 
 
-def _lean_rat(val: Fraction) -> str:
-    return f"({_lean_int(val.numerator)}, {_lean_int(val.denominator)})"
+def _lean_fold_seq(items: tuple[FormalTerm, ...], symtab: dict[str, int], empty_label: str) -> str:
+    if not items:
+        return f"FormalTerm.carrier {_lean_sym(symtab, empty_label)}"
+    acc = export_term_lean4(items[-1], symtab)
+    for item in reversed(items[:-1]):
+        acc = f"FormalTerm.seq ({export_term_lean4(item, symtab)}) ({acc})"
+    return acc
 
 
-def _lean_opt_term(t: FormalTerm | None) -> str:
-    if t is None:
-        return "none"
-    return f"(some ({export_term_lean4(t)}))"
-
-
-def _lean_list(items: tuple[FormalTerm, ...]) -> str:
+def _lean_list(items: tuple[FormalTerm, ...], symtab: dict[str, int]) -> str:
     if not items:
         return "[]"
-    inner = ", ".join(export_term_lean4(i) for i in items)
+    inner = ", ".join(export_term_lean4(i, symtab) for i in items)
     return f"[{inner}]"
 
 
-def export_term_lean4(term: FormalTerm) -> str:
-    """Emit Lean 4 `FormalChineseContract.FormalTerm` AST expression."""
+def export_term_lean4(term: FormalTerm, symtab: dict[str, int] | None = None) -> str:
+    """Emit Lean 4 `FormalChineseContract.FormalTerm` AST expression matching `Syntax.lean`'s 30 constructors."""
+    st = symtab if symtab is not None else {}
+
     if isinstance(term, Carrier):
-        return f"FormalTerm.carrier {_lean_str(term.name)} {_lean_str(term.stratum)}"
+        cid = _lean_sym(st, f"carrier:{term.stratum}:{term.name}")
+        return f"FormalTerm.carrier {cid}"
     if isinstance(term, Dyn):
-        return f"FormalTerm.dyn {_lean_str(term.name)} {_lean_opt_term(term.body)}"
+        did = _lean_sym(st, f"dyn:{term.name}")
+        if term.body is None:
+            uid = _lean_sym(st, f"dyn_unit:{term.name}")
+            return f"FormalTerm.dyn {did} (FormalTerm.carrier {uid})"
+        return f"FormalTerm.dyn {did} ({export_term_lean4(term.body, st)})"
     if isinstance(term, Seq):
-        return f"FormalTerm.seq ({export_term_lean4(term.first)}) ({export_term_lean4(term.second)})"
+        return f"FormalTerm.seq ({export_term_lean4(term.first, st)}) ({export_term_lean4(term.second, st)})"
     if isinstance(term, Meet):
-        return f"FormalTerm.meet ({export_term_lean4(term.left)}) ({export_term_lean4(term.right)})"
+        return f"FormalTerm.meet ({export_term_lean4(term.left, st)}) ({export_term_lean4(term.right, st)})"
     if isinstance(term, Quot):
-        return (
-            f"FormalTerm.quot {_lean_str(term.projection)} "
-            f"({export_term_lean4(term.body)}) {_lean_bool(term.blindness_declared)}"
-        )
+        qid = _lean_sym(st, f"quot:{term.projection}:blind={_lean_bool(term.blindness_declared)}")
+        return f"FormalTerm.quot {qid} ({export_term_lean4(term.body, st)})"
     if isinstance(term, Fixpoint):
-        return f"FormalTerm.fixpoint {_lean_str(term.mode)} ({export_term_lean4(term.body)})"
+        _lean_sym(st, f"fixpoint:{term.mode}")
+        return f"FormalTerm.fixpoint ({export_term_lean4(term.body, st)})"
     if isinstance(term, Box):
-        return f"FormalTerm.box ({export_term_lean4(term.rel)}) ({export_term_lean4(term.body)})"
-    if isinstance(term, OpenFuture):
-        return f"FormalTerm.openFuture ({export_term_lean4(term.body)}) {_lean_int(term.horizon)}"
-    if isinstance(term, MetaLift):
-        return f"FormalTerm.metaLift {_lean_str(term.label)} ({export_term_lean4(term.body)})"
-    if isinstance(term, ContextIndex):
-        return f"FormalTerm.contextIndex {_lean_str(term.context)} ({export_term_lean4(term.body)})"
-    if isinstance(term, SenseTagged):
         return (
-            f"FormalTerm.senseTagged {_lean_str(term.glyph)} {_lean_str(term.sense)} "
-            f"{_lean_str(term.tradition)} {_lean_opt_term(term.body)}"
+            f"FormalTerm.modalBox (FormalTerm.seq ({export_term_lean4(term.rel, st)}) "
+            f"({export_term_lean4(term.body, st)}))"
         )
+    if isinstance(term, OpenFuture):
+        _lean_sym(st, f"open_future:horizon={term.horizon}")
+        return f"FormalTerm.modalOpenFuture ({export_term_lean4(term.body, st)})"
+    if isinstance(term, MetaLift):
+        lid = _lean_sym(st, f"meta_lift:{term.label}")
+        return f"FormalTerm.metaLift {lid} ({export_term_lean4(term.body, st)})"
+    if isinstance(term, ContextIndex):
+        cid = _lean_sym(st, f"ctx:{term.context}")
+        return f"FormalTerm.contextIndex {cid} ({export_term_lean4(term.body, st)})"
+    if isinstance(term, SenseTagged):
+        sid = _lean_sym(st, f"sense:{term.glyph}@{term.sense}|{term.tradition}")
+        if term.body is None:
+            aid = _lean_sym(st, f"sense_atom:{term.glyph}@{term.sense}")
+            return f"FormalTerm.senseTagged {sid} (FormalTerm.carrier {aid})"
+        return f"FormalTerm.senseTagged {sid} ({export_term_lean4(term.body, st)})"
     if isinstance(term, RolePred):
-        return f"FormalTerm.rolePred {_lean_str(term.noun)} ({export_term_lean4(term.predicate)})"
+        rid = _lean_sym(st, f"role:{term.noun}")
+        return f"FormalTerm.rolePred {rid} ({export_term_lean4(term.predicate, st)})"
     if isinstance(term, Putative):
-        return f"FormalTerm.putative {_lean_str(term.verb)} ({export_term_lean4(term.target)})"
+        pid = _lean_sym(st, f"putative:{term.verb}")
+        return f"FormalTerm.putative {pid} ({export_term_lean4(term.target, st)})"
     if isinstance(term, Causative):
-        return f"FormalTerm.causative {_lean_str(term.verb)} ({export_term_lean4(term.target)})"
+        vid = _lean_sym(st, f"causative:{term.verb}")
+        return f"FormalTerm.causative (FormalTerm.carrier {vid}) ({export_term_lean4(term.target, st)})"
     if isinstance(term, DistCross):
-        return f"FormalTerm.distCross {_lean_list(term.subjects)} {_lean_list(term.predicates)}"
+        lhs = _lean_fold_seq(term.subjects, st, "dist_cross:empty_subjects")
+        rhs = _lean_fold_seq(term.predicates, st, "dist_cross:empty_predicates")
+        return f"FormalTerm.distCross ({lhs}) ({rhs})"
     if isinstance(term, DefSchema):
+        did = _lean_sym(st, f"def_schema:{term.schema_kind}")
         return (
-            f"FormalTerm.defSchema {_lean_str(term.schema_kind)} "
-            f"({export_term_lean4(term.definiendum)}) ({export_term_lean4(term.definiens)})"
+            f"FormalTerm.defSchema {did} "
+            f"(FormalTerm.meet ({export_term_lean4(term.definiendum, st)}) ({export_term_lean4(term.definiens, st)}))"
         )
     if isinstance(term, Exemplar):
+        eid = _lean_sym(st, f"exemplar:{term.marker}")
         return (
-            f"FormalTerm.exemplar {_lean_str(term.marker)} "
-            f"({export_term_lean4(term.source)}) ({export_term_lean4(term.target)})"
+            f"FormalTerm.exemplar {eid} "
+            f"(FormalTerm.seq ({export_term_lean4(term.source, st)}) ({export_term_lean4(term.target, st)}))"
         )
     if isinstance(term, QuotedSpeech):
-        return (
-            f"FormalTerm.quotedSpeech {_lean_str(term.speaker)} {_lean_str(term.listener)} "
-            f"{_lean_str(term.stance)} ({export_term_lean4(term.content)})"
-        )
+        sid = _lean_sym(st, f"speech:{term.speaker}->{term.listener}|{term.stance}")
+        return f"FormalTerm.quotedSpeech {sid} ({export_term_lean4(term.content, st)})"
     if isinstance(term, TemporalContrast):
-        return (
-            f"FormalTerm.temporalContrast {_lean_str(term.earlier_label)} {_lean_str(term.later_label)} "
-            f"({export_term_lean4(term.before)}) ({export_term_lean4(term.after)})"
-        )
+        _lean_sym(st, f"temporal:{term.earlier_label}->{term.later_label}")
+        return f"FormalTerm.temporalContrast ({export_term_lean4(term.before, st)}) ({export_term_lean4(term.after, st)})"
     if isinstance(term, RhetoricalFlip):
+        _lean_sym(st, f"rhetorical:{term.mode}")
         return (
-            f"FormalTerm.rhetoricalFlip {_lean_str(term.mode)} "
-            f"({export_term_lean4(term.surface)}) ({export_term_lean4(term.intended)})"
+            f"FormalTerm.rhetoricalFlip "
+            f"(FormalTerm.seq ({export_term_lean4(term.surface, st)}) ({export_term_lean4(term.intended, st)}))"
         )
     if isinstance(term, LexRank):
-        return f"FormalTerm.lexRank {_lean_list(term.items)}"
+        rank_id = _lean_sym(st, f"lex_rank:count={len(term.items)}")
+        body = _lean_fold_seq(term.items, st, "lex_rank:empty")
+        return f"FormalTerm.lexRank {rank_id} ({body})"
     if isinstance(term, Perspective):
-        return f"FormalTerm.perspective {_lean_str(term.viewer)} ({export_term_lean4(term.body)})"
+        vid = _lean_sym(st, f"perspective:{term.viewer}")
+        return f"FormalTerm.perspective {vid} ({export_term_lean4(term.body, st)})"
     if isinstance(term, RatioCmp):
-        return (
-            f"FormalTerm.ratioCmp {_lean_str(term.lhs_label)} "
-            f"{_lean_rat(term.lhs_num)} {_lean_rat(term.lhs_den)} "
-            f"{_lean_str(term.cmp_op)} "
-            f"{_lean_rat(term.rhs_num)} {_lean_rat(term.rhs_den)} "
-            f"{_lean_str(term.rhs_label)}"
+        lid = _lean_sym(
+            st,
+            f"ratio_lhs:{term.lhs_label}:{_fmt_frac(term.lhs_num)}/{_fmt_frac(term.lhs_den)} {term.cmp_op}",
         )
+        rid = _lean_sym(
+            st,
+            f"ratio_rhs:{_fmt_frac(term.rhs_num)}/{_fmt_frac(term.rhs_den)}:{term.rhs_label}",
+        )
+        return f"FormalTerm.ratioCmp {lid} {rid}"
     if isinstance(term, GradedEvidence):
-        return (
-            f"FormalTerm.gradedEvidence ({export_term_lean4(term.claim)}) "
-            f"{_lean_int(term.horizon)} {_lean_rat(term.weight)} "
-            f"{_lean_str(term.direction)} {_lean_bool(term.eternal_claimed)}"
+        _lean_sym(
+            st,
+            f"graded_evidence:h={term.horizon}:w={_fmt_frac(term.weight)}:dir={term.direction}:et={_lean_bool(term.eternal_claimed)}",
         )
+        grade_nat = max(0, term.horizon)
+        return f"FormalTerm.gradedEvidence {grade_nat} ({export_term_lean4(term.claim, st)})"
     if isinstance(term, ScopeExtend):
-        return (
-            f"FormalTerm.scopeExtend ({export_term_lean4(term.source_scope)}) "
-            f"({export_term_lean4(term.target_scope)}) ({export_term_lean4(term.relation)})"
+        sid = _lean_sym(st, "scope_extend")
+        inner = (
+            f"FormalTerm.seq ({export_term_lean4(term.source_scope, st)}) "
+            f"(FormalTerm.seq ({export_term_lean4(term.target_scope, st)}) ({export_term_lean4(term.relation, st)}))"
         )
+        return f"FormalTerm.scopeExtend {sid} ({inner})"
     if isinstance(term, Firewall1Guard):
-        return (
-            f"FormalTerm.firewall1Guard {_lean_str(term.monitor)} {_lean_int(term.horizon)} "
-            f"({export_term_lean4(term.body)}) {_lean_bool(term.eternal_claimed)}"
-        )
+        _lean_sym(st, f"fw1:{term.monitor}:eternal={_lean_bool(term.eternal_claimed)}")
+        horizon_nat = max(0, term.horizon)
+        return f"FormalTerm.firewall1Guard {horizon_nat} ({export_term_lean4(term.body, st)})"
     if isinstance(term, Firewall2MetaDenial):
+        lid = _lean_sym(st, "fw2_meta_denial")
         return (
-            f"FormalTerm.firewall2MetaDenial ({export_term_lean4(term.law)}) "
-            f"({export_term_lean4(term.target)})"
+            f"FormalTerm.firewall2MetaDenial {lid} "
+            f"(FormalTerm.seq ({export_term_lean4(term.law, st)}) ({export_term_lean4(term.target, st)}))"
         )
     if isinstance(term, Firewall2PositiveEntail):
+        lid = _lean_sym(st, "fw2_positive_entail")
         return (
-            f"FormalTerm.firewall2PositiveEntail ({export_term_lean4(term.law)}) "
-            f"({export_term_lean4(term.target)})"
+            f"FormalTerm.firewall2PositiveEntail {lid} "
+            f"(FormalTerm.seq ({export_term_lean4(term.law, st)}) ({export_term_lean4(term.target, st)}))"
         )
     if isinstance(term, SelfReplayRule):
-        return f"FormalTerm.selfReplayRule {_lean_str(term.source_log)} ({export_term_lean4(term.body)})"
+        rid = _lean_sym(st, f"self_replay:{term.source_log}")
+        return f"FormalTerm.seq (FormalTerm.selfReplayRule {rid}) ({export_term_lean4(term.body, st)})"
     if isinstance(term, AnchoredRenewalRule):
+        aid = _lean_sym(
+            st,
+            f"anchor:{term.anchor_channel}:res={_fmt_frac(term.reserve)}:flr={_fmt_frac(term.floor)}:drw={_fmt_frac(term.draw)}",
+        )
+        grounded = (
+            term.reserve >= 0
+            and term.floor >= 0
+            and term.draw >= 0
+            and term.reserve >= term.floor + term.draw
+            and term.requires_fresh_reread
+            and term.revocable
+        )
         return (
-            f"FormalTerm.anchoredRenewalRule {_lean_str(term.anchor_channel)} "
-            f"({export_term_lean4(term.body)}) "
-            f"{_lean_rat(term.reserve)} {_lean_rat(term.floor)} {_lean_rat(term.draw)} "
-            f"{_lean_bool(term.requires_fresh_reread)} {_lean_bool(term.revocable)}"
+            f"FormalTerm.seq (FormalTerm.anchoredRenewalRule {aid} {_lean_bool(grounded)}) "
+            f"({export_term_lean4(term.body, st)})"
         )
     raise ChineseCodecError(f"Unsupported FormalTerm for Lean 4 export: {type(term).__name__}")
 
 
+_LEAN_RESERVED_TOKENS = frozenset({
+    "sorry", "admit", "axiom", "unsafe", "partial", "opaque", "macro", "macro_rules",
+    "syntax", "declare_syntax_cat", "elab", "elab_rules", "run_cmd", "run_meta",
+    "initialize", "builtin_initialize", "native_decide", "implemented_by", "extern",
+    "private", "theorem", "lemma", "def", "abbrev", "structure", "inductive",
+    "instance", "class", "namespace", "section", "end", "open", "import",
+})
+
+
 def _lean_ident(doc_id: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9_]", "_", doc_id).strip("_")
-    if not cleaned or cleaned[0].isdigit():
+    if not cleaned or cleaned[0].isdigit() or cleaned in _LEAN_RESERVED_TOKENS:
         cleaned = f"doc_{cleaned}"
     return cleaned
 
 
-def export_lean4(doc: FormalChineseDoc) -> str:
-    """Emit valid Lean 4 `FormalChineseContract.FormalTerm` definitions for `doc`."""
+def export_lean4(doc: FormalChineseDoc, *, module_header: bool = True) -> str:
+    """Emit compile-checked Lean 4 definitions and 0-axiom proofs matching `Syntax.lean` and `ExecutableContract.lean`."""
     ident = _lean_ident(doc.doc_id)
-    lines: list[str] = [
+    symtab: dict[str, int] = {}
+    premises_expr = _lean_list(doc.premises, symtab)
+    body_expr = export_term_lean4(doc.body, symtab)
+    sym_entries = ", ".join(f"({idx}, {_lean_str(label)})" for label, idx in symtab.items())
+    vrep = verify_doc(doc)
+
+    decls: list[str] = [
         f"-- Auto-generated from `道言·契证` doc `{doc.doc_id}` ({doc.title_zh})",
+        f"def {ident}_symbolTable : List (Nat × String) :=",
+        f"  [{sym_entries}]",
+        "",
+        f"def {ident}_premises : List FormalTerm :=",
+        f"  {premises_expr}",
+        "",
+        f"def {ident}_body : FormalTerm :=",
+        f"  {body_expr}",
+        "",
+        f"theorem {ident}_roundtrip :",
+        f"    ∀ rest, decodeTokens (encodeTokens {ident}_body ++ rest) = some ({ident}_body, rest) :=",
+        f"  fun rest => decode_encode_roundtrip {ident}_body rest",
+    ]
+    if vrep.ok:
+        decls.extend([
+            "",
+            f"theorem {ident}_verified : verifyTerm {ident}_body = true := rfl",
+            "",
+            f"theorem {ident}_no_self_replay :",
+            f"    ¬ (compiledEffect {ident}_body = ProseEffect.selfReplay) :=",
+            "  fun h => by cases h",
+        ])
+
+    if not module_header:
+        return "\n".join(decls)
+
+    lines: list[str] = [
+        "import FormalChineseContract.Syntax",
+        "import FormalChineseContract.ExecutableContract",
+        "",
         "namespace FormalChineseContract.Generated",
         "open FormalChineseContract",
         "",
-        f"def {ident}_premises : List FormalTerm :=",
-        f"  {_lean_list(doc.premises)}",
-        "",
-        f"def {ident}_body : FormalTerm :=",
-        f"  {export_term_lean4(doc.body)}",
+        *decls,
         "",
         "end FormalChineseContract.Generated",
     ]
