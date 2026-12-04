@@ -86,4 +86,71 @@ const diag = callOp(1, { surface: 'zh', source: '自全(系统)' });
 assert.equal(diag.ok, false);
 assert.equal(diag.report.errors[0].code, 'E-CGG-DIAGONAL-SELF');
 
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, all ops 1..5 passed)`);
+// CGG v2: 4-axis report + U1..U8 + CGG3 provenance rejections
+const u1Cost = callOp(1, { surface: 'zh', source: '步步[4](几(察, 换, 败))' });
+assert.equal(u1Cost.ok, true);
+assert.equal(u1Cost.roundtrip_ok, true);
+assert.equal(u1Cost.report.fiber, 'cost_cb');
+assert.equal(u1Cost.report.phase_flags.idempotent, false);
+assert.equal(u1Cost.report.phase_flags.total, false);
+assert.equal(u1Cost.report.stage, 'stage3_decoherence');
+assert.ok(u1Cost.report.obligations.includes('OBL_CYCLIC_GAIN_DISSIPATIVITY'));
+
+const silentNom = callOp(1, { surface: 'zh', source: '冻符[潜窃, false](流)' });
+assert.equal(silentNom.ok, false);
+assert.equal(silentNom.report.errors[0].code, 'E-CGG-SILENT-NOMINALIZATION');
+
+const hijack = callOp(1, { surface: 'zh', source: '活柄[锁死, false](流)' });
+assert.equal(hijack.ok, false);
+assert.equal(hijack.report.errors[0].code, 'E-CGG-VALENCE-HIJACK');
+
+// Op 6: Live Cognition Revision (破界 refinement + revocable rollback + firewall guard)
+const r6Ref = callOp(6, {
+  action: 'refine',
+  context: {
+    summary_id: 'river_macro_v1',
+    merged_pairs: [['x1', 'x2'], ['y1', 'y2']],
+    obligations: ['OBL_QUOTIENT_BLINDNESS', 'OBL_FIREWALL1_NO_ETERNAL', 'OBL_FIREWALL2_NO_ENTAILS'],
+  },
+  witness: { x: 'x1', y: 'x2', pred: 'viability_preserved' },
+});
+assert.equal(r6Ref.ok, true);
+assert.equal(r6Ref.refined_summary_id, 'river_macro_v1#r1');
+assert.deepEqual(r6Ref.context.merged_pairs, [['y1', 'y2']]);
+assert.deepEqual(r6Ref.context.separated_pairs, [['x1', 'x2']]);
+assert.equal(r6Ref.firewall1_preserved, true);
+assert.equal(r6Ref.firewall2_preserved, true);
+
+const r6Rb = callOp(6, { action: 'rollback', token: r6Ref.rollback_token });
+assert.equal(r6Rb.ok, true);
+assert.equal(r6Rb.restored, true);
+assert.equal(r6Rb.context.summary_id, 'river_macro_v1');
+assert.deepEqual(r6Rb.context.merged_pairs, [['x1', 'x2'], ['y1', 'y2']]);
+
+const r6Fw1 = callOp(6, {
+  action: 'refine',
+  context: {
+    summary_id: 'river_macro_v1',
+    merged_pairs: [['x1', 'x2']],
+    obligations: ['OBL_FIREWALL1_NO_ETERNAL'],
+  },
+  witness: { x: 'x1', y: 'x2', pred: 'viability_preserved' },
+  erase_obligations: ['OBL_FIREWALL1_NO_ETERNAL'],
+});
+assert.equal(r6Fw1.ok, false);
+assert.equal(r6Fw1.error.code, 'E-CGG-FW1-ETERNAL');
+
+const r6Fw2 = callOp(6, {
+  action: 'refine',
+  context: {
+    summary_id: 'river_macro_v1',
+    merged_pairs: [['x1', 'x2']],
+    obligations: ['OBL_FIREWALL2_NO_ENTAILS'],
+  },
+  witness: { x: 'x1', y: 'x2', pred: 'viability_preserved' },
+  erase_obligations: ['OBL_FIREWALL2_NO_ENTAILS'],
+});
+assert.equal(r6Fw2.ok, false);
+assert.equal(r6Fw2.error.code, 'E-CGG-FW2-TAINT');
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, all ops 1..6 passed)`);

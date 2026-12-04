@@ -1,4 +1,5 @@
-//! `daoli-cgg`: Complete Cognitive-Generative Grammar (`CGG v1.0`) engine.
+//! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v2.0`) compiler +
+//! Live Context Revision (`Op 6`) engine.
 //!
 //! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel`.
 
@@ -10,6 +11,7 @@ extern crate alloc;
 pub mod checker;
 pub mod ir;
 pub mod json;
+pub mod live_ctx;
 pub mod lower_ucic;
 pub mod prc2_bridge;
 pub mod surface;
@@ -143,6 +145,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
                     ("order_levels", Value::Array(orders)),
                 ]))
             }
+            // Op 6: Live Cognition Context Revision (破界 refinement & revocable rollback)
+            6 => live_ctx::revise_context(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

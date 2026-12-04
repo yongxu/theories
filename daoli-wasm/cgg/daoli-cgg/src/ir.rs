@@ -1,5 +1,6 @@
-//! Canonical `CGG-IR v1` AST, stratified types, taint lattice, loss tags,
-//! and blindness/firewall diagnostics aligned 1:1 with Lean `CognitiveGrammar.Syntax`.
+//! Canonical `CGG-IR v2` AST, stratified types, taint lattice, loss tags,
+//! 7 algebraic fibers (`ValueBase`), 5-stage `ProjectionStage`, 4-tuple `Provenance`,
+//! 6 anti-washout `OBL_*` obligations, and dual-firewall diagnostics aligned 1:1 with Lean.
 
 use alloc::collections::BTreeSet;
 use alloc::string::String;
@@ -193,6 +194,199 @@ impl LossTag {
     }
 }
 
+/// Seven canonical algebraic fibers instantiating `ValueBase V` across `𝒜₀..𝒜₄` + `CB1–4` + `CFP4–6`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FiberKind {
+    BoolAnd,
+    NatAdd,
+    NatMax,
+    Mat2Noncomm,
+    ProdMulti,
+    CostCb,
+    MetricCfp,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PhaseFlags {
+    pub idempotent: bool,
+    pub cancellative: bool,
+    pub commutative: bool,
+    pub total: bool,
+}
+
+impl PhaseFlags {
+    pub fn to_json(self) -> Value {
+        Value::object(&[
+            ("idempotent", Value::Bool(self.idempotent)),
+            ("cancellative", Value::Bool(self.cancellative)),
+            ("commutative", Value::Bool(self.commutative)),
+            ("total", Value::Bool(self.total)),
+        ])
+    }
+}
+
+impl FiberKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::BoolAnd => "bool_and",
+            Self::NatAdd => "nat_add",
+            Self::NatMax => "nat_max",
+            Self::Mat2Noncomm => "mat2_noncomm",
+            Self::ProdMulti => "prod_multi",
+            Self::CostCb => "cost_cb",
+            Self::MetricCfp => "metric_cfp",
+        }
+    }
+
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "bool_and" => Some(Self::BoolAnd),
+            "nat_add" => Some(Self::NatAdd),
+            "nat_max" => Some(Self::NatMax),
+            "mat2_noncomm" => Some(Self::Mat2Noncomm),
+            "prod_multi" => Some(Self::ProdMulti),
+            "cost_cb" => Some(Self::CostCb),
+            "metric_cfp" => Some(Self::MetricCfp),
+            _ => None,
+        }
+    }
+
+    pub fn phase_flags(self) -> PhaseFlags {
+        match self {
+            Self::BoolAnd => PhaseFlags {
+                idempotent: true,
+                cancellative: false,
+                commutative: true,
+                total: true,
+            },
+            Self::NatAdd => PhaseFlags {
+                idempotent: false,
+                cancellative: true,
+                commutative: true,
+                total: true,
+            },
+            Self::NatMax => PhaseFlags {
+                idempotent: true,
+                cancellative: false,
+                commutative: true,
+                total: true,
+            },
+            Self::Mat2Noncomm => PhaseFlags {
+                idempotent: false,
+                cancellative: false,
+                commutative: false,
+                total: false,
+            },
+            Self::ProdMulti => PhaseFlags {
+                idempotent: false,
+                cancellative: true,
+                commutative: true,
+                total: false,
+            },
+            Self::CostCb => PhaseFlags {
+                idempotent: false,
+                cancellative: false,
+                commutative: true,
+                total: false,
+            },
+            Self::MetricCfp => PhaseFlags {
+                idempotent: false,
+                cancellative: true,
+                commutative: true,
+                total: true,
+            },
+        }
+    }
+
+    /// Associative, commutative join semilattice over algebraic fibers (`BoolAnd` = identity).
+    pub fn join(self, other: Self) -> Self {
+        if self == other {
+            return self;
+        }
+        match (self, other) {
+            (Self::BoolAnd, x) | (x, Self::BoolAnd) => x,
+            (Self::Mat2Noncomm, _) | (_, Self::Mat2Noncomm) => Self::Mat2Noncomm,
+            (Self::NatAdd, Self::NatMax)
+            | (Self::NatMax, Self::NatAdd)
+            | (Self::CostCb, Self::NatAdd)
+            | (Self::NatAdd, Self::CostCb)
+            | (Self::CostCb, Self::NatMax)
+            | (Self::NatMax, Self::CostCb) => Self::CostCb,
+            _ => Self::ProdMulti,
+        }
+    }
+}
+
+/// Five-stage projection taxonomy from `CGG3` (`CognitiveGrammarAlignment.ProjectionStage`).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ProjectionStage {
+    Stage1Unitary,
+    Stage2Subsystem,
+    Stage3Decoherence,
+    Stage4Conditioning,
+    Stage5MacroSummary,
+}
+
+impl ProjectionStage {
+    pub fn rank(self) -> u8 {
+        match self {
+            Self::Stage1Unitary => 0,
+            Self::Stage2Subsystem => 1,
+            Self::Stage3Decoherence => 2,
+            Self::Stage4Conditioning => 3,
+            Self::Stage5MacroSummary => 4,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Stage1Unitary => "stage1_unitary",
+            Self::Stage2Subsystem => "stage2_subsystem",
+            Self::Stage3Decoherence => "stage3_decoherence",
+            Self::Stage4Conditioning => "stage4_conditioning",
+            Self::Stage5MacroSummary => "stage5_macro_summary",
+        }
+    }
+
+    pub fn join(self, other: Self) -> Self {
+        if self.rank() >= other.rank() {
+            self
+        } else {
+            other
+        }
+    }
+}
+
+/// Four-tuple provenance record (`source_dynamics`, `stage`, `reentry_write_access`, `firewall_sort`).
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Provenance {
+    pub source_dynamics: String,
+    pub stage: ProjectionStage,
+    pub reentry_write_access: bool,
+    pub firewall_sort: &'static str,
+}
+
+impl Provenance {
+    pub fn to_json(&self) -> Value {
+        Value::object(&[
+            ("source_dynamics", Value::from(self.source_dynamics.as_str())),
+            ("stage", Value::from(self.stage.as_str())),
+            ("reentry_write_access", Value::Bool(self.reentry_write_access)),
+            ("firewall_sort", Value::from(self.firewall_sort)),
+        ])
+    }
+}
+
+/// Canonical `CGG2` 6-obligation anti-washout ledger tags.
+pub const ALL_OBLIGATIONS: [&str; 6] = [
+    "OBL_QUOTIENT_BLINDNESS",
+    "OBL_DIAGONAL_INCOMPLETENESS",
+    "OBL_SELF_REFIT_LOCK",
+    "OBL_CYCLIC_GAIN_DISSIPATIVITY",
+    "OBL_FIREWALL1_NO_ETERNAL",
+    "OBL_FIREWALL2_NO_ENTAILS",
+];
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Family {
     SubstrateDyn,
@@ -385,6 +579,41 @@ pub enum CGGExpr {
     Not(alloc::boxed::Box<CGGExpr>),
     SelfCompleteClaim { target: String },
     EternalCertClaim { mon: String, horizon: u32 },
+    // CGG2 Spec v1.1 (U1..U8) & CGG3 Provenance/Fiber extensions:
+    ClockGate {
+        obs: alloc::boxed::Box<CGGExpr>,
+        switch: alloc::boxed::Box<CGGExpr>,
+        fail: alloc::boxed::Box<CGGExpr>,
+    },
+    InfOften(alloc::boxed::Box<CGGExpr>),
+    CatalyticStride { stride: u32, inner: alloc::boxed::Box<CGGExpr> },
+    FreshRead { ctx: String, inner: alloc::boxed::Box<CGGExpr> },
+    StaleRead { ctx: String, inner: alloc::boxed::Box<CGGExpr> },
+    WitnessTag { tag: String, inner: alloc::boxed::Box<CGGExpr> },
+    TelescopePack {
+        var: String,
+        dom: alloc::boxed::Box<CGGExpr>,
+        body: alloc::boxed::Box<CGGExpr>,
+    },
+    MetaBundle {
+        label: String,
+        left: alloc::boxed::Box<CGGExpr>,
+        right: alloc::boxed::Box<CGGExpr>,
+    },
+    LiveHandle {
+        ctx: String,
+        write_access: bool,
+        inner: alloc::boxed::Box<CGGExpr>,
+    },
+    FrozenSymbol {
+        label: String,
+        write_access: bool,
+        inner: alloc::boxed::Box<CGGExpr>,
+    },
+    FiberCast {
+        fiber: FiberKind,
+        inner: alloc::boxed::Box<CGGExpr>,
+    },
 }
 
 impl CGGExpr {
@@ -395,11 +624,13 @@ impl CGGExpr {
             | Self::Meet(..)
             | Self::Prod(..)
             | Self::Converse(..)
-            | Self::Mutual(..) => Family::ComposeCoupling,
+            | Self::Mutual(..)
+            | Self::MetaBundle { .. } => Family::ComposeCoupling,
             Self::Guard { .. }
             | Self::Restrict { .. }
             | Self::Not(..)
-            | Self::Implies(..) => Family::BoundaryQual,
+            | Self::Implies(..)
+            | Self::FiberCast { .. } => Family::BoundaryQual,
             Self::DomProj(..)
             | Self::CodProj(..)
             | Self::Bearer(..)
@@ -407,11 +638,14 @@ impl CGGExpr {
             Self::ClassPack(..)
             | Self::ContPack { .. }
             | Self::ClosedPack { .. }
-            | Self::QuotPack { .. } => Family::CoarsePackage,
+            | Self::QuotPack { .. }
+            | Self::FrozenSymbol { .. } => Family::CoarsePackage,
             Self::Reify(..)
             | Self::Unfold(..)
             | Self::MetaLift { .. }
-            | Self::SelfCompleteClaim { .. } => Family::HigherReify,
+            | Self::SelfCompleteClaim { .. }
+            | Self::WitnessTag { .. }
+            | Self::TelescopePack { .. } => Family::HigherReify,
             Self::Reach(..)
             | Self::BoxModal { .. }
             | Self::DiaModal { .. }
@@ -419,11 +653,17 @@ impl CGGExpr {
             | Self::Gfp(..)
             | Self::Redup { .. }
             | Self::Forall { .. }
-            | Self::Exists { .. } => Family::IterModalFixed,
+            | Self::Exists { .. }
+            | Self::ClockGate { .. }
+            | Self::InfOften(..)
+            | Self::CatalyticStride { .. } => Family::IterModalFixed,
             Self::AtCtx { .. }
             | Self::Monitor { .. }
             | Self::OfferNode { .. }
-            | Self::EternalCertClaim { .. } => Family::ImmanentFirewall,
+            | Self::EternalCertClaim { .. }
+            | Self::FreshRead { .. }
+            | Self::StaleRead { .. }
+            | Self::LiveHandle { .. } => Family::ImmanentFirewall,
         }
     }
 }
@@ -474,6 +714,11 @@ pub struct CheckReport {
     pub order_level: u32,
     pub taint: Taint,
     pub loss: LossTag,
+    pub fiber: FiberKind,
+    pub phase_flags: PhaseFlags,
+    pub stage: ProjectionStage,
+    pub provenance: Provenance,
+    pub obligations: Vec<String>,
     pub blindness_obligations: Vec<BlindnessObligation>,
     pub errors: Vec<Diagnostic>,
 }
@@ -486,6 +731,14 @@ impl CheckReport {
             ("order_level", Value::number(self.order_level as usize)),
             ("taint", self.taint.to_json()),
             ("loss", self.loss.to_json()),
+            ("fiber", Value::from(self.fiber.as_str())),
+            ("phase_flags", self.phase_flags.to_json()),
+            ("stage", Value::from(self.stage.as_str())),
+            ("provenance", self.provenance.to_json()),
+            (
+                "obligations",
+                Value::Array(self.obligations.iter().map(|o| Value::from(o.as_str())).collect()),
+            ),
             (
                 "blindness_obligations",
                 Value::Array(self.blindness_obligations.iter().map(|b| b.to_json()).collect()),
