@@ -3586,7 +3586,8 @@
         "experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean",
         "experiments/cognitive-grammar-dissection/live_cognition_lab.py",
         "experiments/cognitive-grammar-dissection/pragmatics_engine.py",
-        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md"
+        "sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md",
+        "sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md"
       ]
     },
     "experiments/cognitive-grammar-dissection/FULL-SET-125-V4-REPORT.zh.md": {
