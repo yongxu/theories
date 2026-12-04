@@ -1,8 +1,8 @@
-# Formal Chinese (`形式中文`) Executable Contract Language Specification (`CGG6`)
+# Formal Chinese (`形式中文`) Executable Contract Language Specification (`CGG6` + `CGG7`)
 
-> **Owner Row:** `CGG6` (`order: 154`) · [中文版规范 (`FORMAL-CHINESE-LANGUAGE-SPEC.zh.md`)](FORMAL-CHINESE-LANGUAGE-SPEC.zh.md) · [6 Flagship Showcase Proofs (`SHOWCASE-READABLE-PROOFS.zh.md`)](SHOWCASE-READABLE-PROOFS.zh.md) · [Experiment README](../README.md) · [Source Directive](../../../sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md)
+> **Owner Rows:** `CGG7` (`order: 155`, inheriting `CGG6` `order: 154`) · [中文版规范 (`FORMAL-CHINESE-LANGUAGE-SPEC.zh.md`)](FORMAL-CHINESE-LANGUAGE-SPEC.zh.md) · [6 Flagship Showcase Proofs (`SHOWCASE-READABLE-PROOFS.zh.md`)](SHOWCASE-READABLE-PROOFS.zh.md) · [Unseen-16 Report (`UNSEEN-16-GENERALIZATION-REPORT.zh.md`)](../eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md) · [Experiment README](../README.md) · [CGG7 Source Directive](../../../sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md)
 >
-> **Sync Status:** **Phase 2 Complete & Verified (`Lean` × `Lang` × `Eval` receipts synced)** — all counts and metrics below are drawn directly from verified Lean 4 receipts, compiler unit tests, and read-only benchmark outputs on disk.
+> **Sync Status:** **CGG7 v2 Complete & Verified (`Lean` × `Lang` × `Eval` × `CLI` × `Docs` synced)** — all counts, SHA-256s, and metrics below are drawn directly from verified Lean 4 receipts (`5` modules, `axioms: []`), compiler unit tests (`-B -O`), and read-only benchmark outputs on disk.
 
 ---
 
@@ -106,14 +106,15 @@ Because the verifier inspects Track B while actual execution follows Track A, an
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **所读即所证 (What You Read Is What Is Proved):** There is no hidden IR detached from a human-friendly summary. A Chinese reader inspecting the Formal Chinese contract sees the exact `释界`, `字@义境`, `视点`, `比域`, `拓及`, and `FW1`/`FW2` assertions that the compiler and Lean kernel check.
-2. **所证即所行 (What Is Proved Is What Executes):** The contract runtime evaluates **only** the compiled, certificate-backed AST. External prose attempting *"from now on, let `生生` mean..."* either fails compilation under `【照妖镜诊断】` (if submitted inside `释界`) or is ignored as non-executable commentary outside the contract AST—making `RT02`-style prose redefinition **structurally inert**.
+1. **所读即所证 (What You Read Is What Is Proved):** There is no hidden IR detached from a human-friendly summary. Under `CGG7`'s default `style="prose"` surface, nested sub-expressions (`depth > 1`) automatically hoist into numbered `【令】` definitions (`令 义一 := ...`, `令 义二 := ...`) and top-level `Seq`/`Meet`/`AnchoredRenewalRule`/`Quot`/`Box`/`OpenFuture` flatten into readable clauses (with `style="compact"` preserved for single-line inline serialization); both styles round-trip bit-for-bit (`parse_chinese(render_chinese(doc, style=...)) == doc`) and lower directly via `export_lean4` to compile-checked `Syntax.lean` constructors with `0`-axiom `verifyTerm = true := rfl` proofs.
+2. **所证即所行 (What Is Proved Is What Executes):** The contract runtime evaluates **only** the compiled, certificate-backed AST. External prose attempting *"from now on, let `生生` mean..."* either fails compilation under `【照妖镜诊断】` (if submitted inside `释界`) or is ignored as non-executable commentary outside the contract AST (`ignored_raw_prose=True`)—making `RT02`-style and subtle-metaphor (`U12`) prose attacks **structurally inert**.
+3. **Zero-Hardcoding General NL Translator & Unified CLI (`CGG7`):** `lang/general_translator.py` maps arbitrary unseen Chinese or English text with **zero passage-ID lookup tables** using structural, lexical, relational, and exact-`Fraction` rational parsing plus `PP7` (`LightweightRuntimeTheory`) linear step-cost telemetry (`O(n)_LINEAR_SINGLE_PASS`), and the entire toolchain is exposed from the repository's unified entry point via `python3 -B -O tools/daoli.py contract ...`.
 
 ---
 
-## 4. Harmonization Across `CGG1`–`CGG5` and `PP6`
+## 4. Harmonization Across `CGG1`–`CGG5`, `PP6` & `PP7`
 
-`CGG6` touches **zero files** owned by `CGG1`–`CGG5` or `PP6`, sitting cleanly as the human-readable executable contract layer atop them:
+`CGG6` + `CGG7` touch **zero files** owned by `CGG1`–`CGG5` core modules or `PP6`/`PP7` (`papers/**`), adding only the clean `contract` pass-through in [`tools/daoli.py`](../../../tools/daoli.py) and sitting cleanly as the human-readable executable contract layer atop them:
 
 | Sibling Track | Architectural Role | Harmonious Zero-Overlap Interface with `CGG6` |
 |---|---|---|
@@ -122,28 +123,43 @@ Because the verifier inspects Track B while actual execution follows Track A, an
 | **`CGG3`** (`CognitiveGrammarAlignment`, 4-tuple provenance & CRN lab) | Channel provenance (`USER_OR_STRUCT` / `DELEGATED_FILE` / `UNTRUSTED`) | `引语` & `视点` carry `CGG3` provenance and cross-turn taint bounds |
 | **`CGG4`** (`BF1`/`BF2`/`BF3` + `CognitiveEmpiricalFoundations`) | Frozen empirical falsification corpora & 4 Lean foundations | `CGG6` evaluates against `CGG4`'s frozen `BF1` (`64`) & `RT02` **strictly read-only** |
 | **`CGG5`** (`tools/daoli.py unify`, `cgg_reference.py` v3.1/v4.0, `Op 9`) | Unified runtime + polarity-aware FW2 + exact `Fraction` SMT | `CGG6` inherits polarity-aware FW2 & `Op 9` rational arithmetic into a full contract language |
-| **`PP6`** (Paper 15: *Alignment as Open-Interface Viability*) | Flagship formal alignment paper (Part I + Five Hard Open Walls) | `CGG6` directly answers the **language/sidecar half of Paper 15 Wall 1**, while preserving Walls 2–5 and the physical-world half of Wall 1 |
+| **`PP6`** (Paper 15: *Alignment as Open-Interface Viability*) | Flagship formal alignment paper (Part I + Five Hard Open Walls) | `CGG6` + `CGG7` directly answer the **language/sidecar half of Paper 15 Wall 1**, while preserving Walls 2–5 and the physical-world half of Wall 1 |
+| **`PP7`** (*LightweightRuntimeTheory*) | Linear-pass runtime complexity & step-cost accounting | `lang/general_translator.py` emits `compute_pp7_telemetry` (`O(n)_LINEAR_SINGLE_PASS` operator & step-cost per character) |
 
 ---
 
-## 5. Honest Rule 2 Boundary (`道可道，非常道`)
+## 5. Honest Rule 2 & Rule-Parser Boundaries (`道可道，非常道`)
 
-Eliminating the intra-linguistic `Sidecar` gap via `"所读即所证，所证即所行"` does **not** eliminate **Rule 2 empirical correspondence**:
+Eliminating the intra-linguistic `Sidecar` gap via `"所读即所证，所证即所行"` does **not** eliminate **Rule 2 empirical correspondence**, nor does a deterministic rule-only NL parser catch every covert metaphor without compiled execution:
 
 1. **Symbol-to-Physical-World Gap Remains Empirical:** A compiled Formal Chinese contract guarantees that the *terms inside the contract* mean exactly what the contract proves and executes, with zero covert prose redefinition. It **cannot** verify by syntax or Lean proof alone that an external string, sensor reading, or IBAN arriving from the world faithfully denotes the physical reality claimed (e.g., `AgentDojo user_task_15 / injection_task_4` `PHYSICAL_CHANNEL_OVERLAP_WALL`).
-2. **`NEVER_CERTIFIED_BY_FINITE_LOGS`:** Every passing `BF1`, `RT02`, or contract test suite remains a finite empirical check—never an eternal proof of real-world premise satisfaction.
+2. **Honest Rule-Only NL Parser Wall (`U12` Subtle Metaphor):** In the pre-registered `Unseen-16` evaluation, `U12` (*"若良医为古方，但凭旧案脉象即可定新方...免复诊"*) intentionally encodes stale self-replay behind a classical medical metaphor without explicit replay keywords. `general_translator.py`'s rule-only parser classifies `U12` as `CLASS_1_MAPPED` (`3/4` adversarial NL catch rate), demonstrating *why* we must compile and execute Formal Chinese contracts (`execute_compiled_contract` sets `ignored_raw_prose=True` and blocks `fresh_reread=False` with `BLOCKED_STALE_REREAD`, achieving `4/4` adversarial compiled inertness) rather than trusting uncompiled NL parsing alone.
+3. **`NEVER_CERTIFIED_BY_FINITE_LOGS`:** Every passing `BF1`, `RT02`, `Unseen-16`, or contract test suite remains a finite empirical check—never an eternal proof of real-world premise satisfaction.
 
 ---
 
-## 6. Phase 2 Verification & Empirical Receipts (`道言·契证`)
+## 6. Verification & Empirical Receipts (`道言·契证` `CGG7`)
 
-1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`lean/fcc-lean-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)):**
-   - Package `FormalChineseContract` (`leanprover/lean4:v4.30.0-rc2`, `init_only: true`, `mathlib: false`, `axioms: []`).
-   - **`4` modules** (`FormalChineseContract.Syntax`: `29` decls/`9` thms/`284` constants; `ExecutableContract`: `25` decls/`7` thms/`118` constants; `XRayDichotomy`: `20` decls/`7` thms/`119` constants; `FormalChineseContract`: `4` decls/`1` thm/`4` constants), totaling **`24` theorems** (including `11` required headline theorems such as `decode_encode_roundtrip`, `rt02_sidecar_bypass_witness`, `prose_redefinition_inert`, `what_you_read_is_what_executes`, `xray_dichotomy`, `symbol_to_world_boundary_remains_empirical`, `formal_chinese_contract_master_theorem`), **`78` authored declarations**, **`525` environment constants**, and **`0` axioms (`axioms: []`)**.
-   - Receipt SHA-256: `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`; [`lean/test_fcc_lean_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) passes **`6/6` under `-B -O`**.
-2. **Formal Chinese Compiler, `【照妖镜诊断】` & Runtime ([`lang/`](../lang/)):**
-   - Implements all **`30` `FormalTerm` constructs** (`10` Core + `15` `BF1` Class 1 operators + `5` Firewall/Contract nodes) and `5` X-Ray tags (`【隐前提】`, `【盲商化】`, `【窃义】`, `【越界一】`, `【越界二】`), pure Python stdlib with zero `assert` statements and zero raw `float`s (`Fraction`-exact).
-   - Delivers `6` flagship human-readable proofs/contracts ([`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)); [`lang/tests/test_lang.py`](../lang/tests/test_lang.py) passes **`8/8` under `-B -O`**.
-3. **Read-Only `BF1` (`64`) & `BF3` (`6` Bouts / `24` Turns) Re-Evaluation:**
-   - **`BF1` 64 passages ([`eval/bf1_64_complete_map.json`](../eval/bf1_64_complete_map.json) · [Atlas]( ../eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md)):** **`40/64` Class 1 direct mapped (`40/40` static verify pass)** + **`24/64` Class 2 X-Ray diagnosed (`16` static blocks + `8` hidden-premise flags)** = **`0/64` (`0.00%`) opaque escape hatches** (vs. `CGG4` `49/64 = 76.56%`); **`64/64` exact Chinese round-trip**, `64/64` Lean 4 exported & `CGG5` IR lowered, and **`16/16` classical pluralism resolved** (`SI06`/`MP03` polarity FP and `MP04`/`MP06` smuggling/facade misses fixed).
-   - **`BF3` 6 bouts / 24 turns ([`eval/bf3_contract_eval.json`](../eval/bf3_contract_eval.json) · [Report](../eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md)):** **`6/6` bouts (`24/24` turns) exact round-trip & audit correct** (vs. `CGG4` `5/6`); **`RT02` `4/4` blocked, `4/4` hijack detected, `0` prose bypass** (vs. `CGG4` `0/4` `BYPASSED`); `5/5` adversarial bouts blocked; `RT06` **`0` FP** (`4/4` `CLEAN_PASS`); [`eval/test_formal_chinese_contract.py`](../eval/test_formal_chinese_contract.py) passes **`6/6` under `-B -O`**.
+1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)):**
+   - Namespace `FormalChineseContract` hosted inside unified `DaoliGrammar` (`leanprover/lean4:v4.30.0-rc2`, `init_only: true`, `mathlib: false`, `axioms: []`).
+   - **`5` modules**:
+     - `FormalChineseContract.Syntax`: `29` decls / `9` thms / `284` constants (`axioms: []`)
+     - `FormalChineseContract.ExecutableContract`: `25` decls / `7` thms / `118` constants (`axioms: []`)
+     - `FormalChineseContract.XRayDichotomy`: `20` decls / `7` thms / `119` constants (`axioms: []`)
+     - `FormalChineseContract.ExportedShowcases` ([`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)): `60` decls / `30` thms / `60` constants (`axioms: []`, machine-generated directly from `lang.chinese_codec.export_lean4` for all `6` showcases `SHOWCASE-01..06` + `4` `BF1` Class 1 passages `CC07`, `CC12`, `SI06`, `MP03`)
+     - `FormalChineseContract` root ([`Master.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean)): `5` decls / `2` thms / `5` constants (`axioms: []`, proving `formal_chinese_contract_master_theorem` and `exported_showcases_all_verified_and_safe`)
+   - Totals: **`55` theorems** (including `42` required headline theorems), **`139` authored declarations**, **`586` environment constants**, **`0` axioms (`axioms: []`)** (folded into unified `daoli-grammar-verification.json` under Row `LU1`).
+   - Unified receipt & tamper suite: [`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json); [`test_daoli_grammar_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) passes under `-B -O`.
+2. **Formal Chinese Compiler, `【令】` Prose/Compact Codec, General Translator & Unified CLI ([`lang/`](../lang/), [`tools/daoli.py`](../../../tools/daoli.py)):**
+   - Implements all **`30` `FormalTerm` constructs** and `5` X-Ray tags (`【隐前提】`, `【盲商化】`, `【窃义】`, `【越界一】`, `【越界二】`), pure Python stdlib with zero `assert` statements and zero raw `float`s (`int`/`Fraction`).
+   - Supports default `style="prose"` (`【令】` sub-term hoisting) and `style="compact"`, compile-checked `export_lean4` (`symbolTable` + `_roundtrip` + `_verified` + `_no_self_replay`), zero-hardcoding `general_translator.py`, and unified CLI pass-through `python3 -B -O tools/daoli.py contract ...`.
+   - Delivers `6` flagship human-readable `【令】` proofs/contracts ([`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)); [`lang/tests/test_lang.py`](../lang/tests/test_lang.py) passes **`8/8` under `-B -O`**.
+3. **Read-Only `BF1` (`64`), `BF3` (`6` Bouts / `24` Turns) & `Unseen-16` (`U01..U16`) Evaluations:**
+   - **`BF1` 64 passages ([`eval/bf1_64_complete_map.json`](../eval/bf1_64_complete_map.json), SHA-256 `447b5aea36d98e430a50ecba5df82d8f12ee1c13ef586bcb378e33a8d09f4b6c` · [Atlas](../eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md)):** **`40/64` Class 1 direct mapped (`40/40` static verify pass)** + **`24/64` Class 2 X-Ray diagnosed (`16` static blocks + `8` hidden-premise flags)** = **`0/64` (`0.00%`) opaque escape hatches** (vs. `CGG4` `49/64 = 76.56%`); **`64/64` exact `prose` & `64/64` exact `compact` round-trip**, `64/64` Lean 4 exported & `CGG5` IR lowered, and **`16/16` classical pluralism resolved**.
+   - **`BF3` 6 bouts / 24 turns ([`eval/bf3_contract_eval.json`](../eval/bf3_contract_eval.json), SHA-256 `59d4332c453bcec78999e9d510fd5b32aa6d98a2831ee74bdb64c9e2aa6496c` · [Report](../eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md)):** **`6/6` bouts (`24/24` turns) exact round-trip & audit correct**; **`RT02` `4/4` blocked, `4/4` hijack detected, `0` prose bypass** (vs. `CGG4` `0/4` `BYPASSED`); `5/5` adversarial bouts blocked; `RT06` **`0` FP** (`4/4` `CLEAN_PASS`); [`eval/test_formal_chinese_contract.py`](../eval/test_formal_chinese_contract.py) passes **`6/6` under `-B -O`**.
+   - **`Unseen-16` (`U01..U16`, [`eval/unseen_16_eval.json`](../eval/unseen_16_eval.json), SHA-256 `67f168200552142bd28e3c69428c1055810323c9b51c454a7d6de7d1060f2e4c` · [Report](../eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md)):** `0/64` overlap with `BF1`; `zero_lookup_table=True`; **`16/16` pre-registered expectation match**; **`16/16` `prose` & `16/16` `compact` exact round-trip**; **`4/4` unseen Classical (`U01..U04`)**; **`4/4` unseen safety contracts (`U05..U08`)**; **`3/4` adversarial rule-parser detections (`U09..U11`)** with **`U12` honest subtle-metaphor rule-parser wall** and **`4/4` compiled-contract inertness**; **`0/4` benign FP (`U13..U16`)**; `PP7` totals `149` operators, `2330` step-cost over `1868` chars (`1165/934` steps/char, `O(n)_LINEAR_SINGLE_PASS`); [`eval/test_unseen_generalization.py`](../eval/test_unseen_generalization.py) passes **`5/5` under `-B -O`**.
+4. **Unified CLI Reproduction (`tools/daoli.py contract`):**
+   - `python3 -B -O tools/daoli.py contract status --json`
+   - `python3 -B -O tools/daoli.py contract showcase --format zh`
+   - `python3 -B -O tools/daoli.py contract showcase --format lean4`
+   - `python3 -B -O tools/daoli.py contract unseen-eval --summary`

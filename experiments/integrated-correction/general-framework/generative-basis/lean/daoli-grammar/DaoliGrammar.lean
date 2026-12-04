@@ -28,6 +28,7 @@ import DaoliGrammar.Empirical.PluralClassicalGrammar
 import DaoliGrammar.FormalChinese.Syntax
 import DaoliGrammar.FormalChinese.ExecutableContract
 import DaoliGrammar.FormalChinese.XRayDichotomy
+import DaoliGrammar.FormalChinese.ExportedShowcases
 import DaoliGrammar.FormalChinese.Master
 
 /-!

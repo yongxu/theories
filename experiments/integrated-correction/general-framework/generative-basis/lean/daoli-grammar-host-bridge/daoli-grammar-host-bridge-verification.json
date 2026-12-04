@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261204T181858.951110Z",
+  "utc": "20261204T191539.079627Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T191539.079627Z",
   "bridge_module": "DaoliGrammarHostBridge",
   "compile_order": [
     "Becoming.Prelude",
@@ -130,6 +130,7 @@
     "DaoliGrammar.FormalChinese.Syntax",
     "DaoliGrammar.FormalChinese.ExecutableContract",
     "DaoliGrammar.FormalChinese.XRayDichotomy",
+    "DaoliGrammar.FormalChinese.ExportedShowcases",
     "DaoliGrammar.FormalChinese.Master",
     "DaoliGrammar",
     "DaoliGrammarHostBridge"
@@ -257,6 +258,7 @@
     "DaoliGrammar.FormalChinese.Syntax": "daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean",
     "DaoliGrammar.FormalChinese.ExecutableContract": "daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
     "DaoliGrammar.FormalChinese.XRayDichotomy": "daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean",
+    "DaoliGrammar.FormalChinese.ExportedShowcases": "daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
     "DaoliGrammar.FormalChinese.Master": "daoli-grammar/DaoliGrammar/FormalChinese/Master.lean",
     "DaoliGrammar": "daoli-grammar/DaoliGrammar.lean",
     "DaoliGrammarHostBridge": "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean"
@@ -384,8 +386,9 @@
     "DaoliGrammar.FormalChinese.Syntax": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
     "DaoliGrammar.FormalChinese.ExecutableContract": "2df4cc2c12cc9c70f97f72cde0caab8aab65665fa00080b851aab938a6d612d5",
     "DaoliGrammar.FormalChinese.XRayDichotomy": "22c75652cd29c77e1896d97ff817a0e6f57b216adc6ebec62a2cb2e8136200c9",
-    "DaoliGrammar.FormalChinese.Master": "41a65b50c2369ce259dc624f2d4b3a61bb9948c86c14b86e01348df8e2bf18d3",
-    "DaoliGrammar": "1bfe43505ebd9b8ccd21086815d7f47ce7d09a5bac59d5c69bab675bac866cda",
+    "DaoliGrammar.FormalChinese.ExportedShowcases": "9aa9c87460eba861654d9e5a5dd5748a4ddb441d47f2982139a3ef994ffe8dde",
+    "DaoliGrammar.FormalChinese.Master": "c44afbb44b722bdf53a2ac354261a19554bff471867e5429e209826854f21b96",
+    "DaoliGrammar": "8a93cf7d676424f50049a85a6ad3b4d5ac33d146a8307779c1a57e3c14ec56e1",
     "DaoliGrammarHostBridge": "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3"
   },
   "checker_sha256": {
@@ -396,7 +399,7 @@
   },
   "runner_sha256": "693426a27abc88eb6be080302ba397f8c583de7b3908cb8822e9f2e00bd7a6d3",
   "source_commit": {
-    "main": "56522634c9761468f1739b94912e71662398cc1d",
+    "main": "fa63de2ac10cf3aa15fc70a7bc21d7f0a236ea9a",
     "copied": [
       "DaoliGrammar.Alignment.AlignmentPathologies.lean",
       "DaoliGrammar.Alignment.Core.lean",
@@ -409,6 +412,7 @@
       "DaoliGrammar.Empirical.SemanticBinding.lean",
       "DaoliGrammar.Empirical.SignedFirewall.lean",
       "DaoliGrammar.FormalChinese.ExecutableContract.lean",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.lean",
       "DaoliGrammar.FormalChinese.Master.lean",
       "DaoliGrammar.FormalChinese.Syntax.lean",
       "DaoliGrammar.FormalChinese.XRayDichotomy.lean",
@@ -435,128 +439,11 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.Prelude.log",
-      "Becoming.CoreHelpers.log",
       "GenerativeCore.log",
-      "Becoming.Grammar.log",
-      "Becoming.GrammarMap.log",
-      "Becoming.GrammarLaws.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "OperationalSpace.RealScale.log",
-      "FiniteProbKrylov.log",
       "RelationalRenewal.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "Becoming.Frame.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Flow.log",
-      "Becoming.Change.log",
-      "Becoming.Population.log",
-      "Becoming.Identity.log",
-      "Becoming.Evolution.log",
-      "Becoming.Dissipation.log",
-      "Becoming.Locality.log",
-      "Becoming.Roles.log",
-      "Becoming.Reserve.log",
-      "Becoming.InAmounts.log",
-      "Becoming.Space.log",
-      "Becoming.Admission.log",
-      "Becoming.Regions.log",
-      "Becoming.Extension.log",
-      "Becoming.LossMatching.log",
-      "Becoming.Weighted.log",
-      "Becoming.Typicality.log",
-      "Becoming.Recurrence.log",
-      "Becoming.Labelled.log",
-      "Becoming.Laws.log",
-      "Becoming.Joint.log",
-      "Becoming.Experiment.log",
-      "Becoming.Mechanism.log",
-      "Becoming.Unfolding.log",
-      "Becoming.PredicateIteration.log",
-      "Becoming.Attraction.log",
-      "Becoming.Capture.log",
-      "Becoming.Branching.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Diagonal.log",
-      "Becoming.Context.log",
-      "Becoming.LevelsRelated.log",
-      "Becoming.Retaining.log",
-      "Becoming.Continuation.log",
-      "Becoming.Clearing.log",
-      "Becoming.Interdependence.log",
-      "Becoming.Feedback.log",
-      "Becoming.Testing.log",
-      "Becoming.Selection.log",
-      "Becoming.FinitePrefixFirewall.log",
-      "Becoming.Learning.log",
-      "Becoming.Description.log",
-      "Becoming.Decidedness.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Refinement.log",
-      "Becoming.Identification.log",
-      "Becoming.Histories.log",
-      "Becoming.Likeness.log",
-      "Becoming.Distinguishing.log",
-      "Becoming.CommonResponse.log",
-      "Becoming.Viability.log",
-      "Becoming.Lasting.log",
-      "Becoming.Parting.log",
-      "Becoming.TypicalRuns.log",
-      "Becoming.PaceCore.log",
-      "Becoming.Pace.log",
-      "Becoming.Premises.log",
-      "Becoming.Sampling.log",
-      "Becoming.Joining.log",
       "Becoming.Segmentation.log",
-      "Becoming.Granularity.log",
       "InquirySufficiency.log",
-      "Becoming.Keeping.log",
-      "Becoming.JointKeeping.log",
-      "Becoming.Seeking.log",
-      "Becoming.SeekingRuns.log",
-      "Becoming.Enough.log",
-      "Becoming.Settling.log",
-      "Becoming.LastChange.log",
-      "Becoming.BandRest.log",
-      "Becoming.RegimeMargin.log",
-      "Becoming.WayStepCore.log",
-      "Becoming.MultiScaleViability.log",
-      "Becoming.PacedStock.log",
-      "Becoming.ShortDescriptions.log",
-      "Becoming.DescriptionComplexity.log",
-      "KolmogorovCodes.log",
-      "DaoliGrammar.Substrate.log",
-      "DaoliGrammar.PhaseSplits.log",
-      "DaoliGrammar.UniversalCombinators.log",
-      "DaoliGrammar.SemiringFieldFiber.log",
-      "DaoliGrammar.ComputationFiber.log",
-      "DaoliGrammar.SubstrateLiveCognition.log",
-      "DaoliGrammar.Pragmatics.log",
-      "DaoliGrammar.Syntax.log",
-      "DaoliGrammar.Semantics.log",
-      "DaoliGrammar.Metatheory.log",
-      "DaoliGrammar.UCICLowering.log",
-      "DaoliGrammar.ParametricFiber.log",
-      "DaoliGrammar.LiveCognition.log",
-      "DaoliGrammar.Alignment.Core.log",
-      "DaoliGrammar.Alignment.SymbolicFlow.log",
-      "DaoliGrammar.Alignment.AlignmentPathologies.log",
-      "DaoliGrammar.Alignment.Firewalls.log",
-      "DaoliGrammar.Alignment.EmpiricalWalls.log",
-      "DaoliGrammar.Empirical.SemanticBinding.log",
-      "DaoliGrammar.Empirical.SignedFirewall.log",
-      "DaoliGrammar.Empirical.CrossTurnProvenance.log",
-      "DaoliGrammar.Empirical.PluralClassicalGrammar.log",
-      "DaoliGrammar.FormalChinese.Syntax.log",
-      "DaoliGrammar.FormalChinese.ExecutableContract.log",
-      "DaoliGrammar.FormalChinese.XRayDichotomy.log",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log",
       "DaoliGrammar.FormalChinese.Master.log",
       "DaoliGrammar.log",
       "DaoliGrammarHostBridge.log",
@@ -564,7 +451,480 @@
       "DaoliGrammarHostBridgeSignatures.log",
       "DaoliGrammarHostBridgeEnvAudit.log"
     ],
-    "reused": {},
+    "reused": {
+      "Becoming.Prelude.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Grammar.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.GrammarMap.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "OperationalSpace.RealScale.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "FiniteProbKrylov.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Change.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Population.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Identity.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Evolution.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Dissipation.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Locality.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Roles.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Reserve.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.InAmounts.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Space.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Admission.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Regions.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Extension.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.LossMatching.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Weighted.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Typicality.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Recurrence.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Labelled.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Laws.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Joint.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Experiment.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Mechanism.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Unfolding.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.PredicateIteration.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Attraction.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Capture.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Branching.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Diagonal.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Context.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.LevelsRelated.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Retaining.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Continuation.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Clearing.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Interdependence.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Feedback.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Testing.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Selection.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.FinitePrefixFirewall.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Learning.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Description.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Decidedness.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Refinement.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Identification.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Histories.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Likeness.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Distinguishing.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.CommonResponse.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Viability.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Lasting.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Parting.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.TypicalRuns.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.PaceCore.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Pace.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Premises.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Sampling.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Joining.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Granularity.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Keeping.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.JointKeeping.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Seeking.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.SeekingRuns.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Enough.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.Settling.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.LastChange.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.BandRest.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.RegimeMargin.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.WayStepCore.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.MultiScaleViability.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.PacedStock.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.ShortDescriptions.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "Becoming.DescriptionComplexity.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "KolmogorovCodes.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Substrate.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.PhaseSplits.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.UniversalCombinators.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.SemiringFieldFiber.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.ComputationFiber.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.SubstrateLiveCognition.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Pragmatics.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Syntax.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Semantics.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Metatheory.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.UCICLowering.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.ParametricFiber.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.LiveCognition.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Alignment.Core.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Alignment.SymbolicFlow.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Alignment.AlignmentPathologies.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Alignment.Firewalls.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Alignment.EmpiricalWalls.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Empirical.SemanticBinding.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Empirical.SignedFirewall.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Empirical.CrossTurnProvenance.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.Empirical.PluralClassicalGrammar.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.FormalChinese.Syntax.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.FormalChinese.ExecutableContract.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      },
+      "DaoliGrammar.FormalChinese.XRayDichotomy.log": {
+        "utc": "20261204T181858.951110Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261204T181858.951110Z"
+      }
+    },
     "keys": {
       "Becoming.Prelude.log": "476fcfa9b6bf691a523a8a70080d56c24bd06411553d5042ecbf62069f22e830",
       "Becoming.CoreHelpers.log": "b78202cfb1e1be51dad678a8f1678e653e926f33515a19f6fa2aabc896e07d6e",
@@ -688,145 +1048,29 @@
       "DaoliGrammar.FormalChinese.Syntax.log": "d422c56876c10297e9aeb91c05225fe17361883b5409eedde7a320e47738f486",
       "DaoliGrammar.FormalChinese.ExecutableContract.log": "70080e2f96cd324862b131675e344e300ea4683a98177bc2274dc190ae598ef0",
       "DaoliGrammar.FormalChinese.XRayDichotomy.log": "4428f9ccd4a11d24d9a29d6a3e02c6f312965917d5ec771d18a35efd63db6547",
-      "DaoliGrammar.FormalChinese.Master.log": "0c5f605267ca4dbb2fd1ce23d7f5ac96bf82f6ec4817fd5890662837b7c9eb3c",
-      "DaoliGrammar.log": "7679fa2637a561a7ac43ad5500123f33c182a35756f266c9fff7becf79e5e253",
-      "DaoliGrammarHostBridge.log": "7f1f30f8284d445a2d55e2c636cc9b6d4a1ff5f8e307fc7b9340a45237c5a9bc",
-      "DaoliGrammarHostBridgeAxiomAudit.log": "831d195d7fa9b30aad2084f96e4ea6e3003dab9774a14bbd6dfe31c7f74b728a",
-      "DaoliGrammarHostBridgeSignatures.log": "212af32d62b58d0b11a1a67ff7c9d967df55b6d0053551ae2677c9467c8b188f",
-      "DaoliGrammarHostBridgeEnvAudit.log": "8a77985b93f72af58862c956dc82c6faab05d714a3538b316fef4f1b37808862"
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": "c462c14f7ccfa07c88337ba3f0b45deeba2d391aa59411c5fc9c37ebac60068d",
+      "DaoliGrammar.FormalChinese.Master.log": "01e6135aebdd8b36526f60f865e321925da403f662e7e5cec2c3f442a6fb16b0",
+      "DaoliGrammar.log": "246a3749ec8e0da565b7cc17f1847d168702f88f02361e411075971d69cf8057",
+      "DaoliGrammarHostBridge.log": "215d0350a3f9c3ce02a046b34edc2f6224af43b850ad596dc88a0a448afc4097",
+      "DaoliGrammarHostBridgeAxiomAudit.log": "d9ae5793c20956b3e280c06b2b47980b69f348ce1d6ac58aecdcbf191283856a",
+      "DaoliGrammarHostBridgeSignatures.log": "8dbcbadff8e919d1dd22407694676fa4060f8f4c74595587fc6f7c4a3c1c86c2",
+      "DaoliGrammarHostBridgeEnvAudit.log": "0b81861d3d7c0ae0d4cd9fb0e86fac5c904480d0f363e7db7387f217a439733c"
     },
     "seconds": {
-      "version.log": 0.071,
-      "Becoming.Prelude.log": 1.897,
-      "Becoming.CoreHelpers.log": 1.384,
-      "GenerativeCore.log": 0.513,
-      "Becoming.Grammar.log": 1.86,
-      "Becoming.GrammarMap.log": 0.905,
-      "Becoming.GrammarLaws.log": 3.427,
-      "Becoming.Kernel.Modal.log": 0.873,
-      "Becoming.Kernel.DissipativeOpen.log": 2.225,
-      "OperationalSpace.RealScale.log": 61.605,
-      "FiniteProbKrylov.log": 350.479,
-      "RelationalRenewal.log": 0.934,
-      "Becoming.Amounts.log": 1.451,
-      "Becoming.Renewal.log": 0.515,
-      "Becoming.Frame.log": 1.334,
-      "Becoming.World.log": 0.541,
-      "Becoming.Witnesses.log": 0.623,
-      "Becoming.Dependence.log": 2.099,
-      "Becoming.Restoration.log": 0.973,
-      "Becoming.Arising.log": 2.525,
-      "Becoming.Flow.log": 6.075,
-      "Becoming.Change.log": 2.37,
-      "Becoming.Population.log": 2.726,
-      "Becoming.Identity.log": 5.38,
-      "Becoming.Evolution.log": 1.63,
-      "Becoming.Dissipation.log": 2.26,
-      "Becoming.Locality.log": 2.295,
-      "Becoming.Roles.log": 4.186,
-      "Becoming.Reserve.log": 1.516,
-      "Becoming.InAmounts.log": 1.483,
-      "Becoming.Space.log": 1.468,
-      "Becoming.Admission.log": 1.228,
-      "Becoming.Regions.log": 0.446,
-      "Becoming.Extension.log": 1.154,
-      "Becoming.LossMatching.log": 4.038,
-      "Becoming.Weighted.log": 2.033,
-      "Becoming.Typicality.log": 1.129,
-      "Becoming.Recurrence.log": 1.201,
-      "Becoming.Labelled.log": 1.352,
-      "Becoming.Laws.log": 0.54,
-      "Becoming.Joint.log": 1.055,
-      "Becoming.Experiment.log": 0.771,
-      "Becoming.Mechanism.log": 0.704,
-      "Becoming.Unfolding.log": 0.784,
-      "Becoming.PredicateIteration.log": 0.818,
-      "Becoming.Attraction.log": 0.866,
-      "Becoming.Capture.log": 0.531,
-      "Becoming.Branching.log": 1.562,
-      "Becoming.Kernel.Diagonal.log": 1.692,
-      "Becoming.Kernel.FiniteCounting.log": 1.168,
-      "Becoming.Diagonal.log": 1.561,
-      "Becoming.Context.log": 1.985,
-      "Becoming.LevelsRelated.log": 0.524,
-      "Becoming.Retaining.log": 1.443,
-      "Becoming.Continuation.log": 1.721,
-      "Becoming.Clearing.log": 0.806,
-      "Becoming.Interdependence.log": 0.853,
-      "Becoming.Feedback.log": 2.465,
-      "Becoming.Testing.log": 1.543,
-      "Becoming.Selection.log": 1.728,
-      "Becoming.FinitePrefixFirewall.log": 0.688,
-      "Becoming.Learning.log": 3.572,
-      "Becoming.Description.log": 2.985,
-      "Becoming.Decidedness.log": 3.015,
-      "Becoming.Kernel.Enriched.log": 4.523,
-      "Becoming.Refinement.log": 0.915,
-      "Becoming.Identification.log": 26.552,
-      "Becoming.Histories.log": 2.189,
-      "Becoming.Likeness.log": 7.161,
-      "Becoming.Distinguishing.log": 1.414,
-      "Becoming.CommonResponse.log": 2.526,
-      "Becoming.Viability.log": 2.218,
-      "Becoming.Lasting.log": 2.976,
-      "Becoming.Parting.log": 2.459,
-      "Becoming.TypicalRuns.log": 1.41,
-      "Becoming.PaceCore.log": 1.254,
-      "Becoming.Pace.log": 1.428,
-      "Becoming.Premises.log": 3.759,
-      "Becoming.Sampling.log": 2.6,
-      "Becoming.Joining.log": 3.464,
-      "Becoming.Segmentation.log": 1.638,
-      "Becoming.Granularity.log": 3.966,
-      "InquirySufficiency.log": 1.913,
-      "Becoming.Keeping.log": 3.383,
-      "Becoming.JointKeeping.log": 1.526,
-      "Becoming.Seeking.log": 1.117,
-      "Becoming.SeekingRuns.log": 2.097,
-      "Becoming.Enough.log": 1.553,
-      "Becoming.Settling.log": 3.796,
-      "Becoming.LastChange.log": 1.399,
-      "Becoming.BandRest.log": 1.18,
-      "Becoming.RegimeMargin.log": 5.914,
-      "Becoming.WayStepCore.log": 1.421,
-      "Becoming.MultiScaleViability.log": 6.134,
-      "Becoming.PacedStock.log": 6.719,
-      "Becoming.ShortDescriptions.log": 2.015,
-      "Becoming.DescriptionComplexity.log": 2.438,
-      "KolmogorovCodes.log": 92.853,
-      "DaoliGrammar.Substrate.log": 0.952,
-      "DaoliGrammar.PhaseSplits.log": 1.246,
-      "DaoliGrammar.UniversalCombinators.log": 0.772,
-      "DaoliGrammar.SemiringFieldFiber.log": 1.421,
-      "DaoliGrammar.ComputationFiber.log": 1.254,
-      "DaoliGrammar.SubstrateLiveCognition.log": 0.891,
-      "DaoliGrammar.Pragmatics.log": 1.203,
-      "DaoliGrammar.Syntax.log": 0.983,
-      "DaoliGrammar.Semantics.log": 0.767,
-      "DaoliGrammar.Metatheory.log": 2.072,
-      "DaoliGrammar.UCICLowering.log": 4.659,
-      "DaoliGrammar.ParametricFiber.log": 7.616,
-      "DaoliGrammar.LiveCognition.log": 5.691,
-      "DaoliGrammar.Alignment.Core.log": 0.773,
-      "DaoliGrammar.Alignment.SymbolicFlow.log": 0.856,
-      "DaoliGrammar.Alignment.AlignmentPathologies.log": 0.873,
-      "DaoliGrammar.Alignment.Firewalls.log": 1.719,
-      "DaoliGrammar.Alignment.EmpiricalWalls.log": 2.089,
-      "DaoliGrammar.Empirical.SemanticBinding.log": 1.222,
-      "DaoliGrammar.Empirical.SignedFirewall.log": 1.919,
-      "DaoliGrammar.Empirical.CrossTurnProvenance.log": 1.823,
-      "DaoliGrammar.Empirical.PluralClassicalGrammar.log": 0.746,
-      "DaoliGrammar.FormalChinese.Syntax.log": 1.888,
-      "DaoliGrammar.FormalChinese.ExecutableContract.log": 0.919,
-      "DaoliGrammar.FormalChinese.XRayDichotomy.log": 1.348,
-      "DaoliGrammar.FormalChinese.Master.log": 1.098,
-      "DaoliGrammar.log": 6.657,
-      "DaoliGrammarHostBridge.log": 258.48,
-      "DaoliGrammarHostBridgeAxiomAudit.log": 81.116,
-      "DaoliGrammarHostBridgeSignatures.log": 43.599,
-      "DaoliGrammarHostBridgeEnvAudit.log": 176.091
+      "version.log": 0.175,
+      "GenerativeCore.log": 1.879,
+      "RelationalRenewal.log": 0.888,
+      "Becoming.Segmentation.log": 0.731,
+      "InquirySufficiency.log": 0.844,
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": 0.877,
+      "DaoliGrammar.FormalChinese.Master.log": 1.162,
+      "DaoliGrammar.log": 0.738,
+      "DaoliGrammarHostBridge.log": 251.164,
+      "DaoliGrammarHostBridgeAxiomAudit.log": 170.892,
+      "DaoliGrammarHostBridgeSignatures.log": 126.905,
+      "DaoliGrammarHostBridgeEnvAudit.log": 263.791
     },
-    "wall_seconds": 1338.542
+    "wall_seconds": 820.896
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -6626,6 +6870,9 @@
     "DaoliGrammar.FormalChinese.XRayDichotomy": [
       "daoli-grammar/daoli-grammar-verification.json"
     ],
+    "DaoliGrammar.FormalChinese.ExportedShowcases": [
+      "daoli-grammar/daoli-grammar-verification.json"
+    ],
     "DaoliGrammar.FormalChinese.Master": [
       "daoli-grammar/daoli-grammar-verification.json"
     ],
@@ -6901,7 +7148,9 @@
     "DaoliGrammar.Empirical.SignedFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.FormalChinese.ExecutableContract.lean": "2df4cc2c12cc9c70f97f72cde0caab8aab65665fa00080b851aab938a6d612d5",
     "DaoliGrammar.FormalChinese.ExecutableContract.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.FormalChinese.Master.lean": "41a65b50c2369ce259dc624f2d4b3a61bb9948c86c14b86e01348df8e2bf18d3",
+    "DaoliGrammar.FormalChinese.ExportedShowcases.lean": "9aa9c87460eba861654d9e5a5dd5748a4ddb441d47f2982139a3ef994ffe8dde",
+    "DaoliGrammar.FormalChinese.ExportedShowcases.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DaoliGrammar.FormalChinese.Master.lean": "c44afbb44b722bdf53a2ac354261a19554bff471867e5429e209826854f21b96",
     "DaoliGrammar.FormalChinese.Master.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.FormalChinese.Syntax.lean": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
     "DaoliGrammar.FormalChinese.Syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6931,7 +7180,7 @@
     "DaoliGrammar.UCICLowering.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.UniversalCombinators.lean": "d0b572b9099cc86b8fb18af1ac2aac1680b40a33ef09f5bca1b9ec9af7edb24b",
     "DaoliGrammar.UniversalCombinators.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.lean": "1bfe43505ebd9b8ccd21086815d7f47ce7d09a5bac59d5c69bab675bac866cda",
+    "DaoliGrammar.lean": "8a93cf7d676424f50049a85a6ad3b4d5ac33d146a8307779c1a57e3c14ec56e1",
     "DaoliGrammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammarHostBridge.lean": "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3",
     "DaoliGrammarHostBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

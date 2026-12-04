@@ -54,7 +54,7 @@
   },
   "cross_receipt_sha256": {
     "full_set_125_v4_dissection.json": "7a74a1cb652bca9339e4e4fa3231c971d775039f8fdb98ace821bdb0ab2f29c4",
-    "daoli-grammar-verification.json": "162eb61b52cd195436b490dba472125e58696676ff66fb9fb0adf250a97b5a96",
+    "daoli-grammar-verification.json": "c80b2f9b6a3fdc456ab8b54532cd4e26f88b28a570479fdcdb350e88ed99ca86",
     "host_bridge_receipt.json": "1021305c8fd67fcbca689df66283e52e5f1b408fbfb102a77faaade59b868138"
   },
   "errors": []

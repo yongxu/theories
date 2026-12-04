@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261204T181323.335666Z",
+  "utc": "20261204T191453.611086Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "L1-L3-constructive",
   "package": "BecomingConstructive",
   "mathlib": false,
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T181323.335666Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T191453.611086Z",
   "bridge_module": "DaoliGrammar",
   "compile_order": [
     "Becoming.Grammar",
@@ -45,6 +45,7 @@
     "DaoliGrammar.FormalChinese.Syntax",
     "DaoliGrammar.FormalChinese.ExecutableContract",
     "DaoliGrammar.FormalChinese.XRayDichotomy",
+    "DaoliGrammar.FormalChinese.ExportedShowcases",
     "DaoliGrammar.FormalChinese.Master",
     "DaoliGrammar"
   ],
@@ -85,6 +86,7 @@
     "DaoliGrammar.FormalChinese.Syntax": "daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean",
     "DaoliGrammar.FormalChinese.ExecutableContract": "daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
     "DaoliGrammar.FormalChinese.XRayDichotomy": "daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean",
+    "DaoliGrammar.FormalChinese.ExportedShowcases": "daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
     "DaoliGrammar.FormalChinese.Master": "daoli-grammar/DaoliGrammar/FormalChinese/Master.lean",
     "DaoliGrammar": "daoli-grammar/DaoliGrammar.lean"
   },
@@ -125,18 +127,19 @@
     "DaoliGrammar.FormalChinese.Syntax": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
     "DaoliGrammar.FormalChinese.ExecutableContract": "2df4cc2c12cc9c70f97f72cde0caab8aab65665fa00080b851aab938a6d612d5",
     "DaoliGrammar.FormalChinese.XRayDichotomy": "22c75652cd29c77e1896d97ff817a0e6f57b216adc6ebec62a2cb2e8136200c9",
-    "DaoliGrammar.FormalChinese.Master": "41a65b50c2369ce259dc624f2d4b3a61bb9948c86c14b86e01348df8e2bf18d3",
-    "DaoliGrammar": "1bfe43505ebd9b8ccd21086815d7f47ce7d09a5bac59d5c69bab675bac866cda"
+    "DaoliGrammar.FormalChinese.ExportedShowcases": "9aa9c87460eba861654d9e5a5dd5748a4ddb441d47f2982139a3ef994ffe8dde",
+    "DaoliGrammar.FormalChinese.Master": "c44afbb44b722bdf53a2ac354261a19554bff471867e5429e209826854f21b96",
+    "DaoliGrammar": "8a93cf7d676424f50049a85a6ad3b4d5ac33d146a8307779c1a57e3c14ec56e1"
   },
   "checker_sha256": {
-    "check_daoli_grammar.py": "5f0605df46c57b3d15e088270b7f20c565210cd9bf87aa3563fa58a8826be390",
+    "check_daoli_grammar.py": "723bbc011b2003d596372aea1cd7631efe22e43a626e21604aa4b16a4898e2b8",
     "module_checker.py": "d145d046e88adf44e4983560b9f2f5765a7aa2c59c376cff067f66b2f0f2b457",
     "check_becoming.py": "69d6d017c4c5d0cfca665d0f871b6c62652f30f7ac750a4ee9a7799cb51ce4c6",
     "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
   },
-  "runner_sha256": "0faa11495703c5abf30c2e5ba0ce36a7606aca97419a053c2f37981d79e5a045",
+  "runner_sha256": "b87f1255111b7933a06e53bf7bfa4e27b9bf9a7891ddc470061f8c641994c692",
   "source_commit": {
-    "main": "94a6c8491e59ea346aa20ab4aab81a5a0423fbc2",
+    "main": "fa63de2ac10cf3aa15fc70a7bc21d7f0a236ea9a",
     "copied": [
       "DaoliGrammar.Alignment.AlignmentPathologies.lean",
       "DaoliGrammar.Alignment.Core.lean",
@@ -149,6 +152,7 @@
       "DaoliGrammar.Empirical.SemanticBinding.lean",
       "DaoliGrammar.Empirical.SignedFirewall.lean",
       "DaoliGrammar.FormalChinese.ExecutableContract.lean",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.lean",
       "DaoliGrammar.FormalChinese.Master.lean",
       "DaoliGrammar.FormalChinese.Syntax.lean",
       "DaoliGrammar.FormalChinese.XRayDichotomy.lean",
@@ -173,7 +177,19 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log"
+      "version.log",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log",
+      "DaoliGrammar.FormalChinese.Master.log",
+      "DaoliGrammar.log",
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log",
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log",
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log",
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log",
+      "DaoliGrammarFormalChineseMasterSignatures.log",
+      "DaoliGrammarFormalChineseMasterEnvAudit.log",
+      "DaoliGrammarAxiomAudit.log",
+      "DaoliGrammarSignatures.log",
+      "DaoliGrammarEnvAudit.log"
     ],
     "reused": {
       "Becoming.Grammar.log": {
@@ -319,14 +335,6 @@
       "DaoliGrammar.FormalChinese.XRayDichotomy.log": {
         "utc": "20261204T180020.599593Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180020.599593Z"
-      },
-      "DaoliGrammar.FormalChinese.Master.log": {
-        "utc": "20261204T180103.376738Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180103.376738Z"
-      },
-      "DaoliGrammar.log": {
-        "utc": "20261204T181137.045245Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T181137.045245Z"
       },
       "DaoliGrammarSubstrateAxiomAudit.log": {
         "utc": "20261204T180910.077034Z",
@@ -627,30 +635,6 @@
       "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": {
         "utc": "20261204T180910.077034Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180910.077034Z"
-      },
-      "DaoliGrammarFormalChineseMasterAxiomAudit.log": {
-        "utc": "20261204T180910.077034Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180910.077034Z"
-      },
-      "DaoliGrammarFormalChineseMasterSignatures.log": {
-        "utc": "20261204T180910.077034Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180910.077034Z"
-      },
-      "DaoliGrammarFormalChineseMasterEnvAudit.log": {
-        "utc": "20261204T180910.077034Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T180910.077034Z"
-      },
-      "DaoliGrammarAxiomAudit.log": {
-        "utc": "20261204T181137.045245Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T181137.045245Z"
-      },
-      "DaoliGrammarSignatures.log": {
-        "utc": "20261204T181137.045245Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T181137.045245Z"
-      },
-      "DaoliGrammarEnvAudit.log": {
-        "utc": "20261204T181137.045245Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261204T181137.045245Z"
       }
     },
     "keys": {
@@ -690,8 +674,9 @@
       "DaoliGrammar.FormalChinese.Syntax.log": "29ab5f27ba39076d071c6838efef8e4516fd9bef674bf359ba453ea977192b93",
       "DaoliGrammar.FormalChinese.ExecutableContract.log": "4397d8d4b890f4c9f35d35c208ba758a88b15faf7733db050ac7414a9fad1420",
       "DaoliGrammar.FormalChinese.XRayDichotomy.log": "505c22a8332aa6d71ac9d46938485261f0e3cea0918577dfc458dc65ff240b6a",
-      "DaoliGrammar.FormalChinese.Master.log": "8dba1a03e132f626ef55c71bf37e65ecb95d2a5508dcda360dbb9521e82ba03b",
-      "DaoliGrammar.log": "02c34a238e54d218e4fac3fa1838299fe4426a7b485d281fe48f38097c408db9",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": "e697e16bbc03543e0dcd2c4891be029bc4e14e1170e2b02613920c15fb92f82d",
+      "DaoliGrammar.FormalChinese.Master.log": "82e3f9cf2e8b0932c1f2c9d845dc8998983da44ffb6d12fd7d55d033fa50a8ef",
+      "DaoliGrammar.log": "fbc8b2a7bbcb9134890bdc6acdb5e08f64e2f1794243184af159a54aeef8fb46",
       "DaoliGrammarSubstrateAxiomAudit.log": "afd99b3d6b566bbeb321bb7c79fbc92331d8b21544a269c2d11bdaf13e30f86b",
       "DaoliGrammarSubstrateSignatures.log": "662799cbb80728a75c9ee9cf077500aa918055f2e48b43e574807b7b1b86b868",
       "DaoliGrammarSubstrateEnvAudit.log": "b287062c173a94ca2bcea930f3f426cfdd8af18a5d01bb3d4829beef2c7ba6ee",
@@ -767,25 +752,40 @@
       "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log": "65762bfc83da2d20811e4a8c1d71e7319375129d7c394da1fa2b97c51a553580",
       "DaoliGrammarFormalChineseXRayDichotomySignatures.log": "0d98d58e19af1fed4cace2269d45255cdfdd81b67a1594c67e4ceeedc1e6d551",
       "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": "8fe8bdfeae8283ca79f28db2b78287c6523946f8f738c66f0f1f46e946a99a8a",
-      "DaoliGrammarFormalChineseMasterAxiomAudit.log": "cdddd2fe7abe442c08502fb402ef38f27a615ba89cf4900b1c2878ba6f7b3c9d",
-      "DaoliGrammarFormalChineseMasterSignatures.log": "6c27e2a05e97d9f5b8a6add1e634ec2f001bce381fe8e0f57740e217f19547bc",
-      "DaoliGrammarFormalChineseMasterEnvAudit.log": "75e9c596d7a3811d07d8eb67638cd8e41d9be0161da658d65b5c91d340d1524f",
-      "DaoliGrammarAxiomAudit.log": "bf59b4dea11406b9c3face576a6bb5aacb45460a7b7693ae48dedcc1f82bbed1",
-      "DaoliGrammarSignatures.log": "ebcc0518dcf8a1a318450ba30bb89a99e16b6ddd49c51fc83767240f7421c249",
-      "DaoliGrammarEnvAudit.log": "673808ede9607e995178f2de068b91ed1b1fa48c3ae0f5f99b8fccd7d0547114"
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": "a4655032a504d38686dd2e1905a96023e71ac37f523029411b0ab485ebc2ba7a",
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": "bc1348d397c04ed0ae046dfcc579a7d7ab294fc6dcadf872ecdc2632fb4eebae",
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": "4e521e94b7df6aa5d08936f41bf40db30c00f87b27df41afeabd6b1f27dbd816",
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log": "b640ead0bd072578cf2fe378bd7dea6a106885c79991c7594dfdbbdaa912c5c7",
+      "DaoliGrammarFormalChineseMasterSignatures.log": "fee9d6462bcc41d1328895122469de4f81682b3444be02649e96cdba30db2b38",
+      "DaoliGrammarFormalChineseMasterEnvAudit.log": "99d80616ed127c805b6652afb7f741c2a91c483a13d4c898b598a34105776a58",
+      "DaoliGrammarAxiomAudit.log": "d76b651f02e04c1faf88a954bc4b436ae88980903d5e9f164a72a596ffec6ac6",
+      "DaoliGrammarSignatures.log": "934e632c3e1e0251abfaa361915e5ea3fceba0a83beaecc579c39454124c8693",
+      "DaoliGrammarEnvAudit.log": "bd43c1ab602a1543ebac0cb86c44a0bc8fc799a7307c419f2b3447b96d533c57"
     },
     "seconds": {
-      "version.log": 0.093
+      "version.log": 0.178,
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": 1.346,
+      "DaoliGrammar.FormalChinese.Master.log": 0.56,
+      "DaoliGrammar.log": 0.422,
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": 0.601,
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": 0.728,
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": 13.517,
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log": 1.004,
+      "DaoliGrammarFormalChineseMasterSignatures.log": 0.32,
+      "DaoliGrammarFormalChineseMasterEnvAudit.log": 1.252,
+      "DaoliGrammarAxiomAudit.log": 0.67,
+      "DaoliGrammarSignatures.log": 0.595,
+      "DaoliGrammarEnvAudit.log": 3.544
     },
-    "wall_seconds": 0.472
+    "wall_seconds": 25.117
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "axiom_profile": [],
-  "own_module_count": 27,
-  "theorem_count": 317,
-  "declarations_count": 706,
+  "own_module_count": 28,
+  "theorem_count": 348,
+  "declarations_count": 767,
   "flagship_theorems": {
     "CognitiveSubstrate.ValueBase": [],
     "CognitiveSubstrate.ValueBase.le_of_eq": [],
@@ -1486,10 +1486,71 @@
     "FormalChineseContract.ContractValidLaw": [],
     "FormalChineseContract.contractValidLaw_paramIndep": [],
     "FormalChineseContract.symbol_to_world_boundary_remains_empirical": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_body": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified": [],
+    "FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_premises": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_body": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_verified": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_premises": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_body": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_verified": [],
+    "FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_premises": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_body": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_verified": [],
+    "FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_premises": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_body": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_verified": [],
+    "FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay": [],
     "FormalChineseContract.masterVerifiedContract": [],
     "FormalChineseContract.masterRejectedContract": [],
     "FormalChineseContract.masterOpaqueCandidate": [],
     "FormalChineseContract.formal_chinese_contract_master_theorem": [],
+    "FormalChineseContract.exported_showcases_all_verified_and_safe": [],
     "DaoliGrammar.valueBase_is_kernel_orderedScale": [],
     "DaoliGrammar.quasiMetric_is_kernel_quasiDist": [],
     "DaoliGrammar.unified_substrate_synthesis": []
@@ -1645,8 +1706,14 @@
       "compiler_private_constants": 0,
       "axioms": []
     },
+    "DaoliGrammar.FormalChinese.ExportedShowcases": {
+      "module_constants": 60,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 0,
+      "axioms": []
+    },
     "DaoliGrammar.FormalChinese.Master": {
-      "module_constants": 4,
+      "module_constants": 5,
       "source_private_declarations": 0,
       "compiler_private_constants": 0,
       "axioms": []
@@ -5580,10 +5647,327 @@
       "kernel_checked": true
     },
     {
+      "module": "DaoliGrammar.FormalChinese.ExportedShowcases",
+      "source": "daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
+      "theorem_count": 30,
+      "declaration_count": 60,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_premises"
+        },
+        {
+          "kind": "def",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_body"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_verified"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay"
+        }
+      ],
+      "axiom_dependencies": {
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_body": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified": [],
+        "FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_premises": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_body": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_verified": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_premises": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_body": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_verified": [],
+        "FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_premises": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_body": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_verified": [],
+        "FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_premises": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_body": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_verified": [],
+        "FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay": []
+      },
+      "env_audit": {
+        "module_constants": 60,
+        "source_private_declarations": 0,
+        "compiler_private_constants": 0,
+        "axioms": []
+      },
+      "kernel_checked": true
+    },
+    {
       "module": "DaoliGrammar.FormalChinese.Master",
       "source": "daoli-grammar/DaoliGrammar/FormalChinese/Master.lean",
-      "theorem_count": 1,
-      "declaration_count": 4,
+      "theorem_count": 2,
+      "declaration_count": 5,
       "declarations": [
         {
           "kind": "def",
@@ -5600,16 +5984,21 @@
         {
           "kind": "theorem",
           "name": "FormalChineseContract.formal_chinese_contract_master_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "FormalChineseContract.exported_showcases_all_verified_and_safe"
         }
       ],
       "axiom_dependencies": {
         "FormalChineseContract.masterVerifiedContract": [],
         "FormalChineseContract.masterRejectedContract": [],
         "FormalChineseContract.masterOpaqueCandidate": [],
-        "FormalChineseContract.formal_chinese_contract_master_theorem": []
+        "FormalChineseContract.formal_chinese_contract_master_theorem": [],
+        "FormalChineseContract.exported_showcases_all_verified_and_safe": []
       },
       "env_audit": {
-        "module_constants": 4,
+        "module_constants": 5,
         "source_private_declarations": 0,
         "compiler_private_constants": 0,
         "axioms": []
@@ -5682,7 +6071,9 @@
     "DaoliGrammar.Empirical.SignedFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.FormalChinese.ExecutableContract.lean": "2df4cc2c12cc9c70f97f72cde0caab8aab65665fa00080b851aab938a6d612d5",
     "DaoliGrammar.FormalChinese.ExecutableContract.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.FormalChinese.Master.lean": "41a65b50c2369ce259dc624f2d4b3a61bb9948c86c14b86e01348df8e2bf18d3",
+    "DaoliGrammar.FormalChinese.ExportedShowcases.lean": "9aa9c87460eba861654d9e5a5dd5748a4ddb441d47f2982139a3ef994ffe8dde",
+    "DaoliGrammar.FormalChinese.ExportedShowcases.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DaoliGrammar.FormalChinese.Master.lean": "c44afbb44b722bdf53a2ac354261a19554bff471867e5429e209826854f21b96",
     "DaoliGrammar.FormalChinese.Master.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.FormalChinese.Syntax.lean": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
     "DaoliGrammar.FormalChinese.Syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -5712,7 +6103,7 @@
     "DaoliGrammar.UCICLowering.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.UniversalCombinators.lean": "d0b572b9099cc86b8fb18af1ac2aac1680b40a33ef09f5bca1b9ec9af7edb24b",
     "DaoliGrammar.UniversalCombinators.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.lean": "1bfe43505ebd9b8ccd21086815d7f47ce7d09a5bac59d5c69bab675bac866cda",
+    "DaoliGrammar.lean": "8a93cf7d676424f50049a85a6ad3b4d5ac33d146a8307779c1a57e3c14ec56e1",
     "DaoliGrammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammarAlignmentAlignmentPathologiesAxiomAudit.lean": "82a195df7f5e9923e12afa2e43e84f5cdb86fadbd80baba9cb6d0d2372bfb2bd",
     "DaoliGrammarAlignmentAlignmentPathologiesAxiomAudit.log": "46f45e6ec4943d886b36c409310b60759da8ddebd2d7dd802c65b9726239ec2b",
@@ -5784,12 +6175,18 @@
     "DaoliGrammarFormalChineseExecutableContractEnvAudit.log": "a335e760c05fee092481e14c3e6ee54c9484948cebe7d4bb7d19a7284b8a67d2",
     "DaoliGrammarFormalChineseExecutableContractSignatures.lean": "1d0f41b9c06f07527176dbfa5da1ed2c2e334971a6c7acc178d38ec8eecadd65",
     "DaoliGrammarFormalChineseExecutableContractSignatures.log": "3c91b491a3c07ce5f88adefbc18669d9237e17e3635a996ad80f4a76247bf80b",
-    "DaoliGrammarFormalChineseMasterAxiomAudit.lean": "273b8c8d68402820ff78b18b9f29194c37f1adf98e77927b0831818bed17d6ce",
-    "DaoliGrammarFormalChineseMasterAxiomAudit.log": "4786450172f7d21095dd196e0fbe84937357856a3cb4247b250d8ae406307bf7",
+    "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.lean": "93f81fa840d7d69bd334b6b95ad8e5ce6d52bb3121c71caf6c912fbc764094e0",
+    "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": "61c9c4addcd7c9a7af832d1371bdc4fde88f2747bd1a496ce0498d6cd45bb0b5",
+    "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.lean": "1ae87641573c62bd458bf305eefc0d482bc2281156c59821cd731c82f3c53e2d",
+    "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": "accace69163e3ed6e816ef9b62415be43178e314fd0c0047e7c8ae2bee8ea19a",
+    "DaoliGrammarFormalChineseExportedShowcasesSignatures.lean": "44b4ff15cbe0e33c6aa84ea6eff080566264f47c9d250ce3643274f5ef921ac3",
+    "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": "01906cd3acf096ac06a52110d86e830da9dcc730e3691468627ebeb610b2d16a",
+    "DaoliGrammarFormalChineseMasterAxiomAudit.lean": "55a2b2c0d3f8a69a4c74dda297369624a9dd9f2a8395a68f5cb6d3b43220af22",
+    "DaoliGrammarFormalChineseMasterAxiomAudit.log": "2d6d11bbf8879de4133669ad2b90f925d3e50c957fd19de5b46e18e2e8d2d7e9",
     "DaoliGrammarFormalChineseMasterEnvAudit.lean": "187ae5a7c4e847b92f8df95976fb33fa86f6e9363ba43eaa06cad5a906f408f3",
-    "DaoliGrammarFormalChineseMasterEnvAudit.log": "f4fce2f49a827b1f08b795594130f8144fca82ec938b278fe00f32782d22cad3",
-    "DaoliGrammarFormalChineseMasterSignatures.lean": "cb079e21027b8792b156562fd8c541d74d644891e7aff8040b9d22184095247f",
-    "DaoliGrammarFormalChineseMasterSignatures.log": "38d798685b5f3c64f4eebd4b45457dd3835cec76254d853a64505d56cc8f304e",
+    "DaoliGrammarFormalChineseMasterEnvAudit.log": "caf511d91edf56645276d2127efa2451e62a70e1c8db04e651cbe348b2691ecc",
+    "DaoliGrammarFormalChineseMasterSignatures.lean": "322e5bc06235025ebc76d267a8bcd376037feae6ced8a3bee5f6d8f02247c637",
+    "DaoliGrammarFormalChineseMasterSignatures.log": "f0b21648b8212d614297c21f9f11200278805275aa64017c0ef2d59dac546442",
     "DaoliGrammarFormalChineseSyntaxAxiomAudit.lean": "3c979006bf35c6e769a8d665bf72e6f9792373dcdba77e94b3db3e00df8b97ad",
     "DaoliGrammarFormalChineseSyntaxAxiomAudit.log": "8f7270db2ed93b8bd7eebe556693ff0b8ea7096203cf6a81c047d1f6cd5e3ebf",
     "DaoliGrammarFormalChineseSyntaxEnvAudit.lean": "ff9e4d06e7a1964d10491b0f7227d1fdaff4f18e025556dc777c160e675f9bac",
@@ -5877,7 +6274,7 @@
     "DaoliGrammarUniversalCombinatorsSignatures.lean": "7f5189497e3525266c1dfae085f374c735fa55169710098d42dd13842e813d58",
     "DaoliGrammarUniversalCombinatorsSignatures.log": "5dddf6980b20f55c8682e91ddd471679585fd26c63acc50478530aff8f8049ed",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_daoli_grammar.py": "5f0605df46c57b3d15e088270b7f20c565210cd9bf87aa3563fa58a8826be390",
+    "check_daoli_grammar.py": "723bbc011b2003d596372aea1cd7631efe22e43a626e21604aa4b16a4898e2b8",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

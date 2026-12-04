@@ -4,7 +4,7 @@
 Strictly `-O`-safe (zero `assert` statements; runtime `mc.require(...)`).
 Enforces:
 - Strict `Init`-only + `Becoming.Kernel.*` + `DaoliGrammar.*` import allowlist across all
-  27 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
+  28 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
 - Strictly `0` axioms (`[]` — zero `propext`, `Classical.choice`, `Quot.sound`) across every
   authored declaration (public and `private`) and kernel environment constant (`ZERO_AXIOMS`).
 - Full kernel environment constant reconciliation (`ENV_CONST`, `ENV_STRUCT`, `ENV_INDUCT`)
@@ -102,6 +102,7 @@ REQUIRED_DECLARATIONS = (
     "DaoliGrammar.unified_substrate_synthesis",
     "CognitiveGrammarAlignment.machiavellian_exact_grammar_witness",
     "FormalChineseContract.formal_chinese_contract_master_theorem",
+    "FormalChineseContract.exported_showcases_all_verified_and_safe",
 )
 
 SCOPE = (
@@ -306,7 +307,7 @@ def shown(path: Path) -> str:
 
 def main() -> None:
     lean_files = [HERE / "DaoliGrammar.lean", *sorted((HERE / "DaoliGrammar").rglob("*.lean"))]
-    require(len(lean_files) == 27, f"Expected 27 Lean files in daoli-grammar/, found {len(lean_files)}")
+    require(len(lean_files) == 28, f"Expected 28 Lean files in daoli-grammar/, found {len(lean_files)}")
     for path in lean_files:
         audit_source_hygiene(path)
 
@@ -318,7 +319,7 @@ def main() -> None:
     index = core.module_index()
     order = mc.closure(index, TARGET)
     own_mods = [m for m in order if m == TARGET or m.startswith(TARGET + ".")]
-    require(len(own_mods) == 27, f"Expected 27 DaoliGrammar modules in closure, found {len(own_mods)}")
+    require(len(own_mods) == 28, f"Expected 28 DaoliGrammar modules in closure, found {len(own_mods)}")
     for m in order:
         require(m == "GenerativeCore" or m.startswith(("Becoming.", "DaoliGrammar")),
                 f"Unexpected non-Kernel/Grammar module in closure: {m}")

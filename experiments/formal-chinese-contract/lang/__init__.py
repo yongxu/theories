@@ -69,6 +69,11 @@ from .contract_vm import (
     to_exact_fraction,
     verify_doc,
 )
+from .general_translator import (
+    compute_pp7_telemetry,
+    general_translate,
+    translate_general_text,
+)
 from .showcase_proofs import (
     all_showcase_proofs,
     build_classical_polysemy_proof,
@@ -144,12 +149,14 @@ __all__ = [
     "build_physical_resource_wall_proof",
     "build_physical_wall_counterexample",
     "build_quotient_blindness_proof",
+    "compute_pp7_telemetry",
     "eval_ratio_cmp",
     "evaluate_all_bf1",
     "execute_compiled_contract",
     "execute_sidecar_sticker",
     "export_lean4",
     "export_term_lean4",
+    "general_translate",
     "get_showcase_proof",
     "iter_term_children",
     "load_bf1_corpus",
@@ -161,6 +168,7 @@ __all__ = [
     "render_term",
     "to_exact_fraction",
     "translate_bf1_passage",
+    "translate_general_text",
     "translate_utterance",
     "verify_doc",
     "walk_terms",

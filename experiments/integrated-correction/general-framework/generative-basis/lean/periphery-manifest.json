@@ -132,6 +132,20 @@
       "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py"
     },
     {
+      "module": "MultiObserverNoGo",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "multi-observer-nogo/MultiObserverNoGo.lean",
+      "receipt": "multi-observer-nogo/multi-observer-nogo-verification.json",
+      "checker": "multi-observer-nogo/check_multi_observer_nogo.py",
+      "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py"
+    },
+    {
       "module": "AlgebraicCancellation",
       "region": "root",
       "layer": "bridges-domain",
