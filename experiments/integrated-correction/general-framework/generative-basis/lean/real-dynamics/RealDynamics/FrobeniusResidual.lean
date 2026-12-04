@@ -38,12 +38,12 @@ def eucSqNorm {d : ℕ} (x : Fin d → ℝ) : ℝ :=
 noncomputable def eucNorm {d : ℕ} (x : Fin d → ℝ) : ℝ :=
   Real.sqrt (eucSqNorm x)
 
-private lemma toLp_inner_eq_eucDot {d : ℕ} (x y : Fin d → ℝ) :
+theorem toLp_inner_eq_eucDot {d : ℕ} (x y : Fin d → ℝ) :
     ⟪(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d)), WithLp.toLp 2 y⟫ = eucDot x y := by
   rw [EuclideanSpace.inner_toLp_toLp, star_trivial]
   simp [eucDot, dotProduct, mul_comm]
 
-private lemma toLp_norm_sq_eq_eucSqNorm {d : ℕ} (x : Fin d → ℝ) :
+theorem toLp_norm_sq_eq_eucSqNorm {d : ℕ} (x : Fin d → ℝ) :
     ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖ ^ 2 = eucSqNorm x := by
   rw [← real_inner_self_eq_norm_sq, toLp_inner_eq_eucDot, eucSqNorm]
 
@@ -175,9 +175,10 @@ theorem eucNorm_fin1 (x : Fin 1 → ℝ) :
 /-- Quadratic-discriminant form of Cauchy–Schwarz: `(eucDot x y)^2 ≤ eucSqNorm x * eucSqNorm y`. -/
 theorem eucDot_sq_le_mul_eucSqNorm {d : ℕ} (x y : Fin d → ℝ) :
     (eucDot x y) ^ 2 ≤ eucSqNorm x * eucSqNorm y := by
-  simp only [← toLp_inner_eq_eucDot, ← toLp_norm_sq_eq_eucSqNorm,
-    ← real_inner_self_eq_norm_sq, sq]
-  exact real_inner_mul_inner_self_le _ _
+  simp only [eucSqNorm, ← toLp_inner_eq_eucDot, sq]
+  exact real_inner_mul_inner_self_le
+    (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))
+    (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin d))
 
 /-- **Euclidean Cauchy–Schwarz inequality:** `|eucDot x y| ≤ eucNorm x * eucNorm y`. -/
 theorem abs_eucDot_le_mul_eucNorm {d : ℕ} (x y : Fin d → ℝ) :

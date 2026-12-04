@@ -109,11 +109,6 @@ theorem unconstrained_sgd_asymptotic_passthrough_floor {L d : ℕ}
 
 /-! ## Section 3: Euclidean Ball Projection & Unconditional Projected Weight-Flow Viability -/
 
-private lemma toLp_inner_eq_eucDot {m : ℕ} (x y : Fin m → ℝ) :
-    ⟪(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin m)), WithLp.toLp 2 y⟫ = eucDot x y := by
-  rw [EuclideanSpace.inner_toLp_toLp, star_trivial]
-  simp [eucDot, dotProduct, mul_comm]
-
 /-- Closed Euclidean ball projection `projBall r v` in `Fin m → ℝ` for radius `r ≥ 0`. -/
 noncomputable def projBall {m : ℕ} (r : ℝ) (v : Fin m → ℝ) : Fin m → ℝ :=
   if eucNorm v ≤ r then v else (r / eucNorm v) • v
@@ -145,7 +140,8 @@ theorem eucDot_projBall_sub_nonneg {m : ℕ} {r : ℝ} (hr : 0 ≤ r)
     have hpos : 0 < ‖U‖ := by rw [hU]; exact lt_of_le_of_lt hr (lt_of_not_ge h)
     have hcoeff : 0 ≤ 1 - r / ‖U‖ := sub_nonneg.mpr ((div_le_one hpos).mpr (by linarith [not_le.mp h]))
     have hinner : ⟪U, Y⟫ ≤ r * ‖U‖ :=
-      (real_inner_le_norm U Y).trans (mul_le_mul_of_nonneg_left hY hpos.le)
+      (real_inner_le_norm U Y).trans
+        ((mul_le_mul_of_nonneg_left hY hpos.le).trans_eq (mul_comm _ _))
     have hru : (r / ‖U‖) * ⟪U, U⟫ = r * ‖U‖ := by
       rw [real_inner_self_eq_norm_sq]
       field_simp [hpos.ne']
@@ -163,12 +159,14 @@ theorem projBall_nonexpansive {m : ℕ} {r : ℝ} (hr : 0 ≤ r) (u v : Fin m �
   set PU : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 (projBall r u)
   set PV : EuclideanSpace ℝ (Fin m) := WithLp.toLp 2 (projBall r v)
   have h1 : 0 ≤ ⟪U - PU, PU - PV⟫ := by
-    simpa [U, PU, PV, toLp_inner_eq_eucDot] using
-      eucDot_projBall_sub_nonneg hr u (projBall r v) (projBall_norm_le hr v)
+    have h := eucDot_projBall_sub_nonneg hr u (projBall r v) (projBall_norm_le hr v)
+    rwa [← toLp_inner_eq_eucDot, WithLp.toLp_sub, WithLp.toLp_sub] at h
   have h2 : 0 ≤ ⟪PV - V, PU - PV⟫ := by
     have h := eucDot_projBall_sub_nonneg hr v (projBall r u) (projBall_norm_le hr u)
     rw [← toLp_inner_eq_eucDot, WithLp.toLp_sub, WithLp.toLp_sub] at h
-    simpa [V, PU, PV, ← neg_sub PV V, ← neg_sub PU PV, inner_neg_left, inner_neg_right] using h
+    change 0 ≤ ⟪V - PV, PV - PU⟫ at h
+    rw [← neg_sub PV V, ← neg_sub PU PV, inner_neg_left, inner_neg_right, neg_neg] at h
+    exact h
   have hdot : ‖PU - PV‖ ^ 2 ≤ ⟪U - V, PU - PV⟫ := by
     have hsum : 0 ≤ ⟪(U - V) - (PU - PV), PU - PV⟫ := by
       rw [show (U - V) - (PU - PV) = (U - PU) + (PV - V) by abel, inner_add_left]
