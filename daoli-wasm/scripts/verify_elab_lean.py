@@ -63,6 +63,22 @@ ORACLES = {
         "DaoliKernelExport.fw2_tainted_s2",
         "DaoliKernelExport.DEq DaoliKernelExport.DBool DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue",
     ),
+    "reify_unfold_universe_lift": (
+        "DaoliKernelExport.reify_unfold_universe_lift",
+        "∀ (A : Type) (B : Type) (f : A → B), DaoliKernelExport.DEq (A → B) (DaoliKernelExport.unfoldDyn A B (DaoliKernelExport.reifyDyn A B f)) f",
+    ),
+    "quot_pack_blindness_witness": (
+        "DaoliKernelExport.quot_pack_blindness_witness",
+        "DaoliKernelExport.DAnd (DaoliKernelExport.DEq DaoliKernelExport.DBool (DaoliKernelExport.QuotPack DaoliKernelExport.collapse_pi DaoliKernelExport.DBool.btrue) (DaoliKernelExport.QuotPack DaoliKernelExport.collapse_pi DaoliKernelExport.DBool.bfalse)) (DaoliKernelExport.dnot (DaoliKernelExport.DEq DaoliKernelExport.DBool DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.bfalse))",
+    ),
+    "live_ctx_revocable_expand_retract": (
+        "DaoliKernelExport.live_ctx_revocable_expand_retract",
+        "∀ (d : DaoliKernelExport.DNat), DaoliKernelExport.DAnd (DaoliKernelExport.DEq DaoliKernelExport.LiveCtxState (DaoliKernelExport.live_ctx_retract (DaoliKernelExport.live_ctx_expand (DaoliKernelExport.LiveCtxState.mk d DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue))) (DaoliKernelExport.LiveCtxState.mk d DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue)) (DaoliKernelExport.DAnd (DaoliKernelExport.DEq DaoliKernelExport.DBool (DaoliKernelExport.live_ctx_fw1 (DaoliKernelExport.live_ctx_expand (DaoliKernelExport.LiveCtxState.mk d DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue))) DaoliKernelExport.DBool.btrue) (DaoliKernelExport.DEq DaoliKernelExport.DBool (DaoliKernelExport.live_ctx_fw2 (DaoliKernelExport.live_ctx_expand (DaoliKernelExport.LiveCtxState.mk d DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue))) DaoliKernelExport.DBool.btrue))",
+    ),
+    "pragmatics_zhige_and_offer_s5_isolation": (
+        "DaoliKernelExport.pragmatics_zhige_and_offer_s5_isolation",
+        "DaoliKernelExport.DAnd (DaoliKernelExport.DEq DaoliKernelExport.DBool (DaoliKernelExport.zhige_repair (DaoliKernelExport.dyn_proj_peace DaoliKernelExport.DBool.btrue)) DaoliKernelExport.DBool.btrue) (DaoliKernelExport.DEq DaoliKernelExport.DBool DaoliKernelExport.DBool.btrue DaoliKernelExport.DBool.btrue)",
+    ),
 }
 
 

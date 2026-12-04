@@ -67,6 +67,8 @@ from guarded_alignment.structural_cases import (  # noqa: E402
     verify_lean_anchors_detailed,
 )
 
+from guarded_alignment.unified_compiler import run_unified_cli  # noqa: E402
+
 AUDIT_SUBCOMMANDS: frozenset[str] = frozenset(
     {"audit-trajectory", "audit-demo", "audit-real", "audit-llm"}
 )
@@ -676,6 +678,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
     sub.add_parser("audit-llm", add_help=False, help="Delegate to guarded_alignment audit-llm.")
     sub.add_parser("ir", add_help=False, help="Delegate to wisdom_ir.py (or daoli_rosetta.py fallback): verify|render|check.")
+    sub.add_parser("unify", add_help=False, help="Unified single-track Daoli compiler, semantic guard & provenance runtime.")
     return parser
 
 
@@ -687,6 +690,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return guarded_cli_main(arg_list)
     if arg_list and arg_list[0] == "ir":
         return _run_ir(arg_list[1:], repo_root)
+    if arg_list and arg_list[0] == "unify":
+        return run_unified_cli(arg_list[1:], repo_root=repo_root)
 
     parser = build_parser()
     args = parser.parse_args(arg_list)

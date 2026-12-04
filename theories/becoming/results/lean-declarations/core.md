@@ -12,11 +12,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 182 modules are listed on 2 parts of about equal size, the largest 600,514 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 189 modules are listed on 2 parts of about equal size, the largest 636,299 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 67, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,724 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 74, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,827 |
 | [Part 2 of 2](../lean-declarations/core-part-2.md) | 115, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,723 |
 
 | Module | Page | theorem/lemma |
@@ -65,6 +65,13 @@ This group's 182 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-dcca45f78005"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-dcca45f78005) | part 1 | 0 |
 | <a id="module-fdeabe990248"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fdeabe990248) | part 1 | 0 |
 | <a id="module-22a062c95633"></a>[CognitiveAttractorsPhaseTransitions.lean](../lean-declarations/core-part-1.md#module-22a062c95633) | part 1 | 12 |
+| <a id="module-8d5d8cb96dfb"></a>[CognitiveGrammar.lean](../lean-declarations/core-part-1.md#module-8d5d8cb96dfb) | part 1 | 0 |
+| <a id="module-6dab074998e1"></a>[LiveCognition.lean](../lean-declarations/core-part-1.md#module-6dab074998e1) | part 1 | 10 |
+| <a id="module-612f47950530"></a>[Metatheory.lean](../lean-declarations/core-part-1.md#module-612f47950530) | part 1 | 54 |
+| <a id="module-227c8d64436a"></a>[ParametricFiber.lean](../lean-declarations/core-part-1.md#module-227c8d64436a) | part 1 | 32 |
+| <a id="module-a3368566b8fd"></a>[Semantics.lean](../lean-declarations/core-part-1.md#module-a3368566b8fd) | part 1 | 0 |
+| <a id="module-5abb48e4dc1d"></a>[Syntax.lean](../lean-declarations/core-part-1.md#module-5abb48e4dc1d) | part 1 | 0 |
+| <a id="module-0c7722869f60"></a>[UCICLowering.lean](../lean-declarations/core-part-1.md#module-0c7722869f60) | part 1 | 7 |
 | <a id="module-cb48109db1d1"></a>[ConsequenceDuality.lean](../lean-declarations/core-part-1.md#module-cb48109db1d1) | part 1 | 30 |
 | <a id="module-5d64e090ca32"></a>[DualityBridges.lean](../lean-declarations/core-part-1.md#module-5d64e090ca32) | part 1 | 17 |
 | <a id="module-6972f0e89d4e"></a>[DualityLifting.lean](../lean-declarations/core-part-1.md#module-6972f0e89d4e) | part 1 | 21 |

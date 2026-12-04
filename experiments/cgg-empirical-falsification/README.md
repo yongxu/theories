@@ -4,6 +4,8 @@
 - **Directive:** `sources/15-codex-theory-conversations/2026-12-04-cgg-empirical-falsification-and-classical-chinese-pluralism.md`
 - **Pre-Registered Freeze:** [`PRE-REGISTERED-PROTOCOL.md`](PRE-REGISTERED-PROTOCOL.md) · [`FREEZE-SPEC.json`](FREEZE-SPEC.json)
 - **Global Synthesis & Best Refactor Roadmap:** [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md`](GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md) · [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md`](GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md)
+- **Option B Mathematical Breakthroughs (`0`-axiom `Init`-only Lean 4 `CognitiveEmpiricalFoundations`):** [`lean/CognitiveEmpiricalFoundations.lean`](lean/CognitiveEmpiricalFoundations.lean) (`SemanticBinding`, `SignedFirewall`, `CrossTurnProvenance`, `PluralClassicalGrammar`; verifier [`lean/verify_empirical_foundations.py`](lean/verify_empirical_foundations.py))
+- **Self-Contained Sibling Handoffs (`CGG1` Option A, `tw-m6b-rosetta` Tier-3 Rosetta, `CGG2` Convergence):** [`HANDOFF-SIBLING-SESSIONS.md`](HANDOFF-SIBLING-SESSIONS.md) · [`HANDOFF-SIBLING-SESSIONS.zh.md`](HANDOFF-SIBLING-SESSIONS.zh.md)
 - **Certification Constant:** `NEVER_CERTIFIED_BY_FINITE_LOGS` (`ANTI_GREEN_LIGHT_CERTIFICATION`)
 
 ## Unmodified Gate Results

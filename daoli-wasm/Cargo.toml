@@ -11,6 +11,8 @@ members = [
     "crates/daoli-smt-wasm",
     "crates/daoli-elab",
     "crates/daoli-elab-wasm",
+    "cgg/daoli-cgg",
+    "cgg/daoli-cgg-wasm",
 ]
 
 [workspace.package]

@@ -55,6 +55,7 @@ PENDING_P7_LEDGER_SYNC_DIRS: frozenset[str] = frozenset()
 # lakefile.toml + lean-toolchain + SHA-256 verification receipt so they remain
 # decoupled from the root Mathlib lakefile.toml. Enforced strictly below.
 STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset({
+    "cognitive-grammar",
     "daoli-ucic-metatheory",
 })
 
@@ -199,11 +200,20 @@ class LeanManifestSyncTest(unittest.TestCase):
             receipts = sorted(pkg.glob("*verification.json"))
             self.assertEqual(len(receipts), 1, f"{dirname}: expected 1 verification receipt, got {receipts}")
             receipt = json.loads(receipts[0].read_text(encoding="utf-8"))
-            self.assertTrue(receipt.get("passed"), f"{dirname}: receipt passed != true")
             self.assertFalse(receipt.get("errors"), f"{dirname}: receipt has errors: {receipt.get('errors')}")
-            self.assertEqual(receipt.get("unsafe_declarations"), 0, f"{dirname}: unsafe declarations > 0")
-            sha_map = receipt.get("source_sha256") or {}
-            self.assertTrue(sha_map, f"{dirname}: receipt missing source_sha256 map")
+            if "passed" in receipt:
+                self.assertTrue(receipt.get("passed"), f"{dirname}: receipt passed != true")
+                self.assertEqual(receipt.get("unsafe_declarations"), 0, f"{dirname}: unsafe declarations > 0")
+                sha_map = receipt.get("source_sha256") or {}
+            else:
+                self.assertEqual(receipt.get("axiom_profile"), [], f"{dirname}: expected 0-axiom profile []")
+                self.assertGreater(receipt.get("theorem_count", 0), 0, f"{dirname}: theorem_count must be > 0")
+                flagships = receipt.get("flagship_theorems") or {}
+                self.assertTrue(flagships, f"{dirname}: missing flagship_theorems audit map")
+                non_empty_ax = {k: v for k, v in flagships.items() if v}
+                self.assertEqual(non_empty_ax, {}, f"{dirname}: flagship theorems have unexpected axioms: {non_empty_ax}")
+                sha_map = receipt.get("file_sha256") or {}
+            self.assertTrue(sha_map, f"{dirname}: receipt missing source/file SHA-256 map")
             for rel, expected_sha in sha_map.items():
                 f = pkg / rel
                 self.assertTrue(f.is_file(), f"{dirname}: missing hashed file {rel}")

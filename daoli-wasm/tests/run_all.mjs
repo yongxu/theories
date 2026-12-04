@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,9 +29,13 @@ const hasSiblingPrc1 =
 
 const skippedSiblingChecks = [];
 
-function run(label, cmd, args, cwd = repoRoot) {
+function run(label, cmd, args, cwd = repoRoot, extraEnv = undefined) {
   console.log(`\n=== ${label} ===`);
-  execFileSync(cmd, args, { cwd, env, stdio: "inherit" });
+  execFileSync(cmd, args, {
+    cwd,
+    env: extraEnv ? { ...env, ...extraEnv } : env,
+    stdio: "inherit",
+  });
 }
 
 function verifyZeroImportZeroFloatWasm(name) {
@@ -154,7 +158,7 @@ function verifyZeroImportZeroFloatWasm(name) {
 }
 
 if (hasSiblingPrc1) {
-  run("1. Rust workspace tests (10 crates, 0 external deps)", "cargo", [
+  run("1. Rust workspace tests (12 crates, 0 external deps)", "cargo", [
     "test",
     "--manifest-path",
     "daoli-wasm/Cargo.toml",
@@ -165,7 +169,7 @@ if (hasSiblingPrc1) {
     "prc1_all_67_and_manifest (sibling prc1-compiler corpus absent in this checkout)";
   skippedSiblingChecks.push(`Stage 1: ${skipNote}`);
   run(
-    "1. Rust workspace tests (10 crates, 0 external deps; skipping prc1_all_67_and_manifest)",
+    "1. Rust workspace tests (12 crates, 0 external deps; skipping prc1_all_67_and_manifest)",
     "cargo",
     [
       "test",
@@ -178,7 +182,7 @@ if (hasSiblingPrc1) {
     ],
   );
 }
-run("2. Build all 5 zero-WASI release WASM artifacts", "cargo", [
+run("2. Build all 6 zero-WASI release WASM artifacts", "cargo", [
   "build",
   "--manifest-path",
   "daoli-wasm/Cargo.toml",
@@ -195,14 +199,17 @@ run("2. Build all 5 zero-WASI release WASM artifacts", "cargo", [
   "daoli-elab-wasm",
   "-p",
   "daoli-smt-wasm",
+  "-p",
+  "daoli-cgg-wasm",
 ]);
-console.log("\n=== 2b. Verify 0 imports + 0 floats on all 5 release WASMs ===");
+console.log("\n=== 2b. Verify 0 imports + 0 floats on all 6 release WASMs ===");
 for (const name of [
   "daoli_kernel_wasm",
   "daoli_core_wasm",
   "daoli_stage0_wasm",
   "daoli_elab_wasm",
   "daoli_smt_wasm",
+  "daoli_cgg_wasm",
 ]) {
   verifyZeroImportZeroFloatWasm(name);
 }
@@ -327,6 +334,32 @@ if (hasSiblingPrc1) {
   );
 }
 
+run("21. CGG v3.1 WASM & differential parity gate", nodeBin, [
+  "daoli-wasm/cgg/test_cgg_wasm.mjs",
+]);
+const cggWasmSrc = path.join(
+  daoliWasmDir,
+  "target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
+);
+const cggWasmMirror = path.join(
+  daoliWasmDir,
+  "cgg/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
+);
+mkdirSync(path.dirname(cggWasmMirror), { recursive: true });
+copyFileSync(cggWasmSrc, cggWasmMirror);
+const guardedRuntimeDir = path.join(repoRoot, "experiments/guarded-alignment-runtime");
+run(
+  "21b. CGG v3.1 Python vs WASM differential tests (test_cgg.py)",
+  "python3",
+  ["-B", "-O", "-m", "unittest", "experiments/guarded-alignment-runtime/tests/test_cgg.py"],
+  repoRoot,
+  {
+    PYTHONPATH: process.env.PYTHONPATH
+      ? `${guardedRuntimeDir}:${process.env.PYTHONPATH}`
+      : guardedRuntimeDir,
+  },
+);
+
 if (hygienePassed) {
   if (skippedSiblingChecks.length > 0) {
     console.log("\n=== Skipped sibling-dependent checks (prc1-compiler absent) ===");
@@ -334,7 +367,9 @@ if (hygienePassed) {
       console.log(`- ${s}`);
     }
   }
-  console.log("\nALL 20 UNIFIED DAOLI-WASM VERIFICATION STAGES PASSED (non-sibling checks).");
+  console.log(
+    `\nALL 21 UNIFIED DAOLI-WASM VERIFICATION STAGES PASSED${skippedSiblingChecks.length > 0 ? " (non-sibling checks)" : ""}.`,
+  );
 } else {
   console.error("\nStage 19 repository hygiene failed.");
   process.exitCode = 1;
