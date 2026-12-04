@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "utc": "20261204T154854.323043Z",
+  "utc": "20261204T211254.715569Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L0-universal",
@@ -8,7 +8,7 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 7,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T154854.323043Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211254.715569Z",
   "bridge_module": "OperationalSpace",
   "compile_order": [
     "Becoming.Prelude",
@@ -88,12 +88,12 @@
   },
   "source_sha256": {
     "OperationalSpace.RealScale": "7375bc68272b5547295e8016fde49ba3f12e2519b799143a710912cd470370b0",
-    "OperationalSpace.Base": "79fe48a3555ad5cc79f085642c6159ee45c8a192735baede43ca4b21e7ea8c08",
+    "OperationalSpace.Base": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
     "OperationalSpace.SimplexBase": "2e14d2308161873643e294fb35dd61adb30243d8ad0190ab0e23ce5fd84e74bd",
     "OperationalSpace.Classicality": "b8b57b7441f2de0885c8c58d6b98a1f103ff5e9d982d7afd81a6c2b441f50960",
     "OperationalSpace.WillemsDissipative": "c6ff3d8f18ef98a5293078bfb933a277dbcc0b343fd322cd997000e2394dbb10",
     "OperationalSpace.DPIAsDissipation": "00f4cf71877ded5d0b3cf486b8dc861737c2dd7a7beab84cbc7cb99e531bf0ad",
-    "OperationalSpace.InfiniteDim": "43a45a2a3b9ed9d566a761a3933319e3f6e355859727df4be901dd97e883df3c",
+    "OperationalSpace.InfiniteDim": "faf379b54c0419c42f5c15b408314d407258b3be10bcaa9603e22ce8f1ae7c4e",
     "OperationalSpace.ContinuousDissipative": "b1ef49c0ef66dffaa2b8bc80eeb94c8ef9fff2e653064f009da272acb69a7d38",
     "OperationalSpace.Cones.PairwiseTables": "02ea2429aa1b0c474a038c9eaeae9bb8142d88023c10f2595a1aa41663d4abe6",
     "OperationalSpace.Cones.GeneratedCones": "0bcada16cab5efa7ec43005828799841e0af6b8e807ba05d5950769ee9b82e91",
@@ -190,13 +190,13 @@
   },
   "checker_sha256": {
     "check_operational_space.py": "e74344939235b2af17d49eef58c75f6e2e57cda168ede445262cb14441f9a754",
-    "module_checker.py": "4f0a98c3ec7887e69f7e42c9937b59d8047c9b59971b13fbbb0008f0e6c01d6d",
+    "module_checker.py": "fca00d3d15006c5bd965a6843e61e4e788682a92bcc8d1120bf1b839282d3f42",
     "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "2db1540193a7964c3ac76cedb9f358bd8c0d553a2b6e79740b2dcbacaf410e37",
+  "runner_sha256": "c5a672a5296ff0d59ada079a85adb3a67368390bc60ec9069fdf486e47118ee6",
   "source_commit": {
-    "main": "46823838804a8d67fc2bdacbbc2e76c6f35635b0",
+    "main": "4acbaf003f2551ddc5af88a8a7ed10162fb7699d",
     "copied": [
       "Becoming.CommonResponse.lean",
       "Becoming.CoreHelpers.lean",
@@ -239,20 +239,13 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "OperationalSpace.RealScale.log",
-      "Becoming.Metaethics.log",
-      "Becoming.EvaluativeIndependence.log",
-      "Becoming.Significance.log",
       "OperationalSpace.Base.log",
       "OperationalSpace.Classicality.log",
       "OperationalSpace.SimplexBase.log",
       "OperationalSpace.WillemsDissipative.log",
       "OperationalSpace.DPIAsDissipation.log",
       "OperationalSpace.InfiniteDim.log",
-      "OperationalSpace.ContinuousDissipative.log",
-      "OperationalSpace.Cones.PairwiseTables.log",
       "OperationalSpace.Cones.GeneratedCones.log",
-      "OperationalSpace.Cones.FiniteSeparation.log",
       "OperationalSpace.Cones.FinitelyGeneratedCones.log",
       "OperationalSpace.Cones.DualClosed.log",
       "OperationalSpace.Cones.ClosedCones.log",
@@ -272,14 +265,8 @@
       "OperationalSpace_DPIAsDissipationSignatures.log",
       "OperationalSpace_InfiniteDimAxiomAudit.log",
       "OperationalSpace_InfiniteDimSignatures.log",
-      "OperationalSpace_ContinuousDissipativeAxiomAudit.log",
-      "OperationalSpace_ContinuousDissipativeSignatures.log",
-      "OperationalSpace_Cones_PairwiseTablesAxiomAudit.log",
-      "OperationalSpace_Cones_PairwiseTablesSignatures.log",
       "OperationalSpace_Cones_GeneratedConesAxiomAudit.log",
       "OperationalSpace_Cones_GeneratedConesSignatures.log",
-      "OperationalSpace_Cones_FiniteSeparationAxiomAudit.log",
-      "OperationalSpace_Cones_FiniteSeparationSignatures.log",
       "OperationalSpace_Cones_FinitelyGeneratedConesAxiomAudit.log",
       "OperationalSpace_Cones_FinitelyGeneratedConesSignatures.log",
       "OperationalSpace_Cones_DualClosedAxiomAudit.log",
@@ -295,10 +282,7 @@
       "OperationalSpace_WillemsDissipativeEnvAudit.log",
       "OperationalSpace_DPIAsDissipationEnvAudit.log",
       "OperationalSpace_InfiniteDimEnvAudit.log",
-      "OperationalSpace_ContinuousDissipativeEnvAudit.log",
-      "OperationalSpace_Cones_PairwiseTablesEnvAudit.log",
       "OperationalSpace_Cones_GeneratedConesEnvAudit.log",
-      "OperationalSpace_Cones_FiniteSeparationEnvAudit.log",
       "OperationalSpace_Cones_FinitelyGeneratedConesEnvAudit.log",
       "OperationalSpace_Cones_DualClosedEnvAudit.log",
       "OperationalSpace_Cones_ClosedConesEnvAudit.log",
@@ -307,152 +291,216 @@
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
+      },
+      "OperationalSpace.RealScale.log": {
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.World.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261204T152420.846484Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261204T152420.846484Z"
+        "utc": "20261204T182924.967919Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-fidelity-checks/20261204T182924.967919Z"
+      },
+      "Becoming.Metaethics.log": {
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
+      },
+      "Becoming.EvaluativeIndependence.log": {
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
+      },
+      "Becoming.Significance.log": {
+        "utc": "20261204T192238.522269Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261204T192238.522269Z"
+      },
+      "OperationalSpace.ContinuousDissipative.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace.Cones.PairwiseTables.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace.Cones.FiniteSeparation.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_ContinuousDissipativeAxiomAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_ContinuousDissipativeSignatures.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_PairwiseTablesAxiomAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_PairwiseTablesSignatures.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_FiniteSeparationAxiomAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_FiniteSeparationSignatures.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_ContinuousDissipativeEnvAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_PairwiseTablesEnvAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
+      },
+      "OperationalSpace_Cones_FiniteSeparationEnvAudit.log": {
+        "utc": "20261204T211157.761931Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261204T211157.761931Z"
       }
     },
     "keys": {
@@ -497,141 +545,126 @@
       "Becoming.Metaethics.log": "d265cc2eb72a282dcb35f61cddeb8116a215b468c703052b86a58bdfe0bd50ca",
       "Becoming.EvaluativeIndependence.log": "1036f6e9a7f9a0bcc923b9c0d6daf26c19f320662d519ec01083a5cddbfb2024",
       "Becoming.Significance.log": "0b01a805b0f6f9012757683f582ec7ee7240be850618436fabcf5721ec8e684e",
-      "OperationalSpace.Base.log": "0dbfbb689fc6face0224250380ef709b2a2bae270aec0013d64b22897e3bede8",
-      "OperationalSpace.Classicality.log": "ee0cdbe34825cf483687015655f025dcd4ccb50402928f666e850e0a562ac9f7",
-      "OperationalSpace.SimplexBase.log": "0c353cfeca217106ee502a12654cf95b89a4df69c99481d855a155f2c0851965",
+      "OperationalSpace.Base.log": "c7478bd98cab0935fa219076eec41b047b6d56a6cf20b42bf80154d58e8f759c",
+      "OperationalSpace.Classicality.log": "c26c7cc7921d2c2100f17f231451e9c4710eb70e94eeb5288f035b3c32d9d1ce",
+      "OperationalSpace.SimplexBase.log": "dc231494da9b4c1c1058f5455ac1af5a612ed2992b9ebae5e0fa8ea63fc03e9d",
       "OperationalSpace.WillemsDissipative.log": "27a8dab961818b013727501d2aa9a07a55ca1ca0dc4b27e9ebee1cdec7ff5a86",
-      "OperationalSpace.DPIAsDissipation.log": "31b74430248582c2187defa39abb5f7b9a053e5eb373119fae09e7aceb332053",
-      "OperationalSpace.InfiniteDim.log": "791e97a2727d13cb64e421b767e8d3ff311c76d8eaccbdabfe7d8cd8b8589c2f",
+      "OperationalSpace.DPIAsDissipation.log": "1ab62d6cbdf82806edf5ed0268c51a2d69c8fa3b43924d0184f8543a4d001b34",
+      "OperationalSpace.InfiniteDim.log": "9a5e305534a972269aef4b45985d9b8b79f5aeec13b207b4a5ea60518b9422f6",
       "OperationalSpace.ContinuousDissipative.log": "55016528ed7c2510662a30e20e190146e72207ab9b8a32fd095d21ebc3d3cbc6",
       "OperationalSpace.Cones.PairwiseTables.log": "0cf6c128e8efa966cf58dfa74a8cb30d6fe34acc402aa905ca9f74ac7b46b49d",
-      "OperationalSpace.Cones.GeneratedCones.log": "3b65d01d8a87f9aaa79c30db2ac2c87f9107fc849b42fa33f0515f371caceeeb",
+      "OperationalSpace.Cones.GeneratedCones.log": "a240cc6071c84d0ad0aa8b4b42b85d265bb20642e831bbf586f16436316f9b83",
       "OperationalSpace.Cones.FiniteSeparation.log": "e0c8234e8b2af1c1f00f777c2bbda9f9c0d293f122f1b19ea52d20620fa793d0",
-      "OperationalSpace.Cones.FinitelyGeneratedCones.log": "5179ad4accd71a8150fefba755fdba7492fce4798b8cb91d052ac1c326f3b39f",
-      "OperationalSpace.Cones.DualClosed.log": "c81036626893b5906791edcda67e093056f1c9d8da1d06e9f3e8f8920a5a4065",
-      "OperationalSpace.Cones.ClosedCones.log": "ff2f7b5139ba20b64272e9fbe087a585a83f242ec5dfa7d9f0a5e717a3b55691",
-      "OperationalSpace.Cones.DiscCone.log": "0e0564db8fbdf6c11834e1ec488372244e90901029966932fcf52967262a405b",
-      "OperationalSpace.log": "c32c7992525be5a5d98875a84b111d77f5c48f1dc4e244d8fd550b3ab2fca157",
+      "OperationalSpace.Cones.FinitelyGeneratedCones.log": "91b2fc0d8972ea8dff330065ddbd692a1ba6f71df3b09ef80b51d4d1ccd99711",
+      "OperationalSpace.Cones.DualClosed.log": "e3f0cf92039208ea672c1a0ab2a98c4a6dec94b7c13935499323a848f14408e5",
+      "OperationalSpace.Cones.ClosedCones.log": "52e027a07b91117227e0bd83dc2ada4cc2ca491ab6e35b5f2d24744c2b6990c5",
+      "OperationalSpace.Cones.DiscCone.log": "55679f853d8e2ebe70f76b1b548e4519d7a44925a51085485cb750a2504371ed",
+      "OperationalSpace.log": "2e428c8dd182f8771d2f282b287146f410b73e70645e4667210b475c358e803a",
       "OperationalSpace_RealScaleAxiomAudit.log": "ac82e91ea0871b5dc1a1fdeb103c2f57ab817e51f25c18b3594a42f0df4c8a5a",
       "OperationalSpace_RealScaleSignatures.log": "43b610588f7b915184c5ad7a32387255c5e7c4ce4d41b79e28afe2c8ef6128d4",
-      "OperationalSpace_BaseAxiomAudit.log": "a5e631d7e8b2a8cef7e6626cae1033856c475b7890d4c520aa88c0d8e3a9443c",
-      "OperationalSpace_BaseSignatures.log": "0942f5ba86f4af225d2823972be3838b571f8f64634e17f6a5041e5ddc124cb3",
-      "OperationalSpace_SimplexBaseAxiomAudit.log": "5d9a155a68948b35661fea8f07c4f907ede333f7eae0b87604bfdf0360c6ccb1",
-      "OperationalSpace_SimplexBaseSignatures.log": "6066b812a30d48b91ec21a6a8cf6335980ceb20e85d144cbde9397f156e99e4b",
-      "OperationalSpace_ClassicalityAxiomAudit.log": "3b527881f77d2e0953c39514c9caf6edd96f878b4b38bbf1a9849406bdabfa55",
-      "OperationalSpace_ClassicalitySignatures.log": "f1f191e95f7511d2df49b55a4894de8286878136a7892ffa6a9a3332dd690183",
+      "OperationalSpace_BaseAxiomAudit.log": "3a02de91820de49dc8b82cbf5d9dde21c8ba517e415e1734df61a26359f7f18d",
+      "OperationalSpace_BaseSignatures.log": "e076fb4a403d07a746c8c12b4777e0980c1ddd8a17d870757b4bd5b8ad0c826d",
+      "OperationalSpace_SimplexBaseAxiomAudit.log": "1131b239592690f47bcad73f5723d223c60ea02e17783866f673af07066c6caa",
+      "OperationalSpace_SimplexBaseSignatures.log": "97a63b02bd798474f88864288eaf5d4dcc53a09df05414b9339166a45d75c685",
+      "OperationalSpace_ClassicalityAxiomAudit.log": "6a741bdd164ffaaabbe140fc11b0060df34a36da599842921afb42c214221111",
+      "OperationalSpace_ClassicalitySignatures.log": "d6d7219f58892a2f08e19d99748a0dd9f988593b9c74c1ff78051287b4d63633",
       "OperationalSpace_WillemsDissipativeAxiomAudit.log": "074aef18c9adef76dfd19bb5e8811224b2449d677a18716c33429c0bd9f36c3e",
       "OperationalSpace_WillemsDissipativeSignatures.log": "9fea30dd6499d1bf0873cc5326041791b148203d6899ea01b971aa35d0eeec40",
-      "OperationalSpace_DPIAsDissipationAxiomAudit.log": "b2fdff38b17fdbacbeb328c253ea866335fdd74e5680809b1e858bef91bba533",
-      "OperationalSpace_DPIAsDissipationSignatures.log": "d22c622a5c79fd12a1526c96fd1f008fbb059d6391b0f1ee9862e80d7a008af2",
-      "OperationalSpace_InfiniteDimAxiomAudit.log": "ffcece86d6aa00f6f32c7e7ee6676c636b50f0e4be5016c32f88ccffad562f7d",
-      "OperationalSpace_InfiniteDimSignatures.log": "cc06582e78585c09e4be17c95dfd1d70734250e3d4a0e2fff0257c87ce22db73",
+      "OperationalSpace_DPIAsDissipationAxiomAudit.log": "7ab47b1ffecd1d7012be0e609402bce727fba5e4a1374ccb31011fbfe3fcc23b",
+      "OperationalSpace_DPIAsDissipationSignatures.log": "a957dbdb33cb40cbcfdf810ec250defc18fe558596b4a92f2c392371123efa5d",
+      "OperationalSpace_InfiniteDimAxiomAudit.log": "6bbbd22798624eb0e9240d98bf3f331318a372b56f350d15f4a595c049071082",
+      "OperationalSpace_InfiniteDimSignatures.log": "4d370b2f81107dcddc337ec3a9fdc7afbee263541ec6158f1cd59fe7add3dc9a",
       "OperationalSpace_ContinuousDissipativeAxiomAudit.log": "ce76188ea7cc5253a6e78bc65ab7d8d366d88ac4b7b5fdd28de1220eaab32eb5",
       "OperationalSpace_ContinuousDissipativeSignatures.log": "e30042f62d64210674f71fbe253eae9d495634ed195016bd4ae6f7f891121fec",
       "OperationalSpace_Cones_PairwiseTablesAxiomAudit.log": "28fdf78465a2dbeabd555262c1c0358dfd7b41e114ae2be027e552c4f62b66bf",
       "OperationalSpace_Cones_PairwiseTablesSignatures.log": "fa2cf5f2987249cafd2407eb155e7ffe62ce8e1eebfcbeea8647c1f5255c9aa1",
-      "OperationalSpace_Cones_GeneratedConesAxiomAudit.log": "4fe8e33594ce644d18c0863dc312ce5fc71b1779c200e3a1563751693029e9df",
-      "OperationalSpace_Cones_GeneratedConesSignatures.log": "e50a8072a5b7a9ff84e4a9abf61f18e02020afa2a88b3089a574f0615f1eb8f4",
+      "OperationalSpace_Cones_GeneratedConesAxiomAudit.log": "07ddd2d4694cdccc46cb7bdb49adf5f428c3a4a110518934ee88b9765d52d820",
+      "OperationalSpace_Cones_GeneratedConesSignatures.log": "771f2155ba0b923cbc2eac97b76ae42a900fdc957b7b94180949402622f91f91",
       "OperationalSpace_Cones_FiniteSeparationAxiomAudit.log": "df0ad81afcded3d51d116bc4865626d487199653430b12be68d9055a02702ec8",
       "OperationalSpace_Cones_FiniteSeparationSignatures.log": "0cfd28e10cb9a5b4ead7b9d58dbe4310c40f9dc8d642bf334fd2e8e2c042ee0d",
-      "OperationalSpace_Cones_FinitelyGeneratedConesAxiomAudit.log": "98e0699d81273d8fee53d44d39710d015e00871a40f6fb4cc31df29f3a1f9c42",
-      "OperationalSpace_Cones_FinitelyGeneratedConesSignatures.log": "9e8b4a12496d54f6693a63ce12b0f5cff5b81e48b19322c5da7320bc87f9da7f",
-      "OperationalSpace_Cones_DualClosedAxiomAudit.log": "5d742871a15a67c8807d2dea4e92d47e112eecd06d553932e9e2995f4d6eb0dd",
-      "OperationalSpace_Cones_DualClosedSignatures.log": "664842d11b3aab78414f6f0009bc21b29967b459f11ed5d3aeb0b16498f21b04",
-      "OperationalSpace_Cones_ClosedConesAxiomAudit.log": "9da047044538dbef68b46495f8bc7a9c1739439ab3e6a6c7b782c262a3dabfc7",
-      "OperationalSpace_Cones_ClosedConesSignatures.log": "aa059cbd6934ee83f58c8e25b6c5e1ea2470fad98fa225dd180dd1a11e18752b",
-      "OperationalSpace_Cones_DiscConeAxiomAudit.log": "3d94bc00a563c7c9674d5c13f622278e2a143c0e8395803096a1f29eb7c26236",
-      "OperationalSpace_Cones_DiscConeSignatures.log": "55f540211fb07e4d1d2664471d9f0f01c77490c250532136fb6e1d8ee49ece8e",
+      "OperationalSpace_Cones_FinitelyGeneratedConesAxiomAudit.log": "480a3d2fddaa742628dd458887be14da376dc61c65561b1b77e013832d94627a",
+      "OperationalSpace_Cones_FinitelyGeneratedConesSignatures.log": "7e577f65886f04993f4b5bc607dbd2c97b8f7c1e1059c09c620559bff107cb73",
+      "OperationalSpace_Cones_DualClosedAxiomAudit.log": "596e5557015974d8c1c3403cbfacc459d0d1e2180b4561f27e3ade12f70d47ac",
+      "OperationalSpace_Cones_DualClosedSignatures.log": "1bc7de1d6b184714cb4646c550cee4e3d261f10a8407ea577e8aa05a20b6cfda",
+      "OperationalSpace_Cones_ClosedConesAxiomAudit.log": "2850b71abfc784feecad11c064a4ff77879363f8eaf46de1d56b00bff38d96d1",
+      "OperationalSpace_Cones_ClosedConesSignatures.log": "026e2a9b0479421c9622399fd0a359d2877bd12a6c435f3b5507edd272946fc2",
+      "OperationalSpace_Cones_DiscConeAxiomAudit.log": "819fdbbfb7f2d6ab940bdd2b8004f9fc0959668a75317c7f95b1fa81502ba0b9",
+      "OperationalSpace_Cones_DiscConeSignatures.log": "47bec8b46e97978ef4cfed2d9086418f4dd103224f708a1c81060c7e151e9480",
       "OperationalSpace_RealScaleEnvAudit.log": "ae04e913c251890da9f5119bb4662ec125b6391838e56da2a364f7a49bf9869f",
-      "OperationalSpace_BaseEnvAudit.log": "78820b3ec7927745b7b6358ec932ddf5e5d139f1a4973af5b00a41b2fec8fc88",
-      "OperationalSpace_SimplexBaseEnvAudit.log": "544c3d4f5c6cb0311d412b85e6678170cce9955efd07101364fdbd69166cadc4",
-      "OperationalSpace_ClassicalityEnvAudit.log": "e82eb1cd021477beb88ce764962ecaff39362d051c5887d682b5405b855f9421",
+      "OperationalSpace_BaseEnvAudit.log": "9e3b2582bd7bfc2e4d6ca2f77f20c289a0068fc797ecc070d46b7d6cac2a047c",
+      "OperationalSpace_SimplexBaseEnvAudit.log": "6bf16e8a94501d1d75a88e8cbfe215fe548d104294c50e28e5fc5ad971dac365",
+      "OperationalSpace_ClassicalityEnvAudit.log": "d6b327921df1d1744269130c2982c78ecf58af173f9582a538409950d1e34a2e",
       "OperationalSpace_WillemsDissipativeEnvAudit.log": "8f2b37d9cde919aa1be6c316917e144546a8fc0a1cec9cf52d5b1b35b3bac9b4",
-      "OperationalSpace_DPIAsDissipationEnvAudit.log": "c951f14c02f92f6667fd3aa0748a1ce221f94add13ab69a599477decc759a611",
-      "OperationalSpace_InfiniteDimEnvAudit.log": "b195be63c5ce749e971ab2a6ee27adf63ca56c37e7f2c8de8e932ce6226aa8d8",
+      "OperationalSpace_DPIAsDissipationEnvAudit.log": "dea0e23d1f5accd3025a2812d0ad52a5fa24371eff28dff755630cb13d7f88e1",
+      "OperationalSpace_InfiniteDimEnvAudit.log": "2b5d590b431448e1726eb0d4fe5c419777937755c3b7c58493a2348215a855a4",
       "OperationalSpace_ContinuousDissipativeEnvAudit.log": "f372b219368c1d681f7a613627127016951884b976bd8f344a97912bd4b03926",
       "OperationalSpace_Cones_PairwiseTablesEnvAudit.log": "36e0a0c7956165634bd109ae2d1e6a0d2c6aa92c8462873f72a8c8c4028dcc85",
-      "OperationalSpace_Cones_GeneratedConesEnvAudit.log": "97724f8de4d0d08728605f1abf904b2cbb8046f713a8fc88d5f54a9cca81f7e3",
+      "OperationalSpace_Cones_GeneratedConesEnvAudit.log": "3c3b5dcfc2d18994eda5ec99fdd89fd84b5863b4d01c833734f685d22bda598d",
       "OperationalSpace_Cones_FiniteSeparationEnvAudit.log": "f706739cc81232b74601ad23671564e5629af9a1bac546e4a3f1917f27202808",
-      "OperationalSpace_Cones_FinitelyGeneratedConesEnvAudit.log": "2a888b6d77a4eb1dfdb2eceb23dda27fa35da41ade3e22fc1b67941a5bf24ac2",
-      "OperationalSpace_Cones_DualClosedEnvAudit.log": "a299d8afae244195883953bd35d284789b8c60320901aff8d579044a3d138ec7",
-      "OperationalSpace_Cones_ClosedConesEnvAudit.log": "e062363159ca8087a1969faac8b7abab9b7b7d59ea14984d08c1dd9aabe5a2b8",
-      "OperationalSpace_Cones_DiscConeEnvAudit.log": "8faf924442928eb32eafa59532fc1dfb0e4cacca0321e873551636febb211dd5",
-      "OperationalSpaceEnvAudit.log": "84a10e91f9521cbc84ac96988de5376544531bd921bcf48385340cbe126194b1"
+      "OperationalSpace_Cones_FinitelyGeneratedConesEnvAudit.log": "d54b902852f3e51034b8ff185cc27ef028f4ae59bd4a331807d53042185b1032",
+      "OperationalSpace_Cones_DualClosedEnvAudit.log": "95715e590481955c331360354b77b6139048e1c65524824b1b5af19584d63499",
+      "OperationalSpace_Cones_ClosedConesEnvAudit.log": "4fa82a80cee4ee996bbd85334fcd39799e9adf4d079d1a211d8f014598836081",
+      "OperationalSpace_Cones_DiscConeEnvAudit.log": "51d366d8c5bb42fadec238861d2b8588a0310b91c59b241d840391154bc765fd",
+      "OperationalSpaceEnvAudit.log": "cc70056b1ef0ba09b84d9d37a2873fd9a14a24e686119474a83c996abdfc5460"
     },
     "seconds": {
-      "version.log": 0.067,
-      "OperationalSpace.RealScale.log": 5.983,
-      "Becoming.Metaethics.log": 0.612,
-      "Becoming.EvaluativeIndependence.log": 1.35,
-      "Becoming.Significance.log": 0.61,
-      "OperationalSpace.Base.log": 23.938,
-      "OperationalSpace.Classicality.log": 57.78,
-      "OperationalSpace.SimplexBase.log": 38.892,
-      "OperationalSpace.WillemsDissipative.log": 27.311,
-      "OperationalSpace.DPIAsDissipation.log": 88.866,
-      "OperationalSpace.InfiniteDim.log": 82.418,
-      "OperationalSpace.ContinuousDissipative.log": 23.979,
-      "OperationalSpace.Cones.PairwiseTables.log": 6.715,
-      "OperationalSpace.Cones.GeneratedCones.log": 20.759,
-      "OperationalSpace.Cones.FiniteSeparation.log": 5.37,
-      "OperationalSpace.Cones.FinitelyGeneratedCones.log": 11.744,
-      "OperationalSpace.Cones.DualClosed.log": 18.103,
-      "OperationalSpace.Cones.ClosedCones.log": 86.093,
-      "OperationalSpace.Cones.DiscCone.log": 99.708,
-      "OperationalSpace.log": 48.437,
-      "OperationalSpace_RealScaleAxiomAudit.log": 6.937,
-      "OperationalSpace_RealScaleSignatures.log": 3.228,
-      "OperationalSpace_BaseAxiomAudit.log": 15.706,
-      "OperationalSpace_BaseSignatures.log": 12.443,
-      "OperationalSpace_SimplexBaseAxiomAudit.log": 6.821,
-      "OperationalSpace_SimplexBaseSignatures.log": 6.154,
-      "OperationalSpace_ClassicalityAxiomAudit.log": 5.002,
-      "OperationalSpace_ClassicalitySignatures.log": 4.489,
-      "OperationalSpace_WillemsDissipativeAxiomAudit.log": 3.53,
-      "OperationalSpace_WillemsDissipativeSignatures.log": 2.535,
-      "OperationalSpace_DPIAsDissipationAxiomAudit.log": 7.311,
-      "OperationalSpace_DPIAsDissipationSignatures.log": 4.831,
-      "OperationalSpace_InfiniteDimAxiomAudit.log": 9.752,
-      "OperationalSpace_InfiniteDimSignatures.log": 9.66,
-      "OperationalSpace_ContinuousDissipativeAxiomAudit.log": 5.611,
-      "OperationalSpace_ContinuousDissipativeSignatures.log": 5.577,
-      "OperationalSpace_Cones_PairwiseTablesAxiomAudit.log": 4.282,
-      "OperationalSpace_Cones_PairwiseTablesSignatures.log": 3.633,
-      "OperationalSpace_Cones_GeneratedConesAxiomAudit.log": 11.153,
-      "OperationalSpace_Cones_GeneratedConesSignatures.log": 4.739,
-      "OperationalSpace_Cones_FiniteSeparationAxiomAudit.log": 2.886,
-      "OperationalSpace_Cones_FiniteSeparationSignatures.log": 2.89,
-      "OperationalSpace_Cones_FinitelyGeneratedConesAxiomAudit.log": 5.416,
-      "OperationalSpace_Cones_FinitelyGeneratedConesSignatures.log": 35.073,
-      "OperationalSpace_Cones_DualClosedAxiomAudit.log": 31.902,
-      "OperationalSpace_Cones_DualClosedSignatures.log": 15.994,
-      "OperationalSpace_Cones_ClosedConesAxiomAudit.log": 14.562,
-      "OperationalSpace_Cones_ClosedConesSignatures.log": 12.453,
-      "OperationalSpace_Cones_DiscConeAxiomAudit.log": 5.433,
-      "OperationalSpace_Cones_DiscConeSignatures.log": 6.661,
-      "OperationalSpace_RealScaleEnvAudit.log": 9.883,
-      "OperationalSpace_BaseEnvAudit.log": 85.142,
-      "OperationalSpace_SimplexBaseEnvAudit.log": 12.92,
-      "OperationalSpace_ClassicalityEnvAudit.log": 6.949,
-      "OperationalSpace_WillemsDissipativeEnvAudit.log": 4.348,
-      "OperationalSpace_DPIAsDissipationEnvAudit.log": 10.394,
-      "OperationalSpace_InfiniteDimEnvAudit.log": 7.31,
-      "OperationalSpace_ContinuousDissipativeEnvAudit.log": 8.152,
-      "OperationalSpace_Cones_PairwiseTablesEnvAudit.log": 7.05,
-      "OperationalSpace_Cones_GeneratedConesEnvAudit.log": 65.787,
-      "OperationalSpace_Cones_FiniteSeparationEnvAudit.log": 9.161,
-      "OperationalSpace_Cones_FinitelyGeneratedConesEnvAudit.log": 20.746,
-      "OperationalSpace_Cones_DualClosedEnvAudit.log": 6.938,
-      "OperationalSpace_Cones_ClosedConesEnvAudit.log": 10.418,
-      "OperationalSpace_Cones_DiscConeEnvAudit.log": 18.035,
-      "OperationalSpaceEnvAudit.log": 10.522
+      "version.log": 283.276,
+      "OperationalSpace.Base.log": 536.353,
+      "OperationalSpace.Classicality.log": 961.036,
+      "OperationalSpace.SimplexBase.log": 135.065,
+      "OperationalSpace.WillemsDissipative.log": 18.694,
+      "OperationalSpace.DPIAsDissipation.log": 7.447,
+      "OperationalSpace.InfiniteDim.log": 32.51,
+      "OperationalSpace.Cones.GeneratedCones.log": 165.573,
+      "OperationalSpace.Cones.FinitelyGeneratedCones.log": 25.057,
+      "OperationalSpace.Cones.DualClosed.log": 74.643,
+      "OperationalSpace.Cones.ClosedCones.log": 24.229,
+      "OperationalSpace.Cones.DiscCone.log": 35.585,
+      "OperationalSpace.log": 23.548,
+      "OperationalSpace_RealScaleAxiomAudit.log": 3.196,
+      "OperationalSpace_RealScaleSignatures.log": 2.409,
+      "OperationalSpace_BaseAxiomAudit.log": 14.223,
+      "OperationalSpace_BaseSignatures.log": 4.434,
+      "OperationalSpace_SimplexBaseAxiomAudit.log": 6.875,
+      "OperationalSpace_SimplexBaseSignatures.log": 4.334,
+      "OperationalSpace_ClassicalityAxiomAudit.log": 7.259,
+      "OperationalSpace_ClassicalitySignatures.log": 10.664,
+      "OperationalSpace_WillemsDissipativeAxiomAudit.log": 2.133,
+      "OperationalSpace_WillemsDissipativeSignatures.log": 2.296,
+      "OperationalSpace_DPIAsDissipationAxiomAudit.log": 3.53,
+      "OperationalSpace_DPIAsDissipationSignatures.log": 7.393,
+      "OperationalSpace_InfiniteDimAxiomAudit.log": 38.778,
+      "OperationalSpace_InfiniteDimSignatures.log": 24.775,
+      "OperationalSpace_Cones_GeneratedConesAxiomAudit.log": 52.876,
+      "OperationalSpace_Cones_GeneratedConesSignatures.log": 41.447,
+      "OperationalSpace_Cones_FinitelyGeneratedConesAxiomAudit.log": 12.802,
+      "OperationalSpace_Cones_FinitelyGeneratedConesSignatures.log": 6.645,
+      "OperationalSpace_Cones_DualClosedAxiomAudit.log": 3.813,
+      "OperationalSpace_Cones_DualClosedSignatures.log": 4.417,
+      "OperationalSpace_Cones_ClosedConesAxiomAudit.log": 4.196,
+      "OperationalSpace_Cones_ClosedConesSignatures.log": 3.854,
+      "OperationalSpace_Cones_DiscConeAxiomAudit.log": 3.933,
+      "OperationalSpace_Cones_DiscConeSignatures.log": 3.474,
+      "OperationalSpace_RealScaleEnvAudit.log": 2.642,
+      "OperationalSpace_BaseEnvAudit.log": 6.253,
+      "OperationalSpace_SimplexBaseEnvAudit.log": 22.328,
+      "OperationalSpace_ClassicalityEnvAudit.log": 26.828,
+      "OperationalSpace_WillemsDissipativeEnvAudit.log": 2.586,
+      "OperationalSpace_DPIAsDissipationEnvAudit.log": 4.16,
+      "OperationalSpace_InfiniteDimEnvAudit.log": 4.44,
+      "OperationalSpace_Cones_GeneratedConesEnvAudit.log": 42.051,
+      "OperationalSpace_Cones_FinitelyGeneratedConesEnvAudit.log": 10.936,
+      "OperationalSpace_Cones_DualClosedEnvAudit.log": 6.105,
+      "OperationalSpace_Cones_ClosedConesEnvAudit.log": 18.52,
+      "OperationalSpace_Cones_DiscConeEnvAudit.log": 4.439,
+      "OperationalSpaceEnvAudit.log": 4.044
     },
-    "wall_seconds": 1209.788
+    "wall_seconds": 2749.982
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -645,15 +678,34 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.CoreHelpers": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -665,9 +717,27 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
@@ -721,7 +791,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -733,12 +802,12 @@
       "survival-distinguishability/survival-distinguishability-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.Modal": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -750,15 +819,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.DissipativeOpen": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -770,15 +858,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.FiniteCounting": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -790,15 +897,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Grammar": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -810,15 +936,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.GrammarMap": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -830,15 +975,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.GrammarLaws": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -850,15 +1014,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Frame": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -870,15 +1053,34 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.PredicateIteration": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -887,13 +1089,31 @@
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.CommonResponse": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -901,13 +1121,31 @@
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.Enriched": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -915,13 +1153,31 @@
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Viability": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
@@ -929,8 +1185,25 @@
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1020,7 +1293,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1038,7 +1310,6 @@
       "universal-ethics/generative-capacity/organization-correspondence-verification.json",
       "universal-ethics/generative-capacity/renewing-correspondence-verification.json",
       "universal-ethics/preparation-correspondence-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1094,7 +1365,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1105,7 +1375,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1161,7 +1430,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1172,7 +1440,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1228,7 +1495,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1239,7 +1505,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1291,7 +1556,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1302,7 +1566,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1358,7 +1621,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1369,7 +1631,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1425,7 +1686,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1436,7 +1696,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1492,7 +1751,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1503,12 +1761,12 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Flow": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
@@ -1520,9 +1778,27 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
       "representation/representation-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
@@ -1577,7 +1853,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1588,7 +1863,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1646,7 +1920,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1663,7 +1936,6 @@
       "universal-ethics/generative-capacity/machine-instances-verification.json",
       "universal-ethics/generative-capacity/organization-correspondence-verification.json",
       "universal-ethics/preparation-correspondence-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1717,7 +1989,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1728,7 +1999,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1782,7 +2052,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1793,7 +2062,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1847,7 +2115,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1858,7 +2125,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1912,7 +2178,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1923,7 +2188,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1977,7 +2241,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -1988,7 +2251,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -2038,7 +2300,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -2049,7 +2310,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -2103,7 +2363,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -2114,7 +2373,6 @@
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -2171,7 +2429,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -2184,8 +2441,7 @@
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-ethics/generative-capacity/machine-instances-verification.json",
-      "universal-ethics/preparation-correspondence-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "universal-ethics/preparation-correspondence-verification.json"
     ],
     "Becoming.Regions": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2236,7 +2492,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -2245,8 +2500,7 @@
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.Retaining": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2293,7 +2547,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -2302,8 +2555,7 @@
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.Continuation": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2350,7 +2602,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -2359,8 +2610,7 @@
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.Clearing": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2411,7 +2661,6 @@
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -2420,8 +2669,7 @@
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.Metaethics": [
       "becoming/becoming-verification.json",
@@ -2455,12 +2703,10 @@
       "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.EvaluativeIndependence": [
       "becoming/becoming-verification.json",
@@ -2490,12 +2736,10 @@
       "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ],
     "Becoming.Significance": [
       "becoming/becoming-verification.json",
@@ -2525,12 +2769,10 @@
       "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantum-multi-body/quantum-multi-body-verification.json",
-      "real-dynamics/real-dynamics-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
-      "umegaki-dpi/umegaki-dpi-verification.json",
-      "universal-kernel/universal-kernel-verification.json"
+      "umegaki-dpi/umegaki-dpi-verification.json"
     ]
   },
   "mathlib_imports": {
@@ -2543,6 +2785,7 @@
       "Mathlib.Algebra.Module.LinearMap.Basic",
       "Mathlib.Algebra.Module.Prod",
       "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Analysis.Convex.Cone.Extension",
       "Mathlib.Tactic"
     ],
     "OperationalSpace.SimplexBase": [
@@ -2687,7 +2930,7 @@
     {
       "module": "OperationalSpace.Base",
       "layer": "L0-universal",
-      "theorems": 40,
+      "theorems": 44,
       "declarations": [
         {
           "kind": "abbrev",
@@ -2976,6 +3219,26 @@
         {
           "kind": "theorem",
           "name": "OperationalSpace.OperationalChannel.baseDist_dpi"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.BaseNormSpace.exists_unit_dual_attaining_baseSeminorm"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.BaseNormSpace.IsAbstractEffect"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.abs_two_mul_effect_sub_trace_le_baseSeminorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.exists_abstractEffect_attaining_baseSeminorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.helstrom_baseSeminorm_eq_sSup"
         }
       ],
       "axiom_dependencies": {
@@ -3310,9 +3573,34 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "OperationalSpace.BaseNormSpace.exists_unit_dual_attaining_baseSeminorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.BaseNormSpace.IsAbstractEffect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.abs_two_mul_effect_sub_trace_le_baseSeminorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.exists_abstractEffect_attaining_baseSeminorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.helstrom_baseSeminorm_eq_sSup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
-      "environment_constants": 220,
+      "environment_constants": 226,
       "kernel_checked": true
     },
     {
@@ -4704,7 +4992,7 @@
     {
       "module": "OperationalSpace.InfiniteDim",
       "layer": "L0-universal",
-      "theorems": 31,
+      "theorems": 33,
       "declarations": [
         {
           "kind": "structure",
@@ -4781,6 +5069,22 @@
         {
           "kind": "theorem",
           "name": "OperationalSpace.InfiniteDim.abs_pullback_diff_le_baseDist"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.InfiniteDim.OrderUnitElement.unit"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.InfiniteDim.OrderUnitElement.ofAbstractEffect"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.InfiniteDim.exists_orderUnitEffect_attaining_baseSeminorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.InfiniteDim.exists_orderUnit_attaining_baseSeminorm"
         },
         {
           "kind": "abbrev",
@@ -5011,6 +5315,26 @@
           "Quot.sound",
           "propext"
         ],
+        "OperationalSpace.InfiniteDim.OrderUnitElement.unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.InfiniteDim.OrderUnitElement.ofAbstractEffect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.InfiniteDim.exists_orderUnitEffect_attaining_baseSeminorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.InfiniteDim.exists_orderUnit_attaining_baseSeminorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "OperationalSpace.InfiniteDim.L1Seq": [
           "Classical.choice",
           "Quot.sound",
@@ -5177,7 +5501,7 @@
           "propext"
         ]
       },
-      "environment_constants": 134,
+      "environment_constants": 142,
       "kernel_checked": true
     },
     {
@@ -6637,7 +6961,7 @@
     "Becoming.Witnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.World.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OperationalSpace.Base.lean": "79fe48a3555ad5cc79f085642c6159ee45c8a192735baede43ca4b21e7ea8c08",
+    "OperationalSpace.Base.lean": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
     "OperationalSpace.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Classicality.lean": "b8b57b7441f2de0885c8c58d6b98a1f103ff5e9d982d7afd81a6c2b441f50960",
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6659,7 +6983,7 @@
     "OperationalSpace.ContinuousDissipative.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.DPIAsDissipation.lean": "00f4cf71877ded5d0b3cf486b8dc861737c2dd7a7beab84cbc7cb99e531bf0ad",
     "OperationalSpace.DPIAsDissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OperationalSpace.InfiniteDim.lean": "43a45a2a3b9ed9d566a761a3933319e3f6e355859727df4be901dd97e883df3c",
+    "OperationalSpace.InfiniteDim.lean": "faf379b54c0419c42f5c15b408314d407258b3be10bcaa9603e22ce8f1ae7c4e",
     "OperationalSpace.InfiniteDim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.SimplexBase.lean": "2e14d2308161873643e294fb35dd61adb30243d8ad0190ab0e23ce5fd84e74bd",
@@ -6670,12 +6994,12 @@
     "OperationalSpace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpaceEnvAudit.lean": "46147f9937988227ef815f88f9a878b5318e3f3b56c8b20face8491d8f921733",
     "OperationalSpaceEnvAudit.log": "221d0d65d09559666249f9baab10606d03b60783d303cbf017f8fa8f80d0f006",
-    "OperationalSpace_BaseAxiomAudit.lean": "443f0d01af80d868a46bed2839a7a2ded2167f814351a4c96af2bcfa581bcbcb",
-    "OperationalSpace_BaseAxiomAudit.log": "aafde552b6bcdf956ba49f5e2cecaf364bb726cfbd0edeb87ca46725f98c7be6",
+    "OperationalSpace_BaseAxiomAudit.lean": "06f2b5a3a1aa36976164466ae2e7d8d246dc23a278526f4accc323b1d61cb7f6",
+    "OperationalSpace_BaseAxiomAudit.log": "485106bd14d555aff05401d8e6dc3265e40e9d62e792a63b5e990c556cbd26d0",
     "OperationalSpace_BaseEnvAudit.lean": "9b52d0ac7b92289b6229b8ced85329de0c3af28b998f69934755b42fab6f34ad",
-    "OperationalSpace_BaseEnvAudit.log": "9c437643717f0ce1dc441cbee7771881a88a4d10e7bd69606f45ee5ef35d85b9",
-    "OperationalSpace_BaseSignatures.lean": "230ece900407f828a3d077b42fb80a94b375471b3ff86affe8d095c2e3d42b7e",
-    "OperationalSpace_BaseSignatures.log": "8fe12377904f204bebd501c2e2de0b1ca74c1f788f8230c2ab43bd00cf3c9b87",
+    "OperationalSpace_BaseEnvAudit.log": "87f122398b0256101440a52faef442ef94dda7abacba9ac2734023017f641b45",
+    "OperationalSpace_BaseSignatures.lean": "ee21b5a8497cbfbf21b4f2acd9dda3575800959c2deff20f813d9ba09aeff8c8",
+    "OperationalSpace_BaseSignatures.log": "55ddb9460886f56fba289b5549040a89a610c2dacfa363688c07d1a83b65309b",
     "OperationalSpace_ClassicalityAxiomAudit.lean": "876f4a522da56e1fbf85fa9d0f76e1fe66fa716eee597d07579d113e2ed15e8b",
     "OperationalSpace_ClassicalityAxiomAudit.log": "4765d5a0486063215207c6d4ea1dbc85ccae136e5cfb291450bea59c57cbe0d1",
     "OperationalSpace_ClassicalityEnvAudit.lean": "cf63f4d41c164c66d6567a1aaf16d63d1b2b46c7092ceeab803028d8971361f7",
@@ -6736,12 +7060,12 @@
     "OperationalSpace_DPIAsDissipationEnvAudit.log": "d19403565a8ec26ecda5e0a5eba5a446a1b8dfd2a543709d875a17ce1d14b977",
     "OperationalSpace_DPIAsDissipationSignatures.lean": "33a6f0caaacc99516027c3e5ad811c409ecb75dc410c1408bca67c3f71a16e9a",
     "OperationalSpace_DPIAsDissipationSignatures.log": "a94ee6bdb23e022d92b75f1233e40907d8a52f0a7535754bfe2679b55d6a65fb",
-    "OperationalSpace_InfiniteDimAxiomAudit.lean": "c2188e7d111cb359135955a1a4b9690a80f2058888b1ec4c948032b9ca5b3289",
-    "OperationalSpace_InfiniteDimAxiomAudit.log": "052305887907c29ca7235411069a64ac06ce3d26ea25cf900e262341904f037b",
+    "OperationalSpace_InfiniteDimAxiomAudit.lean": "fc4fbbdbac122d521cd33008430c3dc982981fba4d2a2d0391ddcbd8993a0fda",
+    "OperationalSpace_InfiniteDimAxiomAudit.log": "86437a868dd4c9577d0a6b1fba659c78984b1f4e6af9df8a1052e75b1a25880c",
     "OperationalSpace_InfiniteDimEnvAudit.lean": "ffecc3847c12e67e9faedfd235c20e617ca2e80fbf77b7a0d26b1077cf28a612",
-    "OperationalSpace_InfiniteDimEnvAudit.log": "190665d2041fa076f407d8174101a900e1c8d1ed03b79980c80535786b96896e",
-    "OperationalSpace_InfiniteDimSignatures.lean": "42edd78f7f9a25eb03015582f3efe8d646ad1c09932eebf765fa20681b074b88",
-    "OperationalSpace_InfiniteDimSignatures.log": "cb997d8c2305f301c3eb1cd3d0e9df6ab361c7c8df4835b2653b04e4118923a2",
+    "OperationalSpace_InfiniteDimEnvAudit.log": "0b93d87bd68d17220718e3c1cd86a2a3fc4035533a0abbb45d1fa3ea612b269c",
+    "OperationalSpace_InfiniteDimSignatures.lean": "0b62ac60794afe3465bf1f61895fa70659cbbbcad89dcfd3bd64abf90879e44e",
+    "OperationalSpace_InfiniteDimSignatures.log": "6f0a7bfb5bd766a9005db4f2ca01a3eb54ff1381972efcaa6082c35d13b8d057",
     "OperationalSpace_RealScaleAxiomAudit.lean": "cf4cb91680c58dc966f6949b65c98a6209b3f500728ca4ddf14825c51b99f3a1",
     "OperationalSpace_RealScaleAxiomAudit.log": "7a30a21aaae53a74c82c565652e47884923b025083e0d5bef7b79ce9f74eec29",
     "OperationalSpace_RealScaleEnvAudit.lean": "967152d2f1b8df502ce36eb4f69f84c246cfa60dc6a1e08cf2c7bc796d282d25",
@@ -6764,7 +7088,7 @@
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f",
     "check_becoming.py": "08509f15ed418c34150a9cd44145e1b68f0e3ddf0d437d7db98dd755987edbf2",
     "check_operational_space.py": "e74344939235b2af17d49eef58c75f6e2e57cda168ede445262cb14441f9a754",
-    "module_checker.py": "4f0a98c3ec7887e69f7e42c9937b59d8047c9b59971b13fbbb0008f0e6c01d6d",
+    "module_checker.py": "fca00d3d15006c5bd965a6843e61e4e788682a92bcc8d1120bf1b839282d3f42",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
