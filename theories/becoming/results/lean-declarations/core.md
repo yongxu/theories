@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 189 modules are listed on 2 parts of about equal size, the largest 636,299 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 190 modules are listed on 2 parts of about equal size, the largest 636,299 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 2](../lean-declarations/core-part-1.md) | 74, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,827 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 115, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,723 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 116, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,723 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -198,6 +198,7 @@ This group's 189 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-6c7f262a3d2d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6c7f262a3d2d) | part 2 | 0 |
 | <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
 | <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
+| <a id="module-619dc251989d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-619dc251989d) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
 | <a id="module-ce2fc7445eba"></a>[EmbeddedEvaluation.lean](../lean-declarations/core-part-2.md#module-ce2fc7445eba) | part 2 | 5 |
 | <a id="module-7587315c346a"></a>[EnactedOrientation.lean](../lean-declarations/core-part-2.md#module-7587315c346a) | part 2 | 27 |
