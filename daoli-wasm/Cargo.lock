@@ -28,6 +28,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-smt"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-smt-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+ "daoli-kernel",
+ "daoli-smt",
+]
+
+[[package]]
 name = "daoli-stage0"
 version = "0.1.0"
 dependencies = [
