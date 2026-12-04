@@ -568,4 +568,57 @@ for (const c of outsideCases) {
   console.log(`PASS op=3 wall suite (${suite.passed}/${suite.total})`);
 }
 
+// --- 7. CGG Op 8 elaboration hooks (op=6) + kernel replay + Lean 4 export ---
+{
+  const expectedHooks = [
+    { id: 'reify_unfold_universe_lift', stratum: 'S1', offers: [] },
+    { id: 'quot_pack_blindness_witness', stratum: 'S1', offers: [] },
+    { id: 'live_ctx_revocable_expand_retract', stratum: 'S1', offers: [] },
+    { id: 'pragmatics_zhige_and_offer_s5_isolation', stratum: 'S2', offers: [5] },
+  ];
+  const allHooks = invokeJson(elabInst, 6, { export_lean4: true });
+  assert.equal(allHooks.ok, true, JSON.stringify(allHooks));
+  assert.equal(allHooks.total, 4);
+  assert.equal(allHooks.passed, 4);
+  assert.equal(allHooks.cgg_op8_contract, 'daoli_elab_hooks');
+  passedTests++;
+
+  for (const h of expectedHooks) {
+    const res = invokeJson(elabInst, 6, { hook: h.id, export_lean4: true });
+    assert.equal(res.ok, true, `${h.id}: ${JSON.stringify(res)}`);
+    assert.equal(res.hook, h.id);
+    assert.equal(res.verdict, 'PROVED_VERIFIED', h.id);
+    assert.equal(res.root_eff.stratum, h.stratum, h.id);
+    assert.deepEqual(res.root_eff.offers, h.offers, h.id);
+    assert.equal(res.firewall1_preserved, true, h.id);
+    assert.equal(res.firewall2_preserved, true, h.id);
+    assert.equal(res.offer_s5_isolated, true, h.id);
+
+    const certBuf = Buffer.from(res.dcert);
+    const goalBuf = Buffer.from(res.goal_dcert);
+    const hash = createHash('sha256').update(certBuf.subarray(0, -32)).digest('hex');
+    assert.equal(res.sha256, hash, h.id);
+
+    const kver = verifyInKernelWasm(certBuf, goalBuf);
+    assert.equal(kver.ok, true, `kernel verify hook ${h.id}: ${JSON.stringify(kver)}`);
+    assert.equal(kver.root_id, res.root_id, h.id);
+    assert.equal(kver.sha256, hash, h.id);
+
+    const kexp = exportLeanInKernelWasm(certBuf);
+    assert.equal(kexp.ok, true, `kernel export hook ${h.id}: ${JSON.stringify(kexp)}`);
+    assert.match(kexp.lean4, /^#print axioms /m, h.id);
+
+    if (dumpDir) {
+      writeFileSync(path.join(dumpDir, `${h.id}.lean`), kexp.lean4, 'utf8');
+    }
+    passedTests++;
+    console.log(`PASS op=6 CGG hook [${h.id}]: kernel verified (root=${kver.root_id}, stratum=${h.stratum})`);
+  }
+
+  const badHook = invokeJson(elabInst, 6, { hook: 'unknown_hook' });
+  assert.equal(badHook.ok, false);
+  assert.equal(badHook.code, 'E-CGG-HOOK-UNKNOWN');
+  passedTests++;
+}
+
 console.log(`\nALL ${passedTests} WASM ELAB + KERNEL REPLAY CHECKS PASSED.`);

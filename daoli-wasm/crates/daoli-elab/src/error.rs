@@ -28,6 +28,7 @@ pub enum ElabError {
     OfferLeanAnchor(String),
     PartialInLogical(String),
     MissingGoalRoot(String),
+    UnknownCggHook(String),
     LimitExceeded(&'static str),
 }
 
@@ -61,6 +62,7 @@ impl ElabError {
             Self::OfferLeanAnchor(_) => "E-FW2-OFFER-LEAN-ANCHOR",
             Self::PartialInLogical(_) => "E-KERNEL-PARTIAL-LOGICAL",
             Self::MissingGoalRoot(_) => "E-CERT-ROOT-MISMATCH",
+            Self::UnknownCggHook(_) => "E-CGG-HOOK-UNKNOWN",
             Self::LimitExceeded(code) => code,
         }
     }
@@ -92,6 +94,7 @@ impl ElabError {
             Self::OfferLeanAnchor(s) => s.clone(),
             Self::PartialInLogical(s) => s.clone(),
             Self::MissingGoalRoot(s) => s.clone(),
+            Self::UnknownCggHook(s) => s.clone(),
             Self::LimitExceeded(code) => String::from(*code),
         }
     }

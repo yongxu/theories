@@ -13,7 +13,10 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
-use daoli_elab::{compile_and_verify, run_wall_suite, CompiledProof, ElabError};
+use daoli_elab::{
+    compile_and_verify, elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CggHookOutcome,
+    CompiledProof, ElabError, CGG_OP8_HOOK_IDS,
+};
 use daoli_kernel::Stratum;
 
 #[cfg(target_arch = "wasm32")]
@@ -217,6 +220,46 @@ fn proof_to_json(p: &CompiledProof) -> V {
     obj
 }
 
+fn cgg_hook_to_json(outcome: &CggHookOutcome) -> V {
+    let mut obj = proof_to_json(&outcome.proof);
+    obj.insert("hook", V::from(outcome.spec.id));
+    obj.insert(
+        "cgg_constructs",
+        V::Array(
+            outcome
+                .spec
+                .cgg_constructs
+                .iter()
+                .map(|&s| V::from(s))
+                .collect(),
+        ),
+    );
+    obj.insert(
+        "obligations",
+        V::Array(
+            outcome
+                .spec
+                .obligations
+                .iter()
+                .map(|&s| V::from(s))
+                .collect(),
+        ),
+    );
+    obj.insert(
+        "firewall1_preserved",
+        V::Bool(outcome.spec.firewall1_preserved),
+    );
+    obj.insert(
+        "firewall2_preserved",
+        V::Bool(outcome.spec.firewall2_preserved),
+    );
+    obj.insert(
+        "offer_s5_isolated",
+        V::Bool(outcome.spec.offer_s5_isolated),
+    );
+    obj
+}
+
 pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
     match op {
         1 => {
@@ -400,6 +443,92 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 Err(e) => elab_err_json(&e),
             }
         }
+        6 => {
+            let trimmed = if input.is_empty() {
+                ""
+            } else {
+                let Ok(text) = core::str::from_utf8(input) else {
+                    return json::stringify(&err_json_value(
+                        "REJECTED",
+                        "E-ENCODING",
+                        "invalid UTF-8 input",
+                    ))
+                    .into_bytes();
+                };
+                text.trim()
+            };
+            let req = if trimmed.is_empty() {
+                None
+            } else {
+                match json::parse(trimmed) {
+                    Ok(v) => Some(v),
+                    Err(_) => {
+                        return json::stringify(&err_json_value(
+                            "REJECTED",
+                            "E-ELAB-SYNTAX",
+                            "invalid JSON request",
+                        ))
+                        .into_bytes();
+                    }
+                }
+            };
+            let export_lean = req
+                .as_ref()
+                .and_then(|v| v.get("export_lean4"))
+                .and_then(|b| match b {
+                    V::Bool(v) => Some(*v),
+                    _ => None,
+                })
+                .unwrap_or(true);
+
+            // Optional Op 8 manifest contract check if caller passes `manifest.daoli_elab_hooks`
+            if let Some(manifest) = req.as_ref().and_then(|v| v.get("manifest")) {
+                if let Some(hooks_arr) = manifest.get("daoli_elab_hooks").and_then(|h| h.array().ok()) {
+                    for h in hooks_arr {
+                        let V::String(ref name) = *h else {
+                            return json::stringify(&err_json_value(
+                                "REJECTED",
+                                "E-SCHEMA:HOOK",
+                                "manifest daoli_elab_hooks entry must be string",
+                            ))
+                            .into_bytes();
+                        };
+                        if !CGG_OP8_HOOK_IDS.contains(&name.as_str()) {
+                            return json::stringify(&err_json_value(
+                                "REJECTED",
+                                "E-CGG-HOOK-UNKNOWN",
+                                "manifest references unsupported hook",
+                            ))
+                            .into_bytes();
+                        }
+                    }
+                }
+            }
+
+            if let Some(hook_name) = req.as_ref().and_then(|v| v.str("hook")) {
+                match elaborate_cgg_hook(hook_name, export_lean) {
+                    Ok(outcome) => json::stringify(&cgg_hook_to_json(&outcome)).into_bytes(),
+                    Err(e) => elab_err_json(&e),
+                }
+            } else {
+                match run_cgg_hooks_suite(export_lean) {
+                    Ok(outcomes) => {
+                        let hooks_json: Vec<V> = outcomes.iter().map(cgg_hook_to_json).collect();
+                        let total = hooks_json.len();
+                        let out = V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("verdict", V::from("PROVED_VERIFIED")),
+                            ("cgg_op8_contract", V::from("daoli_elab_hooks")),
+                            ("total", V::number(total)),
+                            ("passed", V::number(total)),
+                            ("hooks", V::Array(hooks_json)),
+                        ]);
+                        json::stringify(&out).into_bytes()
+                    }
+                    Err(e) => elab_err_json(&e),
+                }
+            }
+        }
         _ => br#"{"ok":false,"verdict":"REJECTED","code":"E-ABI-UNKNOWN-OP"}"#.to_vec(),
     }
 }
@@ -485,5 +614,37 @@ mod tests {
         assert_eq!(unk.str("code"), Some("E-ABI-UNKNOWN-OP"));
         let bad = json::parse(core::str::from_utf8(&invoke_bytes(1, &[0xff])).unwrap()).unwrap();
         assert_eq!(bad.str("code"), Some("E-ENCODING"));
+    }
+
+    #[test]
+    fn wasm_abi_op6_cgg_op8_hooks() {
+        let all = json::parse(
+            core::str::from_utf8(&invoke_bytes(6, br#"{"export_lean4":true}"#)).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(all.get("ok"), Some(&V::Bool(true)), "{:?}", all);
+        assert_eq!(all.get("total"), Some(&V::number(4)));
+        assert_eq!(all.get("passed"), Some(&V::number(4)));
+
+        for hook in [
+            "reify_unfold_universe_lift",
+            "quot_pack_blindness_witness",
+            "live_ctx_revocable_expand_retract",
+            "pragmatics_zhige_and_offer_s5_isolation",
+        ] {
+            let req = alloc::format!(r#"{{"hook":"{}","export_lean4":true}}"#, hook);
+            let res = json::parse(core::str::from_utf8(&invoke_bytes(6, req.as_bytes())).unwrap())
+                .unwrap();
+            assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{}: {:?}", hook, res);
+            assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"), "{}", hook);
+            assert!(res.str("lean4").unwrap().contains("#print axioms "), "{}", hook);
+        }
+
+        let bad_hook = json::parse(
+            core::str::from_utf8(&invoke_bytes(6, br#"{"hook":"nonexistent_hook"}"#)).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(bad_hook.get("ok"), Some(&V::Bool(false)));
+        assert_eq!(bad_hook.str("code"), Some("E-CGG-HOOK-UNKNOWN"));
     }
 }
