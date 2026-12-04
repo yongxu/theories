@@ -511,7 +511,7 @@ def record_statuses(root):
 
 
 def verified_lean_decls(root):
-    """Exact verified Lean declarations from passed receipts (+ audited WisdomFirewallBifurcation.lean), or None if no Lean receipts exist under root."""
+    """Exact verified Lean declarations from passed Lake receipts only, or None if no Lean receipts exist under root."""
     if not root:
         return None
     lean_base = Path(root) / 'experiments/integrated-correction/general-framework/generative-basis/lean'
@@ -521,18 +521,7 @@ def verified_lean_decls(root):
         from . import lean_anchors as la
     else:
         import lean_anchors as la
-    decls = set(la.collect_verified_anchor_index(Path(root), strict_sha=True).keys())
-    wfb = lean_base / 'daoli-l2/WisdomFirewallBifurcation.lean'
-    if wfb.is_file():
-        txt = wfb.read_text(encoding='utf-8')
-        code = re.sub(r'/-.*?-/', '', txt, flags=re.S)
-        code = re.sub(r'--[^\n]*', '', code)
-        if not re.search(r'\bsorry\b', code):
-            thm_decls = set(re.findall(r'^(?:theorem|lemma)\s+([^\s(:]+)', txt, re.M))
-            axioms = set(re.findall(r'^#print\s+axioms\s+([^\s]+)', txt, re.M))
-            for name in thm_decls & axioms:
-                decls.add(f'WisdomFirewallBifurcation.{name}')
-    return decls
+    return set(la.collect_verified_anchor_index(Path(root), strict_sha=True).keys())
 
 
 def validate_register_entry(entry, where, rep, *, rec_statuses=None, verified_decls=None, require_register=True):
@@ -568,6 +557,8 @@ def validate_register_entry(entry, where, rep, *, rec_statuses=None, verified_de
                 elif rec_statuses[rid] not in PASSED_RECORD_STATUSES:
                     rep.err(where, f'formal register backing record {rid!r} has non-passed status {rec_statuses[rid]!r}')
     elif reg_val == 'empirical':
+        if entry.get('lean_anchors'):
+            rep.err(where, f'empirical register forbids lean_anchors (got {entry.get("lean_anchors")!r})')
         if not _txt(entry.get('protocol')):
             rep.err(where, 'empirical register requires non-empty protocol')
         if not _txt(entry.get('falsifier')):
@@ -580,6 +571,10 @@ def validate_register_entry(entry, where, rep, *, rec_statuses=None, verified_de
     elif reg_val == 'normative':
         if 'lean_anchors' not in entry or entry.get('lean_anchors') != []:
             rep.err(where, f'normative register hard-locks lean_anchors == [] (got {entry.get("lean_anchors")!r})')
+        if entry.get('record_ids'):
+            rep.err(where, f'normative register hard-locks record_ids == [] (got {entry.get("record_ids")!r})')
+        if entry.get('cases'):
+            rep.err(where, f'normative register hard-locks cases == [] (got {entry.get("cases")!r})')
     elif reg_val == 'translation':
         if entry.get('non_canonical') is not True:
             rep.err(where, 'translation register requires non_canonical == true')

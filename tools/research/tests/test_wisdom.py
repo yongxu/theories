@@ -794,8 +794,12 @@ class RegisterSchemaValidation(unittest.TestCase):
             ({'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'VALID'}, 'forbids verdict'),
             ({'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'CERTIFIED'}, 'forbids verdict'),
             ({'register': 'empirical', 'protocol': '', 'falsifier': 'f', 'verdict': 'UNDECIDED'}, 'non-empty protocol'),
+            ({'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'UNDECIDED',
+              'lean_anchors': ['Becoming.Modal.box']}, 'forbids lean_anchors'),
             ({'register': 'normative', 'lean_anchors': ['Becoming.Modal.box']}, 'hard-locks lean_anchors == []'),
             ({'register': 'normative'}, 'hard-locks lean_anchors == []'),
+            ({'register': 'normative', 'lean_anchors': [], 'record_ids': ['rec-1']}, 'hard-locks record_ids == []'),
+            ({'register': 'normative', 'lean_anchors': [], 'cases': [{'record': 'rec-1', 'role': 'case'}]}, 'hard-locks cases == []'),
             ({'register': 'translation', 'non_canonical': False, 'target_ref': 'x'}, 'non_canonical == true'),
             ({'register': 'translation', 'non_canonical': True}, 'canonical target pointer'),
         ]
@@ -807,6 +811,20 @@ class RegisterSchemaValidation(unittest.TestCase):
                 verified_decls={'Becoming.Modal.box'},
             )
             self.assertTrue(any(substr in e for e in rep.errors), (entry, substr, rep.errors))
+
+        # Unreceipted WisdomFirewallBifurcation.* anchor must be rejected against live verified_lean_decls
+        live_decls = wisdom.verified_lean_decls(wisdom.ROOT)
+        self.assertIsNotNone(live_decls)
+        self.assertNotIn('WisdomFirewallBifurcation.paramIndep_top', live_decls)
+        rep_unreceipted = wisdom.Report()
+        wisdom.validate_register_entry(
+            {'register': 'formal', 'lean_anchors': ['WisdomFirewallBifurcation.paramIndep_top'],
+             'record_ids': ['evaluative-independence-universal']},
+            'test-unreceipted', rep_unreceipted,
+            rec_statuses=wisdom.record_statuses(wisdom.ROOT),
+            verified_decls=live_decls,
+        )
+        self.assertTrue(any('unverified lean_anchor' in e for e in rep_unreceipted.errors), rep_unreceipted.errors)
 
     def test_formal_record_ids_standing_and_normative_page_exclusion(self):
         formal_node = {

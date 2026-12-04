@@ -27,7 +27,7 @@
 
 ### 重构一：五阶段投影与“静默名词化”（`Core.lean`）
 
-承接 [`CausalSpaceProjection`](../../../theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md)，任何从底层动力学通往表层报告的抽象都经过一条**五阶段投影阶梯（`ProjectionStage`）**：
+承接 [`CausalSpaceProjection`](../../../theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md)，任何从底层动力学通往表层报告的抽象都经过一条**五阶段投影阶梯（`ProjectionStage`）**：
 1. **阶段 1 — 坐标/幺正表示：** 无损基变换，保持可达性与存活性。
 2. **阶段 2 — 子系统限制（偏迹）：** 舍弃环境/热浴，不同联合态可投影为同一边缘态。
 3. **阶段 3 — 退相干（Pinching）：** 保留指针布居，衰减或擦除相干非对角项。
@@ -40,14 +40,14 @@
 
 ### 重构二：活态句柄（`LiveHandle`）与被劫持的符号流（`SymbolicFlow.lean`）
 
-承接 [`SymbolicFlow`](../../../theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md)，认知文法将符号与情绪/好坏价重新理解为因果流内部的**动力学路由接口**：
+承接 [`SymbolicFlow`](../../../theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md)，认知文法将符号与情绪/好坏价重新理解为因果流内部的**动力学路由接口**：
 - **`LiveHandle`（活态句柄）**携带 `(上下文索引, 回拉指针, 再校准上界)`，保持非零的地面直通率（`1 - λ > 0`）与受限的代理写权限。当环境发生迁移且仍在储备余量内时，沿回拉指针再校准可保住存活性。
 - **`FrozenSymbol`（冻结符号）**切断回拉指针并将 **`WriteAccess`（写权限）**暴露给代理优化器。即便纠偏信号在表层词形上依然清晰可辨，价态劫持仍会触发**主动免疫排斥（active immune rejection）**——系统主动排斥纠偏信号并耗竭自身储备。
 - 当高阶重入完全脱离外部锚定（`1 - λ = 0`）时，判断参数冻结在初值 `θ₀` 上，在真实世界漂移时彻底失明（`self_refit_freeze_when_passthrough_zero`）。
 
 ### 重构三：八大对齐诊断问题与 `EA2` 认知病理的文法重释表（`AlignmentPathologies.lean`）
 
-[`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) 中的八个工程追问（`Q1..Q8`）以及 [`CognitiveAttractors`（`EA2`）](../../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md) 的认知病理，均可一一还原为精确的文法类属/组合子违例：
+[`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) 中的八个工程追问（`Q1..Q8`）以及 [`CognitiveAttractors`（`EA2`）](../../../theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md) 的认知病理，均可一一还原为精确的文法类属/组合子违例：
 
 | 源问题 / 模型 | 表层失效现象 | 认知文法病理诊断（Track C） | 审计器标记（`auditor.py`） |
 |---|---|---|---|

@@ -7,7 +7,7 @@ Single compiler driving the 4-register architecture from
   - Auto-pulls exact Lean header signatures, line links, and axiom badges from passed
     verification receipts via `tools/research/lean_anchors.py`.
   - Auto-joins empirical `tests.json` / `tests.zh.json` outcomes sorted failures-first.
-  - Enforces Firewall-2 schema lock: Stratum-3 `normative_commitments[]` CANNOT carry
+  - Enforces Firewall-2 schema lock: Normative Orientation (`向〔生〕`) `normative_commitments[]` CANNOT carry
     non-empty `lean_anchors` (physically blocking proof-halo laundering).
   - Enforces the Level-2 Classical Chinese (`classical_zh`) unqualified-modal linter:
     hard-bans green-light overclaims (`乃全`, `必安`, `万全`, `恒存`, etc.), bans necessity
@@ -43,10 +43,6 @@ OUT_ROSETTA_EN = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.md"
 OUT_ROSETTA_ZH = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.zh.md"
 OUT_ATLAS_EN = ROOT / "theories/becoming/daoli/BREAKAGE-ATLAS.md"
 OUT_ATLAS_ZH = ROOT / "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
-
-VALID_REGISTERS = frozenset({"formal", "empirical", "normative", "translation"})
-VALID_EMPIRICAL_VERDICTS = frozenset({"REFUTED", "UNREFUTED_ON_PREFIX", "UNDECIDED"})
-FORBIDDEN_EMPIRICAL_VERDICTS = frozenset({"VALID", "CERTIFIED", "PROVED", "TRUE"})
 
 BANNED_GREENLIGHT_MODALS = (
     "乃全",
@@ -248,7 +244,7 @@ def _verify_fields(data, repo_root, strict_sha):
     if not isinstance(firewalls, list) or len(firewalls) < 2:
         errors.append("firewalls must list both Firewall 1 (Rule 2) and Firewall 2 (not_entails)")
     if not isinstance(normative, list) or not normative:
-        errors.append("normative_commitments must be a non-empty list (Stratum 3)")
+        errors.append("normative_commitments must be a non-empty list (Normative Orientation)")
 
     # Collect every declared Lean anchor across atoms, firewalls, and breakage atlas
     all_anchors: list[str] = []

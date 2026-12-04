@@ -55,7 +55,7 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Anytime-Valid Ville Audits & Active Private Probes](ir-k9-anytime-ville-and-probes.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Guardian-Free Open Common Ground](ir-s3-open-common-ground.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Ethics of Shengsheng (Counting One-Way Losses)](ir-s3-shengsheng-one-way-care.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Theorems](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Top law wisdoms by independent lines
 

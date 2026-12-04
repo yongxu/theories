@@ -5,9 +5,9 @@
 **Node:** `w-not-entails-shengsheng` · **Computed standing:** `in-part` · **Owner:** WS  
 **Reach:** 4 independent lines across 2 languages and 4 systems (21 links).
 
-Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.
+Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns lies outside bare dynamics.
 
-一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。
+一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出应当在乎谁的损失——是否把「伤了也不会反噬的弱者」算进来，居于裸动力学之外（`not_entails`）。
 
 > *Coined crest (Tier 3):* 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。
 

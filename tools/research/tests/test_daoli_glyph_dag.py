@@ -214,7 +214,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
             tmp_wdir.mkdir(parents=True)
             wfb_path = dgd.ROOT / "theories/becoming/results/wisdom/wisdoms/w-firewall-2-bifurcation.json"
             wfb_obj = json.loads(wfb_path.read_text(encoding="utf-8"))
-            wfb_obj["lean_anchors"] = wfb_obj["lean_anchors"][:-1]
+            wfb_obj["awaited_lean_anchors"] = wfb_obj["awaited_lean_anchors"][:-1]
             (tmp_wdir / "w-firewall-2-bifurcation.json").write_text(json.dumps(wfb_obj), encoding="utf-8")
             errs_wfb, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
             self.assertTrue(any("WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)

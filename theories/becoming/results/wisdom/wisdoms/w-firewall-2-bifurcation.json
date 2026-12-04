@@ -1,18 +1,20 @@
 {
   "id": "w-firewall-2-bifurcation",
-  "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "evaluative-independence-universal",
   "cases": [],
   "name": {
-    "en": "Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Theorems",
-    "zh": "防火墙 2 自动双分与古典智慧机制定理"
+    "en": "Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)",
+    "zh": "防火墙 2 自动双分与古典智慧机制索引（待接 `DaoliL2` 根回执）"
   },
   "statement": {
-    "en": "Twenty-seven Init-only (0-axiom) Lean theorems in daoli-l2/WisdomFirewallBifurcation.lean proving closure of ParamIndep across connectives and modal operators, automatic non-entailment for mechanistic DAG expressions without normative ancestors, and concrete classical wisdom dichotomies.",
-    "zh": "位于 daoli-l2/WisdomFirewallBifurcation.lean 的 27 条零公理 Init 定理，证明参数独立性 ParamIndep 在联结词与模态算子下的封闭性、不含规范祖先的机制 DAG 自动满足不蕴含定理，以及具体古典智慧双分机制。"
+    "en": "Translation-layer pointer summarizing the 27 Init-only theorems in daoli-l2/WisdomFirewallBifurcation.lean (closure of ParamIndep across connectives/modalities, DAG non-entailment, and classical wisdom dichotomies). Note: daoli-l2/WisdomFirewallBifurcation.lean currently awaits a verified Lake root receipt in DaoliL2; the verified canonical formal anchor is record evaluative-independence-universal.",
+    "zh": "公共桥面翻译索引，概括位于 daoli-l2/WisdomFirewallBifurcation.lean 的 27 条 Init 定理（参数独立性 ParamIndep 对联结词与模态算子的封闭性、DAG 自动不蕴含与古典智慧双分机制）。注：daoli-l2/WisdomFirewallBifurcation.lean 尚待接入 DaoliL2 经核验的 Lake 根回执；已核验的形式记录见 evaluative-independence-universal。"
   },
-  "lean_anchors": [
+  "lean_anchors": [],
+  "awaited_lean_anchors": [
     "WisdomFirewallBifurcation.paramIndep_top",
     "WisdomFirewallBifurcation.paramIndep_bot",
     "WisdomFirewallBifurcation.paramIndep_neg",
@@ -41,10 +43,7 @@
     "WisdomFirewallBifurcation.fang_bei_jiu_clock_law",
     "WisdomFirewallBifurcation.zhong_yong_boundary_balance"
   ],
-  "record_ids": [
-    "evaluative-independence-universal",
-    "daoli-native-glyph-math-spine"
-  ],
+  "record_ids": [],
   "aliases": [
     "wisdom-firewall-bifurcation"
   ],

@@ -129,14 +129,14 @@ fn build_projection(c: &Value) -> Result<ProjectionInfo, (&'static str, Option<&
 
     if matches!(case_stratum, Stratum::S1_0ax | Stratum::S1Std3) {
         if c.str("conclusion_stratum") == Some("S3") {
-            return Err(("COMPILE_ERROR:独不推义", Some("WALL_FIREWALL2_PARAM_INDEP")));
+            return Err(("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", Some("WALL_FIREWALL2_PARAM_INDEP")));
         }
         for p in c.list("premises") {
             let pst = Stratum::parse(p.str("stratum").unwrap_or(case_stratum_str))
                 .ok_or(("COMPILE_ERROR:SCHEMA_INVALID", None))?;
             if !pst.le(case_stratum) {
                 let code = if pst == Stratum::S3 {
-                    "COMPILE_ERROR:独不推义"
+                    "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN"
                 } else {
                     "COMPILE_ERROR:STRATUM_MISMATCH"
                 };
@@ -264,7 +264,7 @@ fn check_expr_stratum(
         if let Some(&vst) = var_strata.get(&v) {
             if !vst.le(bound) {
                 let code = if vst == Stratum::S3 {
-                    "COMPILE_ERROR:独不推义"
+                    "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN"
                 } else {
                     "COMPILE_ERROR:STRATUM_MISMATCH"
                 };
@@ -1144,7 +1144,7 @@ fn run_type3(
     let mut law_vars = BTreeSet::new();
     law_expr.collect_vars(&mut law_vars);
     if law_vars.contains(&val_key) {
-        return Err(("COMPILE_ERROR:独不推义", Some("WALL_FIREWALL2_PARAM_INDEP")));
+        return Err(("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", Some("WALL_FIREWALL2_PARAM_INDEP")));
     }
 
     // Solve over unbounded rationals for `domain /\ law /\ ~target`.
@@ -1970,7 +1970,7 @@ mod tests {
         .unwrap();
         let out_f2 = audit_unbounded(&f2);
         assert_eq!(out_f2.str("wall_code"), Some("WALL_FIREWALL2_PARAM_INDEP"));
-        assert_eq!(out_f2.str("verdict"), Some("COMPILE_ERROR:独不推义"));
+        assert_eq!(out_f2.str("verdict"), Some("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN"));
 
         // 3. Model-fiber collapse -> WALL_MODEL_FIBER_COLLAPSE
         let mc = json::parse(

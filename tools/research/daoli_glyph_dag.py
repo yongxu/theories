@@ -10,7 +10,7 @@ AA/AB morphology compound, legacy Grammar bridge, 6-row Situational Awareness ma
 L2-Display <-> L2-Lean bidirectional binding, 198-glyph Classical Wisdom Lexicon,
 `WisdomFirewallBifurcation.lean` (0-axiom Lean parity), and treatise clause directly
 against live Lean 4 files in the repository, enforcing Firewall 1 (Rule 2 empirical
-humility) and Firewall 2 (Stratum-3 zero-dynamics-anchor isolation).
+humility) and Firewall 2 (Normative Orientation `向〔生〕` zero-dynamics-anchor isolation).
 """
 from __future__ import annotations
 
@@ -563,7 +563,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 errors.append(f"Missing Lean module for {kind} '{ch}': {mod}")
                 continue
             if not anchors:
-                errors.append(f"Empty anchors on non-Stratum-3 {kind} '{ch}'")
+                errors.append(f"Empty anchors on non-Normative {kind} '{ch}'")
                 continue
             verified_mods.add(mod)
             _check_anchor_spec(ch, mod, anchors, lean_decl_map, errors, verified_mods, verified_anchors)
@@ -622,7 +622,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 errors.append(f"Treatise {cid} Normative missing '∅_dyn'")
         else:
             if "生" in l1:
-                errors.append(f"Treatise {cid} Stratum-1/2 uses Stratum-3 glyph '生': {l1}")
+                errors.append(f"Treatise {cid} Formal/Empirical clause uses Normative glyph '生': {l1}")
             if not anc:
                 errors.append(f"Treatise {cid} empty anchors on {mod}")
             if ("⊢" not in l2) and ("⊬" not in l2):
@@ -753,7 +753,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                         f"{sid}: glyph '{ch}' in {field} has role={role_map.get(ch)!r} != {expected_role!r}"
                     )
                 if expected_role != "orientation" and ch in STRATUM3_GLYPHS:
-                    errors.append(f"{sid}: Firewall-2 violation Stratum-3 glyph '{ch}' in {field}")
+                    errors.append(f"{sid}: Firewall-2 violation Normative glyph '{ch}' in {field}")
         for cw in row.get("compounds", []):
             if cw not in seen_words:
                 errors.append(f"{sid}: unknown compound '{cw}' not in AA/AB compounds")
@@ -996,7 +996,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "def"), set())))
             w_ancestors[ch] = anc
             if "生" in anc:
-                errors.append(f"Wisdom Firewall-2 violation: MECH '{ch}' inherits Stratum-3 root '生'")
+                errors.append(f"Wisdom Firewall-2 violation: MECH '{ch}' inherits Normative root '生'")
             if not anchors:
                 errors.append(f"Wisdom MECH '{ch}' missing lean_anchors")
             else:
@@ -1005,7 +1005,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "def"), set())))
             w_ancestors[ch] = anc
             if "生" not in anc:
-                errors.append(f"Wisdom Firewall-2 audit: ETH '{ch}' must inherit Stratum-3 root '生'")
+                errors.append(f"Wisdom Firewall-2 audit: ETH '{ch}' must inherit Normative root '生'")
             if anchors:
                 errors.append(f"Wisdom Firewall-2 violation: ETH '{ch}' must have empty lean_anchors (got {anchors})")
             if not hooks:
@@ -1017,9 +1017,9 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             e_anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "eth"), set())))
             w_ancestors[ch] = m_anc | e_anc
             if "生" in m_anc:
-                errors.append(f"Wisdom Firewall-2 violation: DUAL '{ch}' mech_expr inherits Stratum-3 root '生'")
+                errors.append(f"Wisdom Firewall-2 violation: DUAL '{ch}' mech_expr inherits Normative root '生'")
             if "生" not in e_anc:
-                errors.append(f"Wisdom Firewall-2 audit: DUAL '{ch}' eth_expr must inherit Stratum-3 root '生'")
+                errors.append(f"Wisdom Firewall-2 audit: DUAL '{ch}' eth_expr must inherit Normative root '生'")
             if not anchors:
                 errors.append(f"Wisdom DUAL '{ch}' missing lean_anchors")
             else:
@@ -1040,11 +1040,12 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 wobj = json.loads(wp.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if not isinstance(wobj, dict) or wobj.get("register") != "formal":
+            if not isinstance(wobj, dict):
                 continue
-            for anc in wobj.get("lean_anchors") or []:
-                if isinstance(anc, str) and anc.startswith("WisdomFirewallBifurcation."):
-                    wfb_theorems.append(anc.split(".", 1)[1])
+            for field in ("awaited_lean_anchors", "lean_anchors"):
+                for anc in wobj.get(field) or []:
+                    if isinstance(anc, str) and anc.startswith("WisdomFirewallBifurcation."):
+                        wfb_theorems.append(anc.split(".", 1)[1])
     if not wfb_theorems:
         errors.append("Missing wisdom_firewall_theorems in results/wisdom/wisdoms/")
     if len(set(wfb_theorems)) != len(wfb_theorems):
@@ -1240,7 +1241,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             s3_hits = sorted(set(decl_name) & STRATUM3_GLYPHS)
             if s3_hits:
                 errors.append(
-                    f"Native Firewall-2 lexical violation: declaration '{decl_name}' in {rel_path} uses Stratum-3 {s3_hits}"
+                    f"Native Firewall-2 lexical violation: declaration '{decl_name}' in {rel_path} uses Normative {s3_hits}"
                 )
             oov = sorted(c for c in decl_name if is_cjk(c) and c not in valid_vocab)
             if oov:
@@ -1251,7 +1252,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             s3_not = sorted(set(not_hdr) & STRATUM3_GLYPHS)
             if s3_not:
                 errors.append(
-                    f"Native Firewall-2 lexical violation: notation in {rel_path} uses Stratum-3 {s3_not}"
+                    f"Native Firewall-2 lexical violation: notation in {rel_path} uses Normative {s3_not}"
                 )
         # Exact notation <-> @[app_unexpander] bijection: every scoped notation macro must have an unexpander
         dangling_unexp = sorted(unexpanders - abbrevs)
@@ -1288,7 +1289,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             errors.append(f"native_kernel_binding non-CJK theorem name: {thm!r}")
         s3_hits = sorted(set(thm) & STRATUM3_GLYPHS)
         if s3_hits:
-            errors.append(f"Native Firewall-2 lexical violation: binding '{thm}' uses Stratum-3 {s3_hits}")
+            errors.append(f"Native Firewall-2 lexical violation: binding '{thm}' uses Normative {s3_hits}")
         oov = sorted(c for c in thm if c not in valid_vocab)
         if oov:
             errors.append(f"Native 0-OOV violation: binding '{thm}' has OOV chars {oov}")
