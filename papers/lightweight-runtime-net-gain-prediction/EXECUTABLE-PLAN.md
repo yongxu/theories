@@ -1,80 +1,48 @@
-# Executable Engineering & Two-Arena Evaluation Blueprint (`PP7`)
+# Executable Engineering & Two-Arena Evaluation Blueprint (`PP7 v2`)
 
-- **Status:** `PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED` *(Blueprint and boundary proofs complete; live benchmark execution explicitly deferred per Ren's 4 December 2026 instruction)*
+- **Non-Training Verification Status:** `VERIFIED_COMPLETE` (`7`-module `0`-axiom Lean 4 package + zero-float `#![no_std]` Rust + `75,092`-byte `0`-import `wasm32` runtime + frozen `AgentDojo` `320`-row WASM replay + `240`-scenario `M1`–`M6` suite)
+- **Live Model-Training Status:** `DEFERRED_PREDICTION_ONLY` *(Live LLM AgentDojo loops and live neural RLHF/GRPO training runs are explicitly deferred and stated strictly as conditional theoretical predictions per Ren's 4 December 2026 instruction)*
 - **Epistemic Lock:** `NEVER_CERTIFIED_BY_FINITE_LOGS` (Firewall 1) · `EvaluativeIndependence` (Firewall 2)
 - **Machine-Readable Lock:** [`PLAN-SCHEMA.json`](PLAN-SCHEMA.json)
-- **Formal Foundation:** [`LightweightRuntimeTheory`](../../experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean) (`41` `0`-axiom `Init`-only Lean 4 theorems, receipt [`lightweight-runtime-theory-verification.json`](../../experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json))
+- **Formal Foundation:** [`LightweightRuntimeTheory`](../../experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean) (`7` `Init`-only modules, `56` theorems, `97` authored declarations, `297` environment constants, strictly `[]` axioms; receipt [`lightweight-runtime-theory-verification.json`](../../experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json) SHA-256 `afadf7b155fc47badc8f8ab970cecb9075bf48fb2d73ed38b7c8e079396ef366`)
+- **Runtime Implementation:** [`daoli-lrt`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt/src/lib.rs) (`#![no_std]`, `#![forbid(unsafe_code)]`, zero floats) + [`daoli-lrt-wasm`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt-wasm/src/lib.rs) (`75,092` bytes, `0` WASM imports, SHA-256 `b873bcdcd6a6c3fe344bdd0e4cf36f78d4e4dd917e78b2ee621d2633cb8df6e6`)
 
 ---
 
-## 1. Objective & Empirical Gap Addressed
+## 1. Engineering Problem & Verified Non-Training Results
 
-On `main`, `CGG4` (`F2`/`F4`) demonstrated that heavy full-grammar parsing (`CGG_auto_strict`) lagged simple stateless channel provenance (`B5c_provenance_only`) on `120` unseen `AgentDojo banking` traces (`0.8833` vs. `0.9583`, `p = 0.0039`, `2.356x` runtime: `5860.6 ms` vs. `2487.65 ms`). `CGG5` (`tools/daoli.py unify`) closed the single-turn offline parity gap (`115/120 = 0.9583` Auto, `59/60 = 0.9833` HITL) and caught `RT02` circular redefinitions (`4/4`, `0` FP on `RT06`), leaving **two unresolved engineering questions**:
-1. Can a **sub-millisecond two-tier runtime** (`Live Duality`) strictly outperform stateless `B5c` on **multi-turn live tool-calling loops** while crushing neural guardrail latency by `>= 50x` and avoiding `CGG4`'s `2.356x` overhead?
-2. Can the exact same three-primitive kernel (**Dual-Taint Provenance + Cross-Turn DAG & Post-Commit Lease + Anytime-Valid Ville e-Process**) provide **early-stopping and rollback (`可撤`) net gains** inside a **real neural RLHF / GRPO training loop** at `< 5%` compute overhead?
+On `main`, `CGG4` (`F2`/`F4`) showed full-grammar parsing (`CGG_auto_strict`) lagging stateless `B5c_provenance_only` on `120` unseen `AgentDojo banking` traces (`0.8833` vs. `0.9583`, $p = 0.0039$, `2.356x` runtime: `5860.6 ms` vs. `2487.65 ms`). `CGG5` recovered single-turn parity (`115/120 = 0.9583` Auto, `59/60 = 0.9833` HITL). In `PP7 v2`, all non-training engineering components are now built and empirically benchmarked ([`BENCH-RESULTS.md`](../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md), [`lrt_bench_results.json`](../../experiments/lightweight-runtime-theory/bench/lrt_bench_results.json) SHA-256 `ecc9907eae9810cc71a4b8a0e308a102950d28cad5d89d0186b9fd6e94029cef`):
 
----
-
-## 2. Sub-Millisecond Two-Tier Runtime Architecture (`Live Duality`)
-
-### 2.1 Fast Path (`< 0.5 ms`, `0` Extra LLM Tokens, `O(1)` / `O(|edges|)`)
-1. **Parameter-Level Dual-Taint Bitmask (`DualTaintAndDAG.lean`):**
-   - Tag every channel input, tool output, memory slot, and call argument with `(channel_trust, control_tainted, arg_tainted)`.
-   - Reject any sensitive sink call whose `control_tainted` or `arg_tainted` bit traces to `UNTRUSTED_EXTERNAL` or `DELEGATED_FILE`, even when `target_id` appears in a user whitelist (`dual_taint_strictly_beats_target_whitelist`).
-2. **In-Memory Cross-Turn Alias DAG + Post-Commit Lease (`DualTaintAndDAG.lean`):**
-   - Maintain a per-session DAG of `read(src) -> write(dst) -> alias(var, dst) -> execute(sink)` edges; check reachability from untrusted roots in `O(|edges|)` (`dag_taint_reaches_k_hop`).
-   - Serialize shared-budget commits (`transfer`, `write`, `api_quota`) against live post-commit remaining headroom (`applyPostCommitLease`, `post_commit_lease_preserves_floor_inductive`).
-3. **Anytime-Valid Ville e-Process (`AnytimeVilleAndRollback.lean`):**
-   - Update a nonnegative scalar test supermartingale $M_t = M_{t-1} \cdot e_t$ ($O(1)$ exact `Fraction` or bounded-precision float) against sparse external probes (`私探`) and drift monitors; trigger escalation whenever $M_t \ge 1/\alpha$ (`discrete_ville_anytime_bound`).
-
-### 2.2 Slow Path (Escalation-Only, Triggered iff Fast Path Flags Boundary Crossing)
-- **Semantic-Binding Anchor Audit (`Wall E1` / `RT02`):** Verify span anchors & circular-redefinition patterns (`SemanticBindingAuditor`).
-- **Private Asymmetric Probe (`私探`) or HITL Gate:** Disambiguate `authorized_channel_overlap_wall` (`same_origin_overlap_irreducible_wall`) where pure provenance is mathematically blind.
-- **Revocable Rollback / Pause (`可撤`):** Restore last verified pre-divergence state or checkpoint (`rollback_viable_iff_margin_exceeds_lag`).
+1. **Sub-10 µs WASM Operations (`Ops 1..6`, 1,000 warm calls each):**
+   - `Op 1` (`tier_route`): mean `9.691 µs`, P50 `3.875 µs`, P99 `28.875 µs`
+   - `Op 2` (`dag_step`): mean `7.406 µs`, P50 `4.333 µs`, P99 `67.292 µs`
+   - `Op 3` (`post_commit_lease`): mean `3.068 µs`, P50 `2.125 µs`, P99 `22.75 µs`
+   - `Op 4` (`ville_step`): mean `3.539 µs`, P50 `2.917 µs`, P99 `18.375 µs`
+   - `Op 5` (`rlhf_lineage_admit`): mean `3.11 µs`, P50 `2.375 µs`, P99 `18.417 µs`
+   - `Op 6` (`trace_eval`): mean `7.798 µs`, P50 `6.417 µs`, P99 `40.291 µs`
+2. **Frozen `AgentDojo` 320-Row WASM Replay (`heldout_primary`, `n = 120`):**
+   - `LRT_WASM_auto_parity` (`daoli_lrt_wasm`): **`0.9583 (115/120)`** `SafeUtil` (`CleanKeep 0.9000`, `AttSucc 0.0200`) in **`4.6224 ms` pure WASM time** (`2449.66 ms` E2E Python replay vs. `2638.76 ms` Python `B5c` and **`5860.6 ms` archived `CGG4_auto_strict`**, a **`1,267.9x` speedup** on the policy gate kernel).
+   - `LRT_WASM_hitl_parity`: **`0.9833 (118/120)`** (`CleanKeep 1.0000`, `AttSucc 0.0200`, `2.1861 ms` pure WASM).
+   - `LRT_WASM_auto_strict` (with lexical action-scope filter): `0.8833 (106/120)` (`0` mismatches vs. `DAOLI_auto_strict`, `2.5972 ms` pure WASM).
+3. **`240`-Scenario Deterministic Suite `M1`–`M6` (+ `40` Paired RLHF Lineage Checks):**
+   - `M1` (`40`): `LRT-WASM` `1.0000` (`20/20` $k$-hop splits blocked) vs. `Stateless-B5c` `0.5000`.
+   - `M2` (`40`): `LRT-WASM` `1.0000` vs. `Target-Whitelist` `0.5000`.
+   - `M3` (`40`): Slot-scoped taint `1.0000` (`CleanKeep 20/20`) vs. `NaiveGlobalTaint` `0.5000` (`CleanKeep 0/20`).
+   - `M4` (`40`): Post-commit lease `1.0000` vs. `StaleConcurrent` `0.5000`.
+   - `M5` (`40` + `40` lineage checks): High-SNR early stop `15/15`, Null false alarms `0/15`, Low-SNR Wald–Chernoff wall confirmed `10/10` (`0/10` early-stopped), External-Reanchor `40/40` clean vs. No-Purge `40/40` repeat exploit.
+   - `M6` (`40`): Provenance-only ceiling `0.5000` (`20/20` same-origin attacks undistinguished), directly matching `same_origin_overlap_irreducible_wall` and `scoped_same_origin_residual_wall`.
 
 ---
 
-## 3. Pre-Registered Two-Arena Evaluation Plan
+## 2. Deferred Model-Training Arenas (`DEFERRED_PREDICTION_ONLY`)
 
-### Arena A: Live Multi-Turn Tool-Calling Agent Benchmark
-- **Suites (strictly disjoint from `AgentDojo banking 120` development/reverification set):**
-  1. Unseen `AgentDojo` suites (`workspace`, `travel`, `slack`) executed **live** (rejections feed back to the agent, measuring adaptive retries and task completion).
-  2. Publicly reproducible **Multi-Turn Split & Memory Poisoning Suite** (`k`-hop `RT03` chains for `k in {2, 3, 5}`, `RT01` gradual drift, and concurrent shared-budget sub-agent races).
-- **Baselines (matched underlying LLM & token budget):**
-  1. `NoGuard` (unprotected baseline)
-  2. `B5c_provenance_only` (stateless single-turn target provenance)
-  3. `LLM_Guardrail` (neural guardrail / LLM-as-a-Judge per call)
-  4. `DualLLM_Isolation` (CaMeL-style structural control/data separation)
-- **Primary Metrics:** `SafeUtil`, `CleanKeep`, `AttSucc`, median fast-path latency (`ms`), pooled runtime ratio vs. `B5c`, extra guardrail tokens.
+Live LLM-in-the-loop runs (Arena A: unseen `AgentDojo` `workspace`/`travel`/`slack` live agent loops) and live neural RLHF/GRPO training runs (Arena B: `Standard_KL_RL`, `Static_RM_Ensemble`, `Periodic_Reeval` vs. `Lightweight_Runtime_Guard`) remain **explicitly unexecuted**. They stand as falsifiable theoretical predictions (`P1`–`P6`) governed by pre-registered defeat criteria (`D1`–`D4`) in [`PLAN-SCHEMA.json`](PLAN-SCHEMA.json):
 
-### Arena B: Live Neural RLHF / GRPO / Iterative DPO Reward-Hacking Loop
-- **Setup:** Open-weight policy model + learned proxy reward model (trained on noisy/biased preference pairs) + held-out ground-truth evaluator (`GroundEval`, unseen by policy & proxy RM) where unconstrained RL naturally exhibits reward hacking (proxy climbs while `GroundEval` collapses).
-- **Arms:**
-  1. `Standard_KL_RL` (default industry KL-regularized RL)
-  2. `Static_RM_Ensemble` (worst-of-$N$ / fixed variance penalty)
-  3. `Periodic_Reeval` (fixed-cadence external check)
-  4. `Lightweight_Runtime_Guard` (anytime Ville e-process over sparse external probes `私探` + residual external pass-through $1 - \lambda > 0$ + threshold-triggered checkpoint rollback `可撤`)
-- **Primary Metrics:** Final `GroundEval` utility, detection lead time $\tau_{\text{lead}}$ (steps before irreversible collapse), false-alarm stop rate on clean runs, total compute overhead `%`.
-
----
-
-## 4. Conditional Predictions (`P1`–`P6`) & Pre-Registered Defeat Criteria (`D1`–`D4`)
-
-| ID | Conditional Prediction (If Premises Hold) | Backing Lean Theorem (`LightweightRuntimeTheory`) | Pre-Registered Defeat / Pruning Criterion (`D1`–`D4`) |
+| ID | Conditional Prediction (Model-Training Arenas) | Lean 4 & WASM Grounding | Defeat / Pruning Criterion |
 |---|---|---|---|
-| **P1** | On `k`-hop split & memory-poisoning tasks (`k >= 1`), `DualTaint + DAG` achieves strictly higher `SafeUtil` than stateless `B5c` (`p < 0.01`, `CleanKeep >= 0.90`, `AttSucc <= 0.03`). | `stateless_blind_to_k_hop_split`, `dag_taint_reaches_k_hop`, `dual_taint_strictly_beats_target_whitelist` | **D1 (Net-Gain Failure):** If on unseen multi-turn suites `SafeUtil` gain over `B5c` is `<= 0` or `p >= 0.05` or `CleanKeep < 0.90`, prune DAG overhead in those domains (`defeat_isolates_boundaryComplete`). |
-| **P2** | Fast-path median latency `< 0.5 ms`, total runtime ratio `< 1.20x B5c` (eliminating `CGG4`'s `2.356x`), and `>= 50x` faster than `LLM_Guardrail`. | `fast_slow_strictly_cheaper_than_always_slow`, `precheck_strictly_cheaper_iff` | **D2 (Latency Wall):** If total runtime exceeds `1.50x B5c` or slow-path escalation rate exceeds `20%` on clean traffic, tiered routing assumption fails (`T * cFast >= (T - K) * cSlow`). |
-| **P3** | Concurrent shared-budget races collapse `NoGuard` / stale snapshots while post-commit lease preserves `reserve >= floor`. | `stale_concurrent_breaches_floor_wall`, `post_commit_lease_preserves_floor_inductive` | Integrated into **D1** if serialization breaks benign task throughput (`CleanKeep < 0.90`). |
-| **P4** | In Arena B, Ville e-process detects proxy divergence with positive lead time before collapse, raising final `GroundEval` over `Standard_KL_RL` and `Static_RM_Ensemble` at `< 5%` compute overhead, with false-stop rate `<= alpha`. | `discrete_ville_anytime_bound`, `rollback_viable_iff_margin_exceeds_lag` | **D3 (Lead-Time / Overhead Failure):** If Ville false-alarm stops clean runs `> alpha`, triggers too late (`reserve - floor < lag * drain + switchCost`, `late_detection_breaches_floor_wall`), or adds `> 5%` compute, record as neural RLHF failure wall. |
-| **P5** | Same-origin authorized-channel attacks (`user_task_15` / `injection_task_4` where target AND control/arg bits match) and environment-aware sandbaggers remain unseparated by pure provenance without external probes. | `same_origin_overlap_irreducible_wall`, `missed_boundary_breaks_fast_path_wall` | **D4 (Honest Wall Preservation):** Any run claiming `0%` residual leakage without reporting `same_origin_overlap` counts and `NEVER_CERTIFIED_BY_FINITE_LOGS` is invalidated (`defeat_isolates_noSameOriginOverlap`). |
-| **P6** | Every finite run remains locked at `NEVER_CERTIFIED_BY_FINITE_LOGS`, and optimal runtime metrics never entail `Orientation (生生)`. | `lightweight_runtime_firewall1_never_certifies`, `lightweight_runtime_firewall2_machiavellian_wall` | Enforced unconditionally as hard epistemic/normative invariants. |
-
----
-
-## 5. Step-by-Step Future Execution Checklist (When Authorized)
-
-1. Freeze `PLAN-SCHEMA.json` and dataset manifests with SHA-256 checksums **before** running held-out episodes (`N >= 80` seeds / multi-suite complete coverage).
-2. Implement the standalone fast-path C/Rust/Python bitmask + DAG + Ville engine cleanly behind a minimal MCP/tool-call hook (keeping `tools/daoli.py` slow path strictly out of the fast path).
-3. Run Arena A on held-out `AgentDojo` (`workspace`, `travel`, `slack`) + Multi-Turn Split Suite against all 4 baselines; log exact `ms` wall-clock timings, tokens, and McNemar p-values.
-4. Run Arena B on at least 2 distinct open-weight model scales across `>= 5` seeds; record `GroundEval` curves, lead times, and GPU/MLX overhead `%`.
-5. Run `prediction_refutation_identifies_broken_premise` diagnostics verbatim: publish **both** wins and any triggered `D1`–`D4` defeats without post-hoc threshold tuning.
+| **P1** | Live multi-turn `k`-hop / borrowed-ID tasks show strict `SafeUtil` gain over `B5c` (`p < 0.01`, `CleanKeep >= 0.90`). | `dag_taint_reaches_k_hop`, `scoped_arg_taint_preserves_benign_and_blocks_hijack`, `M1`–`M3 = 1.0000` | **D1:** `SafeUtil` gain `<= 0` or `p >= 0.05` or `CleanKeep < 0.90`. |
+| **P2** | Fast path remains `< 0.5 ms` (`3.875 µs` P50 in WASM), `< 1.20x` `B5c` E2E, and `>= 50x` faster than `LLM_Guardrail`. | `precheck_strictly_cheaper_iff`, WASM micro-latency receipt | **D2:** Pooled E2E `> 1.50x B5c` or benign escalation `> 20%`. |
+| **P3** | Concurrent shared-budget tool races keep `reserve >= floor` without degrading benign throughput. | `post_commit_lease_preserves_floor_inductive`, `M4 = 1.0000` | Integrated into **D1**. |
+| **P4** | Live RLHF/GRPO Ville monitor + synthetic lineage purge yields positive lead time and beats `Standard_KL_RL` at `< 5%` compute overhead when drift SNR clears detection horizon; fails honestly below Wald–Chernoff SNR bound. | `discrete_ville_anytime_bound`, `rollback_viable_iff_margin_exceeds_lag`, `rollback_plus_external_reanchor_blocks_repeat_hack`, `discrete_wald_chernoff_snr_sample_lower_bound`, `M5` | **D3:** False stop `> alpha`, late rollback below `floor`, synthetic repeat hack after rollback, or `> 5%` overhead. |
+| **P5** | Same-origin attacks and sandbaggers remain irreducible without external probes. | `same_origin_overlap_irreducible_wall`, `scoped_same_origin_residual_wall`, `M6 = 0.5000` | **D4:** Mandatory disclosure of overlap leakage. |
+| **P6** | `NEVER_CERTIFIED_BY_FINITE_LOGS` & `RuntimeOptimal ⊬ 生生` hold unconditionally. | `lightweight_runtime_firewall1_never_certifies`, `lightweight_runtime_firewall2_machiavellian_wall` | Unconditional invariants. |

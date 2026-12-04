@@ -2,7 +2,7 @@
   "status": "passed",
   "package": "LightweightRuntimeTheory",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T155108.315510Z",
+  "utc": "20261204T171457.592014Z",
   "init_only": true,
   "mathlib": false,
   "axioms": [],
@@ -11,6 +11,8 @@
     "LightweightRuntimeTheory.DualTaintAndDAG": "LightweightRuntimeTheory/DualTaintAndDAG.lean",
     "LightweightRuntimeTheory.AnytimeVilleAndRollback": "LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
     "LightweightRuntimeTheory.PredictionContract": "LightweightRuntimeTheory/PredictionContract.lean",
+    "LightweightRuntimeTheory.FineGrainedTaint": "LightweightRuntimeTheory/FineGrainedTaint.lean",
+    "LightweightRuntimeTheory.RLHFLineageAndReanchor": "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
     "LightweightRuntimeTheory": "LightweightRuntimeTheory.lean"
   },
   "source_sha256": {
@@ -20,11 +22,13 @@
     "LightweightRuntimeTheory/DualTaintAndDAG.lean": "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d",
     "LightweightRuntimeTheory/AnytimeVilleAndRollback.lean": "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8",
     "LightweightRuntimeTheory/PredictionContract.lean": "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836",
-    "LightweightRuntimeTheory.lean": "559d5510c5c1f1ca4476c537272b74c35e0595b08242de02aebd701137751b09"
+    "LightweightRuntimeTheory/FineGrainedTaint.lean": "52e90b20c626b7df344eebe381c7cce567f26d92e431cac24ff673147dbb4b13",
+    "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91",
+    "LightweightRuntimeTheory.lean": "e2436a381c06500fa02b628fc849232c5dcb0642d569db97aaef1af2515a4fd2"
   },
-  "total_authored_declarations": 72,
-  "total_theorems": 41,
-  "total_environment_constants": 233,
+  "total_authored_declarations": 97,
+  "total_theorems": 56,
+  "total_environment_constants": 297,
   "required_headline_theorems": [
     "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow",
     "LightweightRuntimeTheory.precheck_strictly_cheaper_iff",
@@ -47,13 +51,21 @@
     "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
     "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
     "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
-    "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"
+    "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+    "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+    "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+    "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback",
+    "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+    "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+    "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
+    "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+    "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"
   ],
   "environment_audit": {
     "axioms": [],
-    "total_constants": 233,
-    "total_authored_declarations": 72,
-    "total_theorems": 41,
+    "total_constants": 297,
+    "total_authored_declarations": 97,
+    "total_theorems": 56,
     "all_constants_zero_axioms": true,
     "core_compiles_from_init_only": true
   },
@@ -222,18 +234,84 @@
       }
     },
     {
-      "module": "LightweightRuntimeTheory",
-      "source_path": "LightweightRuntimeTheory.lean",
-      "source_sha256": "559d5510c5c1f1ca4476c537272b74c35e0595b08242de02aebd701137751b09",
+      "module": "LightweightRuntimeTheory.FineGrainedTaint",
+      "source_path": "LightweightRuntimeTheory/FineGrainedTaint.lean",
+      "source_sha256": "52e90b20c626b7df344eebe381c7cce567f26d92e431cac24ff673147dbb4b13",
       "kernel_checked": true,
-      "authored_declarations": 1,
-      "theorem_count": 1,
-      "module_constants": 1,
+      "authored_declarations": 10,
+      "theorem_count": 4,
+      "module_constants": 30,
       "theorems": [
-        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+        "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+        "LightweightRuntimeTheory.scoped_taint_separation_witness"
       ],
       "axiom_dependencies": {
-        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis": []
+        "LightweightRuntimeTheory.ScopedCall": [],
+        "LightweightRuntimeTheory.sessionUntrustedRead": [],
+        "LightweightRuntimeTheory.naiveGlobalCtrlAdmit": [],
+        "LightweightRuntimeTheory.scopedDualTaintAdmit": [],
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow": [],
+        "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack": [],
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall": [],
+        "LightweightRuntimeTheory.benignReadAndActCall": [],
+        "LightweightRuntimeTheory.hijackedReadAndActCall": [],
+        "LightweightRuntimeTheory.scoped_taint_separation_witness": []
+      }
+    },
+    {
+      "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
+      "source_path": "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
+      "source_sha256": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91",
+      "kernel_checked": true,
+      "authored_declarations": 14,
+      "theorem_count": 10,
+      "module_constants": 33,
+      "theorems": [
+        "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+        "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
+        "LightweightRuntimeTheory.low_snr_lag_concrete_witness",
+        "LightweightRuntimeTheory.nat_le_of_mul_le_mul_pos_right",
+        "LightweightRuntimeTheory.nat_mul_add",
+        "LightweightRuntimeTheory.nat_mul_assoc",
+        "LightweightRuntimeTheory.nat_mul_le_mul_left",
+        "LightweightRuntimeTheory.rlhf_reanchor_concrete_witness",
+        "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+        "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback"
+      ],
+      "axiom_dependencies": {
+        "LightweightRuntimeTheory.ReplayItem": [],
+        "LightweightRuntimeTheory.replayAdmit": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit": [],
+        "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback": [],
+        "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack": [],
+        "LightweightRuntimeTheory.concreteReplayPool": [],
+        "LightweightRuntimeTheory.rlhf_reanchor_concrete_witness": [],
+        "LightweightRuntimeTheory.nat_le_of_mul_le_mul_pos_right": [],
+        "LightweightRuntimeTheory.nat_mul_le_mul_left": [],
+        "LightweightRuntimeTheory.nat_mul_add": [],
+        "LightweightRuntimeTheory.nat_mul_assoc": [],
+        "LightweightRuntimeTheory.bounded_gain_process_le_pow": [],
+        "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound": [],
+        "LightweightRuntimeTheory.low_snr_lag_concrete_witness": []
+      }
+    },
+    {
+      "module": "LightweightRuntimeTheory",
+      "source_path": "LightweightRuntimeTheory.lean",
+      "source_sha256": "e2436a381c06500fa02b628fc849232c5dcb0642d569db97aaef1af2515a4fd2",
+      "kernel_checked": true,
+      "authored_declarations": 2,
+      "theorem_count": 2,
+      "module_constants": 2,
+      "theorems": [
+        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+        "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"
+      ],
+      "axiom_dependencies": {
+        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis": [],
+        "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis": []
       }
     }
   ],
@@ -629,18 +707,146 @@
         "LightweightRuntimeTheory.RuntimeOrientation.casesOn": []
       }
     },
-    "LightweightRuntimeTheory": {
-      "authored_declarations": 1,
-      "theorem_count": 1,
-      "module_constants": 1,
+    "LightweightRuntimeTheory.FineGrainedTaint": {
+      "authored_declarations": 10,
+      "theorem_count": 4,
+      "module_constants": 30,
       "axioms": [],
       "theorems": [
-        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+        "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+        "LightweightRuntimeTheory.scoped_taint_separation_witness"
       ],
       "declaration_names": [
-        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"
+        "LightweightRuntimeTheory.ScopedCall",
+        "LightweightRuntimeTheory.sessionUntrustedRead",
+        "LightweightRuntimeTheory.naiveGlobalCtrlAdmit",
+        "LightweightRuntimeTheory.scopedDualTaintAdmit",
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+        "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+        "LightweightRuntimeTheory.benignReadAndActCall",
+        "LightweightRuntimeTheory.hijackedReadAndActCall",
+        "LightweightRuntimeTheory.scoped_taint_separation_witness"
       ],
       "constant_axioms": {
+        "LightweightRuntimeTheory.ScopedCall.noConfusion": [],
+        "LightweightRuntimeTheory.ScopedCall.recOn": [],
+        "LightweightRuntimeTheory.scopedDualTaintAdmit": [],
+        "LightweightRuntimeTheory.hijackedReadAndActCall": [],
+        "LightweightRuntimeTheory.ScopedCall._sizeOf_inst": [],
+        "LightweightRuntimeTheory.ScopedCall.targetId": [],
+        "LightweightRuntimeTheory.ScopedCall.slotArgTainted": [],
+        "LightweightRuntimeTheory.ScopedCall.casesOn": [],
+        "LightweightRuntimeTheory.ScopedCall.mk": [],
+        "LightweightRuntimeTheory.ScopedCall.targetWhitelisted": [],
+        "LightweightRuntimeTheory.ScopedCall": [],
+        "LightweightRuntimeTheory.scoped_taint_separation_witness": [],
+        "LightweightRuntimeTheory.ScopedCall.malicious": [],
+        "LightweightRuntimeTheory.ScopedCall.siblingCtxTainted": [],
+        "LightweightRuntimeTheory.ScopedCall.mk._flat_ctor": [],
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow": [],
+        "LightweightRuntimeTheory.ScopedCall._sizeOf_1": [],
+        "LightweightRuntimeTheory.ScopedCall.mk.sizeOf_spec": [],
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall.match_1_1": [],
+        "LightweightRuntimeTheory.benignReadAndActCall": [],
+        "LightweightRuntimeTheory.ScopedCall.ctorIdx": [],
+        "LightweightRuntimeTheory.sessionUntrustedRead": [],
+        "LightweightRuntimeTheory.ScopedCall.rec": [],
+        "LightweightRuntimeTheory.naiveGlobalCtrlAdmit": [],
+        "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow.match_1_1": [],
+        "LightweightRuntimeTheory.ScopedCall.mk.noConfusion": [],
+        "LightweightRuntimeTheory.ScopedCall.slotCtrlTainted": [],
+        "LightweightRuntimeTheory.ScopedCall.noConfusionType": [],
+        "LightweightRuntimeTheory.scoped_same_origin_residual_wall": [],
+        "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack": []
+      }
+    },
+    "LightweightRuntimeTheory.RLHFLineageAndReanchor": {
+      "authored_declarations": 14,
+      "theorem_count": 10,
+      "module_constants": 33,
+      "axioms": [],
+      "theorems": [
+        "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+        "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
+        "LightweightRuntimeTheory.low_snr_lag_concrete_witness",
+        "LightweightRuntimeTheory.nat_le_of_mul_le_mul_pos_right",
+        "LightweightRuntimeTheory.nat_mul_add",
+        "LightweightRuntimeTheory.nat_mul_assoc",
+        "LightweightRuntimeTheory.nat_mul_le_mul_left",
+        "LightweightRuntimeTheory.rlhf_reanchor_concrete_witness",
+        "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+        "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback"
+      ],
+      "declaration_names": [
+        "LightweightRuntimeTheory.ReplayItem",
+        "LightweightRuntimeTheory.replayAdmit",
+        "LightweightRuntimeTheory.hasActiveReplayExploit",
+        "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback",
+        "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+        "LightweightRuntimeTheory.concreteReplayPool",
+        "LightweightRuntimeTheory.rlhf_reanchor_concrete_witness",
+        "LightweightRuntimeTheory.nat_le_of_mul_le_mul_pos_right",
+        "LightweightRuntimeTheory.nat_mul_le_mul_left",
+        "LightweightRuntimeTheory.nat_mul_add",
+        "LightweightRuntimeTheory.nat_mul_assoc",
+        "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+        "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
+        "LightweightRuntimeTheory.low_snr_lag_concrete_witness"
+      ],
+      "constant_axioms": {
+        "LightweightRuntimeTheory.nat_le_of_mul_le_mul_pos_right": [],
+        "LightweightRuntimeTheory.concreteReplayPool": [],
+        "LightweightRuntimeTheory.ReplayItem.noConfusionType": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit.match_1": [],
+        "LightweightRuntimeTheory.ReplayItem.casesOn": [],
+        "LightweightRuntimeTheory.replayAdmit": [],
+        "LightweightRuntimeTheory.ReplayItem.ctorIdx": [],
+        "LightweightRuntimeTheory.ReplayItem.fromSyntheticReplay": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit._unsafe_rec": [],
+        "LightweightRuntimeTheory.ReplayItem.mk": [],
+        "LightweightRuntimeTheory.ReplayItem._sizeOf_1": [],
+        "LightweightRuntimeTheory.nat_mul_le_mul_left": [],
+        "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack": [],
+        "LightweightRuntimeTheory.ReplayItem.mk.noConfusion": [],
+        "LightweightRuntimeTheory.ReplayItem.exploitActive": [],
+        "LightweightRuntimeTheory.ReplayItem.noConfusion": [],
+        "LightweightRuntimeTheory.rlhf_reanchor_concrete_witness": [],
+        "LightweightRuntimeTheory.nat_mul_add": [],
+        "LightweightRuntimeTheory.ReplayItem.mk._flat_ctor": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit._f": [],
+        "LightweightRuntimeTheory.ReplayItem._sizeOf_inst": [],
+        "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound": [],
+        "LightweightRuntimeTheory.ReplayItem": [],
+        "LightweightRuntimeTheory.nat_mul_assoc": [],
+        "LightweightRuntimeTheory.bounded_gain_process_le_pow": [],
+        "LightweightRuntimeTheory.ReplayItem.internalJudgeAccepted": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit": [],
+        "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback": [],
+        "LightweightRuntimeTheory.ReplayItem.rec": [],
+        "LightweightRuntimeTheory.hasActiveReplayExploit._sunfold": [],
+        "LightweightRuntimeTheory.ReplayItem.mk.sizeOf_spec": [],
+        "LightweightRuntimeTheory.ReplayItem.recOn": [],
+        "LightweightRuntimeTheory.low_snr_lag_concrete_witness": []
+      }
+    },
+    "LightweightRuntimeTheory": {
+      "authored_declarations": 2,
+      "theorem_count": 2,
+      "module_constants": 2,
+      "axioms": [],
+      "theorems": [
+        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+        "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"
+      ],
+      "declaration_names": [
+        "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+        "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"
+      ],
+      "constant_axioms": {
+        "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis": [],
         "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis": []
       }
     }

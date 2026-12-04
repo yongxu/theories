@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify citations, Lean 4 receipts, baseline hashes, and anti-drift locks for PP7.
+"""Verify citations, Lean 4 receipts, WASM/benchmark receipts, and anti-drift locks for PP7 v2.
 
 Strictly `-B -O`-safe (zero `assert` statements; explicit runtime `require(...)`).
 """
@@ -31,8 +31,8 @@ def main() -> None:
     cit = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
 
     require(
-        cit.get("execution_status") == "PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED",
-        "citations.json must retain PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED",
+        cit.get("execution_status") == "NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED",
+        "citations.json must retain NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED",
     )
     require(
         cit.get("overall_certification") == "NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -46,8 +46,12 @@ def main() -> None:
     require(plan_path.is_file(), f"Missing executable plan: {plan_path}")
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     require(
-        schema.get("execution_status") == "PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED",
-        "PLAN-SCHEMA.json must retain PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED",
+        schema.get("execution_status") == "NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED",
+        "PLAN-SCHEMA.json status mismatch",
+    )
+    require(
+        schema.get("deferred_training_status") == "DEFERRED_PREDICTION_ONLY",
+        "PLAN-SCHEMA.json must lock DEFERRED_PREDICTION_ONLY for model training",
     )
     require(
         schema.get("overall_certification") == "NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -76,20 +80,38 @@ def main() -> None:
         require(src_file.is_file(), f"Missing Lean source file: {src_file}")
         require(sha256_file(src_file) == expected_sha, f"Lean source SHA-256 mismatch: {rel_src}")
 
-    # 3. Verify cited baseline receipts on disk
+    # 3. Verify WASM binary & non-training benchmark receipt SHA-256s
+    wm_meta = cit["wasm_receipt"]
+    wm_path = REPO_ROOT / wm_meta["path"]
+    require(wm_path.is_file(), f"Missing WASM binary: {wm_path}")
+    require(sha256_file(wm_path) == wm_meta["sha256"], "WASM binary SHA-256 mismatch")
+    require(wm_path.stat().st_size == wm_meta["bytes"], "WASM byte length mismatch")
+
+    bm_meta = cit["bench_receipt"]
+    bm_path = REPO_ROOT / bm_meta["path"]
+    require(bm_path.is_file(), f"Missing bench receipt: {bm_path}")
+    require(sha256_file(bm_path) == bm_meta["sha256"], "Bench receipt SHA-256 mismatch")
+    bench = json.loads(bm_path.read_text(encoding="utf-8"))
+    require(bench.get("schema") == bm_meta["schema"], "Bench schema mismatch")
+    require(bench.get("deferred_training_status") == "DEFERRED_PREDICTION_ONLY", "Bench deferred status mismatch")
+    require(bench["wasm_binary"].get("imports_count") == wm_meta["expected_imports_count"], "WASM imports != 0")
+    require(bench["agentdojo_320"]["total_rows"] == bm_meta["expected_total_agentdojo_rows"], "AgentDojo count != 320")
+    require(bench["suite_m1_to_m6"]["total_scenarios"] == bm_meta["expected_m_suite_scenarios"], "M suite != 240")
+
+    # 4. Verify cited baseline receipts on disk
     for br in cit["baseline_receipts"]:
         bpath = REPO_ROOT / br["path"]
         require(bpath.is_file(), f"Missing baseline receipt: {bpath}")
         require(sha256_file(bpath) == br["sha256"], f"Baseline SHA-256 mismatch: {br['path']}")
 
-    # 4. Verify every anchor exists in Lean per_module audit with [] axioms and appears in both manuscripts
+    # 5. Verify every anchor exists in Lean per_module audit with [] axioms and appears in both manuscripts
     per_mod = receipt["per_module_environment_audit"]
     manuscript_texts = {}
     for m_rel in cit["manuscripts"]:
         m_path = REPO_ROOT / m_rel
         require(m_path.is_file(), f"Missing manuscript: {m_path}")
         text = m_path.read_text(encoding="utf-8")
-        require("PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED" in text or "预注册" in text, f"Missing prediction disclaimer in {m_rel}")
+        require("DEFERRED_PREDICTION_ONLY" in text, f"Missing DEFERRED_PREDICTION_ONLY disclaimer in {m_rel}")
         require("NEVER_CERTIFIED_BY_FINITE_LOGS" in text, f"Missing Firewall 1 lock in {m_rel}")
         manuscript_texts[m_rel] = text
 
@@ -113,6 +135,8 @@ def main() -> None:
         "manuscripts_verified": len(manuscript_texts),
         "baseline_receipts_verified": len(cit["baseline_receipts"]),
         "lean_receipt_sha256": lr_meta["sha256"],
+        "wasm_sha256": wm_meta["sha256"],
+        "bench_receipt_sha256": bm_meta["sha256"],
         "plan_schema_sha256": sha256_file(schema_path),
         "execution_status": cit["execution_status"],
         "overall_certification": cit["overall_certification"],

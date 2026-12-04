@@ -1,28 +1,32 @@
-# Lightweight Runtime Net-Gain Prediction Paper & Executable Blueprint (`PP7`)
+# Lightweight Runtime Verification, Sub-10 µs WASM Engine & Deferred Model-Training Predictions (`PP7 v2`)
 
 - **Board Row:** [`PP7`](../../_process/board/rows/PP7.md) (`order: 154`)
 - **Source Directive:** [`2026-12-04-lightweight-runtime-prediction-paper.md`](../../sources/15-codex-theory-conversations/2026-12-04-lightweight-runtime-prediction-paper.md)
-- **Status:** `PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED` · `NEVER_CERTIFIED_BY_FINITE_LOGS`
+- **Status:** `NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED` · `DEFERRED_PREDICTION_ONLY` · `NEVER_CERTIFIED_BY_FINITE_LOGS`
 
 ---
 
 ## Contents
 
-- [`paper-en.md`](paper-en.md) — Publication-grade English manuscript for AI alignment & systems researchers.
-- [`paper-zh.md`](paper-zh.md) — Full Chinese edition.
-- [`EXECUTABLE-PLAN.md`](EXECUTABLE-PLAN.md) — Ready-to-execute engineering & two-arena evaluation blueprint.
-- [`PLAN-SCHEMA.json`](PLAN-SCHEMA.json) — Pre-registered machine-readable predictions (`P1`–`P6`) and defeat criteria (`D1`–`D4`).
-- [`citations.json`](citations.json) & [`verify_citations.py`](verify_citations.py) — `-B -O`-safe verifier checking all `22` headline Lean 4 anchors, `0`-axiom receipt integrity, baseline SHA-256 parity, and anti-drift locks.
+- [`paper-en.md`](paper-en.md) — Publication-grade English manuscript (`PP7 v2`).
+- [`paper-zh.md`](paper-zh.md) — Full Chinese edition (`PP7 v2`).
+- [`EXECUTABLE-PLAN.md`](EXECUTABLE-PLAN.md) — Verified non-training engineering summary + deferred model-training blueprint.
+- [`PLAN-SCHEMA.json`](PLAN-SCHEMA.json) — Machine-readable pins for Lean receipts, Rust/WASM hashes, non-training bench hashes, conditional predictions (`P1`–`P6`), and defeat criteria (`D1`–`D4`).
+- [`citations.json`](citations.json) & [`verify_citations.py`](verify_citations.py) — `-B -O`-safe verifier checking all `30` headline Lean 4 anchors, WASM binary hash, non-training benchmark hash, `4` baseline SHA-256s, and anti-drift locks.
 
 ---
 
 ## Verified Receipts & Reproduction (`-B -O`-Safe)
 
-- **Lean 4 Boundary Package:** [`experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean`](../../experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean) (`5` `Init`-only modules, `41` theorems, `72` declarations, `233` kernel environment constants, `axioms: []`, receipt [`lightweight-runtime-theory-verification.json`](../../experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json) SHA-256 `15efc524cb42d223576175a2112750bcd81e5ddbc5e1d2293f621b3b8c0c849a`, tamper suite `6/6` passed).
+- **Lean 4 (`LightweightRuntimeTheory`):** [`LightweightRuntimeTheory.lean`](../../experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean) (`7` `Init`-only modules, `56` theorems, `97` declarations, `297` constants, `axioms: []`, receipt [`lightweight-runtime-theory-verification.json`](../../experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json) SHA-256 `afadf7b155fc47badc8f8ab970cecb9075bf48fb2d73ed38b7c8e079396ef366`, tamper suite `6/6` passed).
+- **Rust + `wasm32` Runtime:** [`daoli-lrt`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt/src/lib.rs) (`#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, `14/14` tests OK, `0` warnings) + `daoli_lrt_wasm.wasm` (`75,092` bytes, `0` imports, SHA-256 `b873bcdcd6a6c3fe344bdd0e4cf36f78d4e4dd917e78b2ee621d2633cb8df6e6`).
+- **Non-Training Benchmarks:** [`BENCH-RESULTS.md`](../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md) & [`lrt_bench_results.json`](../../experiments/lightweight-runtime-theory/bench/lrt_bench_results.json) (SHA-256 `ecc9907eae9810cc71a4b8a0e308a102950d28cad5d89d0186b9fd6e94029cef`, `4/4` tests OK).
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/lightweight-runtime-theory/lean/verify_lrt_lean.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/lightweight-runtime-theory/lean/test_lrt_lean_tampers.py -v
+export PATH="$HOME/.cargo/bin:$PATH" && (cd experiments/lightweight-runtime-theory/rust && cargo test && cargo build --release --target wasm32-unknown-unknown -p daoli-lrt-wasm && node test_lrt_wasm.mjs)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s experiments/lightweight-runtime-theory/bench -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/lightweight-runtime-net-gain-prediction/verify_citations.py
 ```
 
@@ -34,7 +38,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/lightweight-runtime-net-gain-pred
 {
   "id": "paper16",
   "series_number": 16,
-  "title": "Boundary-Complete Lightweight Alignment Runtimes: Formal Theory, Pre-Registered Predictions, and Executable Blueprint",
+  "title": "Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Proofs, Sub-10 us WASM Engine, and Deferred Training Predictions",
   "language": "en+zh",
   "row": "PP7",
   "status": "on_main",
@@ -46,6 +50,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/lightweight-runtime-net-gain-pred
   "manifest_kind": "citations_json_script",
   "manifest": "papers/lightweight-runtime-net-gain-prediction/citations.json",
   "verifier": "papers/lightweight-runtime-net-gain-prediction/verify_citations.py",
-  "notes": "Standalone Init-only 0-axiom LightweightRuntimeTheory (41 theorems / 72 decls / 233 constants) + pre-registered two-arena prediction & executable blueprint (PRE_REGISTERED_PREDICTION_NOT_YET_EXECUTED)."
+  "notes": "Init-only 0-axiom LightweightRuntimeTheory (7 modules / 56 theorems / 297 constants) + #![no_std] zero-float Rust & 0-import 75KB wasm32 engine + verified 320-row AgentDojo / 240-scenario M1-M6 non-training benchmarks; live model training strictly DEFERRED_PREDICTION_ONLY."
 }
 ```

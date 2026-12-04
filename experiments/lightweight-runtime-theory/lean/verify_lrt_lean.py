@@ -32,6 +32,8 @@ SOURCE_FILES = (
     HERE / "LightweightRuntimeTheory" / "DualTaintAndDAG.lean",
     HERE / "LightweightRuntimeTheory" / "AnytimeVilleAndRollback.lean",
     HERE / "LightweightRuntimeTheory" / "PredictionContract.lean",
+    HERE / "LightweightRuntimeTheory" / "FineGrainedTaint.lean",
+    HERE / "LightweightRuntimeTheory" / "RLHFLineageAndReanchor.lean",
     HERE / "LightweightRuntimeTheory.lean",
 )
 PACKAGE_MODULES = tuple(
@@ -43,6 +45,8 @@ ALLOWED_IMPORTS = frozenset({
     "LightweightRuntimeTheory.DualTaintAndDAG",
     "LightweightRuntimeTheory.AnytimeVilleAndRollback",
     "LightweightRuntimeTheory.PredictionContract",
+    "LightweightRuntimeTheory.FineGrainedTaint",
+    "LightweightRuntimeTheory.RLHFLineageAndReanchor",
 })
 REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow",
@@ -66,7 +70,15 @@ REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
     "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
     "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
+    "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+    "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+    "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+    "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback",
+    "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+    "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+    "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
     "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+    "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis",
 )
 
 CHAR_LITERAL_RE = re.compile(r"(?<![\w'])'(?:\\x[\da-fA-F]{2}|\\u[\da-fA-F]{4}|\\[^\n]|[^'\\\n])'")
@@ -369,6 +381,8 @@ open Lean Elab Command in
     `LightweightRuntimeTheory.DualTaintAndDAG,
     `LightweightRuntimeTheory.AnytimeVilleAndRollback,
     `LightweightRuntimeTheory.PredictionContract,
+    `LightweightRuntimeTheory.FineGrainedTaint,
+    `LightweightRuntimeTheory.RLHFLineageAndReanchor,
     `LightweightRuntimeTheory
   ]
   for mod in mods do
