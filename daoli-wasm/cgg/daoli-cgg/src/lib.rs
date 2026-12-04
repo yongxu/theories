@@ -1,0 +1,158 @@
+//! `daoli-cgg`: Complete Cognitive-Generative Grammar (`CGG v1.0`) engine.
+//!
+//! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel`.
+
+#![no_std]
+#![forbid(unsafe_code)]
+
+extern crate alloc;
+
+pub mod checker;
+pub mod ir;
+pub mod json;
+pub mod lower_ucic;
+pub mod prc2_bridge;
+pub mod surface;
+
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use ir::{CGGExpr, Diagnostic, SurfaceLang};
+use json::Value;
+
+pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
+    let res = (|| -> Result<Value, Diagnostic> {
+        let s = core::str::from_utf8(input)
+            .map_err(|_| Diagnostic::err("E-CGG-SYNTAX", "Invalid UTF-8 input"))?;
+        let v = json::parse(s).map_err(|code| Diagnostic::err(code, "JSON parse error"))?;
+        match op {
+            // Op 1: Parse + Check + Tri-Surface round-trip
+            1 => {
+                let lang_str = v.str("surface").unwrap_or("zh");
+                let lang = SurfaceLang::from_str(lang_str).ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", format!("Unknown surface `{lang_str}`"))
+                })?;
+                let src = v.str("source").ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", "Missing `source` field")
+                })?;
+                let ast = surface::parse(lang, src)?;
+                let report = checker::check(&ast);
+                let zh_out = surface::print(SurfaceLang::Zh, &ast);
+                let math_out = surface::print(SurfaceLang::Math, &ast);
+                let ascii_out = surface::print(SurfaceLang::Ascii, &ast);
+                // Verify tri-surface round-trip parity inside compiler
+                let rt_zh = surface::parse(SurfaceLang::Zh, &zh_out)?;
+                let rt_math = surface::parse(SurfaceLang::Math, &math_out)?;
+                let rt_ascii = surface::parse(SurfaceLang::Ascii, &ascii_out)?;
+                let roundtrip_ok = rt_zh == ast && rt_math == ast && rt_ascii == ast;
+                Ok(Value::object(&[
+                    ("ok", Value::Bool(report.ok && roundtrip_ok)),
+                    ("roundtrip_ok", Value::Bool(roundtrip_ok)),
+                    ("report", report.to_json()),
+                    (
+                        "surfaces",
+                        Value::object(&[
+                            ("zh", Value::from(zh_out.as_str())),
+                            ("math", Value::from(math_out.as_str())),
+                            ("ascii", Value::from(ascii_out.as_str())),
+                        ]),
+                    ),
+                ]))
+            }
+            // Op 2: Translate between surfaces
+            2 => {
+                let from_str = v.str("from").unwrap_or("zh");
+                let to_str = v.str("to").unwrap_or("math");
+                let from = SurfaceLang::from_str(from_str).ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", format!("Unknown surface `{from_str}`"))
+                })?;
+                let to = SurfaceLang::from_str(to_str).ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", format!("Unknown surface `{to_str}`"))
+                })?;
+                let src = v.str("source").ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", "Missing `source` field")
+                })?;
+                let ast = surface::parse(from, src)?;
+                let out = surface::print(to, &ast);
+                Ok(Value::object(&[
+                    ("ok", Value::Bool(true)),
+                    ("output", Value::from(out.as_str())),
+                ]))
+            }
+            // Op 3: Compile & verify real `daoli-kernel` DCERT\x01 + Lean 4 export
+            3 => {
+                let lang_str = v.str("surface").unwrap_or("zh");
+                let lang = SurfaceLang::from_str(lang_str).ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", format!("Unknown surface `{lang_str}`"))
+                })?;
+                let src = v.str("source").ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", "Missing `source` field")
+                })?;
+                let ast = surface::parse(lang, src)?;
+                let bundle = lower_ucic::compile_and_verify_kernel(&ast)?;
+                Ok(bundle.to_json())
+            }
+            // Op 4: PRC2 AB/BA compound resolution + migration summary
+            4 => {
+                if v.str("mode") == Some("migration_summary") {
+                    return Ok(prc2_bridge::migration_summary_json());
+                }
+                let compound = v.str("compound").ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", "Missing `compound` field")
+                })?;
+                Ok(prc2_bridge::resolve_ab_compound(compound).to_json())
+            }
+            // Op 5: Stratified order tower check (explicit multi-stage list)
+            5 => {
+                let lang_str = v.str("surface").unwrap_or("zh");
+                let lang = SurfaceLang::from_str(lang_str).ok_or_else(|| {
+                    Diagnostic::err("E-CGG-SYNTAX", format!("Unknown surface `{lang_str}`"))
+                })?;
+                let stages_val = v
+                    .get("stages")
+                    .and_then(|x| x.as_array())
+                    .ok_or_else(|| Diagnostic::err("E-CGG-SYNTAX", "Missing `stages` array"))?;
+                let mut orders = Vec::new();
+                let mut prev: Option<u32> = None;
+                let mut strictly_ascending = true;
+                for item in stages_val {
+                    let src = item.as_str().ok_or_else(|| {
+                        Diagnostic::err("E-CGG-SYNTAX", "Stage entry must be string")
+                    })?;
+                    let ast: CGGExpr = surface::parse(lang, src)?;
+                    let rep = checker::check(&ast);
+                    if !rep.ok {
+                        return Err(rep
+                            .errors
+                            .into_iter()
+                            .next()
+                            .unwrap_or_else(|| Diagnostic::err("E-CGG-ILL-TYPED", "Stage failed")));
+                    }
+                    if let Some(p) = prev {
+                        if rep.order_level <= p {
+                            strictly_ascending = false;
+                        }
+                    }
+                    prev = Some(rep.order_level);
+                    orders.push(Value::number(rep.order_level as usize));
+                }
+                Ok(Value::object(&[
+                    ("ok", Value::Bool(strictly_ascending)),
+                    ("strictly_ascending", Value::Bool(strictly_ascending)),
+                    ("order_levels", Value::Array(orders)),
+                ]))
+            }
+            _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
+        }
+    })();
+
+    let out_val = match res {
+        Ok(v) => v,
+        Err(d) => Value::object(&[
+            ("ok", Value::Bool(false)),
+            ("error", d.to_json()),
+        ]),
+    };
+    json::stringify(&out_val).into_bytes()
+}
