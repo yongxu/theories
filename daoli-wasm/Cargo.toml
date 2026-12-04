@@ -9,6 +9,8 @@ members = [
     "crates/daoli-stage0-wasm",
     "crates/daoli-smt",
     "crates/daoli-smt-wasm",
+    "crates/daoli-elab",
+    "crates/daoli-elab-wasm",
 ]
 
 [workspace.package]
