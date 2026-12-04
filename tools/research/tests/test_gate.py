@@ -30,7 +30,7 @@ PEOPLE = {'GIT_AUTHOR_NAME': 'Test', 'GIT_AUTHOR_EMAIL': 'test@example.invalid',
           'GIT_COMMITTER_NAME': 'Test', 'GIT_COMMITTER_EMAIL': 'test@example.invalid'}
 CONFIG = {'record_directories': ['theories/becoming/results/records']}
 CACHED = ('files_at', 'manifests', 'pins', 'frozen_paths', 'quoted_paths', 'timed_paths', 'registry_sources',
-          'draft_paths', 'review_reads', 'proof_uses_sources')
+          'draft_paths', 'review_reads', 'proof_uses_sources', 'research_tool_deps')
 PROBE = 'experiments/probe.py'
 
 
@@ -1984,6 +1984,31 @@ class StepTests(GateCase):
         self.fresh()
         self.repo.commit({self.RECORD: json.dumps({'id': 'r', 'laws': ['L, narrowed'], 'next_delta': 'x'})})
         self.assertIn('shared laws', steps())
+
+    def test_static_tool_deps_reuse_across_unrelated_research_tool_edits(self):
+        self.on_main({
+            'tools/research/__init__.py': '',
+            'tools/research/used_tool.py': 'VAL = 1\n',
+            'tools/research/unused_tool.py': 'OTHER = 1\n',
+            'experiments/check_used.py': 'import sys; sys.path.insert(0, ".")\nfrom tools.research import used_tool\nprint(used_tool.VAL)\n',
+        })
+        check = gate.Check('used', (sys.executable, '-B', 'experiments/check_used.py'), ('drafts/**',))
+        self.repo.commit({'drafts/a.md': '# A, changed\n'})
+        self.assertEqual(self.status(self.gate_run(checks=(check,))[1]), {'used': 'passed'})
+        self.repo.commit({'tools/research/unused_tool.py': 'OTHER = 2\n'})
+        self.assertEqual(self.status(self.gate_run(checks=(check,))[1]), {'used': 'reused'})
+        self.repo.commit({'tools/research/used_tool.py': 'VAL = 2\n'})
+        self.assertEqual(self.status(self.gate_run(checks=(check,))[1]), {'used': 'passed'})
+
+
+class RepoRulesTests(unittest.TestCase):
+    def test_live_repo_has_no_stale_rules_unmapped_tests_or_unplaced_top_dirs(self):
+        clear_caches()
+        self.assertEqual(gate.stale_rules(), [])
+        test_stems = {p.stem for p in (REPOSITORY / gate.TEST_DIR).glob('test_*.py')}
+        self.assertEqual(sorted(test_stems - set(gate.TESTS)), [])
+        for top in ('daoli-wasm', 'tmp', 'work'):
+            self.assertTrue(gate.placed(f'{top}/probe.txt'), top)
 
 
 if __name__ == '__main__':

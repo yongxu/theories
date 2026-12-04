@@ -181,6 +181,58 @@ def lake_ready(source: Path, path: Path) -> dict:
     return said
 
 
+def sync_lake(target: Path | None = None, here: Path | None = None) -> dict:
+    """Clone missing or newer `.lake/build` files from the main checkout into `target` (never overwriting newer worktree files)."""
+    target = (target or Path.cwd()).expanduser().resolve()
+    source = main_checkout(here or target)
+    if target == source:
+        raise ValueError('target is already the main checkout')
+    began = time.monotonic()
+    origin = source / LEAN / '.lake' / 'build'
+    dest = target / LEAN / '.lake' / 'build'
+    out = {'worktree': str(target), 'source': str(source), 'synced': 0, 'skipped_current': 0}
+    if not origin.is_dir():
+        out.update(reason='no .lake/build in the main checkout', seconds=0.0)
+        return out
+    clone = cloner()
+    for folder, names, files in os.walk(origin):
+        rel_dir = os.path.relpath(folder, origin)
+        target_dir = dest if rel_dir == '.' else dest / rel_dir
+        for name in list(names):
+            inner = os.path.join(folder, name)
+            if os.path.islink(inner):
+                names.remove(name)
+                dst_link = target_dir / name
+                if not os.path.lexists(dst_link):
+                    target_dir.mkdir(parents=True, exist_ok=True)
+                    os.symlink(os.readlink(inner), dst_link)
+                    out['synced'] += 1
+        for name in files:
+            src_file = Path(folder) / name
+            dst_file = target_dir / name
+            try:
+                src_st = src_file.lstat()
+            except OSError:
+                continue
+            try:
+                dst_st = dst_file.lstat()
+            except OSError:
+                dst_st = None
+            if dst_st is not None and dst_st.st_mtime >= src_st.st_mtime:
+                out['skipped_current'] += 1
+                continue
+            target_dir.mkdir(parents=True, exist_ok=True)
+            if dst_st is not None:
+                dst_file.unlink()
+            if clone is not None and clone(os.fsencode(src_file), os.fsencode(dst_file), CLONE_NOFOLLOW) == 0:
+                pass
+            else:
+                shutil.copy2(src_file, dst_file)
+            out['synced'] += 1
+    out['seconds'] = round(time.monotonic() - began, 2)
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -191,9 +243,14 @@ def main(argv=None) -> int:
     naming.add_argument('--detach', action='store_true', help='no branch: a detached HEAD')
     p.add_argument('--start', help="the commit to start from (default: the main checkout's HEAD)")
     p.add_argument('--lake', action='store_true', help="clone the Lean packages and the Lean build from the main checkout (never a link)")
+    s = sub.add_parser('sync-lake', help='clone missing or newer .lake/build files from the main checkout into a worktree')
+    s.add_argument('path', nargs='?', default='.', help='worktree path (default: current directory)')
     args = parser.parse_args(argv)
     try:
-        result = new(Path(args.path), args.branch, args.start, args.lake)
+        if args.command == 'sync-lake':
+            result = sync_lake(Path(args.path))
+        else:
+            result = new(Path(args.path), args.branch, args.start, args.lake)
     except ValueError as exc:
         print(json.dumps({'errors': [str(exc)]}, ensure_ascii=False, indent=1))
         return 1

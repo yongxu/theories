@@ -201,6 +201,23 @@ class NewWorktreeTests(Case):
         self.assertTrue(again['packages'].startswith('cloned ('))
         self.assertEqual(again['build'], 'already there, left as it is')
 
+    def test_sync_lake_clones_missing_and_newer_build_files_only(self):
+        lake = self.lake_in_main()
+        _, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        # Add a missing file and a newer file in main; make another file newer in worktree
+        (lake / 'build/lib/New.olean').write_bytes(b'new-main')
+        keep_path = mine / 'build/lib/Keep.olean'
+        keep_path.write_bytes(b'newer-wt')
+        src_keep = lake / 'build/lib/Keep.olean'
+        src_keep.write_bytes(b'older-main')
+        now = os.stat(keep_path).st_mtime
+        os.utime(src_keep, (now - 60, now - 60))
+        out = self.tool.sync_lake(path, here=self.main)
+        self.assertGreaterEqual(out['synced'], 1)
+        self.assertEqual((mine / 'build/lib/New.olean').read_bytes(), b'new-main')
+        self.assertEqual(keep_path.read_bytes(), b'newer-wt')
+
 
 if __name__ == '__main__':
     unittest.main()
