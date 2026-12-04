@@ -180,7 +180,7 @@ def read_before(targets: list[dict]) -> dict[str, set[str]]:
 
 def run_checker(entry: dict, tampers: bool, env: dict) -> dict:
     checker = LEAN_ROOT / entry["checker"]
-    command = [sys.executable, "-B", str(checker), *(["--with-tampers"] if tampers else [])]
+    command = [sys.executable, "-B", "-O", str(checker), *(["--with-tampers"] if tampers else [])]
     proc = subprocess.run(command, cwd=str(LEAN_ROOT), env=env, text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
