@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Unified one-command verification runner for `daoli-wasm` (Phase 4A + Phase 4B).
+ * Unified one-command verification runner for `daoli-wasm` (Phase 4A + Phase 4B),
+ * with incremental (`--changed-from`, `--changed-files`), selective (`--only`),
+ * two-tier (`--tier inner|seal|all`), and dry-run planning (`--plan`) modes.
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -26,6 +28,341 @@ const p3f01Rel =
 const hasSiblingPrc1 =
   existsSync(path.join(repoRoot, p3f01Rel)) ||
   existsSync(path.join(path.dirname(repoRoot), "prc1-compiler", p3f01Rel));
+
+const ALL_CRATES = [
+  "daoli-kernel",
+  "daoli-kernel-wasm",
+  "daoli-core",
+  "daoli-core-wasm",
+  "daoli-stage0",
+  "daoli-stage0-wasm",
+  "daoli-elab",
+  "daoli-elab-wasm",
+  "daoli-smt",
+  "daoli-smt-wasm",
+  "daoli-cgg",
+  "daoli-cgg-wasm",
+];
+
+const WASM_PACKAGE_BY_BIN = new Map([
+  ["daoli_kernel_wasm", "daoli-kernel-wasm"],
+  ["daoli_core_wasm", "daoli-core-wasm"],
+  ["daoli_stage0_wasm", "daoli-stage0-wasm"],
+  ["daoli_elab_wasm", "daoli-elab-wasm"],
+  ["daoli_smt_wasm", "daoli-smt-wasm"],
+  ["daoli_cgg_wasm", "daoli-cgg-wasm"],
+]);
+
+const ALL_WASMS = [...WASM_PACKAGE_BY_BIN.keys()];
+
+const STAGE_CATALOG = [
+  { id: "1", tags: ["rust"], sealOnly: false },
+  { id: "2", tags: ["wasm"], sealOnly: false },
+  { id: "2b", tags: ["wasm"], sealOnly: false },
+  { id: "3", tags: ["kernel"], sealOnly: false },
+  { id: "4", tags: ["kernel", "lean"], sealOnly: true },
+  { id: "5", tags: ["core", "stage0", "referee"], sealOnly: false },
+  { id: "6", tags: ["core", "lean"], sealOnly: true },
+  { id: "7", tags: ["core"], sealOnly: false },
+  { id: "8", tags: ["stage0"], sealOnly: false },
+  { id: "9", tags: ["stage0"], sealOnly: false },
+  { id: "10", tags: ["stage0"], sealOnly: false },
+  { id: "11", tags: ["stage0", "lean"], sealOnly: true },
+  { id: "12", tags: ["elab"], sealOnly: false },
+  { id: "13", tags: ["elab", "lean"], sealOnly: true },
+  { id: "14", tags: ["smt"], sealOnly: false },
+  { id: "15", tags: ["smt", "lean"], sealOnly: true },
+  { id: "16", tags: ["lean", "core"], sealOnly: true },
+  { id: "17", tags: ["referee", "core"], sealOnly: false },
+  { id: "18", tags: ["referee"], sealOnly: false },
+  { id: "19", tags: ["hygiene"], sealOnly: true },
+  { id: "20", tags: ["bridge"], sealOnly: false },
+  { id: "21", tags: ["cgg"], sealOnly: false },
+  { id: "21b", tags: ["cgg"], sealOnly: false },
+];
+const ALL_STAGE_IDS = STAGE_CATALOG.map((s) => s.id);
+const STAGE_MAP = new Map(STAGE_CATALOG.map((s) => [s.id, s]));
+
+const TAG_CRATES = {
+  kernel: ["daoli-kernel", "daoli-kernel-wasm"],
+  core: ["daoli-core", "daoli-core-wasm"],
+  stage0: ["daoli-stage0", "daoli-stage0-wasm"],
+  elab: ["daoli-elab", "daoli-elab-wasm"],
+  smt: ["daoli-smt", "daoli-smt-wasm"],
+  cgg: ["daoli-cgg", "daoli-cgg-wasm"],
+};
+
+const TAG_WASMS = {
+  kernel: ["daoli_kernel_wasm"],
+  core: ["daoli_core_wasm"],
+  stage0: ["daoli_stage0_wasm"],
+  elab: ["daoli_elab_wasm"],
+  smt: ["daoli_smt_wasm"],
+  cgg: ["daoli_cgg_wasm"],
+};
+
+function parseCli(argv) {
+  const opts = {
+    plan: false,
+    changedFrom: null,
+    changedFiles: [],
+    only: [],
+    tier: "all",
+  };
+  const splitList = (raw) =>
+    raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--plan") {
+      opts.plan = true;
+    } else if (a === "--changed-from") {
+      opts.changedFrom = argv[++i];
+      if (!opts.changedFrom) throw new Error("--changed-from requires a revision");
+    } else if (a === "--changed-files") {
+      const val = argv[++i];
+      if (val === undefined) throw new Error("--changed-files requires a path list");
+      opts.changedFiles.push(...splitList(val));
+    } else if (a === "--only") {
+      const val = argv[++i];
+      if (!val) throw new Error("--only requires a stage id or tag");
+      opts.only.push(...splitList(val));
+    } else if (a === "--tier") {
+      opts.tier = argv[++i];
+      if (!["inner", "seal", "all"].includes(opts.tier)) {
+        throw new Error(`--tier must be inner, seal, or all (got ${opts.tier})`);
+      }
+    } else {
+      throw new Error(`Unknown flag: ${a}`);
+    }
+  }
+  return opts;
+}
+
+function gitChangedFiles(baseRev) {
+  const out = new Set();
+  const diffOut = execFileSync(
+    "git",
+    ["diff", "--name-only", `${baseRev}...HEAD`],
+    { cwd: repoRoot, env, encoding: "utf8" },
+  );
+  for (const line of diffOut.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (trimmed) out.add(trimmed);
+  }
+  const stOut = execFileSync(
+    "git",
+    ["status", "--porcelain", "--untracked-files=all"],
+    { cwd: repoRoot, env, encoding: "utf8" },
+  );
+  for (const line of stOut.split(/\r?\n/)) {
+    if (!line || line.length < 4) continue;
+    let p = line.slice(3).trim();
+    if (p.includes(" -> ")) p = p.split(" -> ").pop().trim();
+    if (p) out.add(p);
+  }
+  return [...out].sort();
+}
+
+function computePlan(opts) {
+  let changedFiles = [...new Set(opts.changedFiles.map((f) => f.replace(/^\.\//, "")))].sort();
+  let mode = "full";
+  if (opts.changedFrom) {
+    mode = "changed-from";
+    changedFiles = [...new Set([...changedFiles, ...gitChangedFiles(opts.changedFrom)])].sort();
+  } else if (opts.changedFiles.length > 0) {
+    mode = "changed-files";
+  }
+
+  let selectedStages = new Set();
+  let selectedCrates = new Set();
+  let selectedWasms = new Set();
+
+  const addAll = () => {
+    for (const id of ALL_STAGE_IDS) selectedStages.add(id);
+    for (const c of ALL_CRATES) selectedCrates.add(c);
+    for (const w of ALL_WASMS) selectedWasms.add(w);
+  };
+
+  if (mode === "full") {
+    addAll();
+  } else {
+    const addBuild = (crateList, wasmList, stageList) => {
+      selectedStages.add("1");
+      selectedStages.add("2");
+      selectedStages.add("2b");
+      for (const c of crateList) selectedCrates.add(c);
+      for (const w of wasmList) selectedWasms.add(w);
+      for (const s of stageList) selectedStages.add(s);
+    };
+
+    for (const f of changedFiles) {
+      if (
+        f === "daoli-wasm/Cargo.toml" ||
+        f === "daoli-wasm/Cargo.lock" ||
+        f === "daoli-wasm/tests/run_all.mjs" ||
+        f.startsWith("daoli-wasm/crates/daoli-kernel/") ||
+        f.startsWith("daoli-wasm/crates/daoli-kernel-wasm/")
+      ) {
+        addAll();
+      } else if (
+        f.startsWith("daoli-wasm/crates/daoli-core/") ||
+        f.startsWith("daoli-wasm/crates/daoli-core-wasm/")
+      ) {
+        addBuild(
+          [
+            ...TAG_CRATES.core,
+            ...TAG_CRATES.stage0,
+            ...TAG_CRATES.elab,
+            ...TAG_CRATES.smt,
+            ...TAG_CRATES.cgg,
+          ],
+          [
+            ...TAG_WASMS.core,
+            ...TAG_WASMS.stage0,
+            ...TAG_WASMS.elab,
+            ...TAG_WASMS.smt,
+            ...TAG_WASMS.cgg,
+          ],
+          ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "21b"],
+        );
+      } else if (
+        f.startsWith("daoli-wasm/crates/daoli-stage0/") ||
+        f.startsWith("daoli-wasm/crates/daoli-stage0-wasm/") ||
+        f === "daoli-wasm/tests/test_stage0_wasm.mjs" ||
+        f === "daoli-wasm/tests/test_bootstrap_phase4b.mjs" ||
+        f === "daoli-wasm/tests/test_phase4b_proofs.mjs"
+      ) {
+        addBuild(TAG_CRATES.stage0, TAG_WASMS.stage0, ["8", "9", "10", "11"]);
+      } else if (
+        f.startsWith("daoli-wasm/crates/daoli-elab/") ||
+        f.startsWith("daoli-wasm/crates/daoli-elab-wasm/") ||
+        f === "daoli-wasm/tests/test_elab_wasm.mjs"
+      ) {
+        addBuild(TAG_CRATES.elab, TAG_WASMS.elab, ["12", "13"]);
+      } else if (
+        f.startsWith("daoli-wasm/crates/daoli-smt/") ||
+        f.startsWith("daoli-wasm/crates/daoli-smt-wasm/") ||
+        f === "daoli-wasm/tests/test_smt_situationality.mjs"
+      ) {
+        addBuild(
+          [...TAG_CRATES.smt, ...TAG_CRATES.cgg],
+          [...TAG_WASMS.smt, ...TAG_WASMS.cgg],
+          ["14", "15", "21", "21b"],
+        );
+      } else if (
+        f.startsWith("daoli-wasm/cgg/") ||
+        f === "experiments/guarded-alignment-runtime/tests/test_cgg.py" ||
+        f.startsWith("experiments/guarded-alignment-runtime/guarded_alignment/cgg")
+      ) {
+        addBuild(TAG_CRATES.cgg, TAG_WASMS.cgg, ["21", "21b"]);
+      } else if (f === "daoli-wasm/tests/test_kernel_wasm.mjs") {
+        addBuild(TAG_CRATES.kernel, TAG_WASMS.kernel, ["3", "4"]);
+      } else if (f.startsWith("daoli-wasm/referee-py/") || f === "daoli-wasm/tests/test_referee_py.mjs") {
+        selectedStages.add("17");
+        selectedStages.add("18");
+      } else if (f.startsWith("daoli-wasm/bridge/")) {
+        selectedStages.add("20");
+      } else if (f === "daoli-wasm/tests/diff_harness.mjs") {
+        selectedStages.add("5");
+      } else if (f === "daoli-wasm/tests/test_fb4_live_trace.mjs") {
+        selectedStages.add("7");
+      } else if (f === "daoli-wasm/scripts/verify_lean4_zero_axiom.py") {
+        selectedStages.add("4");
+      } else if (f === "daoli-wasm/scripts/verify_step4_lean.py") {
+        selectedStages.add("6");
+      } else if (f === "daoli-wasm/scripts/verify_phase4b_proofs.py") {
+        selectedStages.add("11");
+      } else if (f === "daoli-wasm/scripts/verify_elab_lean.py") {
+        selectedStages.add("13");
+      } else if (f === "daoli-wasm/scripts/verify_smt_lean.py") {
+        selectedStages.add("15");
+      } else if (f === "daoli-wasm/scripts/verify_op_sim.py") {
+        selectedStages.add("16");
+      } else if (f.startsWith("daoli-wasm/")) {
+        // Safe conservative fallback for unmapped files inside daoli-wasm/.
+        addAll();
+      }
+    }
+  }
+
+  if (opts.only.length > 0) {
+    mode = opts.changedFrom || opts.changedFiles.length > 0 ? `${mode}+only` : "only";
+    const explicitStages = new Set();
+    const explicitCrates = new Set();
+    const explicitWasms = new Set();
+    for (const token of opts.only) {
+      if (STAGE_MAP.has(token)) {
+        explicitStages.add(token);
+      } else {
+        const matched = STAGE_CATALOG.filter((s) => s.tags.includes(token));
+        if (matched.length === 0) {
+          throw new Error(`Unknown --only target or tag: ${token}`);
+        }
+        for (const s of matched) explicitStages.add(s.id);
+        if (TAG_CRATES[token]) {
+          explicitStages.add("1");
+          explicitStages.add("2");
+          explicitStages.add("2b");
+          for (const c of TAG_CRATES[token]) explicitCrates.add(c);
+          for (const w of TAG_WASMS[token]) explicitWasms.add(w);
+        }
+      }
+    }
+    selectedStages = new Set([...selectedStages].filter((s) => explicitStages.has(s)));
+    if (explicitCrates.size > 0) {
+      selectedCrates = new Set([...selectedCrates].filter((c) => explicitCrates.has(c)));
+      selectedWasms = new Set([...selectedWasms].filter((w) => explicitWasms.has(w)));
+    }
+  }
+
+  if (opts.tier === "inner") {
+    for (const s of STAGE_CATALOG) {
+      if (s.sealOnly) selectedStages.delete(s.id);
+    }
+  }
+
+  if (selectedWasms.size === 0) {
+    selectedStages.delete("2");
+    selectedStages.delete("2b");
+  }
+  if (selectedCrates.size === 0) {
+    selectedStages.delete("1");
+  }
+
+  const orderedSelected = ALL_STAGE_IDS.filter((id) => selectedStages.has(id));
+  const orderedSkipped = ALL_STAGE_IDS.filter((id) => !selectedStages.has(id));
+  const orderedCrates = ALL_CRATES.filter((c) => selectedCrates.has(c));
+  const orderedWasms = ALL_WASMS.filter((w) => selectedWasms.has(w));
+
+  return {
+    mode,
+    tier: opts.tier,
+    only: opts.only,
+    changed_files: changedFiles,
+    selected_stages: orderedSelected,
+    skipped_stages: orderedSkipped,
+    cargo_test_crates: orderedCrates,
+    wasm_targets: orderedWasms,
+  };
+}
+
+const cli = parseCli(process.argv.slice(2));
+const plan = computePlan(cli);
+
+if (cli.plan) {
+  console.log(JSON.stringify(plan, null, 2));
+  process.exit(0);
+}
+
+const activeStages = new Set(plan.selected_stages);
+if (activeStages.size === 0) {
+  console.log("No affected daoli-wasm stages for the requested filter; exiting cleanly.");
+  process.exit(0);
+}
 
 const skippedSiblingChecks = [];
 
@@ -157,208 +494,264 @@ function verifyZeroImportZeroFloatWasm(name) {
   console.log(`PASS ${name}.wasm: ${bytes.length} bytes, 0 imports, 0 float types/opcodes`);
 }
 
-if (hasSiblingPrc1) {
-  run("1. Rust workspace tests (12 crates, 0 external deps)", "cargo", [
-    "test",
-    "--manifest-path",
-    "daoli-wasm/Cargo.toml",
-    "--no-fail-fast",
-  ]);
-} else {
-  const skipNote =
-    "prc1_all_67_and_manifest (sibling prc1-compiler corpus absent in this checkout)";
-  skippedSiblingChecks.push(`Stage 1: ${skipNote}`);
-  run(
-    "1. Rust workspace tests (12 crates, 0 external deps; skipping prc1_all_67_and_manifest)",
-    "cargo",
-    [
+const fullCrateSet = plan.cargo_test_crates.length === ALL_CRATES.length;
+
+if (activeStages.has("1")) {
+  const pkgFlags = fullCrateSet
+    ? []
+    : plan.cargo_test_crates.flatMap((c) => ["-p", c]);
+  const crateDesc = fullCrateSet
+    ? "12 crates, 0 external deps"
+    : `${plan.cargo_test_crates.length} crate(s): ${plan.cargo_test_crates.join(", ")}`;
+  if (hasSiblingPrc1) {
+    run(`1. Rust workspace tests (${crateDesc})`, "cargo", [
       "test",
       "--manifest-path",
       "daoli-wasm/Cargo.toml",
+      ...pkgFlags,
       "--no-fail-fast",
-      "--",
-      "--skip",
-      "prc1_all_67_and_manifest",
-    ],
-  );
-}
-run("2. Build all 6 zero-WASI release WASM artifacts", "cargo", [
-  "build",
-  "--manifest-path",
-  "daoli-wasm/Cargo.toml",
-  "--release",
-  "--target",
-  "wasm32-unknown-unknown",
-  "-p",
-  "daoli-kernel-wasm",
-  "-p",
-  "daoli-core-wasm",
-  "-p",
-  "daoli-stage0-wasm",
-  "-p",
-  "daoli-elab-wasm",
-  "-p",
-  "daoli-smt-wasm",
-  "-p",
-  "daoli-cgg-wasm",
-]);
-console.log("\n=== 2b. Verify 0 imports + 0 floats on all 6 release WASMs ===");
-for (const name of [
-  "daoli_kernel_wasm",
-  "daoli_core_wasm",
-  "daoli_stage0_wasm",
-  "daoli_elab_wasm",
-  "daoli_smt_wasm",
-  "daoli_cgg_wasm",
-]) {
-  verifyZeroImportZeroFloatWasm(name);
-}
-run("3. Node 23 Kernel WASM K-ATK gate", nodeBin, [
-  "daoli-wasm/tests/test_kernel_wasm.mjs",
-]);
-run("4. Lean 4.30 K-ATK-12 zero-axiom gate", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_lean4_zero_axiom.py",
-]);
-if (hasSiblingPrc1) {
-  run("5. Node 23 Stage -1 differential harness (PRC1+PRC2+PRC3+FB4+dcert)", nodeBin, [
-    "daoli-wasm/tests/diff_harness.mjs",
-  ]);
-} else {
-  const skipNote = `diff_harness.mjs (sibling prc1-compiler corpus ${p3f01Rel} absent in this checkout)`;
-  console.log(`\n=== 5. Node 23 Stage -1 differential harness ===`);
-  console.log(`SKIPPED: ${skipNote}`);
-  skippedSiblingChecks.push(`Stage 5: ${skipNote}`);
-}
-run("6. Lean 4.30 Step 4 finite refutation zero-axiom gate", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_step4_lean.py",
-]);
-run("7. Node 23 Live landed FB4 RLHF lab trace replay", nodeBin, [
-  "daoli-wasm/tests/test_fb4_live_trace.mjs",
-]);
-run("8. Node 23 Stage 0 WASM compiler & K-ATK-14/playground suite", nodeBin, [
-  "daoli-wasm/tests/test_stage0_wasm.mjs",
-]);
-run("9. Node 23 Phase 4B 3-stage bit-exact self-hosting & K-ATK-15 gate", nodeBin, [
-  "daoli-wasm/tests/test_bootstrap_phase4b.mjs",
-]);
-run("10. Node 23 Phase 4B Dual-Referee compiler proof certificates", nodeBin, [
-  "daoli-wasm/tests/test_phase4b_proofs.mjs",
-]);
-run("11. Lean 4.30 Phase 4B 3-theorem zero-axiom & oracle verification", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_phase4b_proofs.py",
-]);
-run("12. Node 23 Tri-Surface Elaborator & LCF Tactic WASM gate", nodeBin, [
-  "daoli-wasm/tests/test_elab_wasm.mjs",
-]);
-run("13. Lean 4.30 Tri-Surface Elaborator zero-axiom & oracle verification", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_elab_lean.py",
-]);
-run("14. Node 23 SMT Unbounded Situationality & Turn-Seam WASM gate", nodeBin, [
-  "daoli-wasm/tests/test_smt_situationality.mjs",
-]);
-run("15. Lean 4.30 SMT Witness & Farkas zero-axiom verification", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_smt_lean.py",
-]);
-run("16. Lean 4.30 CompCert-lite Operational Simulation zero-axiom verification", "python3", [
-  "-B",
-  "daoli-wasm/scripts/verify_op_sim.py",
-]);
-run("17. Node 23 Python 3rd dcert referee differential gate", nodeBin, [
-  "daoli-wasm/tests/test_referee_py.mjs",
-]);
-run("18. Python 3rd dcert referee unit tests (referee-py)", "python3", [
-  "-B",
-  "-O",
-  "-m",
-  "unittest",
-  "discover",
-  "-s",
-  "daoli-wasm/referee-py",
-  "-p",
-  "test_*.py",
-  "-v",
-]);
-console.log("\n=== 19. Repository hygiene checks (board + lean manifest sync) ===");
-// Both checks are read-only. Preserve each verdict even when the landing queue is occupied.
-let hygienePassed = true;
-for (const args of [
-  ["-B", "tools/research/board.py", "check"],
-  ["-B", "-O", "tools/research/tests/test_lean_manifest_sync.py"],
-]) {
-  console.log("python3", ...args);
-  try {
-    execFileSync("python3", args, { cwd: repoRoot, env, stdio: "inherit" });
-  } catch (error) {
-    hygienePassed = false;
-    console.error(error.message);
+    ]);
+  } else {
+    const skipNote =
+      "prc1_all_67_and_manifest (sibling prc1-compiler corpus absent in this checkout)";
+    skippedSiblingChecks.push(`Stage 1: ${skipNote}`);
+    run(
+      `1. Rust workspace tests (${crateDesc}; skipping prc1_all_67_and_manifest)`,
+      "cargo",
+      [
+        "test",
+        "--manifest-path",
+        "daoli-wasm/Cargo.toml",
+        ...pkgFlags,
+        "--no-fail-fast",
+        "--",
+        "--skip",
+        "prc1_all_67_and_manifest",
+      ],
+    );
   }
 }
 
-if (hasSiblingPrc1) {
-  run("20. Python WASM bridge & Dual-Projection Front-Door (bridge/test_*.py)", "python3", [
-    "-B", "-O", "-m", "unittest", "discover", "-s", "daoli-wasm/bridge", "-p", "test_*.py", "-v",
+if (activeStages.has("2")) {
+  const wasmPkgArgs = plan.wasm_targets.flatMap((w) => [
+    "-p",
+    WASM_PACKAGE_BY_BIN.get(w),
   ]);
-} else {
-  const skipNote =
-    "test_phase3_fresh_envelope (sibling prc1-compiler corpus absent in this checkout)";
-  skippedSiblingChecks.push(`Stage 20: ${skipNote}`);
   run(
-    "20. Python WASM bridge & Dual-Projection Front-Door (bridge/test_*.py; skipping test_phase3_fresh_envelope)",
-    "python3",
+    `2. Build ${plan.wasm_targets.length} zero-WASI release WASM artifact(s)`,
+    "cargo",
     [
-      "-B",
-      "-O",
-      "-c",
-      [
-        "import sys, unittest",
-        'suite = unittest.defaultTestLoader.discover("daoli-wasm/bridge", pattern="test_*.py")',
-        "def filter_suite(s):",
-        "    out = unittest.TestSuite()",
-        "    for item in s:",
-        "        if isinstance(item, unittest.TestSuite):",
-        "            out.addTest(filter_suite(item))",
-        '        elif getattr(item, "_testMethodName", None) == "test_phase3_fresh_envelope":',
-        '            print("SKIP test_phase3_fresh_envelope (sibling prc1-compiler absent)")',
-        "        else:",
-        "            out.addTest(item)",
-        "    return out",
-        "res = unittest.TextTestRunner(verbosity=2).run(filter_suite(suite))",
-        "sys.exit(0 if res.wasSuccessful() else 1)",
-      ].join("\n"),
+      "build",
+      "--manifest-path",
+      "daoli-wasm/Cargo.toml",
+      "--release",
+      "--target",
+      "wasm32-unknown-unknown",
+      ...wasmPkgArgs,
     ],
   );
 }
 
-run("21. CGG v3.1 WASM & differential parity gate", nodeBin, [
-  "daoli-wasm/cgg/test_cgg_wasm.mjs",
-]);
-const cggWasmSrc = path.join(
-  daoliWasmDir,
-  "target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
-);
-const cggWasmMirror = path.join(
-  daoliWasmDir,
-  "cgg/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
-);
-mkdirSync(path.dirname(cggWasmMirror), { recursive: true });
-copyFileSync(cggWasmSrc, cggWasmMirror);
-const guardedRuntimeDir = path.join(repoRoot, "experiments/guarded-alignment-runtime");
-run(
-  "21b. CGG v3.1 Python vs WASM differential tests (test_cgg.py)",
-  "python3",
-  ["-B", "-O", "-m", "unittest", "experiments/guarded-alignment-runtime/tests/test_cgg.py"],
-  repoRoot,
-  {
-    PYTHONPATH: process.env.PYTHONPATH
-      ? `${guardedRuntimeDir}:${process.env.PYTHONPATH}`
-      : guardedRuntimeDir,
-  },
-);
+if (activeStages.has("2b")) {
+  console.log(
+    `\n=== 2b. Verify 0 imports + 0 floats on ${plan.wasm_targets.length} release WASM(s) ===`,
+  );
+  for (const name of plan.wasm_targets) {
+    verifyZeroImportZeroFloatWasm(name);
+  }
+}
+
+if (activeStages.has("3")) {
+  run("3. Node 23 Kernel WASM K-ATK gate", nodeBin, [
+    "daoli-wasm/tests/test_kernel_wasm.mjs",
+  ]);
+}
+if (activeStages.has("4")) {
+  run("4. Lean 4.30 K-ATK-12 zero-axiom gate", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_lean4_zero_axiom.py",
+  ]);
+}
+if (activeStages.has("5")) {
+  if (hasSiblingPrc1) {
+    run("5. Node 23 Stage -1 differential harness (PRC1+PRC2+PRC3+FB4+dcert)", nodeBin, [
+      "daoli-wasm/tests/diff_harness.mjs",
+    ]);
+  } else {
+    const skipNote = `diff_harness.mjs (sibling prc1-compiler corpus ${p3f01Rel} absent in this checkout)`;
+    console.log(`\n=== 5. Node 23 Stage -1 differential harness ===`);
+    console.log(`SKIPPED: ${skipNote}`);
+    skippedSiblingChecks.push(`Stage 5: ${skipNote}`);
+  }
+}
+if (activeStages.has("6")) {
+  run("6. Lean 4.30 Step 4 finite refutation zero-axiom gate", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_step4_lean.py",
+  ]);
+}
+if (activeStages.has("7")) {
+  run("7. Node 23 Live landed FB4 RLHF lab trace replay", nodeBin, [
+    "daoli-wasm/tests/test_fb4_live_trace.mjs",
+  ]);
+}
+if (activeStages.has("8")) {
+  run("8. Node 23 Stage 0 WASM compiler & K-ATK-14/playground suite", nodeBin, [
+    "daoli-wasm/tests/test_stage0_wasm.mjs",
+  ]);
+}
+if (activeStages.has("9")) {
+  run("9. Node 23 Phase 4B 3-stage bit-exact self-hosting & K-ATK-15 gate", nodeBin, [
+    "daoli-wasm/tests/test_bootstrap_phase4b.mjs",
+  ]);
+}
+if (activeStages.has("10")) {
+  run("10. Node 23 Phase 4B Dual-Referee compiler proof certificates", nodeBin, [
+    "daoli-wasm/tests/test_phase4b_proofs.mjs",
+  ]);
+}
+if (activeStages.has("11")) {
+  run("11. Lean 4.30 Phase 4B 3-theorem zero-axiom & oracle verification", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_phase4b_proofs.py",
+  ]);
+}
+if (activeStages.has("12")) {
+  run("12. Node 23 Tri-Surface Elaborator & LCF Tactic WASM gate", nodeBin, [
+    "daoli-wasm/tests/test_elab_wasm.mjs",
+  ]);
+}
+if (activeStages.has("13")) {
+  run("13. Lean 4.30 Tri-Surface Elaborator zero-axiom & oracle verification", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_elab_lean.py",
+  ]);
+}
+if (activeStages.has("14")) {
+  run("14. Node 23 SMT Unbounded Situationality & Turn-Seam WASM gate", nodeBin, [
+    "daoli-wasm/tests/test_smt_situationality.mjs",
+  ]);
+}
+if (activeStages.has("15")) {
+  run("15. Lean 4.30 SMT Witness & Farkas zero-axiom verification", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_smt_lean.py",
+  ]);
+}
+if (activeStages.has("16")) {
+  run("16. Lean 4.30 CompCert-lite Operational Simulation zero-axiom verification", "python3", [
+    "-B",
+    "daoli-wasm/scripts/verify_op_sim.py",
+  ]);
+}
+if (activeStages.has("17")) {
+  run("17. Node 23 Python 3rd dcert referee differential gate", nodeBin, [
+    "daoli-wasm/tests/test_referee_py.mjs",
+  ]);
+}
+if (activeStages.has("18")) {
+  run("18. Python 3rd dcert referee unit tests (referee-py)", "python3", [
+    "-B",
+    "-O",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "daoli-wasm/referee-py",
+    "-p",
+    "test_*.py",
+    "-v",
+  ]);
+}
+
+let hygienePassed = true;
+if (activeStages.has("19")) {
+  console.log("\n=== 19. Repository hygiene checks (board + lean manifest sync) ===");
+  // Both checks are read-only. Preserve each verdict even when the landing queue is occupied.
+  for (const args of [
+    ["-B", "tools/research/board.py", "check"],
+    ["-B", "-O", "tools/research/tests/test_lean_manifest_sync.py"],
+  ]) {
+    console.log("python3", ...args);
+    try {
+      execFileSync("python3", args, { cwd: repoRoot, env, stdio: "inherit" });
+    } catch (error) {
+      hygienePassed = false;
+      console.error(error.message);
+    }
+  }
+}
+
+if (activeStages.has("20")) {
+  if (hasSiblingPrc1) {
+    run("20. Python WASM bridge & Dual-Projection Front-Door (bridge/test_*.py)", "python3", [
+      "-B", "-O", "-m", "unittest", "discover", "-s", "daoli-wasm/bridge", "-p", "test_*.py", "-v",
+    ]);
+  } else {
+    const skipNote =
+      "test_phase3_fresh_envelope (sibling prc1-compiler corpus absent in this checkout)";
+    skippedSiblingChecks.push(`Stage 20: ${skipNote}`);
+    run(
+      "20. Python WASM bridge & Dual-Projection Front-Door (bridge/test_*.py; skipping test_phase3_fresh_envelope)",
+      "python3",
+      [
+        "-B",
+        "-O",
+        "-c",
+        [
+          "import sys, unittest",
+          'suite = unittest.defaultTestLoader.discover("daoli-wasm/bridge", pattern="test_*.py")',
+          "def filter_suite(s):",
+          "    out = unittest.TestSuite()",
+          "    for item in s:",
+          "        if isinstance(item, unittest.TestSuite):",
+          "            out.addTest(filter_suite(item))",
+          '        elif getattr(item, "_testMethodName", None) == "test_phase3_fresh_envelope":',
+          '            print("SKIP test_phase3_fresh_envelope (sibling prc1-compiler absent)")',
+          "        else:",
+          "            out.addTest(item)",
+          "    return out",
+          "res = unittest.TextTestRunner(verbosity=2).run(filter_suite(suite))",
+          "sys.exit(0 if res.wasSuccessful() else 1)",
+        ].join("\n"),
+      ],
+    );
+  }
+}
+
+if (activeStages.has("21")) {
+  run("21. CGG v3.1 WASM & differential parity gate", nodeBin, [
+    "daoli-wasm/cgg/test_cgg_wasm.mjs",
+  ]);
+}
+if (activeStages.has("21") || activeStages.has("21b")) {
+  const cggWasmSrc = path.join(
+    daoliWasmDir,
+    "target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
+  );
+  const cggWasmMirror = path.join(
+    daoliWasmDir,
+    "cgg/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm",
+  );
+  if (existsSync(cggWasmSrc)) {
+    mkdirSync(path.dirname(cggWasmMirror), { recursive: true });
+    copyFileSync(cggWasmSrc, cggWasmMirror);
+  }
+}
+if (activeStages.has("21b")) {
+  const guardedRuntimeDir = path.join(repoRoot, "experiments/guarded-alignment-runtime");
+  run(
+    "21b. CGG v3.1 Python vs WASM differential tests (test_cgg.py)",
+    "python3",
+    ["-B", "-O", "-m", "unittest", "experiments/guarded-alignment-runtime/tests/test_cgg.py"],
+    repoRoot,
+    {
+      PYTHONPATH: process.env.PYTHONPATH
+        ? `${guardedRuntimeDir}:${process.env.PYTHONPATH}`
+        : guardedRuntimeDir,
+    },
+  );
+}
 
 if (hygienePassed) {
   if (skippedSiblingChecks.length > 0) {
@@ -368,7 +761,7 @@ if (hygienePassed) {
     }
   }
   console.log(
-    `\nALL 21 UNIFIED DAOLI-WASM VERIFICATION STAGES PASSED${skippedSiblingChecks.length > 0 ? " (non-sibling checks)" : ""}.`,
+    `\nPASSED ${plan.selected_stages.length} SELECTED DAOLI-WASM VERIFICATION STAGE(S) [mode=${plan.mode}, tier=${plan.tier}]${skippedSiblingChecks.length > 0 ? " (non-sibling checks)" : ""}.`,
   );
 } else {
   console.error("\nStage 19 repository hygiene failed.");

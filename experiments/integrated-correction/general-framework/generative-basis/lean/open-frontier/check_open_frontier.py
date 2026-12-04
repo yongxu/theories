@@ -51,13 +51,23 @@ ZERO_AXIOM_MODULES = frozenset({
     "OpenFrontier.EvolvingCertificatesCore",
 })
 
+BARREL_MODULES = frozenset({
+    "OpenFrontier.EvolvingCertificatesCore",
+    "OpenFrontier.NonMarkovRobustness",
+    "OpenFrontier.BasinSelectionFirewall",
+    "OpenFrontier.InfiniteDimAndRecovery",
+})
+
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (
         "Std", "Mathlib", "OperationalSpace", "ProbabilityCore", "ObservationalChannels",
         "RealDynamics", "FreeEnergyReals",
         "ExpectedFreeEnergyReals", "QuantumOperatorLayer", "UniversalKernel", "ResourceSpectrum",
         "PassThrough", "OverlappingBoundaries", "OpenConcern", "ScaleIrreducibility",
-        "ConstructiveSynthesis", "OpenFrontier.EvolvingCertificates", "OpenFrontier.NonMarkovRobustness",
+        "ConstructiveSynthesis", "OpenFrontier.EvolvingCertificates",
+        "OpenFrontier.NonMarkovRobustnessTheory", "OpenFrontier.NonMarkovRobustnessWitnesses",
+        "OpenFrontier.NonMarkovRobustness",
+        "OpenFrontier.BasinSelectionFirewallTheory", "OpenFrontier.BasinSelectionFirewallWitnesses",
         "OpenFrontier.BasinSelectionFirewall", "OpenFrontier.InfiniteDimAndRecovery",
         "OpenFrontier.AsymmetricZhige", "OpenFrontier.Synthesis",
     ),
@@ -79,6 +89,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         layer="L1-L3-constructive",
         package="BecomingConstructive",
         argv=argv,

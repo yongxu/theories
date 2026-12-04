@@ -999,6 +999,7 @@ def scan_package_module(
     data: bytes,
     *,
     expect_import_only: bool = False,
+    expect_empty_barrel: bool = False,
     allow_private: bool = False,
     ban_metaprogramming: bool = False,
     allow_unscoped_notation: bool = True,
@@ -1033,7 +1034,10 @@ def scan_package_module(
         require(import_only, (mod_name, "Root umbrella must hold imports only"))
         return [], []
 
-    registry, private_reg = strict_scan_split(source, target=mod_name)
+    registry, private_reg = strict_scan_split(source, target=mod_name, allow_empty=expect_empty_barrel)
+    if expect_empty_barrel:
+        require(not registry and not private_reg, (mod_name, "Barrel module must not declare constants"))
+        return [], []
     legacy = normalized_legacy_scan(source)
     require(
         not legacy["unnamed_instances"],
@@ -1340,7 +1344,7 @@ def audit_package_environment(
                     matched = True
                     break
                 if kind == "inductive" and any(
-                    suf == f"{ctor}{csuf}"
+                    suf == f"{ctor}{csuf}" or suf in (f"below.{ctor}", f"ibelow.{ctor}")
                     for ctor in ctor_shorts_by_parent.get(p, set())
                     for csuf in CTOR_AUX_SUFFIXES
                 ):
@@ -1666,6 +1670,7 @@ def run_package_check(
     required_declarations: dict[str, tuple[str, ...] | list[str]] | tuple[str, ...] | list[str] = (),
     strict_env_audit: bool = True,
     expect_empty_root_barrel: bool = True,
+    barrel_modules: frozenset[str] | set[str] | tuple[str, ...] = (),
     layer: str = "periphery",
     package: str | None = None,
     tampers_file: Path | None = None,
@@ -1699,6 +1704,7 @@ def run_package_check(
 
     pkg_modules = list(submodules) + ([target] if target not in submodules else [])
     zero_set = frozenset(zero_axiom_modules)
+    barrel_set = frozenset(barrel_modules)
     rules = isolation_rules or {}
     ban_meta = bool(rules.get("ban_metaprogramming", False))
     allow_unscoped = bool(rules.get("allow_unscoped_notation", True))
@@ -1836,6 +1842,7 @@ def run_package_check(
                 mod,
                 sources[mod],
                 expect_import_only=is_root_barrel,
+                expect_empty_barrel=(mod in barrel_set),
                 allow_private=allow_priv,
                 ban_metaprogramming=ban_meta,
                 allow_unscoped_notation=allow_unscoped,

@@ -228,11 +228,11 @@ theorem dissipation_depth_ceiling (k q S_ext μ : Nat)
         | succ t ih =>
             have hSup := (run.stepOk t).2.1
             have hInPlus : run.inflow0 t + deficit ≤ q := by
-              have h1 : k * μ + (run.inflow0 t + deficit) ≤ k * μ + q := by
-                rw [← Nat.add_assoc]
+              have h1 : (run.inflow0 t + deficit) + k * μ ≤ q + k * μ := by
+                rw [Nat.add_comm _ (k * μ), Nat.add_comm q (k * μ), ← Nat.add_assoc]
                 calc k * μ + run.inflow0 t + deficit ≤ S_ext + deficit := Nat.add_le_add_right hSup deficit
                   _ = k * μ + q := add_sub_of_le (Nat.le_of_lt hLt)
-              exact Nat.le_of_add_le_add_left h1
+              exact le_of_add_le_add_right (k * μ) h1
             have hCons := catalyticPrefixReserve_step_full run t
             have hSum1 : catalyticPrefixReserve run (t + 1) k + q + deficit ≤
                 catalyticPrefixReserve run t k + q := by

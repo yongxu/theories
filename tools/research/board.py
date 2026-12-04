@@ -433,7 +433,7 @@ def check(base='main', root=ROOT, reach=None) -> dict:
             if was[0].get('state') in ('landed', 'left'):
                 if (meta, body) != was:
                     errors.append(f'{FOLDER}/{now}: a {was[0]["state"]} clause never changes')
-            elif meta.get('state') != was[0].get('state') and meta.get('state') not in MOVES.get(was[0].get('state'), ()):
+            elif was[0].get('state') in STATES and meta.get('state') != was[0].get('state') and meta.get('state') not in MOVES.get(was[0].get('state'), ()):
                 errors.append(f'{FOLDER}/{now}: state {was[0].get("state")} cannot become {meta.get("state")}')
             if now.startswith('queue/archive/') and meta.get('state') not in ('landed', 'left'):
                 errors.append(f'{FOLDER}/{now}: only a landed or left clause moves to the archive')

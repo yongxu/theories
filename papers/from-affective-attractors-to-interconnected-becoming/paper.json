@@ -1,0 +1,17 @@
+{
+  "id": "paper14",
+  "series_number": 14,
+  "title": "从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事",
+  "language": "zh",
+  "row": "EA4",
+  "status": "on_main",
+  "directory": "papers/from-affective-attractors-to-interconnected-becoming",
+  "manuscripts": [
+    "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/from-affective-attractors-to-interconnected-becoming/citations.json",
+  "verifier": "papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py",
+  "notes": "Unified 3-act synthesis of EA1+EA2+EA3 (113 Lean theorems, 2,720 pre-registered lab episodes, 38/38 verified anchors across 6 Lean files & 3 receipts, Astra R19 ACCEPT). The frozen standalone manuscript carries pre-catalog working label Paper 11; HC-TRAIN-13 registers EA4 at series_number 14 behind CFP2 (Paper 11), CFP3 (Paper 12), and ES1 (Paper 13).",
+  "core_topics": "`EA1+EA2+EA3` 三部曲统一综合（`113` 条定理、`2,720` 预注册实验局、`38/38` 跨包锚点，冻结稿内工作标签为 Paper 11）"
+}

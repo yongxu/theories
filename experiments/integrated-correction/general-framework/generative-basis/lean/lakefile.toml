@@ -337,6 +337,11 @@ srcDir = "inevitable-laws"
 roots = ["InevitableLaws"]
 
 [[lean_lib]]
+name = "MultiObserverNoGo"
+srcDir = "multi-observer-nogo"
+roots = ["MultiObserverNoGo"]
+
+[[lean_lib]]
 name = "AlgebraicCancellation"
 srcDir = "algebraic-cancellation"
 roots = ["AlgebraicCancellation"]
