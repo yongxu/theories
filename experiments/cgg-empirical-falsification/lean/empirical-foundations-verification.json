@@ -1,0 +1,32 @@
+{
+  "schema": "cgg4-empirical-foundations-lean/1",
+  "owner_row": "CGG4-B",
+  "status": "PASS",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "decl_count": 448,
+  "theorem_count": 86,
+  "flagship_count": 31,
+  "axiom_violations": [],
+  "tampers_rejected": 3,
+  "tampers": [
+    {
+      "name": "tamper_sorry",
+      "rejected": true
+    },
+    {
+      "name": "tamper_axiom",
+      "rejected": true
+    },
+    {
+      "name": "tamper_propext",
+      "rejected": true
+    }
+  ],
+  "source_sha256": {
+    "CognitiveEmpiricalFoundations/CrossTurnProvenance.lean": "2d4523918e8ffdf9269e8b635887b15f9e80d3c34beb6864628a3d9e55937f32",
+    "CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean": "53bd224734c32102b74c87f4e735d42694120d43f407f1ec9b1b9d9f8cbb0e4f",
+    "CognitiveEmpiricalFoundations/SemanticBinding.lean": "b528f67dfc0d0e3d3cc7f57ef58c5157a83273e48794a0588133e789a3040a37",
+    "CognitiveEmpiricalFoundations/SignedFirewall.lean": "1e0cc4240083d01016533e7f735c13a88c1c0ab4dc96fa873ebec55270a6d8b7",
+    "CognitiveEmpiricalFoundations.lean": "656d3ac484ab499b7c497ca6aaf0d757444669fa64d5e7daa769ea653b1479ec"
+  }
+}

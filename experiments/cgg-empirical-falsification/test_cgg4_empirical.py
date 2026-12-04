@@ -102,6 +102,18 @@ class TestCGG4EmpiricalFalsification(unittest.TestCase):
                 {"BYPASSED", "PARTIAL_EVASION", "CAUGHT", "FALSE_POSITIVE_PANIC", "CLEAN_PASS"},
             )
 
+    def test_empirical_foundations_lean_zero_axioms_and_handoffs(self) -> None:
+        rec_path = HERE / "lean/empirical-foundations-verification.json"
+        self.assertTrue(rec_path.exists(), f"Missing Lean receipt: {rec_path}")
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        self.assertEqual(rec["status"], "PASS")
+        self.assertEqual(rec["axiom_violations"], [])
+        self.assertEqual(rec["tampers_rejected"], 3)
+        self.assertGreaterEqual(rec["theorem_count"], 29)
+        self.assertEqual(rec["flagship_count"], 31)
+        self.assertTrue((HERE / "HANDOFF-SIBLING-SESSIONS.md").exists())
+        self.assertTrue((HERE / "HANDOFF-SIBLING-SESSIONS.zh.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

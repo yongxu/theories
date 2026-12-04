@@ -13,3 +13,17 @@
 1. **No premature core edits:** Keep core `Becoming.*`, `CognitiveGrammar.*`, `CognitiveSubstrate.*`, `CognitiveGrammarAlignment.*`, `daoli-wasm/`, and `tools/daoli.py` untouched while `CGG4` runs its full empirical falsification battery (`hard collision` / `硬碰硬`).
 2. **Pluralistic Classical Chinese stance (Firewall against glyph absolutism):** Classical Chinese usage reflects how specific historical authors expressed and understood concepts within diverse grammatical patterns (`意动`, `使动`, `兼语`, `互文`, `宾语前置`, `名作动`, `否定作用域`, `反讽`) and philosophical schools (Daoism, Confucianism, Mohism, Legalism, Strategists, Yizhuan). Never treat CGG's current frozen glyph dictionary as canonical over ancient authors; explicitly expose divergences to design the cleanest generalization.
 3. **Global-first diagnosis before refactoring:** Complete all three real-world battle fronts (authentic NL + multi-tradition Classical Chinese + blind cross-model back-translation, real 320 AgentDojo + 30 Haiku trajectory replay, and live cross-model adversarial red-teaming), then synthesize the exact empirical walls into a prioritized refactor roadmap feeding Options A, B, and Tier-3 Rosetta design.
+
+---
+
+## Follow-Up Directive (`2026-12-04T20:27:48+07:00`)
+
+Following completion of the pre-registered `Option C` empirical falsification battery (`CGG4` on local `main` @ `b896703999`), Ren asked to check what sibling sessions are already advancing and split the work:
+
+> 都要做。我不确定现在其他的 session 有没有在做，你先看一下。然后我建议你继续推进数学底座，然后把其他的两项交给其他的 session 来完成。
+
+### Worktree Allocation Verified Before Starting `CGG4-B`
+- `CGG2` (`e8415f5f`) actively completing Option B Part 1 (`SemiringFieldFiber`, `ComputationFiber`, `KernelUnification.lean`, `HostBridge.lean`, `125`-theorem v4 benchmark) under `experiments/cognitive-grammar-dissection/**`.
+- `tw-m3-lean` actively working on `becoming/Becoming/*.lean`; `tw-m6b-rosetta` actively editing `tools/daoli.py` & `tools/research/gate.py`.
+- **`CGG4-B` (`antigravity/cgg4-empirical-falsification-20261204`)** therefore builds the disjoint, `Init`-only `0`-axiom Lean 4 package **`CognitiveEmpiricalFoundations`** under `experiments/cgg-empirical-falsification/lean/` formalizing the 4 empirically discovered mathematical breakthroughs from `Option C` (`SemanticBinding`, `SignedFirewall`, `CrossTurnProvenance`, `PluralClassicalGrammar`) plus self-contained handoff briefs for `CGG1` (Option A compiler/WASM), `tw-m6b-rosetta`/`PRC2` (Tier-3 Rosetta), and `CGG2` (Option B integration), queued cleanly for `HC1`.
+
