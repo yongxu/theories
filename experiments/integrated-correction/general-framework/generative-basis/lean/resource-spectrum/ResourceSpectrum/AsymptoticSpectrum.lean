@@ -2645,19 +2645,19 @@ noncomputable def spectralReductionToWillems {α : Type u} {X : Type v} {U : Typ
     (R : ResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
-    (hDrawPos : ∀ u y, 0 < Φ.eval (D.draw u y))
-    (hSupPos : ∀ u y, 0 < Φ.eval (D.supply u y)) :
+    (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
+    (hSupPos : ∀ u y, 0 < Φ.eval (D.outRate u y)) :
     OperationalSpace.Willems.RelDissipative X U Y where
   step := D.step
   out := D.out
   storage := fun x => Real.log (Φ.eval (D.storage x))
-  supplyRate := fun u y => Real.log (Φ.eval (D.draw u y)) - Real.log (Φ.eval (D.supply u y))
+  supplyRate := fun u y => Real.log (Φ.eval (D.inRate u y)) - Real.log (Φ.eval (D.outRate u y))
   dissipative := fun x u x' hstep => by
     have hD := Φ.mono (D.dissipative x u x' hstep)
-    change Φ.eval (R.mul (D.storage x') (D.supply u (D.out x u))) ≤
-      Φ.eval (R.mul (D.storage x) (D.draw u (D.out x u))) at hD
+    change Φ.eval (R.mul (D.storage x') (D.outRate u (D.out x u))) ≤
+      Φ.eval (R.mul (D.storage x) (D.inRate u (D.out x u))) at hD
     rw [Φ.map_mul, Φ.map_mul] at hD
-    have hLPos : 0 < Φ.eval (D.storage x') * Φ.eval (D.supply u (D.out x u)) :=
+    have hLPos : 0 < Φ.eval (D.storage x') * Φ.eval (D.outRate u (D.out x u)) :=
       mul_pos (hStorPos x') (hSupPos u (D.out x u))
     have hLog := Real.log_le_log hLPos hD
     rw [Real.log_mul (hStorPos x').ne' (hSupPos u (D.out x u)).ne',
@@ -2665,7 +2665,7 @@ noncomputable def spectralReductionToWillems {α : Type u} {X : Type v} {U : Typ
     linarith
 
 /-- **Kernel Viability Certification from Resource Reduction (`spectralReduction_sublevel_certifies_kernel`):**
-under resource neutrality `draw ≤ supply` on allowed inputs, every guarded logarithmic storage
+under resource neutrality `inRate ≤ outRate` on allowed inputs, every guarded logarithmic storage
 sublevel certifies eternal `Becoming.Viability.Kernel` via
 `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`. -/
 theorem spectralReduction_sublevel_certifies_kernel
@@ -2673,10 +2673,10 @@ theorem spectralReduction_sublevel_certifies_kernel
     (R : ResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
-    (hDrawPos : ∀ u y, 0 < Φ.eval (D.draw u y))
-    (hSupPos : ∀ u y, 0 < Φ.eval (D.supply u y))
+    (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
+    (hSupPos : ∀ u y, 0 < Φ.eval (D.outRate u y))
     {Allowed : X → U → Prop}
-    (hNeutral : ∀ x u, Allowed x u → R.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutral : ∀ x u, Allowed x u → R.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     (Bound : ℝ) {guard : X → Prop}
     (hGuard : ∀ x, Real.log (Φ.eval (D.storage x)) ≤ Bound → guard x)
     {x : X} (hx : Real.log (Φ.eval (D.storage x)) ≤ Bound) :
@@ -2686,8 +2686,8 @@ theorem spectralReduction_sublevel_certifies_kernel
   let W := spectralReductionToWillems R Φ D hStorPos hDrawPos hSupPos
   have hSupply : ∀ x₀ u, Allowed x₀ u → W.supplyRate u (W.out x₀ u) ≤ 0 := by
     intro x₀ u hA
-    change Real.log (Φ.eval (D.draw u (D.out x₀ u))) -
-        Real.log (Φ.eval (D.supply u (D.out x₀ u))) ≤ 0
+    change Real.log (Φ.eval (D.inRate u (D.out x₀ u))) -
+        Real.log (Φ.eval (D.outRate u (D.out x₀ u))) ≤ 0
     have hLe := Φ.mono (hNeutral x₀ u hA)
     have hLog := Real.log_le_log (hDrawPos u (D.out x₀ u)) hLe
     linarith

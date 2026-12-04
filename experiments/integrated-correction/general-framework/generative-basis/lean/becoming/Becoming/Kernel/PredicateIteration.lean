@@ -1,4 +1,5 @@
 import Becoming.Prelude
+import Becoming.Kernel.Modal
 
 /-!
 # PredicateIteration: finite bounds on repeated steps on predicates
@@ -206,6 +207,56 @@ def iterDecidable {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop} (start 
     ∀ n y, Decidable (iter Φ V₀ n y)
   | 0 => start
   | n + 1 => step (iter Φ V₀ n) (iterDecidable start step n)
+
+/-- Let a monotone step take its start into itself, let every class inside its own step lie inside
+the start, and let a list hold every state of the start. Then a state is in the iterate at the
+list's length exactly when some class the step preserves holds it: `Kernel.Modal.Gfp` of the step.
+From `iter_largest`. -/
+theorem iter_iff_gfp_of_bounded {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (start : ∀ y, Φ V₀ y → V₀ y)
+    (bounded : ∀ K : S → Prop, (∀ y, K y → Φ K y) → ∀ y, K y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
+    iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
+  match iter_largest mono start within with
+  | ⟨_, post, largest⟩ =>
+    ⟨fun kept => ⟨iter Φ V₀ all.length, post, kept⟩,
+     fun ⟨K, postK, held⟩ => largest K (bounded K postK) postK y held⟩
+
+/-- **The exact boundary.** For a monotone step that takes its start into itself, with a list
+holding every state of the start: the iterate at the list's length and `Kernel.Modal.Gfp` of the
+step agree at every state exactly when every class inside its own step lies inside the start. -/
+theorem iter_iff_gfp_iff_bounded {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (start : ∀ y, Φ V₀ y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) :
+    (∀ y, iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y) ↔
+      ∀ K : S → Prop, (∀ y, K y → Φ K y) → ∀ y, K y → V₀ y :=
+  ⟨fun agree K postK y held =>
+     match iter_largest mono start within with
+     | ⟨inStart, _, _⟩ => inStart y ((agree y).mpr ⟨K, postK, held⟩),
+   fun bounded => iter_iff_gfp_of_bounded mono start bounded within⟩
+
+/-- If a monotone step yields only states of the start and a list holds every state of the start,
+a state is in the iterate at the list's length exactly when some class the step preserves holds
+it: `Kernel.Modal.Gfp` of the step. The case of `iter_iff_gfp_of_bounded` where the step's values
+lie in the start, so every class inside its own step does. -/
+theorem iter_iff_gfp {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
+    iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
+  iter_iff_gfp_of_bounded mono (inside V₀) (fun K postK z hz => inside K z (postK z hz)) within y
+
+/-- **On a listed start the kernel is decided.** Let a monotone step yield only states of the
+start, let a list hold every state of the start, let the start be decided at each state, and let
+the step take classes decided at each state to such classes. Then membership of
+`Kernel.Modal.Gfp` of the step is decided at each state: it is decided for the iterate at the
+list's length (`iterDecidable`) and carried over by `iter_iff_gfp`. -/
+def gfpDecidable {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (start : ∀ y, Decidable (V₀ y))
+    (step : ∀ X : S → Prop, (∀ y, Decidable (X y)) → ∀ y, Decidable (Φ X y)) (y : S) :
+    Decidable (Kernel.Modal.Gfp Φ y) :=
+  @decidable_of_decidable_of_iff _ _ (iterDecidable start step all.length y)
+    (iter_iff_gfp mono inside within y)
 
 /-! ## Steps on implications to a proposition -/
 

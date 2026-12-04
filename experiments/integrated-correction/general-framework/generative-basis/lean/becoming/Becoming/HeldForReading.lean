@@ -1,6 +1,7 @@
 import Becoming.ShownOrder
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
+import Becoming.LegacyPrelude
 
 /-!
 # An act held for a reading

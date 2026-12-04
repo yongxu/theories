@@ -1,6 +1,6 @@
 import Becoming.Frame
 import Becoming.Viability
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 import Mathlib.Order.FixedPoints
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic

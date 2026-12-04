@@ -1,5 +1,6 @@
 import Becoming.GrammarLaws
 import Becoming.Frame
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Finite cycles: where every member has a predecessor, a loop
@@ -71,78 +72,65 @@ universe u
 variable {α : Type u} {xs : List α} {R : α → α → Prop}
 
 /-- An edge of the relation with both endpoints in the list. -/
-def StepIn (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
-  a ∈ xs ∧ b ∈ xs ∧ R a b
+abbrev StepIn (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
+  Kernel.FiniteCounting.StepIn xs R a b
 
 /-- A positive-length path of listed edges. A path from a member to itself is a cycle. -/
 def PathIn (xs : List α) (R : α → α → Prop) : α → α → Prop :=
   «及» (StepIn xs R)
 
 /-- Every member has a predecessor in the list. -/
-def HasPredecessors (xs : List α) (R : α → α → Prop) : Prop :=
-  ∀ x, x ∈ xs → ∃ y, y ∈ xs ∧ R y x
+abbrev HasPredecessors (xs : List α) (R : α → α → Prop) : Prop :=
+  Kernel.FiniteCounting.HasPredecessors xs R
+
+private theorem pathIn_iff_kernelPathIn {xs : List α} {R : α → α → Prop} {a b : α} :
+    PathIn xs R a b ↔ Kernel.FiniteCounting.PathIn xs R a b := by
+  constructor
+  · intro p
+    induction p with
+    | one edge => exact .single edge
+    | more edge _ ih => exact .step edge ih
+  · intro p
+    induction p with
+    | single edge => exact .one edge
+    | step edge _ ih => exact .more edge ih
 
 /-- **Every listed member has a listed predecessor exactly when each lies a positive number
-of steps downstream of some listed cycle, with the whole path inside the list.**
-The forward implication is built from `«遍后则有线»` and `«线有限则入返»` using list membership
-witnesses. It needs no decision of equality. -/
+of steps downstream of some listed cycle, with the whole path inside the list.** -/
 theorem hasPredecessors_iff_reached_from_cycle :
-    HasPredecessors xs R ↔ ∀ x, x ∈ xs → ∃ c, PathIn xs R c c ∧ PathIn xs R c x := by
-  constructor
-  · intro predecessors x member
-    let vertex := {a : α // a ∈ xs}
-    have next : ∀ a : vertex, ∃ b : vertex, R b.val a.val := fun a =>
-      match predecessors a.val a.property with
-      | ⟨b, listed, edge⟩ => ⟨⟨b, listed⟩, edge⟩
-    obtain ⟨g, start, steps⟩ := «遍后则有线» next xs.length ⟨x, member⟩
-    obtain ⟨i, _, toCycle, around⟩ := «线有限则入返» (R := «逆» (StepIn xs R))
-      (l := xs) (g := fun n => (g n).val)
-      (fun n lt => ⟨(g (n + 1)).property, (g n).property, steps n lt⟩)
-      (fun n _ => (g n).property)
-    obtain ⟨n, counted⟩ := «及即迭».mp around
-    have loop : PathIn xs R (g i).val (g i).val :=
-      «及即迭».mpr ⟨n, («迭之逆» (n + 1)).mp counted⟩
-    have onward : WithinClosure (StepIn xs R) (g i).val x :=
-      Eq.subst (motive := fun y => WithinClosure (StepIn xs R) (g i).val y)
-        (congrArg Subtype.val start) («所闭之逆».mp toCycle)
-    exact ⟨(g i).val, loop, onward (PathIn xs R (g i).val)
-      (fun _ _ path edge => «及之传递» path (.one edge)) loop⟩
-  · intro reached x member
-    obtain ⟨c, _, path⟩ := reached x member
-    match «及之末步» path with
-    | .inl edge => exact ⟨c, edge.1, edge.2.2⟩
-    | .inr ⟨y, _, edge⟩ => exact ⟨y, edge.1, edge.2.2⟩
+    HasPredecessors xs R ↔ ∀ x, x ∈ xs → ∃ c, PathIn xs R c c ∧ PathIn xs R c x :=
+  ⟨fun hPred x hx =>
+     match Kernel.FiniteCounting.hasPredecessors_iff_reached_from_cycle.mp hPred x hx with
+     | ⟨c, hLoop, hReach⟩ =>
+       ⟨c, pathIn_iff_kernelPathIn.mpr hLoop, pathIn_iff_kernelPathIn.mpr hReach⟩,
+   fun hReached =>
+     Kernel.FiniteCounting.hasPredecessors_iff_reached_from_cycle.mpr fun x hx =>
+       match hReached x hx with
+       | ⟨c, hLoop, hReach⟩ =>
+         ⟨c, pathIn_iff_kernelPathIn.mp hLoop, pathIn_iff_kernelPathIn.mp hReach⟩⟩
 
 /-- **When every member has a listed predecessor, the list contains a cycle exactly when
 it is nonempty.** -/
 theorem exists_cycle_iff_nonempty (predecessors : HasPredecessors xs R) :
-    (∃ c, PathIn xs R c c) ↔ xs ≠ [] := by
-  constructor
-  · intro ⟨_, loop⟩ empty
-    obtain ⟨_, edge⟩ := «及之首步» loop
-    exact ListTests.not_mem_nil (empty ▸ edge.1)
-  · intro nonempty
-    cases xs with
-    | nil => exact absurd rfl nonempty
-    | cons head tail =>
-      obtain ⟨c, loop, _⟩ := hasPredecessors_iff_reached_from_cycle.mp predecessors head (.head _)
-      exact ⟨c, loop⟩
+    (∃ c, PathIn xs R c c) ↔ xs ≠ [] :=
+  ⟨fun ⟨c, hLoop⟩ =>
+     (Kernel.FiniteCounting.exists_cycle_iff_nonempty predecessors).mp
+       ⟨c, pathIn_iff_kernelPathIn.mp hLoop⟩,
+   fun hNe =>
+     match (Kernel.FiniteCounting.exists_cycle_iff_nonempty predecessors).mpr hNe with
+     | ⟨c, hLoop⟩ => ⟨c, pathIn_iff_kernelPathIn.mpr hLoop⟩⟩
 
 /-- **A listed cycle through a vertex without a self-edge comes back through a different
 listed predecessor, reached from that vertex within the list.** -/
 theorem cycle_has_distinct_predecessor {x : α} (noSelf : ¬ R x x) (loop : PathIn xs R x x) :
-    ∃ y, y ∈ xs ∧ y ≠ x ∧ R y x ∧ PathIn xs R x y := by
-  match «及之末步» loop with
-  | .inl edge => exact absurd edge.2.2 noSelf
-  | .inr ⟨y, path, edge⟩ =>
-    exact ⟨y, edge.1, fun same => noSelf (same ▸ edge.2.2), edge.2.2, path⟩
+    ∃ y, y ∈ xs ∧ y ≠ x ∧ R y x ∧ PathIn xs R x y :=
+  match Kernel.FiniteCounting.cycle_has_distinct_predecessor noSelf (pathIn_iff_kernelPathIn.mp loop) with
+  | ⟨y, hyMem, hyNe, hyR, hPath⟩ => ⟨y, hyMem, hyNe, hyR, pathIn_iff_kernelPathIn.mpr hPath⟩
 
 /-- **A singleton has a predecessor for its sole member exactly when that member has a
 self-edge.** -/
 theorem singleton_hasPredecessors_iff (x : α) : HasPredecessors [x] R ↔ R x x :=
-  ⟨fun predecessors => match predecessors x (.head _) with
-    | ⟨_, listed, edge⟩ => ListTests.mem_singleton_iff.mp listed ▸ edge,
-   fun self _ listed => ⟨x, .head _, (ListTests.mem_singleton_iff.mp listed).symm ▸ self⟩⟩
+  Kernel.FiniteCounting.singleton_hasPredecessors_iff x
 
 /-! ## Loops in time
 

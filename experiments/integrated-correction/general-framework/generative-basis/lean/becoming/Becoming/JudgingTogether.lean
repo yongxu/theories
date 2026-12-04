@@ -3,6 +3,7 @@ import Becoming.Cascade
 import Becoming.GrammarLaws
 import Becoming.Loops
 import Becoming.ReadInTime
+import Becoming.LegacyPrelude
 
 /-!
 # When an odd jury improves on one judge

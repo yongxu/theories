@@ -7,6 +7,7 @@ import Becoming.Viability
 import Becoming.CoreHelpers
 import Becoming.GrammarLaws
 import Becoming.RelSpan
+import Becoming.LegacyPrelude
 
 /-!
 # Causal Abstraction: Interventional Systems, Lax Viability Transfer, and Compositional Bounds

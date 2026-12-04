@@ -9,6 +9,7 @@ import Becoming.CoreHelpers
 import Becoming.DeadlineCore
 import Becoming.SelectionPoolCore
 import Becoming.Significance
+import Becoming.LegacyPrelude
 
 /-!
 # Unified Drawdown: Local Accounts, Pre-Overdraw Bridges, and Temporal Aliasing

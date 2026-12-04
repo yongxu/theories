@@ -129,16 +129,17 @@ def RelDissipative.toProcess {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) (Allowed : X → U → Prop) : Generative.Process X U :=
   ⟨fun x u x' => Allowed x u ∧ C.step x u x'⟩
 
-/-- A Willems component as a kernel component: the signed supply rate is the kernel's `draw`, and
-the kernel's `supply` is zero. Kernel neutrality `draw ≤ supply` is then `supplyRate ≤ 0`. -/
+/-- A Willems component as a kernel component: the signed supply rate is the kernel's `inRate`,
+and the kernel's `outRate` is zero. Kernel neutrality `inRate ≤ outRate` is then
+`supplyRate ≤ 0`. -/
 noncomputable def RelDissipative.toKernel {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) :
     Becoming.Kernel.DissipativeOpen.DiscreteDissipative ℝ realScale X U Y where
   step := C.step
   out := C.out
   storage := C.storage
-  draw := C.supplyRate
-  supply := fun _ _ => 0
+  inRate := C.supplyRate
+  outRate := fun _ _ => 0
   dissipative := fun x u x' h => by
     have hd := C.dissipative x u x' h
     show C.storage x' + 0 ≤ C.storage x + C.supplyRate u (C.out x u)

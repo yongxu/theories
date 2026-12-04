@@ -2,7 +2,7 @@
 # Core Kernel I — Lawvere Cartesian Diagonal Core (`Becoming.Kernel.Diagonal`)
 
 Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only Lawvere diagonal nucleus
-depending solely on `Becoming.Prelude`, strictly separated from finite pigeonhole counting (which
+with zero imports, strictly separated from finite pigeonhole counting (which
 lives in `Becoming.Kernel.FiniteCounting`).
 
 Formalizes:

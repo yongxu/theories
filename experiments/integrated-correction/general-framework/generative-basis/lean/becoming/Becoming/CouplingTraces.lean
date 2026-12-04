@@ -1,5 +1,6 @@
 import Becoming.FormedLoops
 import Becoming.Frame
+import Becoming.LegacyPrelude
 
 /-!
 # Coupling traces: couplings read as the steps of a process

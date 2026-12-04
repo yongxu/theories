@@ -1,6 +1,7 @@
 import Becoming.Commuting
 import Becoming.Exclusion
 import Becoming.SetPointOptimum
+import Becoming.LegacyPrelude
 
 /-!
 # What free-energy minimization does not guarantee

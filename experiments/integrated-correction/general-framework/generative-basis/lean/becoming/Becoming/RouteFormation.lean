@@ -1,5 +1,6 @@
 import Becoming.CodeAcquisition
 import Becoming.Courses
+import Becoming.LegacyPrelude
 
 /-!
 # Route formation: building an operation from generic connectors and testing it on records

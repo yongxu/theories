@@ -5,6 +5,7 @@ import Becoming.PremiseRecognition
 import Becoming.PerformativeRecognition
 import Becoming.Horizon
 import Becoming.PacedStock
+import Becoming.LegacyPrelude
 
 /-!
 # Cross-Seam Unification Loop (`Becoming.SeamLoop`)

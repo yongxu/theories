@@ -405,11 +405,6 @@ def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
     (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
   ⟨fun s => g.apply (f.apply s)⟩
 
-/-- View a `Becoming.AdmissibleMap` as a `Becoming.Kernel.Modal.AdmissibleMap`. -/
-def AdmissibleMap.toKernelMap {S : Type u} {T : Type v}
-    (f : AdmissibleMap S T) : _root_.Becoming.Kernel.Modal.AdmissibleMap S T :=
-  ⟨f.apply⟩
-
 /-- Contextual indistinguishability across `live : C → S → Prop`: the kernel's `Kernel.Modal.ContextEq`. -/
 abbrev ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
   _root_.Becoming.Kernel.Modal.ContextEq live s t
@@ -453,22 +448,22 @@ theorem ParamIndependent.admits_rival {D : Type u} {V : Type v} {law : D → V �
     law d v₀ ∧ ¬ Target v₀ :=
   _root_.Becoming.Kernel.Modal.ParamIndep.admits_rival ind holds fails
 
-/-- Universal `not_entails`: if `law` is independent of `V` and some `v₀` violates `Target`, then any
+/-- Universal `false_of_entails`: if `law` is independent of `V` and some `v₀` violates `Target`, then any
 `law` entailing `Target` holds of no `d` at any `v`. -/
-theorem ParamIndependent.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}
+theorem ParamIndependent.false_of_entails {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : V → Prop}
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails ind entails fails
+  _root_.Becoming.Kernel.Modal.ParamIndep.false_of_entails ind entails fails
 
-/-- Instance-dependent `not_entails` for `Target : D → V → Prop`. -/
-theorem ParamIndependent.not_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+/-- Instance-dependent `false_of_entails_dep` for `Target : D → V → Prop`. -/
+theorem ParamIndependent.false_of_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : D → V → Prop}
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails_dep ind entails fails
+  _root_.Becoming.Kernel.Modal.ParamIndep.false_of_entails_dep ind entails fails
 
 /-- Refutation form: no satisfiable parameter-independent law entails `Target` when a counter-parameter exists. -/
 theorem ParamIndependent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}

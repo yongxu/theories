@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 import Becoming.RelSpan
+import Becoming.RelSpanWitnesses
 
 /-!
 # Interface Bits, Confusability Strong Powers, & `C₂` Fiber Clique (`InterfaceBits`)

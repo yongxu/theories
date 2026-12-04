@@ -240,10 +240,10 @@ example : @_root_.Daoli.Native.«储».{u, v, w, z} =
       (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X) => D.storage x) := rfl
 example : @_root_.Daoli.Native.«补».{u, v, w, z} =
     (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.supply u y) := rfl
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.outRate u y) := rfl
 example : @_root_.Daoli.Native.«耗».{u, v, w, z} =
     (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.draw u y) := rfl
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.inRate u y) := rfl
 example : @_root_.Daoli.Native.«窗同».{u} = (fun {S : Type u} (T : Nat) (tr₁ tr₂ : Nat → S) => ∀ t, t ≤ T → tr₁ t = tr₂ t) := rfl
 example : @_root_.Daoli.Native.«返».{u, v} = @_root_.ConstructiveSynthesis.ReflectiveCapture.OpenFuture.{u, v} := rfl
 example : @_root_.Daoli.Native.«几» =
@@ -378,7 +378,7 @@ example : ∀ {K C G A B : Type} {M : _root_.Becoming.Amounts A}
 example : ∀ {X : Type v} {U : Type w} {Y : Type z}
     (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y)
     (Allowed : X → U → Prop) (R : Nat),
-    (∀ x u, Allowed x u → D.draw u (D.out x u) ≤ D.supply u (D.out x u)) →
+    (∀ x u, Allowed x u → D.inRate u (D.out x u) ≤ D.outRate u (D.out x u)) →
     let stepRel := D.allowedStepRel Allowed
     let guard := fun x => D.storage x ≤ R
     _root_.Becoming.Kernel.Modal.Closed stepRel guard ∧

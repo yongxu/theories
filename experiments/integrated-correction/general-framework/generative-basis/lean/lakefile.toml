@@ -41,13 +41,12 @@ name = "BecomingKernel"
 srcDir = "becoming"
 roots = [
   "Becoming.Kernel.Modal",
+  "Becoming.Kernel.PredicateIteration",
   "Becoming.Kernel.DissipativeOpen",
   "Becoming.Kernel.Enriched",
   "Becoming.Kernel.Diagonal",
   "Becoming.Kernel.FiniteCounting",
-  "Becoming.RelSpan",
   "Becoming.CoreHelpers",
-  "Becoming.Viability",
 ]
 
 [[lean_lib]]

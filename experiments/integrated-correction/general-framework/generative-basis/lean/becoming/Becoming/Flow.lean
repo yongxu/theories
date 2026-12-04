@@ -399,8 +399,8 @@ theorem BalancesOn.over {cs : List C} {t : Nat} (balances : L.BalancesOn W cs t)
     { nodes := cs
       step := fun k _ k' => k = t ∧ k' = t + 1
       storage := fun c k => W.level k c
-      draw := fun c k _ => L.given k c
-      supply := fun c k _ => L.taken k c
+      inRate := fun c k _ => L.given k c
+      outRate := fun c k _ => L.taken k c
       dissipative := fun c mem _ _ _ ⟨ht, ht'⟩ => ht ▸ ht' ▸ balances c mem }
   have pooled := net.pooled_le Kernel.DissipativeOpen.natEqScale_interchange (x := t) (x' := t + 1) (u := ()) ⟨rfl, rfl⟩
   (Naturals.add_congr

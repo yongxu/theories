@@ -18,46 +18,48 @@ namespace OplaxHistory
 /-! ## Part 0: Constructive Data Carriers and Bijection Helpers (Prelude-Only, 0 Axioms) -/
 
 /-- Constructive bijection between two types without `propext` or `Classical.choice`. -/
-structure Bij (A B : Type) where
+structure Bij.{u_1, u_2} (A : Type u_1) (B : Type u_2) where
   toFun : A → B
   invFun : B → A
   left_inv : ∀ a, invFun (toFun a) = a
   right_inv : ∀ b, toFun (invFun b) = b
 
 /-- Identity constructive bijection. -/
-def Bij.refl (A : Type) : Bij A A where
+def Bij.refl.{u_1} (A : Type u_1) : Bij A A where
   toFun a := a
   invFun a := a
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- Composition of constructive bijections. -/
-def Bij.trans {A B C : Type} (f : Bij A B) (g : Bij B C) : Bij A C where
+def Bij.trans.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {C : Type u_3}
+    (f : Bij A B) (g : Bij B C) : Bij A C where
   toFun a := g.toFun (f.toFun a)
   invFun c := f.invFun (g.invFun c)
   left_inv a := (congrArg f.invFun (g.left_inv (f.toFun a))).trans (f.left_inv a)
   right_inv c := (congrArg g.toFun (f.right_inv (g.invFun c))).trans (g.right_inv c)
 
 /-- Symmetry of constructive bijections. -/
-def Bij.symm {A B : Type} (f : Bij A B) : Bij B A where
+def Bij.symm.{u_1, u_2} {A : Type u_1} {B : Type u_2} (f : Bij A B) : Bij B A where
   toFun := f.invFun
   invFun := f.toFun
   left_inv := f.right_inv
   right_inv := f.left_inv
 
 /-- Injectivity predicate. -/
-def Inj {A B : Type} (f : A → B) : Prop :=
+def Inj.{u_1, u_2} {A : Type u_1} {B : Type u_2} (f : A → B) : Prop :=
   ∀ a₁ a₂, f a₁ = f a₂ → a₁ = a₂
 
 /-- Surjectivity predicate. -/
-def Surj {A B : Type} (f : A → B) : Prop :=
+def Surj.{u_1, u_2} {A : Type u_1} {B : Type u_2} (f : A → B) : Prop :=
   ∀ b, ∃ a, f a = b
 
 /-- Intuitionistic bijectivity predicate (`Inj f ∧ Surj f`), needing zero choice or `propext`. -/
-def IsBijective {A B : Type} (f : A → B) : Prop :=
+def IsBijective.{u_1, u_2} {A : Type u_1} {B : Type u_2} (f : A → B) : Prop :=
   Inj f ∧ Surj f
 
-theorem isBijective_of_bij {A B : Type} (b : Bij A B) : IsBijective b.toFun :=
+theorem isBijective_of_bij.{u_1, u_2} {A : Type u_1} {B : Type u_2} (b : Bij A B) :
+    IsBijective b.toFun :=
   ⟨fun a₁ a₂ eq => (b.left_inv a₁).symm.trans ((congrArg b.invFun eq).trans (b.left_inv a₂)),
    fun y => ⟨b.invFun y, b.right_inv y⟩⟩
 
@@ -72,49 +74,59 @@ theorem powTwo_pos : ∀ n : Nat, 0 < powTwo n
 
 /-! ## Part 1: Relational Spans, General Functor Oplax Comparison (`S1`, `S2`, `S5`), & Macro Refinement -/
 
-/-- A relational span `A ← W → B` over arbitrary carrier types. -/
-structure RelSpan (A B : Type) where
-  W : Type
+/-- Universe-polymorphic relational span `A ← W → B` over arbitrary carrier types. -/
+structure Span.{u_1, u_2, u_3} (A : Type u_1) (B : Type u_2) where
+  W : Type u_3
   left : W → A
   right : W → B
 
+/-- Ground-universe alias `RelSpan A B := Span.{0, 0, 0} A B` for `Type` callers. -/
+abbrev RelSpan (A B : Type) := Span.{0, 0, 0} A B
+
 /-- A morphism of relational spans fixing endpoints `A` and `B`. -/
-structure SpanHom {A B : Type} (H K : RelSpan A B) where
+structure SpanHom.{u_1, u_2, u_3, u_4} {A : Type u_1} {B : Type u_2}
+    (H : Span.{u_1, u_2, u_3} A B) (K : Span.{u_1, u_2, u_4} A B) where
   map : H.W → K.W
   left_eq : ∀ w, K.left (map w) = H.left w
   right_eq : ∀ w, K.right (map w) = H.right w
 
 /-- Identity span morphism. -/
-def SpanHom.id {A B : Type} (H : RelSpan A B) : SpanHom H H where
+def SpanHom.id.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} (H : Span.{u_1, u_2, u_3} A B) :
+    SpanHom H H where
   map w := w
   left_eq _ := rfl
   right_eq _ := rfl
 
 /-- Composition of span morphisms. -/
-def SpanHom.comp {A B : Type} {H K L : RelSpan A B}
+def SpanHom.comp.{u_1, u_2, u_3, u_4, u_5} {A : Type u_1} {B : Type u_2}
+    {H : Span.{u_1, u_2, u_3} A B} {K : Span.{u_1, u_2, u_4} A B} {L : Span.{u_1, u_2, u_5} A B}
     (g : SpanHom K L) (f : SpanHom H K) : SpanHom H L where
   map w := g.map (f.map w)
   left_eq w := (g.left_eq (f.map w)).trans (f.left_eq w)
   right_eq w := (g.right_eq (f.map w)).trans (f.right_eq w)
 
 /-- Pointwise equality on span morphisms (avoids `funext`). -/
-def SpanHomEq {A B : Type} {H K : RelSpan A B} (f g : SpanHom H K) : Prop :=
+def SpanHomEq.{u_1, u_2, u_3, u_4} {A : Type u_1} {B : Type u_2}
+    {H : Span.{u_1, u_2, u_3} A B} {K : Span.{u_1, u_2, u_4} A B}
+    (f g : SpanHom H K) : Prop :=
   ∀ w, f.map w = g.map w
 
 /-- Identity span on a carrier type `D`. -/
-def idSpan (D : Type) : RelSpan D D where
+def idSpan.{u_1} (D : Type u_1) : Span.{u_1, u_1, u_1} D D where
   W := D
   left d := d
   right d := d
 
 /-- Pullback element for two composable maps `r : W₁ → D` and `l : W₂ → D`. -/
-structure PullbackElem {W₁ W₂ D : Type} (r : W₁ → D) (l : W₂ → D) where
+structure PullbackElem.{u_1, u_2, u_3} {W₁ : Type u_1} {W₂ : Type u_2} {D : Type u_3}
+    (r : W₁ → D) (l : W₂ → D) where
   fst : W₁
   snd : W₂
   mid : r fst = l snd
 
 /-- Zero-axiom equality of two `PullbackElem`s from equal components (avoids `.injEq` / `propext`). -/
-theorem PullbackElem.ext {W₁ W₂ D : Type} {r : W₁ → D} {l : W₂ → D}
+theorem PullbackElem.ext.{u_1, u_2, u_3} {W₁ : Type u_1} {W₂ : Type u_2} {D : Type u_3}
+    {r : W₁ → D} {l : W₂ → D}
     {p q : PullbackElem r l} (h1 : p.fst = q.fst) (h2 : p.snd = q.snd) : p = q := by
   cases p with
   | mk a₁ b₁ m₁ =>
@@ -127,13 +139,17 @@ theorem PullbackElem.ext {W₁ W₂ D : Type} {r : W₁ → D} {l : W₂ → D}
       rfl
 
 /-- Pullback composition `H ⋆ K` of two spans `A ← W₁ → D` and `D ← W₂ → C`. -/
-def compSpan {A D C : Type} (H : RelSpan A D) (K : RelSpan D C) : RelSpan A C where
+def compSpan.{u_1, u_2, u_3, u_4, u_5} {A : Type u_1} {D : Type u_2} {C : Type u_3}
+    (H : Span.{u_1, u_2, u_4} A D) (K : Span.{u_2, u_3, u_5} D C) :
+    Span.{u_1, u_3, max u_4 u_5} A C where
   W := PullbackElem H.right K.left
   left p := H.left p.fst
   right p := K.right p.snd
 
 /-- Pullback-induced morphism between composite spans from compatible step morphisms. -/
-def compSpanHom {A D C : Type} {H H' : RelSpan A D} {K K' : RelSpan D C}
+def compSpanHom.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {A : Type u_1} {D : Type u_2} {C : Type u_3}
+    {H : Span.{u_1, u_2, u_4} A D} {H' : Span.{u_1, u_2, u_5} A D}
+    {K : Span.{u_2, u_3, u_6} D C} {K' : Span.{u_2, u_3, u_7} D C}
     (a : SpanHom H H') (b : SpanHom K K') :
     SpanHom (compSpan H K) (compSpan H' K') where
   map p :=
@@ -143,19 +159,23 @@ def compSpanHom {A D C : Type} {H H' : RelSpan A D} {K K' : RelSpan D C}
   right_eq p := b.right_eq p.snd
 
 /-- Left unitor `idSpan A ⋆ H → H` for relational spans. -/
-def unitLeftHom {A B : Type} (H : RelSpan A B) : SpanHom (compSpan (idSpan A) H) H where
+def unitLeftHom.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} (H : Span.{u_1, u_2, u_3} A B) :
+    SpanHom (compSpan (idSpan A) H) H where
   map p := p.snd
   left_eq p := p.mid.symm
   right_eq _ := rfl
 
 /-- Right unitor `H ⋆ idSpan B → H`. -/
-def unitRightHom {A B : Type} (H : RelSpan A B) : SpanHom (compSpan H (idSpan B)) H where
+def unitRightHom.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} (H : Span.{u_1, u_2, u_3} A B) :
+    SpanHom (compSpan H (idSpan B)) H where
   map p := p.fst
   left_eq _ := rfl
   right_eq p := p.mid
 
 /-- Associator `(H ⋆ K) ⋆ L → H ⋆ (K ⋆ L)` for span composition. -/
-def assocHom {A B C E : Type} (H : RelSpan A B) (K : RelSpan B C) (L : RelSpan C E) :
+def assocHom.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+    {A : Type u_1} {B : Type u_2} {C : Type u_3} {E : Type u_4}
+    (H : Span.{u_1, u_2, u_5} A B) (K : Span.{u_2, u_3, u_6} B C) (L : Span.{u_3, u_4, u_7} C E) :
     SpanHom (compSpan (compSpan H K) L) (compSpan H (compSpan K L)) where
   map p := ⟨p.fst.fst, ⟨p.fst.snd, p.snd, p.mid⟩, p.fst.mid⟩
   left_eq _ := rfl
@@ -326,8 +346,9 @@ theorem chi_comp_functor (G F : SpanFunctor) {A D C : Type}
 
 /-! ### All-Finite-`n` Flat Chains, Binary Bracketing Coherence (`S2`), & Macro Refinement (`formal/67 D1`) -/
 
-/-- Cast the right endpoint of a `RelSpan` along a type equality without altering its vertex `W`. -/
-def RelSpan.castRight {A B B' : Type} (h : B = B') (H : RelSpan A B) : RelSpan A B' where
+/-- Cast the right endpoint of a `Span` along a type equality without altering its vertex `W`. -/
+def Span.castRight.{u_1, u_2, u_3} {A : Type u_1} {B B' : Type u_2}
+    (h : B = B') (H : Span.{u_1, u_2, u_3} A B) : Span.{u_1, u_2, u_3} A B' where
   W := H.W
   left := H.left
   right w := h ▸ H.right w
@@ -793,227 +814,6 @@ theorem bc_isBijective_of_chi_bij (F : SpanFunctor) {A D C : Type} (H : RelSpan 
       obtain ⟨u, hu⟩ := hbIso.2 y
       exact ⟨u, (hb u).symm.trans hu⟩
   exact (chi_bijective_iff_bc_all F H K).mp hbij E v
-
-/-- **Empty-Family Vacuity Counterexample (`v9 formal/61 §2`):**
-Choosing the empty set family `E _ := Empty` makes `bcMap` trivially bijective for EVERY functor and
-pair `(H, K)` — even when `chi` radically collapses `2 → 1` or misses targets `0 → 1`! -/
-theorem bc_empty_family_trivial_counterexample (F : SpanFunctor) {A D C : Type}
-    (H : RelSpan A D) (K : RelSpan D C) (v : F.obj K.W) :
-    IsBijective (bcMap F H K (fun _ => Empty) v) :=
-  ⟨fun a => Empty.elim a.val, fun b => Empty.elim b.val⟩
-
-/- Constructive cross-side emergent global witness (`0 → 1` & `2 → 4`, `v9 §6.1`). -/
-namespace EmergentCrossSeamWitness
-
-/-- A 2-piece + 1-seam finite diagram object `D_L ← D_S → D_R`. -/
-structure SeamObj where
-  L : Type
-  R : Type
-  S : Type
-  lMap : S → L
-  rMap : S → R
-
-/-- Morphism of 2-piece + 1-seam diagrams. -/
-structure SeamHom (X Y : SeamObj) where
-  fL : X.L → Y.L
-  fR : X.R → Y.R
-  fS : X.S → Y.S
-  commL : ∀ s, Y.lMap (fS s) = fL (X.lMap s)
-  commR : ∀ s, Y.rMap (fS s) = fR (X.rMap s)
-
-/-- Pullback of two composable seam diagrams `W → D ← V`. -/
-def seamPullback {W V D : SeamObj} (rW : SeamHom W D) (lV : SeamHom V D) : SeamObj where
-  L := PullbackElem rW.fL lV.fL
-  R := PullbackElem rW.fR lV.fR
-  S := PullbackElem rW.fS lV.fS
-  lMap s :=
-    ⟨W.lMap s.fst, V.lMap s.snd,
-      (rW.commL s.fst).symm.trans ((congrArg D.lMap s.mid).trans (lV.commL s.snd))⟩
-  rMap s :=
-    ⟨W.rMap s.fst, V.rMap s.snd,
-      (rW.commR s.fst).symm.trans ((congrArg D.rMap s.mid).trans (lV.commR s.snd))⟩
-
-/-- Universal colimit (pushout) specification on a `SeamObj`. -/
-structure PushoutSpec (X : SeamObj) (Q : Type) where
-  inl : X.L → Q
-  inr : X.R → Q
-  glue : ∀ s : X.S, inl (X.lMap s) = inr (X.rMap s)
-
-/-- Trivial middle state `D`: single left, single seam, single right glued to `Unit`. -/
-def midD : SeamObj where
-  L := Unit; R := Unit; S := Unit; lMap _ := (); rMap _ := ()
-
-/-- Step 1 witness `W`: left active (`Unit`), right empty (`Empty`), seam empty (`Empty`). -/
-def stepW : SeamObj where
-  L := Unit; R := Empty; S := Empty; lMap := Empty.elim; rMap := Empty.elim
-
-/-- Step 2 witness `V`: left empty (`Empty`), right active (`Unit`), seam empty (`Empty`). -/
-def stepV : SeamObj where
-  L := Empty; R := Unit; S := Empty; lMap := Empty.elim; rMap := Empty.elim
-
-def rW : SeamHom stepW midD where
-  fL _ := (); fR := Empty.elim; fS := Empty.elim
-  commL s := Empty.elim s
-  commR s := Empty.elim s
-
-def lV : SeamHom stepV midD where
-  fL := Empty.elim; fR _ := (); fS := Empty.elim
-  commL s := Empty.elim s
-  commR s := Empty.elim s
-
-/-- Exact pushouts for `midD`, `stepW`, `stepV`, and local pullback `seamPullback rW lV`. -/
-def qMid : PushoutSpec midD Unit where inl _ := (); inr _ := (); glue _ := rfl
-def qW : PushoutSpec stepW Unit where inl _ := (); inr := Empty.elim; glue s := Empty.elim s
-def qV : PushoutSpec stepV Unit where inl := Empty.elim; inr _ := (); glue s := Empty.elim s
-def qLoc : PushoutSpec (seamPullback rW lV) Empty where
-  inl p := Empty.elim p.snd; inr p := Empty.elim p.fst; glue s := Empty.elim s.fst
-
-/-- Comparison `χ₀ : Empty → Unit ×_{Unit} Unit` (`0 → 1`). -/
-def chiZeroToOne : Empty → PullbackElem (fun _ : Unit => ()) (fun _ : Unit => ()) :=
-  Empty.elim
-
-/-- **Non-Surjectivity Witness (`0 → 1`):** cross-side gluing yields a global witness with NO local preimage! -/
-theorem chiZeroToOne_not_surjective : ¬ Surj chiZeroToOne := by
-  intro hsurj
-  obtain ⟨e, _⟩ := hsurj ⟨(), (), rfl⟩
-  exact Empty.elim e
-
-/-- Independent two-side witness (`2 → 4`, `v8 / v9 §6`): diagonal local vs mixed global. -/
-def chiTwoToFour : Bool → Bool × Bool
-  | false => (false, false)
-  | true => (true, true)
-
-theorem chiTwoToFour_not_surjective : ¬ Surj chiTwoToFour := by
-  intro hsurj
-  obtain ⟨b, hb⟩ := hsurj (false, true)
-  cases b with
-  | false => exact Bool.noConfusion (congrArg Prod.snd hb)
-  | true => exact Bool.noConfusion (congrArg Prod.fst hb)
-
-end EmergentCrossSeamWitness
-
-/- Group-action relational collapse witness (`C₂` orbit `2 → 1` and `2^n → 1`, `v9 §6.3`). -/
-namespace C2RelativeLossWitness
-
-/-- Diagonal `C₂` action on a pair `(b₁, b₂) : Bool × Bool`. -/
-def diagFlip (p : Bool × Bool) : Bool × Bool :=
-  (!p.1, !p.2)
-
-theorem diagFlip_invol (p : Bool × Bool) : diagFlip (diagFlip p) = p := by
-  obtain ⟨a, b⟩ := p
-  cases a <;> cases b <;> rfl
-
-/-- Canonical `C₂` orbit on `Bool × Bool`: `true` iff in-phase (`b₁ == b₂`), `false` iff anti-phase. -/
-def pairOrbit : Bool × Bool → Bool
-  | (b₁, b₂) => b₁ == b₂
-
-theorem pairOrbit_invariant (p : Bool × Bool) : pairOrbit (diagFlip p) = pairOrbit p := by
-  obtain ⟨a, b⟩ := p
-  cases a <;> cases b <;> rfl
-
-/-- Universal orbit completeness: any `diagFlip`-invariant map `f` factors through `pairOrbit`. -/
-theorem pairOrbit_universal {Y : Type} (f : Bool × Bool → Y)
-    (hinv : ∀ p, f (diagFlip p) = f p) (p q : Bool × Bool) (horb : pairOrbit p = pairOrbit q) :
-    f p = f q := by
-  obtain ⟨p₁, p₂⟩ := p
-  obtain ⟨q₁, q₂⟩ := q
-  cases p₁ <;> cases p₂ <;> cases q₁ <;> cases q₂ <;>
-    first | rfl | exact absurd horb Bool.noConfusion | exact (hinv _).symm | exact hinv _
-
-/-- Canonical `C₂` orbit on a single `Bool` under `b ↦ !b` collapses `2 → 1` (`Unit`). -/
-def singleOrbit : Bool → Unit := fun _ => ()
-
-/-- The `2 → 1` comparison from joint `C₂`-orbits (`Bool`: same vs opposite) to component-wise orbits (`Unit`). -/
-def c2ChiTwoToOne : Bool → Unit := fun _ => ()
-
-/-- **Non-Injectivity Witness (`2 → 1`):** `C₂` relative phase (`true` = same, `false` = opposite)
-is erased by component-wise abstraction (`¬ Inj c2ChiTwoToOne`), while `Surj` still holds! -/
-theorem c2_chi_two_to_one : ¬ Inj c2ChiTwoToOne ∧ Surj c2ChiTwoToOne :=
-  ⟨fun hinj => Bool.noConfusion (hinj true false rfl), fun _ => ⟨true, rfl⟩⟩
-
-theorem sub_lt_of_ge_lt_double {a m : Nat} (hle : a ≤ m) (hlt : m < a + a) : m - a < a := by
-  obtain ⟨r, rfl⟩ := le_dest hle
-  rw [Naturals.add_sub_cancel_left a r]
-  exact Nat.lt_of_add_lt_add_left hlt
-
-/-- Recursive enumeration of distinct `(Nat → Bool)` representatives agreeing beyond `n`,
-indexed directly by an integer `m < powTwo n`. -/
-def nthBits : Nat → Nat → Nat → Bool
-  | 0, _, _ => false
-  | n + 1, m, k =>
-    if m < powTwo n then
-      if k = n then false else nthBits n m k
-    else
-      if k = n then true else nthBits n (m - powTwo n) k
-
-theorem nthBits_above : ∀ (n m k : Nat), n ≤ k → nthBits n m k = false
-  | 0, _, _, _ => rfl
-  | n + 1, m, k, hge => by
-    dsimp only [nthBits]
-    have hne : k ≠ n := fun eq => Nat.not_lt_of_ge hge (eq ▸ Nat.lt_succ_self n)
-    cases hlt : Nat.decLt m (powTwo n) with
-    | isTrue ht =>
-      rw [if_pos ht, if_neg hne]
-      exact nthBits_above n m k (Nat.le_of_lt (Nat.lt_of_succ_le hge))
-    | isFalse hf =>
-      rw [if_neg hf, if_neg hne]
-      exact nthBits_above n (m - powTwo n) k (Nat.le_of_lt (Nat.lt_of_succ_le hge))
-
-theorem nthBits_inj : ∀ {n m₁ m₂ : Nat}, m₁ < powTwo n → m₂ < powTwo n →
-    (∀ k, k < n → nthBits n m₁ k = nthBits n m₂ k) → m₁ = m₂
-  | 0, 0, 0, _, _, _ => rfl
-  | 0, _ + 1, _, hm1, _, _ => absurd (Nat.lt_of_succ_lt_succ hm1) (Nat.not_lt_zero _)
-  | 0, _, _ + 1, _, hm2, _ => absurd (Nat.lt_of_succ_lt_succ hm2) (Nat.not_lt_zero _)
-  | n + 1, m₁, m₂, hm1, hm2, hagree => by
-    have htop := hagree n (Nat.lt_succ_self n)
-    dsimp only [nthBits] at htop
-    cases hm₁ : Nat.decLt m₁ (powTwo n) with
-    | isTrue ht1 =>
-      cases hm₂ : Nat.decLt m₂ (powTwo n) with
-      | isTrue ht2 =>
-        exact nthBits_inj ht1 ht2 fun k hk => by
-          have hkne : k ≠ n := Nat.ne_of_lt hk
-          have hk1 := hagree k (Nat.lt_trans hk (Nat.lt_succ_self n))
-          dsimp only [nthBits] at hk1
-          rw [if_pos ht1, if_neg hkne, if_pos ht2, if_neg hkne] at hk1
-          exact hk1
-      | isFalse hf2 =>
-        exfalso
-        rw [if_pos ht1, if_pos rfl, if_neg hf2, if_pos rfl] at htop
-        exact Bool.noConfusion htop
-    | isFalse hf1 =>
-      cases hm₂ : Nat.decLt m₂ (powTwo n) with
-      | isTrue ht2 =>
-        exfalso
-        rw [if_neg hf1, if_pos rfl, if_pos ht2, if_pos rfl] at htop
-        exact Bool.noConfusion htop
-      | isFalse hf2 =>
-        have hle1 : powTwo n ≤ m₁ := Nat.le_of_not_lt hf1
-        have hle2 : powTwo n ≤ m₂ := Nat.le_of_not_lt hf2
-        have hsub : m₁ - powTwo n = m₂ - powTwo n :=
-          nthBits_inj (sub_lt_of_ge_lt_double hle1 hm1) (sub_lt_of_ge_lt_double hle2 hm2)
-            fun k hk => by
-              have hkne : k ≠ n := Nat.ne_of_lt hk
-              have hk1 := hagree k (Nat.lt_trans hk (Nat.lt_succ_self n))
-              dsimp only [nthBits] at hk1
-              rw [if_neg hf1, if_neg hkne, if_neg hf2, if_neg hkne] at hk1
-              exact hk1
-        exact (add_sub_of_le hle1).symm.trans
-          ((congrArg (powTwo n + ·) hsub).trans (add_sub_of_le hle2))
-
-/-- Component-wise orbit projection collapses all `powTwo n` relative-phase orbits onto `()`. -/
-def c2ChainChi (_n : Nat) : (Nat → Bool) → Unit := fun _ => ()
-
-/-- **Arbitrary-Depth Relational Collapse (`v9 §6.3` `2^n → 1`):**
-For every `n : Nat`, there exist `powTwo n` distinct local `(n + 1)`-step `C₂` phase histories
-that map to the EXACT same global component-wise collapsed history. -/
-theorem c2_n_step_collapse (n : Nat) :
-    ∀ m₁ m₂, m₁ < powTwo n → m₂ < powTwo n →
-      c2ChainChi n (nthBits n m₁) = c2ChainChi n (nthBits n m₂) ∧
-      ((∀ k, k < n → nthBits n m₁ k = nthBits n m₂ k) → m₁ = m₂) :=
-  fun _ _ _ _ => ⟨rfl, nthBits_inj ‹_› ‹_›⟩
-
-end C2RelativeLossWitness
 
 end OplaxHistory
 

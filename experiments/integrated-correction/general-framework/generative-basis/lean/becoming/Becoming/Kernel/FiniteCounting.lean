@@ -2,13 +2,13 @@ import Becoming.Prelude
 import Becoming.CoreHelpers
 
 /-!
-# Core Kernel I — Finite Counting, Pigeonhole, and Phase-Packing (`Becoming.Kernel.FiniteCounting`)
+# Core Kernel I — Finite Counting, Pigeonhole, Deadlines, and Finite Cycles (`Becoming.Kernel.FiniteCounting`)
 
 Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only finite combinatorial
 nucleus depending solely on `Becoming.Prelude` and `Becoming.CoreHelpers` (`0` axioms, `0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
-Houses two discrete counting atoms cleanly separated from Lawvere diagonalization:
+Houses three domain-neutral combinatorial pillars cleanly separated from concrete schedule tables:
 1. **Atom `B7` (Finite Pigeonhole & Stock Exhaustion):**
    - `stock_unheld`: pairwise non-alike `Nat`-indexed readings cannot all match elements of any
      finite list `stock : List B` (zero decidability, zero choice, constructive even/odd halving).
@@ -16,13 +16,13 @@ Houses two discrete counting atoms cleanly separated from Lawvere diagonalizatio
    - `no_injective_into_shorter_list`, `card_lower_bound_of_pairwise_sep` (backing
      `ScaleIrreducibility.Core.exactSummary_card_lower_bound`), and `nat_pigeonhole_bounded`
      (3-line `revisits_within` pigeonhole for `J : Nat → Nat` bounded below `M`).
-2. **Atom `B9` (Pinwheel / Modular Phase-Packing Arithmetic):**
-   - `WithinWindow` and `no_two_three_collision`: no single-slot schedule hits three distinct items
-     within every `2`, `3`, and `M` steps (backing `ReadingSchedule.no_two_three`).
-   - `coprime_phase_hits_overlap` and `coprime_phase_hits_overlap_from`: periods `2` and `3` at any
-     residues `(r₂ < 2, r₃ < 3)` necessarily collide within every `6`-step window `[T, T + 6)`.
-   - `no_disjoint_periodic_two_three`: no single-slot schedule simultaneously executes periodic
-     tasks of periods `2` and `3` without collision.
+2. **Deadlines & Point of No Return (promoted from `DeadlineCore`):**
+   - `AgreeUpTo`, `first_of_decided`, `Recoverable`, `NoReturnAt`, `Recoverable.earlier`,
+     `NoReturnAt.recoverable_iff`, `NoReturnAt.unique`, `NoReturnAt.parts`, `noReturnAt_of_past`.
+3. **Finite Cycles (promoted `Init`-only from `FiniteCycles`):**
+   - `Reach`, `StepIn`, `PathIn`, `HasPredecessors`, `hasPredecessors_iff_reached_from_cycle`,
+     `exists_cycle_iff_nonempty`, `cycle_has_distinct_predecessor`, `singleton_hasPredecessors_iff`
+     (proved directly via `revisits_within` without `GrammarLaws`).
 -/
 
 namespace Becoming.Kernel.FiniteCounting
@@ -152,138 +152,240 @@ theorem nat_pigeonhole_bounded (M : Nat) (J : Nat → Nat)
       (fun n hn => Undecided.mem_upto (hBound n (hLen ▸ hn))) with
   | ⟨i, j, hlt, hle, hEq⟩ => ⟨i, j, hlt, hLen ▸ hle, hEq⟩
 
-/-! ## 2. Atom `B9`: Pinwheel / Modular Phase-Packing Arithmetic -/
+/-! ## 2. Deadlines & Point of No Return (`DeadlineCore` Core) -/
 
-/-- A single-slot schedule `s : Nat → X` hits `x` within every window of `a` consecutive steps. -/
-def WithinWindow {X : Type u} (s : Nat → X) (x : X) (a : Nat) : Prop :=
-  ∀ T, ∃ j, j < a ∧ s (T + j) = x
+/-- Two level histories agree at every step up to `t`. -/
+def AgreeUpTo {C : Type v} (l l' : Nat → C → Nat) (t : Nat) : Prop :=
+  ∀ s, s ≤ t → ∀ c, l s c = l' s c
 
-/-- **Pinwheel `(2, 3, M)` Obstruction (`no_two_three_collision`, Atom `B9`):**
-No single-slot schedule reads three distinct targets `x, y, z` within every `2`, `3`, and `M`
-steps, regardless of how large `M` is. -/
-theorem no_two_three_collision {X : Type u} {s : Nat → X} {x y z : X}
-    (hxy : x ≠ y) (hzy : z ≠ y) (hxz : x ≠ z) (M : Nat) :
-    ¬ (WithinWindow s x 2 ∧ WithinWindow s y 3 ∧ WithinWindow s z M) :=
-  fun ⟨hTwo, hThree, hMany⟩ =>
-    match hMany 1 with
-    | ⟨j, _, hThird⟩ =>
-      have hMid : s (j + 1) = z := (Nat.add_comm 1 j) ▸ hThird
-      have hBefore : s j = x := match hTwo j with
-        | ⟨0, _, hRead⟩ => hRead
-        | ⟨1, _, hRead⟩ => absurd (hRead.symm.trans hMid) hxz
-        | ⟨_ + 2, hlt, _⟩ =>
-          absurd hlt (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
-      have hAfter : s (j + 2) = x := match hTwo (j + 1) with
-        | ⟨0, _, hRead⟩ => absurd (hRead.symm.trans hMid) hxz
-        | ⟨1, _, hRead⟩ => hRead
-        | ⟨_ + 2, hlt, _⟩ =>
-          absurd hlt (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
-      match hThree j with
-      | ⟨0, _, hRead⟩ => hxy (hBefore.symm.trans hRead)
-      | ⟨1, _, hRead⟩ => hzy (hMid.symm.trans hRead)
-      | ⟨2, _, hRead⟩ => hxy (hAfter.symm.trans hRead)
-      | ⟨_ + 3, hlt, _⟩ =>
-        absurd hlt (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
+/-- **A first failing step, where each step is decided.** Where at every step `P` or `Q` holds,
+by any step either `P` holds throughout, or some step by then has `Q` with `P` at every step before
+it. -/
+theorem first_of_decided {P Q : Nat → Prop} (decided : ∀ t, P t ∨ Q t) :
+    ∀ n, (∀ t, t ≤ n → P t) ∨ ∃ m, m ≤ n ∧ Q m ∧ ∀ t, t < m → P t
+  | 0 => match decided 0 with
+    | .inl holds => .inl fun t le => match t, le with
+      | 0, _ => holds
+      | _ + 1, le => absurd le (Nat.not_succ_le_zero _)
+    | .inr fails => .inr ⟨0, Nat.le_refl 0, fails, fun _ lt => absurd lt (Nat.not_lt_zero _)⟩
+  | n + 1 => match first_of_decided decided n with
+    | .inr ⟨m, le, fails, before⟩ => .inr ⟨m, Nat.le_succ_of_le le, fails, before⟩
+    | .inl all => match decided (n + 1) with
+      | .inl holds => .inl fun t le => match Nat.lt_or_eq_of_le le with
+        | .inl lt => all t (Nat.le_of_lt_succ lt)
+        | .inr same => Eq.subst (motive := P) same.symm holds
+      | .inr fails => .inr ⟨n + 1, Nat.le_refl _, fails,
+          fun t lt => all t (Nat.le_of_lt_succ lt)⟩
 
-/-- **Modular Phase-Packing Collision (`coprime_phase_hits_overlap`):**
-For any phase offsets `r₂ < 2` and `r₃ < 3`, periods `2` and `3` necessarily collide at some
-step `t < 6` (`t % 2 = r₂ ∧ t % 3 = r₃`). -/
-theorem coprime_phase_hits_overlap :
-    ∀ {r₂ r₃ : Nat}, r₂ < 2 → r₃ < 3 → ∃ t, t < 6 ∧ t % 2 = r₂ ∧ t % 3 = r₃
-  | 0, 0, _, _ => ⟨0, Nat.succ_pos 5, rfl, rfl⟩
-  | 1, 1, _, _ => ⟨1, Nat.succ_lt_succ (Nat.succ_pos 4), rfl, rfl⟩
-  | 0, 2, _, _ => ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_pos 3)), rfl, rfl⟩
-  | 1, 0, _, _ => ⟨3, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_pos 2))), rfl, rfl⟩
-  | 0, 1, _, _ => ⟨4, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_pos 1)))), rfl, rfl⟩
-  | 1, 2, _, _ => ⟨5, Nat.lt_succ_self 5, rfl, rfl⟩
-  | _ + 2, _, h₂, _ => absurd h₂ (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
-  | _, _ + 3, _, h₃ => absurd h₃ (Nat.not_lt_zero _ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ ∘ Nat.lt_of_succ_lt_succ)
+section NoReturn
 
-/-- Adding `6` preserves residues modulo `2`. -/
-theorem add_six_mod_two (m : Nat) : (m + 6) % 2 = m % 2 := by
-  have h2 : 0 < 2 := Nat.succ_pos 1
-  have hStep : m + 6 = ((m + 2) + 2) + 2 := rfl
-  rw [hStep, CoreHelpers.mod_add_self 2 h2, CoreHelpers.mod_add_self 2 h2, CoreHelpers.mod_add_self 2 h2]
+variable {C : Type v}
 
-/-- Adding `6` preserves residues modulo `3`. -/
-theorem add_six_mod_three (m : Nat) : (m + 6) % 3 = m % 3 := by
-  have h3 : 0 < 3 := Nat.succ_pos 2
-  have hStep : m + 6 = (m + 3) + 3 := rfl
-  rw [hStep, CoreHelpers.mod_add_self 3 h3, CoreHelpers.mod_add_self 3 h3]
+/-- **Recoverable at a step**: some course among the feasible ones, agreeing with `l` at every step
+up to `N`, keeps what `keeps` asks of a course. -/
+def Recoverable (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
+  ∃ l', feasible l' ∧ AgreeUpTo l' l N ∧ keeps l'
 
-/-- Adding any multiple `q * 6` preserves residues modulo `2`. -/
-theorem mul_six_add_mod_two (m : Nat) : ∀ q : Nat, (q * 6 + m) % 2 = m % 2
-  | 0 => (congrArg (· % 2) ((congrArg (· + m) (Nat.zero_mul 6)).trans (Nat.zero_add m)))
-  | q + 1 =>
-    have hEq : (q + 1) * 6 + m = (q * 6 + m) + 6 :=
-      (congrArg (· + m) (Nat.succ_mul q 6)).trans (Nat.add_right_comm (q * 6) 6 m)
-    (congrArg (· % 2) hEq).trans ((add_six_mod_two (q * 6 + m)).trans (mul_six_add_mod_two m q))
+/-- **The point of no return of a course**: the first step at which it is not recoverable. -/
+def NoReturnAt (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
+  ¬ Recoverable feasible keeps l N ∧ ∀ n, n < N → Recoverable feasible keeps l n
 
-/-- Adding any multiple `q * 6` preserves residues modulo `3`. -/
-theorem mul_six_add_mod_three (m : Nat) : ∀ q : Nat, (q * 6 + m) % 3 = m % 3
-  | 0 => (congrArg (· % 3) ((congrArg (· + m) (Nat.zero_mul 6)).trans (Nat.zero_add m)))
-  | q + 1 =>
-    have hEq : (q + 1) * 6 + m = (q * 6 + m) + 6 :=
-      (congrArg (· + m) (Nat.succ_mul q 6)).trans (Nat.add_right_comm (q * 6) 6 m)
-    (congrArg (· % 3) hEq).trans ((add_six_mod_three (q * 6 + m)).trans (mul_six_add_mod_three m q))
+variable {feasible keeps : (Nat → C → Nat) → Prop} {l : Nat → C → Nat} {N : Nat}
 
-/-- **Windowed Modular Phase Collision (`coprime_phase_hits_overlap_from`):**
-Starting from any time `T : Nat`, periods `2` and `3` at any phases `(r₂ < 2, r₃ < 3)` collide
-within `[T, T + 6)`. -/
-theorem coprime_phase_hits_overlap_from (T : Nat) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) :
-    ∃ j, j < 6 ∧ (T + j) % 2 = r₂ ∧ (T + j) % 3 = r₃ :=
-  match coprime_phase_hits_overlap h₂ h₃ with
-  | ⟨t, ht6, ht2, ht3⟩ =>
-    have hDecomp := CoreHelpers.div_mod_decomp (y := 6) (Nat.succ_pos 5) T
-    have hT : T = (T / 6) * 6 + T % 6 := hDecomp.1
-    have hr6 : T % 6 < 6 := hDecomp.2
-    match Nat.le_total (T % 6) t with
-    | .inl hle =>
-      have hEq : T + (t - T % 6) = (T / 6) * 6 + t :=
-        ((congrArg (· + (t - T % 6)) hT).trans (Nat.add_assoc ((T / 6) * 6) (T % 6) (t - T % 6))).trans
-          (congrArg ((T / 6) * 6 + ·) (add_sub_of_le hle))
-      ⟨t - T % 6,
-       Nat.lt_of_le_of_lt (Nat.sub_le t (T % 6)) ht6,
-       (congrArg (· % 2) hEq).trans ((mul_six_add_mod_two t (T / 6)).trans ht2),
-       (congrArg (· % 3) hEq).trans ((mul_six_add_mod_three t (T / 6)).trans ht3)⟩
-    | .inr hge =>
-      have hrLe : T % 6 ≤ t + 6 := Nat.le_trans (Nat.le_of_lt hr6) (Nat.le_add_left 6 t)
-      have hEq : T + ((t + 6) - T % 6) = ((T / 6) + 1) * 6 + t :=
-        calc T + ((t + 6) - T % 6)
-            = ((T / 6) * 6 + T % 6) + ((t + 6) - T % 6) := congrArg (· + ((t + 6) - T % 6)) hT
-          _ = (T / 6) * 6 + (T % 6 + ((t + 6) - T % 6)) := Nat.add_assoc _ _ _
-          _ = (T / 6) * 6 + (t + 6) := congrArg ((T / 6) * 6 + ·) (add_sub_of_le hrLe)
-          _ = ((T / 6) * 6 + 6) + t := (Nat.add_assoc _ _ _).symm.trans (Nat.add_right_comm ((T / 6) * 6) t 6)
-          _ = ((T / 6) + 1) * 6 + t := congrArg (· + t) (Nat.succ_mul (T / 6) 6).symm
-      match Nat.eq_or_lt_of_le hge with
-      | .inl hEqRt =>
-        have hT0 : T + 0 = (T / 6) * 6 + t :=
-          (Nat.add_zero T).trans (hT.trans (congrArg ((T / 6) * 6 + ·) hEqRt.symm))
-        ⟨0, Nat.succ_pos 5,
-         (congrArg (· % 2) hT0).trans ((mul_six_add_mod_two t (T / 6)).trans ht2),
-         (congrArg (· % 3) hT0).trans ((mul_six_add_mod_three t (T / 6)).trans ht3)⟩
-      | .inr hlt =>
-        have hSubLt : (t + 6) - T % 6 < 6 :=
-          CoreHelpers.sub_lt_of_lt_add (H := t + 1) hlt (Nat.le_trans (Nat.le_of_lt hr6) (Nat.le_add_left 6 t))
-            (Nat.lt_of_le_of_lt (Nat.le_of_eq (Nat.add_comm t 6))
-              (Nat.lt_of_lt_of_le (Nat.lt_succ_self (6 + t))
-                (Nat.le_of_eq ((Nat.add_comm (6 + t) 1).trans
-                  ((Nat.add_assoc 1 6 t).symm.trans
-                    ((congrArg (· + t) (Nat.add_comm 1 6)).trans
-                      ((Nat.add_assoc 6 1 t).trans
-                        ((congrArg (6 + ·) (Nat.add_comm 1 t)).trans
-                          (Nat.add_comm 6 (t + 1))))))))))
-        ⟨(t + 6) - T % 6, hSubLt,
-         (congrArg (· % 2) hEq).trans ((mul_six_add_mod_two t ((T / 6) + 1)).trans ht2),
-         (congrArg (· % 3) hEq).trans ((mul_six_add_mod_three t ((T / 6) + 1)).trans ht3)⟩
+/-- Recoverable at a step is recoverable at every earlier step. -/
+theorem Recoverable.earlier (rec : Recoverable feasible keeps l N) {n : Nat} (le : n ≤ N) :
+    Recoverable feasible keeps l n :=
+  match rec with
+  | ⟨l', fe, agree, keep⟩ => ⟨l', fe, fun s le' => agree s (Nat.le_trans le' le), keep⟩
 
-/-- No single-slot schedule simultaneously executes periodic `2`-cadence and `3`-cadence tasks for
-distinct targets `x ≠ y`. -/
-theorem no_disjoint_periodic_two_three {X : Type u} {s : Nat → X} {x y : X}
-    (hxy : x ≠ y) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) :
-    ¬ ((∀ t, t % 2 = r₂ → s t = x) ∧ (∀ t, t % 3 = r₃ → s t = y)) :=
-  fun ⟨hP2, hP3⟩ =>
-    match coprime_phase_hits_overlap h₂ h₃ with
-    | ⟨t, _, ht2, ht3⟩ => hxy ((hP2 t ht2).symm.trans (hP3 t ht3))
+/-- **Before the point, and only before it, the course is recoverable.** -/
+theorem NoReturnAt.recoverable_iff (point : NoReturnAt feasible keeps l N) {n : Nat} :
+    Recoverable feasible keeps l n ↔ n < N :=
+  ⟨fun rec => match Nat.lt_or_ge n N with
+     | .inl lt => lt
+     | .inr ge => absurd (rec.earlier ge) point.1,
+   point.2 n⟩
+
+/-- The point of no return is one step. -/
+theorem NoReturnAt.unique {N' : Nat} (point : NoReturnAt feasible keeps l N)
+    (point' : NoReturnAt feasible keeps l N') : N = N' :=
+  match Nat.lt_or_ge N N' with
+  | .inl lt => absurd (point'.2 N lt) point.1
+  | .inr ge => match Nat.lt_or_eq_of_le ge with
+    | .inl lt => absurd (point.2 N' lt) point'.1
+    | .inr same => same.symm
+
+/-- **At the step before the point the courses part**: a feasible course agreeing with `l` up to
+that step keeps, and every feasible course agreeing with `l` up to the point does not. -/
+theorem NoReturnAt.parts (point : NoReturnAt feasible keeps l (N + 1)) :
+    (∃ l', feasible l' ∧ AgreeUpTo l' l N ∧ keeps l') ∧
+      ∀ l', feasible l' → AgreeUpTo l' l (N + 1) → ¬ keeps l' :=
+  ⟨point.2 N (Nat.lt_succ_self N), fun l' fe agree keep => point.1 ⟨l', fe, agree, keep⟩⟩
+
+/-- **A point of no return exists where recoverability is decided at each step and fails at
+some.** -/
+theorem noReturnAt_of_past (decided : ∀ n, Recoverable feasible keeps l n ∨
+      ¬ Recoverable feasible keeps l n) {n : Nat} (past : ¬ Recoverable feasible keeps l n) :
+    ∃ N, N ≤ n ∧ NoReturnAt feasible keeps l N :=
+  match first_of_decided decided n with
+  | .inl all => absurd (all n (Nat.le_refl n)) past
+  | .inr ⟨m, le, fails, before⟩ => ⟨m, le, fails, before⟩
+
+end NoReturn
+
+/-! ## 3. Finite Cycles (`Init`-only Core) -/
+
+section FiniteCycles
+
+/-- Positive-length reachability along a relation `R`. -/
+inductive Reach {α : Type u} (R : α → α → Prop) : α → α → Prop
+  | single {a b : α} : R a b → Reach R a b
+  | step {a b c : α} : R a b → Reach R b c → Reach R a c
+
+theorem Reach.trans {α : Type u} {R : α → α → Prop} {a b c : α}
+    (p : Reach R a b) (q : Reach R b c) : Reach R a c :=
+  match p with
+  | .single r => .step r q
+  | .step r rest => .step r (rest.trans q)
+
+theorem Reach.head_step {α : Type u} {R : α → α → Prop} {a b : α} :
+    Reach R a b → ∃ y, R a y
+  | .single r => ⟨b, r⟩
+  | .step r _ => ⟨_, r⟩
+
+theorem Reach.last_step {α : Type u} {R : α → α → Prop} {a b : α} :
+    Reach R a b → R a b ∨ ∃ y, Reach R a y ∧ R y b
+  | .single r => .inl r
+  | .step r rest => match rest.last_step with
+    | .inl r' => .inr ⟨_, .single r, r'⟩
+    | .inr ⟨y, p, r'⟩ => .inr ⟨y, .step r p, r'⟩
+
+/-- An edge of `R` with both endpoints in the list `xs`. -/
+def StepIn {α : Type u} (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
+  a ∈ xs ∧ b ∈ xs ∧ R a b
+
+/-- A positive-length path of listed edges. A path from a member to itself is a cycle. -/
+def PathIn {α : Type u} (xs : List α) (R : α → α → Prop) : α → α → Prop :=
+  Reach (StepIn xs R)
+
+/-- Every member of `xs` has a predecessor in `xs`. -/
+def HasPredecessors {α : Type u} (xs : List α) (R : α → α → Prop) : Prop :=
+  ∀ x, x ∈ xs → ∃ y, y ∈ xs ∧ R y x
+
+theorem exists_pred_chain {α : Type u} {xs : List α} {R : α → α → Prop}
+    (hPred : HasPredecessors xs R) (x : α) (hx : x ∈ xs) :
+    ∀ N : Nat, ∃ g : Nat → α, g 0 = x ∧ (∀ n, n ≤ N → g n ∈ xs) ∧
+      (∀ n, n < N → StepIn xs R (g (n + 1)) (g n))
+  | 0 => ⟨fun _ => x, rfl, fun _ _ => hx, fun _ hlt => absurd hlt (Nat.not_lt_zero _)⟩
+  | N + 1 =>
+    match exists_pred_chain hPred x hx N with
+    | ⟨g, hg0, hgMem, hgStep⟩ =>
+      match hPred (g N) (hgMem N (Nat.le_refl N)) with
+      | ⟨y, hyMem, hyR⟩ =>
+        ⟨fun k => if k = N + 1 then y else g k,
+         (CoreHelpers.ite_neg' (fun h => Nat.noConfusion h)).trans hg0,
+         fun n hn => match Nat.eq_or_lt_of_le hn with
+           | .inl hEq =>
+             Eq.subst (motive := fun z => z ∈ xs) (CoreHelpers.ite_pos' hEq).symm hyMem
+           | .inr hLt =>
+             Eq.subst (motive := fun z => z ∈ xs) (CoreHelpers.ite_neg' (Nat.ne_of_lt hLt)).symm
+               (hgMem n (Nat.le_of_lt_succ hLt)),
+         fun n hn => match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hn) with
+           | .inl hEq =>
+             have h1 : (if n + 1 = N + 1 then y else g (n + 1)) = y :=
+               CoreHelpers.ite_pos' (congrArg Nat.succ hEq)
+             have h0 : (if n = N + 1 then y else g n) = g N :=
+               (CoreHelpers.ite_neg' (Nat.ne_of_lt hn)).trans (congrArg g hEq)
+             Eq.subst (motive := fun z => StepIn xs R z (if n = N + 1 then y else g n)) h1.symm
+               (Eq.subst (motive := fun z => StepIn xs R y z) h0.symm
+                 ⟨hyMem, hgMem N (Nat.le_refl N), hyR⟩)
+           | .inr hLt =>
+             have h1 : (if n + 1 = N + 1 then y else g (n + 1)) = g (n + 1) :=
+               CoreHelpers.ite_neg' (Nat.ne_of_lt (Nat.succ_lt_succ hLt))
+             have h0 : (if n = N + 1 then y else g n) = g n :=
+               CoreHelpers.ite_neg' (Nat.ne_of_lt hn)
+             Eq.subst (motive := fun z => StepIn xs R z (if n = N + 1 then y else g n)) h1.symm
+               (Eq.subst (motive := fun z => StepIn xs R (g (n + 1)) z) h0.symm
+                 (hgStep n hLt))⟩
+
+theorem reach_of_back_chain {α : Type u} {xs : List α} {R : α → α → Prop}
+    {g : Nat → α} {N : Nat}
+    (hgStep : ∀ n, n < N → StepIn xs R (g (n + 1)) (g n)) :
+    ∀ d k, k + (d + 1) ≤ N → PathIn xs R (g (k + (d + 1))) (g k)
+  | 0, k, hle => .single (hgStep k hle)
+  | d + 1, k, hle =>
+    have hlt : k + (d + 1) < N :=
+      Nat.lt_of_lt_of_le
+        ((Nat.add_assoc k (d + 1) 1) ▸ Nat.lt_succ_self (k + (d + 1)))
+        ((Nat.add_assoc k (d + 1) 1) ▸ hle)
+    have hTail : PathIn xs R (g (k + (d + 1))) (g k) :=
+      reach_of_back_chain hgStep d k (Nat.le_of_lt hlt)
+    have hStep : StepIn xs R (g (k + (d + 1 + 1))) (g (k + (d + 1))) :=
+      (Nat.add_assoc k (d + 1) 1) ▸ hgStep (k + (d + 1)) hlt
+    Reach.step hStep hTail
+
+/-- **Every listed member has a listed predecessor exactly when each lies a positive number
+of steps downstream of some listed cycle, with the whole path inside the list (`0` axioms,
+`Init`-only via `revisits_within`).** -/
+theorem hasPredecessors_iff_reached_from_cycle {α : Type u} {xs : List α} {R : α → α → Prop} :
+    HasPredecessors xs R ↔ ∀ x, x ∈ xs → ∃ c, PathIn xs R c c ∧ PathIn xs R c x := by
+  constructor
+  · intro hPred x hx
+    obtain ⟨g, hg0, hgMem, hgStep⟩ := exists_pred_chain hPred x hx xs.length
+    obtain ⟨i, j, hlt, hle, hEq⟩ := revisits_within xs g hgMem
+    obtain ⟨d, hj⟩ := gap_of_lt hlt
+    have hLoop : PathIn xs R (g i) (g i) :=
+      Eq.subst (motive := fun z => PathIn xs R z (g i))
+        (hEq.trans (congrArg g hj)).symm
+        (reach_of_back_chain hgStep d i (hj ▸ hle))
+    cases i with
+    | zero => exact ⟨g 0, hLoop, hg0 ▸ hLoop⟩
+    | succ i' =>
+      have hiLe : 0 + (i' + 1) ≤ xs.length :=
+        (Nat.zero_add (i' + 1)).symm ▸ Nat.le_trans (Nat.le_of_lt hlt) hle
+      have hReach : PathIn xs R (g (i' + 1)) x :=
+        hg0 ▸ (Nat.zero_add (i' + 1)) ▸ reach_of_back_chain hgStep i' 0 hiLe
+      exact ⟨g (i' + 1), hLoop, hReach⟩
+  · intro hReached x hx
+    obtain ⟨c, _, path⟩ := hReached x hx
+    match path.last_step with
+    | .inl edge => exact ⟨c, edge.1, edge.2.2⟩
+    | .inr ⟨y, _, edge⟩ => exact ⟨y, edge.1, edge.2.2⟩
+
+/-- **When every member has a listed predecessor, the list contains a cycle exactly when
+it is nonempty.** -/
+theorem exists_cycle_iff_nonempty {α : Type u} {xs : List α} {R : α → α → Prop}
+    (predecessors : HasPredecessors xs R) :
+    (∃ c, PathIn xs R c c) ↔ xs ≠ [] := by
+  constructor
+  · intro ⟨_, loop⟩ empty
+    obtain ⟨_, edge⟩ := loop.head_step
+    exact ListTests.not_mem_nil (empty ▸ edge.1)
+  · intro nonempty
+    cases xs with
+    | nil => exact absurd rfl nonempty
+    | cons head _ =>
+      obtain ⟨c, loop, _⟩ := hasPredecessors_iff_reached_from_cycle.mp predecessors head (.head _)
+      exact ⟨c, loop⟩
+
+/-- **A listed cycle through a vertex without a self-edge comes back through a different
+listed predecessor, reached from that vertex within the list.** -/
+theorem cycle_has_distinct_predecessor {α : Type u} {xs : List α} {R : α → α → Prop}
+    {x : α} (noSelf : ¬ R x x) (loop : PathIn xs R x x) :
+    ∃ y, y ∈ xs ∧ y ≠ x ∧ R y x ∧ PathIn xs R x y := by
+  match loop.last_step with
+  | .inl edge => exact absurd edge.2.2 noSelf
+  | .inr ⟨y, path, edge⟩ =>
+    exact ⟨y, edge.1, fun same => noSelf (same ▸ edge.2.2), edge.2.2, path⟩
+
+/-- **A singleton has a predecessor for its sole member exactly when that member has a
+self-edge.** -/
+theorem singleton_hasPredecessors_iff {α : Type u} {R : α → α → Prop} (x : α) :
+    HasPredecessors [x] R ↔ R x x :=
+  ⟨fun predecessors => match predecessors x (.head _) with
+    | ⟨_, listed, edge⟩ => ListTests.mem_singleton_iff.mp listed ▸ edge,
+   fun self _ listed => ⟨x, .head _, (ListTests.mem_singleton_iff.mp listed).symm ▸ self⟩⟩
+
+end FiniteCycles
 
 end Becoming.Kernel.FiniteCounting

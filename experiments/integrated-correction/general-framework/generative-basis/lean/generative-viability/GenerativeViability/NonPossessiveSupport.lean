@@ -3,6 +3,7 @@ import Becoming.FrontierWorlds
 import Becoming.RevisionRoutes
 import Becoming.EvaluativeIndependence
 import GenerativeViability.Core
+import Becoming.LegacyPrelude
 
 /-!
 # Non-Possessive Support (`GenerativeViability.NonPossessiveSupport`)

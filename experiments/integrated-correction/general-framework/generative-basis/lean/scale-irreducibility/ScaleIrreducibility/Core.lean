@@ -7,6 +7,7 @@ import Becoming.Optimum
 import Becoming.CoreHelpers
 import Becoming.Grammar
 import Becoming.OplaxHistory
+import Becoming.LegacyPrelude
 
 /-!
 # Scale Irreducibility and Constructive Recursive Hierarchy (`ScaleIrreducibility.Core`)

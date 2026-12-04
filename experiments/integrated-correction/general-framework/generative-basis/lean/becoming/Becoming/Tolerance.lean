@@ -1,7 +1,7 @@
 import Becoming.Withholding
 import Becoming.FaultEnvelopes
 import Becoming.Labelled
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 
 /-!
 # Tolerance: thresholds of waiting and the laws that restore giving

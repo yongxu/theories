@@ -1,6 +1,7 @@
 import Becoming.Grammar
 import Becoming.GrammarMap
 import Becoming.Prelude
+import Becoming.Kernel.Modal
 
 /-!
 # The five shared laws on the grammar (共律)
@@ -2900,5 +2901,61 @@ theorem «则逾之定当且仅当排中» :
       | .inr not => absurd ⟨x, y, r, not⟩ nothing
 
 end Order
+
+/-! ## Bridges to `Becoming.Kernel.Modal` (moved from `Kernel/Modal.lean` to reverse dependency) -/
+
+namespace Kernel.Modal
+
+/-- `Box R P` coincides definitionally with the grammar's `«承» («逆» R) P`. -/
+theorem box_iff_grammar_held {S : Type u} {R : «际» S} {P : S → Prop} {x : S} :
+    Box R P x ↔ «承» («逆» R) P x :=
+  Iff.rfl
+
+/-- `Closed R P` is equivalent to the grammar's closed region `«闭» R P`. -/
+theorem closed_iff_grammar_closed {S : Type u} {R : «际» S} {P : S → Prop} :
+    Closed R P ↔ «闭» R P :=
+  ⟨fun h x y hx hr => h x hx y hr, fun h x hx y hr => h x y hx hr⟩
+
+/-- A closed predicate holding at `x` holds throughout `x`'s grammar closure `«所闭» R x`. -/
+theorem closed_closure {S : Type u} {R : «际» S} {P : S → Prop}
+    (hClosed : Closed R P) {x y : S} (hx : P x) (hWithin : «所闭» R x y) : P y :=
+  «闭含所闭» (closed_iff_grammar_closed.mp hClosed) hx hWithin
+
+/-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
+theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
+    «类» (ContextEq live) :=
+  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
+    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
+    trans := fun h1 h2 c =>
+      ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
+
+/-- `Gfp (guardBoxOp R guard)` holds at `x` iff `guard` holds throughout `x`'s grammar closure `«所闭» R x`. -/
+theorem gfp_guardBoxOp_iff_within_closure {S : Type u} (R : «际» S) (guard : S → Prop) (x : S) :
+    Gfp (guardBoxOp R guard) x ↔ ∀ y, «所闭» R x y → guard y :=
+  ⟨fun ⟨_, hPost, hx⟩ y hWithin =>
+     (hPost y (closed_closure (fun a ha => (hPost a ha).2) hx hWithin)).1,
+   fun hAll =>
+     ⟨fun z => ∀ y, «所闭» R z y → guard y,
+      fun z hz => ⟨hz z («所闭之自反» R z), fun _ hr y hwy => hz y («所闭之传递» («缘在所闭» hr) hwy)⟩,
+      hAll⟩⟩
+
+/-- **`BestSound Agree T u` holds iff `T` holds throughout `«所闭» Agree u`** (the forward
+`Agree`-closure from `u`, `gfp_guardBoxOp_iff_within_closure`). -/
+theorem best_iff_closure {U : Type u} (Agree : «际» U) (T : U → Prop) (u : U) :
+    BestSound Agree T u ↔ ∀ y, «所闭» Agree u y → T y :=
+  gfp_guardBoxOp_iff_within_closure Agree T u
+
+end Kernel.Modal
+
+/-- Grammar renewal `«生生» R E` instantiates `Kernel.Modal.Gfp` of the renewal-step operator. -/
+theorem «生生_iff_gfp» {α : Type u} (R E : «际» α) (x : α) :
+    «生生» R E x ↔
+      Kernel.Modal.Gfp (fun S z => ∃ y w, R z y ∧ «生» R E y ∧ «相续» R E y w ∧ S w) x :=
+  ⟨fun ⟨S, hPost, hx⟩ => ⟨S, hPost, hx⟩, fun ⟨S, hPost, hx⟩ => ⟨S, hPost, hx⟩⟩
+
+/-- Grammar continuation `«延» R L` instantiates `Kernel.Modal.Gfp` of the continuation-step operator. -/
+theorem «延_iff_gfp» {α : Type u} (R L : «际» α) (x : α) :
+    «延» R L x ↔ Kernel.Modal.Gfp (fun S z => ∃ w, S w ∧ «续» R L z w) x :=
+  ⟨fun ⟨S, hx, hPost⟩ => ⟨S, hPost, hx⟩, fun ⟨S, hPost, hx⟩ => ⟨S, hx, hPost⟩⟩
 
 end Becoming
