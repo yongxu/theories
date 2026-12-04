@@ -1,7 +1,0 @@
-name = "cognitive-substrate"
-version = "0.1.0"
-defaultTargets = ["CognitiveSubstrate"]
-
-[[lean_lib]]
-name = "CognitiveSubstrate"
-roots = ["CognitiveSubstrate"]

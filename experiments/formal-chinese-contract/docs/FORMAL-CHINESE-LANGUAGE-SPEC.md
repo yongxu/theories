@@ -137,10 +137,10 @@ Eliminating the intra-linguistic `Sidecar` gap via `"所读即所证，所证即
 
 ## 6. Phase 2 Verification & Empirical Receipts (`道言·契证`)
 
-1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`lean/fcc-lean-verification.json`](../lean/fcc-lean-verification.json)):**
+1. **Lean 4 (`0`-axiom `Init`-only) Contract Semantics ([`lean/fcc-lean-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)):**
    - Package `FormalChineseContract` (`leanprover/lean4:v4.30.0-rc2`, `init_only: true`, `mathlib: false`, `axioms: []`).
    - **`4` modules** (`FormalChineseContract.Syntax`: `29` decls/`9` thms/`284` constants; `ExecutableContract`: `25` decls/`7` thms/`118` constants; `XRayDichotomy`: `20` decls/`7` thms/`119` constants; `FormalChineseContract`: `4` decls/`1` thm/`4` constants), totaling **`24` theorems** (including `11` required headline theorems such as `decode_encode_roundtrip`, `rt02_sidecar_bypass_witness`, `prose_redefinition_inert`, `what_you_read_is_what_executes`, `xray_dichotomy`, `symbol_to_world_boundary_remains_empirical`, `formal_chinese_contract_master_theorem`), **`78` authored declarations**, **`525` environment constants**, and **`0` axioms (`axioms: []`)**.
-   - Receipt SHA-256: `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`; [`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) passes **`6/6` under `-B -O`**.
+   - Receipt SHA-256: `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`; [`lean/test_fcc_lean_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) passes **`6/6` under `-B -O`**.
 2. **Formal Chinese Compiler, `【照妖镜诊断】` & Runtime ([`lang/`](../lang/)):**
    - Implements all **`30` `FormalTerm` constructs** (`10` Core + `15` `BF1` Class 1 operators + `5` Firewall/Contract nodes) and `5` X-Ray tags (`【隐前提】`, `【盲商化】`, `【窃义】`, `【越界一】`, `【越界二】`), pure Python stdlib with zero `assert` statements and zero raw `float`s (`Fraction`-exact).
    - Delivers `6` flagship human-readable proofs/contracts ([`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)); [`lang/tests/test_lang.py`](../lang/tests/test_lang.py) passes **`8/8` under `-B -O`**.

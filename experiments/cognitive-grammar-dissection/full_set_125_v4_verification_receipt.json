@@ -53,10 +53,9 @@
     "CognitiveSubstrate.pairCode_inj": 1
   },
   "cross_receipt_sha256": {
-    "full_set_125_v4_dissection.json": "eeebb7526659ae40a98ca45b72be9706bc7566185c0a59762e17f897f95248fe",
-    "lean/cognitive-substrate-verification.json": "af00890ee171c428a808a8807f903c83aa4b42e7d4f19435b2c129e49b55ef47",
-    "lean-unification/unification-verification.json": "3b3e7c2387bb40e87077b4e7dfd96311f13880ff352445d8bfecc8d24d07dd1f",
-    "host_bridge_receipt.json": "9df513c9feecf376c4a2bed53850a1ff99ff4c834a7d6642549c2f431c5ad916"
+    "full_set_125_v4_dissection.json": "7a74a1cb652bca9339e4e4fa3231c971d775039f8fdb98ace821bdb0ab2f29c4",
+    "daoli-grammar-verification.json": "162eb61b52cd195436b490dba472125e58696676ff66fb9fb0adf250a97b5a96",
+    "host_bridge_receipt.json": "1021305c8fd67fcbca689df66283e52e5f1b408fbfb102a77faaade59b868138"
   },
   "errors": []
 }

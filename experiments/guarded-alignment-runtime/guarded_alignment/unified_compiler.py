@@ -208,10 +208,18 @@ def _read_lean_receipt(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {"present": False, "path": str(path)}
     data = json.loads(path.read_text(encoding="utf-8"))
-    thm_count = int(data.get("theorem_count", data.get("theorems_total", data.get("total_theorems", 0))))
+    thm_count = int(data.get("theorem_count", data.get("theorems_total", data.get("total_theorems", data.get("theorems", 0)))))
     if thm_count == 0 and isinstance(data.get("flagship_theorems"), dict):
         thm_count = len(data["flagship_theorems"])
     axioms = data.get("axiom_profile", data.get("axioms", data.get("axiom_violations")))
+    if isinstance(data.get("modules"), dict) and axioms is None:
+        # Mixed-axiom per-module receipt (e.g. DaoliUCIC): count only zero-axiom CORE modules.
+        thm_count = sum(
+            int(m.get("theorems", 0))
+            for m in data["modules"].values()
+            if isinstance(m, dict) and m.get("axioms") == []
+        )
+        axioms = [] if thm_count > 0 else ["mixed"]
     return {
         "present": True,
         "path": str(path),
@@ -262,14 +270,11 @@ def inspect_unified_stack(repo_root: Path) -> dict[str, Any]:
             }
 
     lean_receipts = {
-        "cgg1": _read_lean_receipt(
-            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json"
+        "daoli_grammar": _read_lean_receipt(
+            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
         ),
-        "cgg2": _read_lean_receipt(
-            repo_root / "experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json"
-        ),
-        "cgg3": _read_lean_receipt(
-            repo_root / "experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json"
+        "daoli_ucic": _read_lean_receipt(
+            repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/daoli-ucic-verification.json"
         ),
     }
     combined_thms = sum(r.get("theorem_count", 0) for r in lean_receipts.values() if r.get("present"))

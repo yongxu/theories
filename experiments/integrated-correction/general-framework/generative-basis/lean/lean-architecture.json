@@ -153,7 +153,8 @@
         "DualGluing",
         "KolmogorovCodes",
         "LinearInternalModel",
-        "PlaneFixedPoint"
+        "PlaneFixedPoint",
+        "DaoliGrammarHostBridge"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -183,7 +184,8 @@
         "LinearInternalModel",
         "RobustInternalModel",
         "LearnedInternalModel",
-        "PlaneFixedPoint"
+        "PlaneFixedPoint",
+        "DaoliGrammarHostBridge"
       ]
     },
     "bridges-legacy": {
@@ -225,7 +227,9 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "DaoliGrammar",
+        "DaoliUCIC"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -251,7 +255,9 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "DaoliGrammar",
+        "DaoliUCIC"
       ]
     }
   }

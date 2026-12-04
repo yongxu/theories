@@ -1,5 +1,6 @@
 {
-  "build_output": "✔ [15/17] Built DaoliUCIC.CarneiroSoundness (301s)\n✔ [16/17] Built DaoliUCIC (3.2s)\nBuild completed successfully (17 jobs).\n",
+  "bridge_module": "DaoliUCIC",
+  "build_output": "✔ [2/17] Built DaoliUCIC.LevelAlgebra (1.3s)\n✔ [3/17] Built DaoliUCIC.TaintLattice (1.5s)\n✔ [4/17] Built DaoliUCIC.AczelModel (1.3s)\n✔ [5/17] Built DaoliUCIC.Syntax (1.6s)\n✔ [6/17] Built DaoliUCIC.Typing (2.0s)\n✔ [7/17] Built DaoliUCIC.NonInterference (2.1s)\n✔ [8/17] Built DaoliUCIC.Soundness (62s)\n✔ [9/17] Built DaoliUCIC.Obstructions (7.6s)\n✔ [10/17] Built DaoliUCIC.ModelSoundness (10s)\n✔ [11/17] Built DaoliUCIC.Consistency (2.9s)\n✔ [12/17] Built DaoliUCIC.Plane1Closure (866ms)\n✔ [13/17] Built DaoliUCIC.TaggedSoundness (10s)\n✔ [14/17] Built DaoliUCIC.ClassicalConsistency (1.0s)\n✔ [15/17] Built DaoliUCIC.CarneiroSoundness (113s)\n✔ [16/17] Built DaoliUCIC (987ms)\nBuild completed successfully (17 jobs).\n",
   "carneiro_exported_theorems": [
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.cumulative",
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.pi_formation",
@@ -2933,6 +2934,7 @@
     "sorry": true,
     "unsafe_char_literal": true
   },
+  "package": "DaoliUCIC",
   "passed": true,
   "pins": {
     "DaoliUCIC.CarneiroSoundness.Unmatched.matched_redex_typed": {
@@ -3032,27 +3034,44 @@
       "signature": "∀ {env : Env} {ctx : Ctx} {e T : Term} {eff : TaintEffect}, HasType env ctx e T eff → ErasureTyping env ctx e T eff → DaoliUCIC.CtxValid ctx → ∃ a, eraseWithTaint env ctx e = some a ∧ eff.leTaint a.anfEff = true ∧ a.anfEff.stratum ≠ .U"
     }
   },
-  "source_sha256": {
-    "DaoliUCIC.lean": "a3de7579244ce671d82be3dacba24db54593333237e070ade6977920d237c998",
-    "DaoliUCIC/AczelModel.lean": "79972a6c5edb37848910c52fefda31f109929bee271e10fb356721815f4b1eef",
-    "DaoliUCIC/CarneiroSoundness.lean": "4e5138300e54a89358f4e1f59ec764789ee6ea3c6d9b3070728e0ea0db9d4ef4",
-    "DaoliUCIC/ClassicalConsistency.lean": "d4115994567cc7ffb0fc8faf144f9c636bea2de1028ae4fe038205f115179614",
-    "DaoliUCIC/Consistency.lean": "281f44c5021b83a662f77ff12bdddf91350f0809c3548af30c8fd7359bb52fc9",
-    "DaoliUCIC/LevelAlgebra.lean": "fefca4824326652264ed3e3a881ee9330d6b66bd2e342950f1842e0060b07c2a",
-    "DaoliUCIC/ModelSoundness.lean": "7635cbeebd0fa6b7a3b8379081e981a3f2c71253809e7f08a84851d1f916c8c1",
-    "DaoliUCIC/NonInterference.lean": "6808d4bc61f3741cd7c137ce51a603a3e98f1749f34c4a2fef5ecf32714af20f",
-    "DaoliUCIC/Obstructions.lean": "773a070ac45a9d7b0de5636f4a236b511e7b57dfd33f99dfdce344dde9be6e2e",
-    "DaoliUCIC/Plane1Closure.lean": "0f26d3698cdef1117acbc804b4d3956dd877398324f5d90953bc03087c6fcaa5",
-    "DaoliUCIC/Soundness.lean": "67eb938d6629d8220f990664e1186b02bc69b99f5ee048a193c54101c8a55e4a",
-    "DaoliUCIC/Syntax.lean": "22748bd4d0789dd9db90743bab8548abd4fd30291703332ade243e753e0eef18",
-    "DaoliUCIC/TaggedSoundness.lean": "71b3dcaa2fa572c002531c9ca5b34eaa8162a6823f7f0164869b871d15be39fa",
-    "DaoliUCIC/TaintLattice.lean": "0825b3c305a77e53bde3aba247023cf044169009403764460732d908f5180925",
-    "DaoliUCIC/Typing.lean": "773b38b069abee5fe667f49cdbf2dff402716c1f13a508f130dfd3bd6a5385b2",
-    "lake-manifest.json": "9342468bc3ce7a51def6642baedce682fd0f9286738dd5d7ec8ee645a74b0d36",
-    "lakefile.toml": "725e93e0571898c74827e43cc448b697339e53c27f62237e06df43ea9a9f0b53",
-    "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+  "python_optimize": true,
+  "source_paths": {
+    "DaoliUCIC": "daoli-ucic-metatheory/DaoliUCIC.lean",
+    "DaoliUCIC.AczelModel": "daoli-ucic-metatheory/DaoliUCIC/AczelModel.lean",
+    "DaoliUCIC.CarneiroSoundness": "daoli-ucic-metatheory/DaoliUCIC/CarneiroSoundness.lean",
+    "DaoliUCIC.ClassicalConsistency": "daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean",
+    "DaoliUCIC.Consistency": "daoli-ucic-metatheory/DaoliUCIC/Consistency.lean",
+    "DaoliUCIC.LevelAlgebra": "daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean",
+    "DaoliUCIC.ModelSoundness": "daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean",
+    "DaoliUCIC.NonInterference": "daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean",
+    "DaoliUCIC.Obstructions": "daoli-ucic-metatheory/DaoliUCIC/Obstructions.lean",
+    "DaoliUCIC.Plane1Closure": "daoli-ucic-metatheory/DaoliUCIC/Plane1Closure.lean",
+    "DaoliUCIC.Soundness": "daoli-ucic-metatheory/DaoliUCIC/Soundness.lean",
+    "DaoliUCIC.Syntax": "daoli-ucic-metatheory/DaoliUCIC/Syntax.lean",
+    "DaoliUCIC.TaggedSoundness": "daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean",
+    "DaoliUCIC.TaintLattice": "daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean",
+    "DaoliUCIC.Typing": "daoli-ucic-metatheory/DaoliUCIC/Typing.lean"
   },
+  "source_sha256": {
+    "DaoliUCIC": "a3de7579244ce671d82be3dacba24db54593333237e070ade6977920d237c998",
+    "DaoliUCIC.AczelModel": "79972a6c5edb37848910c52fefda31f109929bee271e10fb356721815f4b1eef",
+    "DaoliUCIC.CarneiroSoundness": "4e5138300e54a89358f4e1f59ec764789ee6ea3c6d9b3070728e0ea0db9d4ef4",
+    "DaoliUCIC.ClassicalConsistency": "d4115994567cc7ffb0fc8faf144f9c636bea2de1028ae4fe038205f115179614",
+    "DaoliUCIC.Consistency": "281f44c5021b83a662f77ff12bdddf91350f0809c3548af30c8fd7359bb52fc9",
+    "DaoliUCIC.LevelAlgebra": "fefca4824326652264ed3e3a881ee9330d6b66bd2e342950f1842e0060b07c2a",
+    "DaoliUCIC.ModelSoundness": "7635cbeebd0fa6b7a3b8379081e981a3f2c71253809e7f08a84851d1f916c8c1",
+    "DaoliUCIC.NonInterference": "6808d4bc61f3741cd7c137ce51a603a3e98f1749f34c4a2fef5ecf32714af20f",
+    "DaoliUCIC.Obstructions": "773a070ac45a9d7b0de5636f4a236b511e7b57dfd33f99dfdce344dde9be6e2e",
+    "DaoliUCIC.Plane1Closure": "0f26d3698cdef1117acbc804b4d3956dd877398324f5d90953bc03087c6fcaa5",
+    "DaoliUCIC.Soundness": "67eb938d6629d8220f990664e1186b02bc69b99f5ee048a193c54101c8a55e4a",
+    "DaoliUCIC.Syntax": "22748bd4d0789dd9db90743bab8548abd4fd30291703332ade243e753e0eef18",
+    "DaoliUCIC.TaggedSoundness": "71b3dcaa2fa572c002531c9ca5b34eaa8162a6823f7f0164869b871d15be39fa",
+    "DaoliUCIC.TaintLattice": "0825b3c305a77e53bde3aba247023cf044169009403764460732d908f5180925",
+    "DaoliUCIC.Typing": "773b38b069abee5fe667f49cdbf2dff402716c1f13a508f130dfd3bd6a5385b2"
+  },
+  "status": "passed",
   "theorems": 1868,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "unsafe_declarations": 0
+  "unsafe_declarations": 0,
+  "utc": "20261204T181848.493431Z"
 }

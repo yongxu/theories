@@ -137,10 +137,10 @@
 
 ## 6. Phase 2 核验与实证收据（`道言·契证` 全栈实测）
 
-1. **Lean 4 形式化内核扩展（`Init`-only `0`-axiom，[`lean/fcc-lean-verification.json`](../lean/fcc-lean-verification.json)）：**
+1. **Lean 4 形式化内核扩展（`Init`-only `0`-axiom，[`lean/fcc-lean-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)）：**
    - 包名与工具链：`FormalChineseContract`（`leanprover/lean4:v4.30.0-rc2`，`init_only=true`，`mathlib=false`）。
    - 模块与定理规模：**`4` 个模块**（`FormalChineseContract.Syntax` `29` 声明/`9` 定理/`284` 常量、`ExecutableContract` `25` 声明/`7` 定理/`118` 常量、`XRayDichotomy` `20` 声明/`7` 定理/`119` 常量、顶层汇流 `FormalChineseContract` `4` 声明/`1` 定理/`4` 常量），合计 **`24` 条定理**（含 `11` 条核心旗舰定理：`decode_encode_roundtrip`、`sidecar_sticker_bypassed`、`rt02_sidecar_bypass_witness`、`prose_redefinition_inert`、`what_you_read_is_what_executes`、`xray_dichotomy`、`symbol_to_world_boundary_remains_empirical`、`formal_chinese_contract_master_theorem` 等）、**`78` 条作者声明**、**`525` 个环境常量**、**`axioms: []`（零公理）**。
-   - 收据与防篡改：`lean/fcc-lean-verification.json` SHA-256 `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`；[`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) **`6/6` `-B -O` 通过**。
+   - 收据与防篡改：`lean/fcc-lean-verification.json` SHA-256 `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`；[`lean/test_fcc_lean_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) **`6/6` `-B -O` 通过**。
 2. **形式中文编译器、照妖镜审计器与契约运行时（[`lang/`](../lang/)）：**
    - 完整实现 **`30` 个 `FormalTerm` 构造子**（`10` 核心 + `15` 个 `BF1` Class 1 算子 + `5` 个防火墙与契约节点）及 `5` 类照妖镜标签（`【隐前提】`、`【盲商化】`、`【窃义】`、`【越界一】`、`【越界二】`），源码全零 `assert`、全零原生 `float`（使用精确 `Fraction`）。
    - 交付 `6` 份旗舰可读形式中文证明与契约（见 [`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)），[`lang/tests/test_lang.py`](../lang/tests/test_lang.py) **`8/8` `-B -O` 通过**。
