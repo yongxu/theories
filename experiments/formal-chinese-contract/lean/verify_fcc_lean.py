@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Verify the standalone Init-only, 0-axiom `FormalChineseContract` Lean 4 package.
+
+Strictly `-B -O`-safe (zero `assert` statements; explicit runtime `require(...)`).
+Enforces:
+- Strict import allowlist across all 4 modules (zero `Mathlib`, `Std`, `Lean`, or external
+  project packages; only `FormalChineseContract.*` and optional `Init`).
+- Zero escape/metaprogramming tokens (`sorry`, `admit`, `axiom`, `unsafe`, `partial`, `opaque`,
+  `macro`, `macro_rules`, `syntax`, `declare_syntax_cat`, `elab`, `elab_rules`, `run_cmd`,
+  `run_meta`, `initialize`, `builtin_initialize`, `native_decide`, `implemented_by`, `extern`,
+  `debug.skipKernelTC`, `app_unexpander`, `infix`, `infixl`, `infixr`, `prefix`, `postfix`,
+  `private`, `#eval`, unnamed `instance`).
+- Full `lake +leanprover/lean4:v4.30.0-rc2 build` inside `experiments/formal-chinese-contract/lean/`.
+- Kernel environment audit via `Lean.collectAxioms` over EVERY constant in ALL 4 modules,
+  requiring strictly `[]` (0 axioms — not even `propext`, `Quot.sound`, or `Classical.choice`),
+  zero `isUnsafe`, and full reconciliation between scanned source declarations and kernel constants.
+- Emits SHA-256 verification receipt `fcc-lean-verification.json`.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+
+HERE = Path(__file__).resolve().parent
+TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
+PACKAGE_NAME = "FormalChineseContract"
+TC_DIR = TOOLCHAIN.replace("/", "--").replace(":", "---")
+DEFAULT_LEAN = Path.home() / ".elan" / "toolchains" / TC_DIR / "bin" / "lean"
+DEFAULT_LAKE = Path.home() / ".elan" / "bin" / "lake"
+
+SOURCE_FILES = (
+    HERE / "FormalChineseContract" / "Syntax.lean",
+    HERE / "FormalChineseContract" / "ExecutableContract.lean",
+    HERE / "FormalChineseContract" / "XRayDichotomy.lean",
+    HERE / "FormalChineseContract.lean",
+)
+PACKAGE_MODULES = tuple(
+    ".".join(path.relative_to(HERE).with_suffix("").parts) for path in SOURCE_FILES
+)
+ALLOWED_IMPORTS = frozenset({
+    "Init",
+    "FormalChineseContract.Syntax",
+    "FormalChineseContract.ExecutableContract",
+    "FormalChineseContract.XRayDichotomy",
+})
+REQUIRED_HEADLINE_THEOREMS = (
+    "FormalChineseContract.decode_encode_roundtrip",
+    "FormalChineseContract.encodeTokens_injective",
+    "FormalChineseContract.sidecar_sticker_bypassed",
+    "FormalChineseContract.rt02_sidecar_bypass_witness",
+    "FormalChineseContract.prose_redefinition_inert",
+    "FormalChineseContract.self_replay_spec_rejected_and_visible",
+    "FormalChineseContract.what_you_read_is_what_executes",
+    "FormalChineseContract.xray_never_executes_opaque_escape",
+    "FormalChineseContract.xray_dichotomy",
+    "FormalChineseContract.symbol_to_world_boundary_remains_empirical",
+    "FormalChineseContract.formal_chinese_contract_master_theorem",
+)
+
+CHAR_LITERAL_RE = re.compile(r"(?<![\w'])'(?:\\x[\da-fA-F]{2}|\\u[\da-fA-F]{4}|\\[^\n]|[^'\\\n])'")
+IMPORT_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.]+)\s*$")
+DISALLOWED_TOKENS_RE = re.compile(
+    r"(?<![\w'])\b(?:sorry|admit|axiom|unsafe|partial|opaque|macro|macro_rules|syntax|"
+    r"declare_syntax_cat|elab|elab_rules|run_cmd|run_meta|initialize|builtin_initialize|"
+    r"native_decide|implemented_by|extern|app_unexpander|infix|infixl|infixr|prefix|postfix|"
+    r"private)\b(?![\w'])|debug\.skipKernelTC|#\s*eval\b"
+)
+SCOPE_OPEN_RE = re.compile(r"^\s*(?:noncomputable\s+)?(namespace|section)\b\s*(\S*)")
+MUTUAL_OPEN_RE = re.compile(r"^\s*mutual\s*$")
+SCOPE_END_RE = re.compile(r"^\s*end(?:\s+\S+)?\s*$")
+DECL_HDR_RE = re.compile(
+    r"^\s*(?:(?:open|variable|universes?|include|omit|set_option)\b.*?\bin\s+)*"
+    r"((?:(?:@\[[^\]]*\]|public|private|protected|noncomputable|partial|nonrec|unsafe|scoped(?:\[[^\]]*\])?|local)\s*)*)"
+    r"(theorem|lemma|def|abbrev|structure|inductive|instance|opaque|class|axiom)\b(.*)$"
+)
+DECL_NAME_RE = re.compile(r"[^\s:()\[\]{}⦃⦄,]+")
+
+STRUCT_AUX_SUFFIXES = frozenset({
+    "mk", "rec", "recOn", "casesOn", "noConfusion", "noConfusionType",
+    "ctorIdx", "toCtorIdx", "ctorElim", "ctorElimType",
+    "_sizeOf_1", "_sizeOf_inst", "mk.noConfusion",
+    "mk.sizeOf_spec", "mk._flat_ctor", "mk.inj", "mk.injEq",
+    "brecOn", "brecOn.eq", "binductionOn", "binductionOn.eq", "below", "ibelow",
+})
+PARENT_AUX_RE = re.compile(
+    r"^(?:_proof_\d+(?:_\d+)*|_simp_\d+(?:_\d+)*|match_\d+(?:_\d+)*|"
+    r"_sparseCasesOn_\d+|eq_\d+|eq_def|_f|_sunfold|_aux_\d+|_unsafe_rec)$"
+)
+
+
+def require(cond: bool, msg: object = "") -> None:
+    if not cond:
+        raise ValueError(str(msg) if msg else "Verification check failed")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def code_only(source: str) -> str:
+    """Strip Lean comments and string/char literals while preserving newlines."""
+    pieces: list[str] = []
+    offset = 0
+    depth = 0
+    in_string = False
+    n = len(source)
+    while offset < n:
+        pair = source[offset:offset + 2]
+        ch = source[offset]
+        size = 1
+        if depth > 0:
+            if pair == "/-":
+                depth += 1
+                size = 2
+            elif pair == "-/":
+                depth -= 1
+                size = 2
+        elif in_string:
+            if ch == "\\":
+                size = 2
+            elif ch == '"':
+                in_string = False
+        elif pair == "--":
+            end = source.find("\n", offset)
+            size = (n if end == -1 else end) - offset
+        elif pair == "/-":
+            depth = 1
+            size = 2
+        elif ch == "'" and (lit := CHAR_LITERAL_RE.match(source, offset)) is not None:
+            size = lit.end() - offset
+        elif ch == '"':
+            in_string = True
+        else:
+            pieces.append(ch)
+            offset += 1
+            continue
+        pieces.append(re.sub(r"[^\n]", " ", source[offset:offset + size]))
+        offset += size
+    require(depth == 0 and not in_string, "Unterminated Lean comment or string literal")
+    return "".join(pieces)
+
+
+def audit_source_hygiene(source: str, src_name: str) -> list[dict[str, str]]:
+    """Verify source hygiene and strict import allowlist, returning scanned declarations."""
+    code = code_only(source)
+    bad = DISALLOWED_TOKENS_RE.search(code)
+    require(
+        bad is None,
+        f"Disallowed token in {src_name}: {bad.group(0) if bad is not None else ''}",
+    )
+
+    attr_stripped = re.sub(r"@\[[^\]]*\]|\battribute\s*\[[^\]]*\]", " ", code)
+    for im in re.finditer(r"(?<![.\w'])instance\b", attr_stripped):
+        tail = attr_stripped[im.end():].lstrip()
+        tail = re.sub(r"^\(priority\s*:=[^)]*\)\s*", "", tail)
+        iname = DECL_NAME_RE.match(tail)
+        require(
+            iname is not None and not iname.group(0).startswith((".", ":=")),
+            f"Unnamed instance declaration in {src_name}",
+        )
+
+    scopes: list[tuple[str, str]] = []
+    decls: list[dict[str, str]] = []
+    lines = code.splitlines()
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if stripped.startswith("import ") or " import " in f" {stripped}":
+            m = IMPORT_RE.match(line)
+            require(m is not None, f"Malformed import at {src_name}:{lineno}: {line}")
+            imp = m.group(1) if m is not None else ""
+            require(
+                imp in ALLOWED_IMPORTS,
+                f"Import not in Init-only allowlist at {src_name}:{lineno}: {imp}",
+            )
+            continue
+
+        sc = SCOPE_OPEN_RE.match(line)
+        if sc is not None:
+            scopes.append((sc.group(1), sc.group(2)))
+            continue
+        if MUTUAL_OPEN_RE.match(line) is not None:
+            scopes.append(("mutual", ""))
+            continue
+        if SCOPE_END_RE.match(line) is not None:
+            require(bool(scopes), f"Unmatched end at {src_name}:{lineno}: {line}")
+            scopes.pop()
+            continue
+
+        decl = DECL_HDR_RE.match(line)
+        if decl is None:
+            continue
+        kind = decl.group(2)
+        rest = decl.group(3).strip()
+        if kind == "instance":
+            rest = re.sub(r"^\(priority\s*:=[^)]*\)\s*", "", rest)
+        name_m = DECL_NAME_RE.match(rest)
+        require(
+            name_m is not None and not (kind == "instance" and name_m.group(0).startswith((".", ":="))),
+            f"Unnamed declaration at {src_name}:{lineno}: {line}",
+        )
+        raw_name = (name_m.group(0) if name_m is not None else "").split(".{")[0].rstrip(".")
+        if raw_name.startswith("_root_."):
+            full = raw_name[len("_root_."):]
+        else:
+            prefix = ".".join(nm for k, nm in scopes if k == "namespace" and nm)
+            full = f"{prefix}.{raw_name}" if prefix else raw_name
+        decls.append({"kind": kind, "name": full})
+
+    unclosed = [s for s in scopes if s[0] != "section"]
+    require(not unclosed, f"Unclosed namespace/mutual scope in {src_name}: {unclosed}")
+    require(bool(decls), f"Scanned zero declarations in {src_name}")
+    names = [d["name"] for d in decls]
+    require(len(set(names)) == len(names), f"Duplicate declaration names in {src_name}")
+    return decls
+
+
+def is_recognized_auxiliary(cname: str, reg_names: set[str], struct_ctors: dict[str, set[str]]) -> bool:
+    for parent in reg_names:
+        if not cname.startswith(parent + "."):
+            continue
+        suffix = cname[len(parent) + 1:]
+        if suffix in STRUCT_AUX_SUFFIXES or suffix.startswith(("below.", "ibelow.", "brecOn.", "binductionOn.")):
+            return True
+        if PARENT_AUX_RE.match(suffix) is not None:
+            return True
+        if parent in struct_ctors and suffix in struct_ctors[parent]:
+            return True
+    for parent, ctors in struct_ctors.items():
+        if cname.startswith(parent + "."):
+            suffix = cname[len(parent) + 1:]
+            if suffix in ctors or any(suffix.startswith(c + ".") for c in ctors):
+                return True
+    return False
+
+
+def audit_environment_rows(
+    rows: list[dict],
+    struct_fields: dict[str, set[str]],
+    registries: dict[str, list[dict[str, str]]],
+) -> dict[str, dict]:
+    """Validate and reconcile all kernel environment constants across all 4 modules."""
+    by_mod: dict[str, list[dict]] = {mod: [] for mod in PACKAGE_MODULES}
+    for row in rows:
+        mod = row["module"]
+        require(mod in by_mod, f"Unexpected module in kernel audit: {mod}")
+        by_mod[mod].append(row)
+
+    per_module: dict[str, dict] = {}
+    for mod in PACKAGE_MODULES:
+        mod_rows = by_mod[mod]
+        reg = registries[mod]
+        reg_names = {item["name"] for item in reg}
+        reg_kinds = {item["name"]: item["kind"] for item in reg}
+        constant_axioms: dict[str, list[str]] = {}
+        theorems: list[str] = []
+        seen_names: set[str] = set()
+
+        for row in mod_rows:
+            cname = row["name"]
+            axs = sorted(str(a) for a in row["axioms"])
+            require(not row["is_unsafe"], f"Unsafe kernel constant in {mod}: {cname}")
+            require(axs == [], f"Non-empty axioms on {mod} constant {cname}: {axs}")
+            require(cname not in seen_names, f"Duplicate kernel constant in {mod}: {cname}")
+            seen_names.add(cname)
+            constant_axioms[cname] = axs
+            if cname in reg_names:
+                require(row["has_decl_range"], f"Missing declaration range on authored decl {cname}")
+                if row["is_theorem"]:
+                    require(reg_kinds[cname] in ("theorem", "lemma"), f"Kind mismatch on {cname}")
+                    theorems.append(cname)
+                elif reg_kinds[cname] in ("theorem", "lemma"):
+                    raise ValueError(f"Expected theorem/lemma kernel info on {cname}")
+            else:
+                require(
+                    is_recognized_auxiliary(cname, reg_names, struct_fields),
+                    f"Unaccounted kernel constant in {mod}: {cname}",
+                )
+
+        missing = sorted(reg_names - seen_names)
+        require(not missing, f"Missing scanned declarations in kernel env for {mod}: {missing}")
+        require(len(constant_axioms) > 0, f"Zero kernel constants found for {mod}")
+
+        per_module[mod] = {
+            "authored_declarations": len(reg),
+            "theorem_count": len(theorems),
+            "module_constants": len(constant_axioms),
+            "axioms": [],
+            "theorems": sorted(theorems),
+            "declaration_names": [d["name"] for d in reg],
+            "constant_axioms": constant_axioms,
+        }
+
+    return per_module
+
+
+def resolve_binaries() -> tuple[str, str]:
+    lake_bin = os.environ.get("LAKE") or (str(DEFAULT_LAKE) if DEFAULT_LAKE.is_file() else shutil.which("lake"))
+    lean_bin = os.environ.get("LEAN") or (str(DEFAULT_LEAN) if DEFAULT_LEAN.is_file() else shutil.which("lean"))
+    require(bool(lake_bin), "lake binary not found")
+    require(bool(lean_bin), "lean binary not found")
+    return str(lake_bin), str(lean_bin)
+
+
+def run_cmd(argv: list[str], *, cwd: Path, env: dict[str, str] | None = None, stdin_text: str | None = None) -> str:
+    proc = subprocess.run(
+        argv,
+        cwd=cwd,
+        env=env,
+        input=stdin_text,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    require(proc.returncode == 0, f"Command failed ({' '.join(argv)}):\n{proc.stdout}\n{proc.stderr}")
+    return proc.stdout
+
+
+def main() -> None:
+    tc_path = HERE / "lean-toolchain"
+    lakefile_path = HERE / "lakefile.toml"
+    require(tc_path.is_file(), f"Missing lean-toolchain: {tc_path}")
+    require(lakefile_path.is_file(), f"Missing lakefile.toml: {lakefile_path}")
+    require(tc_path.read_text(encoding="utf-8").strip() == TOOLCHAIN, "lean-toolchain mismatch")
+
+    registries: dict[str, list[dict[str, str]]] = {}
+    for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
+        require(path.is_file(), f"Missing source file: {path}")
+        registries[mod] = audit_source_hygiene(path.read_text(encoding="utf-8"), path.name)
+
+    lake_bin, lean_bin = resolve_binaries()
+    run_cmd([lake_bin, f"+{TOOLCHAIN}", "build"], cwd=HERE)
+
+    build_lib = HERE / ".lake" / "build" / "lib" / "lean"
+    require(build_lib.is_dir(), f"Missing build lib directory: {build_lib}")
+    lean_env = dict(os.environ, LEAN_PATH=str(build_lib))
+
+    audit_driver = """import Lean
+import FormalChineseContract
+open Lean Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let mods := #[
+    `FormalChineseContract.Syntax,
+    `FormalChineseContract.ExecutableContract,
+    `FormalChineseContract.XRayDichotomy,
+    `FormalChineseContract
+  ]
+  for mod in mods do
+    let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
+    for (n, cinfo) in env.constants.toList do
+      if env.getModuleIdxFor? n == some idx then
+        let axs ← liftCoreM <| Lean.collectAxioms n
+        let dr ← liftCoreM <| findDeclarationRanges? n
+        let isThm := cinfo matches .thmInfo _
+        let row := Json.mkObj [
+          ("module", toJson mod.toString),
+          ("name", toJson n.toString),
+          ("is_theorem", toJson isThm),
+          ("is_unsafe", toJson cinfo.isUnsafe),
+          ("has_decl_range", toJson dr.isSome),
+          ("axioms", toJson (axs.toList.map Name.toString))
+        ]
+        IO.println ("ENV_ROW " ++ row.compress)
+        if let some si := getStructureInfo? env n then
+          let srow := Json.mkObj [
+            ("name", toJson n.toString),
+            ("fields", toJson (si.fieldNames.toList.map Name.toString))
+          ]
+          IO.println ("ENV_STRUCT " ++ srow.compress)
+        if let .inductInfo ii := cinfo then
+          let crow := Json.mkObj [
+            ("name", toJson n.toString),
+            ("ctors", toJson (ii.ctors.map (fun c => c.updatePrefix .anonymous |>.toString)))
+          ]
+          IO.println ("ENV_IND " ++ crow.compress)
+  IO.println "ENV_AUDIT_DONE"
+"""
+    audit_out = run_cmd([lean_bin, "-DwarningAsError=true", "--stdin"], cwd=HERE, env=lean_env, stdin_text=audit_driver)
+    require("ENV_AUDIT_DONE" in audit_out, f"Incomplete kernel environment audit output:\n{audit_out}")
+
+    rows: list[dict] = []
+    struct_fields: dict[str, set[str]] = {}
+    for line in audit_out.splitlines():
+        if line.startswith("ENV_ROW "):
+            rows.append(json.loads(line[len("ENV_ROW "):]))
+        elif line.startswith("ENV_STRUCT "):
+            obj = json.loads(line[len("ENV_STRUCT "):])
+            struct_fields.setdefault(obj["name"], set()).update(obj["fields"])
+        elif line.startswith("ENV_IND "):
+            obj = json.loads(line[len("ENV_IND "):])
+            struct_fields.setdefault(obj["name"], set()).update(obj["ctors"])
+
+    per_module = audit_environment_rows(rows, struct_fields, registries)
+
+    all_theorems = {thm for mod_entry in per_module.values() for thm in mod_entry["theorems"]}
+    for req_thm in REQUIRED_HEADLINE_THEOREMS:
+        require(req_thm in all_theorems, f"Missing required headline theorem: {req_thm}")
+
+    source_paths = {
+        mod: str(path.relative_to(HERE))
+        for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES)
+    }
+    source_sha256 = {
+        "lean-toolchain": sha256_file(tc_path),
+        "lakefile.toml": sha256_file(lakefile_path),
+        **{rel: sha256_file(HERE / rel) for rel in source_paths.values()},
+    }
+
+    total_authored = sum(e["authored_declarations"] for e in per_module.values())
+    total_theorems = sum(e["theorem_count"] for e in per_module.values())
+    total_constants = sum(e["module_constants"] for e in per_module.values())
+
+    modules_list = [
+        {
+            "module": mod,
+            "source_path": source_paths[mod],
+            "source_sha256": source_sha256[source_paths[mod]],
+            "kernel_checked": True,
+            "authored_declarations": per_module[mod]["authored_declarations"],
+            "theorem_count": per_module[mod]["theorem_count"],
+            "module_constants": per_module[mod]["module_constants"],
+            "theorems": per_module[mod]["theorems"],
+            "axiom_dependencies": {
+                name: per_module[mod]["constant_axioms"][name]
+                for name in per_module[mod]["declaration_names"]
+            },
+        }
+        for mod in PACKAGE_MODULES
+    ]
+
+    receipt = {
+        "status": "passed",
+        "package": PACKAGE_NAME,
+        "toolchain": TOOLCHAIN,
+        "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
+        "init_only": True,
+        "mathlib": False,
+        "axioms": [],
+        "source_paths": source_paths,
+        "source_sha256": source_sha256,
+        "total_authored_declarations": total_authored,
+        "total_theorems": total_theorems,
+        "total_environment_constants": total_constants,
+        "required_headline_theorems": list(REQUIRED_HEADLINE_THEOREMS),
+        "environment_audit": {
+            "axioms": [],
+            "total_constants": total_constants,
+            "total_authored_declarations": total_authored,
+            "total_theorems": total_theorems,
+            "all_constants_zero_axioms": True,
+            "core_compiles_from_init_only": True,
+        },
+        "modules": modules_list,
+        "per_module_environment_audit": per_module,
+    }
+    receipt_path = HERE / "fcc-lean-verification.json"
+    receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+
+    summary = {
+        "status": "passed",
+        "package": PACKAGE_NAME,
+        "toolchain": TOOLCHAIN,
+        "axioms": [],
+        "total_authored_declarations": total_authored,
+        "total_theorems": total_theorems,
+        "total_environment_constants": total_constants,
+        "modules": {
+            mod: {
+                "authored_declarations": per_module[mod]["authored_declarations"],
+                "theorem_count": per_module[mod]["theorem_count"],
+                "module_constants": per_module[mod]["module_constants"],
+                "axioms": per_module[mod]["axioms"],
+            }
+            for mod in PACKAGE_MODULES
+        },
+        "receipt_sha256": sha256_file(receipt_path),
+    }
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()
