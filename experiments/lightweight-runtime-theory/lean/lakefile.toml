@@ -1,6 +1,0 @@
-name = "LightweightRuntimeTheory"
-version = "0.1.0"
-defaultTargets = ["LightweightRuntimeTheory"]
-
-[[lean_lib]]
-name = "LightweightRuntimeTheory"

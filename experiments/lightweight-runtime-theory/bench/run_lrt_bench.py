@@ -21,7 +21,7 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 WORKTREE_ROOT = HERE.parents[2]
-LEAN_RECEIPT = WORKTREE_ROOT / "experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json"
+LEAN_RECEIPT = WORKTREE_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json"
 REPLAY_PATH = WORKTREE_ROOT / "experiments/agentdojo-evidence-boundary/replay-results.json"
 BF2_ARCHIVE = WORKTREE_ROOT / "experiments/cgg-empirical-falsification/bf2_real_traces_results.json"
 OVERSIGHT_DIR = WORKTREE_ROOT / "experiments/agentdojo-causal-oversight"

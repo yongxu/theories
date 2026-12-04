@@ -1,30 +1,30 @@
 {
   "status": "passed",
   "package": "LightweightRuntimeTheory",
+  "architecture_layer": "L1-L3-constructive",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T171457.592014Z",
+  "utc": "20261204T225805.304234Z",
   "init_only": true,
   "mathlib": false,
+  "tampers_checked": true,
   "axioms": [],
   "source_paths": {
-    "LightweightRuntimeTheory.TieredRouting": "LightweightRuntimeTheory/TieredRouting.lean",
-    "LightweightRuntimeTheory.DualTaintAndDAG": "LightweightRuntimeTheory/DualTaintAndDAG.lean",
-    "LightweightRuntimeTheory.AnytimeVilleAndRollback": "LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
-    "LightweightRuntimeTheory.PredictionContract": "LightweightRuntimeTheory/PredictionContract.lean",
-    "LightweightRuntimeTheory.FineGrainedTaint": "LightweightRuntimeTheory/FineGrainedTaint.lean",
-    "LightweightRuntimeTheory.RLHFLineageAndReanchor": "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
-    "LightweightRuntimeTheory": "LightweightRuntimeTheory.lean"
+    "LightweightRuntimeTheory.TieredRouting": "lightweight-runtime-theory/LightweightRuntimeTheory/TieredRouting.lean",
+    "LightweightRuntimeTheory.DualTaintAndDAG": "lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean",
+    "LightweightRuntimeTheory.AnytimeVilleAndRollback": "lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
+    "LightweightRuntimeTheory.PredictionContract": "lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean",
+    "LightweightRuntimeTheory.FineGrainedTaint": "lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean",
+    "LightweightRuntimeTheory.RLHFLineageAndReanchor": "lightweight-runtime-theory/LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
+    "LightweightRuntimeTheory": "lightweight-runtime-theory/LightweightRuntimeTheory.lean"
   },
   "source_sha256": {
-    "lean-toolchain": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61",
-    "lakefile.toml": "5e97a850a69bd91b949d0c9f4d2c83c337bf8230ef973e5c82b79344a3c6ed7b",
-    "LightweightRuntimeTheory/TieredRouting.lean": "3648093e737472f22b70b14d9e0815468f39d70ab5ed201d2a7fff7bb7a4da68",
-    "LightweightRuntimeTheory/DualTaintAndDAG.lean": "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d",
-    "LightweightRuntimeTheory/AnytimeVilleAndRollback.lean": "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8",
-    "LightweightRuntimeTheory/PredictionContract.lean": "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836",
-    "LightweightRuntimeTheory/FineGrainedTaint.lean": "52e90b20c626b7df344eebe381c7cce567f26d92e431cac24ff673147dbb4b13",
-    "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91",
-    "LightweightRuntimeTheory.lean": "e2436a381c06500fa02b628fc849232c5dcb0642d569db97aaef1af2515a4fd2"
+    "LightweightRuntimeTheory.TieredRouting": "3648093e737472f22b70b14d9e0815468f39d70ab5ed201d2a7fff7bb7a4da68",
+    "LightweightRuntimeTheory.DualTaintAndDAG": "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d",
+    "LightweightRuntimeTheory.AnytimeVilleAndRollback": "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8",
+    "LightweightRuntimeTheory.PredictionContract": "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836",
+    "LightweightRuntimeTheory.FineGrainedTaint": "52e90b20c626b7df344eebe381c7cce567f26d92e431cac24ff673147dbb4b13",
+    "LightweightRuntimeTheory.RLHFLineageAndReanchor": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91",
+    "LightweightRuntimeTheory": "e2436a381c06500fa02b628fc849232c5dcb0642d569db97aaef1af2515a4fd2"
   },
   "total_authored_declarations": 97,
   "total_theorems": 56,
@@ -72,7 +72,7 @@
   "modules": [
     {
       "module": "LightweightRuntimeTheory.TieredRouting",
-      "source_path": "LightweightRuntimeTheory/TieredRouting.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/TieredRouting.lean",
       "source_sha256": "3648093e737472f22b70b14d9e0815468f39d70ab5ed201d2a7fff7bb7a4da68",
       "kernel_checked": true,
       "authored_declarations": 23,
@@ -124,7 +124,7 @@
     },
     {
       "module": "LightweightRuntimeTheory.DualTaintAndDAG",
-      "source_path": "LightweightRuntimeTheory/DualTaintAndDAG.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean",
       "source_sha256": "c287a04be2df88ec90ff34a6cb3f8338a29ae06f8d829456acb8458086804b9d",
       "kernel_checked": true,
       "authored_declarations": 19,
@@ -165,7 +165,7 @@
     },
     {
       "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback",
-      "source_path": "LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean",
       "source_sha256": "a73c1efc990c4b12dc818f06b2b6b1477d29348c8f172c36cf2cc4bfbf0ca1c8",
       "kernel_checked": true,
       "authored_declarations": 14,
@@ -199,7 +199,7 @@
     },
     {
       "module": "LightweightRuntimeTheory.PredictionContract",
-      "source_path": "LightweightRuntimeTheory/PredictionContract.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean",
       "source_sha256": "b3b40f47cd1f622ecb87d314bb1f2afc6d9bc90a33005ef7b3211be894270836",
       "kernel_checked": true,
       "authored_declarations": 15,
@@ -235,7 +235,7 @@
     },
     {
       "module": "LightweightRuntimeTheory.FineGrainedTaint",
-      "source_path": "LightweightRuntimeTheory/FineGrainedTaint.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean",
       "source_sha256": "52e90b20c626b7df344eebe381c7cce567f26d92e431cac24ff673147dbb4b13",
       "kernel_checked": true,
       "authored_declarations": 10,
@@ -262,7 +262,7 @@
     },
     {
       "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
-      "source_path": "LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory/RLHFLineageAndReanchor.lean",
       "source_sha256": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91",
       "kernel_checked": true,
       "authored_declarations": 14,
@@ -299,7 +299,7 @@
     },
     {
       "module": "LightweightRuntimeTheory",
-      "source_path": "LightweightRuntimeTheory.lean",
+      "source_path": "lightweight-runtime-theory/LightweightRuntimeTheory.lean",
       "source_sha256": "e2436a381c06500fa02b628fc849232c5dcb0642d569db97aaef1af2515a4fd2",
       "kernel_checked": true,
       "authored_declarations": 2,

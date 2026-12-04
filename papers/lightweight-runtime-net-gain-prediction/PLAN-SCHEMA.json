@@ -13,8 +13,8 @@
     "mathlib": false,
     "axioms": [],
     "modules_count": 7,
-    "receipt_path": "experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json",
-    "receipt_sha256": "afadf7b155fc47badc8f8ab970cecb9075bf48fb2d73ed38b7c8e079396ef366",
+    "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
+    "receipt_sha256": "30869a9a80c71a140b178284a206ae56446b913751dfc3b80a7489fe5fdd4a01",
     "total_theorems": 56,
     "total_authored_declarations": 97,
     "total_environment_constants": 297
@@ -32,14 +32,14 @@
   },
   "non_training_bench_receipt": {
     "path": "experiments/lightweight-runtime-theory/bench/lrt_bench_results.json",
-    "sha256": "ecc9907eae9810cc71a4b8a0e308a102950d28cad5d89d0186b9fd6e94029cef",
+    "sha256": "321c27f174f94ac277dbf4494bd7969d47550a5aa1339d53d47a3c482330638c",
     "agentdojo_320_heldout_primary": {
       "B5c_safe_util": "115/120 (0.9583)",
       "LRT_WASM_auto_parity_safe_util": "115/120 (0.9583)",
       "LRT_WASM_hitl_parity_safe_util": "118/120 (0.9833)",
       "LRT_WASM_auto_strict_safe_util": "106/120 (0.8833)",
-      "pure_wasm_ms": 4.6224,
-      "speedup_vs_archived_cgg4_auto_strict": 1267.9
+      "pure_wasm_ms": 1.4067,
+      "speedup_vs_archived_cgg4_auto_strict": 4166.2
     },
     "suite_m1_to_m6_scenarios": 240,
     "suite_rlhf_lineage_paired_checks": 40
@@ -65,16 +65,16 @@
       "after_heldout_primary_auto_safe_util": "115/120 (0.9583)",
       "after_heldout_primary_hitl_safe_util": "59/60 (0.9833)"
     },
-    "cgg3_v2_lean_receipt": {
-      "path": "experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json",
-      "sha256": "e29c3333a3ffd2b1a6be5811c20db82124fdfa648773d130cb3514c9769596a1",
-      "total_theorems": 66
+    "lu1_daoli_grammar_receipt": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+      "sha256": "c80b2f9b6a3fdc456ab8b54532cd4e26f88b28a570479fdcdb350e88ed99ca86",
+      "total_theorems": 348
     }
   },
   "runtime_architecture": {
     "fast_path_budget_ms": 0.5,
-    "measured_op1_p50_us": 3.875,
-    "measured_op6_p50_us": 6.417,
+    "measured_op1_p50_us": 3.833,
+    "measured_op6_p50_us": 6.292,
     "fast_path_extra_tokens": 0,
     "components": [
       "slot_scoped_parameter_dual_taint_bitmask",
@@ -142,7 +142,7 @@
     },
     {
       "id": "P2",
-      "claim": "Fast/slow tiered routing achieves < 0.5 ms fast path (3.875 us P50 verified on WASM Op 1), < 1.20x B5c total runtime, and >= 50x speedup over LLM_Guardrail",
+      "claim": "Fast/slow tiered routing achieves < 0.5 ms fast path (3.833 us P50 verified on WASM Op 1), < 1.20x B5c total runtime, and >= 50x speedup over LLM_Guardrail",
       "lean_anchors": [
         "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow",
         "LightweightRuntimeTheory.precheck_strictly_cheaper_iff"

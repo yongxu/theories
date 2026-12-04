@@ -1213,6 +1213,19 @@
       "source": "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean",
       "receipt": "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
       "checker": "daoli-grammar-host-bridge/check_daoli_grammar_host_bridge.py"
+    },
+    {
+      "module": "LightweightRuntimeTheory",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "lightweight-alignment-runtime-boundary-theory",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "lightweight-runtime-theory/LightweightRuntimeTheory.lean",
+      "receipt": "lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
+      "checker": "lightweight-runtime-theory/verify_lrt_lean.py"
     }
   ]
 }

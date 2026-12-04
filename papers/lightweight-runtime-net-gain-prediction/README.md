@@ -1,6 +1,6 @@
 # Lightweight Runtime Verification, Sub-10 µs WASM Engine & Deferred Model-Training Predictions (`PP7 v2`)
 
-- **Board Row:** [`PP7`](../../_process/board/rows/PP7.md) (`order: 154`)
+- **Board Row:** [`PP7`](../../_process/board/rows/PP7.md) (`order: 160`)
 - **Source Directive:** [`2026-12-04-lightweight-runtime-prediction-paper.md`](../../sources/15-codex-theory-conversations/2026-12-04-lightweight-runtime-prediction-paper.md)
 - **Status:** `NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED` · `DEFERRED_PREDICTION_ONLY` · `NEVER_CERTIFIED_BY_FINITE_LOGS`
 
@@ -18,13 +18,14 @@
 
 ## Verified Receipts & Reproduction (`-B -O`-Safe)
 
-- **Lean 4 (`LightweightRuntimeTheory`):** [`LightweightRuntimeTheory.lean`](../../experiments/lightweight-runtime-theory/lean/LightweightRuntimeTheory.lean) (`7` `Init`-only modules, `56` theorems, `97` declarations, `297` constants, `axioms: []`, receipt [`lightweight-runtime-theory-verification.json`](../../experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json) SHA-256 `afadf7b155fc47badc8f8ab970cecb9075bf48fb2d73ed38b7c8e079396ef366`, tamper suite `6/6` passed).
+- **Lean 4 (`LightweightRuntimeTheory`, folded into root `lakefile.toml`):** [`LightweightRuntimeTheory.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory.lean) (`7` `Init`-only modules, `56` theorems, `97` declarations, `297` constants, `axioms: []`, receipt [`lightweight-runtime-theory-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json) SHA-256 `30869a9a80c71a140b178284a206ae56446b913751dfc3b80a7489fe5fdd4a01`, tamper suite `6/6` passed).
 - **Rust + `wasm32` Runtime:** [`daoli-lrt`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt/src/lib.rs) (`#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, `14/14` tests OK, `0` warnings) + `daoli_lrt_wasm.wasm` (`75,092` bytes, `0` imports, SHA-256 `b873bcdcd6a6c3fe344bdd0e4cf36f78d4e4dd917e78b2ee621d2633cb8df6e6`).
-- **Non-Training Benchmarks:** [`BENCH-RESULTS.md`](../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md) & [`lrt_bench_results.json`](../../experiments/lightweight-runtime-theory/bench/lrt_bench_results.json) (SHA-256 `ecc9907eae9810cc71a4b8a0e308a102950d28cad5d89d0186b9fd6e94029cef`, `4/4` tests OK).
+- **Non-Training Benchmarks:** [`BENCH-RESULTS.md`](../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md) & [`lrt_bench_results.json`](../../experiments/lightweight-runtime-theory/bench/lrt_bench_results.json) (SHA-256 `321c27f174f94ac277dbf4494bd7969d47550a5aa1339d53d47a3c482330638c`, `4/4` tests OK).
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/lightweight-runtime-theory/lean/verify_lrt_lean.py
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/lightweight-runtime-theory/lean/test_lrt_lean_tampers.py -v
+LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/verify_lrt_lean.py --with-tampers
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/test_lrt_lean_tampers.py -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest tools/research/tests/test_lean_manifest_sync.py -v
 export PATH="$HOME/.cargo/bin:$PATH" && (cd experiments/lightweight-runtime-theory/rust && cargo test && cargo build --release --target wasm32-unknown-unknown -p daoli-lrt-wasm && node test_lrt_wasm.mjs)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s experiments/lightweight-runtime-theory/bench -v
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/lightweight-runtime-net-gain-prediction/verify_citations.py
@@ -32,12 +33,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/lightweight-runtime-net-gain-pred
 
 ---
 
-## Pending `papers/CATALOG.json` Registration Block (For `HC1` Post-Merge, Strictly Non-Overlapping with `PP6`)
+## Pending `papers/CATALOG.json` Registration Block (For `HC1` Wave C3, Strictly Non-Overlapping)
 
 ```json
 {
-  "id": "paper16",
-  "series_number": 16,
+  "id": "paper19",
+  "series_number": 19,
   "title": "Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Proofs, Sub-10 us WASM Engine, and Deferred Training Predictions",
   "language": "en+zh",
   "row": "PP7",

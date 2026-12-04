@@ -104,11 +104,18 @@ class LRTLearnTamperTests(unittest.TestCase):
                     verifier.audit_source_hygiene(snippet, f"BadImport_{idx}.lean")
 
     def test_rejects_firewall2_isolation_tamper_and_unaccounted_const(self) -> None:
-        build_lib = HERE / ".lake" / "build" / "lib" / "lean"
-        self.assertTrue(build_lib.is_dir(), "Run verify_lrt_lean.py before tamper tests")
         _, lean_bin = verifier.resolve_binaries()
-        lean_env = dict(os.environ, LEAN_PATH=str(build_lib))
         with tempfile.TemporaryDirectory() as tmp:
+            build_lib = Path(tmp) / "lib" / "lean"
+            pkg_lib = build_lib / "LightweightRuntimeTheory"
+            pkg_lib.mkdir(parents=True, exist_ok=True)
+            lean_env = dict(os.environ, LEAN_PATH=str(build_lib), LEAN_NUM_THREADS="1")
+            for mod_name in ("TieredRouting", "PredictionContract"):
+                src = HERE / "LightweightRuntimeTheory" / f"{mod_name}.lean"
+                out_olean = pkg_lib / f"{mod_name}.olean"
+                p = subprocess.run([lean_bin, "-o", str(out_olean), str(src)], env=lean_env, text=True, capture_output=True, check=False)
+                self.assertEqual(p.returncode, 0, p.stderr)
+
             bad_fw2 = Path(tmp) / "BreakFirewall2.lean"
             bad_fw2.write_text(
                 "import LightweightRuntimeTheory.PredictionContract\n"
@@ -161,13 +168,16 @@ class LRTLearnTamperTests(unittest.TestCase):
         self.assertEqual(receipt["toolchain"], "leanprover/lean4:v4.30.0-rc2")
         self.assertTrue(receipt["init_only"])
         self.assertFalse(receipt["mathlib"])
+        self.assertTrue(receipt.get("tampers_checked"))
         self.assertEqual(receipt["axioms"], [])
         self.assertEqual(receipt["environment_audit"]["axioms"], [])
         self.assertTrue(receipt["environment_audit"]["all_constants_zero_axioms"])
 
-        for rel_path, expected_sha in receipt["source_sha256"].items():
-            actual_sha = verifier.sha256_file(HERE / rel_path)
-            self.assertEqual(actual_sha, expected_sha, f"SHA-256 mismatch on {rel_path}")
+        src_paths = receipt["source_paths"]
+        for mod, expected_sha in receipt["source_sha256"].items():
+            self.assertIn(mod, src_paths, f"Missing source_paths entry for {mod}")
+            actual_sha = verifier.sha256_file(verifier.LEAN_ROOT / src_paths[mod])
+            self.assertEqual(actual_sha, expected_sha, f"SHA-256 mismatch on {mod} ({src_paths[mod]})")
 
         per_mod = receipt["per_module_environment_audit"]
         self.assertEqual(set(per_mod.keys()), set(verifier.PACKAGE_MODULES))

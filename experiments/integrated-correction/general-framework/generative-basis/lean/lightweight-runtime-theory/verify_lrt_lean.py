@@ -8,6 +8,7 @@ receipt `lightweight-runtime-theory-verification.json`.
 """
 from __future__ import annotations
 
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -17,10 +18,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
+LEAN_ROOT = HERE.parent
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PACKAGE_NAME = "LightweightRuntimeTheory"
 TC_DIR = TOOLCHAIN.replace("/", "--").replace(":", "---")
@@ -352,26 +355,76 @@ def run_cmd(argv: list[str], *, cwd: Path, env: dict[str, str] | None = None, st
     return proc.stdout
 
 
+def run_tamper_self_check(lean_bin: str, lean_env: dict[str, str]) -> None:
+    """In-process tamper checks exercised when invoked with `--with-tampers`."""
+    try:
+        audit_source_hygiene(
+            "namespace LightweightRuntimeTheory\naxiom evil : False\nend LightweightRuntimeTheory\n",
+            "TamperAxiom.lean",
+        )
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Tamper self-check failed: injected axiom accepted")
+
+    try:
+        audit_source_hygiene(
+            "import Mathlib.Data.Real.Basic\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
+            "TamperImport.lean",
+        )
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Tamper self-check failed: Mathlib import accepted")
+
+    with tempfile.TemporaryDirectory(prefix="lrt-tamper-") as ttmp:
+        bad_fw2 = Path(ttmp) / "BreakFirewall2.lean"
+        bad_fw2.write_text(
+            "import LightweightRuntimeTheory.PredictionContract\n"
+            "namespace LightweightRuntimeTheory\n"
+            "theorem smuggle : ∀ m v, RuntimeOptimal m v → RuntimeOrientation.protectsPartners v = true := by\n"
+            "  intro m v h\n"
+            "  rfl\n"
+            "end LightweightRuntimeTheory\n",
+            encoding="utf-8",
+        )
+        proc = subprocess.run([lean_bin, str(bad_fw2)], env=lean_env, text=True, capture_output=True, check=False)
+        require(proc.returncode != 0, "Tamper self-check failed: Firewall-2 smuggling compiled")
+
+
 def main() -> None:
-    tc_path = HERE / "lean-toolchain"
-    lakefile_path = HERE / "lakefile.toml"
+    parser = argparse.ArgumentParser(description="Verify LightweightRuntimeTheory in unified root workspace.")
+    parser.add_argument("--with-tampers", action="store_true", help="Run tamper checks and mark tampers_checked=true.")
+    args = parser.parse_args()
+
+    tc_path = LEAN_ROOT / "lean-toolchain"
+    lakefile_path = LEAN_ROOT / "lakefile.toml"
     require(tc_path.is_file(), f"Missing lean-toolchain: {tc_path}")
-    require(lakefile_path.is_file(), f"Missing lakefile.toml: {lakefile_path}")
+    require(lakefile_path.is_file(), f"Missing unified lakefile.toml: {lakefile_path}")
     require(tc_path.read_text(encoding="utf-8").strip() == TOOLCHAIN, "lean-toolchain mismatch")
+    require('name = "LightweightRuntimeTheory"' in lakefile_path.read_text(encoding="utf-8"), "Missing LightweightRuntimeTheory in root lakefile.toml")
 
     registries: dict[str, list[dict[str, str]]] = {}
     for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
         require(path.is_file(), f"Missing source file: {path}")
         registries[mod] = audit_source_hygiene(path.read_text(encoding="utf-8"), path.name)
 
-    lake_bin, lean_bin = resolve_binaries()
-    run_cmd([lake_bin, f"+{TOOLCHAIN}", "build"], cwd=HERE)
+    _, lean_bin = resolve_binaries()
+    with tempfile.TemporaryDirectory(prefix="lrt-build-") as build_tmp:
+        build_lib = Path(build_tmp) / "lib" / "lean"
+        build_lib.mkdir(parents=True, exist_ok=True)
+        lean_env = {
+            **os.environ,
+            "LEAN_PATH": str(build_lib),
+            "LEAN_NUM_THREADS": "1",
+        }
+        # Compile sequentially (-j 1) in topological dependency order directly from Init.
+        for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
+            olean_out = build_lib / (mod.replace(".", "/") + ".olean")
+            olean_out.parent.mkdir(parents=True, exist_ok=True)
+            run_cmd([lean_bin, "-DwarningAsError=true", "-o", str(olean_out), str(path)], cwd=HERE, env=lean_env)
 
-    build_lib = HERE / ".lake" / "build" / "lib" / "lean"
-    require(build_lib.is_dir(), f"Missing build lib directory: {build_lib}")
-    lean_env = dict(os.environ, LEAN_PATH=str(build_lib))
-
-    audit_driver = """import Lean
+        audit_driver = """import Lean
 import LightweightRuntimeTheory
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
@@ -415,8 +468,11 @@ open Lean Elab Command in
           IO.println ("ENV_IND " ++ crow.compress)
   IO.println "ENV_AUDIT_DONE"
 """
-    audit_out = run_cmd([lean_bin, "-DwarningAsError=true", "--stdin"], cwd=HERE, env=lean_env, stdin_text=audit_driver)
-    require("ENV_AUDIT_DONE" in audit_out, f"Incomplete kernel environment audit output:\n{audit_out}")
+        audit_out = run_cmd([lean_bin, "-DwarningAsError=true", "--stdin"], cwd=HERE, env=lean_env, stdin_text=audit_driver)
+        require("ENV_AUDIT_DONE" in audit_out, f"Incomplete kernel environment audit output:\n{audit_out}")
+
+        if args.with_tampers:
+            run_tamper_self_check(lean_bin, lean_env)
 
     rows: list[dict] = []
     struct_fields: dict[str, set[str]] = {}
@@ -437,13 +493,12 @@ open Lean Elab Command in
         require(req_thm in all_theorems, f"Missing required headline theorem: {req_thm}")
 
     source_paths = {
-        mod: str(path.relative_to(HERE))
+        mod: str(path.relative_to(LEAN_ROOT))
         for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES)
     }
     source_sha256 = {
-        "lean-toolchain": sha256_file(tc_path),
-        "lakefile.toml": sha256_file(lakefile_path),
-        **{rel: sha256_file(HERE / rel) for rel in source_paths.values()},
+        mod: sha256_file(path)
+        for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES)
     }
 
     total_authored = sum(e["authored_declarations"] for e in per_module.values())
@@ -454,7 +509,7 @@ open Lean Elab Command in
         {
             "module": mod,
             "source_path": source_paths[mod],
-            "source_sha256": source_sha256[source_paths[mod]],
+            "source_sha256": source_sha256[mod],
             "kernel_checked": True,
             "authored_declarations": per_module[mod]["authored_declarations"],
             "theorem_count": per_module[mod]["theorem_count"],
@@ -471,10 +526,12 @@ open Lean Elab Command in
     receipt = {
         "status": "passed",
         "package": PACKAGE_NAME,
+        "architecture_layer": "L1-L3-constructive",
         "toolchain": TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "init_only": True,
         "mathlib": False,
+        "tampers_checked": bool(args.with_tampers),
         "axioms": [],
         "source_paths": source_paths,
         "source_sha256": source_sha256,

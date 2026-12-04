@@ -15,8 +15,8 @@
   },
   "lean_receipt": {
     "package": "LightweightRuntimeTheory",
-    "path": "experiments/lightweight-runtime-theory/lean/lightweight-runtime-theory-verification.json",
-    "sha256": "afadf7b155fc47badc8f8ab970cecb9075bf48fb2d73ed38b7c8e079396ef366",
+    "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
+    "sha256": "30869a9a80c71a140b178284a206ae56446b913751dfc3b80a7489fe5fdd4a01",
     "expected_toolchain": "leanprover/lean4:v4.30.0-rc2",
     "expected_total_theorems": 56,
     "expected_total_declarations": 97,
@@ -31,7 +31,7 @@
   },
   "bench_receipt": {
     "path": "experiments/lightweight-runtime-theory/bench/lrt_bench_results.json",
-    "sha256": "ecc9907eae9810cc71a4b8a0e308a102950d28cad5d89d0186b9fd6e94029cef",
+    "sha256": "321c27f174f94ac277dbf4494bd7969d47550a5aa1339d53d47a3c482330638c",
     "schema": "pp7-lrt-non-training-bench/2",
     "expected_total_agentdojo_rows": 320,
     "expected_m_suite_scenarios": 240
@@ -53,9 +53,9 @@
       "sha256": "761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7"
     },
     {
-      "id": "cgg3_v2_lean",
-      "path": "experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json",
-      "sha256": "e29c3333a3ffd2b1a6be5811c20db82124fdfa648773d130cb3514c9769596a1"
+      "id": "lu1_daoli_grammar",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+      "sha256": "c80b2f9b6a3fdc456ab8b54532cd4e26f88b28a570479fdcdb350e88ed99ca86"
     }
   ],
   "anchors": [

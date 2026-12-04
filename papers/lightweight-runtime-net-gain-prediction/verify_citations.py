@@ -74,11 +74,13 @@ def main() -> None:
     require(receipt.get("total_authored_declarations") == lr_meta["expected_total_declarations"], "Decl count mismatch")
     require(receipt.get("total_environment_constants") == lr_meta["expected_total_constants"], "Const count mismatch")
 
-    lean_dir = lr_path.parent
-    for rel_src, expected_sha in receipt["source_sha256"].items():
-        src_file = lean_dir / rel_src
+    lean_root = lr_path.parents[1]
+    src_paths = receipt["source_paths"]
+    for mod_name, expected_sha in receipt["source_sha256"].items():
+        require(mod_name in src_paths, f"Missing source_paths entry for {mod_name}")
+        src_file = lean_root / src_paths[mod_name]
         require(src_file.is_file(), f"Missing Lean source file: {src_file}")
-        require(sha256_file(src_file) == expected_sha, f"Lean source SHA-256 mismatch: {rel_src}")
+        require(sha256_file(src_file) == expected_sha, f"Lean source SHA-256 mismatch: {mod_name}")
 
     # 3. Verify WASM binary & non-training benchmark receipt SHA-256s
     wm_meta = cit["wasm_receipt"]
