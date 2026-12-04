@@ -16,7 +16,10 @@
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "source_rel": "ResourceSpectrum/AsymptoticSpectrum.lean",
       "check": "isolation",
-      "mutation": {"op": "prepend", "text": "import QuantumOperatorLayer\n"},
+      "mutation": {
+        "op": "prepend",
+        "text": "import QuantumOperatorLayer\n"
+      },
       "expect_error": "Package isolation violation|Transitive isolation violation"
     },
     {
@@ -25,7 +28,10 @@
       "module": "ResourceSpectrum.SharedObservationGeometry",
       "source_rel": "ResourceSpectrum/SharedObservationGeometry.lean",
       "check": "isolation",
-      "mutation": {"op": "prepend", "text": "import QuantumOperatorLayer\n"},
+      "mutation": {
+        "op": "prepend",
+        "text": "import QuantumOperatorLayer\n"
+      },
       "expect_error": "Package isolation violation|Transitive isolation violation"
     },
     {
@@ -33,7 +39,10 @@
       "kind": "source_mutation",
       "module": "ResourceSpectrum.AsymptoticSpectrum",
       "check": "scan",
-      "mutation": {"op": "inline_source", "source": "import OperationalSpace.Base\nnamespace T\ntheorem bad : False := by sorry\nend T\n"},
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OperationalSpace.Base\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
       "expect_error": "Disallowed token or declaration keyword"
     },
     {
@@ -70,7 +79,8 @@
         "op": "replace",
         "old": "theorem threeAP_triangle_local_bijection (M : ℕ) (S : Finset ℕ)\n    (hFree : ThreeAPFree (S : Set ℕ)) :",
         "new": "theorem threeAP_triangle_local_bijection (M : ℕ) (S : Finset ℕ)\n    (_hFree : True) :"
-      }
+      },
+      "allow_unknown_ident": true
     },
     {
       "name": "reverse_three_halves_lt_sqrt_three",
