@@ -1,7 +1,0 @@
-name = "cognitive-grammar"
-version = "0.1.0"
-defaultTargets = ["CognitiveGrammar"]
-
-[[lean_lib]]
-name = "CognitiveGrammar"
-roots = ["CognitiveGrammar"]

@@ -1,6 +1,0 @@
-name = "FormalChineseContract"
-version = "0.1.0"
-defaultTargets = ["FormalChineseContract"]
-
-[[lean_lib]]
-name = "FormalChineseContract"

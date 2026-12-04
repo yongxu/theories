@@ -1,7 +1,0 @@
-name = "cognitive-empirical-foundations"
-version = "0.1.0"
-defaultTargets = ["CognitiveEmpiricalFoundations"]
-
-[[lean_lib]]
-name = "CognitiveEmpiricalFoundations"
-roots = ["CognitiveEmpiricalFoundations"]

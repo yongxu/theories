@@ -86,12 +86,13 @@ def check_receipt(receipt, markdown):
     require(pins and all(pin["checked"] is True for pin in pins.values()), "kernel theorem pins")
     require(f"{len(exported)} public exported theorems" in markdown and f"{len(pins)} pinned theorem signatures" in markdown,
             "Markdown export or pin count")
-    files = {f"DaoliUCIC/{module}.lean" for module in modules} | {
-        "DaoliUCIC.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"}
-    require(receipt["source_sha256"].keys() == files, "kernel receipt source inventory")
-    for name in files:
-        require(hashlib.sha256((LEAN.parent / name).read_bytes()).hexdigest() == receipt["source_sha256"][name],
-                f"stale kernel receipt: {name}")
+    expected_mods = {f"DaoliUCIC.{module}" for module in modules} | {"DaoliUCIC"}
+    source_paths = receipt.get("source_paths") or {}
+    require(source_paths.keys() == expected_mods, "kernel receipt source_paths inventory")
+    require(receipt["source_sha256"].keys() == expected_mods, "kernel receipt source inventory")
+    for mod_name, rel in source_paths.items():
+        require(hashlib.sha256((LEAN.parents[1] / rel).read_bytes()).hexdigest() == receipt["source_sha256"][mod_name],
+                f"stale kernel receipt: {rel}")
 
 
 @lru_cache(maxsize=None)

@@ -14,7 +14,7 @@
 
 ## 一、四维一体的统一文法架构（`CGG v3.0`）
 
-1. **八族正交组合子 + `U1..U8` + `CGG3` 溯源保护：** 保留 [`Syntax.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) 与 [`ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/ir.rs) 的 8 个正交组合子族（`substrate_dyn`, `compose_coupling`, `boundary_qual`, `projection_role`, `coarse_package`, `higher_reify`, `iter_modal_fixed`, `immanent_firewall`），并内建 `U1..U8`（`几 / ClockGate`、`屡 / InfOften`、`步步[k] / CatalyticStride`、`序读 / FreshRead`、`陈读 / StaleRead`、`见证[T]`、`显束[...]`、`合包[...]`）与 `LiveHandle`（`活柄`）/ `FrozenSymbol`（`冻符`）双防篡改规则（拦截 `E-CGG-SILENT-NOMINALIZATION` 与 `E-CGG-VALENCE-HIJACK`）。
+1. **八族正交组合子 + `U1..U8` + `CGG3` 溯源保护：** 保留 [`Syntax.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Syntax.lean) 与 [`ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/ir.rs) 的 8 个正交组合子族（`substrate_dyn`, `compose_coupling`, `boundary_qual`, `projection_role`, `coarse_package`, `higher_reify`, `iter_modal_fixed`, `immanent_firewall`），并内建 `U1..U8`（`几 / ClockGate`、`屡 / InfOften`、`步步[k] / CatalyticStride`、`序读 / FreshRead`、`陈读 / StaleRead`、`见证[T]`、`显束[...]`、`合包[...]`）与 `LiveHandle`（`活柄`）/ `FrozenSymbol`（`冻符`）双防篡改规则（拦截 `E-CGG-SILENT-NOMINALIZATION` 与 `E-CGG-VALENCE-HIJACK`）。
 2. **九大参数代数纤维（`FiberKind`，对齐 `ValueBase V`、`CB`/`CFP` 与 `W_OTHER` 前瞻接口）：**
    `bool_and`、`nat_add`、`nat_max`、`mat2_noncomm`、`prod_multi`、`cost_cb`、`metric_cfp`、`field_wother`（`域纤维`）、`comp_wother`（`算纤维`），统一输出 `(idempotent, cancellative, commutative, total)` 相变旗标、`ProjectionStage`（5 阶投影阶段）与 6 条反洗白义务账本 `OBL_*`。
 3. **五阶递归认知塔与古汉语 `AB/BA` 非对称组合：**
@@ -29,11 +29,11 @@
 
 ### 2.1 Lean 4 零公理形式化（`Init`-Only，三线合计 `425` 条定理）
 
-1. **`CGG1` · [`CognitiveGrammar`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean)**（收据：[`cognitive-grammar-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json)）：
+1. **`CGG1` · [`CognitiveGrammar`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean)**（收据：[`cognitive-grammar-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)）：
    - 覆盖 7 个模块（`Syntax`, `Semantics`, `Metatheory`, `UCICLowering`, `ParametricFiber`, `LiveCognition`, 根模块），共 **`252` 条定理**（`51` 条旗舰、`985` 条声明）——**全部 `0` 公理 `[]`**（零 `propext`、`Classical.choice`、`Quot.sound`）。
-2. **`CGG2` · [`CognitiveSubstrate`](../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean)**（总成：[`COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md`](../../experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md)）：
+2. **`CGG2` · [`CognitiveSubstrate`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean)**（总成：[`COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md`](../../experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md)）：
    - 覆盖 5 个模块（`ValueBase`, `PhaseSplits`, `UniversalCombinators`, `LiveCognition`, `Pragmatics`），共 **`118` 条定理**（`42` 条旗舰、`420` 条声明）——**全部 `0` 公理 `[]`**；并完成 [`live_cognition_lab.py`](../../experiments/cognitive-grammar-dissection/live_cognition_lab.py)（`9/9 OK`）、[`pragmatics_engine.py`](../../experiments/cognitive-grammar-dissection/pragmatics_engine.py)（`6/6 PASS`, `10/10 OK`）与 **`125/125` Ring 1–3 全集证伪**（`70` 直接吸收、`26` Mathlib 桥、诚实记录 `29` 条残余硬墙）。
-3. **`CGG3` · [`CognitiveGrammarAlignment`](../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean)**（导览：[`experiments/cognitive-grammar-alignment/README.md`](../../experiments/cognitive-grammar-alignment/README.md)）：
+3. **`CGG3` · [`CognitiveGrammarAlignment`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean)**（导览：[`experiments/cognitive-grammar-alignment/README.md`](../../experiments/cognitive-grammar-alignment/README.md)）：
    - 覆盖 4 元组溯源守恒与防静默名物化/效价劫持定理，共 **`55` 条定理**（`113` 条声明）——**全部 `0` 公理 `[]`**，配套 7 体制 CRN 压力实验室。
 
 > **合计（已落地 `main`）：`252 + 118 + 55 = 425` 条严格 `0` 公理 `Init`-only Lean 4 定理。** （并行中的同伴会话 `CGG2` 当前正进一步推进 Lean 底座大一统、`W_OTHER` 半环/计算纤维证明及 Mathlib 自动宿主桥。）

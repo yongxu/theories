@@ -162,12 +162,18 @@ def main():
             continue
         try:
             data = json.loads(f.read_text())
-            for d in data.get('declarations', []):
-                if isinstance(d, dict) and 'name' in d:
-                    periphery.add(d['name'])
-            for m in data.get('modules', []):
-                if isinstance(m, dict):
-                    periphery |= {d['name'] for d in m.get('declarations', []) if isinstance(d, dict) and 'name' in d}
+            raw_decls = data.get('declarations', [])
+            if isinstance(raw_decls, list):
+                for d in raw_decls:
+                    if isinstance(d, dict) and 'name' in d:
+                        periphery.add(d['name'])
+            raw_mods = data.get('modules', [])
+            if isinstance(raw_mods, list):
+                for m in raw_mods:
+                    if isinstance(m, dict):
+                        m_decls = m.get('declarations', [])
+                        if isinstance(m_decls, list):
+                            periphery |= {d['name'] for d in m_decls if isinstance(d, dict) and 'name' in d}
         except (ValueError, AttributeError):
             pass
     used_periphery = set()
