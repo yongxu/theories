@@ -1,0 +1,540 @@
+{
+  "schema_version": "2.4.0",
+  "description": "Pre-v2.5.0 strict_glue (74 chars) baseline and corpus counts captured before upgrading daoli-glyph-dag.json to schema_version 2.5.0.",
+  "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
+  "count": 74,
+  "corpus_counts": {
+    "一": {
+      "derived_def_expr_count": 29,
+      "theorems_section_count": 15,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "三": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "上": {
+      "derived_def_expr_count": 17,
+      "theorems_section_count": 6,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "下": {
+      "derived_def_expr_count": 11,
+      "theorems_section_count": 6,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "不": {
+      "derived_def_expr_count": 55,
+      "theorems_section_count": 40,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "与": {
+      "derived_def_expr_count": 47,
+      "theorems_section_count": 40,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "且": {
+      "derived_def_expr_count": 11,
+      "theorems_section_count": 7,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "两": {
+      "derived_def_expr_count": 23,
+      "theorems_section_count": 15,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "为": {
+      "derived_def_expr_count": 17,
+      "theorems_section_count": 9,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "乃": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 12,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "之": {
+      "derived_def_expr_count": 122,
+      "theorems_section_count": 50,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "二": {
+      "derived_def_expr_count": 4,
+      "theorems_section_count": 13,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "于": {
+      "derived_def_expr_count": 42,
+      "theorems_section_count": 29,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "互": {
+      "derived_def_expr_count": 19,
+      "theorems_section_count": 7,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "亦": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "仅": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "仍": {
+      "derived_def_expr_count": 20,
+      "theorems_section_count": 11,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "从": {
+      "derived_def_expr_count": 15,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "以": {
+      "derived_def_expr_count": 23,
+      "theorems_section_count": 8,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "众": {
+      "derived_def_expr_count": 10,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "低": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 0,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "假": {
+      "derived_def_expr_count": 2,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "先": {
+      "derived_def_expr_count": 33,
+      "theorems_section_count": 16,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "全": {
+      "derived_def_expr_count": 12,
+      "theorems_section_count": 16,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 7
+    },
+    "六": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 1,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "其": {
+      "derived_def_expr_count": 39,
+      "theorems_section_count": 28,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "凡": {
+      "derived_def_expr_count": 6,
+      "theorems_section_count": 6,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "则": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 34,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "单": {
+      "derived_def_expr_count": 12,
+      "theorems_section_count": 9,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "即": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 8,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "可": {
+      "derived_def_expr_count": 22,
+      "theorems_section_count": 22,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 4
+    },
+    "各": {
+      "derived_def_expr_count": 10,
+      "theorems_section_count": 5,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "后": {
+      "derived_def_expr_count": 20,
+      "theorems_section_count": 9,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "唯": {
+      "derived_def_expr_count": 13,
+      "theorems_section_count": 17,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "四": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 2,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "在": {
+      "derived_def_expr_count": 15,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "多": {
+      "derived_def_expr_count": 37,
+      "theorems_section_count": 10,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "大": {
+      "derived_def_expr_count": 14,
+      "theorems_section_count": 8,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "如": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 0,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "小": {
+      "derived_def_expr_count": 18,
+      "theorems_section_count": 10,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "少": {
+      "derived_def_expr_count": 5,
+      "theorems_section_count": 0,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "已": {
+      "derived_def_expr_count": 2,
+      "theorems_section_count": 2,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "常": {
+      "derived_def_expr_count": 8,
+      "theorems_section_count": 7,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "当": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "得": {
+      "derived_def_expr_count": 13,
+      "theorems_section_count": 6,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "必": {
+      "derived_def_expr_count": 10,
+      "theorems_section_count": 38,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "或": {
+      "derived_def_expr_count": 8,
+      "theorems_section_count": 1,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "所": {
+      "derived_def_expr_count": 18,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "故": {
+      "derived_def_expr_count": 3,
+      "theorems_section_count": 2,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "方": {
+      "derived_def_expr_count": 8,
+      "theorems_section_count": 8,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "无": {
+      "derived_def_expr_count": 19,
+      "theorems_section_count": 21,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 4
+    },
+    "既": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 0,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "早": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 3,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "晚": {
+      "derived_def_expr_count": 2,
+      "theorems_section_count": 0,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "更": {
+      "derived_def_expr_count": 34,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "有": {
+      "derived_def_expr_count": 40,
+      "theorems_section_count": 19,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "未": {
+      "derived_def_expr_count": 7,
+      "theorems_section_count": 11,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "每": {
+      "derived_def_expr_count": 6,
+      "theorems_section_count": 5,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "然": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 10,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "由": {
+      "derived_def_expr_count": 47,
+      "theorems_section_count": 8,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "皆": {
+      "derived_def_expr_count": 11,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "相": {
+      "derived_def_expr_count": 28,
+      "theorems_section_count": 13,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "真": {
+      "derived_def_expr_count": 11,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "终": {
+      "derived_def_expr_count": 11,
+      "theorems_section_count": 10,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "者": {
+      "derived_def_expr_count": 20,
+      "theorems_section_count": 17,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "而": {
+      "derived_def_expr_count": 145,
+      "theorems_section_count": 40,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "能": {
+      "derived_def_expr_count": 4,
+      "theorems_section_count": 7,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "自": {
+      "derived_def_expr_count": 26,
+      "theorems_section_count": 15,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 7
+    },
+    "至": {
+      "derived_def_expr_count": 26,
+      "theorems_section_count": 13,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 2
+    },
+    "若": {
+      "derived_def_expr_count": 0,
+      "theorems_section_count": 11,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "虽": {
+      "derived_def_expr_count": 10,
+      "theorems_section_count": 6,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    },
+    "足": {
+      "derived_def_expr_count": 1,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 3
+    },
+    "非": {
+      "derived_def_expr_count": 9,
+      "theorems_section_count": 13,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 1
+    },
+    "高": {
+      "derived_def_expr_count": 8,
+      "theorems_section_count": 4,
+      "treatise_40_count": 0,
+      "native_signature_preview_count": 0
+    }
+  },
+  "v2_5_migration": {
+    "pure_grammar": [
+      "为",
+      "乃",
+      "之",
+      "于",
+      "亦",
+      "从",
+      "以",
+      "其",
+      "在",
+      "当",
+      "故",
+      "既",
+      "然",
+      "由",
+      "至",
+      "虽"
+    ],
+    "logic_combinators": [
+      "不",
+      "与",
+      "且",
+      "互",
+      "仅",
+      "全",
+      "凡",
+      "则",
+      "即",
+      "可",
+      "各",
+      "唯",
+      "得",
+      "必",
+      "或",
+      "所",
+      "无",
+      "有",
+      "每",
+      "皆",
+      "相",
+      "者",
+      "而",
+      "能",
+      "自",
+      "若",
+      "非"
+    ],
+    "order_polarity": [
+      "上",
+      "下",
+      "大",
+      "小"
+    ],
+    "finite_numerals": [
+      "一",
+      "三",
+      "两",
+      "二",
+      "六",
+      "四"
+    ],
+    "promoted_to_derived": [
+      "仍",
+      "众",
+      "低",
+      "假",
+      "先",
+      "单",
+      "后",
+      "多",
+      "少",
+      "已",
+      "常",
+      "方",
+      "早",
+      "晚",
+      "更",
+      "未",
+      "真",
+      "终",
+      "足",
+      "高"
+    ],
+    "unmapped_yet": [
+      "如"
+    ]
+  }
+}
