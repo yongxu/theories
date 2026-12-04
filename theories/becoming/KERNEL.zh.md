@@ -14,11 +14,11 @@
 |---|---|---:|---:|---|---|
 | **结构定理**（关系素核） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `213` / `145` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
 | **操作数学**（操作算核） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `12` | `507` / `350` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、任意有限维混合态 Barnum 充要条件与 `L2`/`L3` 姊妹模型 |
-| **构造法 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `644` / `434` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 无主（自协）重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
-| **构造法 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `635` / `327` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
-| **构造法 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `5` | `164` / `115` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
-| **构造法 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `337` / `174` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造法 #26** | [OpenConcern](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `386` / `176` | L1 手写证明 `[]` | 保留伤害差异的商与可负担分辨率下的开放未来 |
+| **构造法 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `645` / `435` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 无主（自协）重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
+| **构造法 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `11` | `633` / `323` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
+| **构造法 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `5` | `158` / `110` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
+| **构造法 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `331` / `169` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
+| **构造法 #26** | [OpenConcern](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `8`（`7` + 根） | `363` / `165` | L1 手写证明 `[]` | 保留伤害差异的商与可负担分辨率下的开放未来 |
 
 ---
 
@@ -280,5 +280,5 @@ python3 -B tools/research/gate.py hold -- \
 - **用 · 实证与对齐护轨（`tools/daoli.py`）：** [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md) 与 60 分钟外部审计路径 [HUMAN-AUDIT-GUIDE.zh.md](topics/HUMAN-AUDIT-GUIDE.zh.md)。
 - **验 · 模世之界与试界场：** [TESTS.zh.md](../../TESTS.zh.md)（与通过检验并列保留全部失败的经验预测与试界场极限）。
 - **总图与算析拓域：** [CANONICAL-MAP.zh.md](topics/CANONICAL-MAP.zh.md)。
-- **向〔生〕· 开放伦理立向（隔着 `独 ⊭` 与动力学并立）：** [THEWAY.md](../../THEWAY.md)。
+- **向〔生〕· 开放伦理立向（隔着 `独 ⊭` 与动力学并立）：** [THEWAY.md](../../THEWAY.md)（作者未删改的开放伦理立向随笔，零 `lean_anchors`，非数学定理或玄学）。
 - **公 · 公共桥面（跨传统与双语智慧）：** [daoli/THE-MAP-OF-WISDOM.zh.md](daoli/THE-MAP-OF-WISDOM.zh.md)、[daoli/WISDOM-KERNEL.zh.md](daoli/WISDOM-KERNEL.zh.md) 与 [daoli/DAOLI-ROSETTA.zh.md](daoli/DAOLI-ROSETTA.zh.md)。

@@ -65,7 +65,7 @@ class FrontConsistencyTest(unittest.TestCase):
         self.assertEqual(periphery, self.metrics['periphery'])
         total = periphery['total']
         for name, prefix, total_field in (
-            ('topics/CANONICAL-MAP.md', '| **Verified Periphery', f'`{total}/{total}` fresh modules'),
+            ('topics/CANONICAL-MAP.md', '| **Extended Domains', f'`{total}/{total}` fresh modules'),
             ('ALIGNMENT-FOUNDATION.md', '- **Extended Domains', f'`{total}/{total}` modules'),
             ('topics/HUMAN-AUDIT-GUIDE.md', '- `check_periphery.py --check-stale`', f'"total": {total},'),
         ):

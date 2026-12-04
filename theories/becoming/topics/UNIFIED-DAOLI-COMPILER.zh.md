@@ -1,6 +1,6 @@
 # 统一单轨「道理」编译器与溯源运行时（`CGG5` / `Unified v4.0`）
 
-[English Version](UNIFIED-DAOLI-COMPILER.md) · [认知生成文法（CGG v3.0）](COGNITIVE-GENERATIVE-GRAMMAR.zh.md) · [形式内核](KERNEL.zh.md) · [`daoli-cgg` 集成契约](../../daoli-wasm/cgg/INTEGRATION-CONTRACT.md) · [统一命令行入口](../../tools/daoli.py) · [源指令存档](../../sources/15-codex-theory-conversations/2026-12-04-unified-single-compiler-and-runtime-convergence.md)
+[English Version](UNIFIED-DAOLI-COMPILER.md) · [认知生成文法（CGG v3.0）](COGNITIVE-GENERATIVE-GRAMMAR.zh.md) · [形式内核](../KERNEL.zh.md) · [`daoli-cgg` 集成契约](../../../daoli-wasm/cgg/INTEGRATION-CONTRACT.md) · [统一命令行入口](../../../tools/daoli.py) · [源指令存档](../../../sources/15-codex-theory-conversations/2026-12-04-unified-single-compiler-and-runtime-convergence.md)
 
 > **规则 2 与认识论边界（`NEVER_CERTIFIED_BY_FINITE_LOGS`）：** 语法通过、有限前缀轨迹通过、精确有理数 SMT 求值或历史基准回放通过，**永远不能证明现实开放世界中的前提永恒成立**。`tools/daoli.py unify` 输出的每一份回执都显式保留两道防火墙。
 
@@ -38,10 +38,10 @@
 
 | 层级 / 产物 | 严格保证级别 | 权威回执 |
 |---|---|---|
-| `CognitiveGrammar`（`CGG1`）、`CognitiveSubstrate`（`CGG2`）、`CognitiveGrammarAlignment`（`CGG3`） | **`0`-公理 `Init`-only Lean 4**（`252 + 118 + 55 = 425` 条定理，公理列表为空 `[]`） | [`cognitive-grammar-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json)、[`cognitive-substrate-verification.json`](../../experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json)、[`cga-lean-verification.json`](../../experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json) |
-| `daoli_cgg_wasm.wasm` + `cgg_reference.py`（`G01–G104`） | **零导入纯 `wasm32` + 纯标准库 `-B -O` Python**（零浮点） | [`cgg_golden_v1.json`](../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json)、[`test_cgg.py`](../../experiments/guarded-alignment-runtime/tests/test_cgg.py) |
-| `host_lean_only` 实分析义务（`UmegakiDPI`、PSD 矩阵、连续概率） | **Mathlib 宿主桥接**（`microkernel_0_axiom = false`） | [`mathlib_host_bridge.py`](../../experiments/cognitive-grammar-dissection/mathlib_host_bridge.py) |
-| 第 0 层绑定卫士、跨轮追踪、AgentDojo 320 与 Haiku 30 重放 | **实证预注册证伪与前后对比重验**（`NEVER_CERTIFIED_BY_FINITE_LOGS`） | [`unified_compiler.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/unified_compiler.py)、[`unified_cgg4_reverification.json`](../../experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json) |
+| `CognitiveGrammar`（`CGG1`）、`CognitiveSubstrate`（`CGG2`）、`CognitiveGrammarAlignment`（`CGG3`） | **`0`-公理 `Init`-only Lean 4**（`252 + 118 + 55 = 425` 条定理，公理列表为空 `[]`） | [`cognitive-grammar-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json)、[`cognitive-substrate-verification.json`](../../../experiments/cognitive-grammar-dissection/lean/cognitive-substrate-verification.json)、[`cga-lean-verification.json`](../../../experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json) |
+| `daoli_cgg_wasm.wasm` + `cgg_reference.py`（`G01–G104`） | **零导入纯 `wasm32` + 纯标准库 `-B -O` Python**（零浮点） | [`cgg_golden_v1.json`](../../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json)、[`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py) |
+| `host_lean_only` 实分析义务（`UmegakiDPI`、PSD 矩阵、连续概率） | **Mathlib 宿主桥接**（`microkernel_0_axiom = false`） | [`mathlib_host_bridge.py`](../../../experiments/cognitive-grammar-dissection/mathlib_host_bridge.py) |
+| 第 0 层绑定卫士、跨轮追踪、AgentDojo 320 与 Haiku 30 重放 | **实证预注册证伪与前后对比重验**（`NEVER_CERTIFIED_BY_FINITE_LOGS`） | [`unified_compiler.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_compiler.py)、[`unified_cgg4_reverification.json`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json) |
 
 ---
 

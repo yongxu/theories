@@ -1510,7 +1510,7 @@ Definitions and types:
 <details>
 <summary>CognitiveGrammar.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean`
 
@@ -1771,7 +1771,7 @@ Definitions and types:
 <details>
 <summary>Syntax.lean — 29 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean`
 

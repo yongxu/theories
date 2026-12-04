@@ -9,39 +9,39 @@
   },
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-04",
-   "english": "4b09a0992bced8eaf26f6c1f3a9080b4ec012bdf6eb46b5e1c12cb226f86b83b",
-   "chinese": "3aa0092ccc84dee3d729ec7a59b4b59bbee90c2edcc7f5a2e7b42dd82fd7ee63",
-   "english_commit": "e7d6c1d4a5"
+   "english": "6999c8eb3f17cd8faaae139991bab86cbb85c27fe64d512cbe7396697234862d",
+   "chinese": "e49ec3ef526cb5017bae66ef8b2eb2fdf3197d4a82d941fb56d61e8f620f75b2",
+   "english_commit": "0d8f38f382"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-04",
-   "english": "04be211a7564ae1a41aecf162b0a46aa05d69709e5f808f9acf9e945951713ff",
-   "chinese": "c842c5ef3fe9c44d3f2121b5d8857493d3c7c649e00c44e29e2e224194003c23",
-   "english_commit": "e7d6c1d4a5"
+   "english": "9c9e1e77263061aec28ff3da373a115f6a10a5ecf594d1c1380885f338d0da4b",
+   "chinese": "75c32012c44a963cdd9b66ecfc8da8baa6d6823f5b0f3e0bf5f3f8ecc65d778b",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-04",
-   "english": "f959f0e0a9a123f2e272c0318b4303c0e7275ae09d848ac0bc5fda33ad54fd3c",
-   "chinese": "fc85c3c5514aef6d817608a640aee44c40831371b5b453a9511c84f79b01b64f",
-   "english_commit": "e7d6c1d4a5"
+   "english": "59559cd9ad09a53ce8dab6a934cf3744e4959de247069c4541d6ca86fec28134",
+   "chinese": "8bf5dad961c5e8ac4a3ee2f53095b2321aaeb31a55f769873fa77612f1f38ed4",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-04",
-   "english": "6d1525b455a1d66af9ee73b9ae6e83335d8d05989794717a726a4032d854abde",
-   "chinese": "001f0eb72edaf0f4e794c3cd1ce49fa8ebda01f7780bf13908f9fc6b1714efe6",
-   "english_commit": "e7d6c1d4a5"
+   "english": "6c3a9cee4249ea13b0ffab0ee2029f455ee193df31cb43bb7ea238d7481b0d72",
+   "chinese": "217dd2fdc3841fc524b6752fc90bed44eec4c4c8e84a45ea5ebf0108569ea364",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-12-03",
-   "english": "ccc9ecc52e176f536c1b06341f9b28a92f83caca3bc1e6225a3363bd0f694406",
-   "chinese": "45d272219f444895ba33444f95e021d8eda827b8bba4abe9af3f8d7c7c0b7253",
-   "english_commit": "0f5641e377"
+   "revised": "2026-12-04",
+   "english": "e6fcb90b1d278aba5d25293abd26b042d24cdf505d6e8c7caa1aa8a3fe148b87",
+   "chinese": "3d28671be5824a4f28e2c2a6efc19a66e5bbd1bfbf453d89cf99ae2bb014fb89",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-12-04",
-   "english": "6e0f389f9734e5cd12815eab9b535b4c2e20e7f466f68e8a88d619c2f49fd33b",
-   "chinese": "0e4b5f3440440f864763e1f942e3088fbeff9ceffb1cc446d1a5ab2585c869b2",
-   "english_commit": "e7d6c1d4a5"
+   "english": "8371ff35a6ccf851379896614e0fc51fb242acb42011643d3d72df212f58326e",
+   "chinese": "bd163fbb6beee7069b019d26a5a8e3b2dd00375efd2c541a54801f9b7165bd8c",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md": {
    "revised": "2026-12-04",
@@ -51,9 +51,9 @@
   },
   "theories/becoming/topics/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-04",
-   "english": "ca970b2b850528902500ecb3be33994720208048a9827c81b5f988645018c609",
-   "chinese": "8b813c480d51d2638feaae915656971386ce1f9a320a527e29a1f92ae2429e91",
-   "english_commit": "16bb3f8120"
+   "english": "92fd961e704e4c9b184ce62224a9288feb4dc52a75bcc03202ebb0251db61339",
+   "chinese": "0103accef0ae1056825780f672e54f4a117525a3b9b80424dda4761d82074608",
+   "english_commit": "09ecf72f9e"
   },
   "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",

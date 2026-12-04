@@ -1,6 +1,6 @@
 # 道理地图（The Map of Wisdom）
 
-[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](../ONE-PAGE.zh.md) · [规范地图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
+[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](../ONE-PAGE.zh.md) · [道理总图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
 
 *2026 年 11 月 28 日版（2026 年 12 月 3 日更新），约需 23–29 分钟读完。*
 
@@ -19,9 +19,9 @@
 
 几千年里，人类在生活与思想史中反复摸到过这些纹路，在中文里叫它**「道理」**（**道**，是走得通、生生相续的路；**理**，是不以意志为转移的肌理），在英文里最贴近的词是 **Wisdom（智慧）**。现代各门科学也在不同切面上逐块撞见过它们——热力学第二定律、Goodhart 定律、公地悲剧、监管俘获、控制滞后失稳。
 
-我们以前试过用不同的切片命名这项工作：*生灭变化之论（Theory of Becoming）* 说的是底层的关系展开，*元吸引子（meta-attractor）* 说的是自我强化的捕获陷阱，*对齐理论（alignment theory）* 说的是这个时代最紧迫的人机考题，*元伦理（meta-ethics）* 说的是动力学在哪里停下、价值从哪里开始。把它们合在一起，指向的是同一个世界坐标：
+我们以前试过用不同的切片命名这项工作：*生灭变化之论（Theory of Becoming）* 说的是底层的关系展开，*自盲吸锁*（旧称*元吸引子*）说的是自我强化的捕获陷阱，*对齐理论（alignment theory）* 说的是这个时代最紧迫的人机考题，*元伦理（meta-ethics）* 说的是动力学在哪里停下、价值从哪里开始。把它们合在一起，指向的是同一个二维骨架坐标（**见道 · 一脉、三域 `理 · 用 · 向〔生〕` · 二不推 `验 ⊭ · 独 ⊭` · 一公面 `公 ⇄`**）：
 
-**我们不是在发明一种新主义，而是在把本来就在那里的「道理 / wisdom」测绘成一张公共地图——用机器可检验的 Lean 4 形式化证明把最底层的骨架立出来，让不同语言、不同学科、人类与 AI 拥有一块无需守门人、可以共同核验与对话的地面。**
+**我们不是在发明一种新主义，而是在把本来就在那里的「道理 / wisdom」测绘成一张公共地图——用机器可检验的 Lean 4 形式化证明把最底层的骨架立出来，让不同语言、不同学科、人类与 AI 拥有一块无需执宰者（`无主 / 自协`）、可以共同核验与对话的公共地面。**
 
 在 AI 时代，分清 **Intelligence（智能／优化力）** 与 **Wisdom（智慧／明理）** 至关重要：
 - **Intelligence** 是在既定指标、边界和游戏规则里把赢面拉到极致的能力；
@@ -43,7 +43,7 @@
 ### 陷阱二：人人自保，一起坠毁（并发超支）
 没有任何有限且持续索取的系统可以永远封闭自足。即便每一个参与者都把自己的取用量守在「单独看完全安全」的限度内，多个主体基于过期快照同时向同一片湖泊、同一套基础设施或同一份安全余量出手，合起来仍会击穿共有再生底线。单个人的克制，证明不了整体的存续。
 
-### 陷阱三：由赢家重写的评分表（元吸引子）
+### 陷阱三：由赢家重写的评分表（自盲吸锁，旧称元吸引子）
 最棘手的陷阱，是**一条只从它已经偏好的份额里取材来重写自己的规则**——比如只用高分样本反复微调自己的 AI 评判者，只由既有指标赢家制定下一轮晋升标准的机构，或者「赢一次就买下更多改写规则权力」的竞逐。身处回路内部，这套规则看上去宛如自然铁律；只改表层状态而不改规则本身，一切局部改良都会被迅速重新吸收；而规则之外的损耗可以无限累积，直到赖以维生的基底断裂。
 
 ### 陷阱四：迟到的真相（节律—余裕赛跑）
@@ -64,7 +64,7 @@
 
 $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \le \text{当前储备}$$
 
-[THEWAY.md](../../../THEWAY.md) 引了中国古代治国之言里的一句：**和实生物，同则不继**（史伯语，见《国语·郑语》：相异者相和，物乃得生；一味相同，则不能相继）。存活性锥并不证明这句话。锥说的是单个观察者在读得太粗与读得太细之间的取舍；不过它的记录里确有一条定理与此句的后半相近：第二个见证者若分辨不出第一个所不能分辨的东西，余量便一如其旧，而只要协调有所耗费、且余量有限，负担就会加重（[锥的记录](../results/records/generative-viability-core.md)）。图上另有几条定理与此句相近，各有其前提：[一组读者合起来能分辨什么](../results/records/what-pooled-coupling-reaches.md)、[照抄者无所增益](../results/records/copied-witnesses-change-nothing.md)、[联合取用超出所给](../results/records/own-count-misses-joint-excess.md)、[持续者由异类供给](../results/records/what-lasts-is-fed-from-within-through-a-loop.md)。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西；把 THEWAY.md 逐句对照定理来读的结果，见[智慧库中的这一遍阅读](../results/wisdom/passes/r-way-theway/read.json)。
+[THEWAY.md](../../../THEWAY.md)（作者未删改的开放伦理立向随笔，置于 `独 ⊭ / not_entails` 之旁、零 `lean_anchors`，非形式定理或玄学）引了中国古代治国之言里的一句：**和实生物，同则不继**（史伯语，见《国语·郑语》：相异者相和，物乃得生；一味相同，则不能相继）。存活性锥并不证明这句话。锥说的是单个观察者在读得太粗与读得太细之间的取舍；不过它的记录里确有一条定理与此句的后半相近：第二个见证者若分辨不出第一个所不能分辨的东西，余量便一如其旧，而只要协调有所耗费、且余量有限，负担就会加重（[锥的记录](../results/records/generative-viability-core.md)）。图上另有几条定理与此句相近，各有其前提：[一组读者合起来能分辨什么](../results/records/what-pooled-coupling-reaches.md)、[照抄者无所增益](../results/records/copied-witnesses-change-nothing.md)、[联合取用超出所给](../results/records/own-count-misses-joint-excess.md)、[持续者由异类供给](../results/records/what-lasts-is-fed-from-within-through-a-loop.md)。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西；把 THEWAY.md 逐句对照定理来读的结果，见[智慧库中的这一遍阅读](../results/wisdom/passes/r-way-theway/read.json)。
 
 在这个锥体之内，我们的形式模型支撑六条可直接落进 AI 架构与共同生活的**建设性设计原则**：
 
@@ -79,7 +79,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 正因为大脑、身体、社会与 AI 都生长在**同一条相互贯通的因果流之中**而非站在其外，存活性锥并不止步于制度与软件——它也照亮了**情绪、欲望、嫉妒以及心智如何读懂他者心智**。
 
-在我们的形式模型里，单一语境无关的标量评分在交叉生态情境下失效，而试图对每个微观细节逐一全盘审议又会撞上代谢维护开销之墙——存活性由此被夹进居中的快速模式银行（`1 < 2 < 4`）。受这些形式切口启发，我们在 Stratum 2 提出一条可证伪假说：人与社会性动物的情绪与行为吸引子**并非**挂在理性旁边的非理性噪声，而是位于存活性锥内的低延迟、低功耗动力学路由层。在[情绪与行为吸引子地图](../topics/AFFECTIVE-ATTRACTORS.zh.md)与 [Paper 9 完整论文](../../../papers/affective-attractors-and-moral-alignment/paper-zh.md)（`EA1`，`37` 条机器核验 Lean 4 定理：`27` 条零公理 L1 + `10` 条标准公理 L2）中，六大情绪族各自都呈现**活穿透吸引子**（连实境、有阻尼、可重校）与**死锁／劫持吸引子**（脱耦、自激过界、主动闭口或偏私闭包）的双面相图：
+在我们的形式模型里，单一语境无关的标量评分在交叉生态情境下失效，而试图对每个微观细节逐一全盘审议又会撞上代谢维护开销之墙——存活性由此被夹进居中的快速模式银行（`1 < 2 < 4`）。受这些形式切口启发，我们在**用域（经验实证）**提出一条可证伪假说：人与社会性动物的情绪与行为吸引子**并非**挂在理性旁边的非理性噪声，而是位于存活性锥内的低延迟、低功耗动力学路由层。在[情绪与行为吸引子地图](../topics/AFFECTIVE-ATTRACTORS.zh.md)与 [Paper 9 完整论文](../../../papers/affective-attractors-and-moral-alignment/paper-zh.md)（`EA1`，`37` 条机器核验 Lean 4 定理：`27` 条零公理 L1 + `10` 条标准公理 L2）中，六大情绪族各自都呈现**活穿透吸引子**（连实境、有阻尼、可重校）与**死锁／劫持吸引子**（脱耦、自激过界、主动闭口或偏私闭包）的双面相图：
 
 - **预警与暂停：** 痛觉、恐惧与早期低耗抑制暂停（`止`）抢在储备与锁定倒计时之前转向，对照恐慌螺旋与创伤冻结（`λ = 1`）。
 - **边界重叠与止戈：** 有界愤怒、饱和死区（`止戈`）与宽恕重开，对照无阻尼复仇螺旋与冷酷战争。
@@ -90,7 +90,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 [Paper 10](../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md)（EA2）补上三族，形式包共 **38 条 Lean 4 定理（26 条零公理 L1 + 12 条 Std 3 L2）**。知足（够）能积出余裕，贪求棘轮则吃光起初的盈余。见贤思齐能缩小技能差距，恶意妒忌和红皇后争位却可耗尽双方。递归心智理论能帮助澄清误会，也可能因自封而加深猜疑。同样读准伙伴，行动仍可分为关切与攫取。冻结合成实验 `cognitive-attractors-lab` v1.0.0 共 1,360 幕，10/10 项判据吻合。过度询问的 80 幕全因储备耗竭而首破，逐步追踪才分清报警与首破的先后。[形式锚点](../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2) · [留出结果](../../../experiments/cognitive-attractors-lab/RESULTS.md) · [事后诊断](../../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md)
 
-两道严格的防火墙守住这座桥梁。其一（**防火墙一／规则 2**），预注册的合成压力实验室（[`affective-attractors-lab`](../../../experiments/affective-attractors-lab/RESULTS.md)）只检验动力学模型一致性，从不替代真实神经科学或动物行为学实测：其 `v2.0.0` 留出运行（`1,360` 幕，`N = 80`/臂）匹配 **`9/10`** 项预注册判据（`8/9` 行为／壁垒判据 + `1/1` 软件防火墙锁，在 `14` 条含崩塌指标流上锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），诚实保留 **`H-A1-1` 为 `UNEXPECTED`**（`ScalarUtility` 存活 `31/80 = 0.3875`，高于严格的 `0.25` 上限，尽管仍显著败给四模情绪路由器的 `80/80`，`p = 3.55e-15`），并原样封存历史 `v1.1.0`（`7/10`）结果。其二（**防火墙二／`not_entails`**），若描述律满足参数独立性 `ParamIndep law`，在动力学 d 上有见证 `law d v`，且同一 d 上存在使 `¬ Target v₀` 成立的反赋值 v₀，则该律不能普遍推出这一关切目标。
+两道严格的**二不推**守住这座桥梁。其一（**一不推 · 验 `⊭` / 规则 2**），预注册的合成**试界场**（[`affective-attractors-lab`](../../../experiments/affective-attractors-lab/RESULTS.md)）只检验动力学模型一致性，从不替代真实神经科学或动物行为学实测：其 `v2.0.0` 留出运行（`1,360` 幕，`N = 80`/臂）匹配 **`9/10`** 项预注册判据（`8/9` 行为／壁垒判据 + `1/1` 软件边界锁，在 `14` 条含崩塌指标流上锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），诚实保留 **`H-A1-1` 为 `UNEXPECTED`**（`ScalarUtility` 存活 `31/80 = 0.3875`，高于严格的 `0.25` 上限，尽管仍显著败给四模情绪路由器的 `80/80`，`p = 3.55e-15`），并原样封存历史 `v1.1.0`（`7/10`）结果。其二（**二不推 · 独 `⊭` / `not_entails`**），若描述律满足参数独立性 `ParamIndep law`，在动力学 d 上有见证 `law d v`，且同一 d 上存在使 `¬ Target v₀` 成立的反赋值 v₀，则该律不能普遍推出这一关切目标。
 
 ---
 
@@ -139,7 +139,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 一份隐藏自身失败预测的地图只是宣传，不是道理。与零公理证明并排摆在桌上的，是所有迫使我们收窄主张的真实撞墙记录（完整实验编号与数据表见[检验总表](../../../TESTS.zh.md)与[罗塞塔图谱](DAOLI-ROSETTA.zh.md)）：
 
 - **真实生态数据打了脸：** 真实面粉甲虫种群数据反驳了我们早期「三个宏观数就足够」的猜想（微观虫态起着决定性作用）；简单的刚性阈值崩塌模型在 113 组真实鱼群上全数失利，逼着我们收窄了经验论断。
-- **神经网络与多智能体管线撞上硬墙：** 在本地神经压力实验室中，哪怕装满多见证护栏的控制器，在评判池相关漂移、长反馈滞后与重度探针混叠下仍有四分之一到一半概率崩塌；在多智能体管线审计中，实时序列化门控在常规情境彻底消除了崩塌，却在快于审查节律的偷袭脉冲下全数失守。
+- **神经网络与多智能体管线撞上硬墙：** 在本地神经**试界场**（旧称压力实验室）中，哪怕装满多见证护栏的控制器，在评判池相关漂移、长反馈滞后与重度探针混叠下仍有四分之一到一半概率崩塌；在多智能体管线审计中，实时序列化门控在常规情境彻底消除了崩塌，却在快于审查节律的偷袭脉冲下全数失守。
 - **我们自己的基准测试如实记败：** 无论自适应边界压测还是这次新建的协调压测，凡未达到预定门槛的指标（例如在协调压测里，真实单干的本地守护者本身就保住了多数温和回合；在滞后储备表下，跨视角警报虽保住了储备却因滞后释放压低了服务产出）全部原样保留为未达标，绝不调参抹平。
 - **量子非对易打破了朴素不等式：** 一条看似自然的非对易恢复不等式，在具体的 2×2 量子退相干反例上被当场证伪。
 
@@ -147,13 +147,13 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 | 如果你想…… | 直接从这里进 |
 |---|---|
-| **看形式数学核怎样把关系定律与操作模型连起来，再读七项建设性综合与两道防火墙** | [形式数学核](../KERNEL.zh.md)（[English](../KERNEL.md)） |
-| **一眼看清形式数学核的不变量与防火墙横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
-| **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../../tools/daoli.py) · [守卫对齐运行时](../../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
+| **看形式数学核怎样把关系素核与操作算核连起来，再读构造法与二不推** | [形式数学核](../KERNEL.zh.md)（[English](../KERNEL.md)） |
+| **一眼看清形式数学核的本律与二不推横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
+| **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../../tools/daoli.py) · [对齐护轨器](../../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../../experiments/shared-grammar-coordination/README.md) |
 | **看情绪、欲望、嫉妒与心智理论怎样落进存活性锥与双面相图（`EA1` / `EA2`）** | [情绪与行为吸引子地图](../topics/AFFECTIVE-ATTRACTORS.zh.md)（[English](../topics/AFFECTIVE-ATTRACTORS.md)） · [Paper 9 完整论文](../../../papers/affective-attractors-and-moral-alignment/paper-zh.md) · [`affective-attractors-lab`](../../../experiments/affective-attractors-lab/RESULTS.md) (EA1 · 37 · 9/10 · H-A1-1 UNEXPECTED) · [Paper 10](../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md) · [`cognitive-attractors-lab` v1.0.0](../../../experiments/cognitive-attractors-lab/RESULTS.md) (EA2 · 38 = 26 零公理 L1 + 12 Std 3 L2 · 10/10) · [POSTHOC-DIAGNOSTICS.md](../../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md) |
-| **深潜完整技术脊柱与核验总账** | [规范地图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) |
+| **深潜完整技术脊柱与核验总账** | [道理总图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) |
 | **在 60 分钟内自己跑一遍证明与失败记录** | [1 小时人工审计指南](../topics/HUMAN-AUDIT-GUIDE.zh.md) · [检验总表](../../../TESTS.zh.md) |
-| **读作者第一人称的初心与《道》之思** | [开篇：真理存在](../topics/OPENING.zh.md) · [THEWAY.md](../../../THEWAY.md) |
+| **读作者第一人称的初心与开放伦理随笔（置于 `not_entails` 之旁、非形式定理）** | [开篇：真理存在](../topics/OPENING.zh.md) · [THEWAY.md](../../../THEWAY.md) |
 
 *道法自然 · 生生不息——生其所未生，而不绝其所由生。*

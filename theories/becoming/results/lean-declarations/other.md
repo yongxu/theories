@@ -1339,7 +1339,7 @@ Definitions and types:
 <details>
 <summary>CognitiveGrammarAlignment.lean — 2 explicit declarations</summary>
 
-[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
+[Source](../../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-alignment/README.md)
 
 `experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean`
 
@@ -1678,7 +1678,7 @@ Definitions and types:
 <details>
 <summary>CognitiveSubstrate.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
+[Source](../../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/cognitive-grammar-dissection/README.md)
 
 `experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean`
 
