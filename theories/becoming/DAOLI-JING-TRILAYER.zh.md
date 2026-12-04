@@ -2,7 +2,7 @@
 
 [English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `223` 衍生字 + `54` 分层非领域词汇基底：`16` 纯语法虚词 + `27` 逻辑组合子 + `4` 序阶极性 + `6` 有限数词 + `1` 依然未知）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `200/253` 形式字）** 贯通 [`KERNEL.md`](KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Stratum 3（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `81` 模块 / `165` 条 Lean 4 声明**。
+> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json)（`schema_version: 2.6.0`）自动生成并核验。以 **`408` 闭集**（`30` 核心极核 + `223` 衍生字 + `155` 分层非领域词汇基底 = v2.5 `54` 基核 + v2.6 `101` 正交扩展，含 `1` 依然未知 `如`）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `200/253` 形式字）** 贯通 [`KERNEL.md`](KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Stratum 3（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `81` 模块 / `165` 条 Lean 4 声明**。
 
 ---
 
@@ -98,7 +98,7 @@
 
 ---
 
-## 三、结构边界：为什么这套 307 字闭集与 Lean 4 双轨互补
+## 三、结构边界：为什么这套 408 字闭集与 Lean 4 双轨互补
 
 1. **L1 索引骨架与跨尺全景**：单靠自然散文难以一眼贯通 `700+` Lean 文件；经 DAG 压缩后，从关系闭核 `C01`、量子非对易 `C08/C36`、临界慢化与主动察转 `C19–C21`、非占有扶持 `C24` 到止戈叠界 `C38`，全部结构路径与因果传导在同一密文中清晰可读。
 2. **L2 补齐逻辑无损**：在 [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md) 下，L1 汉字宏通过左向右量词绑定、`[前提] ⊢ 结论` 与下标参数一一映射至可编译 Lean 4 `Prop`，并由 `daoli_glyph_dag.py` Check 14 保持 20/20 双向同步。
