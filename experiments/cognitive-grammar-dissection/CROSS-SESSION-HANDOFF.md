@@ -1,9 +1,16 @@
 # Cross-Session Cross-Pollination & Handoff Contract (`CGG2` on `main`)
 
-> **Date:** 4 December 2026 · **Landing Row:** `CGG2` (`order: 149`, merged to `main` from `d37b902bad`)
+> **Date:** 4 December 2026 · **Landing Row:** `CGG2` (`order: 149`, merged to `main` @ `3011bfb67d` / `c697a24427`)
 > **Directory:** [`experiments/cognitive-grammar-dissection/`](.) (strictly file-disjoint from all sibling worktrees)
 
-This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, and the unified **`CGG v2.0`** synthesis directly from `main` without file conflicts.
+> **[4 Dec 18:52 WIB — Ren North-Star Broadcast (`CGG-NORTH-STAR-OBJECTIVES`, calibrated per `Message 6`)]**
+> Per [Ren's 4 Dec directive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md) (`Message 4`–`Message 6`): **`CGG v2.0` (`4-Axis + 𝒜₀..𝒜₄`) is a solid milestone, NOT the final form.** Cognitive Grammar's complete form is **one major breakthrough target** (foundational for cognition/language) sitting **co-equally alongside** the repository's other core tracks (`CB1–4`, `CFP4–6`, Alignment, `生生`)—never overriding or blocking sibling sessions. Within the cognitive-grammar line, all tracks (`CGG1`, `CGG3`, `PRC1`, `PRC2`, `daoli-wasm`) share **4 Essential Breakthrough Objectives** archived in [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) / [中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md):
+> 1. **Priority #1 — Inevitable Structure & Deep Unity Beneath the Layers (*必然长出来的结构 + 分层之下的本质突破*):** Derive `𝒜₀..𝒜₄` (+ complexity `CB` & continuum geometry `CFP`) from ONE minimal parametric enrichment/fibration law instead of an empirical menu.
+> 2. **Objective #2 — Live Cognition (`Γ ──e──▶ Γ'`):** Surprise-driven concept birth, revocable ontology revision (`OpenOntology` / `破界`), cost-bounded partition selection, and cross-domain structural analogy.
+> 3. **Objective #3 — True Pragmatic & Natural Language Layer:** Shared-context utterance transitions, principled underspecification, and graded/metric concept boundaries.
+> 4. **Objective #4 — End-to-End Compiler Fusion & Full-Set Falsification:** Fuse `CGG1 + CGG2 + CGG3` + `PRC1/2`/`daoli-wasm` and stress-test against the `~125`-theorem Stratified Full-Set Charter across Rings 1–3.
+
+This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and **`daoli-wasm`** can pull `CGG2`'s verified Spec v1/v1.1, `74/74` glue taxonomy, `61/61` theorem dissection, unified **`CGG v2.0`** synthesis, and **North-Star Objectives** directly from `main` without file conflicts.
 
 ---
 
@@ -47,5 +54,7 @@ This note sits on `main` so **`CGG1`**, **`CGG3`**, **`PRC1`**, **`PRC2`**, and 
 
 ---
 
-## 3. Suggested Next Cross-Session Train (Stratified Full-Set Expansion)
-Once `CGG1`, `CGG2`, and `CGG3` all sit on `main`, a single lightweight validation script can test **`CGG v2.0` (`4-Axis` + `𝒜₀..𝒜₄`)** across the **Stratified Full-Set Charter (~125 representative theorems across Rings 1–3)** documented in [`FULL-COGNITIVE-GRAMMAR-V2.md` §1](FULL-COGNITIVE-GRAMMAR-V2.md).
+## 3. `CGG v3.0` Complete Fulfillment on `main` (Ready for Downstream Compiler Fusion)
+- **All 4 Objectives Now Machine-Checked on `main`:** See [`COMPLETE-COGNITIVE-GRAMMAR-V3.md`](COMPLETE-COGNITIVE-GRAMMAR-V3.md) ([中文版](COMPLETE-COGNITIVE-GRAMMAR-V3.zh.md)) and [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) (**`420` decls, `118` theorems, `42/42` flagships, `0` axioms `[]`, `3/3` tampers** across `ValueBase`, `PhaseSplits`, `UniversalCombinators`, `LiveCognition`, and `Pragmatics`).
+- **Live Labs & 125-Theorem Ring 1–3 Falsification:** [`live_cognition_lab.py`](live_cognition_lab.py) (`9/9 OK`), [`pragmatics_engine.py`](pragmatics_engine.py) (`6/6 PASS`, `10/10 OK`), and [`full_set_125_dissection.json`](full_set_125_dissection.json) (`125/125 PASS` across `41` `.lean` files: `70` absorbed, `26` Mathlib host-bridged, `29` honest residual walls including `DiscreteField` inverses, multiplicative cross-ratios, `Primrec₂`, and `W2`/`W3`).
+- Combined with **`CGG1`** (`158` `0`-axiom thms + `daoli-cgg` WASM) and **`CGG3`** (`55` `0`-axiom thms + 4-tuple auditor + CRN lab), the converged grammar triad totals **`331` `0`-axiom Lean 4 theorems** on `main` with zero file overlap.
