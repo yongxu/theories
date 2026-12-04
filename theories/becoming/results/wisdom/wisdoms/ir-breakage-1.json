@@ -1,0 +1,29 @@
+{
+  "id": "ir-breakage-1",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Quotient Blindness, Widening & Catalytic Code Bounds",
+    "zh": "商盲区、拓界愈盲与催化码字下界"
+  },
+  "statement": {
+    "en": "Closed certificates fail across agreeing fiber splits (`L0-L2`); an exact wider certificate exists iff closed under the wider relation (`factorizing_cert_iff_closed`); for catalytic `List Nat` words (`allWords k m`) and `ε < 1/2` summaries, covering codes satisfy `(m+1)^k <= codes.card`. / Commutant blindness holds on finite inhabited sector factors with two distinct hidden indices (`commutant_drain_blind_to_local`), alongside strict subalgebra center-rank jumps for specified sector algebras (`1 <= m`); incompatible binary instruments incur disturbance.",
+    "zh": "闭证在同商纤维分裂处失效（`L0-L2`）；拓宽关系存在精确认证当且仅当目标在其下封闭（`factorizing_cert_iff_closed`）；对催化 `List Nat` 词族（`allWords k m`）与 `ε < 1/2` 近似摘要，覆盖码集满足 `(m+1)^k <= codes.card`。 / 在具两个相异隐指标的有限非空扇区因子上换位子商盲成立（`commutant_drain_blind_to_local`），且特定扇区代数（`1 <= m`）呈严格中心秩跃迁；不相容二元仪器伴随测量扰动。"
+  },
+  "lean_anchors": [
+    "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+    "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
+    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "QuantumOperatorLayer.commutant_drain_blind_to_local",
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+    "OperationalSpace.incompatible_implies_instrument_disturbs"
+  ],
+  "record_ids": [
+    "scale-irreducibility-hierarchy",
+    "quantum-operator-layer-three-layer-architecture",
+    "universal-process-kernel-and-classicality-separations"
+  ],
+  "quadrant": "Q1-Universal"
+}

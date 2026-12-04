@@ -1,6 +1,6 @@
 # The opening: drafts
 
-The opening of the work is [theories/becoming/OPENING.md](../../theories/becoming/OPENING.md), which `make research-render` places in the README after its first screen ([README-FIRST-SCREEN.md](../../_process/navigation/README-FIRST-SCREEN.md)). Ren's original wording is in [the source record](../../sources/15-codex-theory-conversations/2026-10-10-truth-exists-opening.md).
+The opening of the work is [theories/becoming/topics/OPENING.md](../../theories/becoming/topics/OPENING.md), which `make research-render` places in the README after its first screen ([README-FIRST-SCREEN.md](../../_process/navigation/README-FIRST-SCREEN.md)). Ren's original wording is in [the source record](../../sources/15-codex-theory-conversations/2026-10-10-truth-exists-opening.md).
 
 The drafts that led to it (the first draft, versions 2 to 12, the v6, v7, v8 and v13 proposals, the notes on what each version changed, and the review) are in [history](history/INDEX.md), byte for byte (receipts `_process/architecture/moves/K1.json`, `opening-v7.json`, `opening-v8.json`, `opening-v9.json`, `opening-v10.json`, `opening-v11.json`, `opening-v12.json` and `opening-v13.json`). They sit one level deeper than when they were written, so their relative links resolve through the [manifest](history/MANIFEST.json); `OPENING-V6.md` was written for the opening's own place in `theories/becoming/`.
 

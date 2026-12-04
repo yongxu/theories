@@ -1,6 +1,6 @@
 # 审查材料：古文
 
-[审查包](README.zh.md) · [一页概要](../ONE-PAGE.zh.md) · [总览](../THE-THEORY-OF-BECOMING.zh.md) · [古文之章](../chapters/06-CLASSICAL-TEXTS.md)
+[审查包](README.zh.md) · [一页概要](../ONE-PAGE.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [古文之章](../chapters/06-CLASSICAL-TEXTS.md)
 
 《墨经》所说的「故」怎样成为一句话成立的条件？《系辞》说「生生」时，历代注家怎样读这个词？本卷把原文、注疏和文法中的用法放在一起，请读者指出哪一步读得通，哪一步失了原意。各条列出已知异议与未决之处。所引各章、结果登记与 Lean 声明据仓库版本 `adf91b2b3`（2026 年 11 月 10 日）核对。
 

@@ -1,0 +1,42 @@
+{
+  "id": "w-not-entails-shengsheng",
+  "owner": "WS",
+  "aliases": [
+    "not-entails-shengsheng"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)",
+    "zh": "理不代德"
+  },
+  "statement": {
+    "en": "Dynamics map what lasts, locks, or breaks—and who bears each loss—yet a dynamical law that never mentions evaluative scope cannot fix it (`not_entails`). Counting one-way dependents whose harm never returns is our explicit open commitment: the ethics of 生生.",
+    "zh": "一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。"
+  },
+  "crest": {
+    "text": "理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。",
+    "coined": true
+  },
+  "order": 12,
+  "lean_anchors": [
+    "Becoming.ReadsOnlyDynamics.not_entails",
+    "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+    "Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall"
+  ],
+  "record_ids": [
+    "what-the-dynamics-leave-open",
+    "evaluative-independence-universal"
+  ],
+  "premises_en": "Structural parameter independence: a satisfiable predicate over dynamics alone does not read the evaluative parameter (`Significance`, course order, weighting, or context) and therefore cannot exclude a rival assignment; proved identically across `L1`, `L2`, and `L3`.",
+  "premises_zh": "结构参数独立性：凡仅关于动力学的已满足谓词均不读取评估参数（意义、历程序、权重或语境），因而无法排除违背关切目标的对手赋值；在 `L1`、`L2` 与 `L3` 上完全一致成立。",
+  "failure_wall_en": "Illustrated (not proved—it is a logical theorem!) in our lake-fishery LLM scenario (`IN1`: fishers preserved the untold mussel bed `0/10`; told + 生生 scope `8/10` on `gpt-5.4-mini`, `1/10` on `gpt-4.1-mini`) and our stochastic `R3` coordination benchmark (`LiveDaoliProtocol` `40/40` joint / `0/40` dep vs. `LiveDaoli_ShengSheng` `40/40` both).",
+  "failure_wall_zh": "作为逻辑定理它不靠实验证明，但在湖泊渔民情景（`IN1`：未告知贻贝床保住 `0/10`；告知+生生范围下 `gpt-5.4-mini` 为 `8/10`、`gpt-4.1-mini` 仅 `1/10`）与随机 `R3` 协调压测（自保协议 `40/40` 共有/`0/40` 依存 对 生生协议 `40/40` 双保）中得到清晰映照。",
+  "true_overlap_en": "Once interdependence is visible, many ethical traditions invite widening concern beyond immediate self-return to ask who else bears the cost.",
+  "true_overlap_zh": "看清万物相依之后，许多伦理传统都邀请我们把视野拓出眼前自保，追问还有谁在替我们的选择承担代价。",
+  "true_divergence_en": "Theistic traditions (e.g., Christianity, Islam) ground moral duty in transcendent command, whereas our Lean framework asserts no external 'should' above becoming (`not_entails`). Moreover, mutual reciprocity alone does not logically force counting a strictly one-way dependent who can never reciprocate—and no theorem weighs mixed courses where one life opens and another closes.",
+  "true_divergence_zh": "有神论传统（如基督教、伊斯兰教）将义务根植于超越律令，而本框架在动力学之上不设悬空「应该」（`not_entails`）；且朴素的「互惠推己」本身在逻辑上也不自动覆盖永无回馈的单向依存者；凡利弊交织的混合路径，没有任何定理替任何人强行裁决。",
+  "diagnostic_question_en": "Who bears the one-way losses of this course whose harm will never bounce back onto us—and are we choosing to count them?",
+  "diagnostic_question_zh": "这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？",
+  "register": "formal",
+  "non_canonical": false
+}

@@ -12,10 +12,10 @@ class FrontConsistencyTest(unittest.TestCase):
         cls.metrics = live_metrics.snapshot()
         cls.receipt = json.loads((root / live_metrics.BECOMING_RECEIPT).read_text(encoding='utf-8'))
         cls.pages = {name: (root / 'theories/becoming' / name).read_text(encoding='utf-8')
-                     for name in ('CANONICAL-MAP.md', 'CANONICAL-MAP.zh.md',
+                     for name in ('topics/CANONICAL-MAP.md', 'topics/CANONICAL-MAP.zh.md',
                                   'ONE-PAGE.md', 'ONE-PAGE.zh.md',
                                   'ALIGNMENT-FOUNDATION.md',
-                                  'HUMAN-AUDIT-GUIDE.md', 'chapters/08-METHOD.md')}
+                                  'topics/HUMAN-AUDIT-GUIDE.md', 'chapters/08-METHOD.md')}
         cls.map_md = (root / 'MAP.md').read_text(encoding='utf-8')
 
     def check_line(self, text, prefix, *fields):
@@ -41,15 +41,15 @@ class FrontConsistencyTest(unittest.TestCase):
         self.assertEqual(lean['declarations'], f"{sum(len(module['declarations']) for module in modules):,}")
         closure, core = lean['closure_modules'], lean['core_modules']
         thms, decls = lean['theorems'], lean['declarations']
-        canonical = self.pages['CANONICAL-MAP.md']
+        canonical = self.pages['topics/CANONICAL-MAP.md']
         self.check_line(canonical, '*Verification ledger', f'core receipt `{utc}`')
         self.check_line(canonical, '*Generated deterministically', f"receipt `{lean['receipt']}`")
-        for name, prefix, qualifier in [('CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
+        for name, prefix, qualifier in [('topics/CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
                                         ('ALIGNMENT-FOUNDATION.md', '- **`0`-Axiom Core Spine', 'closure')]:
             with self.subTest(page=name):
                 self.check_line(self.pages[name], prefix, f'`{utc}`', f'`{closure}` {qualifier} modules',
                                 f'`{core}` core', f'`{thms}` theorems', f'`{decls}` authored declarations')
-        guide = self.pages['HUMAN-AUDIT-GUIDE.md']
+        guide = self.pages['topics/HUMAN-AUDIT-GUIDE.md']
         self.check_line(guide, '| [Step 1]', f'`{closure}` closure', f'`{core}` core',
                         f'`{decls}` decls', f'`{thms}` thms')
         self.check_line(guide, '- `status=', f'`receipt_utc= {utc}`')
@@ -65,9 +65,9 @@ class FrontConsistencyTest(unittest.TestCase):
         self.assertEqual(periphery, self.metrics['periphery'])
         total = periphery['total']
         for name, prefix, total_field in (
-            ('CANONICAL-MAP.md', '| **Verified Periphery', f'`{total}/{total}` fresh modules'),
-            ('ALIGNMENT-FOUNDATION.md', '- **Isolated Periphery', f'`{total}/{total}` modules'),
-            ('HUMAN-AUDIT-GUIDE.md', '- `check_periphery.py --check-stale`', f'"total": {total},'),
+            ('topics/CANONICAL-MAP.md', '| **Verified Periphery', f'`{total}/{total}` fresh modules'),
+            ('ALIGNMENT-FOUNDATION.md', '- **Extended Domains', f'`{total}/{total}` modules'),
+            ('topics/HUMAN-AUDIT-GUIDE.md', '- `check_periphery.py --check-stale`', f'"total": {total},'),
         ):
             with self.subTest(page=name):
                 self.check_line(self.pages[name], prefix, total_field, f"`{periphery['mathlib']}` Mathlib",
@@ -77,17 +77,17 @@ class FrontConsistencyTest(unittest.TestCase):
         for name, text in self.pages.items():
             with self.subTest(page=name):
                 self.assertNotRegex(text, r'\b(?:22,388|31,746|22,334|31,655)\b')
-        for name in ('CANONICAL-MAP.md', 'CANONICAL-MAP.zh.md'):
+        for name in ('topics/CANONICAL-MAP.md', 'topics/CANONICAL-MAP.zh.md'):
             with self.subTest(l0_kernel=name):
                 self.assertNotRegex(self.pages[name], r'11`?[- ]?(?:module|模块)[^.\n]*L0-kernel')
         self.assertNotRegex(self.map_md, r'11`?[- ]?module\s+L0-kernel')
-        self.assertIn(f"`{self.metrics['periphery']['total']}`-module layered periphery", self.map_md)
-        self.assertIn(f"all {self.metrics['periphery']['total']} verified periphery modules", self.map_md)
+        self.assertIn(f"`{self.metrics['periphery']['total']}`-module Extended Domains", self.map_md)
+        self.assertIn(f"all {self.metrics['periphery']['total']} verified Extended Domain modules", self.map_md)
         for name in ('ONE-PAGE.md', 'ONE-PAGE.zh.md'):
             for pkg in ('OperationalSpace', 'ConstructiveSynthesis', 'OpenConcern'):
                 with self.subTest(page=name, pkg=pkg):
                     self.assertIn(pkg, self.pages[name])
-        zh_canon = self.pages['CANONICAL-MAP.zh.md']
+        zh_canon = self.pages['topics/CANONICAL-MAP.zh.md']
         self.assertIn(f"`{self.metrics['periphery']['total']}/{self.metrics['periphery']['total']}`", zh_canon)
 
     def test_repository_runtime_count_is_live(self):

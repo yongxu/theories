@@ -46,8 +46,8 @@ PARTS = {
     "SCIENCES.md": ("en", "Review dossier · Sciences"),
     "../ONE-PAGE.md": ("en", "Seeing the Way in One Page"),
     "../ONE-PAGE.zh.md": ("zh", "见道：一页"),
-    "../THE-THEORY-OF-BECOMING.md": ("en", "The Theory of Becoming"),
-    "../THE-THEORY-OF-BECOMING.zh.md": ("zh", "生灭变化之论"),
+    "../topics/THE-THEORY-OF-BECOMING.md": ("en", "The Theory of Becoming"),
+    "../topics/THE-THEORY-OF-BECOMING.zh.md": ("zh", "生灭变化之论"),
     "recoding/CODEBOOK.md": ("zh", "重新归类：编码手册"),
 }
 

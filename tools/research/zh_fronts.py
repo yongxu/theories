@@ -42,9 +42,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # The ways in, in the line's order: (label, repository path).
 WAYS = (('首页', 'README.zh.md'),
         ('一页', 'theories/becoming/ONE-PAGE.zh.md'),
-        ('用途', 'theories/becoming/USES.zh.md'),
-        ('实例', 'theories/becoming/USES-EXAMPLES.zh.md'),
-        ('总览', 'theories/becoming/THE-THEORY-OF-BECOMING.zh.md'),
+        ('用途', 'theories/becoming/topics/USES.zh.md'),
+        ('实例', 'theories/becoming/topics/USES-EXAMPLES.zh.md'),
+        ('总览', 'theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md'),
         ('八章（英文）', 'theories/becoming/chapters/README.md'),
         ('古文（第六章）', 'theories/becoming/chapters/06-CLASSICAL-TEXTS.md'),
         ('检验', 'TESTS.zh.md'),
@@ -56,9 +56,9 @@ WAYS = (('首页', 'README.zh.md'),
 # The fronts that carry the line, each with its English edition.
 FRONTS = {'README.zh.md': 'README.md',
           'theories/becoming/ONE-PAGE.zh.md': 'theories/becoming/ONE-PAGE.md',
-          'theories/becoming/USES.zh.md': 'theories/becoming/USES.md',
-          'theories/becoming/USES-EXAMPLES.zh.md': 'theories/becoming/USES-EXAMPLES.md',
-          'theories/becoming/THE-THEORY-OF-BECOMING.zh.md': 'theories/becoming/THE-THEORY-OF-BECOMING.md',
+          'theories/becoming/topics/USES.zh.md': 'theories/becoming/topics/USES.md',
+          'theories/becoming/topics/USES-EXAMPLES.zh.md': 'theories/becoming/topics/USES-EXAMPLES.md',
+          'theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md': 'theories/becoming/topics/THE-THEORY-OF-BECOMING.md',
           'theories/LINEAGE.zh.md': 'theories/LINEAGE.md',
           'theories/becoming/results/THEORY-GRAPH.zh.md': 'theories/becoming/results/THEORY-GRAPH.md',
           'GLOSSARY.zh.md': 'GLOSSARY.md',
@@ -66,7 +66,7 @@ FRONTS = {'README.zh.md': 'README.md',
           'theories/becoming/results/atlas/CROSSWALK.zh.md': 'theories/becoming/results/atlas/CROSSWALK.md',
           'theories/becoming/chapters/06-CLASSICAL-TEXTS.md': None,
           'TESTS.zh.md': 'TESTS.md',
-          'theories/becoming/OPENING.zh.md': 'theories/becoming/OPENING.md'}
+          'theories/becoming/topics/OPENING.zh.md': 'theories/becoming/topics/OPENING.md'}
 # Generated, each by its generator, which takes the line from here.
 GENERATED_FRONTS = ('theories/LINEAGE.zh.md', 'README.zh.md', 'theories/becoming/results/atlas/CROSSWALK.zh.md',
                     'theories/becoming/results/THEORY-GRAPH.zh.md', 'TESTS.zh.md')
@@ -93,17 +93,17 @@ OPENING = 12  # the line stands among a front's opening lines, under its title
 # Hand-written translated fronts that use custom short navigation lines (not the 13-item WAYS bar)
 # but still track English-edition freshness in _process/navigation/zh-editions.json.
 EXTRA_EDITIONS = {
-    'theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md': 'theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md',
-    'theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md': 'theories/becoming/INEVITABLE-LAWS-AND-LOSS.md',
+    'theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md': 'theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md',
+    'theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md': 'theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md',
 
-    'theories/becoming/ALGEBRAIC-CANCELLATION.zh.md': 'theories/becoming/ALGEBRAIC-CANCELLATION.md',
-    'theories/becoming/INTERCONNECTED-BECOMING.zh.md': 'theories/becoming/INTERCONNECTED-BECOMING.md',
-    'theories/becoming/SOCIETAL-ALLOSTASIS.zh.md': 'theories/becoming/SOCIETAL-ALLOSTASIS.md',
-    'theories/becoming/CANONICAL-MAP.zh.md': 'theories/becoming/CANONICAL-MAP.md',
+    'theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md': 'theories/becoming/topics/ALGEBRAIC-CANCELLATION.md',
+    'theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md': 'theories/becoming/topics/INTERCONNECTED-BECOMING.md',
+    'theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md': 'theories/becoming/topics/SOCIETAL-ALLOSTASIS.md',
+    'theories/becoming/topics/CANONICAL-MAP.zh.md': 'theories/becoming/topics/CANONICAL-MAP.md',
     'theories/becoming/ALIGNMENT-FOUNDATION.zh.md': 'theories/becoming/ALIGNMENT-FOUNDATION.md',
-    'theories/becoming/HUMAN-AUDIT-GUIDE.zh.md': 'theories/becoming/HUMAN-AUDIT-GUIDE.md',
+    'theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md': 'theories/becoming/topics/HUMAN-AUDIT-GUIDE.md',
     'theories/becoming/KERNEL.zh.md': 'theories/becoming/KERNEL.md',
-    'theories/becoming/THE-MAP-OF-WISDOM.zh.md': 'theories/becoming/THE-MAP-OF-WISDOM.md',
+    'theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md': 'theories/becoming/daoli/THE-MAP-OF-WISDOM.md',
 }
 
 
@@ -154,7 +154,9 @@ def edition_digest(text: str) -> str:
     at = _nav_at(lines)
     if at is not None:
         del lines[at]
-    lines = [re.sub(r'\]\([^)\s]*\)', ']()', l) for l in lines if l.strip() and not l.startswith(BANNER)]  # blank lines carry nothing
+    lines = [re.sub(r'^ {0,3}(\[(?!\^)[^\]\n]+\]:)[ \t]*(?:<[^>\n]*>|\S+)', r'\1',
+                    re.sub(r'\]\([^)\s]*\)', ']()', l))
+             for l in lines if l.strip() and not l.startswith(BANNER)]  # blank lines carry nothing
     return hashlib.sha256('\n'.join(lines).strip().encode('utf-8')).hexdigest()
 
 
@@ -391,8 +393,8 @@ SCORED_ZH = (('failed', '未通过', '冻结的判定未通过。'),
              ('not-rejected', '未被拒绝', '在冻结的阈值上，数据没有拒绝论题；这不等于得到支持。'),
              ('passed', '通过', '每一项冻结的判定都通过。'),
              ('registered-rule', '由登记的规则判定', '由分析之前登记的规则判定，没有预测方向。'))
-OVERVIEW_ZH = 'theories/becoming/THE-THEORY-OF-BECOMING.zh.md'  # its theses table names each thesis in Chinese
-OPENING_ZH = 'theories/becoming/OPENING.zh.md'  # timed on the landing page by {{time:opening-zh}}, its notes apart
+OVERVIEW_ZH = 'theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md'  # its theses table names each thesis in Chinese
+OPENING_ZH = 'theories/becoming/topics/OPENING.zh.md'  # timed on the landing page by {{time:opening-zh}}, its notes apart
 
 
 def thesis_names_zh(root: Path = ROOT) -> dict:

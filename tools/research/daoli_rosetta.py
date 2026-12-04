@@ -7,13 +7,14 @@ AI-written (28 November 2026). Pure Python 3 standard library.
   verification receipts (`becoming-verification.json`, all `periphery-manifest.json` receipts, and
   `experiments/shared-grammar-coordination/lean-audit.json` validated against live `source_sha256`
   and `with_axioms == {}`). Zero raw source-text line scanning; zero suffix matching.
-- `--render`: deterministically writes `theories/becoming/DAOLI-ROSETTA.md` and
-  `theories/becoming/DAOLI-ROSETTA.zh.md`.
+- `--render`: deterministically writes `theories/becoming/daoli/DAOLI-ROSETTA.md` and
+  `theories/becoming/daoli/DAOLI-ROSETTA.zh.md`.
 - `--check`: runs `--verify` and asserts on-disk EN/ZH Markdown files match rendered output byte-for-byte.
 """
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 import sys
@@ -21,9 +22,90 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_PATH = ROOT / "theories/becoming/results/data/daoli-rosetta.json"
-OUT_EN = ROOT / "theories/becoming/DAOLI-ROSETTA.md"
-OUT_ZH = ROOT / "theories/becoming/DAOLI-ROSETTA.zh.md"
+STORE = Path("theories/becoming/results/wisdom")
+PARADIGMS = {"classical_wisdom": "Classical wisdom", "modern_science": "Modern science",
+             "ai_alignment": "AI alignment", "shared_life": "Shared life"}
+LANGS = {"en": "eng", "zh": "zho"}
+OUT_EN = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.md"
+OUT_ZH = ROOT / "theories/becoming/daoli/DAOLI-ROSETTA.zh.md"
+
+
+def unpack_node(wid, node):
+    """Invert the common WS node fields while preserving source-specific fields."""
+    fields = dict(node)
+    if fields.pop("id") != wid or fields.pop("owner") != "WS" or fields.pop("cases") != []:
+        raise ValueError(f"{wid}: unexpected id, owner or cases")
+    alias, = fields.pop("aliases")
+    if wid != "w-" + alias.lower():
+        raise ValueError(f"{wid}: inconsistent alias {alias}")
+    name, statement = fields.pop("name"), fields.pop("statement")
+    crest = dict(fields.pop("crest"))
+    if crest.pop("coined") is not True:
+        raise ValueError(f"{wid}: unmarked crest")
+    return {"id": alias, **{lang + "_name": name[lang] for lang in LANGS},
+            **{"plain_" + lang: statement[lang] for lang in LANGS}, **fields}, crest
+
+
+def assemble_rosetta(header, nodes, systems, sayings, links):
+    """Recover the ordered bilingual readings from their linked sense fragments."""
+    by_id = {s["id"]: s for s in sayings}
+    if len(by_id) != len(sayings):
+        raise ValueError("Duplicate Rosetta saying")
+    fragments = defaultdict(dict)
+    for link in links:
+        sid, wid = link["saying"], link["wisdom"]
+        paradigm, lang, pos = link["paradigm"], link["language"], link["position"]
+        if paradigm not in PARADIGMS or lang not in LANGS or wid not in nodes:
+            raise ValueError(f"{sid}: invalid paradigm, language or target wisdom")
+        system = "rosetta/" + paradigm.replace("_", "-")
+        framing = systems[system]
+        saying = by_id.pop(sid)
+        if (link["relation"] != "paradigm-gloss" or saying["system"] != system
+                or framing["id"] != system or framing["paradigm"] != paradigm
+                or framing["owner"] != "WS" or framing["kind"] != "framing"
+                or saying["lang"] != LANGS[lang] or saying["basis"] != "recalled"
+                or saying["text"] != "" or set(saying["sense"]) != {lang}):
+            raise ValueError(f"{sid}: inconsistent Rosetta framing")
+        pieces = fragments[wid, paradigm, lang]
+        if type(pos) is not int or pos < 0 or pos in pieces:
+            raise ValueError(f"{sid}: invalid fragment position {pos!r}")
+        pieces[pos] = saying["sense"][lang]
+    if by_id:
+        raise ValueError("Unlinked Rosetta saying")
+
+    invariants = []
+    for wid, node in nodes.items():
+        row, crest = unpack_node(wid, node)
+        row["classical_zh"] = crest["text"]
+        row["paradigms"] = {}
+        for paradigm in PARADIGMS:
+            versions = row["paradigms"][paradigm] = {}
+            for lang in LANGS:
+                pieces = fragments[wid, paradigm, lang]
+                if not pieces or sorted(pieces) != list(range(len(pieces))):
+                    raise ValueError(f"{wid}/{paradigm}/{lang}: missing or unordered fragments")
+                versions[lang] = "".join(pieces[i] for i in range(len(pieces)))
+        invariants.append(row)
+    invariants.sort(key=lambda row: row["order"])
+    if [row["order"] for row in invariants] != list(range(1, 13)):
+        raise ValueError("Expected twelve ordered Rosetta invariants")
+    return {**header, "invariants": invariants}
+
+
+def load_store_rosetta(repo_root: Path = ROOT):
+    store = Path(repo_root) / STORE
+    folder = store / "passes/r-rosetta"
+    header = json.loads((folder / "read.json").read_bytes())["rosetta"]
+
+    def rows(name):
+        return [json.loads(line) for line in (folder / name).read_bytes().splitlines() if line.strip()]
+
+    links = rows("links.jsonl")
+    targets = {link["wisdom"] for link in links}
+    nodes = {p.stem: json.loads(p.read_bytes()) for p in (store / "wisdoms").glob("w-*.json")
+             if p.stem in targets}
+    systems = {"rosetta/" + p.stem: json.loads(p.read_bytes()) for p in (store / "systems/rosetta").glob("*.json")}
+    return assemble_rosetta(header, nodes, systems, rows("sayings.jsonl"), links)
 
 
 def collect_verified_receipt_declarations(repo_root: Path = ROOT) -> set[str]:
@@ -93,6 +175,11 @@ def collect_verified_receipt_declarations(repo_root: Path = ROOT) -> set[str]:
 
 def verify_data(data: dict[str, Any], repo_root: Path = ROOT) -> list[str]:
     errors: list[str] = []
+    if data.get("schema_version") != 2:
+        errors.append("Expected Rosetta schema_version=2")
+    for key in ("title_en", "title_zh", "subtitle_en", "subtitle_zh"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            errors.append(f"Missing Rosetta header field {key}")
     invs = data.get("invariants")
     if not isinstance(invs, list) or len(invs) != 12:
         return [f"Expected exactly 12 invariants, got {type(invs).__name__} len={len(invs) if isinstance(invs, list) else 'N/A'}"]
@@ -119,10 +206,14 @@ def verify_data(data: dict[str, Any], repo_root: Path = ROOT) -> list[str]:
                 errors.append(f"{iid}: missing non-empty field {req!r}")
 
         p = inv.get("paradigms", {})
-        for dom in ("classical_wisdom", "modern_science", "ai_alignment", "shared_life"):
+        for dom in PARADIGMS:
             entry = p.get(dom, {})
             if not str(entry.get("en", "")).strip() or not str(entry.get("zh", "")).strip():
                 errors.append(f"{iid}: missing bilingual paradigm entry {dom!r}")
+
+        reg_val = inv.get("register")
+        if reg_val != "formal" or inv.get("non_canonical"):
+            errors.append(f"{iid}: Rosetta invariant must have register='formal' and non_canonical absent/false (got register={reg_val!r})")
 
         anchors = inv.get("lean_anchors", [])
         if not anchors:
@@ -142,17 +233,17 @@ def verify_data(data: dict[str, Any], repo_root: Path = ROOT) -> list[str]:
 
 
 def _record_links(rids: list[str]) -> str:
-    return ", ".join(f"[`{r}`](results/records/{r}.md)" for r in rids)
+    return ", ".join(f"[`{r}`](../results/records/{r}.md)" for r in rids)
 
 
 def render_en(data: dict[str, Any]) -> str:
     invs = data["invariants"]
     lines = [
-        "<!-- Generated by tools/research/daoli_rosetta.py from theories/becoming/results/data/daoli-rosetta.json; do not hand-edit. -->",
+        "<!-- Generated by tools/research/daoli_rosetta.py from theories/becoming/results/wisdom/; do not hand-edit. -->",
         "",
         f"# {data['title_en']}",
         "",
-        "[Home](../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Canonical map](CANONICAL-MAP.md) · [One page](ONE-PAGE.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Crosswalk](results/atlas/CROSSWALK.md)",
+        "[Home](../../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Canonical map](../topics/CANONICAL-MAP.md) · [One page](../ONE-PAGE.md) · [Alignment foundation](../ALIGNMENT-FOUNDATION.md) · [Crosswalk](../results/atlas/CROSSWALK.md)",
         "",
         "Each entry pairs a structural law with readings from other fields and traditions. Follow the Lean declaration to its premises and the linked records to the evidence for applying it in a particular setting.",
         "",
@@ -210,9 +301,9 @@ def render_en(data: dict[str, Any]) -> str:
         "## Companion Tools & Next Routes",
         "",
         "- **10-minute jargon-free reader:** [The Map of Wisdom](THE-MAP-OF-WISDOM.md) ([中文](THE-MAP-OF-WISDOM.zh.md))",
-        "- **Check a structured case spec against exact rational bounds & receipts:** [`experiments/daoli-translator/`](../../experiments/daoli-translator/README.md) (`python3 -B -O -m daoli_translator diagnose all --verify-lean`)",
-        "- **Closed-loop shared-grammar Lean proof & 1,960-episode local benchmark:** [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md)",
-        "- **Full 1,183-entry historical & disciplinary crosswalk:** [CROSSWALK.md](results/atlas/CROSSWALK.md) ([中文](results/atlas/CROSSWALK.zh.md))",
+        "- **Check a structured case spec against exact rational bounds & receipts:** [`experiments/daoli-translator/`](../../../experiments/daoli-translator/README.md) (`python3 -B -O -m daoli_translator diagnose all --verify-lean`)",
+        "- **Closed-loop shared-grammar Lean proof & 1,960-episode local benchmark:** [`experiments/shared-grammar-coordination/`](../../../experiments/shared-grammar-coordination/README.md)",
+        "- **Full 1,183-entry historical & disciplinary crosswalk:** [CROSSWALK.md](../results/atlas/CROSSWALK.md) ([中文](../results/atlas/CROSSWALK.zh.md))",
         "",
     ])
     return "\n".join(lines)
@@ -221,11 +312,11 @@ def render_en(data: dict[str, Any]) -> str:
 def render_zh(data: dict[str, Any]) -> str:
     invs = data["invariants"]
     lines = [
-        "<!-- 由 tools/research/daoli_rosetta.py 依 theories/becoming/results/data/daoli-rosetta.json 自动生成；请勿手改。 -->",
+        "<!-- 由 tools/research/daoli_rosetta.py 依 theories/becoming/results/wisdom/ 自动生成；请勿手改。 -->",
         "",
         f"# {data['title_zh']}",
         "",
-        "[English](DAOLI-ROSETTA.md) · [首页](../../README.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [对照表](results/atlas/CROSSWALK.zh.md)",
+        "[English](DAOLI-ROSETTA.md) · [首页](../../../README.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [规范地图](../topics/CANONICAL-MAP.zh.md) · [一页](../ONE-PAGE.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)",
         "",
         "每个条目将一条结构规律与不同学科、传统中的读法放在一起。沿 Lean 声明可查定理的前提，沿成果记录可查这条定理用于具体情形的依据。",
         "",
@@ -283,9 +374,9 @@ def render_zh(data: dict[str, Any]) -> str:
         "## 配套读本与可执行工具",
         "",
         "- **10 分钟零黑话人类主读本：** [道理地图（THE-MAP-OF-WISDOM）](THE-MAP-OF-WISDOM.zh.md)（[English](THE-MAP-OF-WISDOM.md)）",
-        "- **结构化案例精确有理数检验器：** [`experiments/daoli-translator/`](../../experiments/daoli-translator/README.md)（`python3 -B -O -m daoli_translator diagnose all --verify-lean`）",
-        "- **「共有文字促成闭环协调及其硬墙」零公理证明与 1,960 回合压测：** [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md)",
-        "- **完整 1,183 条古今与学科对照库：** [CROSSWALK.zh.md](results/atlas/CROSSWALK.zh.md)（[English](results/atlas/CROSSWALK.md)）",
+        "- **结构化案例精确有理数检验器：** [`experiments/daoli-translator/`](../../../experiments/daoli-translator/README.md)（`python3 -B -O -m daoli_translator diagnose all --verify-lean`）",
+        "- **「共有文字促成闭环协调及其硬墙」零公理证明与 1,960 回合压测：** [`experiments/shared-grammar-coordination/`](../../../experiments/shared-grammar-coordination/README.md)",
+        "- **完整 1,183 条古今与学科对照库：** [CROSSWALK.zh.md](../results/atlas/CROSSWALK.zh.md)（[English](../results/atlas/CROSSWALK.md)）",
         "",
     ])
     return "\n".join(lines)
@@ -305,15 +396,19 @@ def main(argv: list[str] | None = None) -> int:
     # `DAOLI-ROSETTA(.zh).md` verification/rendering strictly to `tools/research/wisdom_ir.py`.
     ir_path = ROOT / "theories/becoming/results/data/wisdom-ir.json"
     if ir_path.is_file():
-        here = str(Path(__file__).resolve().parent)
-        if here not in sys.path:
-            sys.path.insert(0, here)
-        import wisdom_ir as wir
+        if __package__:
+            from . import wisdom_ir as wir
+        else:
+            import wisdom_ir as wir
 
         flag = ["--render"] if args.render else (["--check"] if args.check else ["--verify"])
         return wir.main(flag)
 
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    try:
+        data = load_store_rosetta(ROOT)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        print(f"ERROR: Rosetta store: {exc}", file=sys.stderr)
+        return 1
     errors = verify_data(data, ROOT)
     if errors:
         for e in errors:
@@ -331,9 +426,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         stale = []
-        if not OUT_EN.is_file() or OUT_EN.read_text(encoding="utf-8") != en_text:
+        if not OUT_EN.is_file() or OUT_EN.read_bytes() != en_text.encode("utf-8"):
             stale.append(str(OUT_EN.relative_to(ROOT)))
-        if not OUT_ZH.is_file() or OUT_ZH.read_text(encoding="utf-8") != zh_text:
+        if not OUT_ZH.is_file() or OUT_ZH.read_bytes() != zh_text.encode("utf-8"):
             stale.append(str(OUT_ZH.relative_to(ROOT)))
         if stale:
             print(f"STALE Rosetta outputs (run --render): {', '.join(stale)}", file=sys.stderr)

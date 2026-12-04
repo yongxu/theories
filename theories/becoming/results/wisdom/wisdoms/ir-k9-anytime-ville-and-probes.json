@@ -1,0 +1,35 @@
+{
+  "id": "ir-k9-anytime-ville-and-probes",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Anytime-Valid Ville Audits & Active Private Probes",
+    "zh": "鞅审计与主动私探"
+  },
+  "statement": {
+    "en": "For any nonnegative supermartingale `M` with `M [] ≤ 1` on a finite observation tree and any `α > 0`, `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α` holds at every finite horizon `T : ℕ` (`anytime_ville_inequality`, attained at `T = 1` by a constructed process for each `0 < α < 1`), instantiated **conditional on** the binary `{false, true}` composite null `(K h).w true ≤ p₀` (`0 < p₀ < 1` at every history) by KT/Jeffreys e-processes (`kt_jeffreys_eprocess_anytime_valid`). For finite observations, nonempty finite actions, `ActionAbsCont`, actual error ceilings `ᾱ + β̄ ≤ 1`, and `0 < maxActionKL`, Wald–Chernoff lower-bounds `expectedStop P₁ test [] T` by `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))` (and its deadline theorem bounds `expectedStop + τ_switch`, permitting individual earlier exits); zero max-KL forces `α_T + β_T = 1`, while for distinct expected responses, a challenge-blind facade, and an initially guarded plant, there exists a binary private challenge (`∃ c : Bool`) catching the facade before collapse (`private_challenge_catches_facade_before_collapse`, 0 axioms).",
+    "zh": "在有限观测树上，凡初值 `M [] ≤ 1` 的非负上鞅对任意 `α > 0` 与每一有限视界 `T : ℕ` 均满足 `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`（`anytime_ville_inequality`，对每一 `0 < α < 1` 由构造过程在 `T = 1` 取严等），并在每条历史均满足二元复合原假设 `(K h).w true ≤ p₀`（`0 < p₀ < 1`）的**条件下**由 KT/Jeffreys e-过程具体实现（`kt_jeffreys_eprocess_anytime_valid`）。在有限观测、非空有限动作、`ActionAbsCont`、实际误差上限 `ᾱ + β̄ ≤ 1` 与 `0 < maxActionKL` 下，Wald–Chernoff 将期望停时 `expectedStop P₁ test [] T` 下界定为 `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))`（其竞速死线定理约束期望停时加切换时间，允许个别样本更早退出）；零最大散度迫使 `α_T + β_T = 1`；对区分期望响应、挑战盲伪装与初始受护对象，存在二元私有质询 `∃ c : Bool` 在崩塌前捕获伪装（`private_challenge_catches_facade_before_collapse`，0 公理）。"
+  },
+  "lean_anchors": [
+    "ConstructiveSynthesis.Ville.anytime_ville_inequality",
+    "ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid",
+    "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
+    "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
+    "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
+  ],
+  "record_ids": [
+    "performative-and-goodharted-recognition"
+  ],
+  "aliases": [
+    "K9-anytime-ville-and-probes"
+  ],
+  "kernel_slot": "K9",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "KT/Jeffreys anytime validity is conditional on the binary composite null `(K h).w true ≤ p₀` at every history (an alarm still carries false-positive probability `≤ α` under the null), Wald–Chernoff bounds expected stopping time under `ActionAbsCont`, and `private_challenge_catches_facade_before_collapse` gives `∃ c : Bool` rather than certainty on a random challenge. Private challenges and multi-witness pools still fail under correlated judge-pool drift (`50%` collapse in `NASL-B4`), severe probe aliasing (`25%` collapse), or unmodeled common root causes; in `NASL-B5`, `4/11` pre-registered predictions failed.",
+  "crest": {
+    "text": "若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。",
+    "coined": true
+  }
+}

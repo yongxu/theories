@@ -2,7 +2,7 @@
 
 *AI-written surgical sync plan (24 November 2026; held loosely under [AGENTS.md](../../../../../../AGENTS.md)). Maps exact sections of [01-ROOT.md](../../../../../../theories/becoming/chapters/01-ROOT.md) through [06-CLASSICAL-TEXTS.md](../../../../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md) that need targeted pointer/record updates to reflect Milestones 1A–1C and Waves U1–U6 once Ren approves [DECISION-SHEET.md §5](DECISION-SHEET.md).*
 
-**Scope & Rule 4 Discipline:** No prose rewrites yet, and no full-chapter rewrites when approved. Every update below is a surgical 1–3 sentence pointer to the single-telling record in `theories/becoming/results/records/` (and [CANONICAL-MAP.md](../../../../../../theories/becoming/CANONICAL-MAP.md)), plus retiring resolved bullets from each chapter's `Open` / `未决` section. Chapters `07-SIGNIFICANCE.md` and `08-METHOD.md` already track U1–U5 in `#open` / `#open-items-ranked` and need only light U6 rows (`OplaxHistory`, `DoubleKernel`, `ObservationalFidelity`, `WenHeHua v9.0`).
+**Scope & Rule 4 Discipline:** No prose rewrites yet, and no full-chapter rewrites when approved. Every update below is a surgical 1–3 sentence pointer to the single-telling record in `theories/becoming/results/records/` (and [CANONICAL-MAP.md](../../../../../../theories/becoming/topics/CANONICAL-MAP.md)), plus retiring resolved bullets from each chapter's `Open` / `未决` section. Chapters `07-SIGNIFICANCE.md` and `08-METHOD.md` already track U1–U5 in `#open` / `#open-items-ranked` and need only light U6 rows (`OplaxHistory`, `DoubleKernel`, `ObservationalFidelity`, `WenHeHua v9.0`).
 
 ---
 

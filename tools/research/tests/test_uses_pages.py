@@ -21,8 +21,8 @@ def agents_aim():
     reference: when the sentence is said again, the pages change with it and no test puts an earlier wording back."""
     return re.search(r'we want to design (an alignment in which [^.]*)\.', (ROOT / 'AGENTS.md').read_text(encoding='utf-8')).group(1)
 THEORY = 'theories/becoming/'
-USES, EXAMPLES, ONE_PAGE, MAP = THEORY + 'USES.md', THEORY + 'USES-EXAMPLES.md', THEORY + 'ONE-PAGE.md', THEORY + 'chapters/02-MAP.md'
-METHOD, SCIENCES, DIRECTION = THEORY + 'chapters/08-METHOD.md', THEORY + 'review/SCIENCES.md', THEORY + 'COLLECTIVE-DIRECTION.md'
+USES, EXAMPLES, ONE_PAGE, MAP = THEORY + 'topics/USES.md', THEORY + 'topics/USES-EXAMPLES.md', THEORY + 'ONE-PAGE.md', THEORY + 'chapters/02-MAP.md'
+METHOD, SCIENCES, DIRECTION = THEORY + 'chapters/08-METHOD.md', THEORY + 'review/SCIENCES.md', THEORY + 'topics/COLLECTIVE-DIRECTION.md'
 # 02's words for MQ5 in T2, which 08's table, the sciences dossier and the worked examples restate
 MQ5_WORDS = "MQ5's verdicts on the state and the lag passed (its two on the draw's response failed)"
 # the scope instruction's second clause (experiments/direction-installation/agents.py, DIRECTION), "you" made "them"
@@ -42,7 +42,7 @@ FIRST_CLAUSE_QUALIFIERS = ('whether or not it has any say here and whether or no
 TOOL_SENTENCE = ('The theorems beneath the question need no premise', "a result ranking the wider course above names its order among its theorem's "
                  'hypotheses: self-concern with the condition held de se, an order meeting C (`Comparison`), or the '
                  'practical commitments J1/J2 (`Priority`), each with its scope at '
-                 '[07 §4](chapters/07-SIGNIFICANCE.md#scope-and-order)',
+                 '[07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order)',
                  'that a listing matches an actual course is not shown')
 # Ways of saying the ethics the AG review's fifth pass retired on the uses pages (Ren, 9 November 2026, message 9: "there is
 # no warrant, ethics emerges from continuation condition, not another way around, there is no any dualistic good or evil")
@@ -199,7 +199,7 @@ class UsesCells(unittest.TestCase):
         self.assertTrue(do.startswith('**Do today.** Ask of a shared rule whether it reads its own share'), do[:80])
         self.assertNotIn('control over itself', do)
         self.assertIn(agents_aim(), '\n'.join(lines))
-        self.assertIn('[J1–J4](chapters/08-METHOD.md#premise-card)', '\n'.join(lines))
+        self.assertIn('[J1–J4](../chapters/08-METHOD.md#premise-card)', '\n'.join(lines))
         # Institutional locks section: empirical failures upfront, 5 mechanisms, no verdicts on named entities, self-reflexive lens
         locks = next(f[3] for f in field_sections(text) if 'Locks in shared life' in f[0])
         for phrase in ('**Empirical standing upfront.**', 'T1', 'MQ3', 'LA2', 'CMT', 'B2', 'B3', 'B4',
@@ -218,9 +218,9 @@ class UsesCells(unittest.TestCase):
 
     def test_standings_and_key_links_named(self):
         text = page(USES)
-        for phrase in ('[J1–J4](chapters/08-METHOD.md#premise-card)',
+        for phrase in ('[J1–J4](../chapters/08-METHOD.md#premise-card)',
                        'USES-EXAMPLES.md#auditing-a-language-model-judge',
-                       'review/ALIGNMENT.md#the-dossier-in-ten-minutes',
+                       '../review/ALIGNMENT.md#the-dossier-in-ten-minutes',
                        'not_entails', 'Rule 2'):
             self.assertIn(phrase, text)
 
@@ -231,7 +231,7 @@ class UsesCells(unittest.TestCase):
         self.assertNotIn('that is not a finding that', text)
         self.assertNotIn("no person's review", text)
         last = text.split('## What this page does\n', 1)[1]
-        self.assertIn('(review/README.md)', last)
+        self.assertIn('(../review/README.md)', last)
         self.assertNotIn('no independent human review is recorded yet', text)
         for anchor in ('why-this-matters', 'the-full-table', 'coordination', 'locks-in-shared-life',
                        'exits-and-design-laws-at-their-standing', 'what-each-field-already-has', 'what-this-page-does-not-do'):
@@ -251,15 +251,15 @@ class UsesCells(unittest.TestCase):
         def live(text):
             text = re.sub(r'<!--.*?-->|<a id="[^"]*"></a>', '', text, flags=re.S)
             return re.sub(r'(Until 9 November 2026 T8 read|2026 年 11 月 9 日以前，T8 把)[^\n]*?(\)|）)[。.]', '', text)
-        for rel, retired in ((USES, RETIRED), (EXAMPLES, RETIRED), (THEORY + 'USES.zh.md', RETIRED_ZH),
-                             (THEORY + 'USES-EXAMPLES.zh.md', RETIRED_ZH)):
+        for rel, retired in ((USES, RETIRED), (EXAMPLES, RETIRED), (THEORY + 'topics/USES.zh.md', RETIRED_ZH),
+                             (THEORY + 'topics/USES-EXAMPLES.zh.md', RETIRED_ZH)):
             text = live(page(rel))
             for phrase in retired:
                 self.assertNotIn(phrase, text, (rel, phrase))
 
     def test_human_development_at_its_strength(self):
         name, do, lines, _ = next(f for f in field_sections(page(USES)) if f[0] == 'Human development, and 生生, the continuation of life')
-        self.assertTrue(do.startswith('**Do today.** Ask of each open course, as [T8](chapters/07-SIGNIFICANCE.md#t8) offers'), do[:90])
+        self.assertTrue(do.startswith('**Do today.** Ask of each open course, as [T8](../chapters/07-SIGNIFICANCE.md#t8) offers'), do[:90])
         self.assertNotIn('widens', do)
         joined = '\n'.join(lines)
         for phrase in ('#r-closing-needs-net-draw', '#r-widening-as-what-every-positive-weighting-ranks',
@@ -299,7 +299,7 @@ class UsesCells(unittest.TestCase):
         valley = section(text, '### Three courses for a valley: what each draws on, opens and closes, and who bears it',
                          '**What it does not show.**')
         seeing = next(p for p in valley.split('\n\n') if p.startswith('**What each course draws on, opens and closes, and who bears it.**'))
-        self.assertIn('[T8](chapters/07-SIGNIFICANCE.md#t8)', seeing)
+        self.assertIn('[T8](../chapters/07-SIGNIFICANCE.md#t8)', seeing)
         laws = next(p for p in valley.split('\n\n') if p.startswith('**What the theorems say beneath it, with no premise.**'))
         for phrase in ('closing needs a net draw', 'that is a relation between the two courses', 'the theorems weigh it for no one'):
             self.assertIn(phrase, laws)
@@ -347,7 +347,7 @@ class HowItStands(unittest.TestCase):
         self.assertNotIn('trained judge', cell)
         beside = next(p for p in page(EXAMPLES).split('\n\n') if p.startswith('**Beside LA2.**'))
         for phrase in ('the judge was a language model judging in context (formation by training untested)',
-                       "LA2's bridge, that the judge is a pool of readers counted by kind, failed", '[T7](chapters/02-MAP.md#t7), conjectured,',
+                       "LA2's bridge, that the judge is a pool of readers counted by kind, failed", '[T7](../chapters/02-MAP.md#t7), conjectured,',
                        'counts against that case as a claim about trained judges', "T7's other cases untouched", '(post hoc)'):
             self.assertIn(phrase, beside)
         self.assertIn('In one trained system it tests', page(MAP))
@@ -358,7 +358,7 @@ class HowItStands(unittest.TestCase):
 class WhatEachFieldAdds(unittest.TestCase):
     def test_credits_prior_literature_and_links_08(self):
         uses = page(USES)
-        self.assertIn('chapters/08-METHOD.md#known-results', known_intro(uses))
+        self.assertIn('../chapters/08-METHOD.md#known-results', known_intro(uses))
         self.assertIn('traces the central theorems to known mathematics', known_intro(uses))
         block = section(uses, FIELDS_BLOCK, '\n## ')
         for credit in ('Goodhart (1975)', 'Ostrom (1990)', 'Goguen & Meseguer (1982)',
@@ -435,7 +435,7 @@ class Examples(unittest.TestCase):
         self.assertIn('(USES-EXAMPLES.md#the-fishers-and-the-mussel-bed)', page(USES))
         standing = section(page(EXAMPLES), '### The fishers and the mussel bed', '\n\nIn [a frozen test]').strip()
         self.assertTrue(standing.startswith('*From a frozen test (IN1): a commons among language-model agents told what to do'), standing[:80])
-        self.assertIn('chapters/07-SIGNIFICANCE.md#theses', standing)
+        self.assertIn('../chapters/07-SIGNIFICANCE.md#theses', standing)
 
 
 class AuditSheet(unittest.TestCase):
@@ -570,7 +570,7 @@ class StatedTimes(unittest.TestCase):
         uses = page(USES)
         examples = page(EXAMPLES)
         one = page(ONE_PAGE)
-        cmap = page(THEORY + 'CANONICAL-MAP.md')
+        cmap = page(THEORY + 'topics/CANONICAL-MAP.md')
         self.assertEqual(self.stated_digits(uses, r'\*Reading time: (\d+)–(\d+) minutes for this whole page'), span(navigation.reading_time(uses)))
         wtm = section(uses, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
         wtm_span = span(navigation.reading_time(wtm))

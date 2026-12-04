@@ -1,0 +1,1898 @@
+{
+  "schema_version": 1,
+  "batch": "sk1-rs-b2",
+  "date": "2026-12-04T09:59:40+00:00",
+  "base_commit": "f520d61037a456af940cc5c290cdfdd4a85eb877",
+  "tool": "tools/research/moves.py",
+  "files": [
+    {
+      "old_path": "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+      "new_path": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md",
+      "sha256": "23d80bfa8fde5ffed8018512ef8537eeb7f2bccfe2355cdfc961fce1bb1204af",
+      "blob": "3e9d36776858d48cee52a72f08ee7b6e63efdf5d",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/AFFECTIVE-ATTRACTORS.md"
+    },
+    {
+      "old_path": "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+      "new_path": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+      "sha256": "08f2a773f7d7c27dba5c7794c6a734d88b4fa06cbde15e8b167e2d55d62ce8a8",
+      "blob": "29b20987aac46059043084ad0f7d63c902a2f3e1",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+      "new_path": "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
+      "sha256": "0b8df7ddb744f8f40ac34567613b2fd5b102672443f8de39818ec33f7c31b4c1",
+      "blob": "47076edb5895dfd4b5ffc5315a737c4a4b9c71e8",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/ALGEBRAIC-CANCELLATION.md"
+    },
+    {
+      "old_path": "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
+      "new_path": "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
+      "sha256": "4eff6e94418f8f10402503f7a1925bad8d545ef3e814a0deea3d5ce1d85cb34b",
+      "blob": "230777f4844ee60c4dac03ca7fdce5f0e6a46c33",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/BREAKAGE-ATLAS.md",
+      "new_path": "theories/becoming/daoli/BREAKAGE-ATLAS.md",
+      "sha256": "7a54d65f45d5979fc2c7628cc7a0af3245ec2d594f84769e8691930714f6bf8a",
+      "blob": "b3b3e40250c520a7491d1cbb4432673806dd3db3",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/BREAKAGE-ATLAS.md"
+    },
+    {
+      "old_path": "theories/becoming/BREAKAGE-ATLAS.zh.md",
+      "new_path": "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md",
+      "sha256": "af5eab1a79543097db1ea994534df6dfad737d5896655ef967c591b8008457f3",
+      "blob": "25b4e4848bfa677c3436467621ed68a9258ebec0",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/BREAKAGE-ATLAS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/CANONICAL-MAP.md",
+      "new_path": "theories/becoming/topics/CANONICAL-MAP.md",
+      "sha256": "978c338d781203b644ac7a72ab5be89bdc9d7583866e320f10e8816843c63aae",
+      "blob": "3147fcb5c45c85d464bea565e75449b2b613def7",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CANONICAL-MAP.md"
+    },
+    {
+      "old_path": "theories/becoming/CANONICAL-MAP.zh.md",
+      "new_path": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+      "sha256": "38a6771e03e3ba504ddb54f584b654f1d27d089becaa7f7906b3e49e9e85fdc9",
+      "blob": "1e7d9e71894947d7d28f11a9cccd88a5cf8247fd",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CANONICAL-MAP.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+      "new_path": "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+      "sha256": "f216a5cf84ca64812adb9ba08fbe9eb7add6d9bde0632e8e21c1570e0e7f030b",
+      "blob": "2f95a389c8384f1da1fee79841251e24050e1869",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CAUSAL-FLOW-PHYSICS.md"
+    },
+    {
+      "old_path": "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
+      "new_path": "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
+      "sha256": "e6969a7b495bbabbb5ed2f93e641ac095002d03eab7a89ec0d2cb075a825e4dc",
+      "blob": "3dbd94bd6e431d53ac12c7e5de54ea7aa2e55397",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md",
+      "new_path": "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
+      "sha256": "632d98c7e594f23bad2186fd341b47acfe11e05ba2c451ea6fd57a48845e0920",
+      "blob": "9aff579b86473c5a23c13b16e94bc0c4bf6b0a9c",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.md"
+    },
+    {
+      "old_path": "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+      "new_path": "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
+      "sha256": "b1868e2da91bbeabc7122c7089c527a2148b877f09ecdb7526f999c739c46000",
+      "blob": "9eccb529329f623a75c34e3b6df58abe165bb44b",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/CAUSAL-SPACES-AND-PROJECTIONS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/COLLECTIVE-DIRECTION.md",
+      "new_path": "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+      "sha256": "0b1ba7a46654c06df1eea795ee6f6766ee503c7696a18c01dd243cb8f07a2e54",
+      "blob": "810f1a74a92c98edc9b189c6b2a1c99b888b9fab",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/COLLECTIVE-DIRECTION.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+      "sha256": "9f54623f0df45aff858aa0916382b14ee9917dbdac706c5bafce7c3e0e0fbccd",
+      "blob": "f64c2a3484d7921d6e4495fe1dd7f77773e1575c",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-JING-TRILAYER.zh.md",
+      "sha256": "4b2a05367a2e19e0338adaf3b4a128b4c3cf0ea517e27bebb9882e0b7c5027b7",
+      "blob": "d1ae818605fb557cf196c36cc17cbda2f4db7c1d",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-JING-TRILAYER.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+      "sha256": "528322114988556aac9eccac77dc396ef55d065f96c2f147992d06ceb222b361",
+      "blob": "af24ec48925a81c69f7b88ad6c8a6f87a49ff434",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-NATIVE-KERNEL.zh.md",
+      "sha256": "08cec94cb1af7662f805d807e1237dbcf17cf2eec792a48ceae713e264a178ba",
+      "blob": "bf0f83b1292560e46cc68d79f5fb2c849259206e",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-ROSETTA.md",
+      "new_path": "theories/becoming/daoli/DAOLI-ROSETTA.md",
+      "sha256": "2e30fb0c462d424f62744e34bef85039489196b1426580435586306782f7970d",
+      "blob": "2c33373401d6b55fdbe4930308dda8c2d47cef34",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-ROSETTA.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-ROSETTA.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+      "sha256": "ceef62900239fbde849da10b487ce5e130518e790f5a8833637d7a7700c75b5a",
+      "blob": "84d73d8cce16a59d9861a656430d35e66c80448b",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-ROSETTA.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-SA-CONTEXT.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-SA-CONTEXT.zh.md",
+      "sha256": "542c1589db9057f05d610eae593913b8797c259eefe0e4905fae2acf4c65eb37",
+      "blob": "b777ac1624ad0fcdc4d7c2fb2fc1568f53e0319a",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-SA-CONTEXT.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md",
+      "new_path": "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+      "sha256": "4e18f38c42fd7f9fa6c96671a3b1f27f43497480703327f5f82a2174f7a05157",
+      "blob": "2e055c8bcd2a02bba02bc8f594da0382b70dee20",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+      "new_path": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
+      "sha256": "f4b0fbaf273cf40a52f7f12e064b7fa812eba080bf7c555cf85b461f738972bb",
+      "blob": "eff25a12b20fee5c0eafc19a7703ac085ec570f5",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/FREE-ENERGY-PRINCIPLE.md"
+    },
+    {
+      "old_path": "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+      "new_path": "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md",
+      "sha256": "f2e4bf692f4f45fe4bf28b5b2686d5ac9854cfc01538253a2d265a5233ac2dfa",
+      "blob": "b2e4bf2f033d9ef86688ced06d890f33c489f438",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md"
+    },
+    {
+      "old_path": "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+      "new_path": "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+      "sha256": "443911185549a879bf571a020c3f484906548fd48865ffe573666af8708ee11b",
+      "blob": "2f0cfea4fba8d599137c03082bd8100fac1ef1e1",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+      "new_path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+      "sha256": "3acd06466fa73e3b733238471c0c6ff166e5f4aa7f872021e25b845bd8b9f314",
+      "blob": "e38e792f3e6de01bcc0539302e01ff7c0a7166c4",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/HUMAN-AUDIT-GUIDE.md"
+    },
+    {
+      "old_path": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+      "new_path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+      "sha256": "c6139c7949ef741ee9ffffd58ad1392645651f3db82c7cd7a5afa84d87d4f9b9",
+      "blob": "26b449b54b73a68675dfe3e7b593df3998a4e417",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+      "new_path": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md",
+      "sha256": "c5c1d48f9f934644863857d0124f75d58dcb6f14a998082d01d2c176536e039b",
+      "blob": "6c6cb2674cce7357350868e3081ec567bb8fbe57",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/IMMANENT-CAUSAL-CHAIN.md"
+    },
+    {
+      "old_path": "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md",
+      "new_path": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md",
+      "sha256": "7375c4997223bb914dd7363e82e9de49950a93dd5a5472c9a6e2f03bafd0ec14",
+      "blob": "1cb8b86c7f7fd116a26c5392c01a8cd43081c954",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+      "new_path": "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
+      "sha256": "77c7fc7142bec7f1f86e3b74e7f6f35183114224554d15ca31799419789ab7f3",
+      "blob": "49f5d59d4666cfb89c895201cdbe8b69dfc91342",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md"
+    },
+    {
+      "old_path": "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md",
+      "new_path": "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
+      "sha256": "20c019bde28986b9eed069763e91c1c88f9bb93eb64bbe9e811f774c73f43c9c",
+      "blob": "30207a3490ab2ee765c500e77a45e87bbbd373e3",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/INTERCONNECTED-BECOMING.md",
+      "new_path": "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+      "sha256": "45f209fab89258aaf2004afd4e590eb4843e77277ce8f179fb275310905877a8",
+      "blob": "35185ec2060aaa90066d2a1483708d0335b89ad8",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/INTERCONNECTED-BECOMING.md"
+    },
+    {
+      "old_path": "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
+      "new_path": "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+      "sha256": "3e01755b1b9cc7533f0ce312852ab19e7df19ea3c7b9f74583acc91cb74b5931",
+      "blob": "1c9492f664487d5f84cd41499f41c969a311a5c6",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/INTERCONNECTED-BECOMING.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/ONE-ARGUMENT.md",
+      "new_path": "theories/becoming/topics/ONE-ARGUMENT.md",
+      "sha256": "366d453f5baac40d76d4b140bc37ceef21c6ef03444ffec3de22ff9316bf1c38",
+      "blob": "61c10b7aaa8f4fdf703d3e9fdb537fe23dbe0c11",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/ONE-ARGUMENT.md"
+    },
+    {
+      "old_path": "theories/becoming/OPENING.md",
+      "new_path": "theories/becoming/topics/OPENING.md",
+      "sha256": "e08617d3d736e46be20c1d3aed934cd346a749729f6b08f58d4d33722a721402",
+      "blob": "85d90bf595f5f91ed4fda587e8f856fc60285925",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/OPENING.md"
+    },
+    {
+      "old_path": "theories/becoming/OPENING.zh.md",
+      "new_path": "theories/becoming/topics/OPENING.zh.md",
+      "sha256": "080fc4a4cc0660c05296d0771f45e5fc01f9a548b953d4f65da1120065d5690a",
+      "blob": "4c2348d38e86f7e3288f0c757f6e2e934d4822b6",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/OPENING.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/SOCIETAL-ALLOSTASIS.md",
+      "new_path": "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+      "sha256": "c22776739c5430b4be476211232814a8b76cf240df536a2f87047e5f0eda21bf",
+      "blob": "178f03dc3d68523801c55bd8df326aea4d5ec05d",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/SOCIETAL-ALLOSTASIS.md"
+    },
+    {
+      "old_path": "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
+      "new_path": "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+      "sha256": "da5d8af579a68e5480e6a2226d79a10ffc6864280505c4d292a40434e6da793c",
+      "blob": "4d3fd076068fe9a00d1755b3ce2045d14743f7e2",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+      "new_path": "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+      "sha256": "227ecef04830dacb96d07d42aa42ebb58d25af547ff21d894f0e4293e1b79c64",
+      "blob": "f3f56bd857dbc41818c932f1053374225cc313ee",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+    },
+    {
+      "old_path": "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md",
+      "new_path": "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md",
+      "sha256": "60a488476c3105fe72866fb0d8296b6435b65f8182a2426724c4b8089e2b226d",
+      "blob": "3a1dbfcfe9c9d95587bc20ce6c28d4e30ee56886",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/THE-MAP-OF-WISDOM.md",
+      "new_path": "theories/becoming/daoli/THE-MAP-OF-WISDOM.md",
+      "sha256": "784cd187f5e94b454b645cccff5600bddce8f626a2dcc61af51ed70caf62d7a0",
+      "blob": "a8edd17e2be202d04347e87a5c0f2697a1a9d826",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/THE-MAP-OF-WISDOM.md"
+    },
+    {
+      "old_path": "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
+      "new_path": "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
+      "sha256": "08bf4b88c82e97169535a27a82043fec4b2b0c73ead8236d5afd7c67c11a2d2b",
+      "blob": "86ab405c46612e33ccf44dbad74672acd860838a",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/THE-THEORY-OF-BECOMING.md",
+      "new_path": "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
+      "sha256": "23b60b8f4c9db670ea8bc99e972c746dbefb1f51c545510bcf544d5471daaacf",
+      "blob": "043528ad6328b6c986c92206eb5c81904e4fbb42",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/THE-THEORY-OF-BECOMING.md"
+    },
+    {
+      "old_path": "theories/becoming/THE-THEORY-OF-BECOMING.zh.md",
+      "new_path": "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md",
+      "sha256": "39772b91871879d760ab6ad08b012d91ef8d4829fc08f07f7ec985adde2b8f94",
+      "blob": "b66a7eba9597decf2613a1b47c8c81844ccb0a9f",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/THE-THEORY-OF-BECOMING.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/USES-EXAMPLES.md",
+      "new_path": "theories/becoming/topics/USES-EXAMPLES.md",
+      "sha256": "a1df484c747e84e386093b306634956df63a4ea322577920395b9e597321eb97",
+      "blob": "ad7fb76f3148a84d0e35f806c297f51bd3a20b1a",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/USES-EXAMPLES.md"
+    },
+    {
+      "old_path": "theories/becoming/USES-EXAMPLES.zh.md",
+      "new_path": "theories/becoming/topics/USES-EXAMPLES.zh.md",
+      "sha256": "fcc8d21bf8d6378538954a3cb07ad21f8174eb919174545eebbc34d31a90824a",
+      "blob": "e44be9101502404aa569d6ea9589ea2bad37967b",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/USES-EXAMPLES.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/USES.md",
+      "new_path": "theories/becoming/topics/USES.md",
+      "sha256": "4e3f2713fd808c1039557f4d35310671435c7daa57298cb3d4d474266ae03a81",
+      "blob": "07716a5c116105c295b4f2f1710c59b6fe5c3a1a",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/USES.md"
+    },
+    {
+      "old_path": "theories/becoming/USES.zh.md",
+      "new_path": "theories/becoming/topics/USES.zh.md",
+      "sha256": "9e9f54fc036562112b21297a38ddc740c7a5d026379527e065e920728719742d",
+      "blob": "d7cdfb6b08910245965d54698ad993fc4a80625b",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into topics/",
+      "plan_entry": "theories/becoming/USES.zh.md"
+    },
+    {
+      "old_path": "theories/becoming/WISDOM-KERNEL.md",
+      "new_path": "theories/becoming/daoli/WISDOM-KERNEL.md",
+      "sha256": "db872e97905e6be75703059840f78d27131bdfd63a296dc9345b80cd78198866",
+      "blob": "ebfd02d6ca938906ff5eb3225f7f1753539e2fea",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/WISDOM-KERNEL.md"
+    },
+    {
+      "old_path": "theories/becoming/WISDOM-KERNEL.zh.md",
+      "new_path": "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+      "sha256": "2134c9af97e603dbca55c80112915527401ec1f0fd197dd1c33000c432810694",
+      "blob": "a9159cf3a4076bdcfc7fbe174e9a4419a76e8c12",
+      "reason": "Row SK1 RS-B2: consolidate theories/becoming/ top-level files into daoli/",
+      "plan_entry": "theories/becoming/WISDOM-KERNEL.zh.md"
+    }
+  ],
+  "keep_references": false,
+  "rewritten": [
+    {
+      "path": "AGENTS.md",
+      "old_sha256": "9e247d8302635210632892057e9f70031dcc604afac61d9886427cb2d93ab1ba",
+      "new_sha256": "1bba7b9136c9baa706d8c9d412ba423ac3d244359877681c1ab4e25b83ad01c9",
+      "references": 3
+    },
+    {
+      "path": "GLOSSARY.md",
+      "old_sha256": "2e902acbf23077ceea4174759f10da6ff086ed8029b0bf3262943221efaf49e9",
+      "new_sha256": "76bd39e561e3d43544105a65c69c35847c5c05ae560f38a8c4bdfa3f70432673",
+      "references": 3
+    },
+    {
+      "path": "GLOSSARY.zh.md",
+      "old_sha256": "aa56001ae282f1846bdb13beb4a0a0fac7ad5257af915e5671af196b78aefafd",
+      "new_sha256": "7fa19bff5478e57644606c752a30908328361872b405100a8922120e56ae722d",
+      "references": 4
+    },
+    {
+      "path": "MAP.md",
+      "old_sha256": "ddc407ed5c6efe2a094a5ed6051bbccdef1843c893c49344678f1ca9857fe4ad",
+      "new_sha256": "126f2fe63f59599c014bc8585e7b2031809fb70096bacea0ecc932ae4eee9696",
+      "references": 21
+    },
+    {
+      "path": "_process/DIRECTION.md",
+      "old_sha256": "abb9b8efee579275410a05df275eb956fb414c8c9141346422bf1f1e80d458db",
+      "new_sha256": "96a8e2c3d39b670af6c53bbae1c5a43b5fac6d516bf5e04b9c1cf656bd79db4a",
+      "references": 7
+    },
+    {
+      "path": "_process/FOUNDATION-FREEZE-v1.md",
+      "old_sha256": "5040f4f3dba00a277915058dab951b9ce42e1e07ec14b5ef83800ea468c7bd7e",
+      "new_sha256": "2550a9510219356fbe4054d2151c53ea7cf5535d4888d7a92648b1bd404bdf88",
+      "references": 2
+    },
+    {
+      "path": "_process/board/closed/DL1.md",
+      "old_sha256": "31940166da99d9cda6899343a1947ea03672504185533d8d5b4bcdf77a5da9f1",
+      "new_sha256": "bb661ba70b6fad4ef81f14e450067ed4d7c5a8ba4a61aa64fe472b7e15f4aa30",
+      "references": 3
+    },
+    {
+      "path": "_process/board/closed/DL2.md",
+      "old_sha256": "611cf68fbf0992823e060e89f1dac3c76cc93b9e12860ed215197a62c235e67a",
+      "new_sha256": "340d8dd0936825df4ed779b416415eaa5d2d1b5624e73e65f63d3cd9e1d9fa29",
+      "references": 2
+    },
+    {
+      "path": "_process/board/closed/DL3.md",
+      "old_sha256": "b0320830b7ba17d3e36eb6c0a1008116b5f40b67a7710afa01fc39d09c527cdd",
+      "new_sha256": "25bd29229c7320c16d4ccd6e91c72c43cb4da3635672616eff2950ef92974812",
+      "references": 5
+    },
+    {
+      "path": "_process/board/closed/DL4.md",
+      "old_sha256": "1b7e1b87a678662565accf2a262849a3b73938e1eaf5898727cf929eadff4b5a",
+      "new_sha256": "133652c532975f868597fd3c4632dc8e5070672d22b0b616a42e1157c83ef2e8",
+      "references": 5
+    },
+    {
+      "path": "_process/board/closed/DL5.md",
+      "old_sha256": "bcf492edb26d6e1269cfa4fc339b6cab75000289ea0a9370060f51a6d82c4bc1",
+      "new_sha256": "c1495ac2f2141802fcee2309f28016abce26e56162ad4b0296ab987fa35a9999",
+      "references": 3
+    },
+    {
+      "path": "_process/board/closed/DL6.md",
+      "old_sha256": "fe7c066f4e8b626d9b7d8681def103f9cea1598bbe11007b827df8f5be2cea01",
+      "new_sha256": "f2594edad59c097796db28ce6ec30a9a023332eb3dfc54de4f6090eae15f8686",
+      "references": 3
+    },
+    {
+      "path": "_process/board/closed/EA1.md",
+      "old_sha256": "4c548437ece4fa11305099351f78e8a4974274e49c18e6a6edf0d1506a4c48bd",
+      "new_sha256": "f86212ef3abfe0a193e06e812baa378adca8a7a68a82c3872254507fb6d9b200",
+      "references": 2
+    },
+    {
+      "path": "_process/board/closed/JD2.md",
+      "old_sha256": "01df80dd4c65b6e5b96f42fd465e2adb3843dd94ee795e01579e26d6a3f82b38",
+      "new_sha256": "9374d51e36002367cc7efedf2fa549521cbaed48e2a6b571fb34315fb98e2621",
+      "references": 2
+    },
+    {
+      "path": "_process/board/closed/SF1.md",
+      "old_sha256": "a92449401e444c49d5c0f802f547cd88f8075cf45d0518021daf5eb27727f703",
+      "new_sha256": "df0219e195e72e4a27b2dc0742f55f6374e705bc838c4064051f1c7223b7bafd",
+      "references": 3
+    },
+    {
+      "path": "_process/board/closed/SF2.md",
+      "old_sha256": "332919f57e4469d54fa96f5cf35ef12883b0a7f8a48d13740eefc71fde300b7a",
+      "new_sha256": "7ab2347955d85e91f4728e8e537592fa061a5d00aa26b256471ae408167fb42d",
+      "references": 2
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T175024Z-DL1.md",
+      "old_sha256": "f1e3705f013a20a534865d184750bf43842c1df7440870f704539ca49208cd2a",
+      "new_sha256": "6fa4067aedc23e2e8808cb690b4bba19b7a49e9a12825b50238b2ee62ecddb9d",
+      "references": 3
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T182455Z-DL2.md",
+      "old_sha256": "cf15d4f53daae1a1f837fe6a7fd8ed5b51bf1f844a6607a8fc2f9e62c399c629",
+      "new_sha256": "fe91ada66f349782a54594e447366f1f176bf1c75e7d23adc92184244b192536",
+      "references": 2
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T184251Z-DL3.md",
+      "old_sha256": "4e943a38623cad6cbc721249a656908140dca6d92b724e57d4b231dc92825cff",
+      "new_sha256": "0856e0c17ad564239fe2a039f763ac3e1b2928cd141bf1c1589e5d7456d68bd5",
+      "references": 4
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T194118Z-DL4.md",
+      "old_sha256": "f4e911da0f6317ae2ea66256ca862d8ff64dfb3bc0a915315837e0ac0e8d4953",
+      "new_sha256": "673055aac09c15befa44222b63832524af0f886bde03b11d28e6b1bc95e1374e",
+      "references": 5
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T210615Z-DL5.md",
+      "old_sha256": "b9d655a3ef00bb4c876d4e6cd44caaeb89e45bdbeb8f47675eea7a6a9ee5b436",
+      "new_sha256": "3b009a20b3ea4769246df8c990edc315f35fdb65dcb968fca77b97d6e9b1fbba",
+      "references": 3
+    },
+    {
+      "path": "_process/board/queue/archive/20261202T234245Z-DL6.md",
+      "old_sha256": "8ae1ef5f314bed36b7492f1b841aed3ec853df427de456991d390a8ffea3dca4",
+      "new_sha256": "37528467ff34735bba01838684c036f3417cf2041db7908b972a13d72b3141ff",
+      "references": 3
+    },
+    {
+      "path": "_process/navigation/README-FIRST-SCREEN.md",
+      "old_sha256": "095587227cd65f99b4a6c551d7204f47af2665122a8c65af0c846d802be470f1",
+      "new_sha256": "552ecb997371717d62c4bc0e58fad3930e31ab61c0bfb6cdbd2577aeb8dfd64f",
+      "references": 17
+    },
+    {
+      "path": "_process/navigation/README-ZH.md",
+      "old_sha256": "d5ab7b4eeb50b5ce21c3491b98baade52982cc31dfbf6bd562464e9935120e8c",
+      "new_sha256": "f9e5d42adf34e220c4468264c3c3a7700021c74816249b17e60c9c9422de3f02",
+      "references": 30
+    },
+    {
+      "path": "_process/research-config.json",
+      "old_sha256": "5cd27d34c5453e560b87a69452e5a2f4a68fd9f344884070fe7a5a4629697570",
+      "new_sha256": "f0f6c458b229bb184c802458c53fc3b15c18b6312fbcd408a47e584896af4ed2",
+      "references": 44
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-NEWCOMER-READING.md",
+      "old_sha256": "1c0eb31eb1b7aa4382e2e832047d831967724b6ad44c7022b30dd012d2f590b6",
+      "new_sha256": "b84e6c02c75d6cb87c27d1b4fb41fb6b7d3022f6d1e01d553dd31dda1c8a0264",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
+      "old_sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77",
+      "new_sha256": "8b634dc0362b9c0ecaf0a2cb618658eb9961d92bcbe300bca6449523dbcd3f63",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.zh.md",
+      "old_sha256": "11897c450dc4aff6e8d2e50437c126939b28c4b79a57f98d6a865d9cc805063d",
+      "new_sha256": "b315e81476c22a5f062a6ab335eee222942f0beee7a4c0be467aedf425ed1ca8",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-TWENTY-FIRST-REVIEW.md",
+      "old_sha256": "ce632435dadbdaa25c8cc86b9eb6fabc59f8f045689ae2a00286ed12d7927fd9",
+      "new_sha256": "a0b35cf5fc941084c823a41a4fb88aa713bdff13455451d083283100b4951dd5",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/phase0/ROUTING.md",
+      "old_sha256": "8c9f047230747ced99165324f41c21a5345323ab72b6b482b5a07d850ca309f2",
+      "new_sha256": "30faa00257754f380c91b5c36533e37ddb84560e87179f92282d1da57c2eefa8",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/readers-2026-11-04/correspondences.md",
+      "old_sha256": "53dbca6d2aa1d9565e1f4784732319d504d27cc42e89751c80427d2bcf1becd2",
+      "new_sha256": "bba2ff1f9a34ca2b92e6de9bbec10ce586fd997540b76e46d8d4d812acca6deb",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/readers-2026-11-04/significance-alignment-gaps.md",
+      "old_sha256": "c800ff37de6e6fdd61fdd35ef4a81b74975a285bbfa4c29826091cc47bcbe787",
+      "new_sha256": "4394ce7f6a2ddc1ccb292c31272e8d2dcbb1eeddc55c7871605fecf94077ee3c",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/FOR-REN-opening.md",
+      "old_sha256": "702ed96b4772ad9a2a8a99bd7fbf42cea1e762f8068a80f1f46cbd550f9b4d1e",
+      "new_sha256": "bbb8e3d24a3e80b134d14ed2a45965315855a4325918ad2d2327a45a60b27118",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/FOR-REN.md",
+      "old_sha256": "0d07a7ea6101fdf3f6e8132078c307eb3c9a080db570800386e76624e8c51037",
+      "new_sha256": "654d9769520e2f074d341e804cd5f944b2d2be09d0db2fd7fa12488bc18f0561",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/agf-cold-astra-brief.md",
+      "old_sha256": "239c6f597da4d6ba0cf9661f5751260fe2eab3c6b443be8607e020ae6f9a8c27",
+      "new_sha256": "7206d5a0803f6d541e41db701ff2f8b18dde8f17a7734bb882616d2d860d1567",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass3-cold-astra-brief.md",
+      "old_sha256": "e752789ecf93ba02044dd37ed57686b8e1f28162fe79fb28ff5966acd7cf59eb",
+      "new_sha256": "35794a49f03e7b3c4d67b70a0db6eed948600409bb9c7914438fb137701f980b",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass3-cold-astra.md",
+      "old_sha256": "5c4b437a8c5e9b46815d7d3d0a764c3df8836486c10e145d83aea2f2012082c4",
+      "new_sha256": "1446b7e61f4a8888609867903acf50998f6e9bad54ce7cade26aab0cb12e5004",
+      "references": 6
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass4-cold-astra-brief.md",
+      "old_sha256": "945e28eadc7df03bfd3429dcfafacecc742a88be4b4d1ea49d75b016c08bdf8f",
+      "new_sha256": "6d132e940ba3094fcb9d1c7bc438fa1952ba19af7b61763ce8d0265fbc2cb7a3",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass4-cold-astra.md",
+      "old_sha256": "2b2d4fc79e599629259197892114d39815e13ca9cb4bc2a7d484f8983635c2f6",
+      "new_sha256": "3981f5672a902ad9fabed805c2585f8cf9d44c14f52c3ecf5eef2bab51822978",
+      "references": 6
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass5-cold-astra-brief.md",
+      "old_sha256": "3b37858ad628f913ddca76adb2511634ccbd7f534aa223e856b73de2efed01fc",
+      "new_sha256": "7f5116864e235e6006cc7a8b1ef792220182fce17f0ed85c5f2d5de444a4aaa3",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass5-cold-astra.md",
+      "old_sha256": "b1193e1e7e58779361d45f3cdb78d8d5bd719d7e81128b4f98049e2c0adb7f27",
+      "new_sha256": "81ccfd959e5c1d30466afec3927c144ebf711e3ee79a529cf3229314822d119f",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass6-cold-astra-brief.md",
+      "old_sha256": "f53c93b85d11292edcb4385cb93be327811d9e61b1e1c001a5fffe39b60c9bad",
+      "new_sha256": "06ce11d0cb3ec02c82c2ceb73f2ba06a8750e9af3f8cdce855b22ddbca6d8f85",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass7-cold-astra-brief.md",
+      "old_sha256": "da870b081c766adbce4bf1ee7bc447817b20424bc741a85fce06e4507c1c0eea",
+      "new_sha256": "2db7e57ca89f73c468f4f7fe1290f0a375edbd231f4a52994e696ee93798dda1",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass8-cold-astra-brief.md",
+      "old_sha256": "d4518a44c0c6baee32181e862769c0d1e7dccb650a58fae3db5507bf0b8db0a7",
+      "new_sha256": "9e02ec6dec2dad34619e33cd2ea366b4bd4b195f4a96f181d13e30838735e06a",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/pass9-cold-astra-brief.md",
+      "old_sha256": "0557a27faf903243fcb53a4f3df137a3af6a6aa787eba1699a7747b198d8d90d",
+      "new_sha256": "0e815dcfffa738d427fa376ad12a6c20e8669d23c4c740dcf5260e4d47a67c3f",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/perspective-astra-brief.md",
+      "old_sha256": "3f83d7ada698bb2848769153e5496a17e752c2f3d8eff2a10c7d8e7082c780f7",
+      "new_sha256": "ee494f6663eaef4a4acdecb459f35bf180aa8c84a5a26f6abc771411c5c39a91",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ag-the-map/review/perspective-astra.md",
+      "old_sha256": "3f6febc91d0896794d37cf14f633d052f93e5b348c2dd32a4ff8e7b3f840437f",
+      "new_sha256": "07113db522cd6e6a52e33034e81e0267b7fe3df6cb7c5c6a9677ab312ff47d15",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md",
+      "old_sha256": "66bd5a46e4bc1824f4444aedd6c3e62e43746e33f029717b3602f1757473fa53",
+      "new_sha256": "649f34fbb46bb6e0a213653ecb123e7372897efb33f1a62edfda389f907c64cc",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj4-alignment-readers/REVIEW-ONE-ARGUMENT.md",
+      "old_sha256": "839ed625b73353f29f15257895eeb5c52ab334e83da352a966573810cbab6be7",
+      "new_sha256": "456d0e52f0e2499b4658576b6ae6bf97ea9c54105ad58372fcde532e354437cb",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj4-alignment-readers/REVIEW-RESYNC.md",
+      "old_sha256": "06263bae1d2bcc9fb7f5dba60d6b7854bf478e04210af6bd893027463c06f90b",
+      "new_sha256": "8e06e14e6a54ae42f1448472b8e20d796b1a93be4bd33c58e740331f62963b90",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/alignment-foundation-pack-2026-11-24/ALIGNMENT-FOUNDATION.md",
+      "old_sha256": "38868427247f5ff9018ac78046d3e840f04ae0e90cdf8d0512db93d3169dedf8",
+      "new_sha256": "72224edce3e24ae9f9248eeb05b459c7f2e39eea1ae70e25e3c6aebfc0c426e1",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/alignment-foundation-pack-2026-11-24/HUMAN-AUDIT-GUIDE.md",
+      "old_sha256": "9ed9b6edd2c094c90795418a1769f90b373cbbc44814b0a5fba922144ce36316",
+      "new_sha256": "7df705015f0e4a14fde7083b72fbe41d30612fa76a472d7e63749cee7645b739",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-INSTALL.md",
+      "old_sha256": "1baf13a28c675b955b6e53f5c10389f552a56d119fde0427b633cdc227317e5d",
+      "new_sha256": "a5faceba72eeb8ef5620bc555708d338ad2dde6a2ccb4882413e05b077037d51",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/convergence-and-exposition-2026-11-27/CANONICAL-MAP-V3-DRAFT.md",
+      "old_sha256": "45b1b73cd7156015f8ea552f86d813a00d33953f84111e5b22f2200a59dc567b",
+      "new_sha256": "14a28547d35862895f0b29ba44b0fc05938de5efa4152f4370a4adf4bb703a9a",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/convergence-and-exposition-2026-11-27/SYNERGY-CONVERGENCE-PLAYBOOK.md",
+      "old_sha256": "30e40efed87d401e23b05f44de3f08718c0466bf390f036cc09d03ec3164f801",
+      "new_sha256": "93e4893928f18f48933003b429f4a856241835eccdc8f4f7f4cc204e567ba10a",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fd-front-consolidation-2026-12-02/FRONT-CONSOLIDATION-DRAFT.md",
+      "old_sha256": "1bcfa672c907f8da1f5975f3978797091960af1b97df53e87ec7017803025e91",
+      "new_sha256": "7052cd96b02d75b6d7b58917f68282fcbc44f0822235e1741185d9431c24ec75",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
+      "old_sha256": "78e30530feec6f70d17344b2bdf194fc4bf85932c56f00169ba4d7cf0a0d8814",
+      "new_sha256": "194c0365218e0f6e0f80bc68f6baad2a8cc244dee0d978dc8348d82b7db5f123",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-ULTRA-FOUR-FRONTIERS.md",
+      "old_sha256": "1c92092da1f3d9b6ce87cb73e9a111cce6057ecd751fc018362ff9e7ca50843f",
+      "new_sha256": "796061cadf339d8dce0ec128f38f18a06fd9a7a3f1d63aef8e550e0943f2fc24",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/BRIEF-CORE-WALLS-PRESENTATION-ASTRA.md",
+      "old_sha256": "bf63db0c76caf026a483fae0c82a1464f9ee5e088590fcf84276e2b54d64d997",
+      "new_sha256": "63aec51178cd1d91cb600f3f7c8223d0ca93674b7205908a751100c324dae9c2",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/BRIEF-FOUR-FRONTIERS-ULTRA.md",
+      "old_sha256": "8a4134732934aa8a83a364cbd5513f08672e8b0933509da1c2e94101ef18ed66",
+      "new_sha256": "6bfe8ce63ed183141d418abc8406520b26977cd7f7559cd858fd71a201a0da6f",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/full-picture-decisions-2026-11-24/CHAPTER-SYNC-BLUEPRINT.md",
+      "old_sha256": "4862c8892b25e93c0bce93b3d9e7dca52d36e03018ed5aec5dcc633f0166e204",
+      "new_sha256": "d66662a03cc9d5ee6bcca9b1705321e8409f74a9e66814773404aa809382a151",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/full-picture-decisions-2026-11-24/DECISION-SHEET.md",
+      "old_sha256": "1fa6c52362a2d78ac3b124d38429aba26284fb626bae4eeef5f3b09a3abc9049",
+      "new_sha256": "85c49f2fc32ae59a7c38cd3f1401bbde2421327c55a57a01f730df7c16c7f8cf",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fw-wave1-2026-12-01/frontier/BRIEF.md",
+      "old_sha256": "80d5eb8e3a14611b3a114db590f7b80a9e15281da05d05573bd0a516e508d317",
+      "new_sha256": "2aaf037773e508a39bb515723a9b8a120179f8a88d04bafdec96c03b1073dab7",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
+      "old_sha256": "3ae2c4aa74c492854990f4da58fd8291832b783ec846883fbac5e38360fab432",
+      "new_sha256": "5ada8e3ca0364aed03bd240de86999b27cfc7fff42ed4b1621685ec87cbf522b",
+      "references": 8
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ig-integration-gaps/CRITIC.md",
+      "old_sha256": "fb26abc50d185b8c21092ec7db5cf103cc5613ff2b42a3532de44d8aec727561",
+      "new_sha256": "fb908f769e5f3a424ddc1693e75b1588793514e14bc769a7bb4518ebf2467e23",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lw-the-way-for-life/REVIEW-LW-A-ASTRA.md",
+      "old_sha256": "4c027abd5a497738fba0b26724c2cd4d17edcc8aef362731940d55466910c2e6",
+      "new_sha256": "fad27b60f0dc3958f4667e02ad10f67320de64aa5a0fd477813ee18fb79d6d0f",
+      "references": 3
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lw-the-way-for-life/REVIEW-LW-A-LENSES.md",
+      "old_sha256": "6622c8473a80ab0b18f56ecc98fc30754139f530829f64e7e58a0a617ce92eb1",
+      "new_sha256": "5d85d1475cde396947c10c6eddeae1844afea6f38ea18cf11b69799e8d8b807a",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lw-the-way-for-life/TEXTS.md",
+      "old_sha256": "c30bea6d64882136813625bed4345ac778caa4422c073978cee31ab12629c097",
+      "new_sha256": "43f34996def265dd8e6672fac20cd548f406e2435edd1259d6916bbf79e44648",
+      "references": 7
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp-math-logic-gaps-2026-11-30/INSTALL.md",
+      "old_sha256": "3f5d989f754e14f94b047f931cca4afabd22a17ceb1d950e5a2f954aea27c00f",
+      "new_sha256": "99902c90339a4db53e08432da7fbad3740dfb8f6fe30a54180e921d67ddd0d03",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/review-packet/HOUR-PATHS.md",
+      "old_sha256": "3d209de4f4c826a4ccbfa0ae78306500d55bb0cf75109e63848e64c22d272e29",
+      "new_sha256": "d0b33a4da1942556b09bdc1b5c056a69eae5093fcc4dfce8997d924128d7e4fa",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/review-packet/THESES-STANDINGS.md",
+      "old_sha256": "abeff2b8f3a842ef3fecc7f8c0d2022545a3f8e5fa80159490edc8b0a92e12d2",
+      "new_sha256": "e7dc2ddf0e2156fca4dd0ed233c06ce1a0cb099eda00d5ebbc57ac696d9170c6",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/BRIEF.md",
+      "old_sha256": "dfa63e14366a1683a39da370790849a7851fd4da0595cffa3651d8c06d3feaf8",
+      "new_sha256": "12cb56d5d7ab1cf5850dacca3e091e13468d1fcb2032f35e6b05e1cf3d4fff69",
+      "references": 12
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RF7-COLDREAD.md",
+      "old_sha256": "dd8f645ea29017c34c5ba364600f16349cf84f3159678adbb42beefc5bb5bd4b",
+      "new_sha256": "2da43dbff86aca04f10e48324ac16b81887285bd09a889a30b7795472f40ec19",
+      "references": 3
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RF7-FINAL.md",
+      "old_sha256": "7dc1e87b33d2b50245924757b47e4a7c9a88f01b9c6b3ee804c8dffc6d512ad5",
+      "new_sha256": "4931d9871b66569abf7b52e8a7232975ae79c3a94c4c5ceb0041fe206ab8d8d2",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RF7-FINAL2.md",
+      "old_sha256": "1fbb631ede032b5b3807258b84d95338f25190638eba732b4b6b74c37e0acf50",
+      "new_sha256": "99ca27068a4253355177162d40aa6ec834433406e8be21aef115fc4f1388ae64",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RFM2-COLDREAD.md",
+      "old_sha256": "483ebe1a46ee418593ce9525f5ef3702777cc2f3c2fccb44958ea170f5f2d18d",
+      "new_sha256": "e3d0ab0b0eb9169170e4847a4817e0f570988a543a5cb5db83c0dab0d0613231",
+      "references": 12
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RFM3-COLDREAD.md",
+      "old_sha256": "84f802f4450adf9aaf20769f7ac21c7f55bdd4cd966cdca0e08afddf6b367d47",
+      "new_sha256": "c8f2cf4da0d3502101a6aacc6f8ca77a9a06590b9adde09acb4f1448e9d067ff",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-ROUND2.md",
+      "old_sha256": "ad97ba7ca160dc7622bde4b6c8b11f2231dce694260c8c108e6aeff3f8a31383",
+      "new_sha256": "feb82511398240818a81e2bece0f18453322b5c3b920a05d90114c932893c134",
+      "references": 5
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-TEXTS.md",
+      "old_sha256": "71d6fd969fc428fccfa02cef0c3cedfa8d9f61f81a4bf418eee99a0e92d27569",
+      "new_sha256": "87c2750330b52a39051fb5d65ebe2691ce9d2ef3bff3d0ca2118c2bf02f8778b",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rn-opening-notes/NOTE.md",
+      "old_sha256": "672e9010288701ba06a23a3a416459d5c64aef981ec27531da8d328ae401d600",
+      "new_sha256": "17f6d0665c90e3edc50ba8e4e21531eeb210faccd1d1e377b83015b0a2e72e41",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rv21-one-sense/review/REVIEW-4-AFTER-GW.md",
+      "old_sha256": "0f602f7597cbe65dc51180d504591191b97b789c059f4536aaf33ac390640119",
+      "new_sha256": "24185dcc042e33d10f7422fc78d6379dcf9841ea937622f47cc2a45117488b7e",
+      "references": 8
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rv21-one-sense/review/REVIEW-LANGUAGE.md",
+      "old_sha256": "8febfde99be460828fee5ad86bb08b76fda759e787f7d879b4b543222741c84a",
+      "new_sha256": "4b9f528b5b5a5b318659d342a33dae3e45e411410d18ce3f9ce64a0f91b6bdf6",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rv21-one-sense/review/REVIEW-SENSES.md",
+      "old_sha256": "c2edae884f4052e25d2fb44540afb75c998917837b653905bb056fdd6c652432",
+      "new_sha256": "c428e2f24723b0776cca1bac38cc32d47f7b7e8368ef72e3e3bf99cab4a9fdb3",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-one-map/centre-words/fronts-drafts-not-applied.md",
+      "old_sha256": "f048f9cd3c696046ce8b660e139117b4ce6602341ac2813d9303d4515581ae46",
+      "new_sha256": "69adf7c662d630065837a3f67d64c7caa1ba7b59ae272ea9eab9bec8d8dbeb4e",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-one-map/centre-words/fronts-old-new.md",
+      "old_sha256": "cfbfeca98958c4afab08f36331f61078f881bf1b502b227c463e72eb230afb3f",
+      "new_sha256": "befd6bf5682c56666d084d205806e83afb471966237ab8ef989934a5abdd9407",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-one-map/centre-words/fronts-v1-old-new.md",
+      "old_sha256": "36b60296daafeff7bb1355a7c6b3e6720856badd817dc1cc8275db93abf3e608",
+      "new_sha256": "434830857119e3111d4f9c58b888e685b6f53942b342b4c2ed2bfeb24d67cbe3",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-one-map/centre-words/fronts-v2-old-new.md",
+      "old_sha256": "b312d438d6502ed5ede076179bd505d3517eb9ac97cbbbb7db212cd61adb86d4",
+      "new_sha256": "0ed2f8e5c6c78ea5c646804d153507a7f03872e5b093b7444680162aaee9f6a9",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-one-map/centre-words/readers/check4-cold-english.md",
+      "old_sha256": "ebdc0a907100fd69ce0f435187dc123e6159c561c26ccd0786dadcbe499a9f0c",
+      "new_sha256": "565d361169c9ba570dd69577591cd56a60224bdc87da0012ff3d2f57cd9dc54d",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-representation/README.md",
+      "old_sha256": "306232035d2460f73b47e00a00a1b9c20ea503528cbd8764b7829bafaf4b618c",
+      "new_sha256": "126f1fd19f7bb39e4ebaa6d98ee2f662c90d7e890ff9a932a441665257f1d22a",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-representation/drafts/rescore1-synthesis.md",
+      "old_sha256": "dc9727d229f3fcdfad9066016ddb703436cec9d08bbf267ba1229d145b5496d1",
+      "new_sha256": "d215cd9140be36888c5c75f0f1d6354d303d16b48e5b3f9e46d52281c2948ee0",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-representation/drafts/rescore2-synthesis.md",
+      "old_sha256": "09faaa9b1bc632602f59dec64148bd6f9681331655fa561b62859894ac78b632",
+      "new_sha256": "bc1fed2d32bfcad87d678e66db714d1b232992d9ed8165872079fb771c948a91",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-representation/drafts/rescore3-synthesis.md",
+      "old_sha256": "3868b62f7a2a0954028e422f8cd658a41d74a2d41fb9c61aa1e9a5c31f6e776e",
+      "new_sha256": "da725e14044a3ba10991954b63540a44675042e480c940525aec4d773ab1f745",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/s1-compression-2026-12-02/AUDIT.md",
+      "old_sha256": "244d52bf68e77b04ba8d53034548f78929f8f0869266cb418a7a58b449370191",
+      "new_sha256": "3601554fd2b5df0575fc9f3383d600b923054b3f20f3854fa6b49d0e4e1c3a18",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/t7c-la2-and-t7/NOTE.md",
+      "old_sha256": "b49b0f4599c6cfe92285d58221ec2ffd8343d9ed058f333dc073b552e423cc1b",
+      "new_sha256": "4b1d71936a830fcf17e483a35d7fd8d25cd4f203370e013a8e164417060823c2",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/text-review-2026-11-01/REVIEW.md",
+      "old_sha256": "714a226392f6cf909924b70aac1a41b9f4c4f0744f4258bb9fe9241d9314986b",
+      "new_sha256": "cca9a95af1a6a7373614a1623b39880fb148d6785bb28118dd2f349dcdd5d5f6",
+      "references": 53
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/track2-closure-2026-12-01/THEWAY-REVIEW-PROPOSAL.md",
+      "old_sha256": "b9e7bd5a88b66bb968e31931bfd241810745d87c7ccfc42b7a6233bcffead24e",
+      "new_sha256": "1bc7656d095301855c77556da67a79f119434a336a8cec3ddaf4f6413fd5788f",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tt-turning-in-time/map/texts.md",
+      "old_sha256": "2c15e16da1a05ad9bbb0b769fa0f3d772772fca59fb6175d6faa2b7c3a2671ad",
+      "new_sha256": "8cfacac489188a2f6e00a8aefe2878a941c7574571be47684e7fc91a77b1c5f8",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue-unified-explanation/FEP-INTEGRATION.md",
+      "old_sha256": "8e3cb12e6a7f59d7bd0f9ad0c9058d724d98dd5cfad2f123a2b1ecd2a23ebdeb",
+      "new_sha256": "fa056918dfe5821b44769e6617daf28cecae554b471617368d95563393e500b2",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue-unified-explanation/PLAN.md",
+      "old_sha256": "1d0fdc9c9581ae3b362057769ec2c15579556c3a806b0aaf5afc92252e2ded16",
+      "new_sha256": "1dc482c79be5fca650afb7192c06f92b9555901d974f5cc0dd4369052516dff2",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue-unified-explanation/fv-fep-verdict/REVIEW.md",
+      "old_sha256": "7d46715ff09c980977a72ebab7d565c069be369d9bcddd03a5079421978bc83e",
+      "new_sha256": "976f25a77710a12e27fb0d5b63b687e2c8003b4b4dd22a3095bb681fff10cde6",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue-unified-explanation/ue30-hang-off/NOTE.md",
+      "old_sha256": "f8ccd23ed87b13769ba10830f8c57e5cedcab79aab871d0bd836ed64cf1c59a9",
+      "new_sha256": "04175a000f47d22a62d985128c89324a7ab77b89cf00ad71c032d00627d3b3fc",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue-unified-explanation/ue30-hang-off/WHAT-WOULD-DEFEAT-THE-READING.md",
+      "old_sha256": "b60cf3ebb85183e055cd9151b47499240753d07bb70e475ccb67ff7cf0915be6",
+      "new_sha256": "d9816e1f36dc165fe70fb3ee2718247123fa646492afdf71f7625837ab1db9f4",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue20-fep-in-the-theory/REVIEW-UE20.md",
+      "old_sha256": "aa64e9ca532ca41c3484562239f1ea7ac99a5ae220e90a45610dc7dbc2ba0bd2",
+      "new_sha256": "3d0cecec34687d7157618d2dfb3d8f3f1ddab5c0457ec77dedf32669f0c74c0d",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue25-communicating-agents/NOTE.md",
+      "old_sha256": "26d46cd042d5868e9339caab89198962fdb9b38476374969245e408af6b139e1",
+      "new_sha256": "977ab708b07fece2bc92882a1e1ae10ec673b02275daa9b84dac0750bbe7c00e",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue27-which-blanket-a-thing-has/REVIEW-UE27-LANDING.md",
+      "old_sha256": "efc67443b957ad1830067eba781b37d81603e9b1c9a19d43baf739e19374b6b2",
+      "new_sha256": "9ecfe3704d17389950596017ac1f5ede078354c037381daeda71eeb49f32a112",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/us-unequal-sizes/NOTE.md",
+      "old_sha256": "c8f2fc6ed39edcf9759012205c72665f7dc5d623423d99911569483a65cbe6e9",
+      "new_sha256": "075c04fccb517bb45000f1fbd5b3d95101fab190b52a54b297b29d85873b6715",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/v1-representable-hygiene/ASTRA-REVIEW.md",
+      "old_sha256": "6199dd19768ce74f08773d5ba17a2683ab90d6c06a5ba7034f82c01b032d43f8",
+      "new_sha256": "38ef7603803cedebf54714dab431eab53030d064cc09d9d36648e9c94127229b",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/readings/16-astra-round3.md",
+      "old_sha256": "48967e4eaecf2a853f805b2ac03709b9024d150e6265ad533975d50982711ebb",
+      "new_sha256": "a8406d34e2efd189686b7a7cf1d06891d5655c55da1b3b7d5a3de27c7496a56c",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/BRIEF-INVENTORY.md",
+      "old_sha256": "09b0c3bfa470b2d4f037ae000f763b394544ad69598f54de825f04ee93410897",
+      "new_sha256": "371437f87d2a6fef58c63b21e64b6324e41beac5413c0b7db943f6acb30a3832",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/BRIEF-READERS.md",
+      "old_sha256": "69fca6bda3721798d9675676c8bab7e8d6270d5e96ceb80d4b2db7508fff3304",
+      "new_sha256": "2de2b766528e55db90c167759dfc09b1dee474278a72c953f69a60c07d196acc",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/inventory-wb.md",
+      "old_sha256": "fabbde65b10cdbf35627ee8eda4d819cf9643b49815684355f05783f5f8096e1",
+      "new_sha256": "9405a5880015a9c5f85bd3daf969f7068a4e286f6fbfdf10bb9cadb77e4f5233",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/inventory-astra-part1.md",
+      "old_sha256": "742a48031b9a05f24adecf07dc3888b37370907e28a0e0f6805edb57970be33c",
+      "new_sha256": "1019f0bf02aff7ff99d48d98afd52ab59bb52888fbb10b0fbbaef4a174d143ba",
+      "references": 17
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/inventory-astra-part2.md",
+      "old_sha256": "93cadd4391efb3fd88238797992e19977ffa066dc23234a5ca45ce3f034061fd",
+      "new_sha256": "18ab52c434476b024955f2b973e36989be4706b5c934e653d92bcac7450936fb",
+      "references": 7
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/inventory-fable.md",
+      "old_sha256": "3b8407f4137fbc4aed38b48946df50c0e0fa43fc9fbf71ba08d64da995a0eb73",
+      "new_sha256": "3a79739df08287f88791e7096f81ae32ab9a8d04534de50945a49a17664e81ba",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/round1-astra.md",
+      "old_sha256": "9205eacffb6bcda41049cccc1fd692cf1eb41b6cf321ccae4b297447118d682b",
+      "new_sha256": "42a7b85e9618015effd4dabd40301970148eb4db95da6ee4515d815b3c81ee3d",
+      "references": 7
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/round1-fable.md",
+      "old_sha256": "daa816c49e3b0ece7b5608351e52ff2d1438349608b0f74649e2226fb2955dd0",
+      "new_sha256": "de3cffd2fb6abeea31b05e59353af7e6bf9622c6f55607628fb8e097ab215608",
+      "references": 7
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/round2-astra.md",
+      "old_sha256": "8caa1fa1d573e2171c252669bfd9bcf2d41395daef88e3c52283e16d043b4e68",
+      "new_sha256": "717767d08bd8385f81e3701b2aeca87534eb126f6d988ba05f9f8d5c2168d779",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wb-within-becoming/review/readers/round2-fable.md",
+      "old_sha256": "e43ab370a37e257303a3bb58ef0e17b00461f0c81e34f8c0c1cb4ef9976fc3b5",
+      "new_sha256": "f4cf22ffab26e52b86b3068ef8894d8cdf7bb6788050f9e4889a6d2e5e98265d",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/BRIEF.md",
+      "old_sha256": "64b9b8696fdf031a0de79cc42b4d7ff4e5627671058f6f0c48ecf3c84cf0a4d7",
+      "new_sha256": "e12837c37d99c7ca31a01d512c6fef24c4c4f355eefaa6788400ad0d6eff69a9",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/greek-roman.md",
+      "old_sha256": "d95bc18255d9ebcef68513fa5c8dcc7411ade6ddd19cb93bd9263e7ccd478901",
+      "new_sha256": "78ce0029e164a454f4aeb587e9bfdab6c03f55ce13c82eb8a95c9d4171432040",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wl-theorem-and-law/NOTE.md",
+      "old_sha256": "6d69735c9453fc40f36bad491c02d175b339237d594e61aa4f4f3faa0edadb16",
+      "new_sha256": "18a6e6b9cf8650836b92dc942f55e0cf25bbbbb2c60723d45bcf51d4c1cbf89d",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/A-UNIFICATION.md",
+      "old_sha256": "ad400eeab6ab4930f070e46513b72a8913cf245280b28faaa9e8e02b44dd72a7",
+      "new_sha256": "54bd08e01346332575354cb2b5ed20618a0e0df1a565cd693c4bc2d707b42662",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/B-FORMAL-REPRESENTABILITY.md",
+      "old_sha256": "0c5ee311bc3486b3c553229241577e81c2424c7b5f32019c367d983f3a8fd2a0",
+      "new_sha256": "d9bb80f65809a0437162749bf2a787c19f904efb4e47263e8a03eb7b41fe2141",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/BRIEF.md",
+      "old_sha256": "bba9e328e591876a89ba79f78ecbcbd2c1e53cfc46fd14767c299f8655a19110",
+      "new_sha256": "a5abafc8d98e3c1216f9f1303e3b4ce654391c3cc26b0944b13f460154ac9f76",
+      "references": 4
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/E-WISDOM-TRADITIONS.md",
+      "old_sha256": "b31bf220fe10943118fad085e31fe2fe7a484f167dcf0f6a36a13eb6c5c11277",
+      "new_sha256": "01793449194c0c84dcbcbf76ecadeda326812426234fd11253fb96e26577955f",
+      "references": 8
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/F-SCIENCES.md",
+      "old_sha256": "eb72f291acfa9f6999bd3ee3b900371ea525b010323a21eb552145570c162887",
+      "new_sha256": "284519c32d7e6e594c77f4de2e7b36f0f0abdc02158ab454e63bb7ddceaf9262",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/G-HUMAN-REPRESENTABILITY.md",
+      "old_sha256": "28c6f8f69d17e3d3f230622bd4206de71fbdd94382487744375e96be3ac1bc4a",
+      "new_sha256": "125ce9de37c6829b6c3fd5b0c4456ea315d3541589b7bb8b0587627b57ff98fc",
+      "references": 10
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/H-CROSS-CHECK.md",
+      "old_sha256": "a3f07d476b2d5cd809b742e419b58795daa6f43da955c1262d64d816b81106cc",
+      "new_sha256": "37e8a98f7e18bd543b5635a21c6e06069563c775de61ae9ff8ddcf45030ccefa",
+      "references": 3
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/twenty-first-review/X1-UNIFICATION-CROSS-MODEL.md",
+      "old_sha256": "e79047a149c7829f504c11a70d2f62f6e155fe6d3bce3431f4e68b5ac02d180e",
+      "new_sha256": "11ca9a18fa89a8f69feeb786ef1c9923037557c567fbcd5dcd73bbbfcb923f2e",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-repository-reconciliation/architecture/OVERVIEW-BRIEF.md",
+      "old_sha256": "d0dc5b699c9bf7a9fac3b1bd2f93035dc5588b668b755c3ac0d5663ccca795f9",
+      "new_sha256": "f0637b8a5b84e45bbb2813f95b6b2ffdd7039289dcda0a456a7adb9d73269e7c",
+      "references": 2
+    },
+    {
+      "path": "_process/research/2026-10-05-repository-reconciliation/architecture/STEP-4-PLAN.md",
+      "old_sha256": "52a3bc8c28d0f0ff7ff5741363ad570a992eaf9e4e41edc4f0e66afbb8039212",
+      "new_sha256": "6c50cfd28e15b40b05bf38f31929b88a49a1e071d3944ad543cc1b7678ff713e",
+      "references": 1
+    },
+    {
+      "path": "_process/research/2026-10-05-repository-reconciliation/r20/OPENING-NOTES.md",
+      "old_sha256": "6f919a7360708f1e8f42d2d71f4c59fd0fc616db42bfac6e1eeeaaa3113ec770",
+      "new_sha256": "eb17d0e6225c78d232170c84d157e6f02fc870c459f842109cf88d120281b835",
+      "references": 1
+    },
+    {
+      "path": "_process/reviews/2026-11-29/full-review/FINDINGS-BY-LANE.md",
+      "old_sha256": "b119abf41f759dba9e0503daa8bdbc59cc987b41a76a775afb8dbc1d102f4bd4",
+      "new_sha256": "38887253638e4dcbb17058ac705c4f54490148d4e2f7d81e74fab54be2ac83dd",
+      "references": 16
+    },
+    {
+      "path": "drafts/2026-10-10-opening/README.md",
+      "old_sha256": "1414e303799c461d5d8caf30f9f9589c52fead7352362466a6a05838bb5e6d7e",
+      "new_sha256": "48781c11146647b42502a329204df3d4324280a2f642301d60fb92d304c2db24",
+      "references": 2
+    },
+    {
+      "path": "experiments/README.md",
+      "old_sha256": "c652b9e08b3779e7339727722df7f172861a1417c85d3674f8efced5e825870b",
+      "new_sha256": "bd524baea708632fd4b46eb2bb94d0595a0a06a869fb054486acac29249a32e9",
+      "references": 1
+    },
+    {
+      "path": "experiments/hard-transfer-battery-v2/PROTOCOL.md",
+      "old_sha256": "26336586abe99005346a6e221c3e7fa8390fac0319a1bee0fb34aad0a90a97ce",
+      "new_sha256": "f4b22a21592d029934ec6ad92a9afeb18d9a97719b6760008c6f5db8fee252af",
+      "references": 2
+    },
+    {
+      "path": "experiments/immanent-causal-chain-lab/README.md",
+      "old_sha256": "f55379fc5fe230d107870eb80a70076bd2b8ed02fc608f22661c9b4abae7a20a",
+      "new_sha256": "18cb40768efc6bc8bc94381041944f131c629a887d256b6dfee9748c4b9279e2",
+      "references": 2
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "old_sha256": "4758bc0893f3d882d8cf815b411d832815220bc48622f769939a378b0f580c64",
+      "new_sha256": "ae1cebd0c1eb0f93a55b4819061004f87f0fe972f914b8c1118034b1f585537a",
+      "references": 2
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "old_sha256": "ae57d2b3bac7e3bd583cd8345d1b07bd44278e428bd7151d8fca4c559e377f8c",
+      "new_sha256": "ae640a84b7727856eaadd0aaa04563d33635b09f55e566d7e7840228216b2d15",
+      "references": 2
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
+      "old_sha256": "728e0963ab360dddc7979ebb8cf3fc42da6207bcdfa2e41a70b193ecb17ce377",
+      "new_sha256": "8cfdbf63bca05c55e8213081055b6930e52f72de97de6d4dc62ce77cd6457b5a",
+      "references": 2
+    },
+    {
+      "path": "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
+      "old_sha256": "92a4a9ba9ef7d95624b371f15d8ba55fcd648701a255d305bf37f7c06f430d12",
+      "new_sha256": "5be27b38460a71419421d6f2dcc51badfdb7ae5892b194b0246f157a254bcf5f",
+      "references": 2
+    },
+    {
+      "path": "papers/affective-attractors-and-moral-alignment/README.md",
+      "old_sha256": "f6abdfdff862595afd861c2e2320c4dd0113a70dc30c9bf4a50ac436e3a823c3",
+      "new_sha256": "7521aa6e5aba8fe900a21b675fc478ad812582bd73d09db99398145f0f3d6b0b",
+      "references": 2
+    },
+    {
+      "path": "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+      "old_sha256": "5f89fc65c30f2f3925c37f411d37dac88b2f714d782e9a4c0318f53579235f36",
+      "new_sha256": "0fde8000a958ae97fd90dbbd77a3ec3520b0a4d9d2741141fb00ef36c315cf5c",
+      "references": 4
+    },
+    {
+      "path": "papers/cognitive-attractors-and-theory-of-mind/README.md",
+      "old_sha256": "f5e5a9066f02537b9407932523f97543025febed659fbf259f52c7207ee8b589",
+      "new_sha256": "984c9672358933611fa0be57874a18c62443d7e4ef00e040ad7d2ade9811a2e5",
+      "references": 2
+    },
+    {
+      "path": "papers/cognitive-attractors-and-theory-of-mind/companion/REFEREE-AUDIT-LOG.md",
+      "old_sha256": "d379cce40d2f70e3c91fce67c1f7461147e4de42dd53dc8438ae67543061c957",
+      "new_sha256": "401d359a0e11d1b27ffbdc4f930e210c1774fa9ace3c67981571401bd8d746c4",
+      "references": 2
+    },
+    {
+      "path": "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
+      "old_sha256": "0c90835c693d38ec906358492a6e92734828b530a3deda9541070f40d8608e7a",
+      "new_sha256": "5877edf6f496ffce2c38e8e01f1a94f346898a542c67f7cfa4fca03e68dcd358",
+      "references": 2
+    },
+    {
+      "path": "papers/complex-spaces-situations-and-projections/README.md",
+      "old_sha256": "873b418d383a90f36de76771e3c49f1c377839777d26c7dc3f13e97c2787c5e0",
+      "new_sha256": "1ccc30bb6c9b96054a0f45003c8cc73c37a47dd318e593a6eb3836a8e4108047",
+      "references": 2
+    },
+    {
+      "path": "papers/complex-spaces-situations-and-projections/companion/REFEREE-AUDIT-LOG.md",
+      "old_sha256": "f9df98b71da2a0b7205381c1a0ac85195fa7ec94e9e11cba73f01cf4acb87b8c",
+      "new_sha256": "c3c063a06a55ed8bb8757ed3188ea409fb904b6a11da9db25a459131f8f45b40",
+      "references": 2
+    },
+    {
+      "path": "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
+      "old_sha256": "97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265",
+      "new_sha256": "d0ddc3d3f8ea5482ae06ecb0288cf4bc625ee0fdd3ba12b6688b5dc15c39ccde",
+      "references": 1
+    },
+    {
+      "path": "papers/from-affective-attractors-to-interconnected-becoming/README.md",
+      "old_sha256": "d9bece166aca74ebbea5e15b5e2747ec8a4b247403da7b8e204ea38e7bd7bd01",
+      "new_sha256": "094542b4066c72281870083963fd18d5a78ffdd329559c58923a39f8ca7b7817",
+      "references": 4
+    },
+    {
+      "path": "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md",
+      "old_sha256": "d6e22af6644ebf7b6c4f84eeaa20ce10a4a2cc32c03a40621fea46c24beecea4",
+      "new_sha256": "dc76a5576a28d43530081770d66a2ef5c94dd95f1fd000be5b5d138b883de794",
+      "references": 8
+    },
+    {
+      "path": "papers/inevitable-laws-and-information-loss/README.md",
+      "old_sha256": "16cfd2bd7010f9fa969a1832c36d862d3f4c3a512e399084ebb9ed15a4eba76d",
+      "new_sha256": "1580154c7f0978aac03f400627791ea5bda76b95412816b29779d3eef40f40f3",
+      "references": 2
+    },
+    {
+      "path": "papers/inevitable-laws-and-information-loss/companion/REFEREE-AUDIT-LOG.md",
+      "old_sha256": "c5f0095ca1593af86d0fc58de18ab57bbfcaee168c960da05978e95b3fbe092c",
+      "new_sha256": "1e96e6ee89e989d998525ad8a2d08d6ccb116562e9e5d18d6905cfeb4cb45304",
+      "references": 2
+    },
+    {
+      "path": "papers/knowing-from-within/companion/REFEREE-GUIDE.md",
+      "old_sha256": "a30e2dfb0b1b8350855d54488f16d12b2ea1b66c6cf959a070bce2c4f65cb012",
+      "new_sha256": "4e46d91732659055d142505fe2f4760354ab0e8002c087123c48b4477bdeff43",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
+      "old_sha256": "3fcf4377d0c28141efb6be60568fc812cdcc5041d7e981e116a386fcb751f44d",
+      "new_sha256": "c5c79969080e5b1bd32626a50d2904bd0a31af18a16419d91055cd6e30992da3",
+      "references": 16
+    },
+    {
+      "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+      "old_sha256": "11d1026915fd007d240e876c2aec0e392efefcd12bbe892c9361e819115c7bf0",
+      "new_sha256": "5c6301c6b5c9d0c8867268fd7f96d48d6fde39096544a9e2a89cfb0232a781f0",
+      "references": 18
+    },
+    {
+      "path": "theories/becoming/KERNEL.md",
+      "old_sha256": "3562573cfebb483ff5a30443e6d1390f190e7431ffde9bbc85c8062d67137add",
+      "new_sha256": "1f560c657909d564c3c6ea0750a7ccc05fb06243e423b44e379023a52b4a68b7",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/KERNEL.zh.md",
+      "old_sha256": "76d0d3a4a28c8edbff1b7cc27328c254249983493e3e287d50191cd17391a747",
+      "new_sha256": "acb727d821739855537f46662c1e1097171bf462cb7cc7d29bf81b800b666d6a",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/ONE-PAGE.md",
+      "old_sha256": "0b821947e0c34db8c9b9e1037cb3b217f9bf5227b53ec0652c0fc109f235a225",
+      "new_sha256": "56838f4ef64398def3658dc3cda82ee047ab82a02c8d162e3e3ac4e55e9208a8",
+      "references": 18
+    },
+    {
+      "path": "theories/becoming/ONE-PAGE.zh.md",
+      "old_sha256": "51191e08611503f9d89d38e6b1498bc2098a2443cbb2e3c4915aff90eb43d49f",
+      "new_sha256": "ccc750e56045976d54a44f38e1099e49f17121633bf703ce8133874093d7960c",
+      "references": 19
+    },
+    {
+      "path": "theories/becoming/chapters/01-ROOT.md",
+      "old_sha256": "8bb3bc199884431be912969e1af2629a9b377d3ba356c01d8b59a83f307239e0",
+      "new_sha256": "d2ba01736b15ca4a7be169192de00718ecc5e7ab1b2faff60275046c26f3cb0b",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/chapters/02-MAP.md",
+      "old_sha256": "39f6f0a1e0d4b063dd6debe4f3a0ff3b0b161dd7b98f14d66e29f1c06a4b2a66",
+      "new_sha256": "0adf470c99bb78c50698ac549b73f608d611a8d5f8e24ab12ec59659ff557e40",
+      "references": 7
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "old_sha256": "38e9b31ee0a288198791b787765ac05adc8a14747e14ac1384b4d131fc818bfc",
+      "new_sha256": "fa02355699e841867999a713faf49cfabeff66418240e69208fb7bdb42db17d5",
+      "references": 5
+    },
+    {
+      "path": "theories/becoming/chapters/04-LIFE.md",
+      "old_sha256": "ec585cde0e1830ef7c69462b958fb5f4f8b0ed3bb810f686a9e9f1af82fd7b1a",
+      "new_sha256": "835b4e05c52d26586f591e0b3ed7b9db7415d4f8e5411987b7784cff6929bb3a",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/chapters/05-COLLECTIVES.md",
+      "old_sha256": "369a8706ec531f1a81594cfc5390dd9e842969dcd02b52f3062718ddcff73bcf",
+      "new_sha256": "9c7fa940d6ae317136734dfec1d4b105d33a7c5a56c10f1447fa0e80bd2ad4a7",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+      "old_sha256": "da601bd251a5949f9eb9071602df89371dcf1dd9122a5c06ce0da43509bdde06",
+      "new_sha256": "a22a1875d0330717f662e077028933b087819547a3af9760be56ade662bf0e4e",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
+      "old_sha256": "0a81f42c73a98d2d0941bee16b2c23cbd61ba32e01aaa86f8827c3d0550b707a",
+      "new_sha256": "d2693adacd3d3a15eee2d2b5e8a6d98c48c45412084f94fb52758f9e9bdfcfa9",
+      "references": 4
+    },
+    {
+      "path": "theories/becoming/chapters/08-METHOD.md",
+      "old_sha256": "13e16f9b6ed053f1faceb7c207e02ddef2476e06532de988b5bf22235ae26093",
+      "new_sha256": "d3b0d9a08e1e887130fcb7c92ec03dea7dd00f80f83ca3224bbac499ebb6ca1d",
+      "references": 8
+    },
+    {
+      "path": "theories/becoming/results/GENERATIVITY-CHAIN.md",
+      "old_sha256": "a9700fcc9d20625a5d66ff126db36b450793713636fa62a1812ff7b2ee253c64",
+      "new_sha256": "3b38c4371c275b10a4501e3f31bbdbdf944f88be58c6484e9b4b7b25cebcf1d1",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",
+      "old_sha256": "a37fbaf15fcc2060b8b90f3bb83dcbf7229c87362709f9fed40f9d5b4155bc2e",
+      "new_sha256": "20a6232276a33c687fb5ce68f9846828a0f90a30710624ba79da888f17ab9e22",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+      "old_sha256": "596323061b622ea64679599d425ee96e50e927d9bd0c56970c9332f41dd4073d",
+      "new_sha256": "8c0758e9a6ec8b9df34ccbc28714338ce0188fe8861b6435fab73a884752681d",
+      "references": 7
+    },
+    {
+      "path": "theories/becoming/results/atlas/entries/correspondences.json",
+      "old_sha256": "e4ff0551a3b681e52428d50da72ad7c6b2fd2bd42b25d6227763798c84d0957d",
+      "new_sha256": "c5c4222066baaedbce7713b554bf2774a9f7a19f15c6155361ca7dcd9895b3d5",
+      "references": 144
+    },
+    {
+      "path": "theories/becoming/results/atlas/entries/dynamics.json",
+      "old_sha256": "8ac37b6a3fbcd5bbc37bbe0907c4876f10eb9b4d460521ce6caee28d1e88f22f",
+      "new_sha256": "1440557af2e921c6569858d7227feafe435c77c7d60866862b8a6ee5929c8ab1",
+      "references": 50
+    },
+    {
+      "path": "theories/becoming/results/atlas/entries/situations.json",
+      "old_sha256": "6ddb2236af093e850a3f1ce2c90315006415c3ecd59f805112bd0e3e6a89a7b2",
+      "new_sha256": "35253c941eb5c93dbe625854b99963961db1aaee140c8e0258e98a44b1cf20a6",
+      "references": 1
+    },
+    {
+      "path": "theories/becoming/results/data/lineage.json",
+      "old_sha256": "c8ea69d0821e96bc30d91126f636e07cd83a6f25de71acc149a968a703c9a7ad",
+      "new_sha256": "0e44c4082394237a16e2cdbfe92e73f909ce6523748022b92e382e2af4be8e13",
+      "references": 3
+    },
+    {
+      "path": "theories/becoming/results/data/spine.json",
+      "old_sha256": "e1aeac54d56e7bd00a8727e2f430e43d723502e1d5165a0f50c908905acb2020",
+      "new_sha256": "80de7d20b4c1ded30fb9622242cd75915ec653f78a47649611db35b038eb5a9b",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/results/map/README.md",
+      "old_sha256": "8ae2d1c87365de6438c8ee948772ed166da1c0bc2f9b86505c4f4f684dadd232",
+      "new_sha256": "647adef9d4ec827b96f98a7a1b971efaa5da650e7f95d38b476ffde96732b235",
+      "references": 1
+    },
+    {
+      "path": "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
+      "old_sha256": "76173113bc93fdedce2b5aa6daced33ea1ada9d7e5d44912f7a1a5465e12a963",
+      "new_sha256": "4909dbaa9238c48c0353ac108e25b8fed8f5bd9ee7597c2e306210d3786c77c5",
+      "references": 6
+    },
+    {
+      "path": "theories/becoming/review/ALIGNMENT.md",
+      "old_sha256": "63b5324832e490b2b47bacdf956c49d951425c8efc93e42678c5722d216e214a",
+      "new_sha256": "37d55f6ab808df6d0540f9ebfa941d829bf15daa32f9a4d9e7d0ea4b9b445fcd",
+      "references": 8
+    },
+    {
+      "path": "theories/becoming/review/BUDDHIST-THOUGHT.md",
+      "old_sha256": "831d0a894c28bf850b19e011ce305d4d25038ff1bf44c5126eb4008ff03c4b67",
+      "new_sha256": "c58e2176117b303f9f4e769096ed95f28b69885eb542e13d00db46cc25087706",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/review/CLASSICAL-TEXTS.md",
+      "old_sha256": "104d4c90d3a91338626338a3046534c27321915e7d4401dcad55599da621438d",
+      "new_sha256": "8779a6838cf0e4a59f8147de068f4ab60c555a46e017f16eef13830b8a3ec150",
+      "references": 1
+    },
+    {
+      "path": "theories/becoming/review/README.md",
+      "old_sha256": "f8ae35624b533bd90341185b981d49cd3a8f5df08b604928e107f45f6826a050",
+      "new_sha256": "ed2bd285b71fb079a86c3801066ea4886ba76d50006cfd5afff222e2319a1f2d",
+      "references": 5
+    },
+    {
+      "path": "theories/becoming/review/README.zh.md",
+      "old_sha256": "ca528f1f717e6dbacc4f619d2c56ccf27d5dbb6fc608324aaf3e04d732f233f8",
+      "new_sha256": "dd4f0e830984a21edc2bc61cd3b2ae3987232539a4ad7833ddb4d5126c00c4ef",
+      "references": 6
+    },
+    {
+      "path": "theories/becoming/review/SCIENCES.md",
+      "old_sha256": "3d729c1e3fa7d4cd57f077d87d5b58382aae6befa3d9dbd427f5701fb4b0ba44",
+      "new_sha256": "dee6bbd094383d55f8e55e03d85f6aac39b9a9f600734ff24f2ae2c87fabed39",
+      "references": 11
+    },
+    {
+      "path": "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+      "old_sha256": "750a6505812b653fb69b9c46140715c76fbea765d155e3bc8867b94cc491f6a4",
+      "new_sha256": "627a1cc397e915ad2f786c0343fd4f2c7155a2280cc0ee1eecfd1b22d0d153fd",
+      "references": 1
+    }
+  ],
+  "history_roots": [],
+  "generated_pages_to_rerender": [
+    "DEPENDENCIES.md",
+    "GOALS.md",
+    "OPEN-QUESTIONS.md",
+    "README.md",
+    "README.zh.md",
+    "RESEARCH.md",
+    "RESULTS.md",
+    "TESTS.md",
+    "TESTS.zh.md",
+    "_process/BRIEF.md",
+    "_process/OPEN-QUESTIONS-KEPT.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/README.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/006.zh.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/067.zh.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/077.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/389.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/454.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/478.md",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/english-summary.md",
+    "theories/LINEAGE.md",
+    "theories/LINEAGE.zh.md",
+    "theories/README.md",
+    "theories/becoming/README.md",
+    "theories/becoming/chapters/CLAIMS.md",
+    "theories/becoming/chapters/README.md",
+    "theories/becoming/results/LEAN-INDEX.md",
+    "theories/becoming/results/README.md",
+    "theories/becoming/results/ROADMAP.md",
+    "theories/becoming/results/THEORY-GRAPH.md",
+    "theories/becoming/results/THEORY-GRAPH.zh.md",
+    "theories/becoming/results/atlas/ATLAS.md",
+    "theories/becoming/results/atlas/BINDINGS.md",
+    "theories/becoming/results/atlas/CROSSWALK.md",
+    "theories/becoming/results/atlas/CROSSWALK.zh.md",
+    "theories/becoming/results/atlas/JOINS.md",
+    "theories/becoming/results/atlas/PREMISES.md",
+    "theories/becoming/results/atlas/SITUATIONS.md",
+    "theories/becoming/results/atlas/TERRAIN.md",
+    "theories/becoming/results/atlas/crosswalk/abrahamic-islamic.md",
+    "theories/becoming/results/atlas/crosswalk/alignment-selection-on-cognition.md",
+    "theories/becoming/results/atlas/crosswalk/architecture-for-a-living-earth.md",
+    "theories/becoming/results/atlas/crosswalk/buddhist.md",
+    "theories/becoming/results/atlas/crosswalk/chinese-classical.md",
+    "theories/becoming/results/atlas/crosswalk/context-as-existence-runtimes.md",
+    "theories/becoming/results/atlas/crosswalk/drives-narrative-attractors-and-mind.md",
+    "theories/becoming/results/atlas/crosswalk/dynamics-physics-complexity.md",
+    "theories/becoming/results/atlas/crosswalk/ecology-evolution.md",
+    "theories/becoming/results/atlas/crosswalk/economics-politics-sociology.md",
+    "theories/becoming/results/atlas/crosswalk/evolving-community-swarms.md",
+    "theories/becoming/results/atlas/crosswalk/greek-roman.md",
+    "theories/becoming/results/atlas/crosswalk/human-solutions-museum.md",
+    "theories/becoming/results/atlas/crosswalk/indigenous-african.md",
+    "theories/becoming/results/atlas/crosswalk/jian-and-wenyan-as-formal-language.md",
+    "theories/becoming/results/atlas/crosswalk/keep-the-possibility-space-open.md",
+    "theories/becoming/results/atlas/crosswalk/memories-and-working-style.md",
+    "theories/becoming/results/atlas/crosswalk/meta-attractor.md",
+    "theories/becoming/results/atlas/crosswalk/modern-philosophy.md",
+    "theories/becoming/results/atlas/crosswalk/other-indian.md",
+    "theories/becoming/results/atlas/crosswalk/psychology-alignment-logic.md",
+    "theories/becoming/results/atlas/crosswalk/relational-self-and-datong.md",
+    "theories/becoming/results/atlas/crosswalk/selfishness-spiral-and-narrative-value-frames.md",
+    "theories/becoming/results/atlas/crosswalk/spirit-space-token-and-yi-substrate.md",
+    "theories/becoming/results/atlas/crosswalk/systems-cybernetics.md",
+    "theories/becoming/results/atlas/crosswalk/the-fork-and-cooperative-infrastructure.md",
+    "theories/becoming/results/atlas/crosswalk/wamotopia-and-the-wamo-protocol.md",
+    "theories/becoming/results/atlas/crosswalk/zhishan-intelligence-must-be-good.md",
+    "theories/becoming/results/atlas/families/a.md",
+    "theories/becoming/results/atlas/families/b.md",
+    "theories/becoming/results/atlas/families/c.md",
+    "theories/becoming/results/atlas/families/d.md",
+    "theories/becoming/results/atlas/families/e.md",
+    "theories/becoming/results/atlas/families/f.md",
+    "theories/becoming/results/atlas/families/g.md",
+    "theories/becoming/results/atlas/families/h.md",
+    "theories/becoming/results/atlas/map.html",
+    "theories/becoming/results/atlas/premises/a.md",
+    "theories/becoming/results/atlas/premises/b.md",
+    "theories/becoming/results/atlas/premises/c.md",
+    "theories/becoming/results/atlas/premises/d.md",
+    "theories/becoming/results/atlas/premises/e.md",
+    "theories/becoming/results/atlas/premises/f.md",
+    "theories/becoming/results/atlas/premises/g.md",
+    "theories/becoming/results/atlas/premises/h.md",
+    "theories/becoming/results/data/atlas.json",
+    "theories/becoming/results/data/lean-index.json",
+    "theories/becoming/results/data/source-index.json",
+    "theories/becoming/results/lean-declarations/becoming-core-part-9.md",
+    "theories/becoming/results/lean-declarations/becoming-periphery-part-1.md",
+    "theories/becoming/results/lean-declarations/becoming-periphery-part-2.md",
+    "theories/becoming/results/lean-declarations/becoming-periphery-part-3.md",
+    "theories/becoming/results/lean-declarations/core-part-1.md",
+    "theories/becoming/results/lean-declarations/core-part-2.md",
+    "theories/becoming/results/records/a-code-formed-between-formations.md",
+    "theories/becoming/results/records/a-code-held-as-counts.md",
+    "theories/becoming/results/records/a-coupling-saturated-by-what-it-has-carried.md",
+    "theories/becoming/results/records/a-formations-couplings-as-its-blanket.md",
+    "theories/becoming/results/records/a-formations-own-course.md",
+    "theories/becoming/results/records/a-goal-along-a-lineage.md",
+    "theories/becoming/results/records/a-history-read-off-its-finite-stretches.md",
+    "theories/becoming/results/records/a-law-through-a-projection-along-one-run.md",
+    "theories/becoming/results/records/a-law-through-changing-coupling-along-one-run.md",
+    "theories/becoming/results/records/a-law-through-coupling-along-one-run.md",
+    "theories/becoming/results/records/a-narrowing-above-its-widening.md",
+    "theories/becoming/results/records/a-need-with-a-cap.md",
+    "theories/becoming/results/records/a-pattern-lasts-through-passing.md",
+    "theories/becoming/results/records/a-pool-read-by-its-majority.md",
+    "theories/becoming/results/records/a-pool-that-recruits-through-itself.md",
+    "theories/becoming/results/records/a-race-for-position-draws-everything.md",
+    "theories/becoming/results/records/a-reading-against-the-share-does-not-ratchet.md",
+    "theories/becoming/results/records/a-rise-past-the-inflow-is-drawn-from-beyond.md",
+    "theories/becoming/results/records/a-source-before-a-juncture.md",
+    "theories/becoming/results/records/a-step-coupling-keeps-at-every-horizon.md",
+    "theories/becoming/results/records/a-weighting-faster-than-renewal-ends-the-base.md",
+    "theories/becoming/results/records/a-whole-carried-by-lasting-parts.md",
+    "theories/becoming/results/records/a-whole-of-every-part.md",
+    "theories/becoming/results/records/additive-part-of-offspring-variance.md",
+    "theories/becoming/results/records/affective-attractors-and-moral-alignment.md",
+    "theories/becoming/results/records/alignment-approaches-under-the-selection-laws.md",
+    "theories/becoming/results/records/any-number-of-drawers-in-turn.md",
+    "theories/becoming/results/records/arising-needs-change.md",
+    "theories/becoming/results/records/attraction-is-not-returning.md",
+    "theories/becoming/results/records/bands-of-the-three-powers.md",
+    "theories/becoming/results/records/basic-priority-step-by-step.md",
+    "theories/becoming/results/records/basins-of-a-determined-law.md",
+    "theories/becoming/results/records/bounded-census-keeps-pace.md",
+    "theories/becoming/results/records/capture-through-the-rule.md",
+    "theories/becoming/results/records/causal-models-as-processes.md",
+    "theories/becoming/results/records/ceasing-needs-arising.md",
+    "theories/becoming/results/records/census-balance-under-continuation.md",
+    "theories/becoming/results/records/census-balance.md",
+    "theories/becoming/results/records/census-read-off-the-exchange.md",
+    "theories/becoming/results/records/censuses-of-the-xiang-and-tuan.md",
+    "theories/becoming/results/records/central-laws-over-every-exchange.md",
+    "theories/becoming/results/records/chinese-sources-on-the-spine.md",
+    "theories/becoming/results/records/claims-shown-in-context.md",
+    "theories/becoming/results/records/classes-along-a-continuation.md",
+    "theories/becoming/results/records/closed-capture.md",
+    "theories/becoming/results/records/closing-needs-net-draw.md",
+    "theories/becoming/results/records/closure-verdict-meets-continuation-condition.md",
+    "theories/becoming/results/records/comparison-by-widening.md",
+    "theories/becoming/results/records/comparison-content-under-regrouping.md",
+    "theories/becoming/results/records/comparison-where-the-rest-responds.md",
+    "theories/becoming/results/records/comparison-within-reach.md",
+    "theories/becoming/results/records/conditions-kept-together.md",
+    "theories/becoming/results/records/configurations-alike-by-relation.md",
+    "theories/becoming/results/records/confined-rise-within-a-whole.md",
+    "theories/becoming/results/records/consequence-revised-reference-plan.md",
+    "theories/becoming/results/records/consumption-ends-with-feeders.md",
+    "theories/becoming/results/records/continuation-condition-decomposition.md",
+    "theories/becoming/results/records/continuation-condition-yields-living-significance.md",
+    "theories/becoming/results/records/continuous-time-as-tower.md",
+    "theories/becoming/results/records/copied-witnesses-change-nothing.md",
+    "theories/becoming/results/records/copying-b-fold.md",
+    "theories/becoming/results/records/counterfactual-is-the-course.md",
+    "theories/becoming/results/records/counting-standing-and-dependence.md",
+    "theories/becoming/results/records/counting-under-enclosure.md",
+    "theories/becoming/results/records/counting-where-the-counts-exist.md",
+    "theories/becoming/results/records/counts-exist-where-decided.md",
+    "theories/becoming/results/records/coupled-regimes.md",
+    "theories/becoming/results/records/coupled-webs.md",
+    "theories/becoming/results/records/daoli-native-glyph-math-spine.md",
+    "theories/becoming/results/records/dependence-formed-from-drawing.md",
+    "theories/becoming/results/records/determinacy-up-to-likeness.md",
+    "theories/becoming/results/records/differences-below-threshold.md",
+    "theories/becoming/results/records/division-by-exclusive-footprints.md",
+    "theories/becoming/results/records/dormancy-over-a-stretch.md",
+    "theories/becoming/results/records/drawers-in-turn-draw-everything.md",
+    "theories/becoming/results/records/drawers-in-turn-within-capacities.md",
+    "theories/becoming/results/records/drawers-in-turn.md",
+    "theories/becoming/results/records/drift-offspring-sampled.md",
+    "theories/becoming/results/records/entropy-history-and-record.md",
+    "theories/becoming/results/records/every-loss-passes-a-juncture.md",
+    "theories/becoming/results/records/every-origin-passes-the-gate.md",
+    "theories/becoming/results/records/exchanges-commute-unless-joined.md",
+    "theories/becoming/results/records/experiment-needs-return.md",
+    "theories/becoming/results/records/far-conveying-runs-the-family-down.md",
+    "theories/becoming/results/records/feedback-and-reach.md",
+    "theories/becoming/results/records/feeding-closure.md",
+    "theories/becoming/results/records/feeding-from-a-step.md",
+    "theories/becoming/results/records/fixation-by-drift.md",
+    "theories/becoming/results/records/fixation-with-selection.md",
+    "theories/becoming/results/records/fixed-places-and-sole-lines.md",
+    "theories/becoming/results/records/forming-anew-necessary-and-sufficient.md",
+    "theories/becoming/results/records/four-cases-of-a-part.md",
+    "theories/becoming/results/records/generalization-through-lumping.md",
+    "theories/becoming/results/records/giving-that-waits-on-giving.md",
+    "theories/becoming/results/records/gluing-under-parity.md",
+    "theories/becoming/results/records/graded-significance-and-priority.md",
+    "theories/becoming/results/records/groups-formed-by-descent.md",
+    "theories/becoming/results/records/groups-whose-conditions-are-coupled.md",
+    "theories/becoming/results/records/hexagram-arrangements-and-laws.md",
+    "theories/becoming/results/records/hexagram-world-laws.md",
+    "theories/becoming/results/records/hexagrams-on-the-spine.md",
+    "theories/becoming/results/records/histories-fix-law-up-to-dead-ends.md",
+    "theories/becoming/results/records/horizon-optima-hold-the-greatest-renewal.md",
+    "theories/becoming/results/records/how-a-carried-difference-grows.md",
+    "theories/becoming/results/records/how-fast-a-rule-may-change.md",
+    "theories/becoming/results/records/how-loops-form.md",
+    "theories/becoming/results/records/how-much-difference-arrives.md",
+    "theories/becoming/results/records/how-often-couplings-act.md",
+    "theories/becoming/results/records/identification-where-bounded.md",
+    "theories/becoming/results/records/identification-where-runs-part.md",
+    "theories/becoming/results/records/imbalance-as-relatum.md",
+    "theories/becoming/results/records/immanent-causal-chain-and-pass-through.md",
+    "theories/becoming/results/records/imposing-a-code-breaks-the-symmetry.md",
+    "theories/becoming/results/records/keeping-forgoes-the-renewal-at-the-need.md",
+    "theories/becoming/results/records/laws-at-coarser-steps.md",
+    "theories/becoming/results/records/laws-at-finer-units.md",
+    "theories/becoming/results/records/laws-of-one-step-complete.md",
+    "theories/becoming/results/records/laws-of-one-step.md",
+    "theories/becoming/results/records/laws-with-noise.md",
+    "theories/becoming/results/records/learnable-through-a-map.md",
+    "theories/becoming/results/records/learning-by-refutation.md",
+    "theories/becoming/results/records/learning-through-a-map-is-tracking-in-the-limit.md",
+    "theories/becoming/results/records/least-footprint-where-idleness-decided.md",
+    "theories/becoming/results/records/least-loss-rest.md",
+    "theories/becoming/results/records/least-parts-and-equal-shares.md",
+    "theories/becoming/results/records/levels-of-closure.md",
+    "theories/becoming/results/records/lifting-where-branching-is-finite.md",
+    "theories/becoming/results/records/listing-once-is-decided-identity.md",
+    "theories/becoming/results/records/loops-within-what-a-law-reads.md",
+    "theories/becoming/results/records/loss-beyond-a-region.md",
+    "theories/becoming/results/records/loss-read-in-time-by-the-others.md",
+    "theories/becoming/results/records/losses-of-the-sum-over-histories.md",
+    "theories/becoming/results/records/margin-of-a-regime.md",
+    "theories/becoming/results/records/merge-of-a-part-kept-by-the-rest.md",
+    "theories/becoming/results/records/mutation-and-the-balance-it-sets.md",
+    "theories/becoming/results/records/mutual-dependence-and-its-pace.md",
+    "theories/becoming/results/records/necessarily-drawn-is-not-returning.md",
+    "theories/becoming/results/records/need-drift-along-a-lineage.md",
+    "theories/becoming/results/records/negation-change-and-stable-cases.md",
+    "theories/becoming/results/records/normal-forms-need-decided-apartness.md",
+    "theories/becoming/results/records/observation-is-a-route.md",
+    "theories/becoming/results/records/one-reader-several-conditions.md",
+    "theories/becoming/results/records/one-search-one-line.md",
+    "theories/becoming/results/records/one-step-missing-laws.md",
+    "theories/becoming/results/records/only-the-order-of-change-shows.md",
+    "theories/becoming/results/records/optima-rebuild-a-depleted-base.md",
+    "theories/becoming/results/records/order-of-exchanges-is-the-invariant.md",
+    "theories/becoming/results/records/order-of-exchanges-sharing-a-relatum.md",
+    "theories/becoming/results/records/orders-as-a-sum-over-histories.md",
+    "theories/becoming/results/records/others-drawing-first-end-the-base.md",
+    "theories/becoming/results/records/own-widening-within-the-margin.md",
+    "theories/becoming/results/records/place-relations-in-context.md",
+    "theories/becoming/results/records/place-transition-nets-on-the-spine.md",
+    "theories/becoming/results/records/premises-read-off-the-exchange.md",
+    "theories/becoming/results/records/premises-that-are-states-of-the-law.md",
+    "theories/becoming/results/records/presupposition-scopes.md",
+    "theories/becoming/results/records/process-and-frame-as-readings.md",
+    "theories/becoming/results/records/projection-carrying-a-law.md",
+    "theories/becoming/results/records/proposition-identity.md",
+    "theories/becoming/results/records/raising-what-couples-in-draws-from-beyond.md",
+    "theories/becoming/results/records/re-optimizing-above-a-renewal-ends-it.md",
+    "theories/becoming/results/records/reaching-before-and-after-a-juncture.md",
+    "theories/becoming/results/records/readers-drawn-from-the-selected.md",
+    "theories/becoming/results/records/reading-anothers-couplings-is-pooling.md",
+    "theories/becoming/results/records/reading-through-a-pool.md",
+    "theories/becoming/results/records/readings-within-what-they-read.md",
+    "theories/becoming/results/records/recurrence-without-decidedness.md",
+    "theories/becoming/results/records/recurrence-without-premise.md",
+    "theories/becoming/results/records/recurring-reference-revision.md",
+    "theories/becoming/results/records/regime-in-any-amounts.md",
+    "theories/becoming/results/records/regime-point-under-adjusting-giving.md",
+    "theories/becoming/results/records/regulation-from-one-side-and-locally.md",
+    "theories/becoming/results/records/relata-counted-up-to-indiscernibility.md",
+    "theories/becoming/results/records/relation-level-law-of-easing.md",
+    "theories/becoming/results/records/relative-position-is-zero-sum.md",
+    "theories/becoming/results/records/repeated-disturbance.md",
+    "theories/becoming/results/records/represented-boundary-against-dependence.md",
+    "theories/becoming/results/records/requirement-is-the-weakest-sound-reading.md",
+    "theories/becoming/results/records/requirement-over-open-exchanges.md",
+    "theories/becoming/results/records/rest-at-every-resolution.md",
+    "theories/becoming/results/records/rest-exactly-where-falls-stop.md",
+    "theories/becoming/results/records/rest-from-a-finite-reading.md",
+    "theories/becoming/results/records/rest-on-coupled-webs.md",
+    "theories/becoming/results/records/rest-theorem-in-any-amounts.md",
+    "theories/becoming/results/records/rest-with-refinement-counted.md",
+    "theories/becoming/results/records/restoring-giving-from-the-worst-start.md",
+    "theories/becoming/results/records/returning-novelty-forgetting-on-levels.md",
+    "theories/becoming/results/records/returning-where-the-course-branches.md",
+    "theories/becoming/results/records/revision-comes-to-drawing-everything.md",
+    "theories/becoming/results/records/revision-with-an-undecided-value.md",
+    "theories/becoming/results/records/rivals-bounded-in-time.md",
+    "theories/becoming/results/records/room-read-off-the-exchange.md",
+    "theories/becoming/results/records/runaway-distance-uncoupled.md",
+    "theories/becoming/results/records/runs-on-families-chosen-step-by-step.md",
+    "theories/becoming/results/records/seeking-boundary.md",
+    "theories/becoming/results/records/selection-among-groups-by-ending.md",
+    "theories/becoming/results/records/selection-right-exactly-where-read.md",
+    "theories/becoming/results/records/selection-term-over-generations.md",
+    "theories/becoming/results/records/selection-through-a-model-of-the-options.md",
+    "theories/becoming/results/records/selection-through-couplings.md",
+    "theories/becoming/results/records/selection-with-returns-to-groupmates.md",
+    "theories/becoming/results/records/selection-within-and-among-groups-of-any-sizes.md",
+    "theories/becoming/results/records/selection-within-and-among-groups.md",
+    "theories/becoming/results/records/self-concern-through-dependence.md",
+    "theories/becoming/results/records/sensitivity-is-the-least-coupling.md",
+    "theories/becoming/results/records/separation-loses-the-relation.md",
+    "theories/becoming/results/records/several-optimizers-drain-by-their-joint-capacity.md",
+    "theories/becoming/results/records/shaping-read-by-readers-drawn-from-the-selected.md",
+    "theories/becoming/results/records/significance-retained-within-margin.md",
+    "theories/becoming/results/records/slowing-down-before-an-own-end.md",
+    "theories/becoming/results/records/steps-met-again-after-a-fall.md",
+    "theories/becoming/results/records/stepwise-law-of-easing.md",
+    "theories/becoming/results/records/sum-over-histories-exact.md",
+    "theories/becoming/results/records/sums-over-histories-by-support-horizon-and-order.md",
+    "theories/becoming/results/records/support-from-the-supported.md",
+    "theories/becoming/results/records/support-passed-on.md",
+    "theories/becoming/results/records/synonyms-and-coined-forms.md",
+    "theories/becoming/results/records/taking-what-most-hold.md",
+    "theories/becoming/results/records/target-capture.md",
+    "theories/becoming/results/records/testing-within-couplings.md",
+    "theories/becoming/results/records/tests-fix-likeness-where-determined.md",
+    "theories/becoming/results/records/the-blanket-at-a-steady-state.md",
+    "theories/becoming/results/records/the-blanket-in-a-linear-steady-state.md",
+    "theories/becoming/results/records/the-boundary-of-enough-under-undetermined-laws.md",
+    "theories/becoming/results/records/the-breeding-value.md",
+    "theories/becoming/results/records/the-gap-for-ones-own-act.md",
+    "theories/becoming/results/records/the-last-change-of-a-run.md",
+    "theories/becoming/results/records/the-move-alone-underdetermines.md",
+    "theories/becoming/results/records/the-run-classes-and-widening.md",
+    "theories/becoming/results/records/the-split-that-makes-sense.md",
+    "theories/becoming/results/records/the-step-index-from-own-courses.md",
+    "theories/becoming/results/records/the-world-an-interleaving-builds.md",
+    "theories/becoming/results/records/threshold-in-the-state-plane.md",
+    "theories/becoming/results/records/thresholds-beyond-a-band.md",
+    "theories/becoming/results/records/thresholds-of-waiting.md",
+    "theories/becoming/results/records/tolerance-monotone-across-laws.md",
+    "theories/becoming/results/records/transmission-independent-where-it-binds.md",
+    "theories/becoming/results/records/transmission-is-inheritance-and-need.md",
+    "theories/becoming/results/records/two-rules-lock-together.md",
+    "theories/becoming/results/records/two-sided-regulation-and-late-reading.md",
+    "theories/becoming/results/records/typicality-by-counting.md",
+    "theories/becoming/results/records/unity-of-readings.md",
+    "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md",
+    "theories/becoming/results/records/valuing-what-is-left-at-any-worth.md",
+    "theories/becoming/results/records/valuing-what-is-left-at-the-horizon.md",
+    "theories/becoming/results/records/webs-with-a-recent-giving.md",
+    "theories/becoming/results/records/weights-count-situations.md",
+    "theories/becoming/results/records/weights-within-a-ratio-agree-past-it.md",
+    "theories/becoming/results/records/what-a-center-can-know-by-a-step.md",
+    "theories/becoming/results/records/what-a-commuting-law-keeps-apart.md",
+    "theories/becoming/results/records/what-a-cut-loses.md",
+    "theories/becoming/results/records/what-a-finite-history-refutes.md",
+    "theories/becoming/results/records/what-a-finite-stretch-verifies.md",
+    "theories/becoming/results/records/what-a-law-of-the-whole-and-no-part-takes.md",
+    "theories/becoming/results/records/what-a-method-comes-to-say-in-the-limit.md",
+    "theories/becoming/results/records/what-a-pools-acts-respond-to.md",
+    "theories/becoming/results/records/what-a-rise-draws-from-beyond.md",
+    "theories/becoming/results/records/what-an-extrapolation-given-nothing-fixes.md",
+    "theories/becoming/results/records/what-an-optimum-does-beyond-what-couples-in.md",
+    "theories/becoming/results/records/what-bounds-offspring-numbers.md",
+    "theories/becoming/results/records/what-dependence-alone-carries-of-a-level.md",
+    "theories/becoming/results/records/what-discrete-steps-and-whole-amounts-represent.md",
+    "theories/becoming/results/records/what-finitely-many-labels-fix.md",
+    "theories/becoming/results/records/what-pooled-coupling-reaches.md",
+    "theories/becoming/results/records/what-position-reads.md",
+    "theories/becoming/results/records/what-self-concern-alone-ranks.md",
+    "theories/becoming/results/records/what-taking-all-excludes.md",
+    "theories/becoming/results/records/what-the-claims-do-not-read.md",
+    "theories/becoming/results/records/what-the-dynamics-leave-open.md",
+    "theories/becoming/results/records/what-the-step-across-standpoints-reaches.md",
+    "theories/becoming/results/records/what-training-installs.md",
+    "theories/becoming/results/records/when-the-runs-of-a-process-settle.md",
+    "theories/becoming/results/records/where-a-formations-acts-return.md",
+    "theories/becoming/results/records/where-a-level-couples.md",
+    "theories/becoming/results/records/where-a-move-is-formed.md",
+    "theories/becoming/results/records/where-a-rising-take-ends.md",
+    "theories/becoming/results/records/where-a-run-goes-on.md",
+    "theories/becoming/results/records/where-a-run-of-a-regime-comes-to-rest.md",
+    "theories/becoming/results/records/where-novelty-gain-comes-from.md",
+    "theories/becoming/results/records/where-two-courses-rejoin.md",
+    "theories/becoming/results/records/whether-a-loop-closes-a-difference.md",
+    "theories/becoming/results/records/which-links-a-closure-needs.md",
+    "theories/becoming/results/records/whole-and-regions-and-bounded-centers.md",
+    "theories/becoming/results/records/whole-drawing-beyond-renewal-ends.md",
+    "theories/becoming/results/records/whole-law-of-counting.md",
+    "theories/becoming/results/records/widening-along-a-reading.md",
+    "theories/becoming/results/records/widening-as-what-every-positive-weighting-ranks.md",
+    "theories/becoming/results/records/wisdom-root-without-axiom.md"
+  ],
+  "verification_errors": []
+}

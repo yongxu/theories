@@ -316,12 +316,12 @@ class Drawing(unittest.TestCase):
 
     def test_fronts_carry_the_short_key_under_the_picture(self):
         s = spine.spec()
-        for path, lang in (('theories/becoming/THE-THEORY-OF-BECOMING.md', 'en'),
-                           ('theories/becoming/THE-THEORY-OF-BECOMING.zh.md', 'zh')):
+        for path, lang in (('theories/becoming/topics/THE-THEORY-OF-BECOMING.md', 'en'),
+                           ('theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md', 'zh')):
             text = (ROOT / path).read_text(encoding='utf-8')
             key = spine.picture_key(s, lang, path)
             self.assertIn(key, text, path)
-            self.assertGreater(text.index(key), text.index('](results/spine'), path)  # the picture first, its key under it
+            self.assertGreater(text.index(key), text.index('](../results/spine'), path)  # the picture first, its key under it
             self.assertNotIn(spine.how_to_read(s, lang), text, path)  # the full paragraph is THEORY-GRAPH's
         for path, svg in (('theories/becoming/ONE-PAGE.md', 'results/four-intuitions.svg'),
                           ('theories/becoming/ONE-PAGE.zh.md', 'results/four-intuitions.zh.svg')):

@@ -1,0 +1,41 @@
+{
+  "id": "w-viability-cone",
+  "owner": "WS",
+  "aliases": [
+    "viability-cone"
+  ],
+  "cases": [],
+  "name": {
+    "en": "Viability Lives in the Cone Between Blindness and Exhaustion",
+    "zh": "和实生物"
+  },
+  "statement": {
+    "en": "Partitions too coarse collapse from blindness; partitions too fine collapse from observation and coordination upkeep. In the modeled cone, viability requires `floor + V_O(b) + ifaceDraw(O) ≤ reserve`.",
+    "zh": "切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。"
+  },
+  "crest": {
+    "text": "过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。",
+    "coined": true
+  },
+  "order": 6,
+  "lean_anchors": [
+    "GenerativeViability.boundary_sweet_spot_sandwich",
+    "GenerativeViability.headroom_gated_refinement_bound_and_kernel",
+    "GenerativeViability.inductiveRenewSafe_gives_certificate"
+  ],
+  "record_ids": [
+    "generative-viability-core"
+  ],
+  "premises_en": "Finite/discrete action headroom `V_O`, monotone interface upkeep `ifaceDraw(O)`, headroom-gated refinement, or discrete finite-support variational bridge (`τ = 0` L1 minimax vs. `τ = 1` variational free energy + upkeep).",
+  "premises_zh": "有限离散动作余裕 `V_O`、单调接口代价 `ifaceDraw(O)`、余裕门控精细化，或离散有限支集变分桥（`τ = 0` 还原 L1 极小极大，`τ = 1` 还原变分自由能加接口维护代价）。",
+  "failure_wall_en": "In our 880-episode generative-viability benchmark (`v2.3.0`), adaptive open viability beat fixed baselines on `H1`/`H2`/`H4` (`p ≤ 5.96e-8`), yet `H3` (`0.550 < 0.700`, conservative lag-floor probe withholding) and `H5` (`27/40 = 0.675 < 0.700`) missed their pre-registered bars and remain recorded as `DEFEATED`.",
+  "failure_wall_zh": "在 880 回合的开放存活性压测（`v2.3.0`）中，动态开放方案赢下 `H1`/`H2`/`H4`，但 `H3`（因保守下界抑制探针，`0.550 < 0.700`）与 `H5`（`27/40` 差 1 种子）均未过预注册门槛，原样保留为 `DEFEATED`。",
+  "true_overlap_en": "Persistence requires holding enough differentiation to avoid fatal conflations without spending more upkeep than renewal can pay.",
+  "true_overlap_zh": "存续要求保留足够区分度以避开致命盲区，同时不让维护区分的开销压垮再生。",
+  "true_divergence_en": "Classical `和` carries aesthetic and ethical fullness beyond partition cones; conversely, our lab showed conservative gating itself can under-explore (`H3` defeat).",
+  "true_divergence_zh": "古典「和」蕴含审美与伦理丰度；反之，实验也揭示了保守门控本身会导致探索不足（`H3` 未达标）。",
+  "diagnostic_question_en": "Where is this system currently failing—too coarse (blind to real differences) or too fine (bleeding headroom on overhead)?",
+  "diagnostic_question_zh": "这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？",
+  "register": "formal",
+  "non_canonical": false
+}

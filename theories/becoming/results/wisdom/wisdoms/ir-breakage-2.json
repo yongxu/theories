@@ -1,0 +1,24 @@
+{
+  "id": "ir-breakage-2",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Universal Base-Norm Data-Processing Inequality (DPI)",
+    "zh": "普适基范数数据处理不等式（DPI）"
+  },
+  "statement": {
+    "en": "Classical Markov kernels (positive, linear, unit-preserving) contract total-variation distance directly via 5-line `baseDist_dpi` (`baseNorm = ℓ¹`). / CPTP Kraus channels (positive, linear, trace-preserving) contract quantum trace distance directly via the identical `baseDist_dpi` with zero spectral or Cholesky detour.",
+    "zh": "经典马尔可夫核（保正、线性、保单位）直接经由五行 `baseDist_dpi` 收缩全变差距离（`baseNorm = ℓ¹`）。 / CPTP Kraus 信道（保正、线性、保迹）直接经由同一条 `baseDist_dpi` 收缩量子迹距，无须谱分解或 Cholesky 绕道。"
+  },
+  "lean_anchors": [
+    "OperationalSpace.OperationalChannel.baseDist_dpi",
+    "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+    "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm"
+  ],
+  "record_ids": [
+    "universal-process-kernel-and-classicality-separations"
+  ],
+  "quadrant": "Q1-Universal"
+}

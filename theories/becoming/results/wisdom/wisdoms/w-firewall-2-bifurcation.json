@@ -1,0 +1,52 @@
+{
+  "id": "w-firewall-2-bifurcation",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Theorems",
+    "zh": "防火墙 2 自动双分与古典智慧机制定理"
+  },
+  "statement": {
+    "en": "Twenty-seven Init-only (0-axiom) Lean theorems in daoli-l2/WisdomFirewallBifurcation.lean proving closure of ParamIndep across connectives and modal operators, automatic non-entailment for mechanistic DAG expressions without normative ancestors, and concrete classical wisdom dichotomies.",
+    "zh": "位于 daoli-l2/WisdomFirewallBifurcation.lean 的 27 条零公理 Init 定理，证明参数独立性 ParamIndep 在联结词与模态算子下的封闭性、不含规范祖先的机制 DAG 自动满足不蕴含定理，以及具体古典智慧双分机制。"
+  },
+  "lean_anchors": [
+    "WisdomFirewallBifurcation.paramIndep_top",
+    "WisdomFirewallBifurcation.paramIndep_bot",
+    "WisdomFirewallBifurcation.paramIndep_neg",
+    "WisdomFirewallBifurcation.paramIndep_conj",
+    "WisdomFirewallBifurcation.paramIndep_disj",
+    "WisdomFirewallBifurcation.paramIndep_imp",
+    "WisdomFirewallBifurcation.paramIndep_forall",
+    "WisdomFirewallBifurcation.paramIndep_exists",
+    "WisdomFirewallBifurcation.paramIndep_box",
+    "WisdomFirewallBifurcation.paramIndep_closed",
+    "WisdomFirewallBifurcation.paramIndep_gfp",
+    "WisdomFirewallBifurcation.usesNormative_false_paramIndep",
+    "WisdomFirewallBifurcation.mech_dag_cannot_entail_normative",
+    "WisdomFirewallBifurcation.normative_sensitive_requires_eth_ancestor",
+    "WisdomFirewallBifurcation.syntactic_eth_not_sufficient_witness",
+    "WisdomFirewallBifurcation.dual_aspect_splitting",
+    "WisdomFirewallBifurcation.cheng_vs_wei_dichotomy",
+    "WisdomFirewallBifurcation.qian_vs_ao_blindspot",
+    "WisdomFirewallBifurcation.nat_not_succ_le",
+    "WisdomFirewallBifurcation.reserve_strict_drain_bound",
+    "WisdomFirewallBifurcation.jian_gfp_viability",
+    "WisdomFirewallBifurcation.tan_infinite_excess_impossible",
+    "WisdomFirewallBifurcation.ren_you_dual_splitting_witness",
+    "WisdomFirewallBifurcation.ji_xiong_hui_lin_lattice",
+    "WisdomFirewallBifurcation.jie_ding_hui_chain",
+    "WisdomFirewallBifurcation.fang_bei_jiu_clock_law",
+    "WisdomFirewallBifurcation.zhong_yong_boundary_balance"
+  ],
+  "record_ids": [
+    "evaluative-independence-universal",
+    "daoli-native-glyph-math-spine"
+  ],
+  "aliases": [
+    "wisdom-firewall-bifurcation"
+  ],
+  "source_module": "daoli-l2/WisdomFirewallBifurcation.lean"
+}

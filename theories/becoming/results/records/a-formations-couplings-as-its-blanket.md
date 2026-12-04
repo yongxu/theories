@@ -121,7 +121,7 @@ The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchho
 | integration | [REVIEW-UE28-LEAN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue28-a-formations-level-as-the-internal-part/REVIEW-UE28-LEAN.md) | — |
 | integration | [REVIEW-UE28-LANDING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue28-a-formations-level-as-the-internal-part/REVIEW-UE28-LANDING.md) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
-| integration | [FREE-ENERGY-PRINCIPLE.md](../../FREE-ENERGY-PRINCIPLE.md) | — |
+| integration | [FREE-ENERGY-PRINCIPLE.md](../../topics/FREE-ENERGY-PRINCIPLE.md) | — |
 | proof | [LimitVerification.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LimitVerification.lean) | `Becoming.Limit.and_congr2` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 

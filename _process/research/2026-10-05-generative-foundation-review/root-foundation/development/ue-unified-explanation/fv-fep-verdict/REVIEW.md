@@ -1,6 +1,6 @@
 # FV: the reader's findings and what was done with each
 
-4 November 2026. AI-written (a Claude Code session; no person has checked it). One reader other than the author, an independent AI reader, read FV's change against [the free-energy principle's page](../../../../../../../theories/becoming/FREE-ENERGY-PRINCIPLE.md). It read only. About four minutes to read.
+4 November 2026. AI-written (a Claude Code session; no person has checked it). One reader other than the author, an independent AI reader, read FV's change against [the free-energy principle's page](../../../../../../../theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md). It read only. About four minutes to read.
 
 **The finding FV answers.** The Names session raised it while cutting the sciences front, and the coordinator put it to the page's owner. [08 §8](../../../../../../../theories/becoming/chapters/08-METHOD.md#known-results) split contained frameworks into two groups: those the theory reaches farther than, and those with which it is level or states less. It named the free-energy principle in neither. Read right after the sentence giving the principle's containment five third parts, it placed the principle wholly on the farther side. The page itself says the theory "states nothing yet of densities, continuous time or deep models". For the account's most cited neighbour, this leads a reader to believe the account subsumes the principle, which is false. So the fix lands now rather than in the batched pass.
 

@@ -39,6 +39,34 @@ class Registry(unittest.TestCase):
             self.assertTrue(t.get('en') and t.get('zh'), t['step'])
 
 
+class RosettaFramings(unittest.TestCase):
+    def test_links_require_a_known_framing_language_position_and_wisdom(self):
+        link = dict(saying='s-gloss', wisdom='w-demo', relation='paradigm-gloss',
+                    paradigm='modern_science', language='en', position=0)
+        for changes in ({}, {'paradigm': 'other'}, {'language': 'eng'}, {'position': True},
+                        {'position': 1.5}, {'position': -1}, {'wisdom': 'law'}, {'saying': 's-absent'}):
+            with self.subTest(changes=changes):
+                report = wisdom.Report()
+                wisdom.check_links([('links', {**link, **changes})], REG, {'s-gloss'}, {'law'}, report,
+                                   wisdoms={'w-demo': {}})
+                self.assertEqual(bool(report.errors), bool(changes), report.errors)
+
+    def test_curated_page_joins_bilingual_framings_in_order(self):
+        from tools.research import daoli_rosetta
+        folder = str(Path(wisdom.PASSES, 'r-rosetta'))
+        report = wisdom.Report()
+        rows = wisdom.gather(folder, report)
+        conn = sqlite3.connect(':memory:')
+        self.addCleanup(conn.close)
+        wisdom.index_tables(conn, {folder: rows}, REG, set(), checks={}, wisdoms=wisdom.load_wisdoms())
+        for row in daoli_rosetta.load_store_rosetta()['invariants']:
+            page = wisdom.curated_wisdom_page(conn, 'w-' + row['id'])
+            for paradigm, versions in row['paradigms'].items():
+                self.assertIn(wisdom._table_row(daoli_rosetta.PARADIGMS[paradigm],
+                                               wisdom.gloss_text(versions['en']), wisdom.gloss_text(versions['zh'])), page)
+        self.assertEqual(wisdom.gloss_text('[THEWAY.md](../../THEWAY.md) 合与化'), 'THEWAY.md 合与化')
+
+
 class TextRule(unittest.TestCase):
     def test_canonical_equivalents_alike_compatibility_ideographs_distinct(self):
         self.assertEqual(wisdom.canon('ά'), wisdom.canon('ά'))      # Greek oxia and tonos
@@ -298,7 +326,9 @@ class IndexAndPages(unittest.TestCase):
             conn = self.build(d)
             out = Path(d, 'pages')
             wisdom.write_pages(str(out), conn, d)
-            text = (out / 'frontier.md').read_text(encoding='utf-8')
+            conn.execute("INSERT INTO wisdom_link(saying,wisdom,pass,is_record,relation,origin,link_id) "
+                         "VALUES ('s-gloss','w-demo','r-rosetta',0,'paradigm-gloss','pass',100)")
+            text = wisdom.frontier_page(conn)
             self.assertIn('| agreement | 1 | 33% |', text)
             self.assertIn('| contrary-reading | 1 | 33% |', text)
             self.assertIn('(frontier.md)', (out / 'README.md').read_text(encoding='utf-8'))
@@ -659,7 +689,8 @@ class CuratedWisdomNodesStage3(unittest.TestCase):
         (wdir / 'passes' / 'r-demo').mkdir(parents=True)
         (wdir / 'wisdoms').mkdir(parents=True)
         (wdir / 'passes' / 'r-demo' / 'read.json').write_text(json.dumps({
-            'id': 'r-demo', 'reader': 'WD', 'date': '2026-12-03', 'scope': 'demo', 'method': 'cited',
+            'id': 'r-demo', 'register': 'translation', 'non_canonical': True, 'target_ref': 'theories/becoming/results/records',
+            'reader': 'WD', 'date': '2026-12-03', 'scope': 'demo', 'method': 'cited',
             'absent': [], 'summary': {'en': 'demo', 'zh': '示例'},
         }), encoding='utf-8')
         jsonl(wdir / 'passes' / 'r-demo' / 'sayings.jsonl', [saying('s-chinese-demo')])
@@ -676,6 +707,8 @@ class CuratedWisdomNodesStage3(unittest.TestCase):
             # 1. Typed standing, dangling record, states without why, copied statement -> all errors
             wp.write_text(json.dumps({
                 'id': 'w-demo',
+                'register': 'translation',
+                'non_canonical': True,
                 'name': {'en': 'Demo', 'zh': '示例'},
                 'statement': {'en': 'A bounded draw within renewal keeps the base alive.', 'zh': '有界索取保本。'},
                 'standing': 'anchored',
@@ -693,6 +726,8 @@ class CuratedWisdomNodesStage3(unittest.TestCase):
             # 2. Unchecked states -> computed standing stays in-part (never anchored without second reader)
             good_unchecked = {
                 'id': 'w-demo',
+                'register': 'translation',
+                'non_canonical': True,
                 'name': {'en': 'Demo', 'zh': '示例'},
                 'statement': {'en': 'Keeping draws inside renewal preserves a finite base.', 'zh': '索取不逾再生则本存。'},
                 'cases': [{'record': 'law-a', 'role': 'states', 'read': 'r-demo', 'why': 'States the core bound.'}],
@@ -728,6 +763,50 @@ class CuratedWisdomNodesStage3(unittest.TestCase):
             readme_md = (out / 'README.md').read_text(encoding='utf-8')
             self.assertIn('## Curated wisdoms (Stage 3)', readme_md)
             self.assertIn('[Demo (示例)](w-demo.md)', readme_md)
+
+
+class RegisterSchemaValidation(unittest.TestCase):
+    def test_mutually_exclusive_register_rules(self):
+        # Valid entries for all 4 registers
+        valid_cases = [
+            {'register': 'formal', 'lean_anchors': ['Becoming.Modal.box'], 'record_ids': ['rec-1']},
+            {'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'REFUTED'},
+            {'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'UNREFUTED_ON_PREFIX'},
+            {'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'UNDECIDED'},
+            {'register': 'normative', 'lean_anchors': []},
+            {'register': 'translation', 'non_canonical': True, 'target_ref': 'theories/becoming/results/records'},
+        ]
+        for entry in valid_cases:
+            rep = wisdom.Report()
+            wisdom.validate_register_entry(
+                entry, 'test', rep, rec_statuses={'rec-1': 'recorded-checked'}, verified_decls={'Becoming.Modal.box'}
+            )
+            self.assertEqual(rep.errors, [], (entry, rep.errors))
+
+        # Invalid entries across all 4 registers
+        invalid_cases = [
+            ({}, 'missing register'),
+            ({'register': 'unknown'}, 'single value'),
+            ({'register': 'formal', 'lean_anchors': [], 'record_ids': ['rec-1']}, 'non-empty lean_anchors'),
+            ({'register': 'formal', 'lean_anchors': ['Missing.thm'], 'record_ids': ['rec-1']}, 'unverified lean_anchor'),
+            ({'register': 'formal', 'lean_anchors': ['Becoming.Modal.box'], 'record_ids': ['open-rec']}, 'non-passed status'),
+            ({'register': 'formal', 'non_canonical': True, 'lean_anchors': ['Becoming.Modal.box'], 'record_ids': ['rec-1']}, 'non_canonical=true'),
+            ({'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'VALID'}, 'forbids verdict'),
+            ({'register': 'empirical', 'protocol': 'p', 'falsifier': 'f', 'verdict': 'CERTIFIED'}, 'forbids verdict'),
+            ({'register': 'empirical', 'protocol': '', 'falsifier': 'f', 'verdict': 'UNDECIDED'}, 'non-empty protocol'),
+            ({'register': 'normative', 'lean_anchors': ['Becoming.Modal.box']}, 'hard-locks lean_anchors == []'),
+            ({'register': 'normative'}, 'hard-locks lean_anchors == []'),
+            ({'register': 'translation', 'non_canonical': False, 'target_ref': 'x'}, 'non_canonical == true'),
+            ({'register': 'translation', 'non_canonical': True}, 'canonical target pointer'),
+        ]
+        for entry, substr in invalid_cases:
+            rep = wisdom.Report()
+            wisdom.validate_register_entry(
+                entry, 'test', rep,
+                rec_statuses={'rec-1': 'recorded-checked', 'open-rec': 'open'},
+                verified_decls={'Becoming.Modal.box'},
+            )
+            self.assertTrue(any(substr in e for e in rep.errors), (entry, substr, rep.errors))
 
 
 if __name__ == '__main__':

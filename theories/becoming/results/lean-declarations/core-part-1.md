@@ -1013,7 +1013,7 @@ Contains 32 textual `#print axioms` commands; their results belong to the origin
 <details>
 <summary>AffectiveAttractorsPhaseTransitions.lean — 14 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean) · [Theory](../../topics/AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean`
 
@@ -1046,7 +1046,7 @@ Definitions and types:
 <details>
 <summary>HeadlineContracts.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean) · [Theory](../../ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean) · [Theory](../../topics/ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean`
 
@@ -1467,7 +1467,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>CognitiveAttractorsPhaseTransitions.lean — 24 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean) · [Theory](../../topics/AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean`
 
@@ -1695,7 +1695,7 @@ Imports: `DualityBridges`, `SurvivalDistinguishability`
 <details>
 <summary>DaoliL2.lean — 24 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean) · [Theory](../../DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean) · [Theory](../../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean`
 
@@ -1740,7 +1740,7 @@ Contains 20 textual `#print axioms` commands; their results belong to the origin
 <details>
 <summary>DaoliL2Core.lean — 16 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean) · [Theory](../../DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean) · [Theory](../../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean`
 
@@ -1777,7 +1777,7 @@ Contains 12 textual `#print axioms` commands; their results belong to the origin
 <details>
 <summary>DaoliL2Periphery.lean — 8 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean) · [Theory](../../DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean) · [Theory](../../daoli/DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean`
 
@@ -1803,7 +1803,7 @@ Contains 8 textual `#print axioms` commands; their results belong to the origina
 <details>
 <summary>DaoliNativePeriphery.lean — 46 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · [Theory](../../DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · [Theory](../../daoli/DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean`
 
@@ -1870,7 +1870,7 @@ Contains 10 textual `#print axioms` commands; their results belong to the origin
 <details>
 <summary>DaoliNativeSynthesis.lean — 44 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · [Theory](../../DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · [Theory](../../daoli/DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean`
 
@@ -1935,7 +1935,7 @@ Contains 10 textual `#print axioms` commands; their results belong to the origin
 <details>
 <summary>WisdomFirewallBifurcation.lean — 31 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) · [Theory](../../DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) · [Theory](../../daoli/DAOLI-GLYPH-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean`
 

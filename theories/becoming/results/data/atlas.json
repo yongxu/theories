@@ -11113,7 +11113,7 @@
      "records": [
       "division-by-exclusive-footprints"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "to_law": "Becoming.Flow.level_kept_of_plans",
      "drops": [
       "flow-joint-excess"
@@ -11211,7 +11211,7 @@
    },
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -14474,7 +14474,7 @@
      "records": [
       "coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "drops": [
       "optimum-coupled-coupling-below-need"
      ],
@@ -14541,7 +14541,7 @@
    },
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -15011,7 +15011,7 @@
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-several-optimizers-drain-by-their-joint-capacity",
     "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -15968,7 +15968,7 @@
     "theories/becoming/chapters/05-COLLECTIVES.md#r-a-weighting-faster-than-renewal-ends-the-base",
     "theories/becoming/chapters/05-COLLECTIVES.md#r-optima-rebuild-a-depleted-base",
     "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -16358,7 +16358,7 @@
      "records": [
       "a-step-coupling-keeps-at-every-horizon"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "to_law": "Becoming.Optimum.frontier_keeps_stepwise",
      "drops": [
       "optimum-rising-drawn"
@@ -17197,7 +17197,7 @@
      "records": [
       "what-a-rise-draws-from-beyond"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "to_law": "Becoming.Flow.Balances.kept_of_restrained",
      "drops": [
       "web-broken"
@@ -17351,7 +17351,7 @@
     "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
     "theories/becoming/chapters/05-COLLECTIVES.md#r-raising-what-couples-in-draws-from-beyond",
     "theories/becoming/chapters/05-COLLECTIVES.md#r-a-rise-past-the-inflow-is-drawn-from-beyond",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -21899,7 +21899,7 @@
     "theories/becoming/chapters/02-MAP.md#r-two-rules-lock-together",
     "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
     "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -22146,7 +22146,7 @@
      "records": [
       "closed-capture"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "drops": [
       "closedcapture-unread"
      ],
@@ -22264,7 +22264,7 @@
     "theories/becoming/chapters/02-MAP.md#r-closed-capture",
     "theories/becoming/chapters/02-MAP.md#r-rules-that-change-themselves-in-the-grammar",
     "theories/becoming/chapters/02-MAP.md#t7",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -22909,7 +22909,7 @@
      "records": [
       "shaping-the-rule-selected-by-what-comes-back"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "drops": [
       "ruleshaping-covers"
      ],
@@ -23116,7 +23116,7 @@
     "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
     "theories/becoming/chapters/02-MAP.md#r-shaping-selected-among-groups",
     "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -23381,7 +23381,7 @@
      "records": [
       "loss-read-in-time-by-the-others"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "drops": [
       "closedcapture-unread"
      ],
@@ -23571,7 +23571,7 @@
     "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
     "theories/becoming/chapters/02-MAP.md#t7",
     "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -24020,7 +24020,7 @@
    "sources": [
     "theories/becoming/chapters/02-MAP.md#r-loss-read-in-time-by-the-others",
     "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -31081,7 +31081,7 @@
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-a-pool-that-recruits-through-itself",
     "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -33238,7 +33238,7 @@
      "records": [
       "thresholds-of-waiting"
      ],
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "drops": [
       "tolerance-spares-none"
      ],
@@ -33348,7 +33348,7 @@
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
     "theories/becoming/chapters/05-COLLECTIVES.md#r-tolerance-monotone-across-laws",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -41039,7 +41039,7 @@
    "beyond": null,
    "sources": [
     "theories/becoming/chapters/07-SIGNIFICANCE.md#r-where-the-possible-grows",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
    ],
    "standing_without_record": null,
    "premises": [
@@ -49266,7 +49266,7 @@
    },
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
    ],
    "standing_without_record": null,
    "premises": [
@@ -49419,7 +49419,7 @@
    "beyond": null,
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-division-by-exclusive-footprints",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
     "theories/becoming/chapters/01-ROOT.md#r-exclusive-footprint-support"
    ],
    "standing_without_record": null,
@@ -49758,14 +49758,14 @@
     },
     {
      "en": "It is one optimizer's law, not a collective exit as it stands.",
-     "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+     "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     }
    ],
    "valence": "none asserted",
    "beyond": null,
    "sources": [
     "theories/becoming/chapters/05-COLLECTIVES.md#r-a-step-coupling-keeps-at-every-horizon",
-    "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
     "theories/becoming/chapters/05-COLLECTIVES.md#r-steps-met-again-after-a-fall"
    ],
    "standing_without_record": null,
@@ -76349,7 +76349,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76370,7 +76370,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76430,7 +76430,7 @@
    "open": [
     {
      "en": "Whether biological affective circuits or deployed AI routers satisfy the modeled crossed-regime and metabolic-cost premises (Firewall 1; synthetic A1 lab preserved H-A1-1 UNEXPECTED because ScalarUtility survived 31/80 = 0.3875 above its strict 0.25 cap).",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
     }
    ],
    "valence": "none asserted",
@@ -76438,8 +76438,8 @@
     "en": "Any micro-state difference collapsed into the same coarse affect code receives identical router actions and cannot be separated by any code-closed certificate."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
    ],
    "standing_without_record": null,
    "premises": [],
@@ -76527,7 +76527,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76548,7 +76548,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76608,7 +76608,7 @@
    "open": [
     {
      "en": "Frozen A2 lab tests repair vs. unrepaired-mismatch reserve loss (and single-parameter noisy-cue collapse 72/80 at cue_accuracy = 0.50) without mutating future plant cue generation, so empirical separation of active port closure from passive neglect remains open beyond Lean E3.3.",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
     }
    ],
    "valence": "none asserted",
@@ -76616,8 +76616,8 @@
     "en": "Once activeImmuneReject closes portOpen := false or activeSelfBlindingLoop erases coordinate 2, ongoing mismatch and reserve exhaustion fall outside every subsequent observation."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
    ],
    "standing_without_record": null,
    "premises": [],
@@ -76702,7 +76702,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76723,7 +76723,7 @@
      "records": [
       "affective-attractors-and-moral-alignment"
      ],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": [
       {
        "record": "affective-attractors-and-moral-alignment",
@@ -76784,7 +76784,7 @@
    "open": [
     {
      "en": "In Lean E7.1, both orbits start at x_init; escaping an already-trapped low-trust basin via an exogenous bilateral repair pulse crossing x* is tested in synthetic Lab A3a (80/80 recovered vs. 80/80 trapped) and awaits real-world empirical testing (Firewall 1).",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
     }
    ],
    "valence": "none asserted",
@@ -76792,8 +76792,8 @@
     "en": "Under lam = 1 freeze, real world drift w_t continues uncoupled outside the frozen appraisal; in bistable distrust hysteresis, a benign partner's return remains unreached unless an exogenous repair pulse crosses x*."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
    ],
    "standing_without_record": null,
    "premises": [],
@@ -76854,7 +76854,7 @@
      },
      "strength": "sufficient",
      "records": [],
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
      "standing": []
     }
    ],
@@ -76882,7 +76882,7 @@
    "open": [
     {
      "en": "H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models.",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
     }
    ],
    "valence": "none asserted",
@@ -76890,8 +76890,8 @@
     "en": "A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
    "standing_without_record": "argued",
@@ -76978,7 +76978,7 @@
    "open": [
     {
      "en": "H-C2-1 distinguishes emulation, sabotage and the positional race in the synthetic plant; WALL_C2 shows that unbounded learning effort also collapses. Transfer to human rank incentives and adaptive changes of beta remains open.",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
     }
    ],
    "valence": "none asserted",
@@ -76986,8 +76986,8 @@
     "en": "A positional score can prefer damage to both parties because it reads their difference; equal rank can persist throughout joint depletion."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
    "standing_without_record": "argued",
@@ -77076,7 +77076,7 @@
    "open": [
     {
      "en": "H-C3/H-C4 test the synthetic mechanisms. WALL_C3 defeats reliance on deceptive partner signals; WALL_C4 records reserve exhaustion under reckless interrogation even with monitoring. Real-world identification, adequate probe budgets and care incentives remain empirical questions.",
-     "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+     "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
     }
    ],
    "valence": "none asserted",
@@ -77084,8 +77084,8 @@
     "en": "Sealed inquiry removes the evidence that could correct suspicion. Accurate extraction can instead read the partner perfectly while treating its depleted reserve as irrelevant to the selector."
    },
    "sources": [
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-    "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+    "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
    "standing_without_record": "argued",
@@ -122003,7 +122003,7 @@
     "theories/becoming/results/atlas/families/c.md#closed-capture",
     "theories/becoming/results/atlas/TERRAIN.md#c-capture-of-the-selection",
     "theories/becoming/results/atlas/PREMISES.md#selection-selectsthrough",
-    "theories/becoming/USES-EXAMPLES.md#auditing-a-language-model-judge"
+    "theories/becoming/topics/USES-EXAMPLES.md#auditing-a-language-model-judge"
    ],
    "computed": [
     {
@@ -123576,8 +123576,8 @@
     "theories/becoming/chapters/06-CLASSICAL-TEXTS.md: lines 170-176, 204, 394-416, 429, 448, 565-582, 589, 617",
     "theories/becoming/chapters/07-SIGNIFICANCE.md: lines 9-14, 219-222, 516-534, 542, 583-585, 664-672, 702, 734-735, 767, 778, 795-804",
     "theories/becoming/chapters/08-METHOD.md: lines 507, 606, 610-616, 701-712",
-    "theories/becoming/FREE-ENERGY-PRINCIPLE.md: lines 43, 60",
-    "theories/becoming/COLLECTIVE-DIRECTION.md: line 126",
+    "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md: lines 43, 60",
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md: line 126",
     "theories/becoming/review/ALIGNMENT.md: lines 10, 303, 307; review/PHILOSOPHY.md: lines 179, 184",
     "GLOSSARY.md: rows 理, boundary, meta-attractor, center",
     "theories/becoming/history/VALUATION-DEVELOPMENT.md: lines 1-32, as history",
@@ -124096,8 +124096,8 @@
     "theories/becoming/chapters/02-MAP.md, long lines cut: the merge law's first part, the recorder theorem and its two readings, the row on forgetting, T7's opening, frozen test and reading",
     "theories/becoming/chapters/05-COLLECTIVES.md, long lines cut: relative position, the reading on the proxy problem, re-optimizing above a renewal, what pooled coupling reaches, the reading on a shared interface",
     "theories/becoming/chapters/01-ROOT.md: the definition of a class and its reading",
-    "theories/becoming/COLLECTIVE-DIRECTION.md: its header, the answer in brief, §1, §6, §7, §8",
-    "theories/becoming/ONE-ARGUMENT.md: its header; theories/becoming/review/README.md: to 'What is asked'; GLOSSARY.md: its opening and the rows on generation, widening, C, 生生 and standing",
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md: its header, the answer in brief, §1, §6, §7, §8",
+    "theories/becoming/topics/ONE-ARGUMENT.md: its header; theories/becoming/review/README.md: to 'What is asked'; GLOSSARY.md: its opening and the rows on generation, widening, C, 生生 and standing",
     "theories/becoming/ONE-PAGE.zh.md, its opening paragraphs only",
     "theories/becoming/results/records: hypotheses and does_not_show, cut to 300 and 600 characters, of what-a-summary-keeps, coupling-closures-of-training-pipelines and what-would-give-c; one change-log line of becoming-spine-instances",
     "For the labels of this file: 02's recorder theorem and its readings; 05 §10's last reading and the paragraph before it; 08 §6 to the theorem on type formation; 08's reading of the work by its own laws; 06's paragraph on its restatement's standing; each cited record's status and kind"
@@ -124558,7 +124558,7 @@
    },
    "read": [
     "theories/the-fork-and-cooperative-infrastructure/README.md: in full",
-    "theories/becoming/COLLECTIVE-DIRECTION.md: in full",
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md: in full",
     "theories/becoming/chapters/05-COLLECTIVES.md: §3 and §10 to §12, What this chapter does not show, Open, the readings of §5; long laws cut at length",
     "theories/becoming/chapters/07-SIGNIFICANCE.md: §3.3 from route (b) to its last reading, §5 and §6 (long passages cut at length), T4, T5 and the start of T8, What this chapter does not show",
     "theories/becoming/chapters/02-MAP.md: §9's readings and T7 (long passages cut), the table of the two grains",
@@ -127438,7 +127438,7 @@
     "Record JSON, fields statement, hypotheses, does_not_show, correspondence: several-optimizers-drain-by-their-joint-capacity, relative-position-is-zero-sum, a-race-for-position-draws-everything, shaping-the-rule-selected-by-what-comes-back; statement, does_not_show and correspondence only: when-complying-when-read-is-best, shaping-selected-among-groups, coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it, selection-with-returns-to-groupmates, what-readings-fix-of-the-unread, shaping-read-by-readers-drawn-from-the-selected"
    ],
    "skimmed": [
-    "theories/becoming/FREE-ENERGY-PRINCIPLE.md: lines 13, 25, 35, 43, the table's rows on forbidden statements and the habit, by grep; its table counted",
+    "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md: lines 13, 25, 35, 43, the table's rows on forbidden statements and the habit, by grep; its table counted",
     "Record JSON does_not_show and correspondence only: readers-reading-readers, coupling-closures-of-training-pipelines, a-reading-informed-and-revalued, selection-through-couplings, what-an-optimum-does-beyond-what-couples-in, capture-by-counted-choices, what-a-set-point-optimum-does-beyond, what-the-dynamics-leave-open; correspondence only of alignment-approaches-under-the-selection-laws, a-narrowing-above-its-widening",
     "theories/becoming/review/SCIENCES.md S-17: its lines on the habit by grep; COLLECTIVE-DIRECTION.md: grep lines on lock",
     "record-index.tsv: titles filtered by mechanism (depend, replac, substitut, withdraw, exit, reader, influence, learn, model, belief, expect, reward, value, control, explor, develop, care, parent, memory, revis, confirm, self, predict, fixed, truth)"
@@ -127507,7 +127507,7 @@
      },
      {
       "what": "The free-energy principle claim by claim",
-      "where": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+      "where": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
       "extent": "A table of 15 rows; five statements forbidden, two weakly; five left open"
      },
      {
@@ -128851,7 +128851,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "part": "D45, Time",
      "role": "carries",
      "says": {
@@ -129271,7 +129271,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: coupling, response, time, resolution, pace, structure, all at once. Pace: a slow rule reads the fast level over a long enough stretch."
      },
@@ -129279,7 +129279,7 @@
      "part": "D45, Pace"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "In yeast driven past its fold, the regime's margin timed neither of the two breaks; in assessed fish stocks a margin read as a forecast ranks the risk but does not time it, and T1's own test failed there, with a giving law the same test showed wrong."
      },
@@ -129349,7 +129349,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: the six conditions rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes may count particular ones."
      },
@@ -129357,7 +129357,7 @@
      "part": "D45, §6's closing sentence"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
      "says": {
       "en": "Neither the continuation condition nor C alone orders a mixed pair; the practical comparison proposed here uses J1–J4, further premises, and other constraints, undertakings and held orders can also organize a choice."
      },
@@ -129420,7 +129420,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: 'Observation is the first condition, necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance.'"
      },
@@ -129588,7 +129588,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Reading [AI reading, D45]: 'who restrains stays contested. Positional goods stay zero-sum, and conserved stocks rivalrous.'"
      },
@@ -129825,7 +129825,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "'Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems.'"
      },
@@ -129891,7 +129891,7 @@
      "part": "the section's measure of the thesis"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "'Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems.'"
      },
@@ -130165,7 +130165,7 @@
      "role": "neighbour"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "'One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits (05 §12), and no actual institution is shown to meet its hypotheses; no field test of reform events is frozen'."
      },
@@ -130307,7 +130307,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "'No guarantee.' Always guaranteed: no. Achievable under stated conditions: yes, for named exits, 'each under its hypotheses, none shown to hold of an actual collective'."
      },
@@ -130676,7 +130676,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "part": "D45",
      "role": "carries",
      "says": {
@@ -130889,7 +130889,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits: restraint within the joint slack keeps a need met; its edge: where the rest outruns the renewal at a need of one, no weight on a reading of the condition from the rest's end on selects a member's restraint. Spare all one waits on: a formation that does gives from step 1 whatever the start; where none does, total withholding, once reached, stays."
      },
@@ -131495,7 +131495,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits from the loops that lock a collective, each in a table with its law, model and hypotheses, and its edge."
      },
@@ -131728,7 +131728,7 @@
      "part": "opening: formations within one unfolding"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: openness is a property of how rules keep changing, not of any rule chosen once; the alignment of the joint selection stated as conditions on how its rules are read and revised, not a final state."
      },
@@ -131849,7 +131849,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "The page does not show 'Anything of \"a collective of consciousness\": the theory's collectives are pools of couplings and readers counted by kind, and consciousness is open'."
      },
@@ -131912,7 +131912,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Nothing here says which changes keep it widening."
      },
@@ -132256,7 +132256,7 @@
      "part": "D67; D45"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "'One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits (05 §12), and no actual institution is shown to meet its hypotheses; no field test of reform events is frozen'."
      },
@@ -133380,7 +133380,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry. Reading [AI reading, D45]: positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -133616,7 +133616,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Enough of the situation is at once coupling by level, response, time, resolution, pace and structure. Observation is the first condition, necessary and not sufficient, and all six together still rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -136345,7 +136345,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "'the theory's collectives are pools of couplings and readers counted by kind, and consciousness is open'."
      },
@@ -138659,7 +138659,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI, D45]: 'a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening.' 'Nothing here says which changes keep it widening, or that any actual collective can make them.'"
      },
@@ -142970,7 +142970,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/FREE-ENERGY-PRINCIPLE.md#claim-by-claim",
+     "anchor": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md#claim-by-claim",
      "says": {
       "en": "Row: shared generative models give the shared narratives from which shared goals emerge (Friston, Ramstead and others 2024), read as a guarantee, is forbidden for preferences over one's own store, by a witness: holders of one model, each by least risk, can end the renewal they share."
      },
@@ -145812,7 +145812,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "§1: widening is a relation between two courses on which every such weighting agrees, not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one. The answer in brief: which course ranks above is the order a result takes as a hypothesis, and the page reads the question's generative direction by the dynamics a collective's course enters and leaves."
      },
@@ -146001,7 +146001,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems: positive-sum structure and real conflict; mixed comparisons stay unranked."
      },
@@ -146620,7 +146620,7 @@
     },
     {
      "record": "widening-as-what-every-positive-weighting-ranks",
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "Any type, finite listing, two-valued admission, natural weights (home, 07): one course widens another exactly when every additive weighting giving each listed item a weight above zero weighs it higher; “a mixed comparison, a gain here and a loss there, is decided both ways by positive weightings”."
      },
@@ -146750,7 +146750,7 @@
     },
     {
      "record": "where-the-possible-grows",
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Any process: where every step from some step on is a move of Q, the possible under Q does not keep widening. Reading [AI reading, D45]: “Strict continuing widening relative to a held rule is then a property of how rules keep changing, not of any rule chosen once”."
      },
@@ -146952,7 +146952,7 @@
      "part": "Seeing more is needed for a selection to answer to a loss, and not enough; Coupling is not compliance"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: six conditions at once. “Observation is the first condition, necessary and not sufficient”; all six together still rank nothing."
      },
@@ -147369,7 +147369,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "A table of exits, each law with model, hypotheses and edge. “Every capture theorem here is a two-kind count model, its locks stated without noise.” What it does not show: “That any exit's hypotheses hold of an actual collective, institution or trained system.”"
      },
@@ -147765,7 +147765,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "“**No guarantee.**” “**exits** from the loops that lock a collective, each holding under stated hypotheses”; achievable “Yes, for named exits”, “none shown to hold of an actual collective”."
      },
@@ -147788,7 +147788,7 @@
      "part": "Reading D26"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "“**Institutions and people.** One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits”; “no actual institution is shown to meet its hypotheses”; “no test of a thesis run so far has human participants.”"
      },
@@ -148427,7 +148427,7 @@
      "part": "T7"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "Not shown: anything of a collective of consciousness: “the theory's collectives are pools of couplings and readers counted by kind, and consciousness is open”."
      },
@@ -148557,7 +148557,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/THE-THEORY-OF-BECOMING.md",
+     "anchor": "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
      "says": {
       "en": "“The corpus was classified sentence by sentence in two frozen rounds by AI, and no person's review of the classification is recorded; which sentence reads as which theorem is AI reconstruction”."
      },
@@ -148771,7 +148771,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "“a pool recruiting only through itself couples into a loss only as its course without the loss would”; “a pool comes to couple into what it does not yet couple into only through an admission not made through it” (witness) or “through members its course would hold anyway” (witness)."
      },
@@ -148831,7 +148831,7 @@
     },
     {
      "record": "where-the-possible-grows",
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: “Keeping it widening needs the rule held to change without end, and its changing without end is not enough.” “Nothing here says which changes keep it widening, or that any actual collective can make them.”"
      },
@@ -152545,7 +152545,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "「Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems」. Reading [AI, D45]: positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -152954,7 +152954,7 @@
      "part": "the live arguments that would defeat it"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
      "says": {
       "en": "「consciousness is open」."
      },
@@ -154242,7 +154242,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "So widening is a relation between two courses on which every such weighting agrees, not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one. (Any type; a finite listing, two-valued admission.)"
      },
@@ -154442,7 +154442,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Nothing here says which changes keep it widening, or that any actual collective can make them."
      },
@@ -156090,7 +156090,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "role": "carries",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum; it does not remove rivalry, and both are theorems. Reading [AI reading, D45]: the theory adds whether the joint draw stays within the renewal and within others' margins; who restrains stays contested. Positional goods stay zero-sum, and conserved stocks rivalrous."
@@ -156235,7 +156235,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: observation is the first condition, necessary and not sufficient. All six together still rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -157096,7 +157096,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: coupling (by level and not by threshold, into a selecting pool), and time (before the regime's point of no return)."
      },
@@ -157104,7 +157104,7 @@
      "part": "D45, conditions 1 and 3"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "Does not show how pools form, last and resist capture."
      },
@@ -157154,7 +157154,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems. Reading [AI reading, D45]: positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -157295,7 +157295,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: structure: where the rest outruns the renewal, no weight selects restraint, and only a change of the rest's exchange helps."
      },
@@ -157687,7 +157687,7 @@
      "role": "limit"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "Does not show: the capture loop under noise beyond its one proved case; and how pools form, last and resist capture."
      },
@@ -157822,14 +157822,14 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits, each with law, model, hypotheses and edge: read what lies beyond the share, read the loss in time, restraint within the joint slack, spare all one waits on, and others. Once the late reading would favour the shapers, every later reading keeps the lock."
      },
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "That any exit's hypotheses hold of an actual collective, institution or trained system is not shown."
      },
@@ -157907,14 +157907,14 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee. The theory's own laws, each on its stated model, show why: a selection reaches only what couples into it, no finite record certifies renewal, points of no return are exact."
      },
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "Together they rule out a guarantee from the theory, however much is observed; whether an actual collective meets their hypotheses is empirical."
      },
@@ -158759,7 +158759,7 @@
      "role": "neighbour"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
      "says": {
       "en": "AI-written, 29 October 2026. No independent human review of it is recorded. It adds no result: every theorem it names is stated once, in the home section it links, and it says no more than that statement."
      },
@@ -159202,7 +159202,7 @@
    "targets": [
     {
      "record": "where-the-possible-grows",
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Theorem (any process; witnesses). Where every step from some step on is a move of a process, the possible under it does not keep widening. Reading [AI reading, D45]: openness is a property of how rules keep changing, not of any rule chosen once. Nothing here says which changes keep it widening, or that any actual collective can make them."
      },
@@ -159691,7 +159691,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "One course widens another exactly when every additive weighting giving each listed item a weight above zero weighs it higher; a mixed comparison is decided both ways. Widening is a relation between two courses, not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one."
      },
@@ -159748,7 +159748,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/ONE-ARGUMENT.md",
+     "anchor": "theories/becoming/topics/ONE-ARGUMENT.md",
      "says": {
       "en": "It adds no result: every law it names is stated once, in the home section it links."
      },
@@ -161017,7 +161017,7 @@
      "part": "the paragraph reading the ethics on the case, its sentence on choices; Alignment, its last sentence"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "Always guaranteed: no. Always available as a direction: as a way of seeing, not a verdict. Achievable under stated conditions: yes, for named exits, each under its hypotheses, none shown to hold of an actual collective."
      },
@@ -161204,7 +161204,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Among six conditions: Time, before the regime's point of no return; Pace, a slow rule reading the fast level over a long enough stretch. All six rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -161707,7 +161707,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "So widening is a relation between two courses on which every such weighting agrees, not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one."
      },
@@ -162932,7 +162932,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee. The theory gives exits holding under stated hypotheses, six conditions for enough of the situation, how two courses differ, and one law on keeping the future open. Achievable under stated conditions: yes, for named exits, none shown to hold of an actual collective."
      },
@@ -163299,7 +163299,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Nothing says which changes keep it widening, or that any actual collective can make them."
      },
@@ -163930,7 +163930,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry: positions' rises total their falls (theorems)."
      },
@@ -164072,7 +164072,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "A reading fixed by the first h steps that includes every renewing run includes a consuming one (`Renewable.finite_reading_includes_consumption`), ruling out certifying renewal from a finite record, on the renewable process."
      },
@@ -164275,7 +164275,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: pace is one of six conditions: a slow rule reads the fast level over a long enough stretch: `L` steps fix every pair of held-rule courses with at most `N` states exactly when `L ≥ 2N − 1`. All six rank nothing."
      },
@@ -164483,7 +164483,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee. The theory gives exits holding under stated hypotheses, six conditions for enough of the situation, how two courses differ, and one law on keeping the future open. Achievable under stated conditions: yes, for named exits, none shown to hold of an actual collective."
      },
@@ -164491,7 +164491,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "A table of exits (read beyond the share, read in time, nothing back, pool couplings, restraint, footprints, stepwise reward, spare all one waits on, independent causes), each with its law, model and edge."
      },
@@ -164499,7 +164499,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45], Structure: the rest does not outrun the renewal. Where it does, a score reading the condition only from the rest's end scores every act of a member alike, so no weight on it selects restraint, and only a change of the rest's exchange helps."
      },
@@ -164615,7 +164615,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "Widening is a relation between two courses on which every such weighting agrees (on a finite listing, every additive weighting counting each listed item above zero), not a quantity to maximize; a mixed comparison is decided both ways by positive weightings. The answer in brief: which course ranks above is the order a result takes as a hypothesis."
      },
@@ -165043,7 +165043,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry: positions' rises total their falls (theorems)."
      },
@@ -165543,7 +165543,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: six conditions at once. Observation is the first, necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance. All six still rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -166125,7 +166125,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: observation is necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance."
      },
@@ -166724,7 +166724,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: pace among six conditions at once; all six rank nothing."
      },
@@ -166839,7 +166839,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Reading [AI reading, D45]: the theory adds to the question of who wins more whether the joint draw stays within the renewal and within others' margins; who restrains stays contested. Positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -167599,7 +167599,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Time: it happens before the regime's point of no return. Structure: where the rest outruns the renewal, no weight on a score reading the condition only from the rest's end selects restraint, and only a change of the rest's exchange helps. All six conditions together still rank nothing."
      },
@@ -167791,7 +167791,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems."
      },
@@ -168078,7 +168078,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "Widening is a relation between two courses on which every such weighting agrees (on a finite listing, every additive weighting counting each listed item above zero), not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one."
      },
@@ -168187,7 +168187,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "Widening is a relation between two courses on which every such weighting agrees (on a finite listing, every additive weighting counting each listed item above zero), not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one. Always available as a direction: 'As a way of seeing, not a verdict'."
      },
@@ -168230,7 +168230,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: openness is a property of how rules keep changing, not of any rule chosen once, and not as a final state."
      },
@@ -168302,7 +168302,7 @@
      "part": "D49"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Theorem (any process): where every step from some step on is a move of Q, the possible under Q does not keep widening; keeping it widening needs the held part to change without end, which does not suffice."
      },
@@ -168543,7 +168543,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems. Reading [AI reading, D45]: positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -168799,7 +168799,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits from the loops that lock a collective, each with its law, hypotheses and edge; achievable under stated conditions: 'Yes, for named exits', each under its hypotheses, 'none shown to hold of an actual collective'. Always guaranteed: no."
      },
@@ -169468,7 +169468,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems. Reading: positional goods stay zero-sum, conserved stocks rivalrous."
      },
@@ -170053,7 +170053,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance; all six conditions together still rank nothing."
      },
@@ -170175,7 +170175,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems."
      },
@@ -170411,7 +170411,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "role": "carries",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum and does not remove rivalry. Reading [AI reading, D45]: the theory adds to who wins more whether the joint draw stays within the renewal and others' margins; who restrains stays contested."
@@ -172642,7 +172642,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "role": "neighbour",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum among independent owners, not rivalry; both are theorems. A difference parts make only together is made by no part alone; positions' rises total their falls. Reading [AI, D45]: who restrains stays contested."
@@ -172866,7 +172866,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
      "role": "carries",
      "says": {
       "en": "Whose losses count: a loss beyond every selector's closure, a loss that returns to no one, is counted under the continuation condition, and particular scopes can count particular ones without satisfying it. Under P1–P4, without the step of invariance, concern for one's own continuation reaches what lies downstream of what one conditions; other scopes can count what that path does not reach, the step of invariance among them."
@@ -173732,7 +173732,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "role": "neighbour",
      "part": "Reading D45, the six conditions",
      "says": {
@@ -173741,7 +173741,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "role": "carries",
      "says": {
       "en": "No guarantee: among the laws, where the rest outruns a renewal at a need of one, no weight on a reading of the condition from the rest's end on selects one member's restraint. Named exits hold under stated conditions, none shown to hold of an actual collective."
@@ -174613,7 +174613,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "role": "neighbour",
      "part": "Reading D45, time and pace",
      "says": {
@@ -174835,7 +174835,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "role": "carries",
      "says": {
       "en": "No guarantee: a selection reaches only what couples into it; what the theory gives is exits under hypotheses, six conditions, of which observation is only the first, and how two courses differ."
@@ -175161,7 +175161,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "role": "carries",
      "part": "The theorem on a fixed process, with Reading D45",
      "says": {
@@ -175473,7 +175473,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "role": "carries",
      "part": "Reading D45, observation",
      "says": {
@@ -175788,7 +175788,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "role": "carries",
      "says": {
       "en": "Along a course that makes only the moves of one fixed process from some step on, the possible under that process does not keep widening. How two courses differ is said with no premise, the hard cases mixed; which course ranks above is the order a result takes as a hypothesis."
@@ -175796,7 +175796,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
      "role": "carries",
      "says": {
       "en": "Under P1–P4, without the step of invariance, concern for one's own continuation reaches what lies downstream of what one conditions; other scopes can count what that path does not reach, the step of invariance among them."
@@ -175847,7 +175847,7 @@
    "targets": [
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "role": "carries",
      "says": {
       "en": "Always guaranteed: no. Available as a direction: as a way of seeing, not a verdict. Achievable under stated conditions: yes, for named exits, each under its hypotheses, none shown to hold of an actual collective."
@@ -177008,7 +177008,7 @@
    "targets": [
     {
      "record": "where-the-possible-grows",
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
      "says": {
       "en": "§7, Reading [AI reading, D45]: 'a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening'. 'Nothing here says which changes keep it widening, or that any actual collective can make them.'"
      },
@@ -179570,7 +179570,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
      "says": {
       "en": "'the theory's collectives are pools of couplings and readers counted by kind'."
      },
@@ -179799,7 +179799,7 @@
      "part": "D49 and the sentence on one structure read from two sides"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "Which situation is actual. The laws count situations; they do not say which holds. Whether a real collective meets a theorem's hypotheses is observed correspondence. One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits (05 §12), and no actual institution is shown to meet its hypotheses; no field test of reform events is frozen; no test of a thesis run so far has human participants."
      },
@@ -179827,7 +179827,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Every capture theorem here is a two-kind count model, its locks stated without noise. Drawn one member at a time, the critical mass's locks are left by drift."
      },
@@ -179956,7 +179956,7 @@
      "role": "neighbour"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]. A fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening; its changing without end is not enough either. Openness is a property of how rules keep changing, not of any rule chosen once. Nothing says which changes keep it widening."
      },
@@ -179977,7 +179977,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "Each law is a theorem on its stated model. Together they rule out a guarantee from the theory, however much is observed: among them, a reading fixed by the first h steps cannot certify renewal, and eventual widening is neither verifiable nor refutable. Whether an actual collective meets their hypotheses is empirical."
      },
@@ -180068,7 +180068,7 @@
      "part": "D65, winners writing the next round"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "Whether actual rules read the share they select, and whether their readers are drawn from the selected, is empirical; the capture laws rest on it. Its one test, LA2, found one LLM judge not such a pool of readers."
      },
@@ -180342,7 +180342,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems. Reading [AI reading, D45]: positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -180702,7 +180702,7 @@
     "read": [
      "theories/becoming/chapters/05-COLLECTIVES.md the 'robot' sentence in §7's reading",
      "theories/becoming/chapters/05-COLLECTIVES.md §11",
-     "theories/becoming/COLLECTIVE-DIRECTION.md"
+     "theories/becoming/topics/COLLECTIVE-DIRECTION.md"
     ]
    },
    "labels": [
@@ -181634,14 +181634,14 @@
      "part": "T7"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits, each under stated hypotheses, none shown to hold of an actual collective: read what lies beyond the share; read the loss in time; shaping that brings nothing back to the shapers alone; pool couplings; restraint within the slack; and others."
      },
      "role": "neighbour"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Observation is the first condition, necessary and not sufficient, among coupling, response, time, resolution, pace and structure."
      },
@@ -181692,7 +181692,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Observation is the first condition, necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance. All six together still rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -181874,7 +181874,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems. Reading [AI reading, D45]: the theory adds whether the joint draw stays within the renewal and within others' margins; who restrains stays contested. Positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -181890,7 +181890,7 @@
      "part": "D68: help lowering the cost of shaping"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Nothing says which changes keep it widening."
      },
@@ -182366,7 +182366,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Openness is a property of how rules keep changing, not of any rule chosen once. Nothing says which changes do it."
      },
@@ -182554,7 +182554,7 @@
      "part": "D65, external relative to an accounting"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#4-what-needs-a-premise",
      "says": {
       "en": "Scope: the continuation condition. A loss beyond every selector's closure, a loss that returns to no one, is counted under it, and particular scopes can count particular unreturned losses without meeting it. Order: the condition by itself orders nothing; each ranking result names the order it takes as a hypothesis: C (`Comparison`) in many, J1 and J2 in the direction's, self-concern alone in some, and self-concern where relations of being affected close."
      },
@@ -182622,7 +182622,7 @@
      "part": "D66"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]. Observation is the first condition, necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance."
      },
@@ -182694,7 +182694,7 @@
     ],
     "read": [
      "theories/becoming/chapters/05-COLLECTIVES.md §11",
-     "theories/becoming/COLLECTIVE-DIRECTION.md",
+     "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
      "theories/becoming/chapters/07-SIGNIFICANCE.md the start of T8"
     ]
    },
@@ -183717,14 +183717,14 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee. What the theory does give is exact, and narrower: exits from the loops that lock a collective, each under stated hypotheses, none shown to hold of an actual collective; six conditions for enough situationality, of which observation is only the first; how two courses differ, with no premise, on a finite listing every additive weighting counting each listed item above zero ranking a widening higher; which course ranks above is the order a result takes as a hypothesis."
      },
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: coupling, response, time, resolution, pace, structure, all at once. Observation is necessary and not sufficient: seeing is needed for a selection to answer to a loss, and not enough, since reading a loss, counting it and ranking courses are separate relations, and coupling is not compliance. All six together still rank nothing."
      },
@@ -183739,7 +183739,7 @@
      "role": "neighbour"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "\"One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits (05 §12), and no actual institution is shown to meet its hypotheses; no field test of reform events is frozen …; no test of a thesis run so far has human participants.\""
      },
@@ -184392,7 +184392,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum divided among independent owners. It does not remove rivalry, and both are theorems: a difference parts make only together; positions' rises total their falls."
      },
@@ -184534,7 +184534,7 @@
      "part": "D68: the counter-rule"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: a fixed rule, institution, constitution or AI policy whose moves a course makes from some step on does not keep the possible under it widening. Openness is a property of how rules keep changing, not of any rule chosen once."
      },
@@ -184612,7 +184612,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum, not rivalry, and both are theorems: a difference parts make only together is made by no part alone; positions' rises total their falls, so no change raises every part's position. Positional goods stay zero-sum, conserved stocks rivalrous (a reading)."
      },
@@ -185386,7 +185386,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "role": "carries",
      "part": "D45",
      "says": {
@@ -185564,7 +185564,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Every capture theorem here is a two-kind count model, its locks stated without noise; drawn one member at a time the locks are left by drift, so over long horizons the window is not the only exit. None shown to hold of an actual collective."
      },
@@ -186361,7 +186361,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: among six conditions, Time, before the regime's point of no return and before the share reaches the step from which the late reading favours the shapers; Pace, a slow rule reading the fast level over a long enough stretch."
      },
@@ -186471,7 +186471,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+     "anchor": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
      "says": {
       "en": "Table row: \"shared generative models give the shared narratives from which shared goals emerge (Friston, Ramstead and others 2024, §3.4), read as a guarantee\": forbidden for preferences over one's own store, by a witness."
      },
@@ -186876,7 +186876,7 @@
      "part": "T8"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Reading [AI reading, D45]: openness is a property of how rules keep changing, not of any rule chosen once; the alignment of the joint selection is stated as conditions on how its rules are read and revised, and not as a final state."
      },
@@ -187826,7 +187826,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: enough of the situation is coupling, response, time, resolution, pace and structure at once. Observation is necessary and not sufficient; all six together still rank nothing: which course ranks above is the order a result takes (§4); the continuation condition counts every unreturned loss, while narrower scopes can count particular ones without satisfying it."
      },
@@ -188097,7 +188097,7 @@
      "part": "D68: the law of several optimizers"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "Where the rest outruns the renewal, every score reading the condition only from the rest's end scores a member's acts alike; at a mutual best response each optimizer takes its whole capacity wherever something stands. World: balance, only active giving, activity needing support, the gate at need one; existence of a mutual best response not shown."
      },
@@ -188147,7 +188147,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits each hold under stated hypotheses: read what lies beyond the share, read the loss in time, shaping with nothing back to shapers alone, pool couplings, restraint within the joint slack, exclusive footprints, reward each step (one optimizer's law, not a collective exit as it stands), spare all one waits on, count reviewers by causes."
      },
@@ -188155,7 +188155,7 @@
      "part": "the exits table"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#what-this-page-does-not-show",
      "says": {
       "en": "Not shown: that any exit's hypotheses hold of an actual collective, institution or trained system."
      },
@@ -189073,7 +189073,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Reading [AI reading, D45]: the theory adds whether the joint draw stays within the renewal and others' margins; who restrains stays contested. Positional goods stay zero-sum, and conserved stocks rivalrous."
      },
@@ -189220,7 +189220,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee, by the theory's own laws, each on its stated model; achievable under stated conditions only for named exits, none shown to hold of an actual collective."
      },
@@ -189299,7 +189299,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#8-zero-sum-competition",
      "says": {
       "en": "Starting from relations removes the frame of a fixed sum among independent owners; it does not remove rivalry, and both are theorems."
      },
@@ -189533,7 +189533,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "says": {
       "en": "Reading [AI reading, D45]: time, before the point of no return; pace, a slow rule reads the fast level over a long enough stretch. All six together still rank nothing."
      },
@@ -189992,7 +189992,7 @@
      "part": "D49"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#1-a-direction-as-a-criterion",
      "says": {
       "en": "Widening is a relation between two courses on which every such weighting agrees, not a quantity to maximize, and where the comparison is mixed the theorems show it mixed and weigh it for no one."
      },
@@ -190068,7 +190068,7 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open",
      "says": {
       "en": "Theorem (any process): where every step from some step on is a move of Q, the possible under Q does not keep widening. Reading [AI reading, D45]: openness is a property of how rules keep changing; nothing says which changes keep it widening."
      },
@@ -190460,7 +190460,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "A finite balanced world has no course that keeps widening by name; on a witness meeting the same premises, the levels keep widening within kinds."
      },
@@ -190732,7 +190732,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#5-what-is-empirical",
      "says": {
       "en": "Institutions and people. One kind of institution has one minimal model on the root [AI reading], a rule rebuilt from the members it limits (05 §12), and no actual institution is shown to meet its hypotheses; no field test of reform events is frozen; no test of a thesis run so far has human participants."
      },
@@ -191945,7 +191945,7 @@
     },
     {
      "record": null,
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits, each under stated hypotheses, several with the step at which the window closes. Not shown: that any exit's hypotheses hold of an actual collective."
      },
@@ -191992,7 +191992,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee, by the theory's own laws, each on its stated model; achievable under stated conditions only for named exits. The live answer to the folder's own unanswered question of how likely escape is: no probability is given."
      },
@@ -201969,14 +201969,14 @@
    },
    "targets": [
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#the-answer-in-brief",
      "says": {
       "en": "No guarantee: the theory's own laws, each on its stated model, show why. Always guaranteed: No. Always available as a direction: as a way of seeing, not a verdict. Achievable under stated conditions: yes, for named exits, none shown to hold of an actual collective."
      },
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#3-what-the-theorys-own-laws-rule-out",
      "says": {
       "en": "Together the laws rule out a guarantee from the theory, however much is observed; whether an actual collective meets their hypotheses is empirical."
      },
@@ -203510,7 +203510,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#6-what-enough-situationality-would-have-to-mean",
      "part": "Reading D45",
      "role": "carries",
      "says": {
@@ -210156,7 +210156,7 @@
      "role": "carries"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Preface: a collective is part of the world it would move, so the title asks of the collective's course. The answer begins: no guarantee. Exits from the loops that lock a collective hold each under stated hypotheses, including pooled couplings; none shown to hold of an actual collective."
      },
@@ -216723,7 +216723,7 @@
      "part": "the row on Zhuang and Hadfield-Menell's Theorem 1"
     },
     {
-     "anchor": "theories/becoming/ONE-ARGUMENT.md",
+     "anchor": "theories/becoming/topics/ONE-ARGUMENT.md",
      "says": {
       "en": "The draw on a condition with no measured coupling 'forecast an exact best response's side effects (8 of 8)' and failed for tabular learners (80 of 151; MQ1). 08 said 'supported in simulation (MQ1)', omitting the failure, until 7 November 2026; it now states both."
      },
@@ -218256,7 +218256,7 @@
      "part": "the row on joint excess and position"
     },
     {
-     "anchor": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+     "anchor": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
      "says": {
       "en": "Exits each under stated conditions and with an edge, such as restraint within the joint slack, division by exclusive footprints, reward each step a need stays met; 'A sufficient way out, not shown necessary' for reading beyond the share."
      },
@@ -218717,7 +218717,7 @@
      }
     },
     {
-     "anchor": "theories/becoming/ONE-ARGUMENT.md",
+     "anchor": "theories/becoming/topics/ONE-ARGUMENT.md",
      "says": {
       "en": "'forecast an exact best response's side effects (8 of 8)' and failed for tabular learners (80 of 151; MQ1)."
      },

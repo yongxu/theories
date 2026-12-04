@@ -41,7 +41,7 @@
 <a id="progress--已接通"></a>
 ## Progress
 
-1. Verified 37 authored theorems across AffectiveAttractorsCore (27 zero-axiom theorems) and AffectiveAttractorsPhaseTransitions (10 Mathlib theorems) with a 10-test tamper suite, pre-registered empirical lab, and Paper 9 (29 verified citations). [study](../../AFFECTIVE-ATTRACTORS.md)
+1. Verified 37 authored theorems across AffectiveAttractorsCore (27 zero-axiom theorems) and AffectiveAttractorsPhaseTransitions (10 Mathlib theorems) with a 10-test tamper suite, pre-registered empirical lab, and Paper 9 (29 verified citations). [study](../../topics/AFFECTIVE-ATTRACTORS.md)
 
 <a id="evidence--证据"></a>
 ## Evidence
@@ -73,7 +73,7 @@ Formalizes affect as bounded-bandwidth viability routing, distinguishing correct
 
 | Role | Source | Declarations |
 |---|---|---|
-| statement | [AFFECTIVE-ATTRACTORS.md](../../AFFECTIVE-ATTRACTORS.md) | — |
+| statement | [AFFECTIVE-ATTRACTORS.md](../../topics/AFFECTIVE-ATTRACTORS.md) | — |
 | proof | [AffectiveAttractorsCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) | `AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes`, `AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar`, `AffectiveAttractors.affective_mode_bank_sweet_spot`, `AffectiveAttractors.affect_router_preserves_gfp_core`, `AffectiveAttractors.coarse_affect_blinds_viability_core`, `AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes`, `AffectiveAttractors.affective_competing_clocks_exact_iff`, `AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss`, `AffectiveAttractors.live_guilt_pullback_stays_viable_and_open`, `AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero`, `AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall`, `AffectiveAttractors.guilt_vs_toxic_shame_exact_separation`, `AffectiveAttractors.empathy_widening_via_standpoint_invariant`, `AffectiveAttractors.cold_neutrality_lacks_care`, `AffectiveAttractors.parochial_empathy_lacks_unrestricted`, `AffectiveAttractors.affective_conflict_three_way_zhige_separation`, `AffectiveAttractors.affective_firewall1_finite_calm_never_certifies`, `AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care`, `AffectiveAttractors.affective_core_master_theorem` |
 | proof | [AffectiveAttractorsPhaseTransitions.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean) | `AffectiveAttractorsDynamics.residual_affect_tracks_moving_context`, `AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift`, `AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound`, `AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness`, `AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy`, `AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis`, `AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation`, `AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy`, `AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis` |
 | receipt | [affective-attractors-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json) | — |

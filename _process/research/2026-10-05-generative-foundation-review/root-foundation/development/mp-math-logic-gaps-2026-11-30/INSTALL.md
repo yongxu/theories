@@ -166,7 +166,7 @@ The record drafts and home drafts were brought to the payload in the readers' fi
    - Edits 32, 62 and 63 (`after_wd`) replace WD's installed lines on Sen and Gibbard–Satterthwaite, hysteresis, and alternative stable states.
    - Three edits are optional.
    - `python3 -B apply_crosswalk_edits.py` checks against copies. With `--in-place` it checks again and writes.
-6. **The Chinese editions.** The batch's periphery and counted figures (step 2) change the English and the Chinese of `CANONICAL-MAP`, `ALIGNMENT-FOUNDATION` and `HUMAN-AUDIT-GUIDE`. Commit the English first, then record each edition as revised with `python3 -B tools/research/zh_fronts.py --revised theories/becoming/CANONICAL-MAP.zh.md theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/HUMAN-AUDIT-GUIDE.zh.md`, which refuses while the English is uncommitted; `zh-editions.json` is never edited by hand.
+6. **The Chinese editions.** The batch's periphery and counted figures (step 2) change the English and the Chinese of `CANONICAL-MAP`, `ALIGNMENT-FOUNDATION` and `HUMAN-AUDIT-GUIDE`. Commit the English first, then record each edition as revised with `python3 -B tools/research/zh_fronts.py --revised theories/becoming/topics/CANONICAL-MAP.zh.md theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md`, which refuses while the English is uncommitted; `zh-editions.json` is never edited by hand.
 7. **Render, then the gate.**
 
 **Withdrawn or cut:**

@@ -7331,7 +7331,7 @@
         "records": [
           "division-by-exclusive-footprints"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Flow.level_kept_of_plans",
         "drops": [
           "flow-joint-excess"
@@ -7408,7 +7408,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -9781,7 +9781,7 @@
         "records": [
           "coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "optimum-coupled-coupling-below-need"
         ]
@@ -9834,7 +9834,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -10219,7 +10219,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-several-optimizers-drain-by-their-joint-capacity",
       "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -10892,7 +10892,7 @@
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-weighting-faster-than-renewal-ends-the-base",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-optima-rebuild-a-depleted-base",
       "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -11131,7 +11131,7 @@
         "records": [
           "a-step-coupling-keeps-at-every-horizon"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Optimum.frontier_keeps_stepwise",
         "drops": [
           "optimum-rising-drawn"
@@ -11810,7 +11810,7 @@
         "records": [
           "what-a-rise-draws-from-beyond"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Flow.Balances.kept_of_restrained",
         "drops": [
           "web-broken"
@@ -11929,7 +11929,7 @@
       "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-raising-what-couples-in-draws-from-beyond",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-rise-past-the-inflow-is-drawn-from-beyond",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15164,7 +15164,7 @@
       "theories/becoming/chapters/02-MAP.md#r-two-rules-lock-together",
       "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15279,7 +15279,7 @@
         "records": [
           "closed-capture"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "closedcapture-unread"
         ]
@@ -15376,7 +15376,7 @@
       "theories/becoming/chapters/02-MAP.md#r-closed-capture",
       "theories/becoming/chapters/02-MAP.md#r-rules-that-change-themselves-in-the-grammar",
       "theories/becoming/chapters/02-MAP.md#t7",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15773,7 +15773,7 @@
         "records": [
           "shaping-the-rule-selected-by-what-comes-back"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "ruleshaping-covers"
         ]
@@ -15931,7 +15931,7 @@
       "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
       "theories/becoming/chapters/02-MAP.md#r-shaping-selected-among-groups",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -16133,7 +16133,7 @@
         "records": [
           "loss-read-in-time-by-the-others"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "closedcapture-unread"
         ]
@@ -16281,7 +16281,7 @@
       "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
       "theories/becoming/chapters/02-MAP.md#t7",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -16598,7 +16598,7 @@
     "sources": [
       "theories/becoming/chapters/02-MAP.md#r-loss-read-in-time-by-the-others",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -21579,7 +21579,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-pool-that-recruits-through-itself",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -23086,7 +23086,7 @@
         "records": [
           "thresholds-of-waiting"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "tolerance-spares-none"
         ]
@@ -23168,7 +23168,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-tolerance-monotone-across-laws",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -28350,7 +28350,7 @@
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/07-SIGNIFICANCE.md#r-where-the-possible-grows",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
     ],
     "standing_without_record": null,
     "premises": [
@@ -34091,7 +34091,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -34181,7 +34181,7 @@
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-division-by-exclusive-footprints",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
       "theories/becoming/chapters/01-ROOT.md#r-exclusive-footprint-support"
     ],
     "standing_without_record": null,
@@ -34418,14 +34418,14 @@
       },
       {
         "en": "It is one optimizer's law, not a collective exit as it stands.",
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
       }
     ],
     "valence": "none asserted",
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-step-coupling-keeps-at-every-horizon",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-steps-met-again-after-a-fall"
     ],
     "standing_without_record": null,
@@ -49172,7 +49172,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49186,7 +49186,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
       }
     ],
     "transitions": [
@@ -49225,7 +49225,7 @@
     "open": [
       {
         "en": "Whether biological affective circuits or deployed AI routers satisfy the modeled crossed-regime and metabolic-cost premises (Firewall 1; synthetic A1 lab preserved H-A1-1 UNEXPECTED because ScalarUtility survived 31/80 = 0.3875 above its strict 0.25 cap).",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49233,8 +49233,8 @@
       "en": "Any micro-state difference collapsed into the same coarse affect code receives identical router actions and cannot be separated by any code-closed certificate."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49286,7 +49286,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49300,7 +49300,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49339,7 +49339,7 @@
     "open": [
       {
         "en": "Frozen A2 lab tests repair vs. unrepaired-mismatch reserve loss (and single-parameter noisy-cue collapse 72/80 at cue_accuracy = 0.50) without mutating future plant cue generation, so empirical separation of active port closure from passive neglect remains open beyond Lean E3.3.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49347,8 +49347,8 @@
       "en": "Once activeImmuneReject closes portOpen := false or activeSelfBlindingLoop erases coordinate 2, ongoing mismatch and reserve exhaustion fall outside every subsequent observation."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49398,7 +49398,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49412,7 +49412,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49452,7 +49452,7 @@
     "open": [
       {
         "en": "In Lean E7.1, both orbits start at x_init; escaping an already-trapped low-trust basin via an exogenous bilateral repair pulse crossing x* is tested in synthetic Lab A3a (80/80 recovered vs. 80/80 trapped) and awaits real-world empirical testing (Firewall 1).",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49460,8 +49460,8 @@
       "en": "Under lam = 1 freeze, real world drift w_t continues uncoupled outside the frozen appraisal; in bistable distrust hysteresis, a benign partner's return remains unreached unless an exogenous repair pulse crosses x*."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49498,7 +49498,7 @@
         },
         "strength": "sufficient",
         "records": [],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49524,7 +49524,7 @@
     "open": [
       {
         "en": "H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49532,8 +49532,8 @@
       "en": "A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",
@@ -49597,7 +49597,7 @@
     "open": [
       {
         "en": "H-C2-1 distinguishes emulation, sabotage and the positional race in the synthetic plant; WALL_C2 shows that unbounded learning effort also collapses. Transfer to human rank incentives and adaptive changes of beta remains open.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49605,8 +49605,8 @@
       "en": "A positional score can prefer damage to both parties because it reads their difference; equal rank can persist throughout joint depletion."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",
@@ -49670,7 +49670,7 @@
     "open": [
       {
         "en": "H-C3/H-C4 test the synthetic mechanisms. WALL_C3 defeats reliance on deceptive partner signals; WALL_C4 records reserve exhaustion under reckless interrogation even with monitoring. Real-world identification, adequate probe budgets and care incentives remain empirical questions.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49678,8 +49678,8 @@
       "en": "Sealed inquiry removes the evidence that could correct suspicion. Accurate extraction can instead read the partner perfectly while treating its depleted reserve as irrelevant to the selector."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",

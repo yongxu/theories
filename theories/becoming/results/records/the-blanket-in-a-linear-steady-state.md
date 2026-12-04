@@ -105,7 +105,7 @@ The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz f
 | integration | [RECHECK-UE26.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue26-blankets-at-a-steady-state/RECHECK-UE26.md) | — |
 | integration | [REVIEW-UE26-LANDING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue26-blankets-at-a-steady-state/REVIEW-UE26-LANDING.md) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
-| integration | [FREE-ENERGY-PRINCIPLE.md](../../FREE-ENERGY-PRINCIPLE.md) | — |
+| integration | [FREE-ENERGY-PRINCIPLE.md](../../topics/FREE-ENERGY-PRINCIPLE.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 | receipt | [linear-blankets-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json) | — |
 

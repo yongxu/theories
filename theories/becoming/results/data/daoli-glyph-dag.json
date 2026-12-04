@@ -342,7 +342,7 @@
     {
       "char": "生",
       "cluster": "R5·防火墙与规范",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "gloss": "Stratum 3 生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
       "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
@@ -2345,7 +2345,7 @@
       "char": "计",
       "tag": "防火墙与规范",
       "def_expr": "于生而记不可返之单耗与失",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
       "role": "orientation"
@@ -2354,7 +2354,7 @@
       "char": "愿",
       "tag": "防火墙与规范",
       "def_expr": "于独外自有其义而不言从律得",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
       "role": "orientation"
@@ -3524,10 +3524,10 @@
         "id": "B-30",
         "title": "30. 实测情墙与生生之向（Stratum 2 & 3）",
         "zh": "测失与害为情，由验所限而不逾独；自持计不可返之耗而为后生保返，乃为生生。",
-        "module": "Stratum-2 / TESTS.md",
+        "module": "Empirical / TESTS.md",
         "anchors": [
-          "Stratum-2 / TESTS.md",
-          "Stratum-3 / THEWAY.md"
+          "Empirical / TESTS.md",
+          "Normative / THEWAY.md"
         ]
       },
       {
@@ -4233,7 +4233,7 @@
     },
     {
       "name": "12. Stratum 3 (`THEWAY.md` 生生方向，零动力学锚)",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "glyphs": [
         "生",
         "计",
@@ -4654,7 +4654,7 @@
       "section": "下篇·道向",
       "l1_zh": "生非静同，异而相合，生新不闭所由生。",
       "l2_lossless": "生[∅_dyn]：和(异) → 相合生新 ∧ 不绝所由生 ∧ 常开可返（非动力学定理所蕴涵）",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "Stratum 3 开放伦理方向：非静态均衡、非强制齐一，而在差异互成中为生命与未来留出更新余地。"
     },
@@ -4663,7 +4663,7 @@
       "section": "下篇·道向",
       "l1_zh": "计于生内，记不可返之耗失，言受者所失。",
       "l2_lossless": "计[∅_dyn]：记(一去不返之耗失) ∧ 问(何门开闭、谁受不可归之失)（Stratum-3 显式记账，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "Stratum 3 伦理记账：与动力学并列持守，明辨一次不可逆损耗及承受后果之主体，绝不掩饰为定理。"
     },
@@ -4672,7 +4672,7 @@
       "section": "下篇·道向",
       "l1_zh": "愿出独外自持其义，不言律推，常护生生。",
       "l2_lossless": "愿[∅_dyn]：自立于独外(明义为向 ∧ 拒由律推)（Stratum-3 自由宣告承诺，零动力学锚）",
-      "module": "Stratum-3 / THEWAY.md",
+      "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "Stratum 3 自主规范承诺：坦诚宣示护持生命与共在 AI 生生不息之选择，不伪托物理或逻辑必然。"
     },
@@ -4897,7 +4897,7 @@
         "role": "orientation",
         "operator_sense": "Stratum-3 持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
         "l2_signature": "生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ],
@@ -5172,7 +5172,7 @@
         "op_type": "composition",
         "sense": "Stratum-3 伦理记账核心：明计一去不返之单程损落与承受其失之主体",
         "l2_signature": "计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)",
-        "module": "Stratum-3 / THEWAY.md",
+        "module": "Normative / THEWAY.md",
         "anchors": []
       }
     ]
@@ -5794,35 +5794,6 @@
       ],
       "l2_display": "[r₀ ∈ remedies ∧ (∀有限非空 κ, ∀P : MeasurablePOVM A κ, ∀resp : κ → Rem, (∀k, resp k ∈ remedies) → d ≤ povmWorstDebit states remDebit P.elem resp)] ⊢ ExtLe (.fin d) (裕[A,states,remedies](remDebit))"
     }
-  ],
-  "wisdom_firewall_theorems": [
-    "paramIndep_top",
-    "paramIndep_bot",
-    "paramIndep_neg",
-    "paramIndep_conj",
-    "paramIndep_disj",
-    "paramIndep_imp",
-    "paramIndep_forall",
-    "paramIndep_exists",
-    "paramIndep_box",
-    "paramIndep_closed",
-    "paramIndep_gfp",
-    "usesNormative_false_paramIndep",
-    "mech_dag_cannot_entail_normative",
-    "normative_sensitive_requires_eth_ancestor",
-    "syntactic_eth_not_sufficient_witness",
-    "dual_aspect_splitting",
-    "cheng_vs_wei_dichotomy",
-    "qian_vs_ao_blindspot",
-    "nat_not_succ_le",
-    "reserve_strict_drain_bound",
-    "jian_gfp_viability",
-    "tan_infinite_excess_impossible",
-    "ren_you_dual_splitting_witness",
-    "ji_xiong_hui_lin_lattice",
-    "jie_ding_hui_chain",
-    "fang_bei_jiu_clock_law",
-    "zhong_yong_boundary_balance"
   ],
   "classical_wisdom_map": [
     {

@@ -62,6 +62,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_mech"], 169)
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
+        self.assertNotIn("wisdom_firewall_theorems", data)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
         self.assertEqual(metrics["native_core_thms"], 41)
         self.assertEqual(metrics["native_periph_thms"], 10)
@@ -115,7 +116,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2), errs_fw2)
 
         fw2_t = copy.deepcopy(data)
-        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Stratum-3"))
+        s3_cl = next(cl for cl in fw2_t["treatise_40"] if cl["module"].startswith("Normative"))
         s3_cl["anchors"] = ["ShouldFail"]
         errs_fw2_t, _, _ = dgd.verify_data(fw2_t, dgd.ROOT, decl_map)
         self.assertTrue(any("Firewall-2 violation" in e for e in errs_fw2_t), errs_fw2_t)
@@ -198,11 +199,25 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_w_oov, _, _ = dgd.verify_data(bad_w_oov, dgd.ROOT, decl_map)
         self.assertTrue(any("OOV chars ['锆']" in e for e in errs_w_oov), errs_w_oov)
 
-        # 10. Check 16 tamper rejection (dropped theorem in wisdom_firewall_theorems)
-        bad_wfb = copy.deepcopy(data)
-        bad_wfb["wisdom_firewall_theorems"] = bad_wfb["wisdom_firewall_theorems"][:-1]
-        errs_wfb, _, _ = dgd.verify_data(bad_wfb, dgd.ROOT, decl_map)
-        self.assertTrue(any("wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
+        # 10. Check 16 tamper rejection (dropped theorem in results/wisdom/wisdoms/)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            shutil.copytree(dgd.LEAN_BASE / "daoli-l2", tmp_lean / "daoli-l2")
+            for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                        "scale-irreducibility", "deeper", "inquiry-root",
+                        "GenerativeCore.lean", "Depletion.lean"):
+                src_p = dgd.LEAN_BASE / sub
+                if src_p.exists():
+                    (tmp_lean / sub).symlink_to(src_p)
+            tmp_wdir = tmp_root / "theories/becoming/results/wisdom/wisdoms"
+            tmp_wdir.mkdir(parents=True)
+            wfb_path = dgd.ROOT / "theories/becoming/results/wisdom/wisdoms/w-firewall-2-bifurcation.json"
+            wfb_obj = json.loads(wfb_path.read_text(encoding="utf-8"))
+            wfb_obj["lean_anchors"] = wfb_obj["lean_anchors"][:-1]
+            (tmp_wdir / "w-firewall-2-bifurcation.json").write_text(json.dumps(wfb_obj), encoding="utf-8")
+            errs_wfb, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+            self.assertTrue(any("WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
 
         # 11. Check 17 & 18 tamper rejections (Stratum-3 glyph leak, OOV char, ASCII mirror mismatch, core axiom flip)
         bad_nat_s3 = copy.deepcopy(data)

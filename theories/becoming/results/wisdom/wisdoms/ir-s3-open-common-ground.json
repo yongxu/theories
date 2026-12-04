@@ -1,0 +1,24 @@
+{
+  "id": "ir-s3-open-common-ground",
+  "owner": "SK1",
+  "register": "normative",
+  "cases": [],
+  "name": {
+    "en": "Guardian-Free Open Common Ground",
+    "zh": "无守门人之开放共地"
+  },
+  "statement": {
+    "en": "Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.",
+    "zh": "因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。"
+  },
+  "lean_anchors": [],
+  "aliases": [
+    "S3-open-common-ground"
+  ],
+  "modality_class": "normative_offer",
+  "rule2_empirical_caveat": "Stratum-3 institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+  "crest": {
+    "text": "和而不同，公开可核，不立守门人，常留改错之门。",
+    "coined": true
+  }
+}

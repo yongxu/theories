@@ -1,7 +1,7 @@
 # The Canonical Map of Becoming (v3 Draft)
 
 > **AI-written staged replacement draft (27 November 2026) on `feat/synergy-front-20261127` (`[On Synergy branch]`).**
-> Built in answer to Ren's 27 November cold-read verdict (*"still space for improvement"*) and True-Objectives reorientation (`AGENTS.md`, `_process/DIRECTION.md`). Live [`theories/becoming/CANONICAL-MAP.md`](../../../../../../theories/becoming/CANONICAL-MAP.md) is **untouched** pending convergence (`UK → GV → Synergy`) and Ren's sign-off.
+> Built in answer to Ren's 27 November cold-read verdict (*"still space for improvement"*) and True-Objectives reorientation (`AGENTS.md`, `_process/DIRECTION.md`). Live [`theories/becoming/topics/CANONICAL-MAP.md`](../../../../../../theories/becoming/topics/CANONICAL-MAP.md) is **untouched** pending convergence (`UK → GV → Synergy`) and Ren's sign-off.
 >
 > **Strict Provenance Legend (Rule 1 Honesty):**
 > - `[Landed on main]` — verified on `main` (`772ee41b0`, core receipt `becoming-checks/20261127T021500.926859Z`, `19/19` periphery, `6` promoted `FP` core modules).

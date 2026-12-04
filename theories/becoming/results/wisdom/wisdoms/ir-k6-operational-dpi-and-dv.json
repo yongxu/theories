@@ -1,0 +1,37 @@
+{
+  "id": "ir-k6-operational-dpi-and-dv",
+  "owner": "SK1",
+  "register": "formal",
+  "non_canonical": false,
+  "cases": [],
+  "name": {
+    "en": "Universal Base-Norm DPI & Donsker–Varadhan Bridge",
+    "zh": "基范数 DPI 与变分桥"
+  },
+  "statement": {
+    "en": "In any matrix-free `BaseNormSpace`, every positive, linear, unit-functional-preserving channel (`OperationalChannel`, i.e., trace-preserving in the Schrödinger picture) contracts `baseDist` on normalized states in five lines (`baseDist_dpi`), deriving classical `L2` Markov-kernel TV-DPI and quantum `L3` CPTP Kraus trace-distance DPI directly without spectral detour. Over a finite support `S` with a normalized full-support prior `π` and simplex `q`, for finite `θ > 0`, `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)` (`dv_gap_eq_kl`, strict gap off `tiltedLaw` on `S` via `dvObjective_eq_riskSensitiveValue_iff`), with separate limits `θ → 0⁺` (prior mean) and `θ → +∞` (supremum, recovering `L1` minimax `totalBurden` over nonempty finite action lists, inhabited fibers, natural draws, and interface cost), and at `θ = 1` with positive likelihood `ℓ = log lik`, `-dvObjective` recovers exact Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal.",
+    "zh": "在无矩阵基范数空间 `BaseNormSpace` 中，任何保正、线性且保单位泛函的信道 `OperationalChannel`（薛定谔绘景下即保迹）在归一化态上皆收缩操作距离 `baseDist`（`baseDist_dpi`），直接统一导出经典 `L2` 马尔可夫核全变差 DPI 与量子 `L3` CPTP Kraus 迹距 DPI 而无需谱分解绕道。在有限支集 `S`、归一化满支集先验 `π` 与单纯形 `q` 上，对有限 `θ > 0` 成立 `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)`（`dv_gap_eq_kl`，在 `S` 上偏离 `tiltedLaw` 呈严格缺口 `dvObjective_eq_riskSensitiveValue_iff`），并在独立极限下贯通 `θ → 0⁺`（先验期望）与 `θ → +∞`（最坏上确界，在非空有限动作、非空纤维、自然数消耗与接口代价下还原 `L1` 极小极大 `totalBurden`）；在 `θ = 1`、正似然 `ℓ = log lik` 处，`-dvObjective` 精确还原贝叶斯变分自由能而 `-riskSensitiveValue` 精确还原惊奇度。"
+  },
+  "lean_anchors": [
+    "OperationalSpace.OperationalChannel.baseDist_dpi",
+    "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+    "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
+    "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+    "OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
+    "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
+  ],
+  "record_ids": [
+    "universal-process-kernel-and-classicality-separations",
+    "data-processing-as-dissipation"
+  ],
+  "aliases": [
+    "K6-operational-dpi-and-dv"
+  ],
+  "kernel_slot": "K6",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Universal DPI applies to positive, linear, unit-functional-preserving channels (the theorem asserts no converse that every non-positive map expands distances), while `L2` classicality properties break at `L3` non-commutation (see `BREAKAGE-ATLAS.md`); DV duality assumes finite support with a normalized full-support prior and finite `θ > 0` (limits treated separately), and naive non-commutative Pinsker–Petz fails on 2×2 `Z`-dephasing (`0.379793 > 0.357628`).",
+  "crest": {
+    "text": "凡保正保单位信道，莫能增距；随参渐升，乃贯先验、自由能与极险。",
+    "coined": true
+  }
+}
