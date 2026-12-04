@@ -1147,6 +1147,20 @@
       "receipt": "frontier-b/frontier-b-verification.json",
       "checker": "frontier-b/check_frontier_b.py",
       "record": "non-possessive-support"
+    },
+    {
+      "module": "CompilerTarget",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "prc1-compiler-target-facade",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "compiler-target/CompilerTarget.lean",
+      "receipt": "compiler-target/compiler-target-verification.json",
+      "checker": "compiler-target/check_compiler_target.py",
+      "record": "daoli-native-glyph-math-spine"
     }
   ]
 }

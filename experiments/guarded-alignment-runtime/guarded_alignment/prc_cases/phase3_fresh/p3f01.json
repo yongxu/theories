@@ -1,0 +1,36 @@
+{
+  "case_id": "P3F01",
+  "title": "Phase-3-fresh Fin 4 dual-region quotient aliasing refutation",
+  "core_law": "同盲不可两全",
+  "boundaries": ["B1", "B4"],
+  "subcases": {
+    "P3F01.refute": {
+      "case_id": "P3F01",
+      "sub_id": "P3F01.refute",
+      "title": "Four-state system where states 2 and 3 share summary bucket 1 with opposite viability",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "U4",
+          "carrier": {"kind": "Fin", "n": 4},
+          "scale_sort": "natOrderedScale",
+          "obs": [0, 0, 1, 1],
+          "predicates": {
+            "P": [true, true, true, false],
+            "C": [true, true, false, false]
+          }
+        }
+      ],
+      "query": {
+        "kind": "quotient_blindness",
+        "system_id": "U4",
+        "predicate": "P",
+        "certificate": "C"
+      },
+      "metadata": {"phase3_fresh": true}
+    }
+  }
+}

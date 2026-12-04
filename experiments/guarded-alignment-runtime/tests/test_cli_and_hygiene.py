@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import re
 import tempfile
 import unittest
@@ -200,7 +201,18 @@ class TestCLIAndHygiene(unittest.TestCase):
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
         }
         word_re = re.compile(r"[A-Za-z]+")
-        for path in sorted(PACKAGE_ROOT.rglob("*")):
+        exclude_blind = os.environ.get("PRC_EXCLUDE_BLIND_DIRS") == "1"
+        blind_dirs = (
+            PACKAGE_ROOT / "guarded_alignment" / "prc_cases" / "holdout",
+            PACKAGE_ROOT / "guarded_alignment" / "prc_cases" / "phase3_fresh",
+        )
+        paths = []
+        for directory, dirs, files in os.walk(PACKAGE_ROOT):
+            parent = Path(directory)
+            if exclude_blind:
+                dirs[:] = [name for name in dirs if parent / name not in blind_dirs]
+            paths.extend(parent / name for name in files)
+        for path in sorted(paths):
             if not path.is_file() or path.suffix not in {".py", ".md", ".json", ".txt"}:
                 continue
             tokens = (tok.lower() for tok in word_re.findall(path.read_text(encoding="utf-8")))

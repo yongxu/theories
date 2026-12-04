@@ -225,7 +225,11 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "CompilerTarget",
+        "DaoliDSL",
+        "CompilerTarget.Periphery",
+        "CompilerTarget.Way"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -251,7 +255,8 @@
         "ImmanentChain",
         "DaoliL2",
         "ProjectionAudit",
-        "FrontierB"
+        "FrontierB",
+        "CompilerTarget"
       ]
     }
   }

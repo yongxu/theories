@@ -73,7 +73,7 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'drafts/**', 'experiments/**', 'output/**', 'papers/**', 'sources/**', 'theories/**',
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**', 'papers/**', 'sources/**', 'theories/**',
          'tools/**', 'worldbuilding/**')
 
 
@@ -203,6 +203,25 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
+    'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json', DATA + 'daoli-rosetta.json',
+                            'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
+                            'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
+                            'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
+                            'theories/becoming/DAOLI-*.zh.md', LEAN + '/**/*.lean',
+                            LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
+    'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
+                                   LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
+                                   LEAN + '/compiler-target/check_compiler_target.py',
+                                   '?' + LEAN + '/compiler-target/**', 'daoli-wasm/**', DATA + 'daoli-glyph-dag.json',
+                                   LEAN + '/daoli-l2/DaoliNativeKernel.lean',
+                                   LEAN + '/daoli-l2/DaoliNativePeriphery.lean',
+                                   LEAN + '/daoli-l2/check_daoli_native.py',
+                                   BECOMING + '/Becoming/Kernel/**',
+                                   LEAN + '/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean',
+                                   LEAN + '/seeing-the-way/**',
+                                   LEAN + '/operational-space/**',
+                                   LEAN + '/umegaki-dpi/**',
+                                   LEAN + '/symbolic-flow/**'),
     'test_atlas': (),
     'test_anti_drift_gates': (LEAN + '/lakefile.toml', LEAN + '/periphery-manifest.json',
                               LEAN + '/*/*verification.json', LEAN + '/**/*.lean', LEAN + '/**/check_*.py'),

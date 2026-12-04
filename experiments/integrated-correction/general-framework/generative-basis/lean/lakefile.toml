@@ -363,3 +363,25 @@ roots = ["ProjectionAudit"]
 name = "FrontierB"
 srcDir = "frontier-b"
 roots = ["FrontierB"]
+
+# PRC1 compiler facade, DSL and adapters
+[[lean_lib]]
+name = "CompilerTarget"
+srcDir = "compiler-target"
+roots = []
+globs = ["CompilerTarget"]
+
+[[lean_lib]]
+name = "DaoliDSL"
+srcDir = "compiler-target"
+roots = ["DaoliDSL"]
+
+[[lean_lib]]
+name = "CompilerTarget.Periphery"
+srcDir = "compiler-target"
+roots = ["CompilerTarget.Periphery"]
+
+[[lean_lib]]
+name = "CompilerTarget.Way"
+srcDir = "compiler-target"
+roots = ["CompilerTarget.Way"]
