@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark": "FullSet_125_Ring1_to_3_CGG_v4",
+  "status": "PASS",
+  "count": 125,
+  "live_files_verified": 41,
+  "zero_axiom_absorbed_total": 78,
+  "zero_axiom_absorbed_pct": 62.4,
+  "host_discharged_total": 39,
+  "host_discharged_pct": 31.2,
+  "combined_covered_total": 117,
+  "combined_covered_pct": 93.6,
+  "irreducible_bespoke_witness_total": 8,
+  "irreducible_bespoke_witness_pct": 6.4,
+  "status_breakdown": {
+    "ABSORBED_ZERO_AXIOM_CORE": 39,
+    "ABSORBED_ZERO_AXIOM_U1_U8": 31,
+    "IRREDUCIBLE_BESPOKE_WITNESS": 8,
+    "ABSORBED_ZERO_AXIOM_V4_EXT": 8,
+    "DISCHARGED_BY_LIVE_MATHLIB_HOST_BRIDGE": 39
+  },
+  "host_bridge_mode_breakdown": {
+    "SEALED_RECEIPT_SHA256_VERIFIED": 35,
+    "LIVE_LEAN_COMPILE": 4
+  },
+  "ring_breakdown": {
+    "Ring1": {
+      "ABSORBED_ZERO_AXIOM_CORE": 16,
+      "ABSORBED_ZERO_AXIOM_U1_U8": 7,
+      "IRREDUCIBLE_BESPOKE_WITNESS": 8,
+      "ABSORBED_ZERO_AXIOM_V4_EXT": 4
+    },
+    "Ring2": {
+      "ABSORBED_ZERO_AXIOM_CORE": 11,
+      "DISCHARGED_BY_LIVE_MATHLIB_HOST_BRIDGE": 35,
+      "ABSORBED_ZERO_AXIOM_U1_U8": 15,
+      "ABSORBED_ZERO_AXIOM_V4_EXT": 4
+    },
+    "Ring3": {
+      "ABSORBED_ZERO_AXIOM_U1_U8": 9,
+      "ABSORBED_ZERO_AXIOM_CORE": 12,
+      "DISCHARGED_BY_LIVE_MATHLIB_HOST_BRIDGE": 4
+    }
+  },
+  "v4_ext_anchor_counts": {
+    "CognitiveSubstrate.newman_confluence": 1,
+    "CognitiveSubstrate.fieldFiber_eliminate_coef": 1,
+    "CognitiveSubstrate.catalytic_branching_power_le": 1,
+    "CognitiveSubstrate.paced_margin_rises_strictly": 1,
+    "CognitiveSubstrate.distinct_append_flatMap": 1,
+    "CognitiveSubstrate.distinct_dedupNat": 1,
+    "CognitiveSubstrate.tri_twice": 1,
+    "CognitiveSubstrate.pairCode_inj": 1
+  },
+  "cross_receipt_sha256": {
+    "full_set_125_v4_dissection.json": "eeebb7526659ae40a98ca45b72be9706bc7566185c0a59762e17f897f95248fe",
+    "lean/cognitive-substrate-verification.json": "af00890ee171c428a808a8807f903c83aa4b42e7d4f19435b2c129e49b55ef47",
+    "lean-unification/unification-verification.json": "3b3e7c2387bb40e87077b4e7dfd96311f13880ff352445d8bfecc8d24d07dd1f",
+    "host_bridge_receipt.json": "9df513c9feecf376c4a2bed53850a1ff99ff4c834a7d6642549c2f431c5ad916"
+  },
+  "errors": []
+}

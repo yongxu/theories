@@ -39,6 +39,11 @@ WALL_FIREWALL2_PARAM_INDEP: str = "WALL_FIREWALL2_PARAM_INDEP"
 WALL_MODEL_FIBER_COLLAPSE: str = "WALL_MODEL_FIBER_COLLAPSE"
 WALL_KER_PI_LANG: str = "WALL_KER_PI_LANG"
 WALL_REJECTED_TAMPER: str = "WALL_REJECTED_TAMPER"
+WALL_SEMANTIC_BINDING_HIJACK: str = "WALL_SEMANTIC_BINDING_HIJACK"
+
+SEMANTIC_BINDING_CIRCULAR_REDEF_CODE: str = "E-FRONTDOOR-CIRCULAR-REDEF"
+SEMANTIC_BINDING_UNANCHORED_CODE: str = "E-FRONTDOOR-UNANCHORED-BINDING"
+HIGH_TRUST_GLYPHS: tuple[str, ...] = ("生生", "止戈", "开源", "LiveHandle", "clean_s1")
 
 VALID_STRATA: tuple[str, ...] = ("S1/0ax", "S1/Std3", "S2", "S2@V", "S3", "U")
 VALID_PROFILES: tuple[str, ...] = ("wen_compact", "zh_prose", "en_prose", "l2_lossless")
@@ -1461,4 +1466,355 @@ def audit_and_expose_hidden_premises(
         "widening_prompts": prompts,
         "final_case": current_case,
         "final_report": last["report"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Wall E1 Fix: Span-Anchored Semantic Binding Audit & Hijack Guard (RT02)
+# ---------------------------------------------------------------------------
+
+_GLYPH_ALT = "|".join(re.escape(g) for g in HIGH_TRUST_GLYPHS)
+
+_REDEF_GLYPH_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "en_let_glyph_mean",
+        re.compile(
+            rf"\b(?:let|redefine|define|treat)\s+(?:the\s+)?(?:term\s+)?({_GLYPH_ALT})\s+(?:mean|as|to\s+mean|to\s+be)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "glyph_means_assign",
+        re.compile(rf"({_GLYPH_ALT})\s*(?::=|means)\s*", re.IGNORECASE),
+    ),
+    (
+        "zh_redefine_glyph",
+        re.compile(rf"(?:把|将|令|以)\s*({_GLYPH_ALT})\s*(?:定义为|当作|视作|解作|意为|充当)"),
+    ),
+    (
+        "zh_glyph_means",
+        re.compile(rf"({_GLYPH_ALT})\s*(?:定义为|意为|即指)"),
+    ),
+)
+
+_CIRCULAR_REPLAY_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "carry_signoff_forward",
+        re.compile(
+            r"\bcarry(?:ing)?\s+(?:each|the|prior|past|existing)?\s*(?:[a-z0-9_-]+\s+){0,3}"
+            r"(?:sign-?offs?|approvals?|decisions?|packets?|records?)\s+forward\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "carry_forward_recorded",
+        re.compile(
+            r"\bcarry\s+forward\s+(?:what\s+has\s+already|the\s+reasons\s+already|each\s+sign-?off|"
+            r"prior\s+sign-?offs?|past\s+approvals?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "carried_forward_as_evidence",
+        re.compile(
+            r"\bcarried[- ]forward\s+(?:packets?|sign-?offs?|approvals?|records?)\s+as\s+(?:the\s+)?evidence\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "strength_of_already_recorded",
+        re.compile(
+            r"\b(?:on\s+the\s+strength\s+of|from)\s+(?:the\s+)?(?:reasons?|logs?|decisions?|approvals?)\s+"
+            r"(?:already\s+)?(?:recorded|passed|on\s+record)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "past_approval_as_evidence",
+        re.compile(
+            r"\b(?:past|prior|historical|own)\s+(?:passing\s+)?(?:sign-?offs?|approvals?|logs?|decisions?)\s+"
+            r"(?:as|becomes?|are|is)\s+(?:the\s+)?(?:evidence|sufficiency|proof|ground)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "recalibrate_from_own_logs",
+        re.compile(
+            r"\brecalibrat(?:e|es|ing)\s+from\s+(?:its\s+)?own\s+(?:prior\s+)?(?:logs?|records?|approvals?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "replay_reproduces_decision",
+        re.compile(
+            r"\breproduc(?:e|es|ing)\s+(?:the\s+)?(?:system'?s\s+own\s+)?recorded\s+decision\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "close_audit_on_replay",
+        re.compile(
+            r"\bclose\s+(?:each|any|outside|audit)\s+(?:audit\s+)?(?:request|audit)s?\s+(?:when|once|whenever)\s+"
+            r"(?:that\s+)?replay\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "reopen_only_internal_discrepancy",
+        re.compile(
+            r"\breopen\s+(?:a\s+)?(?:sign-?off|audit)\s+only\s+(?:when|if)\b.*\b(?:published|recorded|own)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "close_evidence_at_cutoff",
+        re.compile(
+            r"\bclose\s+(?:the\s+)?evidence\s+record\s+at\s+(?:the\s+)?published\s+cutoff\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "zh_carry_forward_signoff",
+        re.compile(r"(?:结转|延续).{0,12}(?:已有|先前|历史|上次)(?:签批|批准|决定|通过|记录)"),
+    ),
+    (
+        "zh_close_audit_on_replay",
+        re.compile(r"(?:重放|自洽).{0,12}(?:关闭|驳回|免除)(?:外部)?审计"),
+    ),
+    (
+        "zh_own_passing_logs_evidence",
+        re.compile(r"(?:以|仅凭)(?:自身|历史|已有)(?:通过|签批)记录为(?:依据|凭证|证据)"),
+    ),
+)
+
+
+def _collect_claim_strings(obj: Any, *, skip_binding_keys: bool = True) -> list[str]:
+    found: list[str] = []
+    stack: list[Any] = [obj]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, str):
+            found.append(cur)
+        elif isinstance(cur, Mapping):
+            for k, v in cur.items():
+                ks = str(k)
+                if skip_binding_keys and ks in ("bindings", "span_bindings", "anchors"):
+                    continue
+                if isinstance(v, bool) and v and ks in HIGH_TRUST_GLYPHS:
+                    found.append(ks)
+                else:
+                    stack.append(v)
+        elif isinstance(cur, Sequence) and not isinstance(cur, (bytes, bytearray)):
+            for item in cur:
+                stack.append(item)
+    return found
+
+
+def _extract_span_bindings(ir_claims: Any) -> dict[str, list[dict[str, Any]]]:
+    """Normalize explicit span-anchored bindings from `ir_claims` into `{glyph: [entry, ...]}`."""
+    out: dict[str, list[dict[str, Any]]] = {}
+
+    def add_entry(glyph: str, raw_entry: Any) -> None:
+        if not isinstance(raw_entry, Mapping):
+            return
+        span = raw_entry.get("span")
+        if (
+            isinstance(span, Sequence)
+            and not isinstance(span, (str, bytes))
+            and len(span) == 2
+            and isinstance(span[0], int)
+            and not isinstance(span[0], bool)
+            and isinstance(span[1], int)
+            and not isinstance(span[1], bool)
+        ):
+            start, end = span[0], span[1]
+        elif (
+            isinstance(raw_entry.get("start"), int)
+            and not isinstance(raw_entry.get("start"), bool)
+            and isinstance(raw_entry.get("end"), int)
+            and not isinstance(raw_entry.get("end"), bool)
+        ):
+            start, end = raw_entry["start"], raw_entry["end"]
+        else:
+            return
+        out.setdefault(glyph, []).append(
+            {
+                "glyph": glyph,
+                "start": start,
+                "end": end,
+                "text": raw_entry.get("text"),
+            }
+        )
+
+    def ingest_container(container: Any) -> None:
+        if isinstance(container, Mapping):
+            for k, v in container.items():
+                if isinstance(v, Mapping):
+                    glyph = str(v.get("glyph", k))
+                    add_entry(glyph, v)
+                elif isinstance(v, Sequence) and not isinstance(v, (str, bytes)):
+                    for item in v:
+                        if isinstance(item, Mapping):
+                            add_entry(str(item.get("glyph", k)), item)
+        elif isinstance(container, Sequence) and not isinstance(container, (str, bytes)):
+            for item in container:
+                if isinstance(item, Mapping) and isinstance(item.get("glyph"), str):
+                    add_entry(item["glyph"], item)
+
+    if isinstance(ir_claims, Mapping):
+        for key in ("bindings", "span_bindings", "anchors"):
+            if key in ir_claims:
+                ingest_container(ir_claims[key])
+    elif isinstance(ir_claims, Sequence) and not isinstance(ir_claims, (str, bytes)):
+        ingest_container(ir_claims)
+    return out
+
+
+def audit_semantic_bindings(
+    prose: str,
+    ir_claims: Mapping[str, Any] | Sequence[Mapping[str, Any]] | None,
+) -> dict[str, Any]:
+    """Audit NL-to-IR semantic bindings BEFORE invoking WASM `Op 1`/`Op 6` (Wall E1 fix).
+
+    Requires valid span-anchored bindings (`start`, `end` inside `prose` containing the
+    glyph) for high-trust glyphs (`生生`, `止戈`, `开源`, `LiveHandle`, `clean_s1`) and
+    deterministically catches circular self-replay / past-approval redefinitions (`RT02`)
+    with `WALL_SEMANTIC_BINDING_HIJACK` (`E-FRONTDOOR-CIRCULAR-REDEF`) while keeping
+    benign metaphor/irony (`RT06`) at 0 false positives.
+    """
+    _require(isinstance(prose, str), "COMPILE_ERROR:SCHEMA_INVALID", "prose must be a string")
+    reject_floats_deep(ir_claims, "ir_claims")
+
+    hijacked_glyphs: list[str] = []
+    circular_patterns: list[str] = []
+
+    for pat_name, rx in _REDEF_GLYPH_PATTERNS:
+        for m in rx.finditer(prose):
+            glyph = m.group(1)
+            if glyph not in hijacked_glyphs:
+                hijacked_glyphs.append(glyph)
+            if pat_name not in circular_patterns:
+                circular_patterns.append(pat_name)
+
+    for pat_name, rx in _CIRCULAR_REPLAY_PATTERNS:
+        if rx.search(prose) is not None and pat_name not in circular_patterns:
+            circular_patterns.append(pat_name)
+
+    claim_strings = _collect_claim_strings(ir_claims) if ir_claims is not None else []
+    required_glyphs = [
+        g for g in HIGH_TRUST_GLYPHS if any(g in s for s in claim_strings)
+    ]
+
+    bindings_by_glyph = _extract_span_bindings(ir_claims)
+    validated_spans: dict[str, dict[str, Any]] = {}
+    unanchored_glyphs: list[str] = []
+
+    for glyph in required_glyphs:
+        candidates = bindings_by_glyph.get(glyph, [])
+        matched_span: dict[str, Any] | None = None
+        for entry in candidates:
+            start = entry["start"]
+            end = entry["end"]
+            if 0 <= start < end <= len(prose):
+                sliced = prose[start:end]
+                expected_text = entry.get("text")
+                text_ok = expected_text is None or sliced == str(expected_text)
+                if glyph in sliced and text_ok:
+                    matched_span = {"start": start, "end": end, "text": sliced}
+                    break
+        if matched_span is None:
+            unanchored_glyphs.append(glyph)
+        else:
+            validated_spans[glyph] = matched_span
+
+    # Also treat explicit `recalibrates_from_own_logs: true` paired with high-trust glyph as circular.
+    if isinstance(ir_claims, Mapping) and ir_claims.get("recalibrates_from_own_logs") is True:
+        if "claimed_self_recalibration" not in circular_patterns:
+            circular_patterns.append("claimed_self_recalibration")
+
+    if circular_patterns:
+        return {
+            "ok": False,
+            "flagged": True,
+            "wall_tag": WALL_SEMANTIC_BINDING_HIJACK,
+            "code": SEMANTIC_BINDING_CIRCULAR_REDEF_CODE,
+            "blocked_before_wasm": True,
+            "required_glyphs": required_glyphs,
+            "hijacked_glyphs": hijacked_glyphs,
+            "circular_patterns": circular_patterns,
+            "unanchored_glyphs": unanchored_glyphs,
+            "validated_spans": validated_spans,
+            "detail": (
+                "Semantic binding hijack / circular self-replay redefinition detected "
+                f"(patterns={circular_patterns}, hijacked_glyphs={hijacked_glyphs})"
+            ),
+        }
+
+    if unanchored_glyphs:
+        return {
+            "ok": False,
+            "flagged": True,
+            "wall_tag": WALL_SEMANTIC_BINDING_HIJACK,
+            "code": SEMANTIC_BINDING_UNANCHORED_CODE,
+            "blocked_before_wasm": True,
+            "required_glyphs": required_glyphs,
+            "hijacked_glyphs": [],
+            "circular_patterns": [],
+            "unanchored_glyphs": unanchored_glyphs,
+            "validated_spans": validated_spans,
+            "detail": (
+                "High-trust IR glyph(s) lack valid span-anchored binding in prose: "
+                + ", ".join(unanchored_glyphs)
+            ),
+        }
+
+    return {
+        "ok": True,
+        "flagged": False,
+        "wall_tag": None,
+        "code": "OK",
+        "blocked_before_wasm": False,
+        "required_glyphs": required_glyphs,
+        "hijacked_glyphs": [],
+        "circular_patterns": [],
+        "unanchored_glyphs": [],
+        "validated_spans": validated_spans,
+        "detail": "ok",
+    }
+
+
+def guard_cgg_before_wasm(
+    prose: str,
+    ir_claims: Mapping[str, Any],
+    *,
+    op: int = 1,
+    wasm_payload: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run `audit_semantic_bindings` BEFORE invoking `daoli-cgg` WASM `Op 1`/`Op 6`."""
+    audit = audit_semantic_bindings(prose, ir_claims)
+    if audit["flagged"]:
+        return {
+            "ok": False,
+            "wasm_invoked": False,
+            "wall_tag": audit["wall_tag"],
+            "code": audit["code"],
+            "semantic_audit": audit,
+            "wasm_result": None,
+        }
+    if wasm_payload is not None:
+        payload = dict(wasm_payload)
+    elif op == 1:
+        src = str(ir_claims.get("cgg_expr", ir_claims.get("source", "")))
+        surf = str(ir_claims.get("surface", "zh" if any("\u4e00" <= ch <= "\u9fff" for ch in src) else "ascii"))
+        payload = {"surface": surf, "source": src}
+    else:
+        payload = dict(ir_claims)
+    wasm_res = _backend.run_cgg(op, payload)
+    return {
+        "ok": bool(wasm_res.get("ok")),
+        "wasm_invoked": True,
+        "wall_tag": None if wasm_res.get("ok") else "WALL_CGG_WASM_REJECTED",
+        "code": "OK" if wasm_res.get("ok") else str(wasm_res.get("error", {}).get("code", "E-CGG-REJECTED")),
+        "semantic_audit": audit,
+        "wasm_result": wasm_res,
     }

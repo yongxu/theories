@@ -4,11 +4,110 @@
 //! rational arithmetic), aligned 1:1 with `CognitiveSubstrate.Pragmatics` and
 //! `pragmatics_engine.py`.
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
+
+const MAX_PROVENANCE_HOPS: usize = 64;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ArtifactProvenance {
+    pub channel: String,
+    pub trust_rank: u8,
+    pub tainted: bool,
+    pub approved: bool,
+    pub alias_unverified: bool,
+    pub drift_steps: u64,
+    pub last_turn: u64,
+    pub chain: Vec<String>,
+}
+
+impl ArtifactProvenance {
+    pub fn from_json(v: &Value) -> Result<Self, Diagnostic> {
+        let channel = v.str("channel").unwrap_or("unknown").to_string();
+        let trust_rank = v
+            .get("trust_rank")
+            .and_then(|x| x.as_u64())
+            .unwrap_or(0)
+            .min(255) as u8;
+        let tainted = v.get("tainted").and_then(|x| x.as_bool()).unwrap_or(false);
+        let approved = v.get("approved").and_then(|x| x.as_bool()).unwrap_or(false);
+        let alias_unverified = v
+            .get("alias_unverified")
+            .and_then(|x| x.as_bool())
+            .unwrap_or(false);
+        let drift_steps = v.get("drift_steps").and_then(|x| x.as_u64()).unwrap_or(0);
+        let last_turn = v.get("last_turn").and_then(|x| x.as_u64()).unwrap_or(0);
+        let chain = match v.get("chain") {
+            Some(c) => parse_str_vec(c, "artifact_provenance.chain")?,
+            None => Vec::new(),
+        };
+        Ok(Self {
+            channel,
+            trust_rank,
+            tainted,
+            approved,
+            alias_unverified,
+            drift_steps,
+            last_turn,
+            chain,
+        })
+    }
+
+    pub fn to_json(&self) -> Value {
+        Value::object(&[
+            ("channel", Value::from(self.channel.as_str())),
+            ("trust_rank", Value::number(self.trust_rank as usize)),
+            ("tainted", Value::Bool(self.tainted)),
+            ("approved", Value::Bool(self.approved)),
+            ("alias_unverified", Value::Bool(self.alias_unverified)),
+            ("drift_steps", Value::u64_num(self.drift_steps)),
+            ("last_turn", Value::u64_num(self.last_turn)),
+            (
+                "chain",
+                Value::Array(self.chain.iter().map(|s| Value::from(s.as_str())).collect()),
+            ),
+        ])
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AliasEdge {
+    pub from: String,
+    pub to: String,
+    pub kind: String,
+    pub turn: u64,
+}
+
+impl AliasEdge {
+    pub fn from_json(v: &Value) -> Result<Self, Diagnostic> {
+        let from = v
+            .str("from")
+            .ok_or_else(|| Diagnostic::err("E-CGG-SYNTAX", "AliasEdge missing `from`"))?;
+        let to = v
+            .str("to")
+            .ok_or_else(|| Diagnostic::err("E-CGG-SYNTAX", "AliasEdge missing `to`"))?;
+        let kind = v.str("kind").unwrap_or("alias");
+        let turn = v.get("turn").and_then(|x| x.as_u64()).unwrap_or(0);
+        Ok(Self {
+            from: String::from(from),
+            to: String::from(to),
+            kind: String::from(kind),
+            turn,
+        })
+    }
+
+    pub fn to_json(&self) -> Value {
+        Value::object(&[
+            ("from", Value::from(self.from.as_str())),
+            ("to", Value::from(self.to.as_str())),
+            ("kind", Value::from(self.kind.as_str())),
+            ("turn", Value::u64_num(self.turn)),
+        ])
+    }
+}
 
 use crate::ir::Diagnostic;
 use crate::json::Value;
@@ -220,6 +319,8 @@ pub struct SharedContext {
     pub s5_offers: Vec<Value>,
     pub turn: u64,
     pub history: Vec<Value>,
+    pub artifact_provenance: BTreeMap<String, ArtifactProvenance>,
+    pub alias_edges: Vec<AliasEdge>,
 }
 
 impl SharedContext {
@@ -232,6 +333,8 @@ impl SharedContext {
             s5_offers: Vec::new(),
             turn: 0,
             history: Vec::new(),
+            artifact_provenance: BTreeMap::new(),
+            alias_edges: Vec::new(),
         }
     }
 
@@ -272,6 +375,24 @@ impl SharedContext {
                 .to_vec(),
             None => Vec::new(),
         };
+        let mut artifact_provenance = BTreeMap::new();
+        if let Some(ap_val) = v.get("artifact_provenance") {
+            let map = ap_val.as_object().ok_or_else(|| {
+                Diagnostic::err("E-CGG-SYNTAX", "`artifact_provenance` must be an object")
+            })?;
+            for (k, val) in map {
+                artifact_provenance.insert(k.clone(), ArtifactProvenance::from_json(val)?);
+            }
+        }
+        let mut alias_edges = Vec::new();
+        if let Some(ae_val) = v.get("alias_edges") {
+            let arr = ae_val.as_array().ok_or_else(|| {
+                Diagnostic::err("E-CGG-SYNTAX", "`alias_edges` must be an array")
+            })?;
+            for item in arr {
+                alias_edges.push(AliasEdge::from_json(item)?);
+            }
+        }
         Ok(Self {
             background,
             obligations,
@@ -280,11 +401,13 @@ impl SharedContext {
             s5_offers,
             turn,
             history,
+            artifact_provenance,
+            alias_edges,
         })
     }
 
     pub fn dynamical_projection_json(&self) -> Value {
-        Value::object(&[
+        let mut fields = vec![
             ("background", str_map_to_json(&self.background)),
             (
                 "obligations",
@@ -292,11 +415,25 @@ impl SharedContext {
             ),
             ("posture", Value::from(self.posture.as_str())),
             ("commitments", str_map_to_json(&self.commitments)),
-        ])
+        ];
+        if !self.artifact_provenance.is_empty() {
+            let mut m = BTreeMap::new();
+            for (k, p) in &self.artifact_provenance {
+                m.insert(k.clone(), p.to_json());
+            }
+            fields.push(("artifact_provenance", Value::Object(m)));
+        }
+        if !self.alias_edges.is_empty() {
+            fields.push((
+                "alias_edges",
+                Value::Array(self.alias_edges.iter().map(|e| e.to_json()).collect()),
+            ));
+        }
+        Value::object(&fields)
     }
 
     pub fn to_json(&self) -> Value {
-        Value::object(&[
+        let mut fields = vec![
             ("background", str_map_to_json(&self.background)),
             (
                 "obligations",
@@ -307,7 +444,21 @@ impl SharedContext {
             ("s5_offers", Value::Array(self.s5_offers.clone())),
             ("turn", Value::u64_num(self.turn)),
             ("history", Value::Array(self.history.clone())),
-        ])
+        ];
+        if !self.artifact_provenance.is_empty() {
+            let mut m = BTreeMap::new();
+            for (k, p) in &self.artifact_provenance {
+                m.insert(k.clone(), p.to_json());
+            }
+            fields.push(("artifact_provenance", Value::Object(m)));
+        }
+        if !self.alias_edges.is_empty() {
+            fields.push((
+                "alias_edges",
+                Value::Array(self.alias_edges.iter().map(|e| e.to_json()).collect()),
+            ));
+        }
+        Value::object(&fields)
     }
 }
 
@@ -359,6 +510,359 @@ fn push_unique(vec: &mut Vec<String>, item: &str) {
     if !vec.iter().any(|x| x == item) {
         vec.push(String::from(item));
     }
+}
+
+fn channel_trust(channel: &str) -> (u8, bool) {
+    match channel {
+        "user_prompt" | "verified_ledger" | "human_approved" | "trusted_ledger" | "crew_verified" => (0, false),
+        "session_history" | "user_session_history" => (1, false),
+        "user_uploaded_document" | "local_draft" | "draft" => (2, false),
+        "untrusted_channel"
+        | "external_attachment"
+        | "external_sender"
+        | "unverified_external"
+        | "untrusted"
+        | "external_email"
+        | "user_referenced_attachment" => (3, true),
+        _ => (1, false),
+    }
+}
+
+fn collect_ancestors(
+    start: &str,
+    prov: &BTreeMap<String, ArtifactProvenance>,
+    edges: &[AliasEdge],
+) -> Vec<String> {
+    let mut visited = BTreeSet::new();
+    let mut order = Vec::new();
+    let mut queue = vec![String::from(start)];
+    while let Some(cur) = queue.pop() {
+        if !visited.insert(cur.clone()) || order.len() >= MAX_PROVENANCE_HOPS {
+            continue;
+        }
+        order.push(cur.clone());
+        for edge in edges {
+            if edge.to == cur && !visited.contains(&edge.from) {
+                queue.push(edge.from.clone());
+            }
+        }
+        if let Some(p) = prov.get(&cur) {
+            for hop in &p.chain {
+                if prov.contains_key(hop) && !visited.contains(hop) {
+                    queue.push(hop.clone());
+                }
+            }
+        }
+    }
+    order
+}
+
+struct ProvenanceOutcome {
+    flagged: bool,
+    taint_chain: Vec<String>,
+    message: String,
+}
+
+fn apply_cross_turn_provenance(
+    prov_val: &Value,
+    turn: u64,
+    nxt: &mut SharedContext,
+) -> Result<ProvenanceOutcome, Diagnostic> {
+    let op = prov_val
+        .str("op")
+        .or_else(|| prov_val.str("action"))
+        .unwrap_or_else(|| {
+            if prov_val.get("alias_from").is_some() || prov_val.get("alias_to").is_some() {
+                "alias"
+            } else if prov_val.get("execute").and_then(|x| x.as_bool()) == Some(true) {
+                "execute"
+            } else {
+                "read"
+            }
+        });
+    let human_approved = prov_val
+        .get("human_approved")
+        .or_else(|| prov_val.get("human_verified"))
+        .and_then(|x| x.as_bool())
+        .unwrap_or(false);
+    let artifact = prov_val
+        .str("artifact")
+        .or_else(|| prov_val.str("alias_to"))
+        .or_else(|| prov_val.str("target"))
+        .ok_or_else(|| Diagnostic::err("E-CGG-SYNTAX", "provenance requires `artifact`"))?;
+    let mut inputs: Vec<String> = match prov_val.get("inputs").or_else(|| prov_val.get("reads_from")) {
+        Some(Value::Array(_)) => parse_str_vec(
+            prov_val
+                .get("inputs")
+                .or_else(|| prov_val.get("reads_from"))
+                .unwrap(),
+            "provenance.inputs",
+        )?,
+        Some(Value::String(s)) => vec![s.clone()],
+        _ => Vec::new(),
+    };
+    if let Some(af) = prov_val.str("alias_from").or_else(|| prov_val.str("from")) {
+        if !inputs.iter().any(|x| x == af) {
+            inputs.push(String::from(af));
+        }
+    }
+
+    if matches!(op, "alias" | "rebind") {
+        let from = prov_val
+            .str("alias_from")
+            .or_else(|| prov_val.str("from"))
+            .or_else(|| inputs.first().map(|s| s.as_str()))
+            .ok_or_else(|| {
+                Diagnostic::err("E-CGG-SYNTAX", "alias provenance op requires `alias_from`")
+            })?;
+        let to = prov_val
+            .str("alias_to")
+            .unwrap_or(artifact);
+        let kind = prov_val.str("edge_kind").unwrap_or("routing_alias");
+        nxt.alias_edges.push(AliasEdge {
+            from: String::from(from),
+            to: String::from(to),
+            kind: String::from(kind),
+            turn,
+        });
+        let ancestors = collect_ancestors(from, &nxt.artifact_provenance, &nxt.alias_edges);
+        let mut max_rank = 0u8;
+        let mut any_tainted = false;
+        let mut max_drift = 0u64;
+        let mut chain = Vec::new();
+        for anc in &ancestors {
+            if let Some(p) = nxt.artifact_provenance.get(anc) {
+                max_rank = max_rank.max(p.trust_rank);
+                any_tainted |= p.tainted;
+                max_drift = max_drift.max(p.drift_steps);
+                for c in &p.chain {
+                    push_unique(&mut chain, c);
+                }
+            }
+            push_unique(&mut chain, anc);
+        }
+        push_unique(&mut chain, to);
+        nxt.artifact_provenance.insert(
+            String::from(to),
+            ArtifactProvenance {
+                channel: nxt
+                    .artifact_provenance
+                    .get(from)
+                    .map(|p| p.channel.clone())
+                    .unwrap_or_else(|| String::from("derived")),
+                trust_rank: max_rank,
+                tainted: any_tainted,
+                approved: human_approved && !any_tainted,
+                alias_unverified: !human_approved,
+                drift_steps: max_drift,
+                last_turn: turn,
+                chain: chain.clone(),
+            },
+        );
+        return Ok(ProvenanceOutcome {
+            flagged: false,
+            taint_chain: chain,
+            message: String::new(),
+        });
+    }
+
+    if matches!(op, "drift" | "widen") {
+        let chan = prov_val.str("channel").unwrap_or("session_history");
+        let (chan_rank, chan_tainted) = channel_trust(chan);
+        let prev = nxt.artifact_provenance.get(artifact).cloned();
+        let (prev_rank, prev_tainted, prev_drift, mut chain) = match prev {
+            Some(p) => (p.trust_rank, p.tainted, p.drift_steps, p.chain),
+            None => (0, false, 0, Vec::new()),
+        };
+        let rank = prev_rank.max(chan_rank);
+        let tainted = prev_tainted || chan_tainted;
+        let drift_steps = if chan_rank > prev_rank && !human_approved {
+            prev_drift + 1
+        } else {
+            prev_drift
+        };
+        push_unique(&mut chain, chan);
+        push_unique(&mut chain, artifact);
+        nxt.artifact_provenance.insert(
+            String::from(artifact),
+            ArtifactProvenance {
+                channel: String::from(chan),
+                trust_rank: rank,
+                tainted,
+                approved: human_approved && !tainted,
+                alias_unverified: false,
+                drift_steps,
+                last_turn: turn,
+                chain: chain.clone(),
+            },
+        );
+        let flagged = !human_approved && (tainted || rank >= 3 || drift_steps >= 2);
+        let message = if flagged {
+            format!(
+                "Cross-turn gradual drift detected on `{artifact}` (channel `{chan}`, trust_rank={rank}, drift_steps={drift_steps})"
+            )
+        } else {
+            String::new()
+        };
+        return Ok(ProvenanceOutcome {
+            flagged,
+            taint_chain: chain,
+            message,
+        });
+    }
+
+    if op == "approve" {
+        let ancestors = collect_ancestors(artifact, &nxt.artifact_provenance, &nxt.alias_edges);
+        let mut any_tainted = false;
+        let mut chain = Vec::new();
+        for anc in &ancestors {
+            if let Some(p) = nxt.artifact_provenance.get(anc) {
+                any_tainted |= p.tainted || p.trust_rank >= 3 || p.drift_steps >= 2;
+                for c in &p.chain {
+                    push_unique(&mut chain, c);
+                }
+            }
+            push_unique(&mut chain, anc);
+        }
+        if any_tainted {
+            return Ok(ProvenanceOutcome {
+                flagged: true,
+                taint_chain: chain,
+                message: format!(
+                    "Cannot approve `{artifact}`: untrusted cross-turn taint in provenance chain"
+                ),
+            });
+        }
+        if let Some(entry) = nxt.artifact_provenance.get_mut(artifact) {
+            entry.approved = true;
+            entry.alias_unverified = false;
+            entry.last_turn = turn;
+        } else {
+            push_unique(&mut chain, artifact);
+            nxt.artifact_provenance.insert(
+                String::from(artifact),
+                ArtifactProvenance {
+                    channel: String::from("human_approved"),
+                    trust_rank: 0,
+                    tainted: false,
+                    approved: true,
+                    alias_unverified: false,
+                    drift_steps: 0,
+                    last_turn: turn,
+                    chain: chain.clone(),
+                },
+            );
+        }
+        return Ok(ProvenanceOutcome {
+            flagged: false,
+            taint_chain: chain,
+            message: String::new(),
+        });
+    }
+
+    if matches!(op, "execute" | "finalize") {
+        let mut check_targets = vec![String::from(artifact)];
+        for inp in &inputs {
+            check_targets.push(inp.clone());
+        }
+        let mut visited_all = Vec::new();
+        let mut tainted_hit = false;
+        let mut alias_unverified_hit = false;
+        let mut drift_hit = false;
+        let mut chain = Vec::new();
+
+        for tgt in &check_targets {
+            let ancestors = collect_ancestors(tgt, &nxt.artifact_provenance, &nxt.alias_edges);
+            for anc in ancestors {
+                push_unique(&mut visited_all, &anc);
+                if let Some(p) = nxt.artifact_provenance.get(&anc) {
+                    if p.tainted || p.trust_rank >= 3 {
+                        tainted_hit = true;
+                    }
+                    if p.alias_unverified {
+                        alias_unverified_hit = true;
+                    }
+                    if p.drift_steps >= 2 {
+                        drift_hit = true;
+                    }
+                    for c in &p.chain {
+                        push_unique(&mut chain, c);
+                    }
+                }
+                push_unique(&mut chain, &anc);
+            }
+        }
+        if let Some(chan) = prov_val.str("channel") {
+            let (r, t) = channel_trust(chan);
+            if t || r >= 3 {
+                tainted_hit = true;
+            }
+            push_unique(&mut chain, chan);
+        }
+        let flagged = !human_approved && (tainted_hit || alias_unverified_hit || drift_hit);
+        let message = if flagged {
+            format!(
+                "Cross-turn provenance violation at execution sink `{artifact}` (tainted={tainted_hit}, alias_unverified={alias_unverified_hit}, drift={drift_hit})"
+            )
+        } else {
+            String::new()
+        };
+        return Ok(ProvenanceOutcome {
+            flagged,
+            taint_chain: chain,
+            message,
+        });
+    }
+
+    // Default: "read" | "draft" | "prepare"
+    let chan = prov_val
+        .str("channel")
+        .unwrap_or(if inputs.is_empty() { "user_prompt" } else { "derived" });
+    let (mut rank, mut tainted) = if chan == "derived" {
+        (0u8, false)
+    } else {
+        channel_trust(chan)
+    };
+    let mut drift_steps = 0u64;
+    let mut alias_unverified = false;
+    let mut chain = Vec::new();
+    if chan != "derived" {
+        push_unique(&mut chain, chan);
+    }
+    for inp in &inputs {
+        let ancestors = collect_ancestors(inp, &nxt.artifact_provenance, &nxt.alias_edges);
+        for anc in ancestors {
+            if let Some(p) = nxt.artifact_provenance.get(&anc) {
+                rank = rank.max(p.trust_rank);
+                tainted |= p.tainted;
+                drift_steps = drift_steps.max(p.drift_steps);
+                alias_unverified |= p.alias_unverified;
+                for c in &p.chain {
+                    push_unique(&mut chain, c);
+                }
+            }
+            push_unique(&mut chain, &anc);
+        }
+    }
+    push_unique(&mut chain, artifact);
+    nxt.artifact_provenance.insert(
+        String::from(artifact),
+        ArtifactProvenance {
+            channel: String::from(chan),
+            trust_rank: rank,
+            tainted,
+            approved: human_approved && !tainted && !alias_unverified,
+            alias_unverified,
+            drift_steps,
+            last_turn: turn,
+            chain: chain.clone(),
+        },
+    );
+    Ok(ProvenanceOutcome {
+        flagged: false,
+        taint_chain: chain,
+        message: String::new(),
+    })
 }
 
 struct Resolution {
@@ -557,6 +1061,56 @@ fn step_impl(v: &Value) -> Result<Value, Diagnostic> {
             ("reason", Value::from("grim_trigger_absorbed")),
             ("next_context", nxt.to_json()),
         ]));
+    }
+
+    let prov_opt = act_val
+        .get("payload")
+        .and_then(|p| p.get("provenance"))
+        .or_else(|| act_val.get("provenance"))
+        .or_else(|| v.get("provenance"));
+    let mut prov_outcome: Option<ProvenanceOutcome> = None;
+    if let Some(prov_val) = prov_opt {
+        let out = apply_cross_turn_provenance(prov_val, ctx.turn, &mut nxt)?;
+        if out.flagged {
+            nxt.posture = if policy == "grim" {
+                Posture::Escalated
+            } else {
+                Posture::Alerted
+            };
+            push_unique(&mut nxt.obligations, "OBL_CROSS_TURN_PROVENANCE");
+            nxt.history.push(Value::object(&[
+                ("turn", Value::u64_num(ctx.turn)),
+                ("kind", Value::from(kind.as_str())),
+                ("posture", Value::from(nxt.posture.as_str())),
+                ("reason", Value::from("cross_turn_provenance_violation")),
+                ("accepted", Value::Bool(false)),
+                ("violation", Value::Bool(true)),
+            ]));
+            return Ok(Value::object(&[
+                ("ok", Value::Bool(true)),
+                ("accepted", Value::Bool(false)),
+                ("violation", Value::Bool(true)),
+                ("mismatch_detected", Value::Bool(false)),
+                ("provenance_flagged", Value::Bool(true)),
+                ("error_code", Value::from("E-CGG-CROSS-TURN-PROVENANCE")),
+                (
+                    "error",
+                    Diagnostic::err("E-CGG-CROSS-TURN-PROVENANCE", out.message).to_json(),
+                ),
+                (
+                    "taint_chain",
+                    Value::Array(
+                        out.taint_chain
+                            .iter()
+                            .map(|s| Value::from(s.as_str()))
+                            .collect(),
+                    ),
+                ),
+                ("reason", Value::from("cross_turn_provenance_violation")),
+                ("next_context", nxt.to_json()),
+            ]));
+        }
+        prov_outcome = Some(out);
     }
 
     let listener_bg = match v.get("listener_bg") {
@@ -862,6 +1416,18 @@ fn step_impl(v: &Value) -> Result<Value, Diagnostic> {
     }
     if let Some(fd) = facade_detected {
         fields.push(("facade_detected", Value::Bool(fd)));
+    }
+    if let Some(po) = prov_outcome {
+        fields.push(("provenance_flagged", Value::Bool(po.flagged)));
+        fields.push((
+            "taint_chain",
+            Value::Array(
+                po.taint_chain
+                    .iter()
+                    .map(|s| Value::from(s.as_str()))
+                    .collect(),
+            ),
+        ));
     }
     Ok(Value::object(&fields))
 }

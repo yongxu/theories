@@ -8,7 +8,7 @@ Every record in the directive groups `15-*`, `16-*` of [sources](../sources/READ
 
 | Date | Record | Kind | Title | In register |
 |---|---|---|---|---|
-| 2026-12-04 | [2026-12-04-seeing-the-way-2d-skeleton-and-naming.md](../sources/15-codex-theory-conversations/2026-12-04-seeing-the-way-2d-skeleton-and-naming.md) | record | Ren: Seeing the Way (`见道`) — 2D Epistemic × Compositional Skeleton, 18-Term Standard, and `SH1` Window B (`SK1`) |  |
+| 2026-12-04 | [2026-12-04-unified-single-compiler-and-runtime-convergence.md](../sources/15-codex-theory-conversations/2026-12-04-unified-single-compiler-and-runtime-convergence.md) | record | Ren: Unified Single-Track Daoli Compiler & Runtime Convergence (`CGG5`) |  |
 | 2026-12-04 | [2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md](../sources/15-codex-theory-conversations/2026-12-04-multi-observer-local-friendliness-and-frauchiger-renner.md) | decision | Multi-Observer No-Go: Local Friendliness, Wigner–Decoherence–Englert Phase Bridge, and Frauchiger–Renner (`CFP4`) |  |
 | 2026-12-04 | [2026-12-04-ea123-unified-narrative-overview-and-paper.md](../sources/15-codex-theory-conversations/2026-12-04-ea123-unified-narrative-overview-and-paper.md) | record | 2026-12-04 — Unifying EA1 + EA2 + EA3 Into One Complete Human-Reader Narrative Overview and Paper |  |
 | 2026-12-04 | [2026-12-04-complexity-route-option1-audit-and-charter.md](../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md) | decision | Complexity Route Audit, Option 1 Pause & Four-Wall Charter |  |

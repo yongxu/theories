@@ -504,6 +504,79 @@ pub enum RedupMode {
     Tentative,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum SenseTag {
+    ZhiMozi,
+    ZhiZuoZhuan,
+    RuoSimile,
+    RuoCond,
+    ZheEquational,
+    ZheAgent,
+    NengAgent,
+    NengRel,
+}
+
+impl SenseTag {
+    pub fn as_zh(self) -> &'static str {
+        match self {
+            Self::ZhiMozi => "止@Mozi",
+            Self::ZhiZuoZhuan => "止@ZuoZhuan",
+            Self::RuoSimile => "若@Simile",
+            Self::RuoCond => "若@Cond",
+            Self::ZheEquational => "者@Equational",
+            Self::ZheAgent => "者@Agent",
+            Self::NengAgent => "能@Agent",
+            Self::NengRel => "能@Rel",
+        }
+    }
+
+    pub fn as_math(self) -> &'static str {
+        match self {
+            Self::ZhiMozi => "Zhi@Mozi",
+            Self::ZhiZuoZhuan => "Zhi@ZuoZhuan",
+            Self::RuoSimile => "Ruo@Simile",
+            Self::RuoCond => "Ruo@Cond",
+            Self::ZheEquational => "Zhe@Equational",
+            Self::ZheAgent => "Zhe@Agent",
+            Self::NengAgent => "Neng@Agent",
+            Self::NengRel => "Neng@Rel",
+        }
+    }
+
+    pub fn as_ascii(self) -> &'static str {
+        match self {
+            Self::ZhiMozi => "zhi@mozi",
+            Self::ZhiZuoZhuan => "zhi@zuozhuan",
+            Self::RuoSimile => "ruo@simile",
+            Self::RuoCond => "ruo@cond",
+            Self::ZheEquational => "zhe@equational",
+            Self::ZheAgent => "zhe@agent",
+            Self::NengAgent => "neng@agent",
+            Self::NengRel => "neng@rel",
+        }
+    }
+
+    pub fn from_glyph_sense(glyph: &str, sense: &str) -> Option<Self> {
+        match (glyph, sense) {
+            ("止" | "Zhi" | "zhi", "Mozi" | "mozi") => Some(Self::ZhiMozi),
+            ("止" | "Zhi" | "zhi", "ZuoZhuan" | "zuozhuan") => Some(Self::ZhiZuoZhuan),
+            ("若" | "Ruo" | "ruo", "Simile" | "simile") => Some(Self::RuoSimile),
+            ("若" | "Ruo" | "ruo", "Cond" | "cond") => Some(Self::RuoCond),
+            ("者" | "Zhe" | "zhe", "Equational" | "equational") => Some(Self::ZheEquational),
+            ("者" | "Zhe" | "zhe", "Agent" | "agent") => Some(Self::ZheAgent),
+            ("能" | "Neng" | "neng", "Agent" | "agent") => Some(Self::NengAgent),
+            ("能" | "Neng" | "neng", "Rel" | "rel") => Some(Self::NengRel),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AttitudeMode {
+    Putative,
+    Causative,
+}
+
 impl RedupMode {
     pub fn as_str(self) -> &'static str {
         match self {
@@ -645,6 +718,23 @@ pub enum CGGExpr {
         fiber: FiberKind,
         inner: alloc::boxed::Box<CGGExpr>,
     },
+    // CGG v3.1 Classical Chinese Pluralism (F5):
+    SenseApp {
+        sense: SenseTag,
+        args: Vec<CGGExpr>,
+    },
+    RolePred {
+        role: alloc::boxed::Box<CGGExpr>,
+    },
+    ValenceAct {
+        mode: AttitudeMode,
+        verb: alloc::boxed::Box<CGGExpr>,
+        target: alloc::boxed::Box<CGGExpr>,
+    },
+    DistCross {
+        subjects: Vec<CGGExpr>,
+        predicates: Vec<CGGExpr>,
+    },
 }
 
 impl CGGExpr {
@@ -656,7 +746,8 @@ impl CGGExpr {
             | Self::Prod(..)
             | Self::Converse(..)
             | Self::Mutual(..)
-            | Self::MetaBundle { .. } => Family::ComposeCoupling,
+            | Self::MetaBundle { .. }
+            | Self::DistCross { .. } => Family::ComposeCoupling,
             Self::Guard { .. }
             | Self::Restrict { .. }
             | Self::Not(..)
@@ -665,7 +756,18 @@ impl CGGExpr {
             Self::DomProj(..)
             | Self::CodProj(..)
             | Self::Bearer(..)
-            | Self::RoleApp { .. } => Family::ProjectionRole,
+            | Self::RoleApp { .. }
+            | Self::RolePred { .. }
+            | Self::ValenceAct { .. } => Family::ProjectionRole,
+            Self::SenseApp { sense, .. } => match sense {
+                SenseTag::ZhiMozi => Family::IterModalFixed,
+                SenseTag::ZhiZuoZhuan => Family::ImmanentFirewall,
+                SenseTag::RuoSimile | SenseTag::RuoCond => Family::BoundaryQual,
+                SenseTag::ZheEquational
+                | SenseTag::ZheAgent
+                | SenseTag::NengAgent
+                | SenseTag::NengRel => Family::ProjectionRole,
+            },
             Self::ClassPack(..)
             | Self::ContPack { .. }
             | Self::ClosedPack { .. }
@@ -751,6 +853,7 @@ pub struct CheckReport {
     pub provenance: Provenance,
     pub obligations: Vec<String>,
     pub blindness_obligations: Vec<BlindnessObligation>,
+    pub fw2_meta_denial: bool,
     pub errors: Vec<Diagnostic>,
 }
 
@@ -774,6 +877,7 @@ impl CheckReport {
                 "blindness_obligations",
                 Value::Array(self.blindness_obligations.iter().map(|b| b.to_json()).collect()),
             ),
+            ("fw2_meta_denial", Value::Bool(self.fw2_meta_denial)),
             (
                 "errors",
                 Value::Array(self.errors.iter().map(|e| e.to_json()).collect()),

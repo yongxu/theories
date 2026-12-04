@@ -10,8 +10,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::ir::{
-    CGGExpr, Diagnostic, FiberKind, RedupMode, RoleSlot, Stratum, SurfaceLang, Taint,
-    MAX_AST_DEPTH, MAX_SURFACE_BYTES,
+    AttitudeMode, CGGExpr, Diagnostic, FiberKind, RedupMode, RoleSlot, SenseTag, Stratum,
+    SurfaceLang, Taint, MAX_AST_DEPTH, MAX_SURFACE_BYTES,
 };
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -25,6 +25,7 @@ enum TokKind {
     Comma,
     Colon,
     Semi,
+    At,
     Meet,      // ⊓
     Prod,      // ×
     Arrow,     // →
@@ -110,6 +111,10 @@ fn tokenize(input: &str) -> Result<Vec<Tok>, Diagnostic> {
                 out.push(Tok { kind: TokKind::Semi });
                 i += 1;
             }
+            '@' => {
+                out.push(Tok { kind: TokKind::At });
+                i += 1;
+            }
             '⊓' => {
                 out.push(Tok { kind: TokKind::Meet });
                 i += 1;
@@ -184,6 +189,13 @@ impl Parser {
         self.toks.get(self.pos).map(|t| &t.kind).unwrap_or(&TokKind::Eof)
     }
 
+    fn peek_n(&self, n: usize) -> &TokKind {
+        self.toks
+            .get(self.pos + n)
+            .map(|t| &t.kind)
+            .unwrap_or(&TokKind::Eof)
+    }
+
     fn bump(&mut self) -> TokKind {
         let k = self.peek().clone();
         if self.pos + 1 < self.toks.len() {
@@ -238,7 +250,10 @@ impl Parser {
     }
 
     fn parse_imp(&mut self, depth: usize) -> Result<CGGExpr, Diagnostic> {
-        if self.lang == SurfaceLang::Zh && matches!(self.peek(), TokKind::Ident(s) if s == "若") {
+        if self.lang == SurfaceLang::Zh
+            && matches!(self.peek(), TokKind::Ident(s) if s == "若")
+            && *self.peek_n(1) != TokKind::At
+        {
             self.bump();
             let lhs = self.parse_prod(depth + 1)?;
             match self.bump() {
@@ -430,6 +445,46 @@ impl Parser {
         Ok((a, b, c))
     }
 
+    fn parse_opt_paren_args(&mut self, depth: usize) -> Result<Vec<CGGExpr>, Diagnostic> {
+        if *self.peek() != TokKind::LParen {
+            return Ok(Vec::new());
+        }
+        self.bump();
+        let mut args = Vec::new();
+        args.push(self.parse_expr(depth + 1)?);
+        while *self.peek() == TokKind::Comma {
+            self.bump();
+            args.push(self.parse_expr(depth + 1)?);
+        }
+        self.expect(&TokKind::RParen)?;
+        Ok(args)
+    }
+
+    fn parse_bracket_list(&mut self, depth: usize) -> Result<Vec<CGGExpr>, Diagnostic> {
+        self.expect(&TokKind::LBracket)?;
+        let mut items = Vec::new();
+        items.push(self.parse_expr(depth + 1)?);
+        while *self.peek() == TokKind::Comma {
+            self.bump();
+            items.push(self.parse_expr(depth + 1)?);
+        }
+        self.expect(&TokKind::RBracket)?;
+        Ok(items)
+    }
+
+    fn parse_sense_after_at(&mut self, glyph: &str, depth: usize) -> Result<CGGExpr, Diagnostic> {
+        self.expect(&TokKind::At)?;
+        let sense_name = self.expect_ident()?;
+        let sense = SenseTag::from_glyph_sense(glyph, &sense_name).ok_or_else(|| {
+            Diagnostic::err(
+                "E-CGG-SYNTAX",
+                format!("Unknown sense tag `{glyph}@{sense_name}`"),
+            )
+        })?;
+        let args = self.parse_opt_paren_args(depth)?;
+        Ok(CGGExpr::SenseApp { sense, args })
+    }
+
     fn parse_bool_flag(&mut self) -> Result<bool, Diagnostic> {
         let s = self.expect_ident()?;
         match s.as_str() {
@@ -580,17 +635,33 @@ impl Parser {
                         body: Box::new(b),
                     })
                 }
-                "dom" | "Dom" | "能" => {
+                "dom" | "Dom" => {
                     let e = self.parse_paren1(depth)?;
                     Ok(CGGExpr::DomProj(Box::new(e)))
+                }
+                "能" => {
+                    if *self.peek() == TokKind::At {
+                        self.parse_sense_after_at("能", depth)
+                    } else {
+                        let e = self.parse_paren1(depth)?;
+                        Ok(CGGExpr::DomProj(Box::new(e)))
+                    }
                 }
                 "cod" | "Cod" | "所" => {
                     let e = self.parse_paren1(depth)?;
                     Ok(CGGExpr::CodProj(Box::new(e)))
                 }
-                "bearer" | "Bearer" | "者" => {
+                "bearer" | "Bearer" => {
                     let e = self.parse_paren1(depth)?;
                     Ok(CGGExpr::Bearer(Box::new(e)))
+                }
+                "者" => {
+                    if *self.peek() == TokKind::At {
+                        self.parse_sense_after_at("者", depth)
+                    } else {
+                        let e = self.parse_paren1(depth)?;
+                        Ok(CGGExpr::Bearer(Box::new(e)))
+                    }
                 }
                 "app" | "Role" | "施" => {
                     self.expect(&TokKind::LBracket)?;
@@ -937,7 +1008,48 @@ impl Parser {
                         inner: Box::new(inner),
                     })
                 }
+                "role_pred" | "RolePred" | "名动" => {
+                    let role = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::RolePred {
+                        role: Box::new(role),
+                    })
+                }
+                "putative" | "Putative" | "意动" => {
+                    let (verb, target) = self.parse_paren2(depth)?;
+                    Ok(CGGExpr::ValenceAct {
+                        mode: AttitudeMode::Putative,
+                        verb: Box::new(verb),
+                        target: Box::new(target),
+                    })
+                }
+                "causative" | "Causative" | "使动" => {
+                    let (verb, target) = self.parse_paren2(depth)?;
+                    Ok(CGGExpr::ValenceAct {
+                        mode: AttitudeMode::Causative,
+                        verb: Box::new(verb),
+                        target: Box::new(target),
+                    })
+                }
+                "dist_cross" | "DistCross" | "互文" => {
+                    self.expect(&TokKind::LParen)?;
+                    let subjects = self.parse_bracket_list(depth)?;
+                    self.expect(&TokKind::Comma)?;
+                    let predicates = self.parse_bracket_list(depth)?;
+                    self.expect(&TokKind::RParen)?;
+                    Ok(CGGExpr::DistCross {
+                        subjects,
+                        predicates,
+                    })
+                }
+                "止" | "若" | "Zhi" | "zhi" | "Ruo" | "ruo" | "Zhe" | "zhe" | "Neng" | "neng"
+                    if *self.peek() == TokKind::At =>
+                {
+                    self.parse_sense_after_at(&kw, depth)
+                }
                 _ => {
+                    if *self.peek() == TokKind::At {
+                        return self.parse_sense_after_at(&kw, depth);
+                    }
                     let base = if self.lang == SurfaceLang::Zh {
                         self.expand_zh_morphology(&kw).unwrap_or_else(|| CGGExpr::Root {
                             name: kw,
@@ -1347,6 +1459,48 @@ pub fn print(lang: SurfaceLang, expr: &CGGExpr) -> String {
                 SurfaceLang::Zh => "纤",
             };
             format!("{kw}[{}]({})", fiber.as_str(), print(lang, inner))
+        }
+        (_, CGGExpr::SenseApp { sense, args }) => {
+            let head = match lang {
+                SurfaceLang::Zh => sense.as_zh(),
+                SurfaceLang::Math => sense.as_math(),
+                SurfaceLang::Ascii => sense.as_ascii(),
+            };
+            if args.is_empty() {
+                String::from(head)
+            } else {
+                let rendered: Vec<String> = args.iter().map(|a| print(lang, a)).collect();
+                format!("{head}({})", rendered.join(", "))
+            }
+        }
+        (_, CGGExpr::RolePred { role }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "role_pred",
+                SurfaceLang::Math => "RolePred",
+                SurfaceLang::Zh => "名动",
+            };
+            format!("{kw}({})", print(lang, role))
+        }
+        (_, CGGExpr::ValenceAct { mode, verb, target }) => {
+            let kw = match (lang, mode) {
+                (SurfaceLang::Ascii, AttitudeMode::Putative) => "putative",
+                (SurfaceLang::Math, AttitudeMode::Putative) => "Putative",
+                (SurfaceLang::Zh, AttitudeMode::Putative) => "意动",
+                (SurfaceLang::Ascii, AttitudeMode::Causative) => "causative",
+                (SurfaceLang::Math, AttitudeMode::Causative) => "Causative",
+                (SurfaceLang::Zh, AttitudeMode::Causative) => "使动",
+            };
+            format!("{kw}({}, {})", print(lang, verb), print(lang, target))
+        }
+        (_, CGGExpr::DistCross { subjects, predicates }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "dist_cross",
+                SurfaceLang::Math => "DistCross",
+                SurfaceLang::Zh => "互文",
+            };
+            let subs: Vec<String> = subjects.iter().map(|s| print(lang, s)).collect();
+            let preds: Vec<String> = predicates.iter().map(|p| print(lang, p)).collect();
+            format!("{kw}([{}], [{}])", subs.join(", "), preds.join(", "))
         }
     }
 }

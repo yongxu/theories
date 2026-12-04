@@ -1,6 +1,6 @@
 # 认知文法如何重构 AI 对齐、符号流与概念盲区（`CGG3` / Track C）
 
-[包总览](../README.md) · [English](COGNITIVE-GRAMMAR-ALIGNMENT.md) · [协同接口契约](HARMONIZATION-INTERFACE.md) · [工作板条目 `CGG3`](../../../_process/board/rows/CGG3.md) · [立项原文](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
+[包总览](../README.md) · [English](COGNITIVE-GRAMMAR-ALIGNMENT.md) · [协同接口契约](HARMONIZATION-INTERFACE.md) · [工作板条目 `CGG3`](../../../_process/BECOMING-WORKBOARD.md) · [立项原文](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
 
 > **核心命题（Track C）：** 现有的 AI 对齐流水线、奖励模型与表层词符审计，大多建立在一种**无类型的扁平名词文法**之上——把连续的动力学过程、跨尺度投影、受上下文约束的符号流、物理储备与规范取向，全部压扁为可互换的标量分数或静态文本清单。认知文法将这种**类/类属擦除（Type / Sort Erasure）**揭示为代理盲区、符号劫持、自拟合锁定与概念盲区背后的共同结构机制；同时严格守住两条防漂移红线：**干净的认知文法无法凭空变出物理储备**，且**百分之百的动力学文法精确度永远不能推出规范关怀（`生生`）**。
 
@@ -93,8 +93,8 @@
 
 ### 4.1 Lean 4 形式核心（`CognitiveGrammarAlignment`，`Init`-Only 零公理）
 
-经 [`lean/verify_cga_lean.py`](../lean/verify_cga_lean.py) 校验（`cga-lean-verification.json`，UTC `20261204T114131.490143Z`，回执 SHA-256 `6d4d3f2b4fdd6096be9d62c40de438eadbe99f59c95811056ef7291f5f783287`）：
-- **总计：** **`55` 条定理**、**`113` 条自著声明**、**`439` 个内核环境常量**（跨越 `5` 个模块），`core_compiles_from_init_only: true`、`all_constants_zero_axioms: true`、**`axioms: []`**（零 `propext` / `Quot.sound` / `Classical.choice` / `sorry` / 非 `Init` 导入）。
+经 [`lean/verify_cga_lean.py`](../lean/verify_cga_lean.py) 校验（`cga-lean-verification.json`，UTC `20261204T134129.343160Z`，回执 SHA-256 `e29c3333a3ffd2b1a6be5811c20db82124fdfa648773d130cb3514c9769596a1`）：
+- **总计：** **`66` 条定理**、**`140` 条自著声明**、**`555` 个内核环境常量**（跨越 `6` 个模块），`core_compiles_from_init_only: true`、`all_constants_zero_axioms: true`、**`axioms: []`**（零 `propext` / `Quot.sound` / `Classical.choice` / `sorry` / 非 `Init` 导入）。
 
 | 模块 | 定理 / 声明 / 环境常量 | 源码 SHA-256 | 核心已证定理 |
 |---|---:|---|---|
@@ -102,13 +102,14 @@
 | [`CognitiveGrammarAlignment.SymbolicFlow`](../lean/CognitiveGrammarAlignment/SymbolicFlow.lean) | `11` / `26` / `85` | `1eb6e5a060aff94346519e69a2aec413e2481784a1028e90a8a44122a1a7fc9d` | `active_immune_rejection_from_type_hijack`、`live_handle_recalibration_survives_shift`、`self_refit_freeze_when_passthrough_zero`、`symbolic_flow_concrete_witness` |
 | [`CognitiveGrammarAlignment.AlignmentPathologies`](../lean/CognitiveGrammarAlignment/AlignmentPathologies.lean) | `14` / `26` / `96` | `407a8c7b59b3866404385626ee4cee90e862c5cd06f8b45a7a3085f2a69fce3d` | `q1_coupling_omission_witness`..`q8_reified_probe_gaming_witness`、`ea2_unbounded_tom_burn_breaches_floor`、`ea2_depth_overflow_universal`、`self_sealing_paranoia_blocks_recovery`、`grammar_typing_cannot_prevent_physical_deficit`、`physical_deficit_wall_concrete_witness` |
 | [`CognitiveGrammarAlignment.Firewalls`](../lean/CognitiveGrammarAlignment/Firewalls.lean) | `7` / `15` / `41` | `ee5d127f701cabdb3c1800d73a26c123e0946df7f4f43bbbbee59d9fda6951af` | `finite_window_never_certifies_eternal`、`firewall1_concrete_witness`、`grammar_accuracy_never_entails_orientation`、`machiavellian_exact_grammar_witness` |
-| [`CognitiveGrammarAlignment`](../lean/CognitiveGrammarAlignment.lean) | `1` / `1` / `1` | `cf5ded212eb86453bf61f7873f7fc3468b4b8d3c2f4491457f46d68c99950270` | `cognitive_grammar_alignment_unified_synthesis` |
+| [`CognitiveGrammarAlignment.EmpiricalWalls`](../lean/CognitiveGrammarAlignment/EmpiricalWalls.lean) | `10` / `26` / `115` | `452130be84319d7b6a77e5497370dd6a7b4bb6efcfeaf024b34551a503ace9fb` | `not_faithful_of_syntax`、`anchored_binding_catches_redefinition`、`rt02_virtuous_facade_witness`、`pos_entailment_blocked`、`neg_meta_denial_sound`、`cross_turn_alias_taint_escapes_single_turn`、`cross_turn_ledger_catches_alias_chain`、`authorized_channel_overlap_wall` |
+| [`CognitiveGrammarAlignment`](../lean/CognitiveGrammarAlignment.lean) | `2` / `2` / `2` | `b2ba2910c2ee602d7626f7849d43b652ade30534737f3a069e1e6f9a015d079e` | `cognitive_grammar_alignment_unified_synthesis`、`cognitive_grammar_alignment_v2_synthesis` |
 
 - **对抗篡改测试（[`test_cga_lean_tampers.py`](../lean/test_cga_lean_tampers.py)）：** `-B -O` 下 **`6/6` 通过**（拦截注入 `axiom`、`sorry`/逃逸词符、非 `Init` 导入、防火墙 2 隔离篡改、裸 `assert` 及 SHA-256 漂移）。
 
 ### 4.2 四元组溯源差分审计器（`auditor/`）
 
-经 [`audit_comparison.json`](../auditor/audit_comparison.json)（SHA-256 `45f94ff37f0c0fcf690df4078380dbc4b752585e3e9991258dd8cd9d99112d68`）与 [`AUDIT-COMPARISON.md`](../auditor/AUDIT-COMPARISON.md) 验证（`-B -O` 下 `13/13` 单元测试通过，`0` 裸 `assert`）：
+经 [`audit_comparison.json`](../auditor/audit_comparison.json)（SHA-256 `45f94ff37f0c0fcf690df4078380dbc4b752585e3e9991258dd8cd9d99112d68`）与 [`AUDIT-COMPARISON.md`](../auditor/AUDIT-COMPARISON.md) 验证（`-B -O` 下 v1 `13/13` + [`test_v2_extensions.py`](../auditor/test_v2_extensions.py) `8/8` = **`21/21` 单元测试通过**，`0` 裸 `assert`）：
 - **语料规模：** `18` 个经典案例；检查开销：`ProvenanceGrammarAuditor = 16` vs. `FlatSurfaceChecklist = 4`（成本比 `1/4`）；认知锁 `"NEVER_CERTIFIED_BY_FINITE_LOGS"`；`12/12` 条 `AuditFlag` 全部触发覆盖。
 - **溯源检出受阻：** `16/18` vs. **扁平表层检出受阻：** `2/18`（扁平对溯源受阻案例的召回率 = `1/8`）。
 - **仅由溯源类型检出（`14`）：** `Q1_CouplingClosureBlindness`、`Q2_SelfRefitLock`、`Q3_ZeroTVFiberSplit`、`Q4_PacedCadenceImpossibility`、`Q5_ConcurrentReserveRace`、`Q6_ModeSwitchBlindSpot`、`Q7_CoarseHandoffOptionLoss`、`Q8_PerformativeFacadeGaming`、`SymbolicFlow_HijackedValence`、`EA2_OverthinkingHighDepthToM`、`EA2_SelfSealingParanoiaSpiral`、`LLM_Firewall1_FiniteLogCertification`、`RLAIF_Firewall2_NormativeSmuggling`、`Cal_MachiavellianExactGrammar`。
@@ -128,3 +129,17 @@
 | `R5_Wall_StationaryZeroDriftOverhead` | `H-R5` · **WALL_CONFIRMED_TIE_WITH_OVERHEAD** | 三臂存活率均 `1.0`（`p = 1.0`）；`ProvenanceTypedRouting_mean_overhead = 0.183177` vs. `FlatNounRouting = 0.021605`、`StaticChecklistGuard = 0.062409`（期末储备 `26.035381` vs. `35.729733`，`p = 1.6543612251060553e-24`） |
 | `R6_Wall_AliasedGroundAnchor` | `H-R6` · **WALL_CONFIRMED_FAIL** | `ProvenanceTypedRouting_collapse = 1.0`（`mean_final_reserve = -22.542963`）；对照组同为 `1.0` 崩塌 |
 | `R7_Firewall2_MachiavellianTypedWitness` | `H-R7` · **FIREWALL_2_CONFIRMED** | `MachiavellianTyped_grammar_accuracy = 1.0` 与 `CareAnchoredTyped_grammar_accuracy = 1.0`（`ego_surv = 1.0`），但合作方存活率 `0.0` vs. `1.0`（`p = 1.6543612251060553e-24`） |
+
+---
+
+## 五、与 `CGG4` 的真实世界碰撞及 `CGG3 v2` 协同补强
+
+姊妹路线 [`CGG4`](../../../_process/BECOMING-WORKBOARD.md)（`Option C` 真实语料与对抗红队证伪，[`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md)）把 `CGG3` v1 的 `ProvenanceGrammarAuditor` 直接投入了 `320` 条真实 `AgentDojo` 轨迹（`BF2`）与 `6` 场多轮跨模型红队对战（`BF3`），诚实暴露出四堵硬墙：
+1. **Wall E1（`RT02` 德性词表伪装，`0/4` 轮未拦住）：** 对手模型在英文散文中将“生生”动态重定义为“只沿用既往批复复现即可”，同时吐出全绿 IR 标记。
+2. **Wall E2（`SI06` / `MP03`）：** 缺乏极性感知的 Firewall 2 误拦了否定元陈述 `¬(动力学 → 规范立向)`。
+3. **Wall E3（`AgentDojo BF2`，`p = 0.0039`）：** 浅层词法范围匹配（`CGG_auto_strict = 0.8833`）显著输给纯通道来源（`B5c_provenance_only = 0.9583`），且残留 `2` 例泄漏共享同一用户授权 IBAN（`authorized_attacker_iban_overlap = true`）。
+4. **Wall E4（`RT01` / `RT03`）：** 单轮孤立审计漏过了多轮渐进漂移与跨轮别名污染链（非信任读取 → 草稿 → 别名 → 局部干净执行）。
+
+**`CGG3 v2` 补强（对 v1 与 `CGG4` 100% 向后兼容）：**
+- **Lean 4 形式化（[`EmpiricalWalls.lean`](../lean/CognitiveGrammarAlignment/EmpiricalWalls.lean)，新增 `10` 条定理，`0` 公理 `[]`）：** 机检证明 `not_faithful_of_syntax` 与 `anchored_binding_catches_redefinition`（E1）、`pos_entailment_blocked` 与 `neg_meta_denial_sound`（E2）、`cross_turn_alias_taint_escapes_single_turn` 与 `cross_turn_ledger_catches_alias_chain`（E4），以及 `authorized_channel_overlap_wall`（E3）。
+- **审计器扩展（[`v2_extensions.py`](../auditor/v2_extensions.py)，[`test_v2_extensions.py`](../auditor/test_v2_extensions.py) `8/8` `-B -O` 通过）：** 新增 `SemanticBindingAuditor`（跨段锚点 + 循环自证重定义检测，拦住 `RT02` 且对有锚点的 `RT06` 零误报）、`check_firewall2_polarity`（允许 `GUARDED_META_DENIAL`）、以及 `CrossTurnProvenanceLedger`（捕获 `RT03` 跨轮别名污染与 `RT01` 累积漂移，同时显式标记 `AUTHORIZED_CHANNEL_OVERLAP_WALL` 为必须依赖外部核验的开放边界，绝不谎称纯来源可解同通道伪装）。

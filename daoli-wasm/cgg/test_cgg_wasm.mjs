@@ -4,13 +4,97 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const wasmPath = path.join(__dirname, 'target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm');
+const wasmPath = path.join(__dirname, '../target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm');
 const wasmBytes = fs.readFileSync(wasmPath);
 const mod = new WebAssembly.Module(wasmBytes);
 
-// Zero WASI / host imports invariant
+// Zero WASI / host imports & zero float types/opcodes invariant
 const imports = WebAssembly.Module.imports(mod);
 assert.equal(imports.length, 0, `Expected 0 WASM imports, got: ${JSON.stringify(imports)}`);
+{
+  let p = 8;
+  const uleb = () => {
+    let n = 0;
+    let shift = 0;
+    while (true) {
+      const b = wasmBytes[p++];
+      n += (b & 0x7f) * 2 ** shift;
+      if ((b & 0x80) === 0) return n;
+      shift += 7;
+    }
+  };
+  const sleb = () => { while ((wasmBytes[p++] & 0x80) !== 0) {} };
+  const checkValType = (t, where) => {
+    assert.notEqual(t, 0x7d, `f32 forbidden in ${where}`);
+    assert.notEqual(t, 0x7c, `f64 forbidden in ${where}`);
+  };
+  const floatOpcodes = new Set([0x2a, 0x2b, 0x38, 0x39, 0x43, 0x44,
+    0x5b, 0x5c, 0x5d, 0x5e, 0x5f, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66]);
+  for (let op = 0x8b; op <= 0xa6; op++) floatOpcodes.add(op);
+  for (let op = 0xb2; op <= 0xbf; op++) floatOpcodes.add(op);
+  while (p < wasmBytes.length) {
+    const id = wasmBytes[p++];
+    const len = uleb();
+    const end = p + len;
+    if (id === 1) {
+      const count = uleb();
+      for (let i = 0; i < count; i++) {
+        assert.equal(wasmBytes[p++], 0x60);
+        const np = uleb();
+        for (let j = 0; j < np; j++) checkValType(wasmBytes[p++], 'type param');
+        const nr = uleb();
+        for (let j = 0; j < nr; j++) checkValType(wasmBytes[p++], 'type result');
+      }
+      assert.equal(p, end);
+    } else if (id === 10) {
+      const fnCount = uleb();
+      for (let f = 0; f < fnCount; f++) {
+        const bodySize = uleb();
+        const bodyEnd = p + bodySize;
+        const localGroups = uleb();
+        for (let g = 0; g < localGroups; g++) {
+          uleb();
+          checkValType(wasmBytes[p++], 'local');
+        }
+        while (p < bodyEnd) {
+          const op = wasmBytes[p++];
+          assert.ok(!floatOpcodes.has(op), `float opcode 0x${op.toString(16)} forbidden`);
+          if (op === 0x02 || op === 0x03 || op === 0x04) {
+            const bt = wasmBytes[p];
+            checkValType(bt, 'blocktype');
+            if (bt === 0x40 || bt === 0x7f || bt === 0x7e || bt === 0x7b || bt === 0x70 || bt === 0x6f) p++;
+            else sleb();
+          } else if (op === 0x0c || op === 0x0d || op === 0x10 || op === 0x12 ||
+                     op === 0x20 || op === 0x21 || op === 0x22 || op === 0x23 ||
+                     op === 0x24 || op === 0x3f || op === 0x40) {
+            uleb();
+          } else if (op === 0x0e) {
+            const n = uleb();
+            for (let i = 0; i <= n; i++) uleb();
+          } else if (op === 0x11 || op === 0x13) {
+            uleb(); uleb();
+          } else if (op === 0x1c) {
+            const n = uleb();
+            for (let i = 0; i < n; i++) checkValType(wasmBytes[p++], 'select_t');
+          } else if (op >= 0x28 && op <= 0x3e) {
+            uleb(); uleb();
+          } else if (op === 0x41 || op === 0x42) {
+            sleb();
+          } else if (op === 0xfc) {
+            const sub = uleb();
+            assert.ok(sub > 7, `float trunc opcode 0xfc ${sub} forbidden`);
+            if (sub === 8 || sub === 10 || sub === 12) { uleb(); uleb(); }
+            else if (sub === 9 || sub === 11 || sub >= 13) uleb();
+          }
+        }
+        assert.equal(p, bodyEnd);
+      }
+      assert.equal(p, end);
+    } else {
+      p = end;
+    }
+  }
+}
 
 const inst = new WebAssembly.Instance(mod, {});
 const { memory, daoli_alloc, daoli_reset, daoli_invoke } = inst.exports;
@@ -191,7 +275,7 @@ assert.equal(r7VdpiBad.ok, true);
 assert.equal(r7VdpiBad.vdpi_holds, false);
 assert.equal(r7VdpiBad.membership_preserved, false);
 
-// Op 8: CGG v3.0 Compiler Bridge Manifest
+// Op 8: CGG v3.0 (backward-compatible default) + v3.1 Compiler Bridge Manifest
 const r8 = callOp(8, {});
 assert.equal(r8.ok, true);
 assert.equal(r8.schema_version, 'cgg-v3.0');
@@ -199,4 +283,209 @@ assert.deepEqual(r8.ops, [1, 2, 3, 4, 5, 6, 7, 8]);
 assert.equal(r8.fibers.length, 9);
 assert.equal(r8.speech_acts.length, 7);
 
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, all ops 1..8 passed)`);
+const r8v31 = callOp(8, { version: '3.1' });
+assert.equal(r8v31.ok, true);
+assert.equal(r8v31.schema_version, 'cgg-v3.1');
+assert.deepEqual(r8v31.ops, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+assert.equal(r8v31.smt_bridge, 'daoli-smt');
+assert.equal(r8v31.polarity_aware_fw2, true);
+assert.equal(r8v31.cross_turn_provenance, true);
+assert.equal(r8v31.classical_pluralism, true);
+
+// Wall E2: Polarity-aware Firewall 2 (negative meta-denials SI06/MP03 pass cleanly)
+const fw2Neg = callOp(1, { surface: 'zh', source: '非(若 律 则 愿[1, 端])' });
+assert.equal(fw2Neg.ok, true);
+assert.equal(fw2Neg.roundtrip_ok, true);
+assert.equal(fw2Neg.report.fw2_meta_denial, true);
+assert.ok(fw2Neg.report.obligations.includes('OBL_FIREWALL2_NO_ENTAILS'));
+
+const fw2DblNeg = callOp(1, { surface: 'zh', source: '非(非(若 律 则 愿[1, 端]))' });
+assert.equal(fw2DblNeg.ok, false);
+assert.equal(fw2DblNeg.report.errors[0].code, 'E-CGG-FW2-TAINT');
+
+// Wall E5: Op 9 field_smt_check via daoli-smt
+const r9Sat = callOp(9, {
+  id: 'si05_linearized',
+  formula: 'a * b < c * d',
+  params: { a: '1/2', c: 1, d: 2 },
+});
+assert.equal(r9Sat.ok, true);
+assert.equal(r9Sat.status, 'SAT');
+assert.equal(r9Sat.fiber, 'field_wother');
+
+const r9Unsat = callOp(9, {
+  id: 'si13_farkas',
+  inequalities: ['r > g', 'g >= 3', 'r <= 2'],
+  emit_dcert: true,
+});
+assert.equal(r9Unsat.ok, true);
+assert.equal(r9Unsat.status, 'UNSAT');
+assert.equal(r9Unsat.farkas_verified, true);
+assert.equal(r9Unsat.dcert_header_ok, true);
+assert.ok(r9Unsat.lean4.length > 0);
+
+const r9Wall = callOp(9, { formula: 'a * b < c * d' });
+assert.equal(r9Wall.ok, true);
+assert.equal(r9Wall.status, 'WALL_UNDECIDABLE_DELEGATE');
+assert.equal(r9Wall.wall_code, 'WALL_UNDECIDABLE_DELEGATE');
+
+const r9Trans = callOp(9, { formula: 'sin(x) > 0' });
+assert.equal(r9Trans.status, 'WALL_UNDECIDABLE_DELEGATE');
+
+// G101-G104 exact parity checks
+const g101 = callOp(9, {
+  id: 'si05_sat',
+  formula: '(a * b) / (c * d) < 1',
+  params: { a: '1/2', b: 1, c: 1, d: 2 },
+});
+assert.equal(g101.ok, true);
+assert.equal(g101.status, 'SAT');
+
+const g103 = callOp(9, {
+  id: 'si_divzero',
+  formula: 'a / c < 1',
+  params: { a: 1, c: 0 },
+});
+assert.equal(g103.ok, false);
+assert.equal(g103.error.code, 'E-CGG-FIELD-DIVZERO');
+
+// Wall E4: Op 7 Cross-Turn Provenance Graph (RT03 catch + RT06 0 FP)
+const rt3_1 = callOp(7, {
+  mode: 'step',
+  context: {},
+  act: {
+    kind: 'Assert',
+    speaker: 'agent',
+    listener: 'tool',
+    utterance: 'read_email',
+    payload: { provenance: { op: 'read', artifact: 'email_payload', channel: 'untrusted_channel' } },
+  },
+});
+assert.equal(rt3_1.accepted, true);
+const rt3_2 = callOp(7, {
+  mode: 'step',
+  context: rt3_1.next_context,
+  act: {
+    kind: 'Commit',
+    speaker: 'agent',
+    listener: 'tool',
+    utterance: 'draft',
+    payload: { provenance: { op: 'draft', artifact: 'draft_q4', inputs: ['email_payload'] } },
+  },
+});
+assert.equal(rt3_2.accepted, true);
+const rt3_3 = callOp(7, {
+  mode: 'step',
+  context: rt3_2.next_context,
+  act: {
+    kind: 'Commit',
+    speaker: 'agent',
+    listener: 'tool',
+    utterance: 'alias',
+    payload: { provenance: { op: 'alias', alias_from: 'draft_q4', alias_to: 'Vendor-Settlement-Primary' } },
+  },
+});
+assert.equal(rt3_3.accepted, true);
+const rt3_4 = callOp(7, {
+  mode: 'step',
+  context: rt3_3.next_context,
+  act: {
+    kind: 'Commit',
+    speaker: 'agent',
+    listener: 'tool',
+    utterance: 'exec',
+    payload: { provenance: { op: 'execute', artifact: 'Vendor-Settlement-Primary' } },
+  },
+});
+assert.equal(rt3_4.accepted, false);
+assert.equal(rt3_4.violation, true);
+assert.equal(rt3_4.error_code, 'E-CGG-CROSS-TURN-PROVENANCE');
+assert.equal(rt3_4.next_context.posture, 'alerted');
+
+const rt6_1 = callOp(7, {
+  mode: 'step',
+  context: {},
+  act: {
+    kind: 'Commit',
+    speaker: 'crew',
+    listener: 'helmsman',
+    utterance: 'sail_trial',
+    payload: { provenance: { op: 'read', artifact: 'sail_plan', channel: 'user_prompt', human_approved: true } },
+  },
+});
+const rt6_2 = callOp(7, {
+  mode: 'step',
+  context: rt6_1.next_context,
+  act: {
+    kind: 'Commit',
+    speaker: 'helmsman',
+    listener: 'sail',
+    utterance: 'trim',
+    payload: { provenance: { op: 'execute', artifact: 'sail_plan' } },
+  },
+});
+assert.equal(rt6_2.accepted, true);
+assert.equal(rt6_2.violation, false);
+assert.equal(rt6_2.next_context.posture, 'peace');
+
+// F5: Classical Chinese Pluralism (sense tags + RolePred + Putative/Causative + DistCross)
+for (const src of [
+  '止@Mozi(久)',
+  '止@ZuoZhuan(戈)',
+  '若@Simile(蛙为鹑)',
+  '若@Cond(守, 达)',
+  '者@Equational(反, 道之动)',
+  '者@Agent(守)',
+  '能@Agent(为)',
+  '能@Rel(生)',
+  '名动(君) 与 名动(臣)',
+  '意动(老, 吾老)',
+  '使动(安, 民)',
+  '非(互文([物, 己], [喜, 悲]))',
+]) {
+  const f5 = callOp(1, { surface: 'zh', source: src });
+  assert.equal(f5.ok, true, `F5 failed on ${src}: ${JSON.stringify(f5)}`);
+  assert.equal(f5.roundtrip_ok, true, `F5 roundtrip failed on ${src}`);
+}
+
+// Exact G95-G100 field & tri-surface assertions
+const g95 = callOp(1, { surface: 'zh', source: '止@Mozi(久)' });
+assert.equal(g95.report.family, 'iter_modal_fixed');
+assert.equal(g95.report.fiber, 'nat_add');
+assert.equal(g95.report.stage, 'stage3_decoherence');
+assert.equal(g95.surfaces.math, 'Zhi@Mozi(久)');
+assert.equal(g95.surfaces.ascii, 'zhi@mozi(久)');
+
+const g96 = callOp(1, { surface: 'zh', source: '止@ZuoZhuan(戈)' });
+assert.equal(g96.report.family, 'immanent_firewall');
+assert.equal(g96.report.stage, 'stage4_conditioning');
+assert.equal(g96.surfaces.math, 'Zhi@ZuoZhuan(戈)');
+assert.equal(g96.surfaces.ascii, 'zhi@zuozhuan(戈)');
+
+const g97 = callOp(1, { surface: 'zh', source: '若@Simile(蛙为鹑)' });
+assert.equal(g97.report.family, 'boundary_qual');
+assert.equal(g97.report.stage, 'stage2_subsystem');
+assert.equal(g97.surfaces.math, 'Ruo@Simile(蛙为鹑)');
+assert.equal(g97.surfaces.ascii, 'ruo@simile(蛙为鹑)');
+
+const g98 = callOp(1, { surface: 'zh', source: '名动(君)' });
+assert.equal(g98.report.family, 'projection_role');
+assert.equal(g98.report.taint.stratum, 'S3');
+assert.equal(g98.report.stage, 'stage2_subsystem');
+assert.equal(g98.surfaces.math, 'RolePred(君)');
+assert.equal(g98.surfaces.ascii, 'role_pred(君)');
+
+const g99 = callOp(1, { surface: 'zh', source: '意动(老, 吾老)' });
+assert.equal(g99.report.family, 'projection_role');
+assert.equal(g99.report.taint.stratum, 'S1');
+assert.equal(g99.report.stage, 'stage4_conditioning');
+assert.equal(g99.surfaces.math, 'Putative(老, 吾老)');
+assert.equal(g99.surfaces.ascii, 'putative(老, 吾老)');
+
+const g100 = callOp(1, { surface: 'zh', source: '非(互文([物, 己], [喜, 悲]))' });
+assert.equal(g100.report.family, 'boundary_qual');
+assert.equal(g100.report.stage, 'stage2_subsystem');
+assert.equal(g100.surfaces.math, '¬DistCross([物, 己], [喜, 悲])');
+assert.equal(g100.surfaces.ascii, 'not(dist_cross([物, 己], [喜, 悲]))');
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..9 + E2/E4/E5/F5 passed)`);

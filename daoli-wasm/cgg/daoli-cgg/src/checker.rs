@@ -7,14 +7,15 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::ir::{
-    ALL_OBLIGATIONS, BlindnessObligation, CGGExpr, CheckReport, Diagnostic, FiberKind, LossTag,
-    ProjectionStage, Provenance, Stratum, Taint, MAX_AST_DEPTH,
+    ALL_OBLIGATIONS, AttitudeMode, BlindnessObligation, CGGExpr, CheckReport, Diagnostic,
+    FiberKind, LossTag, ProjectionStage, Provenance, SenseTag, Stratum, Taint, MAX_AST_DEPTH,
 };
 
 struct State {
     obligations: BTreeSet<&'static str>,
     blindness: Vec<BlindnessObligation>,
     errors: Vec<Diagnostic>,
+    fw2_meta_denial: bool,
 }
 
 impl State {
@@ -92,7 +93,39 @@ fn contains_stale_read(expr: &CGGExpr) -> bool {
     }
 }
 
-fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
+fn check_implies(
+    a: &CGGExpr,
+    b: &CGGExpr,
+    depth: usize,
+    neg_polarity: bool,
+    st: &mut State,
+) -> EvalResult {
+    st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+    let ra = check_rec(a, depth + 1, !neg_polarity, st);
+    let rb = check_rec(b, depth + 1, neg_polarity, st);
+    if ra.taint.stratum != Stratum::S3 && !ra.taint.offers.is_empty() {
+        st.errors.push(Diagnostic::err(
+            "E-CGG-FW2-TAINT",
+            "Firewall 2: clean antecedent cannot carry hidden [S3] offers",
+        ));
+    }
+    if ra.taint.stratum == Stratum::S1
+        && ra.taint.offers.is_empty()
+        && (rb.taint.stratum == Stratum::S3 || !rb.taint.offers.is_empty())
+    {
+        if !neg_polarity {
+            st.errors.push(Diagnostic::err(
+                "E-CGG-FW2-TAINT",
+                "Firewall 2: parameter-independent [S1] premise cannot entail [S3] offer",
+            ));
+        } else {
+            st.fw2_meta_denial = true;
+        }
+    }
+    ra.join2(rb)
+}
+
+fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -> EvalResult {
     if depth > MAX_AST_DEPTH {
         st.errors.push(Diagnostic::err("E-CGG-LIMIT", "AST depth exceeds MAX_AST_DEPTH"));
         return EvalResult {
@@ -143,44 +176,44 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             }
         }
         CGGExpr::Seq(a, b) | CGGExpr::Meet(a, b) => {
-            let ra = check_rec(a, depth + 1, st);
-            let rb = check_rec(b, depth + 1, st);
+            let ra = check_rec(a, depth + 1, neg_polarity, st);
+            let rb = check_rec(b, depth + 1, neg_polarity, st);
             ra.join2(rb)
         }
         CGGExpr::Prod(a, b) => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            let ra = check_rec(a, depth + 1, st);
-            let rb = check_rec(b, depth + 1, st);
+            let ra = check_rec(a, depth + 1, neg_polarity, st);
+            let rb = check_rec(b, depth + 1, neg_polarity, st);
             let mut joined = ra.join2(rb);
             joined.stage = joined.stage.join(ProjectionStage::Stage2Subsystem);
             joined
         }
-        CGGExpr::Converse(e) => check_rec(e, depth + 1, st),
+        CGGExpr::Converse(e) => check_rec(e, depth + 1, neg_polarity, st),
         CGGExpr::Mutual(e) => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            check_rec(e, depth + 1, st)
+            check_rec(e, depth + 1, neg_polarity, st)
         }
         CGGExpr::Guard { pred, base } | CGGExpr::Restrict { domain: pred, body: base } => {
-            let rp = check_rec(pred, depth + 1, st);
-            let rb = check_rec(base, depth + 1, st);
+            let rp = check_rec(pred, depth + 1, neg_polarity, st);
+            let rb = check_rec(base, depth + 1, neg_polarity, st);
             let mut joined = rp.join2(rb);
             joined.stage = joined.stage.join(ProjectionStage::Stage4Conditioning);
             joined
         }
         CGGExpr::DomProj(r) | CGGExpr::CodProj(r) | CGGExpr::Bearer(r) => {
-            let mut res = check_rec(r, depth + 1, st);
+            let mut res = check_rec(r, depth + 1, neg_polarity, st);
             res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
             res
         }
         CGGExpr::RoleApp { role: _, fn_expr, arg } => {
-            let rf = check_rec(fn_expr, depth + 1, st);
-            let ra = check_rec(arg, depth + 1, st);
+            let rf = check_rec(fn_expr, depth + 1, neg_polarity, st);
+            let ra = check_rec(arg, depth + 1, neg_polarity, st);
             let mut joined = rf.join2(ra);
             joined.stage = joined.stage.join(ProjectionStage::Stage2Subsystem);
             joined
         }
         CGGExpr::ClassPack(eq_rel) => {
-            let mut r = check_rec(eq_rel, depth + 1, st);
+            let mut r = check_rec(eq_rel, depth + 1, neg_polarity, st);
             st.add_obl("OBL_QUOTIENT_BLINDNESS");
             st.blindness.push(BlindnessObligation {
                 kind: String::from("class_equivalence_merge"),
@@ -192,8 +225,8 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             r
         }
         CGGExpr::ContPack { rel, class } => {
-            let rr = check_rec(rel, depth + 1, st);
-            let rc = check_rec(class, depth + 1, st);
+            let rr = check_rec(rel, depth + 1, neg_polarity, st);
+            let rc = check_rec(class, depth + 1, neg_polarity, st);
             let mut joined = rr.join2(rc);
             st.add_obl("OBL_QUOTIENT_BLINDNESS");
             st.blindness.push(BlindnessObligation {
@@ -207,8 +240,8 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         }
         CGGExpr::ClosedPack { rel, pred } => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            let rr = check_rec(rel, depth + 1, st);
-            let rp = check_rec(pred, depth + 1, st);
+            let rr = check_rec(rel, depth + 1, neg_polarity, st);
+            let rp = check_rec(pred, depth + 1, neg_polarity, st);
             let mut joined = rr.join2(rp);
             if joined.taint.stratum == Stratum::S3 || !joined.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
@@ -221,7 +254,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             joined
         }
         CGGExpr::QuotPack { proj, inner } => {
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             st.add_obl("OBL_QUOTIENT_BLINDNESS");
             st.blindness.push(BlindnessObligation {
                 kind: String::from("coarse_graining_fiber_blindness"),
@@ -242,13 +275,13 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
                     "SilentNominalization: cannot reify detached FrozenSymbol as lossless Stage-1 morphism",
                 ));
             }
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.order_level += 1;
             r
         }
         CGGExpr::Unfold(inner) => {
             st.add_obl("OBL_DIAGONAL_INCOMPLETENESS");
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             if r.order_level == 0 {
                 st.errors.push(Diagnostic::err(
                     "E-CGG-ILL-TYPED",
@@ -261,16 +294,16 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         CGGExpr::MetaLift { transform, body } => {
             st.add_obl("OBL_DIAGONAL_INCOMPLETENESS");
             st.add_obl("OBL_SELF_REFIT_LOCK");
-            let rt = check_rec(transform, depth + 1, st);
-            let rb = check_rec(body, depth + 1, st);
+            let rt = check_rec(transform, depth + 1, neg_polarity, st);
+            let rb = check_rec(body, depth + 1, neg_polarity, st);
             let mut joined = rt.join2(rb);
             joined.order_level += 1;
             joined
         }
-        CGGExpr::Reach(r) | CGGExpr::Lfp(r) => check_rec(r, depth + 1, st),
+        CGGExpr::Reach(r) | CGGExpr::Lfp(r) => check_rec(r, depth + 1, neg_polarity, st),
         CGGExpr::Gfp(r) => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            let rr = check_rec(r, depth + 1, st);
+            let rr = check_rec(r, depth + 1, neg_polarity, st);
             if rr.taint.stratum == Stratum::S3 || !rr.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                 st.errors.push(Diagnostic::err(
@@ -281,8 +314,8 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             rr
         }
         CGGExpr::BoxModal { rel, pred } | CGGExpr::DiaModal { rel, pred } => {
-            let rr = check_rec(rel, depth + 1, st);
-            let rp = check_rec(pred, depth + 1, st);
+            let rr = check_rec(rel, depth + 1, neg_polarity, st);
+            let rp = check_rec(pred, depth + 1, neg_polarity, st);
             let joined = rr.join2(rp);
             if joined.taint.stratum == Stratum::S3 || !joined.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
@@ -293,15 +326,15 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             }
             joined
         }
-        CGGExpr::Redup { mode: _, inner } => check_rec(inner, depth + 1, st),
+        CGGExpr::Redup { mode: _, inner } => check_rec(inner, depth + 1, neg_polarity, st),
         CGGExpr::AtCtx { ctx: _, inner } => {
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
             r
         }
         CGGExpr::Monitor { mon, horizon, inner } => {
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
             st.blindness.push(BlindnessObligation {
                 kind: String::from("firewall1_finite_horizon"),
@@ -338,32 +371,12 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         }
         CGGExpr::Forall { var: _, dom, body }
         | CGGExpr::Exists { var: _, dom, body } => {
-            let rd = check_rec(dom, depth + 1, st);
-            let rb = check_rec(body, depth + 1, st);
+            let rd = check_rec(dom, depth + 1, neg_polarity, st);
+            let rb = check_rec(body, depth + 1, neg_polarity, st);
             rd.join2(rb)
         }
-        CGGExpr::Implies(a, b) => {
-            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
-            let ra = check_rec(a, depth + 1, st);
-            let rb = check_rec(b, depth + 1, st);
-            if ra.taint.stratum != Stratum::S3 && !ra.taint.offers.is_empty() {
-                st.errors.push(Diagnostic::err(
-                    "E-CGG-FW2-TAINT",
-                    "Firewall 2: clean antecedent cannot carry hidden [S3] offers",
-                ));
-            }
-            if ra.taint.stratum == Stratum::S1
-                && ra.taint.offers.is_empty()
-                && (rb.taint.stratum == Stratum::S3 || !rb.taint.offers.is_empty())
-            {
-                st.errors.push(Diagnostic::err(
-                    "E-CGG-FW2-TAINT",
-                    "Firewall 2: parameter-independent [S1] premise cannot entail [S3] offer",
-                ));
-            }
-            ra.join2(rb)
-        }
-        CGGExpr::Not(inner) => check_rec(inner, depth + 1, st),
+        CGGExpr::Implies(a, b) => check_implies(a, b, depth, neg_polarity, st),
+        CGGExpr::Not(inner) => check_rec(inner, depth + 1, !neg_polarity, st),
         CGGExpr::SelfCompleteClaim { target } => {
             st.add_obl("OBL_DIAGONAL_INCOMPLETENESS");
             st.errors.push(Diagnostic::err(
@@ -400,9 +413,9 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         CGGExpr::ClockGate { obs, switch, fail } => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            let ro = check_rec(obs, depth + 1, st);
-            let rs = check_rec(switch, depth + 1, st);
-            let rf = check_rec(fail, depth + 1, st);
+            let ro = check_rec(obs, depth + 1, neg_polarity, st);
+            let rs = check_rec(switch, depth + 1, neg_polarity, st);
+            let rf = check_rec(fail, depth + 1, neg_polarity, st);
             let mut joined = ro.join2(rs).join2(rf);
             if joined.taint.stratum == Stratum::S3 || !joined.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
@@ -418,7 +431,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         CGGExpr::InfOften(inner) => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             if r.taint.stratum == Stratum::S3 || !r.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                 st.errors.push(Diagnostic::err(
@@ -439,7 +452,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
                     "CatalyticStride requires stride >= 1",
                 ));
             }
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.fiber = FiberKind::NatAdd.join(r.fiber);
             r.stage = r.stage.join(ProjectionStage::Stage2Subsystem);
             r
@@ -447,7 +460,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
         CGGExpr::FreshRead { ctx: _, inner } => {
             st.add_obl("OBL_SELF_REFIT_LOCK");
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.fiber = FiberKind::NatMax.join(r.fiber);
             r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
             r
@@ -456,7 +469,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             st.add_obl("OBL_QUOTIENT_BLINDNESS");
             st.add_obl("OBL_SELF_REFIT_LOCK");
             st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             st.blindness.push(BlindnessObligation {
                 kind: String::from("stale_snapshot_read"),
                 proj_or_class: ctx.clone(),
@@ -469,17 +482,17 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             r.reentry_write_access = false;
             r
         }
-        CGGExpr::WitnessTag { tag: _, inner } => check_rec(inner, depth + 1, st),
+        CGGExpr::WitnessTag { tag: _, inner } => check_rec(inner, depth + 1, neg_polarity, st),
         CGGExpr::TelescopePack { var: _, dom, body } => {
             st.add_obl("OBL_DIAGONAL_INCOMPLETENESS");
-            let rd = check_rec(dom, depth + 1, st);
-            let rb = check_rec(body, depth + 1, st);
+            let rd = check_rec(dom, depth + 1, neg_polarity, st);
+            let rb = check_rec(body, depth + 1, neg_polarity, st);
             rd.join2(rb)
         }
         CGGExpr::MetaBundle { label: _, left, right } => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            let rl = check_rec(left, depth + 1, st);
-            let rr = check_rec(right, depth + 1, st);
+            let rl = check_rec(left, depth + 1, neg_polarity, st);
+            let rr = check_rec(right, depth + 1, neg_polarity, st);
             let mut joined = rl.join2(rr);
             if joined.fiber == FiberKind::BoolAnd {
                 joined.fiber = FiberKind::ProdMulti;
@@ -510,7 +523,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
                     format!("ValenceHijack: LiveHandle `{ctx}` cannot re-enter from StaleRead snapshot"),
                 ));
             }
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.reentry_write_access = *write_access && r.reentry_write_access;
             r
         }
@@ -522,7 +535,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             st.add_obl("OBL_QUOTIENT_BLINDNESS");
             st.add_obl("OBL_SELF_REFIT_LOCK");
             let declared_quot = has_declared_quotient(inner);
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             if *write_access {
                 st.errors.push(Diagnostic::err(
                     "E-CGG-VALENCE-HIJACK",
@@ -545,12 +558,118 @@ fn check_rec(expr: &CGGExpr, depth: usize, st: &mut State) -> EvalResult {
             r
         }
         CGGExpr::FiberCast { fiber, inner } => {
-            let mut r = check_rec(inner, depth + 1, st);
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.fiber = *fiber;
             if *fiber != FiberKind::BoolAnd {
                 st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
             }
             r
+        }
+        CGGExpr::SenseApp { sense, args } => {
+            if *sense == SenseTag::RuoCond {
+                if args.len() != 2 {
+                    st.errors.push(Diagnostic::err(
+                        "E-CGG-ILL-TYPED",
+                        "若@Cond requires exactly 2 arguments (antecedent, consequent)",
+                    ));
+                    return EvalResult {
+                        order_level: 0,
+                        taint: Taint::clean_s1(),
+                        loss: LossTag::Exact,
+                        fiber: FiberKind::BoolAnd,
+                        stage: ProjectionStage::Stage1Unitary,
+                        reentry_write_access: true,
+                        source_dynamics: None,
+                    };
+                }
+                return check_implies(&args[0], &args[1], depth, neg_polarity, st);
+            }
+            let mut acc: Option<EvalResult> = None;
+            for arg in args {
+                let ra = check_rec(arg, depth + 1, neg_polarity, st);
+                acc = Some(match acc {
+                    None => ra,
+                    Some(prev) => prev.join2(ra),
+                });
+            }
+            let mut res = acc.unwrap_or(EvalResult {
+                order_level: 0,
+                taint: Taint::clean_s1(),
+                loss: LossTag::Exact,
+                fiber: FiberKind::BoolAnd,
+                stage: ProjectionStage::Stage1Unitary,
+                reentry_write_access: true,
+                source_dynamics: Some(String::from(sense.as_zh())),
+            });
+            match sense {
+                SenseTag::ZhiMozi => {
+                    st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+                    res.fiber = FiberKind::NatAdd.join(res.fiber);
+                    res.stage = res.stage.join(ProjectionStage::Stage3Decoherence);
+                }
+                SenseTag::ZhiZuoZhuan => {
+                    st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
+                    res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                SenseTag::RuoSimile => {
+                    res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+                SenseTag::ZheEquational | SenseTag::ZheAgent | SenseTag::NengAgent | SenseTag::NengRel => {
+                    res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+                SenseTag::RuoCond => unreachable!(),
+            }
+            res
+        }
+        CGGExpr::RolePred { role } => {
+            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+            let mut r = check_rec(role, depth + 1, neg_polarity, st);
+            r.taint = Taint::s3_offer(0).join(&r.taint);
+            r.stage = r.stage.join(ProjectionStage::Stage2Subsystem);
+            r
+        }
+        CGGExpr::ValenceAct { mode, verb, target } => {
+            let rv = check_rec(verb, depth + 1, neg_polarity, st);
+            let rt = check_rec(target, depth + 1, neg_polarity, st);
+            let mut joined = rv.join2(rt);
+            match mode {
+                AttitudeMode::Putative => {
+                    joined.stage = joined.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                AttitudeMode::Causative => {
+                    st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
+                    joined.stage = joined.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+            }
+            joined
+        }
+        CGGExpr::DistCross { subjects, predicates } => {
+            st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
+            if subjects.is_empty() || predicates.is_empty() {
+                st.errors.push(Diagnostic::err(
+                    "E-CGG-ILL-TYPED",
+                    "DistCross requires non-empty subjects and predicates",
+                ));
+            }
+            let mut acc: Option<EvalResult> = None;
+            for item in subjects.iter().chain(predicates.iter()) {
+                let r = check_rec(item, depth + 1, neg_polarity, st);
+                acc = Some(match acc {
+                    None => r,
+                    Some(prev) => prev.join2(r),
+                });
+            }
+            let mut res = acc.unwrap_or(EvalResult {
+                order_level: 0,
+                taint: Taint::clean_s1(),
+                loss: LossTag::Exact,
+                fiber: FiberKind::BoolAnd,
+                stage: ProjectionStage::Stage2Subsystem,
+                reentry_write_access: true,
+                source_dynamics: None,
+            });
+            res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+            res
         }
     }
 }
@@ -560,8 +679,9 @@ pub fn check(expr: &CGGExpr) -> CheckReport {
         obligations: BTreeSet::new(),
         blindness: Vec::new(),
         errors: Vec::new(),
+        fw2_meta_denial: false,
     };
-    let res = check_rec(expr, 0, &mut st);
+    let res = check_rec(expr, 0, false, &mut st);
     if res.fiber != FiberKind::BoolAnd {
         st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
     }
@@ -597,6 +717,7 @@ pub fn check(expr: &CGGExpr) -> CheckReport {
         provenance,
         obligations: st.ordered_obligations(),
         blindness_obligations: st.blindness,
+        fw2_meta_denial: st.fw2_meta_denial,
         errors: st.errors,
     }
 }

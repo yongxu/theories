@@ -1,6 +1,6 @@
 //! Comprehensive unit & wall-witness tests for `daoli-elab`.
 
-use daoli_elab::{compile_and_verify, run_wall_suite, ElabError};
+use daoli_elab::{compile_and_verify, run_wall_suite, ElabError, CGG_OP8_HOOK_IDS};
 use daoli_kernel::{encode_dcert, verify_dcert_against_goal_bundle, CertBundle, DeclInput, KernelBudget, KernelError, RoleSlot, Stratum, TaintEffect, Term, Totality};
 
 #[test]
@@ -170,4 +170,15 @@ theorem nat_add_succ_right : forall (n m : DNat), dadd n (DNat.succ m) = DNat.su
 "#;
     let res = compile_and_verify(src, None, true).unwrap();
     assert!(res.lean4.unwrap().contains("theorem nat_add_succ_right"));
+}
+
+#[test]
+fn cgg_op8_hooks_elaborate_and_verify() {
+    for id in CGG_OP8_HOOK_IDS {
+        let outcome = daoli_elab::elaborate_cgg_hook(id, true)
+            .unwrap_or_else(|e| panic!("hook {} failed: {:?}", id, e));
+        assert!(outcome.proof.dcert_bytes.starts_with(b"DCERT\x01"));
+        let lean = outcome.proof.lean4.as_ref().expect("lean4 exported");
+        assert!(lean.contains("#print axioms "), "missing axioms line for {}", outcome.spec.id);
+    }
 }
