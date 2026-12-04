@@ -2,8 +2,8 @@ import OperationalSpace.WillemsDissipative
 import OverlappingBoundaries.StoppingConflictDynamics
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.VilleSupermartingale
-import PassThrough.OperationalDichotomy
-import PassThrough.WaldChernoffBridge
+import RealDynamics.OperationalDichotomy
+import ConstructiveSynthesis.PassThroughWaldBridge
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -678,8 +678,8 @@ theorem reality_anchored_tom_converges_to_true_intent
         (fun m => |m - w_true| ≤ R) m₀) ∧
     (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       |tomOrbit lam eta w_true m₀ n - w_true| < ε) ∧
-    (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool
-     let idStack := composeResidualStack B []
+    (let B := OperationalSpace.SimplexBase.classicalBaseNormSpace Bool
+     let idStack := PassThrough.composeResidualStack B []
      let ρ₁ := idStack.applyState (PassThrough.boolDirac true)
      let ρ₀ := idStack.applyState (PassThrough.boolDirac false)
      B.baseDist ρ₁.val ρ₀.val = 1 ∧

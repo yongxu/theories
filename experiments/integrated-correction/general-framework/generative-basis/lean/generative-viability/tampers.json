@@ -1,0 +1,568 @@
+{
+  "target": "GenerativeViability",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "GenerativeViability.Core",
+        "GenerativeViability.ReserveCoupledReading",
+        "GenerativeViability.HoldBeforeSteering",
+        "GenerativeViability.RefinedReadingPartitions",
+        "GenerativeViability.CoRegulationAndNetworks",
+        "GenerativeViability.PlanTransferAndOptions",
+        "GenerativeViability.NonPossessiveSupport",
+        "GenerativeViability.ContinuousFEPBridge",
+        "GenerativeViability.DynamicSubalgebraBoundary",
+        "GenerativeViability.ReserveCoupledReadingBridges",
+        "GenerativeViability"
+      ]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_l1",
+      "kind": "source_mutation",
+      "module": "GenerativeViability.Core",
+      "source_rel": "GenerativeViability/Core.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "GenerativeViability.Core",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_market_word",
+      "kind": "source_mutation",
+      "module": "GenerativeViability.Core",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\ndef costCheck : Nat := 1\nend T\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "GenerativeViability",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import GenerativeViability.Core\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "core_drop_floor_from_refine_admissible",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "extAdd (.fin (floor + p.probeDraw))",
+        "new": "extAdd (.fin p.probeDraw)",
+        "count": 2
+      }
+    },
+    {
+      "name": "core_remove_hNoise_from_noise_split",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hNoise : \u2200 x, x \u2208 xs \u2192 \u2200 y, y \u2208 xs \u2192 O.obs x = O.obs y \u2192 \u2200 a, a \u2208 acts \u2192 stepDebit x a = stepDebit y a)",
+        "new": "(_hNoise : True)"
+      }
+    },
+    {
+      "name": "core_remove_hIfaceMono_from_sandwich",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hIfaceMono : \u2200 O\u2081 O\u2082, classCount xs O\u2081 \u2264 classCount xs O\u2082 \u2192 ifaceDraw O\u2081 \u2264 ifaceDraw O\u2082)",
+        "new": "(_hIfaceMono : True)"
+      }
+    },
+    {
+      "name": "core_remove_hRefCoarse_from_sandwich",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hRefCoarse : Refines xs O_star O_coarse)",
+        "new": "(_hRefCoarse : True)"
+      }
+    },
+    {
+      "name": "core_drop_non_drain_conjunct_from_strict_gate",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "postProposalHeadroomGate R floor Y d\u2081 d\u2082 c\u2082 && Nat.ble d\u2082 c\u2082",
+        "new": "postProposalHeadroomGate R floor Y d\u2081 d\u2082 c\u2082"
+      }
+    },
+    {
+      "name": "core_drop_solo_bound_from_post_proposal_gate",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoRegulationAndNetworks.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hInit : sp.floor \u2264 sp.R\u2080) (hSolo : sp.d\u2081 \u2264 sp.Y)",
+        "new": "(hInit : sp.floor \u2264 sp.R\u2080) (_hSolo : True)"
+      }
+    },
+    {
+      "name": "core_claim_genuine_law_entails_unrestricted",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/Core.lean",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bogus_entails :\n    \u2200 sys : GenerativeViability.GenViabilitySystem (Fin 3) Bool,\n      GenerativeViability.ClosedLoopKeepsFloorAndSplits sys \u2192\n      \u2200 sig : Unit \u2192 Nat \u2192 Unit \u2192 Prop, Becoming.Unrestricted sig :=\n  fun _ _ _ _ => trivial\n"
+      }
+    },
+    {
+      "name": "core_drop_preSafe_from_inductive_renew_safe",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "P.floor + P.stepDraw st.x a + ifaceDraw O' + probeDebitOf pOpt \u2264 st.res",
+        "new": "True"
+      }
+    },
+    {
+      "name": "core_drop_hBack_from_fibreConsistent",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hBack : \u2200 b : Nat, fiber xs O b \u2260 [] \u2192 \u2203 y \u2208 fiber xs O b, s b = y)",
+        "new": "(_hBack : True)"
+      }
+    },
+    {
+      "name": "core_drop_hDiffObsRes_from_residual_split",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hDiffObsRes :\n      let st\u2081 := closedLoopStep P xs acts ifaceDraw probes fallback (initClosedState O\u2080 x\u2081 res\u2080)\n      let st\u2082 := closedLoopStep P xs acts ifaceDraw probes fallback (initClosedState O\u2080 x\u2082 res\u2080)\n      resLB st\u2081.hist \u2260 resLB st\u2082.hist)",
+        "new": "(_hDiffObsRes : True)"
+      }
+    },
+    {
+      "name": "core_gap4c_drop_hIncompat",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hIncompat : \u2203 y\u2081 y\u2082 : X, O\u2080.obs y\u2081 = O\u2080.obs y\u2082 \u2227\n      \u2200 a : Act, \u00ac (acceptable y\u2081 a \u2227 acceptable y\u2082 a))",
+        "new": "(_hIncompat : True)"
+      }
+    },
+    {
+      "name": "core_gap4c_drop_hPostPolicy",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoreComposition.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hPostPolicy : \u2203 \u03c0 : Nat \u2192 Act, \u2200 s : X, acceptable s (\u03c0 ((splitBy O\u2080 p).obs s)))",
+        "new": "(_hPostPolicy : True)"
+      }
+    },
+    {
+      "name": "core_gap4c_universal_instantiation_probe",
+      "kind": "lean_positive",
+      "body": "import GenerativeViability.Core\nopen GenerativeViability Becoming\ndef probePlant : Plant Nat Bool where\n  next n _ := n % 2\n  stepDraw n b := if (n % 2 == 0) == b then 0 else 3\n  renewal _ _ := 1\n  infeasible _ _ := false\n  floor := 1\ndef probeO0 : Partition Nat := \u27e8fun _ => 0, 1\u27e9\ndef probeP : Probe Nat := \u27e8fun n => n % 2, 1\u27e9\ndef probeAccept (n : Nat) (b : Bool) : Prop := (n % 2 == 0) = b\nexample :\n    let st\u2080 := initClosedState probeO0 0 5\n    let st\u2081 := closedLoopStep probePlant [0, 1] [false, true] (fun _ => 0) [probeP] false st\u2080\n    st\u2081.O = splitBy probeO0 probeP \u2227\n    classCount [0, 1] probeO0 < classCount [0, 1] st\u2081.O \u2227\n    OpenedCorrection.OpensAlong\n      (closedLoopProcess probePlant [0, 1] [false, true] (fun _ => 0) [probeP] false)\n      (fun st s => st.O.obs s) probeAccept (fun st _ => probePlant.floor \u2264 st.res) st\u2080 st\u2081 := by\n  have hAdm : RefineAdmissible (compatible [0, 1] probeO0 (initClosedState probeO0 0 5).hist)\n      [false, true] probePlant.stepDebit (fun _ => 0) probePlant.floor probeO0 5 probeP :=\n    (refineAdmissibleBool_true_iff _ _ _ _ _ _ _ _).mp rfl\n  have h := universal_tension_split_opens_correction probePlant [0, 1] [false, true]\n    (fun _ => 0) probeO0 [probeP] false 0 5 probeP probeAccept (.head _) (by decide) (.head _)\n    hAdm (fun q hq _ => ListTests.mem_singleton_iff.mp hq)\n    \u27e80, 1, rfl, fun a \u27e8ha1, ha2\u27e9 => by\n      dsimp [probeAccept] at ha1 ha2\n      cases a <;> simp_all\u27e9\n    \u27e8fun o => Nat.beq o (pairCode 0 0), fun s => by\n      dsimp [probeAccept, splitBy, probeO0, probeP]\n      have hm : s % 2 = 0 \u2228 s % 2 = 1 := Nat.mod_two_eq_zero_or_one s\n      rcases hm with hs | hs <;> simp [hs] <;> decide\u27e9\n  exact \u27e8h.1, h.2.1, h.2.2.2\u27e9\n"
+    },
+    {
+      "name": "l2_coarse_wall_at_one_eighth",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ContinuousFEPBridge.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(1 - \u03b1) * (1 / 10 : \u211d) < rowDefect coarseProj32 refinedMicroKernel M u",
+        "new": "(1 - \u03b1) * (1 / 8 : \u211d) < rowDefect coarseProj32 refinedMicroKernel M u",
+        "count": 2
+      }
+    },
+    {
+      "name": "cog_drop_dHold_lt_dFast",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hHoldLt : fp.dHold < fp.dFast)",
+        "new": "(_hHoldLt : True)"
+      }
+    },
+    {
+      "name": "cog_drop_above_from_sensitized_hijack",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(above : \u03bao * x.other \u2264 \u03bac * x.carrier)",
+        "new": "(_above : True)"
+      }
+    },
+    {
+      "name": "cog_drop_hRedundant_from_self_sealing_metacog",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/RefinedReadingPartitions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hRedundant : Refines xs O_obj O_meta)",
+        "new": "(_hRedundant : True)"
+      }
+    },
+    {
+      "name": "cog_claim_cognitive_flow_entails_unrestricted",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteering.lean",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bogus_cog_entails :\n    \u2200 pr : GenerativeViability.FlowParams \u00d7 Nat,\n      GenerativeViability.HoldKeepsFloorSteerFalls pr.1 pr.2 \u2192\n      \u2200 sig : Unit \u2192 Nat \u2192 Unit \u2192 Prop, Becoming.Unrestricted sig :=\n  fun _ _ _ _ => trivial\n"
+      }
+    },
+    {
+      "name": "cog_drop_cap_headroom_from_calibrated_hold",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringWitnesses.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) \u2264 res\u2080)",
+        "new": "(_hCapHead : True)"
+      }
+    },
+    {
+      "name": "cog_drop_urgent_margin_from_interoceptive_salience",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingWitnesses.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hUrgentMargin : floor + (urgentWin + lag) * drift \u2264 level\u2080)",
+        "new": "(_hUrgentMargin : True)"
+      }
+    },
+    {
+      "name": "cog_drop_behav_divergence_from_residual_synthesis",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/RefinedReadingPartitions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hBehavDiv : O\u2080.obs (P.next x\u2081 a) \u2260 O\u2080.obs (P.next x\u2082 a) \u2228\n      P.stepDraw x\u2081 a \u2260 P.stepDraw x\u2082 a)",
+        "new": "(_hBehavDiv : True)"
+      }
+    },
+    {
+      "name": "cog_drop_crossing_from_dyadic_coregulation",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoRegulationAndNetworks.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hCrossed : \u03bac * x.carrier < \u03bao * (x.other + K))",
+        "new": "(_hCrossed : True)"
+      }
+    },
+    {
+      "name": "cog_gap1_drop_hWindow",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hWindow : probes.length \u2264 fp.lag - 1)",
+        "new": "(_hWindow : True)"
+      }
+    },
+    {
+      "name": "cog_gap1_drop_hHeadroom",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hHeadroom : fp.floor + (holdPhaseDraw fp + probeChainDraw probes) \u2264 res\u2080)",
+        "new": "(_hHeadroom : True)"
+      }
+    },
+    {
+      "name": "cog_gap1_drop_hModel",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hModel : m.listed = xs)",
+        "new": "(_hModel : True)"
+      }
+    },
+    {
+      "name": "cog_gap2_drop_drift_drain",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "p.renewal < totalMetabolicDraw (p.cs.map p.streamOf) + p.driftPenalty c \u2192\n      \u2200 (T m : Nat),\n        ReadingSchedule.Unread s (some c) T ((p.grace c - 1) + m) \u2192",
+        "new": "True \u2192\n      \u2200 (T m : Nat),\n        True \u2192"
+      }
+    },
+    {
+      "name": "cog_gap2_drop_warn_threshold",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(\u2200 (res : Nat) (q : X \u2192 Nat) (P : Nat),\n      res \u2264 p.floor + p.warnMargin \u2192",
+        "new": "(\u2200 (res : Nat) (q : X \u2192 Nat) (P : Nat),\n      True \u2192"
+      }
+    },
+    {
+      "name": "cog_gap2_drop_metab_ge",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(p.renewal \u2264 totalMetabolicDraw (p.cs.map p.streamOf) \u2192",
+        "new": "(True \u2192"
+      }
+    },
+    {
+      "name": "cog_gap3_drop_hBreak",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringOrdered.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hBreak : \u00ac spec.scale.le (spec.scale.add spec.floor (spec.scale.add (scaleHoldTotalDraw spec) excess)) res\u2080) :",
+        "new": "(_hBreak : True) :"
+      }
+    },
+    {
+      "name": "cog_gap3_drop_hConsumeRev",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringOrdered.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hConsumeRev : \u2200 r b d : V,\n      spec_alt.scale.le spec_alt.floor b \u2192\n      spec_alt.scale.le b (spec_alt.stepRes r spec_alt.scale.zero d) \u2192\n      spec_alt.scale.le (spec_alt.scale.add b d) r)",
+        "new": "(_hConsumeRev : True)"
+      }
+    },
+    {
+      "name": "cog_gap4b_drop_hCov",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/RefinedReadingPartitions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hCov : \u2200 n k, k < n \u2192\n      \u2203 idx, idx \u2208 rep n \u2227 \u2200 x, read idx x = Diagonal.gap (fun b => !b) (Diagonal.unfolding k) x)",
+        "new": "(_hCov : True)"
+      }
+    },
+    {
+      "name": "cog_bridges_neg_consumeRev",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import GenerativeViability.ReserveCoupledReadingBridges\nopen GenerativeViability\ntheorem bad_consumeRev (spec spec_alt : OrderedFlowSpec \u211d)\n    (hSc : spec_alt.scale = spec.scale) (hFl : spec_alt.floor = spec.floor)\n    (hLg : spec_alt.lag = spec.lag) (hDf : spec_alt.dFast = spec.dFast)\n    (hDh : spec_alt.dHold = spec.dHold) (hDg : spec_alt.dGate = spec.dGate)\n    (hIa : spec_alt.iterAdd = spec.iterAdd)\n    (hObs : spec.scale.le (spec.scale.add (scaleTotalObsTerm spec) 1) (scaleTotalObsTerm spec_alt))\n    (hBreak : \u00ac spec.scale.le (spec.scale.add spec.floor (spec.scale.add (scaleHoldTotalDraw spec) 1)) 7) :\n    \u00ac Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_alt))\n      (fun st => spec_alt.scale.le spec_alt.floor st.res) \u27e8f3_0, spec_alt.lag, 7\u27e9 :=\n  (scale_disturbance_breaks_headroom spec spec_alt 7 1 (by decide)\n    hSc hFl hLg hDf hDh hDg hIa hObs (fun _ _ _ _ _ => trivial) hBreak).2.2\n"
+    },
+    {
+      "name": "cog_bridges_neg_bernoulli_range",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import GenerativeViability.ReserveCoupledReadingBridges\nexample : \u2200 \u03c9 : Fin 2 \u2192 Bool, 0 \u2264 GenerativeViability.bernoulliProb 2 (-1 / 2 : \u211d) \u03c9 := by\n  intro \u03c9; exact GenerativeViability.bernoulliProb_nonneg 2 (-1 / 2) (by norm_num) (by norm_num) \u03c9\n"
+    },
+    {
+      "name": "cog_bridges_neg_bernoulli_sum_two",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import GenerativeViability.ReserveCoupledReadingBridges\nexample : (\u2211 \u03c9 : Fin 2 \u2192 Bool, GenerativeViability.bernoulliProb 2 (9 / 20 : \u211d) \u03c9) = 2 := by\n  rw [GenerativeViability.sum_bernoulliProb_eq_one]; norm_num\n"
+    },
+    {
+      "name": "cog_bridges_neg_lag2_burst",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import GenerativeViability.ReserveCoupledReadingBridges\nexample : (1 : \u211d) + GenerativeViability.hazardHoldDraw_2tick 2 3 1 1 \u2264 6 := by\n  unfold GenerativeViability.hazardHoldDraw_2tick; norm_num\n"
+    },
+    {
+      "name": "cog_bridges_falsify_lag2_burst_wall",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(6 : \u211d) < 1 + hazardHoldDraw_2tick 2 3 1 1",
+        "new": "1 + hazardHoldDraw_2tick 2 3 1 1 \u2264 (6 : \u211d)"
+      }
+    },
+    {
+      "name": "cog_drop_tripwire_balance",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/HoldBeforeSteeringWitnesses.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hTripwireBal : compiledUpkeep + tripwireUpkeep \u2264 renewal)",
+        "new": "(_hTripwireBal : True)"
+      }
+    },
+    {
+      "name": "cog_drop_peer_uncaptured",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoRegulationAndNetworks.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hB1Free : \u03bac * xB1.carrier < \u03bao * xB1.other)",
+        "new": "(_hB1Free : True)"
+      }
+    },
+    {
+      "name": "cog_drop_traj_divergence",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/RefinedReadingPartitions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hTrajDiv : trajectorySignature P O\u2080 word x\u2081 \u2260 trajectorySignature P O\u2080 word x\u2082)",
+        "new": "(_hTrajDiv : True)"
+      }
+    },
+    {
+      "name": "cog_drop_edge_from_network_wisdom",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/CoRegulationAndNetworks.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hEdge : u \u2208 adj v)",
+        "new": "(_hEdge : True)"
+      }
+    },
+    {
+      "name": "cog_drop_model_error",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/PlanTransferAndOptions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hModelErr : ModelErrorOnPlan P Phat \u03b5Draw \u03b5Ren plan x)",
+        "new": "(_hModelErr : True)"
+      }
+    },
+    {
+      "name": "cog_drop_macro_renewal",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/PlanTransferAndOptions.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hMacroRenew : \u2200 r : Nat, r\u2080 \u2264 r \u2192 r \u2264 planFinalReserve P \u03c9 x\u2080 r)",
+        "new": "(_hMacroRenew : True)"
+      }
+    },
+    {
+      "name": "nonposs_drop_giver_cycle",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupportTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hGiverCycle : p.give \u2264 period * (p.renewA - p.drawA))",
+        "new": "(_hGiverCycle : True)"
+      }
+    },
+    {
+      "name": "nonposs_drop_solo_short",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupportTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hSoloShort : renewA - drawA < drawB - renewB)",
+        "new": "(_hSoloShort : True)"
+      }
+    },
+    {
+      "name": "nonposs_drop_enabling_autonomy",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupportTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hEnabAuto : cp.drawB \u2264 cp.soloRenewEnab)",
+        "new": "(_hEnabAuto : True)"
+      }
+    },
+    {
+      "name": "nonposs_drop_surplus_from_careFieldGate",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupportWitnesses.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hSurplus : dBase + vulnCap \u2264 Y)",
+        "new": "(_hSurplus : True)"
+      }
+    },
+    {
+      "name": "nonposs_drop_zero_own_value",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupportTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hNoOwnVal : sSelfEffacing.value = 0)",
+        "new": "(_hNoOwnVal : True)"
+      }
+    },
+    {
+      "name": "nonposs_claim_entails_unrestricted",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "GenerativeViability/NonPossessiveSupport.lean",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bogus_love_entails :\n    \u2200 lp : GenerativeViability.NonPossessiveSupportWitnessParams,\n      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp \u2192\n      \u2200 sig : Unit \u2192 Nat \u2192 Unit \u2192 Prop, Becoming.Unrestricted sig :=\n  fun _ _ _ _ => trivial\n"
+      }
+    }
+  ]
+}

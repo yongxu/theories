@@ -83,7 +83,7 @@ scoped macro_rules
 
 /-! ## 3. First-Class Morphisms (`映[obs / 撤 / 模]`) -/
 
-abbrev ObsMap := _root_.Becoming.Kernel.Modal.AdmissibleMap.{u, v}
+abbrev ObsMap := _root_.Becoming.AdmissibleMap.{u, v}
 
 -- Disable generated constructor injectivity lemmas (`injEq` on `Prop` fields pulls `propext`).
 set_option genInjectivity false in
@@ -131,8 +131,8 @@ def coupledPairScale {V : Type u} (M : OrderedScale V) (hI : Interchange M)
   step p a p' := D₁.step p.1 a.1 p'.1 ∧ D₂.step p.2 a.2 p'.2
   out p a := (D₁.out p.1 a.1, D₂.out p.2 a.2)
   storage p := D₁.storage p.1 +[M] D₂.storage p.2
-  draw a y := D₁.draw a.1 y.1 +[M] D₂.draw a.2 y.2
-  supply a y := D₁.supply a.1 y.1 +[M] D₂.supply a.2 y.2
+  inRate a y := D₁.inRate a.1 y.1 +[M] D₂.inRate a.2 y.2
+  outRate a y := D₁.outRate a.1 y.1 +[M] D₂.outRate a.2 y.2
   dissipative p a p' hs := by
     simpa only [pairNetwork, OrderedScale.sum, M.add_zero] using
       (pairNetwork D₁ D₂).pooled_le hI (x := p) (x' := p') (u := a) hs
@@ -146,8 +146,8 @@ theorem «偶环中和守核_泛» {V : Type u} (M : OrderedScale V)
     (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
     (R : V) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop)
     (hCyclicNeutral : ∀ x₁ x₂ a₁ a₂, Allowed (x₁, x₂) (a₁, a₂) →
-      D₁.draw a₁ (D₁.out x₁ a₁) +[M] D₂.draw a₂ (D₂.out x₂ a₂) ≤[M]
-      D₁.supply a₁ (D₁.out x₁ a₁) +[M] D₂.supply a₂ (D₂.out x₂ a₂)) :
+      D₁.inRate a₁ (D₁.out x₁ a₁) +[M] D₂.inRate a₂ (D₂.out x₂ a₂) ≤[M]
+      D₁.outRate a₁ (D₁.out x₁ a₁) +[M] D₂.outRate a₂ (D₂.out x₂ a₂)) :
     let D₁₂_sys := coupledPairScale M hI D₁ D₂
     let D₁₂ := D₁₂_sys.toProcess Allowed
     let G := D₁₂_sys.sublevel R
@@ -157,7 +157,7 @@ theorem «偶环中和守核_泛» {V : Type u} (M : OrderedScale V)
         Trace D₁₂ (x₁, x₂) us (x₁', x₂') → G (x₁', x₂')) := by
   let D := coupledPairScale M hI D₁ D₂
   have hn : ∀ p a, Allowed p a →
-      D.draw a (D.out p a) ≤[M] D.supply a (D.out p a) :=
+      D.inRate a (D.out p a) ≤[M] D.outRate a (D.out p a) :=
     fun p a => hCyclicNeutral p.1 p.2 a.1 a.2
   have viable (p : X₁ × X₂) (hp : D.sublevel R p) :=
     neutral_pair_gfp_viability D R hRC hn (guard := D.sublevel R) (fun _ h => h) hp

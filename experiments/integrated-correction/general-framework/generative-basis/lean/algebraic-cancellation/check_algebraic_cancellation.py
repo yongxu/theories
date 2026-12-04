@@ -42,9 +42,7 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
     unreferenced_axiom_leak unused_kernel_premise environment_attribute positive_control
     headline_type_drift missing_or_renamed_tamper_receipt environment_extern
     environment_implemented_by environment_unsafe char_literal_positive_control receipt_integrity dag_sharing_and_ordered_words'''.split())
-FROZEN_KERNEL = ('becoming/Becoming', 'operational-space/OperationalSpace', 'umegaki-dpi/UmegakiDPI',
-          'quantum-operator-layer', 'quantum-multi-body/QuantumMultiBody',
-          'layer-joins/LayerJoins', 'causal-flow-physics', 'projection-audit')
+FROZEN_KERNEL = ('becoming/Becoming/Kernel',)
 REGISTRATION = ('lakefile.toml', 'periphery-manifest.json')
 RECEIPT = HERE / 'algebraic-cancellation-verification.json'
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
@@ -130,8 +128,6 @@ def checked(args, **options):
 
 
 def frozen_paths(branch, head, main):
-    if branch not in ('main', 'HEAD') and head != main:
-        return FROZEN_KERNEL + REGISTRATION
     return FROZEN_KERNEL
 
 

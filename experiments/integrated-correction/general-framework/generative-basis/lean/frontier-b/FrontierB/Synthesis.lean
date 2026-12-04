@@ -76,7 +76,7 @@ open FrontierB.TrustWriteSeparation
 open OpenFrontier.ConcernMorphogenesis
 open OpenFrontier.BasinSelectionFirewall
 open OperationalSpace
-open OperationalSpace.DonskerVaradhan
+open ProbabilityCore.DonskerVaradhan
 open OperationalSpace.Models.ClassicalL2
 open OperationalSpace.Models.QuantumL3
 open QuantumOperatorLayer
@@ -193,7 +193,7 @@ Tsirelson ceiling `≤ 2√2`, and `2 < 2√2 < 4`); (3) substrate-universal BBL
 under both complete depolarization and `amplitudeDampingHalf` plus JRSWW exact recovery isometry. -/
 theorem fb2_cross_substrate_synthesis :
     ((¬ ∃ (N : ℕ) (T : CQSeq →ₗ[ℝ] (Fin N → ℝ)), Function.Injective T) ∧
-      (¬ JointEffectCompatible cqInfBaseNormSpace
+      (¬ BinaryEffectCompatible cqInfBaseNormSpace
           (cqBlockEffect 0 projZ0Effect) (cqBlockEffect 0 projXPlusEffect)) ∧
       (let depolLayer : PassThrough.ResidualLayer cqInfBaseNormSpace :=
           { channel := cqBlockwiseChannel (fun _ => UmegakiDPI.completeDepolarizingQubit)
@@ -226,14 +226,14 @@ theorem fb2_cross_substrate_synthesis :
         (b₀ b₁ : Effect (quantumBaseNormSpace n)),
         |(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2) ∧
       (2 < 2 * Real.sqrt 2 ∧ 2 * Real.sqrt 2 < 4)) ∧
-    ((∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2))
+    ((∃ Φ : PositiveUnitMap (classicalBaseNormSpace (Fin 2))
           (classicalBaseNormSpace (Fin 2 × Fin 2)),
-        StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+        Broadcasts (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
           (quantumBaseNormSpace (Fin 2 × Fin 2)),
-        ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-      (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace,
-        ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ)) ∧
+        ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace,
+        ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ)) ∧
     (let S := umegakiContractiveDivergenceSystem (Fin 2)
       let ρ := densityToState UmegakiDPI.ket0Qubit
       let σ := densityToState (QuantumOperatorLayer.DensityState.maxMixed (Fin 2))
@@ -493,8 +493,8 @@ theorem frontier_b_unified_synthesis :
         (a₀ a₁ : Effect (quantumBaseNormSpace m))
         (b₀ b₁ : Effect (quantumBaseNormSpace n)),
         |(quantumBipartiteComposite m n).chshValue a₀ a₁ b₀ b₁ s| ≤ 2 * Real.sqrt 2) ∧
-      (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace,
-        ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) ∧
+      (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace,
+        ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ) ∧
       (let S := umegakiContractiveDivergenceSystem (Fin 2)
         let ρ := densityToState UmegakiDPI.ket0Qubit
         let σ := densityToState (QuantumOperatorLayer.DensityState.maxMixed (Fin 2))

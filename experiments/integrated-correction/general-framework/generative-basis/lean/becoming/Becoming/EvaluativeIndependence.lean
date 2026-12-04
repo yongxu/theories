@@ -117,7 +117,7 @@ theorem Independent.not_entails {D : Type u} {V : Type v} {law : D → V → Pro
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  _root_.Becoming.Kernel.Modal.ParamIndep.false_of_entails ind entails fails
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails ind entails fails
 
 /-- Instance-dependent `not_entails`: for `Target : D → V → Prop`, if `law` is independent of `V`
     and `Target d v₀` fails at instance `d`, then no `law` entailing `Target` can hold at `(d, v)`. -/
@@ -126,7 +126,7 @@ theorem Independent.not_entails_dep {D : Type u} {V : Type v} {law : D → V →
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  _root_.Becoming.Kernel.Modal.ParamIndep.false_of_entails_dep ind entails fails
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails_dep ind entails fails
 
 /-- Refutation form: no satisfiable parameter-independent law entails `Target` whenever a counter-parameter
     `v₀` exists. -/

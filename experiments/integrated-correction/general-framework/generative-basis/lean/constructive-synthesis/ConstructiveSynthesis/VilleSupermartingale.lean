@@ -1,6 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Finite-Tree Anytime-Valid Ville Supermartingale Inequality (`ConstructiveSynthesis.Ville`)

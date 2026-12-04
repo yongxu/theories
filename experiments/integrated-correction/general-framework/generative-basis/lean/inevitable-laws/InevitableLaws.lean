@@ -117,14 +117,14 @@ levels `{0, 1, 2}` share identical mean energy `1`, yet have distinct Shannon en
 theorem mean_energy_readout_situational_for_entropy :
     let pDet : Fin 3 → ℝ := ![0, 1, 0]
     let pMix : Fin 3 → ℝ := ![1 / 2, 0, 1 / 2]
-    OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧
-    OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧
+    ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧
+    ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧
     simplexMeanEnergy3 pDet = 1 ∧
     simplexMeanEnergy3 pMix = 1 ∧
     simplexShannonEnt3 pDet = 0 ∧
     simplexShannonEnt3 pMix = Real.log 2 ∧
     ProjectionAudit.Situational
-      (fun p : {q : Fin 3 → ℝ // OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q} =>
+      (fun p : {q : Fin 3 → ℝ // ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q} =>
         simplexMeanEnergy3 p.val)
       (fun p => simplexShannonEnt3 p.val = 0) := by
   let pDet : Fin 3 → ℝ := ![0, 1, 0]
@@ -135,11 +135,11 @@ theorem mean_energy_readout_situational_for_entropy :
   have hm0 : pMix 0 = 1 / 2 := rfl
   have hm1 : pMix 1 = 0 := rfl
   have hm2 : pMix 2 = 1 / 2 := rfl
-  have hpDet : OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pDet := by
+  have hpDet : ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pDet := by
     refine ⟨fun i _ => ?_, ?_⟩
     · fin_cases i <;> simp [hd0, hd1, hd2]
     · simp only [Fin.sum_univ_three, hd0, hd1, hd2]; norm_num
-  have hpMix : OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pMix := by
+  have hpMix : ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pMix := by
     refine ⟨fun i _ => ?_, ?_⟩
     · fin_cases i
       · change 0 ≤ pMix 0; norm_num [hm0]

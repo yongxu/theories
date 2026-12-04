@@ -433,7 +433,6 @@ noncomputable def netPredationGain (cap τ k g₀ s_dep Λ θ_dep x : ℝ) : ℝ
 theorem interdependence_restores_deterrence_below_asymmetry_horizon
     {cap τ k g₀ s_dep Λ θ_dep : ℝ}
     (hcap : 0 ≤ cap) (hk : 0 < k) (hg₀ : 0 < g₀) (hs : 0 < s_dep)
-    (_hΛ1 : 1 ≤ Λ) (_hθ0 : 0 ≤ θ_dep) (_hθ1 : θ_dep ≤ 1)
     (hExceedsMech : cap < Λ * g₀)
     (hBelowHorizon : Λ ≤ asymmetryHorizon cap s_dep g₀ θ_dep)
     {k₂ cap₂ τ₂ : ℝ} (hcap₂ : 0 ≤ cap₂) (hk₂ : 0 < k₂) (hEsc : 1 < k * k₂)

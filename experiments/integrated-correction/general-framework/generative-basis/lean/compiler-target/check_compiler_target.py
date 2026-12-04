@@ -279,16 +279,16 @@ example (p a q) : (Daoli.Target.coupledPairScale M hI D E).step p a q =
     (D.step p.1 a.1 q.1 ∧ E.step p.2 a.2 q.2) := rfl
 example (p) : (Daoli.Target.coupledPairScale M hI D E).storage p =
     M.add (D.storage p.1) (E.storage p.2) := rfl
-example (a y) : (Daoli.Target.coupledPairScale M hI D E).draw a y =
-    M.add (D.draw a.1 y.1) (E.draw a.2 y.2) := rfl
-example (a y) : (Daoli.Target.coupledPairScale M hI D E).supply a y =
-    M.add (D.supply a.1 y.1) (E.supply a.2 y.2) := rfl
+example (a y) : (Daoli.Target.coupledPairScale M hI D E).inRate a y =
+    M.add (D.inRate a.1 y.1) (E.inRate a.2 y.2) := rfl
+example (a y) : (Daoli.Target.coupledPairScale M hI D E).outRate a y =
+    M.add (D.outRate a.1 y.1) (E.outRate a.2 y.2) := rfl
 
 example (hRC : RightCancellative M) (R : V)
     (A : X × X' → U × U' → Prop) :
     (∀ x y a b, A (x, y) (a, b) →
-      M.le (M.add (D.draw a (D.out x a)) (E.draw b (E.out y b)))
-           (M.add (D.supply a (D.out x a)) (E.supply b (E.out y b)))) →
+      M.le (M.add (D.inRate a (D.out x a)) (E.inRate b (E.out y b)))
+           (M.add (D.outRate a (D.out x a)) (E.outRate b (E.out y b)))) →
     let P : Generative.Process (X × X') (U × U') :=
       ⟨fun p a q => A p a ∧ (D.step p.1 a.1 q.1 ∧ E.step p.2 a.2 q.2)⟩
     let G := fun p : X × X' => M.le (M.add (D.storage p.1) (E.storage p.2)) R

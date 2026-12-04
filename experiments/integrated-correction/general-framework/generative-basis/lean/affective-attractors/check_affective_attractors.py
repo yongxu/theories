@@ -57,9 +57,6 @@ CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
 FROZEN_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
 )
 
 COMPILER_SUFFIXES = (

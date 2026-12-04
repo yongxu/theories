@@ -4,7 +4,7 @@ import Becoming.Kernel.DissipativeOpen
 import Becoming.PremiseRecognition
 import Becoming.EvaluativeIndependence
 import OperationalSpace.Base
-import OperationalSpace.PureMarginalFactorization
+import QuantumOperatorLayer.PureMarginalFactorization
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 import GenerativeViability.DynamicSubalgebraBoundary
 import QuantumOperatorLayer.IncompatibleObservables

@@ -1,7 +1,9 @@
 import UniversalKernel.ClassicalitySeparations
 import Becoming.SeamLoop
-import OperationalSpace.Models.ClassicalL2
-import OperationalSpace.Models.QuantumL3
+import ProbabilityCore.ClassicalRecovery
+import ObservationalChannels.ClassicalL2
+import OperationalSpace.SimplexBase
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # Cross-Layer Instances & Board Rule 9 Downward Derivations (`UniversalKernel.Instances`)
@@ -138,7 +140,7 @@ directly downward from `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via
 theorem l2_kernel_tv_dpi_via_operational_space {U V : Type*} [Fintype U] [Fintype V]
     (K : FinKernel U V) :
     IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K) :=
-  fun p q => OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm K p q
+  fun p q => ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm K p q
 
 /-- **Compatibility Wrapper (`l2_kernel_tv_dpi_from_quantum`):**
 Historically proved via quantum Cholesky embedding (`QuantumOperatorLayer.kernelToKraus`);

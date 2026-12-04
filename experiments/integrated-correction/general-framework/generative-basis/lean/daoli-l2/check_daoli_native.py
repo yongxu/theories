@@ -150,9 +150,9 @@ PERIPH_NOTATION_TARGETS = PERIPH_PINNED_ABBREVS
 PERIPH_EXPECTED_MATCHERS: tuple[str, ...] = ()
 PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandDist", "距", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
-    ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
+    ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
     ("unexpandComm", "易", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
-    ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
+    ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
     ("unexpandEntropy", "熵", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
     ("unexpandFreeEnergy", "潜", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
     ("unexpandRiskSensitive", "险", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«险» S π ℓ θ"),
@@ -201,9 +201,22 @@ ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "RelationalRenewal",
     "InquirySufficiency",
     "ScaleIrreducibility.Core",
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "GenerativeViability.Core",
+    "GenerativeViability.CoreTheory",
+    "GenerativeViability.CoreComposition",
+    "GenerativeViability.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "Init",
     "Std",
 )
@@ -458,7 +471,7 @@ example : @_root_.Daoli.NativePeriphery.«渠».{u, v} =
     (fun {V₁ : Type u} {V₂ : Type v}
       [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
       {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-      (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
+      (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
       (Φ.applyState ρ).val) := rfl
 example : @_root_.Daoli.NativePeriphery.«易».{u} =
     (fun {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) =>
@@ -466,9 +479,9 @@ example : @_root_.Daoli.NativePeriphery.«易».{u} =
 example : @_root_.Daoli.NativePeriphery.«挽».{u, v} = @_root_.QuantumOperatorLayer.bayesRecover.{u, v} := rfl
 example : @_root_.Daoli.NativePeriphery.«熵».{u} = @_root_.Becoming.FreeEnergy.divergence.{u} := rfl
 example : @_root_.Daoli.NativePeriphery.«潜».{u} = @_root_.Becoming.FreeEnergy.freeEnergy.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«险».{u} = @_root_.OperationalSpace.DonskerVaradhan.riskSensitiveValue.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«势».{u} = @_root_.OperationalSpace.DonskerVaradhan.dvObjective.{u} := rfl
-example : @_root_.Daoli.NativePeriphery.«倾».{u} = @_root_.OperationalSpace.DonskerVaradhan.tiltedLaw.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«险».{u} = @_root_.ProbabilityCore.DonskerVaradhan.riskSensitiveValue.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«势».{u} = @_root_.ProbabilityCore.DonskerVaradhan.dvObjective.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«倾».{u} = @_root_.ProbabilityCore.DonskerVaradhan.tiltedLaw.{u} := rfl
 example : @_root_.Daoli.NativePeriphery.«缓» = @_root_.Becoming.SlowingDown.stationaryVariance := rfl
 example : @_root_.Daoli.NativePeriphery.«维».{u, v} = @_root_.Becoming.Viability.Kernel.{u, v} := rfl
 example : @_root_.Daoli.NativePeriphery.«交耦».{u} =
@@ -487,7 +500,7 @@ example : @_root_.Daoli.NativePeriphery.«耦储».{u} =
 example : ∀ {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
     {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-    (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ σ : _root_.OperationalSpace.State B₁),
+    (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ σ : _root_.OperationalSpace.State B₁),
     _root_.OperationalSpace.BaseNormSpace.baseDist B₂ (Φ.applyState ρ).val (Φ.applyState σ).val ≤
       _root_.OperationalSpace.BaseNormSpace.baseDist B₁ ρ.val σ.val :=
   @_root_.Daoli.NativePeriphery.«正渠不增距»
@@ -499,12 +512,12 @@ example {V : Type u} [AddCommGroup V] [Module _root_.Real V] (B : _root_.Operati
     (距[B](x, y)) = _root_.Daoli.NativePeriphery.«距» B x y := rfl
 example {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
     {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
-    (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
+    (Φ : _root_.OperationalSpace.PositiveUnitMap B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
     (渠[Φ](ρ)) = _root_.Daoli.NativePeriphery.«渠» Φ ρ := rfl
 example {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) :
     (易[A, B]) = _root_.Daoli.NativePeriphery.«易» A B := rfl
 example {X : Type u} {Y : Type v} [_root_.Fintype X] [_root_.Fintype Y]
-    (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y) :
+    (q : _root_.FiniteProb.FinDist X) (K : _root_.FiniteProb.FinKernel X Y) (p : _root_.FiniteProb.FinDist Y) :
     (挽[q, K](p)) = _root_.Daoli.NativePeriphery.«挽» q K p := rfl
 example {ι : Type u} (S : _root_.Finset ι) (q p : ι → _root_.Real) :
     (熵[S](q, p)) = _root_.Daoli.NativePeriphery.«熵» S q p := rfl

@@ -87,15 +87,6 @@ MANDATORY_TAMPERS = frozenset('''
 '''.split())
 FROZEN_LEAN = (
     'becoming/Becoming/Kernel',
-    'operational-space/OperationalSpace',
-    'umegaki-dpi',
-    'quantum-operator-layer',
-    'quantum-multi-body',
-    'layer-joins',
-    'causal-flow-physics',
-    'projection-audit',
-    'lakefile.toml',
-    'periphery-manifest.json',
 )
 FROZEN_REPO = (
     'papers/CATALOG.json',

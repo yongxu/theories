@@ -1,3 +1,5 @@
+import Becoming.Kernel.FiniteCounting
+
 /-!
 # The grammar: a relational calculus with continuation relative to a class at its centre (文法)
 
@@ -74,10 +76,14 @@ def «静» : «际» α := fun x y => x = y
 /-- Complement (非): related exactly where `R` does not relate. -/
 def «非» (R : «际» α) : «际» α := fun x y => ¬ R x y
 
-/-- Reach (及): the transitive closure of a relation; each witness is a finite chain of steps. -/
-inductive «及» (R : «际» α) : «际» α
-  | one {x y : α} : R x y → «及» R x y
-  | more {x y z : α} : R x y → «及» R y z → «及» R x z
+/-- Reach (及): the transitive closure of a relation (`Kernel.FiniteCounting.Reach`); each witness is a finite chain of steps. -/
+abbrev «及» (R : «际» α) : «际» α := Kernel.FiniteCounting.Reach R
+
+@[match_pattern] abbrev «及».one {α : Type u} {R : «际» α} {x y : α} :=
+  @Kernel.FiniteCounting.Reach.one α R x y
+
+@[match_pattern] abbrev «及».more {α : Type u} {R : «际» α} {x y z : α} :=
+  @Kernel.FiniteCounting.Reach.more α R x y z
 
 /-- A class (类): a reflexive, symmetric, transitive relation. It is plural: the 墨经 names four
 kinds of sameness, each one class. -/
@@ -92,10 +98,8 @@ theorem «则之传递» {R S T : «际» α} (h₁ : «则» R S) (h₂ : «则
   fun x y h => h₂ x y (h₁ x y h)
 
 theorem «及之传递» {R : «际» α} {x y z : α} (h₁ : «及» R x y) (h₂ : «及» R y z) :
-    «及» R x z := by
-  induction h₁ with
-  | one h => exact .more h h₂
-  | more h _ ih => exact .more h (ih h₂)
+    «及» R x z :=
+  Kernel.FiniteCounting.Reach.trans h₁ h₂
 
 /-- **A reach begins with a step (及之首步):** what reaches something conditions something. -/
 theorem «及之首步» {R : «际» α} {x y : α} (h : «及» R x y) : ∃ w, R x w :=

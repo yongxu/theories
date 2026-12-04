@@ -167,7 +167,7 @@ theorem expectedFreeEnergy_eq_neg_epistemic_sub_pragmatic (S : Finset σ) (O : F
     rw [Finset.sum_neg_distrib, mul_neg]
   have rsk : risk S O Qs A P = ∑ o ∈ O, predicted S Qs A o * Real.log (predicted S Qs A o) -
       ∑ o ∈ O, predicted S Qs A o * Real.log (P o) := by
-    unfold risk divergence
+    unfold risk divergence ProbabilityCore.klDiv
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun o _ => ?_
     ring
@@ -189,7 +189,7 @@ likelihood totals one. -/
 theorem epistemic_eq_divergence (S : Finset σ) (O : Finset ω) (Qs : σ → ℝ) (A : σ → ω → ℝ)
     (hQ : ∀ s ∈ S, 0 ≤ Qs s) (hA : ∀ s ∈ S, ∀ o ∈ O, 0 ≤ A s o) :
     epistemic S O Qs A = divergence (S ×ˢ O) (joint Qs A) (product S Qs A) := by
-  unfold epistemic divergence
+  unfold epistemic divergence ProbabilityCore.klDiv
   rw [Finset.sum_product]
   refine Finset.sum_congr rfl fun s hs => Finset.sum_congr rfl fun o ho => ?_
   unfold joint product
@@ -371,7 +371,7 @@ theorem epistemic_eq_expected_gain (S : Finset σ) (O : Finset ω) (Qs : σ → 
     (hQ : ∀ s ∈ S, 0 ≤ Qs s) (hA : ∀ s ∈ S, ∀ o ∈ O, 0 ≤ A s o) :
     epistemic S O Qs A =
       ∑ o ∈ O, predicted S Qs A o * divergence S (posterior S (fun s => Qs s * A s o)) Qs := by
-  unfold epistemic divergence
+  unfold epistemic divergence ProbabilityCore.klDiv
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun o ho => ?_
   rw [Finset.mul_sum]

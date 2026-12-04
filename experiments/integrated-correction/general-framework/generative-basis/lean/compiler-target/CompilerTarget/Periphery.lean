@@ -1,6 +1,6 @@
 import CompilerTarget
 import OperationalSpace.Base
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import UmegakiDPI.Core
 import SymbolicFlow.Tripartite
 import DaoliNativePeriphery
@@ -15,7 +15,7 @@ Downstream Mathlib/Std3 wrapper exposing `OperationalChannel` / `KrausChannel` (
 
 namespace Daoli.Target.Periphery
 
-open OperationalSpace OperationalSpace.DonskerVaradhan
+open OperationalSpace ProbabilityCore.DonskerVaradhan
 open QuantumOperatorLayer UmegakiDPI SymbolicFlow
 
 noncomputable section
@@ -36,8 +36,8 @@ theorem «渠映取值» {V₁ V₂ : Type*}
 theorem «险差即熵» {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ}
     (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) :
     riskSensitiveValue S π ℓ θ - dvObjective S π ℓ θ q =
-      (1 / θ) * Becoming.FreeEnergy.divergence S q (tiltedLaw S π ℓ θ) :=
-  OperationalSpace.DonskerVaradhan.dv_gap_eq_kl S π ℓ q hπ hq hθ
+      (1 / θ) * ProbabilityCore.klDiv S q (tiltedLaw S π ℓ θ) :=
+  ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl S π ℓ q hπ hq hθ
 
 theorem umegakiRelEnt_dpi_kraus {ι m n : Type*} [Fintype ι]
     [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]

@@ -3,10 +3,10 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.ClassicalL2
-import OperationalSpace.Models.QuantumL3
+import ObservationalChannels.ClassicalL2
+import QuantumOperatorLayer.QuantumL3
 import OpenFrontier.InfiniteDimAndRecovery
-import PassThrough.OperationalDichotomy
+import RealDynamics.OperationalDichotomy
 import UmegakiDPI.Core
 import UmegakiDPI.Corollaries
 
@@ -14,8 +14,8 @@ import UmegakiDPI.Corollaries
 # Frontier B (`FB2` / B4) — Cross-Substrate Universality Beyond Finite-Dimensional Type I Algebras
 
 Machine-checked cross-substrate universality ladder extending `OperationalSpace`
-(`BaseNormSpace`, `OperationalChannel`, `BipartiteComposite`, `Effect`, `JointEffectCompatible`,
-`CHSHBounded`, `StateBroadcastable`) beyond finite-dimensional Type I quantum algebras across four
+(`BaseNormSpace`, `PositiveUnitMap`, `BipartiteComposite`, `Effect`, `BinaryEffectCompatible`,
+`CHSHBounded`, `Broadcasts`) beyond finite-dimensional Type I quantum algebras across four
 cleanly separated rungs:
 
 1. **Rung 1 — Genuine Infinite-Dimensional Non-Commutative Hybrid Type I `BaseNormSpace`
@@ -27,13 +27,13 @@ cleanly separated rungs:
      `cqGeometricState_infinite_support`: genuine infinite dimensionality (no injective `ℝ`-linear
      map into any `Fin N → ℝ`) and an explicit infinite-support state.
    - `cqBlockEffect`, `cqBlockEmbedChannel`, `cqInf_noncommutative_pauli_incompatible`:
-     lifted block-`0` Pauli `Z` and `X` effects fail `JointEffectCompatible` directly via
+     lifted block-`0` Pauli `Z` and `X` effects fail `BinaryEffectCompatible` directly via
      `jointEffectCompatible_pullback` + `l3_pauli_not_joint_effect_compatible` (genuinely
      non-commutative, strictly beyond `OF5`'s classical `ℓ¹(ℕ)`).
    - `cqBlockwiseChannel`, `cqMarkovMixChannel`, `cqHybridChannel`, `cqInf_cptp_channel_dpi`:
      infinite-dimensional non-commutative trace-distance DPI for arbitrary blockwise CPTP
      `KrausChannel` families and full-support `NatMarkovKernel` block-mixing channels, derived
-     directly from `OperationalChannel.baseDist_dpi`.
+     directly from `PositiveUnitMap.baseDist_dpi`.
    - `cqInf_residual_stack_passthrough`, `cqInf_residual_stack_witness`:
      same-operator `PassThrough.composeResidualStack` two-sided pass-through bounds
      `(1 - 2 * Λ) * baseDist ≤ baseDist (stack ρ) (stack σ) ≤ baseDist ρ σ` with a genuinely
@@ -102,6 +102,7 @@ namespace FrontierB.PostQuantumUniversality
 
 open scoped Matrix BigOperators Kronecker ENNReal NNReal
 open OperationalSpace
+open OperationalSpace.InfiniteDim
 open OperationalSpace.Models.ClassicalL2
 open OperationalSpace.Models.QuantumL3
 open OpenFrontier.InfiniteDimAndRecovery
@@ -118,18 +119,18 @@ section InfiniteDimNonCommutative
 /-- Real submodule of sequences `f : ℕ → HermMat (Fin 2)` whose blockwise trace-split base-norms
 are summable (`ℓ¹(ℕ, HermMat (Fin 2))`). -/
 noncomputable def cqSeqSubmodule : Submodule ℝ (ℕ → HermMat (Fin 2)) where
-  carrier := { f | Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm (f n)) }
+  carrier := { f | Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm (f n)) }
   zero_mem' := by
-    change Summable (fun _ : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm 0)
-    simp [(quantumBaseNormSpace (Fin 2)).baseNorm_zero, summable_zero]
+    change Summable (fun _ : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm 0)
+    simp [(quantumBaseNormSpace (Fin 2)).baseSeminorm_zero, summable_zero]
   add_mem' := fun {f g} hf hg =>
     Summable.of_nonneg_of_le
-      (fun n => (quantumBaseNormSpace (Fin 2)).baseNorm_nonneg (f n + g n))
-      (fun n => (quantumBaseNormSpace (Fin 2)).baseNorm_add_le (f n) (g n))
+      (fun n => (quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg (f n + g n))
+      (fun n => (quantumBaseNormSpace (Fin 2)).baseSeminorm_add_le (f n) (g n))
       (hf.add hg)
   smul_mem' := fun c {f} hf => by
-    change Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm (c • f n))
-    simpa only [(quantumBaseNormSpace (Fin 2)).baseNorm_smul] using hf.mul_left |c|
+    change Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm (c • f n))
+    simpa only [(quantumBaseNormSpace (Fin 2)).baseSeminorm_smul] using hf.mul_left |c|
 
 /-- Carrier type of the infinite-dimensional classical-quantum sequence space
 `ℓ¹(ℕ, HermMat (Fin 2))`, inheriting `AddCommGroup` and `Module ℝ` directly from `cqSeqSubmodule`. -/
@@ -139,14 +140,14 @@ theorem cqSeq_ext {f g : CQSeq} (h : ∀ n : ℕ, f.1 n = g.1 n) : f = g :=
   Subtype.ext (funext h)
 
 theorem cqSeq_summable_baseNorm (f : CQSeq) :
-    Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n)) :=
+    Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n)) :=
   f.2
 
 theorem cqSeq_summable_unit_abs (f : CQSeq) :
     Summable (fun n : ℕ => |quantumUnit (Fin 2) (f.1 n)|) :=
   Summable.of_nonneg_of_le
     (fun _ => abs_nonneg _)
-    (fun n => (quantumBaseNormSpace (Fin 2)).abs_unit_le_baseNorm (f.1 n))
+    (fun n => (quantumBaseNormSpace (Fin 2)).abs_trace_le_baseSeminorm (f.1 n))
     f.2
 
 theorem cqSeq_summable_unit (f : CQSeq) :
@@ -181,7 +182,7 @@ theorem herm_eq_pos_sub_neg (X : HermMat (Fin 2)) :
 
 theorem hermPosPart_unit_add_negPart_unit (X : HermMat (Fin 2)) :
     quantumUnit (Fin 2) (hermPosPart X) + quantumUnit (Fin 2) (hermNegPart X) =
-      (quantumBaseNormSpace (Fin 2)).baseNorm X := by
+      (quantumBaseNormSpace (Fin 2)).baseSeminorm X := by
   let w := hermSpectral X
   have hP : quantumUnit (Fin 2) (hermPosPart X) = ∑ i : Fin 2, max (w.eigs i) 0 := by
     change (w.funcApply (fun x => max x 0)).trace.re = _
@@ -195,18 +196,18 @@ theorem hermPosPart_unit_add_negPart_unit (X : HermMat (Fin 2)) :
   refine Finset.sum_congr rfl fun i _ => (abs_eq_pos_add_neg (w.eigs i)).symm
 
 theorem hermPosPart_baseNorm_le (X : HermMat (Fin 2)) :
-    (quantumBaseNormSpace (Fin 2)).baseNorm (hermPosPart X) ≤
-      (quantumBaseNormSpace (Fin 2)).baseNorm X := by
-  rw [(quantumBaseNormSpace (Fin 2)).baseNorm_of_pos (hermPosPart_psd X)]
+    (quantumBaseNormSpace (Fin 2)).baseSeminorm (hermPosPart X) ≤
+      (quantumBaseNormSpace (Fin 2)).baseSeminorm X := by
+  rw [(quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone (hermPosPart_psd X)]
   have hsum := hermPosPart_unit_add_negPart_unit X
   have hQ0 : 0 ≤ quantumUnit (Fin 2) (hermNegPart X) := (hermNegPart_psd X).trace_nonneg
   change quantumUnit (Fin 2) (hermPosPart X) ≤ _
   linarith
 
 theorem hermNegPart_baseNorm_le (X : HermMat (Fin 2)) :
-    (quantumBaseNormSpace (Fin 2)).baseNorm (hermNegPart X) ≤
-      (quantumBaseNormSpace (Fin 2)).baseNorm X := by
-  rw [(quantumBaseNormSpace (Fin 2)).baseNorm_of_pos (hermNegPart_psd X)]
+    (quantumBaseNormSpace (Fin 2)).baseSeminorm (hermNegPart X) ≤
+      (quantumBaseNormSpace (Fin 2)).baseSeminorm X := by
+  rw [(quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone (hermNegPart_psd X)]
   have hsum := hermPosPart_unit_add_negPart_unit X
   have hP0 : 0 ≤ quantumUnit (Fin 2) (hermPosPart X) := (hermPosPart_psd X).trace_nonneg
   change quantumUnit (Fin 2) (hermNegPart X) ≤ _
@@ -216,7 +217,7 @@ theorem hermNegPart_baseNorm_le (X : HermMat (Fin 2)) :
 noncomputable def cqPosPart (f : CQSeq) : CQSeq :=
   ⟨fun n => hermPosPart (f.1 n),
    Summable.of_nonneg_of_le
-     (fun _ => (quantumBaseNormSpace (Fin 2)).baseNorm_nonneg _)
+     (fun _ => (quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg _)
      (fun n => hermPosPart_baseNorm_le (f.1 n))
      f.2⟩
 
@@ -224,7 +225,7 @@ noncomputable def cqPosPart (f : CQSeq) : CQSeq :=
 noncomputable def cqNegPart (f : CQSeq) : CQSeq :=
   ⟨fun n => hermNegPart (f.1 n),
    Summable.of_nonneg_of_le
-     (fun _ => (quantumBaseNormSpace (Fin 2)).baseNorm_nonneg _)
+     (fun _ => (quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg _)
      (fun n => hermNegPart_baseNorm_le (f.1 n))
      f.2⟩
 
@@ -256,10 +257,10 @@ theorem cqInfUnit_apply (f : CQSeq) :
 Genuine infinite-dimensional non-commutative hybrid Type I `BaseNormSpace` on
 `ℓ¹(ℕ, HermMat (Fin 2))` with pointwise PSD cone and trace-sum unit functional. -/
 noncomputable def cqInfBaseNormSpace : BaseNormSpace CQSeq where
-  Pos f := ∀ n : ℕ, IsPosSemidef (f.1 n).1
-  pos_zero _ := isPosSemidef_zero
-  pos_add hf hg n := (hf n).add (hg n)
-  pos_smul := fun {c f} hc hf n => by
+  cone f := ∀ n : ℕ, IsPosSemidef (f.1 n).1
+  cone_zero _ := isPosSemidef_zero
+  cone_add hf hg n := (hf n).add (hg n)
+  cone_smul := fun {c f} hc hf n => by
     change IsPosSemidef (c • f.1 n).1
     rw [herm_smul_val]
     exact (hf n).smul_nonneg hc
@@ -268,35 +269,35 @@ noncomputable def cqInfBaseNormSpace : BaseNormSpace CQSeq where
      fun n => hermPosPart_psd (f.1 n),
      fun n => hermNegPart_psd (f.1 n),
      cqSeq_ext fun n => herm_eq_pos_sub_neg (f.1 n)⟩
-  unit := cqInfUnit
-  unit_nonneg hf := tsum_nonneg fun n => (hf n).trace_nonneg
+  trace := cqInfUnit
+  trace_nonneg hf := tsum_nonneg fun n => (hf n).trace_nonneg
 
-/-- Exact `ℓ¹`-trace-norm characterization of `cqInfBaseNormSpace.baseNorm`. -/
+/-- Exact `ℓ¹`-trace-norm characterization of `cqInfBaseNormSpace.baseSeminorm`. -/
 theorem cqInf_baseNorm_eq_tsum (f : CQSeq) :
-    cqInfBaseNormSpace.baseNorm f =
-      ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n) := by
+    cqInfBaseNormSpace.baseSeminorm f =
+      ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n) := by
   apply le_antisymm
-  · have hp : cqInfBaseNormSpace.Pos (cqPosPart f) := fun n => hermPosPart_psd (f.1 n)
-    have hq : cqInfBaseNormSpace.Pos (cqNegPart f) := fun n => hermNegPart_psd (f.1 n)
+  · have hp : cqInfBaseNormSpace.cone (cqPosPart f) := fun n => hermPosPart_psd (f.1 n)
+    have hq : cqInfBaseNormSpace.cone (cqNegPart f) := fun n => hermNegPart_psd (f.1 n)
     have hEq : f = cqPosPart f - cqNegPart f :=
       cqSeq_ext fun n => herm_eq_pos_sub_neg (f.1 n)
-    have hle := cqInfBaseNormSpace.baseNorm_le_of_split hp hq hEq
-    have hsum : cqInfBaseNormSpace.unit (cqPosPart f) + cqInfBaseNormSpace.unit (cqNegPart f) =
-        ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n) := by
+    have hle := cqInfBaseNormSpace.baseSeminorm_le_of_split hp hq hEq
+    have hsum : cqInfBaseNormSpace.trace (cqPosPart f) + cqInfBaseNormSpace.trace (cqNegPart f) =
+        ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n) := by
       change cqInfUnit (cqPosPart f) + cqInfUnit (cqNegPart f) = _
       rw [cqInfUnit_apply, cqInfUnit_apply,
         ← Summable.tsum_add (cqSeq_summable_unit (cqPosPart f))
           (cqSeq_summable_unit (cqNegPart f))]
       exact tsum_congr fun n => hermPosPart_unit_add_negPart_unit (f.1 n)
     rwa [hsum] at hle
-  · refine cqInfBaseNormSpace.le_baseNorm fun p q hp hq hEq => ?_
-    change ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n) ≤
+  · refine cqInfBaseNormSpace.le_baseSeminorm fun p q hp hq hEq => ?_
+    change ∑' n : ℕ, (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n) ≤
       (∑' n : ℕ, quantumUnit (Fin 2) (p.1 n)) + (∑' n : ℕ, quantumUnit (Fin 2) (q.1 n))
     rw [← Summable.tsum_add (cqSeq_summable_unit p) (cqSeq_summable_unit q)]
     refine Summable.tsum_le_tsum (fun n => ?_) (cqSeq_summable_baseNorm f)
       ((cqSeq_summable_unit p).add (cqSeq_summable_unit q))
     have hn : f.1 n = p.1 n - q.1 n := congrArg (fun x : CQSeq => x.1 n) hEq
-    exact (quantumBaseNormSpace (Fin 2)).baseNorm_le_of_split (hp n) (hq n) hn
+    exact (quantumBaseNormSpace (Fin 2)).baseSeminorm_le_of_split (hp n) (hq n) hn
 
 /-- `cqInfBaseNormSpace` is separated (`baseNorm f = 0 → f = 0`). -/
 theorem cqInf_isSeparated : cqInfBaseNormSpace.IsSeparated := by
@@ -304,12 +305,12 @@ theorem cqInf_isSeparated : cqInfBaseNormSpace.IsSeparated := by
   rw [cqInf_baseNorm_eq_tsum] at hf
   apply cqSeq_ext
   intro n
-  have hle : (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n) ≤
-      ∑' k : ℕ, (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 k) :=
+  have hle : (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n) ≤
+      ∑' k : ℕ, (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 k) :=
     (cqSeq_summable_baseNorm f).le_tsum n
-      (fun k _ => (quantumBaseNormSpace (Fin 2)).baseNorm_nonneg (f.1 k))
-  have h0 : (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 n) = 0 :=
-    le_antisymm (hf ▸ hle) ((quantumBaseNormSpace (Fin 2)).baseNorm_nonneg (f.1 n))
+      (fun k _ => (quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg (f.1 k))
+  have h0 : (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 n) = 0 :=
+    le_antisymm (hf ▸ hle) ((quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg (f.1 n))
   exact quantum_isSeparated (Fin 2) (f.1 n) h0
 
 /-- Single-block embedding `k ↦ X` inside `CQSeq`. -/
@@ -317,7 +318,7 @@ noncomputable def cqSingle (k : ℕ) (X : HermMat (Fin 2)) : CQSeq :=
   ⟨fun n => if n = k then X else 0, by
     refine summable_of_ne_finset_zero (s := ({k} : Finset ℕ)) fun n hn => ?_
     have hnk : n ≠ k := Finset.notMem_singleton.mp hn
-    simp [hnk, (quantumBaseNormSpace (Fin 2)).baseNorm_zero]⟩
+    simp [hnk, (quantumBaseNormSpace (Fin 2)).baseSeminorm_zero]⟩
 
 theorem cqSingle_apply (k n : ℕ) (X : HermMat (Fin 2)) :
     (cqSingle k X).1 n = if n = k then X else 0 :=
@@ -364,8 +365,8 @@ noncomputable def cqGeometricState : State cqInfBaseNormSpace where
       have hGeom : Summable (fun n : ℕ => (1 / 2 : ℝ) ^ n) :=
         summable_geometric_of_lt_one (by norm_num) (by norm_num)
       refine (hGeom.mul_left (1 / 2 : ℝ)).congr fun n => ?_
-      rw [(quantumBaseNormSpace (Fin 2)).baseNorm_smul_nonneg (pow_nonneg (by norm_num) _),
-        (quantumBaseNormSpace (Fin 2)).baseNorm_of_pos (densityToState plusState).pos,
+      rw [(quantumBaseNormSpace (Fin 2)).baseSeminorm_smul_nonneg (pow_nonneg (by norm_num) _),
+        (quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone (densityToState plusState).pos,
         (densityToState plusState).unit_one, mul_one, pow_succ']⟩
   pos n := by
     change IsPosSemidef (((1 / 2 : ℝ) ^ (n + 1)) • (densityToState plusState).val).1
@@ -415,7 +416,7 @@ noncomputable def cqBlockEffect (k : ℕ) (e : Effect (quantumBaseNormSpace (Fin
 /-- Isometric channel embedding a single qubit block `quantumBaseNormSpace (Fin 2)` into block `k`
 of `cqInfBaseNormSpace`. -/
 noncomputable def cqBlockEmbedChannel (k : ℕ) :
-    OperationalChannel (quantumBaseNormSpace (Fin 2)) cqInfBaseNormSpace where
+    PositiveUnitMap (quantumBaseNormSpace (Fin 2)) cqInfBaseNormSpace where
   map :=
     { toFun := cqSingle k
       map_add' := fun X Y => cqSeq_ext fun n => by
@@ -424,12 +425,12 @@ noncomputable def cqBlockEmbedChannel (k : ℕ) :
       map_smul' := fun c X => cqSeq_ext fun n => by
         change (if n = k then c • X else 0) = c • (if n = k then X else 0)
         split_ifs <;> simp }
-  maps_pos := fun {X} hX n => by
+  maps_cone := fun {X} hX n => by
     change IsPosSemidef (if n = k then X else 0).1
     split_ifs
     · exact hX
     · exact isPosSemidef_zero
-  preserves_unit X := by
+  preserves_trace X := by
     change ∑' n : ℕ, quantumUnit (Fin 2) (if n = k then X else 0) = quantumUnit (Fin 2) X
     have hEq : (fun n : ℕ => quantumUnit (Fin 2) (if n = k then X else 0)) =
         fun n => if n = k then quantumUnit (Fin 2) X else 0 := by
@@ -445,36 +446,36 @@ theorem cqBlockEffect_pullback_embed (k : ℕ) (e : Effect (quantumBaseNormSpace
   simp
 
 /-- **Genuine Non-Commutativity in Infinite Dimension (`cqInf_noncommutative_pauli_incompatible`):**
-Lifted block-`0` Pauli `Z` and `X` effects fail `JointEffectCompatible` in `cqInfBaseNormSpace`,
+Lifted block-`0` Pauli `Z` and `X` effects fail `BinaryEffectCompatible` in `cqInfBaseNormSpace`,
 derived directly via `jointEffectCompatible_pullback` and `l3_pauli_not_joint_effect_compatible`. -/
 theorem cqInf_noncommutative_pauli_incompatible :
-    ¬ JointEffectCompatible cqInfBaseNormSpace
+    ¬ BinaryEffectCompatible cqInfBaseNormSpace
       (cqBlockEffect 0 projZ0Effect) (cqBlockEffect 0 projXPlusEffect) := by
   intro hComp
-  have hPull := jointEffectCompatible_pullback (cqBlockEmbedChannel 0) hComp
+  have hPull := binaryEffectCompatible_pullback (cqBlockEmbedChannel 0) hComp
   rw [cqBlockEffect_pullback_embed 0 projZ0Effect,
     cqBlockEffect_pullback_embed 0 projXPlusEffect] at hPull
   exact l3_pauli_not_joint_effect_compatible hPull
 
 /-- Lift any blockwise family of CPTP `KrausChannel`s `Φ : ℕ → KrausChannel ι (Fin 2) (Fin 2)` to
-an `OperationalChannel cqInfBaseNormSpace cqInfBaseNormSpace`. -/
+an `PositiveUnitMap cqInfBaseNormSpace cqInfBaseNormSpace`. -/
 noncomputable def cqBlockwiseChannel {ι : Type*} [Fintype ι]
     (Φ : ℕ → KrausChannel ι (Fin 2) (Fin 2)) :
-    OperationalChannel cqInfBaseNormSpace cqInfBaseNormSpace where
+    PositiveUnitMap cqInfBaseNormSpace cqInfBaseNormSpace where
   map :=
     { toFun := fun f =>
-        ⟨fun n => (krausOperationalChannel (Φ n)).map (f.1 n),
+        ⟨fun n => (krausPositiveUnitMap (Φ n)).map (f.1 n),
          Summable.of_nonneg_of_le
-           (fun n => (quantumBaseNormSpace (Fin 2)).baseNorm_nonneg _)
-           (fun n => (krausOperationalChannel (Φ n)).baseNorm_dpi (f.1 n))
+           (fun n => (quantumBaseNormSpace (Fin 2)).baseSeminorm_nonneg _)
+           (fun n => (krausPositiveUnitMap (Φ n)).baseSeminorm_dpi (f.1 n))
            f.2⟩
-      map_add' := fun f g => cqSeq_ext fun n => map_add (krausOperationalChannel (Φ n)).map _ _
-      map_smul' := fun c f => cqSeq_ext fun n => map_smul (krausOperationalChannel (Φ n)).map _ _ }
-  maps_pos := fun {f} hf n => (krausOperationalChannel (Φ n)).maps_pos (hf n)
-  preserves_unit f := by
-    change ∑' n : ℕ, quantumUnit (Fin 2) ((krausOperationalChannel (Φ n)).map (f.1 n)) =
+      map_add' := fun f g => cqSeq_ext fun n => map_add (krausPositiveUnitMap (Φ n)).map _ _
+      map_smul' := fun c f => cqSeq_ext fun n => map_smul (krausPositiveUnitMap (Φ n)).map _ _ }
+  maps_cone := fun {f} hf n => (krausPositiveUnitMap (Φ n)).maps_cone (hf n)
+  preserves_trace f := by
+    change ∑' n : ℕ, quantumUnit (Fin 2) ((krausPositiveUnitMap (Φ n)).map (f.1 n)) =
       ∑' n : ℕ, quantumUnit (Fin 2) (f.1 n)
-    exact tsum_congr fun n => (krausOperationalChannel (Φ n)).preserves_unit (f.1 n)
+    exact tsum_congr fun n => (krausPositiveUnitMap (Φ n)).preserves_trace (f.1 n)
 
 /-- Pauli-`Y` Hermitian involution matrix used to bound imaginary off-diagonal entries by trace norm. -/
 def pauliYMat : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -496,7 +497,7 @@ theorem complex_norm_le_abs_re_add_abs_im (z : ℂ) : ‖z‖ ≤ |z.re| + |z.im
 
 /-- Every matrix entry of a `2 × 2` Hermitian matrix is bounded in norm by its base-norm. -/
 theorem herm_entry_norm_le_baseNorm (X : HermMat (Fin 2)) (i j : Fin 2) :
-    ‖X.1 i j‖ ≤ (quantumBaseNormSpace (Fin 2)).baseNorm X := by
+    ‖X.1 i j‖ ≤ (quantumBaseNormSpace (Fin 2)).baseSeminorm X := by
   rw [quantum_baseNorm_eq_traceNormSplit]
   have hHerm : IsHermitian X.1 := herm_isHermitian X
   have h00_bound : |(X.1 0 0).re| ≤ traceNormSplit X.1 := by
@@ -564,13 +565,13 @@ theorem herm_entry_norm_le_baseNorm (X : HermMat (Fin 2)) (i j : Fin 2) :
 
 theorem cqMarkov_entry_summable (K : NatMarkovKernel) (f : CQSeq) (n : ℕ) (i j : Fin 2) :
     Summable (fun m : ℕ => (K.k m n : ℂ) * (f.1 m).1 i j) := by
-  refine Summable.of_norm_bounded (g := fun m => (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 m))
+  refine Summable.of_norm_bounded (g := fun m => (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 m))
     (cqSeq_summable_baseNorm f) fun m => ?_
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (K.nonneg m n)]
   calc
-    K.k m n * ‖(f.1 m).1 i j‖ ≤ 1 * (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 m) :=
+    K.k m n * ‖(f.1 m).1 i j‖ ≤ 1 * (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 m) :=
       mul_le_mul (K.le_one m n) (herm_entry_norm_le_baseNorm (f.1 m) i j) (norm_nonneg _) zero_le_one
-    _ = (quantumBaseNormSpace (Fin 2)).baseNorm (f.1 m) := one_mul _
+    _ = (quantumBaseNormSpace (Fin 2)).baseSeminorm (f.1 m) := one_mul _
 
 /-- Matrix entrywise pushforward of `f : CQSeq` along a trace-preserving `NatMarkovKernel` at block `n`. -/
 noncomputable def cqMarkovMat (K : NatMarkovKernel) (f : CQSeq) (n : ℕ) :
@@ -628,7 +629,7 @@ theorem cqMarkovHerm_sub (K : NatMarkovKernel) (f g : CQSeq) (n : ℕ) :
   rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_one_smul ℝ g, cqMarkovHerm_add, cqMarkovHerm_smul,
     neg_one_smul]
 
-theorem cqMarkovMat_psd (K : NatMarkovKernel) {f : CQSeq} (hf : cqInfBaseNormSpace.Pos f) (n : ℕ) :
+theorem cqMarkovMat_psd (K : NatMarkovKernel) {f : CQSeq} (hf : cqInfBaseNormSpace.cone f) (n : ℕ) :
     IsPosSemidef (cqMarkovMat K f n) := by
   refine ⟨cqMarkovMat_isHermitian K f n, fun v => ?_⟩
   have hSummTerm : ∀ i j : Fin 2,
@@ -701,13 +702,13 @@ noncomputable def cqTraceSeq (f : CQSeq) : L1Seq :=
 
 theorem cqMarkovHerm_mem_cqSeq (K : NatMarkovKernel) (f : CQSeq) :
     cqMarkovHerm K f ∈ cqSeqSubmodule := by
-  have hPosMem : ∀ p : CQSeq, cqInfBaseNormSpace.Pos p → cqMarkovHerm K p ∈ cqSeqSubmodule := by
+  have hPosMem : ∀ p : CQSeq, cqInfBaseNormSpace.cone p → cqMarkovHerm K p ∈ cqSeqSubmodule := by
     intro p hp
-    change Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm (cqMarkovHerm K p n))
-    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm (cqMarkovHerm K p n)) =
+    change Summable (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm (cqMarkovHerm K p n))
+    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm (cqMarkovHerm K p n)) =
         fun n => |(K.push (cqTraceSeq p)) n| := by
       ext n
-      rw [(quantumBaseNormSpace (Fin 2)).baseNorm_of_pos (x := cqMarkovHerm K p n)
+      rw [(quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone (x := cqMarkovHerm K p n)
         (cqMarkovMat_psd K hp n)]
       change quantumUnit (Fin 2) (cqMarkovHerm K p n) =
         |∑' m : ℕ, quantumUnit (Fin 2) (p.1 m) * K.k m n|
@@ -725,16 +726,16 @@ theorem cqMarkovHerm_mem_cqSeq (K : NatMarkovKernel) (f : CQSeq) :
   rw [hEq]
   exact cqSeqSubmodule.sub_mem hP hQ
 
-/-- Lift any trace-preserving `NatMarkovKernel` on `ℕ` to a block-mixing `OperationalChannel` on
+/-- Lift any trace-preserving `NatMarkovKernel` on `ℕ` to a block-mixing `PositiveUnitMap` on
 the infinite-dimensional non-commutative space `cqInfBaseNormSpace`. -/
 noncomputable def cqMarkovMixChannel (K : NatMarkovKernel) :
-    OperationalChannel cqInfBaseNormSpace cqInfBaseNormSpace where
+    PositiveUnitMap cqInfBaseNormSpace cqInfBaseNormSpace where
   map :=
     { toFun := fun f => ⟨cqMarkovHerm K f, cqMarkovHerm_mem_cqSeq K f⟩
       map_add' := fun f g => cqSeq_ext fun n => cqMarkovHerm_add K f g n
       map_smul' := fun c f => cqSeq_ext fun n => cqMarkovHerm_smul K c f n }
-  maps_pos := fun {f} hf n => cqMarkovMat_psd K hf n
-  preserves_unit f := by
+  maps_cone := fun {f} hf n => cqMarkovMat_psd K hf n
+  preserves_trace f := by
     change ∑' n : ℕ, quantumUnit (Fin 2) (cqMarkovHerm K f n) =
       ∑' m : ℕ, quantumUnit (Fin 2) (f.1 m)
     have hEq : (fun n : ℕ => quantumUnit (Fin 2) (cqMarkovHerm K f n)) =
@@ -742,19 +743,19 @@ noncomputable def cqMarkovMixChannel (K : NatMarkovKernel) :
       ext n
       exact cqMarkovHerm_unit K f n
     rw [hEq]
-    exact K.toChannel.preserves_unit (cqTraceSeq f)
+    exact K.toChannel.preserves_trace (cqTraceSeq f)
 
 /-- Composite infinite-dimensional classical-quantum hybrid channel: blockwise CPTP `KrausChannel`
 evolution followed by full-support `NatMarkovKernel` block mixing. -/
 noncomputable def cqHybridChannel {ι : Type*} [Fintype ι]
     (K : NatMarkovKernel) (Φ : ℕ → KrausChannel ι (Fin 2) (Fin 2)) :
-    OperationalChannel cqInfBaseNormSpace cqInfBaseNormSpace :=
+    PositiveUnitMap cqInfBaseNormSpace cqInfBaseNormSpace :=
   (cqMarkovMixChannel K).comp (cqBlockwiseChannel Φ)
 
 /-- **Infinite-Dimensional Non-Commutative CPTP & Block-Mixing DPI (`cqInf_cptp_channel_dpi`):**
 Both blockwise CPTP `KrausChannel` families and full-support `NatMarkovKernel` block-mixing
 channels (and their composite `cqHybridChannel`) obey exact infinite-dimensional base-distance DPI,
-derived directly from `OperationalChannel.baseDist_dpi`. -/
+derived directly from `PositiveUnitMap.baseDist_dpi`. -/
 theorem cqInf_cptp_channel_dpi {ι : Type*} [Fintype ι]
     (K : NatMarkovKernel) (Φ : ℕ → KrausChannel ι (Fin 2) (Fin 2))
     (ρ σ : State cqInfBaseNormSpace) :
@@ -813,22 +814,22 @@ theorem cqInf_residual_stack_witness :
   intro depolLayer layers ρ σ d0 dOut
   have hd0_eq_q : d0 = traceDist OperationalSpace.Quantum.zeroQubit plusState := by
     rw [← quantum_baseDist_eq_traceDist]
-    change (1 / 2 : ℝ) * cqInfBaseNormSpace.baseNorm (ρ.val - σ.val) =
-      (1 / 2 : ℝ) * (quantumBaseNormSpace (Fin 2)).baseNorm
+    change (1 / 2 : ℝ) * cqInfBaseNormSpace.baseSeminorm (ρ.val - σ.val) =
+      (1 / 2 : ℝ) * (quantumBaseNormSpace (Fin 2)).baseSeminorm
         ((densityToState OperationalSpace.Quantum.zeroQubit).val - (densityToState plusState).val)
     rw [cqInf_baseNorm_eq_tsum]
     congr 1
-    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm ((ρ.val - σ.val).1 n)) =
-        fun n => if n = 0 then (quantumBaseNormSpace (Fin 2)).baseNorm
+    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm ((ρ.val - σ.val).1 n)) =
+        fun n => if n = 0 then (quantumBaseNormSpace (Fin 2)).baseSeminorm
           ((densityToState OperationalSpace.Quantum.zeroQubit).val - (densityToState plusState).val)
           else 0 := by
       ext n
-      change (quantumBaseNormSpace (Fin 2)).baseNorm
+      change (quantumBaseNormSpace (Fin 2)).baseSeminorm
         ((if n = 0 then (densityToState OperationalSpace.Quantum.zeroQubit).val else 0) -
          (if n = 0 then (densityToState plusState).val else 0)) = _
       by_cases h0 : n = 0
       · subst h0; simp
-      · simp [h0, (quantumBaseNormSpace (Fin 2)).baseNorm_zero]
+      · simp [h0, (quantumBaseNormSpace (Fin 2)).baseSeminorm_zero]
     rw [hEq, tsum_ite_eq]
   have hd0_lo : (1 / 2 : ℝ) ≤ d0 := by
     have hHel := abs_effect_diff_le_baseDist (cqBlockEffect 0 projZ0Effect) ρ σ
@@ -882,11 +883,11 @@ theorem cqInf_residual_stack_witness :
     rw [hStep, map_smul, hStep, smul_smul]
     norm_num
   have hdOut_eq : dOut = (49 / 64 : ℝ) * d0 := by
-    change (1 / 2 : ℝ) * cqInfBaseNormSpace.baseNorm
+    change (1 / 2 : ℝ) * cqInfBaseNormSpace.baseSeminorm
       ((PassThrough.composeResidualStack cqInfBaseNormSpace layers).map ρ.val -
         (PassThrough.composeResidualStack cqInfBaseNormSpace layers).map σ.val) =
-      (49 / 64 : ℝ) * ((1 / 2 : ℝ) * cqInfBaseNormSpace.baseNorm (ρ.val - σ.val))
-    rw [← map_sub, hStackDiff, cqInfBaseNormSpace.baseNorm_smul_nonneg (by norm_num)]
+      (49 / 64 : ℝ) * ((1 / 2 : ℝ) * cqInfBaseNormSpace.baseSeminorm (ρ.val - σ.val))
+    rw [← map_sub, hStackDiff, cqInfBaseNormSpace.baseSeminorm_smul_nonneg (by norm_num)]
     ring
   have hSum : (layers.map (fun l => l.lam)).sum ≤ (1 / 4 : ℝ) := by
     simp [layers, depolLayer]
@@ -1026,25 +1027,25 @@ theorem cqInf_commutant_drain_blindness :
         (1 / 2 : ℝ) • (s1.val.1 n - s2.val.1 n)
       rw [add_sub_add_left_eq_sub, smul_sub]
     unfold BaseNormSpace.baseDist
-    rw [hDiff, cqInfBaseNormSpace.baseNorm_smul_nonneg (by norm_num), cqInf_baseNorm_eq_tsum]
-    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseNorm ((s1.val - s2.val).1 n)) =
+    rw [hDiff, cqInfBaseNormSpace.baseSeminorm_smul_nonneg (by norm_num), cqInf_baseNorm_eq_tsum]
+    have hEq : (fun n : ℕ => (quantumBaseNormSpace (Fin 2)).baseSeminorm ((s1.val - s2.val).1 n)) =
         fun n => if n = 1 then (1 : ℝ) else if n = 2 then 1 else 0 := by
       ext n
-      change (quantumBaseNormSpace (Fin 2)).baseNorm
+      change (quantumBaseNormSpace (Fin 2)).baseSeminorm
         ((if n = 1 then (densityToState OperationalSpace.Quantum.zeroQubit).val else 0) -
          (if n = 2 then (densityToState OperationalSpace.Quantum.zeroQubit).val else 0)) = _
       by_cases h1 : n = 1
       · subst h1
-        simp [(quantumBaseNormSpace (Fin 2)).baseNorm_of_pos
+        simp [(quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone
           (densityToState OperationalSpace.Quantum.zeroQubit).pos,
           (densityToState OperationalSpace.Quantum.zeroQubit).unit_one]
       · by_cases h2 : n = 2
         · subst h2
-          simp [(quantumBaseNormSpace (Fin 2)).baseNorm_neg,
-            (quantumBaseNormSpace (Fin 2)).baseNorm_of_pos
+          simp [(quantumBaseNormSpace (Fin 2)).baseSeminorm_neg,
+            (quantumBaseNormSpace (Fin 2)).baseSeminorm_of_cone
               (densityToState OperationalSpace.Quantum.zeroQubit).pos,
             (densityToState OperationalSpace.Quantum.zeroQubit).unit_one]
-        · simp [h1, h2, (quantumBaseNormSpace (Fin 2)).baseNorm_zero]
+        · simp [h1, h2, (quantumBaseNormSpace (Fin 2)).baseSeminorm_zero]
     rw [hEq]
     have htsum : (∑' n : ℕ, if n = 1 then (1 : ℝ) else if n = 2 then 1 else 0) = 2 := by
       rw [tsum_eq_sum (s := ({1, 2} : Finset ℕ))]
@@ -1077,12 +1078,12 @@ def gbitUnit : GbitVec →ₗ[ℝ] ℝ :=
 Cone `Pos v := |v 1| ≤ v 0 ∧ |v 2| ≤ v 0` with unit `v ↦ v 0` (the square state space of
 generalized bits, outside both classical simplices and quantum Hilbert spaces). -/
 def gbitBaseNormSpace : BaseNormSpace GbitVec where
-  Pos v := |v 1| ≤ v 0 ∧ |v 2| ≤ v 0
-  pos_zero := by simp
-  pos_add := fun {x y} hx hy =>
+  cone v := |v 1| ≤ v 0 ∧ |v 2| ≤ v 0
+  cone_zero := by simp
+  cone_add := fun {x y} hx hy =>
     ⟨(abs_add_le (x 1) (y 1)).trans (add_le_add hx.1 hy.1),
      (abs_add_le (x 2) (y 2)).trans (add_le_add hx.2 hy.2)⟩
-  pos_smul := fun {c x} hc hx => by
+  cone_smul := fun {c x} hc hx => by
     refine ⟨?_, ?_⟩
     · change |c * x 1| ≤ c * x 0
       rw [abs_mul, abs_of_nonneg hc]
@@ -1108,12 +1109,12 @@ def gbitBaseNormSpace : BaseNormSpace GbitVec where
     · exact ⟨by simpa [q] using hc, by simpa [q] using hc⟩
     · ext i
       simp [p]
-  unit := gbitUnit
-  unit_nonneg := fun {v} hv => (abs_nonneg (v 1)).trans hv.1
+  trace := gbitUnit
+  trace_nonneg := fun {v} hv => (abs_nonneg (v 1)).trans hv.1
 
 /-- Exact `ℓ^∞` characterization of the `gbit` base-norm: `baseNorm v = max |v 0| (max |v 1| |v 2|)`. -/
 theorem gbit_baseNorm_eq_sup (v : GbitVec) :
-    gbitBaseNormSpace.baseNorm v = max |v 0| (max |v 1| |v 2|) := by
+    gbitBaseNormSpace.baseSeminorm v = max |v 0| (max |v 1| |v 2|) := by
   let M : ℝ := max |v 0| (max |v 1| |v 2|)
   have hM0 : 0 ≤ M := le_trans (abs_nonneg (v 0)) (le_max_left _ _)
   have h0M : |v 0| ≤ M := le_max_left _ _
@@ -1127,7 +1128,7 @@ theorem gbit_baseNorm_eq_sup (v : GbitVec) :
         · exact abs_eq_zero.mp (le_antisymm (hMeq ▸ h0M) (abs_nonneg _))
         · exact abs_eq_zero.mp (le_antisymm (hMeq ▸ h1M) (abs_nonneg _))
         · exact abs_eq_zero.mp (le_antisymm (hMeq ▸ h2M) (abs_nonneg _))
-      rw [hv0, gbitBaseNormSpace.baseNorm_zero]
+      rw [hv0, gbitBaseNormSpace.baseSeminorm_zero]
       simp
     · let tP : ℝ := (M + v 0) / 2
       let tQ : ℝ := (M - v 0) / 2
@@ -1135,7 +1136,7 @@ theorem gbit_baseNorm_eq_sup (v : GbitVec) :
       have htQ : 0 ≤ tQ := by dsimp [tQ]; linarith [le_abs_self (v 0)]
       let p : GbitVec := ![tP, (tP / M) * v 1, (tP / M) * v 2]
       let q : GbitVec := ![tQ, -(tQ / M) * v 1, -(tQ / M) * v 2]
-      have hp : gbitBaseNormSpace.Pos p := by
+      have hp : gbitBaseNormSpace.cone p := by
         refine ⟨?_, ?_⟩
         · change |(tP / M) * v 1| ≤ tP
           rw [abs_mul, abs_of_nonneg (div_nonneg htP hMpos.le)]
@@ -1147,7 +1148,7 @@ theorem gbit_baseNorm_eq_sup (v : GbitVec) :
           calc
             tP / M * |v 2| ≤ tP / M * M := mul_le_mul_of_nonneg_left h2M (div_nonneg htP hMpos.le)
             _ = tP := div_mul_cancel₀ tP hMpos.ne'
-      have hq : gbitBaseNormSpace.Pos q := by
+      have hq : gbitBaseNormSpace.cone q := by
         refine ⟨?_, ?_⟩
         · change |-(tQ / M) * v 1| ≤ tQ
           rw [neg_mul, abs_neg, abs_mul, abs_of_nonneg (div_nonneg htQ hMpos.le)]
@@ -1171,11 +1172,11 @@ theorem gbit_baseNorm_eq_sup (v : GbitVec) :
           have htSum : tP + tQ = M := by dsimp [tP, tQ]; ring
           have h1 : (tP / M) * v 2 - (-(tQ / M) * v 2) = ((tP + tQ) / M) * v 2 := by ring
           rw [h1, htSum, div_self hMpos.ne', one_mul]
-      have hle := gbitBaseNormSpace.baseNorm_le_of_split hp hq hEq
-      have hsum : gbitBaseNormSpace.unit p + gbitBaseNormSpace.unit q = M := by
+      have hle := gbitBaseNormSpace.baseSeminorm_le_of_split hp hq hEq
+      have hsum : gbitBaseNormSpace.trace p + gbitBaseNormSpace.trace q = M := by
         change tP + tQ = M; dsimp [tP, tQ]; ring
       rwa [hsum] at hle
-  · refine gbitBaseNormSpace.le_baseNorm fun p q hp hq hEq => ?_
+  · refine gbitBaseNormSpace.le_baseSeminorm fun p q hp hq hEq => ?_
     have h0 : |v 0| ≤ p 0 + q 0 := by
       have hv0 : v 0 = p 0 - q 0 := congrFun hEq 0
       rw [hv0]
@@ -1203,9 +1204,9 @@ theorem gbit_isSeparated : gbitBaseNormSpace.IsSeparated := by
 
 /-- Universal base-norm DPI on `gbitBaseNormSpace`. -/
 theorem gbit_baseNorm_dpi {V : Type u} [AddCommGroup V] [Module ℝ V] {B : BaseNormSpace V}
-    (Φ : OperationalChannel gbitBaseNormSpace B) (x : GbitVec) :
-    B.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x :=
-  Φ.baseNorm_dpi x
+    (Φ : PositiveUnitMap gbitBaseNormSpace B) (x : GbitVec) :
+    B.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x :=
+  Φ.baseSeminorm_dpi x
 
 /-- Universal Helstrom bound on `gbitBaseNormSpace`. -/
 theorem gbit_helstrom_bound (e : Effect gbitBaseNormSpace) (ρ σ : State gbitBaseNormSpace) :
@@ -1217,20 +1218,20 @@ never entail `Becoming.Unrestricted`. -/
 theorem gbit_metaethical_firewall {Pos F : Type} (p : Pos) (f : F)
     (adverse : Pos → Nat → F → Prop) (hadverse : ¬ Becoming.Unrestricted adverse) :
     ¬ (∀ (_ : Unit) (sig : Pos → Nat → F → Prop),
-        ((∀ (Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace) (x : GbitVec),
-            gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧
+        ((∀ (Φ : PositiveUnitMap gbitBaseNormSpace gbitBaseNormSpace) (x : GbitVec),
+            gbitBaseNormSpace.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x) ∧
           (∀ (e : Effect gbitBaseNormSpace) (ρ σ : State gbitBaseNormSpace),
             |e.eval ρ - e.eval σ| ≤ gbitBaseNormSpace.baseDist ρ.val σ.val)) →
         Becoming.Unrestricted sig) ∧
     ¬ Becoming.Unrestricted adverse := by
   let w : MetaethicalFirewallWitness Pos F Unit :=
     { Law := fun _ =>
-        (∀ (Φ : OperationalChannel gbitBaseNormSpace gbitBaseNormSpace) (x : GbitVec),
-          gbitBaseNormSpace.baseNorm (Φ.map x) ≤ gbitBaseNormSpace.baseNorm x) ∧
+        (∀ (Φ : PositiveUnitMap gbitBaseNormSpace gbitBaseNormSpace) (x : GbitVec),
+          gbitBaseNormSpace.baseSeminorm (Φ.map x) ≤ gbitBaseNormSpace.baseSeminorm x) ∧
         (∀ (e : Effect gbitBaseNormSpace) (ρ σ : State gbitBaseNormSpace),
           |e.eval ρ - e.eval σ| ≤ gbitBaseNormSpace.baseDist ρ.val σ.val)
       d := ()
-      holds := ⟨fun Φ x => Φ.baseNorm_dpi x, fun e ρ σ => abs_effect_diff_le_baseDist e ρ σ⟩
+      holds := ⟨fun Φ x => Φ.baseSeminorm_dpi x, fun e ρ σ => abs_effect_diff_le_baseDist e ρ σ⟩
       p := p
       f := f
       adverseEval := adverse
@@ -1290,10 +1291,10 @@ def gbitVertex (a b : Bool) : State gbitBaseNormSpace where
   unit_one := rfl
 
 /-- **Intrinsic Post-Quantum Effect Incompatibility (`gbit_xy_incompatible`):**
-The `x` and `y` effects on `gbitBaseNormSpace` are NOT `JointEffectCompatible`, proved directly
+The `x` and `y` effects on `gbitBaseNormSpace` are NOT `BinaryEffectCompatible`, proved directly
 from the square-midpoint degeneracy `v_{++} + v_{--} = v_{+-} + v_{-+}`. -/
 theorem gbit_xy_incompatible :
-    ¬ JointEffectCompatible gbitBaseNormSpace gbitEffX gbitEffY := by
+    ¬ BinaryEffectCompatible gbitBaseNormSpace gbitEffX gbitEffY := by
   rintro ⟨g, hpos, he1, _, hf1, hf0⟩
   let vpp := (gbitVertex true true).val
   let vpm := (gbitVertex true false).val
@@ -1333,7 +1334,7 @@ theorem gbit_xy_incompatible :
     have h1 := hf0 vpp
     have hY1 : gbitEffY.form vpp = 1 := by
       change (1 + 1) / 2 = (1 : ℝ); ring
-    have hU1 : gbitBaseNormSpace.unit vpp = 1 := rfl
+    have hU1 : gbitBaseNormSpace.trace vpp = 1 := rfl
     linarith [hpos (false, false) vpp (gbitVertex true true).pos, h1, hY1, hU1]
   linarith
 
@@ -1372,7 +1373,7 @@ theorem gbit_effect_coord_abs_le_t (e : Effect gbitBaseNormSpace) (i : Fin 3) :
     |e.form (Pi.single i 1)| ≤ e.form (Pi.single 0 1) := by
   have hL1 := gbit_effect_l1_le_t e
   have h0 : 0 ≤ e.form (Pi.single 0 1) := by
-    have hpos : gbitBaseNormSpace.Pos (Pi.single 0 1) := by
+    have hpos : gbitBaseNormSpace.cone (Pi.single 0 1) := by
       refine ⟨?_, ?_⟩ <;> simp
     exact e.nonneg_on_pos hpos
   fin_cases i
@@ -1416,7 +1417,7 @@ def gbitBipUnit : GbitBip →ₗ[ℝ] ℝ where
   map_smul' _ _ := rfl
 
 theorem gbitProdForm_unit (M : GbitBip) :
-    gbitProdForm gbitBaseNormSpace.unit gbitBaseNormSpace.unit M = gbitBipUnit M := by
+    gbitProdForm gbitBaseNormSpace.trace gbitBaseNormSpace.trace M = gbitBipUnit M := by
   rw [gbitProdForm_apply]
   simp [gbitBaseNormSpace, gbitUnit, gbitBipUnit, Pi.single_apply]
 
@@ -1427,12 +1428,12 @@ def gbitBipPos (M : GbitBip) : Prop :=
 /-- **Maximal Non-Signaling Bipartite `gbit` Space (`gbitBipBaseNormSpace`):**
 Constructive `BaseNormSpace GbitBip` for the maximal non-signaling tensor product of two `gbit`s. -/
 def gbitBipBaseNormSpace : BaseNormSpace GbitBip where
-  Pos := gbitBipPos
-  pos_zero := fun e f => by simp [gbitProdForm]
-  pos_add := fun {M N} hM hN e f => by
+  cone := gbitBipPos
+  cone_zero := fun e f => by simp [gbitProdForm]
+  cone_add := fun {M N} hM hN e f => by
     rw [map_add]
     exact add_nonneg (hM e f) (hN e f)
-  pos_smul := fun {c M} hc hM e f => by
+  cone_smul := fun {c M} hc hM e f => by
     rw [map_smul, smul_eq_mul]
     exact mul_nonneg hc (hM e f)
   generating M := by
@@ -1479,18 +1480,18 @@ def gbitBipBaseNormSpace : BaseNormSpace GbitBip where
     refine ⟨P, Q, hPpos, hQpos, ?_⟩
     ext i j
     simp [P]
-  unit := gbitBipUnit
-  unit_nonneg := fun {M} hM => by
+  trace := gbitBipUnit
+  trace_nonneg := fun {M} hM => by
     rw [← gbitProdForm_unit M]
     exact hM (Effect.unitEff gbitBaseNormSpace) (Effect.unitEff gbitBaseNormSpace)
 
 /-- Left marginal channel `M ↦ col 0` on `gbitBipBaseNormSpace`. -/
-def gbitMargLeft : OperationalChannel gbitBipBaseNormSpace gbitBaseNormSpace where
+def gbitMargLeft : PositiveUnitMap gbitBipBaseNormSpace gbitBaseNormSpace where
   map :=
     { toFun := fun M i => M i 0
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  maps_pos := fun {M} hM => by
+  maps_cone := fun {M} hM => by
     have hX1 := hM gbitEffX (Effect.unitEff gbitBaseNormSpace)
     have hX0 := hM gbitEffX.complement (Effect.unitEff gbitBaseNormSpace)
     have hY1 := hM gbitEffY (Effect.unitEff gbitBaseNormSpace)
@@ -1499,15 +1500,15 @@ def gbitMargLeft : OperationalChannel gbitBipBaseNormSpace gbitBaseNormSpace whe
       gbitBaseNormSpace, gbitUnit, Fin.sum_univ_three] at hX1 hX0 hY1 hY0
     change |M 1 0| ≤ M 0 0 ∧ |M 2 0| ≤ M 0 0
     refine ⟨abs_le.mpr ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩⟩
-  preserves_unit _ := rfl
+  preserves_trace _ := rfl
 
 /-- Right marginal channel `M ↦ row 0` on `gbitBipBaseNormSpace`. -/
-def gbitMargRight : OperationalChannel gbitBipBaseNormSpace gbitBaseNormSpace where
+def gbitMargRight : PositiveUnitMap gbitBipBaseNormSpace gbitBaseNormSpace where
   map :=
     { toFun := fun M j => M 0 j
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  maps_pos := fun {M} hM => by
+  maps_cone := fun {M} hM => by
     have hX1 := hM (Effect.unitEff gbitBaseNormSpace) gbitEffX
     have hX0 := hM (Effect.unitEff gbitBaseNormSpace) gbitEffX.complement
     have hY1 := hM (Effect.unitEff gbitBaseNormSpace) gbitEffY
@@ -1516,7 +1517,7 @@ def gbitMargRight : OperationalChannel gbitBipBaseNormSpace gbitBaseNormSpace wh
       gbitBaseNormSpace, gbitUnit, Fin.sum_univ_three] at hX1 hX0 hY1 hY0
     change |M 0 1| ≤ M 0 0 ∧ |M 0 2| ≤ M 0 0
     refine ⟨abs_le.mpr ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩⟩
-  preserves_unit _ := rfl
+  preserves_trace _ := rfl
 
 theorem gbitProdForm_outer (φ ψ : GbitVec →ₗ[ℝ] ℝ) (u v : GbitVec) :
     gbitProdForm φ ψ (fun i j => u i * v j) = φ u * ψ v := by
@@ -1570,8 +1571,8 @@ theorem gbitBip_isSeparated : gbitBipBaseNormSpace.IsSeparated := by
   have hSigned : ∀ (e f : Effect gbitBaseNormSpace),
       gbitProdForm e.signedForm f.signedForm M = 0 := by
     intro e f
-    have hle : |gbitProdForm e.signedForm f.signedForm M| ≤ gbitBipBaseNormSpace.baseNorm M := by
-      refine gbitBipBaseNormSpace.le_baseNorm fun P Q hP hQ hEq => ?_
+    have hle : |gbitProdForm e.signedForm f.signedForm M| ≤ gbitBipBaseNormSpace.baseSeminorm M := by
+      refine gbitBipBaseNormSpace.le_baseSeminorm fun P Q hP hQ hEq => ?_
       rw [hEq, map_sub]
       exact (abs_sub _ _).trans (add_le_add
         (gbitBipartiteComposite.prodForm_signed_abs_le_unit e f hP)
@@ -1579,15 +1580,15 @@ theorem gbitBip_isSeparated : gbitBipBaseNormSpace.IsSeparated := by
     rw [hM] at hle
     exact abs_nonpos_iff.mp hle
   have h00 : M 0 0 = 0 := by
-    have h := gbitBipBaseNormSpace.abs_unit_le_baseNorm M
+    have h := gbitBipBaseNormSpace.abs_trace_le_baseSeminorm M
     rw [hM] at h
     exact abs_nonpos_iff.mp h
   have hMargL0 : gbitMargLeft.map M = 0 :=
-    gbit_isSeparated _ (le_antisymm (hM ▸ gbitMargLeft.baseNorm_dpi M)
-      (gbitBaseNormSpace.baseNorm_nonneg _))
+    gbit_isSeparated _ (le_antisymm (hM ▸ gbitMargLeft.baseSeminorm_dpi M)
+      (gbitBaseNormSpace.baseSeminorm_nonneg _))
   have hMargR0 : gbitMargRight.map M = 0 :=
-    gbit_isSeparated _ (le_antisymm (hM ▸ gbitMargRight.baseNorm_dpi M)
-      (gbitBaseNormSpace.baseNorm_nonneg _))
+    gbit_isSeparated _ (le_antisymm (hM ▸ gbitMargRight.baseSeminorm_dpi M)
+      (gbitBaseNormSpace.baseSeminorm_nonneg _))
   have h11 : M 1 1 = 0 := by
     simpa [gbitProdForm_apply, gbitEffX_signedForm, Fin.sum_univ_three, Pi.single_apply] using
       hSigned gbitEffX gbitEffX
@@ -1970,7 +1971,7 @@ def IsExtremeState {V : Type u} [AddCommGroup V] [Module ℝ V]
 Sufficient substrate-universal BBLW (2007) no-broadcasting obstruction: if four
 `UniqueProductMarginal` states in `Fam` satisfy an equal-midpoint affine degeneracy
 `e₁ + e₂ = e₃ + e₄` while their self-products separate `e₁⊗e₁ + e₂⊗e₂ ≠ e₃⊗e₃ + e₄⊗e₄`, then
-NO `OperationalChannel B B₂` can broadcast `Fam`. -/
+NO `PositiveUnitMap B B₂` can broadcast `Fam`. -/
 theorem no_broadcast_of_non_simplicial_family {V : Type u} {V₂ : Type v}
     [AddCommGroup V] [Module ℝ V] [AddCommGroup V₂] [Module ℝ V₂]
     {B : BaseNormSpace V} {B₂ : BaseNormSpace V₂}
@@ -1984,8 +1985,8 @@ theorem no_broadcast_of_non_simplicial_family {V : Type u} {V₂ : Type v}
     (haff : e₁.val + e₂.val = e₃.val + e₄.val)
     (hprod_ne : (C.prodState e₁ e₁).val + (C.prodState e₂ e₂).val ≠
       (C.prodState e₃ e₃).val + (C.prodState e₄ e₄).val)
-    (Φ : OperationalChannel B B₂) :
-    ¬ StateBroadcastable C Fam Φ := by
+    (Φ : PositiveUnitMap B B₂) :
+    ¬ Broadcasts C Fam Φ := by
   intro hB
   have h1 : Φ.applyState e₁ = C.prodState e₁ e₁ := huniq₁ _ (hB e₁ hf₁).1 (hB e₁ hf₁).2
   have h2 : Φ.applyState e₂ = C.prodState e₂ e₂ := huniq₂ _ (hB e₂ hf₂).1 (hB e₂ hf₂).2
@@ -2016,8 +2017,8 @@ theorem no_universal_broadcast_of_non_simplicial {V : Type u} {V₂ : Type v}
     (haff : e₁.val + e₂.val = e₃.val + e₄.val)
     (hprod_ne : (C.prodState e₁ e₁).val + (C.prodState e₂ e₂).val ≠
       (C.prodState e₃ e₃).val + (C.prodState e₄ e₄).val)
-    (Φ : OperationalChannel B B₂) :
-    ¬ StateBroadcastable C (fun _ => True) Φ :=
+    (Φ : PositiveUnitMap B B₂) :
+    ¬ Broadcasts C (fun _ => True) Φ :=
   no_broadcast_of_non_simplicial_family C (fun _ => True) e₁ e₂ e₃ e₄
     trivial trivial trivial trivial huniq₁ huniq₂ huniq₃ huniq₄ haff hprod_ne Φ
 
@@ -2122,11 +2123,11 @@ theorem gbit_extreme_unique_product_marginal (a b : Bool) :
       simp [gbitBipartiteComposite, gbitVertex, h00, h10, h20, h01, h02, h11, h12, h21, h22]
 
 /-- **Post-Quantum No-Broadcasting (`gbit_no_universal_broadcast`):**
-No operational channel `Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace` can
+No operational channel `Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace` can
 broadcast all `gbit` states. -/
 theorem gbit_no_universal_broadcast
-    (Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace) :
-    ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ := by
+    (Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace) :
+    ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ := by
   refine no_universal_broadcast_of_non_simplicial gbitBipartiteComposite
     (gbitVertex true true) (gbitVertex false false)
     (gbitVertex true false) (gbitVertex false true)
@@ -2148,14 +2149,14 @@ Unifies all three operational regimes inside `OperationalSpace`:
 2. Quantum `L3` qubit admits NO universal operational broadcasting channel.
 3. Post-quantum `gbit` square admits NO universal operational broadcasting channel. -/
 theorem three_regime_broadcast_separation :
-    (∃ Φ : OperationalChannel (classicalBaseNormSpace (Fin 2))
+    (∃ Φ : PositiveUnitMap (classicalBaseNormSpace (Fin 2))
         (classicalBaseNormSpace (Fin 2 × Fin 2)),
-      StateBroadcastable (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-    (∀ Φ : OperationalChannel (quantumBaseNormSpace (Fin 2))
+      Broadcasts (classicalBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+    (∀ Φ : PositiveUnitMap (quantumBaseNormSpace (Fin 2))
         (quantumBaseNormSpace (Fin 2 × Fin 2)),
-      ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
-    (∀ Φ : OperationalChannel gbitBaseNormSpace gbitBipBaseNormSpace,
-      ¬ StateBroadcastable gbitBipartiteComposite (fun _ => True) Φ) :=
+      ¬ Broadcasts (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) Φ) ∧
+    (∀ Φ : PositiveUnitMap gbitBaseNormSpace gbitBipBaseNormSpace,
+      ¬ Broadcasts gbitBipartiteComposite (fun _ => True) Φ) :=
   ⟨⟨classicalBroadcastChannel (Fin 2), l2_universal_broadcastable (Fin 2)⟩,
    fun Φ => no_broadcasting_of_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
      (fun _ => True) Φ trivial trivial
@@ -2191,7 +2192,7 @@ structure ContractiveDivergenceSystem (V : Type u) [AddCommGroup V] [Module ℝ 
   D_nonneg : ∀ ρ σ : State B, Dom ρ σ → 0 ≤ D ρ σ
   pinsker : ∀ ρ σ : State B, Dom ρ σ → 2 * (B.baseDist ρ.val σ.val) ^ 2 ≤ D ρ σ
   Chan : Type v
-  toChannel : Chan → OperationalChannel B B
+  toChannel : Chan → PositiveUnitMap B B
   dom_pres : ∀ (Φ : Chan) (ρ σ : State B),
     Dom ρ σ → Dom ((toChannel Φ).applyState ρ) ((toChannel Φ).applyState σ)
   dpi : ∀ (Φ : Chan) (ρ σ : State B),
@@ -2229,7 +2230,7 @@ In general non-commutative quantum / von Neumann settings (Umegaki / Araki relat
 Fuchs–van de Graaf inequality `2 * baseDist(ρ, R(Φ ρ))² ≤ -2 log F(ρ, R(Φ ρ)) ≤ ΔD`. -/
 theorem jrsww_of_classical_kl_recovery {V : Type u} [AddCommGroup V] [Module ℝ V]
     (S : ContractiveDivergenceSystem.{u, v} V)
-    (Φ : S.Chan) (R : OperationalChannel S.B S.B) (ρ π : State S.B)
+    (Φ : S.Chan) (R : PositiveUnitMap S.B S.B) (ρ π : State S.B)
     (hDomRec : S.Dom ρ (R.applyState ((S.toChannel Φ).applyState ρ)))
     (hClassicalKL : S.D ρ (R.applyState ((S.toChannel Φ).applyState ρ)) ≤
       S.D ρ π - S.D ((S.toChannel Φ).applyState ρ) ((S.toChannel Φ).applyState π)) :
@@ -2249,7 +2250,7 @@ bounds `baseDist(ρ, R(Φ ρ)) ≤ √(ε₁ / 2)`, `baseDist(σ, R(Φ σ)) ≤ 
 theorem contractiveDivergence_epsilon_passthrough_stability {V : Type u}
     [AddCommGroup V] [Module ℝ V]
     (S : ContractiveDivergenceSystem.{u, v} V)
-    (Φ : S.Chan) (R : OperationalChannel S.B S.B)
+    (Φ : S.Chan) (R : PositiveUnitMap S.B S.B)
     (ρ σ π : State S.B) {ε₁ ε₂ : ℝ}
     (hDomρ : S.Dom ρ π)
     (hDomσ : S.Dom σ π)
@@ -2293,7 +2294,7 @@ theorem contractiveDivergence_exact_recovery_isometry {V : Type u}
     [AddCommGroup V] [Module ℝ V]
     (S : ContractiveDivergenceSystem.{u, v} V)
     (hSep : S.B.IsSeparated)
-    (Φ : S.Chan) (R : OperationalChannel S.B S.B)
+    (Φ : S.Chan) (R : PositiveUnitMap S.B S.B)
     (ρ σ π : State S.B)
     (hDomρ : S.Dom ρ π)
     (hDomσ : S.Dom σ π)
@@ -2314,10 +2315,10 @@ theorem contractiveDivergence_exact_recovery_isometry {V : Type u}
     le_antisymm hStab.2.1.1 (S.B.baseDist_nonneg _ _)
   have hDistσ0 : S.B.baseDist σ.val (R.applyState ((S.toChannel Φ).applyState σ)).val = 0 :=
     le_antisymm hStab.2.1.2 (S.B.baseDist_nonneg _ _)
-  have hNormρ0 : S.B.baseNorm (ρ.val - (R.applyState ((S.toChannel Φ).applyState ρ)).val) = 0 := by
+  have hNormρ0 : S.B.baseSeminorm (ρ.val - (R.applyState ((S.toChannel Φ).applyState ρ)).val) = 0 := by
     unfold BaseNormSpace.baseDist at hDistρ0
     linarith
-  have hNormσ0 : S.B.baseNorm (σ.val - (R.applyState ((S.toChannel Φ).applyState σ)).val) = 0 := by
+  have hNormσ0 : S.B.baseSeminorm (σ.val - (R.applyState ((S.toChannel Φ).applyState σ)).val) = 0 := by
     unfold BaseNormSpace.baseDist at hDistσ0
     linarith
   have hEqρ : R.applyState ((S.toChannel Φ).applyState ρ) = ρ :=
@@ -2369,18 +2370,18 @@ noncomputable def umegakiContractiveDivergenceSystem (n : Type) [Fintype n] [Dec
       (stateToDensity ρ) (stateToDensity σ) hsupp
     simpa [densityToState_stateToDensity] using h
   Chan := Σ k : ℕ, KrausChannel (Fin k) n n
-  toChannel Φ := krausOperationalChannel Φ.2
+  toChannel Φ := krausPositiveUnitMap Φ.2
   dom_pres Φ ρ σ hsupp := by
-    have hEqρ : stateToDensity ((krausOperationalChannel Φ.2).applyState ρ) =
+    have hEqρ : stateToDensity ((krausPositiveUnitMap Φ.2).applyState ρ) =
         Φ.2.applyDensity (stateToDensity ρ) := DensityState.ext rfl
-    have hEqσ : stateToDensity ((krausOperationalChannel Φ.2).applyState σ) =
+    have hEqσ : stateToDensity ((krausPositiveUnitMap Φ.2).applyState σ) =
         Φ.2.applyDensity (stateToDensity σ) := DensityState.ext rfl
     rw [hEqρ, hEqσ]
     exact UmegakiDPI.supportLe_kraus_apply Φ.2 (stateToDensity ρ).psd (stateToDensity σ).psd hsupp
   dpi Φ ρ σ hsupp := by
-    have hEqρ : stateToDensity ((krausOperationalChannel Φ.2).applyState ρ) =
+    have hEqρ : stateToDensity ((krausPositiveUnitMap Φ.2).applyState ρ) =
         Φ.2.applyDensity (stateToDensity ρ) := DensityState.ext rfl
-    have hEqσ : stateToDensity ((krausOperationalChannel Φ.2).applyState σ) =
+    have hEqσ : stateToDensity ((krausPositiveUnitMap Φ.2).applyState σ) =
         Φ.2.applyDensity (stateToDensity σ) := DensityState.ext rfl
     rw [hEqρ, hEqσ]
     exact UmegakiDPI.umegakiRelEnt_dpi_kraus Φ.2 (stateToDensity ρ) (stateToDensity σ) hsupp
@@ -2534,7 +2535,7 @@ theorem umegakiContractiveDivergence_qubit_witness :
   have hIso : S.B.baseDist ((S.toChannel ΦId).applyState ρ).val
       ((S.toChannel ΦId).applyState σ).val = S.B.baseDist ρ.val σ.val := by
     refine (contractiveDivergence_exact_recovery_isometry S (quantum_isSeparated (Fin 2))
-      ΦId (OperationalChannel.id S.B) ρ σ σ hDom (UmegakiDPI.supportLe_self _)
+      ΦId (PositiveUnitMap.id S.B) ρ σ σ hDom (UmegakiDPI.supportLe_self _)
       ?_ ?_ ?_ ?_).2.2
     · rw [hIdApply ρ, hIdApply σ, sub_self]
       change 2 * (S.B.baseDist ρ.val ρ.val) ^ 2 ≤ 0

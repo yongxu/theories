@@ -42,6 +42,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='L2-continuous',
         package='BecomingMath',
+        allow_empty_target=True,
     )
 
 

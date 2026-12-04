@@ -4,7 +4,7 @@ import InevitableLaws
 not outputs of the build. Keep changes to them subject to separate review. -/
 
 open InevitableLaws QuantumOperatorLayer QuantumMultiBody OperationalSpace
-open OperationalSpace.Models.QuantumL3 OperationalSpace.DonskerVaradhan
+open OperationalSpace.Models.QuantumL3 ProbabilityCore.DonskerVaradhan
 open CausalFlowPhysics UmegakiDPI LayerJoins Filter Set MeasureTheory
 open scoped Matrix Kronecker BigOperators Topology
 
@@ -231,7 +231,7 @@ example : ∀ (N : ℕ) {β : ℝ}, 0 < β → ∀ (hbar ω : ℝ),
     let g := truncatedGibbs N (β * hbar * ω)
     IsSimplexDist Finset.univ g ∧ ∀ p, IsSimplexDist Finset.univ p →
       oscillatorObjective β hbar ω g - oscillatorObjective β hbar ω p =
-        (1 / β) * Becoming.FreeEnergy.divergence Finset.univ p g ∧
+        (1 / β) * ProbabilityCore.klDiv Finset.univ p g ∧
       oscillatorObjective β hbar ω p ≤ oscillatorObjective β hbar ω g ∧
       (oscillatorObjective β hbar ω p = oscillatorObjective β hbar ω g ↔ p = g) :=
   @InevitableLaws.truncated_oscillator_gibbs_unique_optimum

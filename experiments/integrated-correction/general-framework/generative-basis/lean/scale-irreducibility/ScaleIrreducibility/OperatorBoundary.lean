@@ -1,5 +1,5 @@
 import ScaleIrreducibility.ContinuousMargin
-import UniversalKernel.ClassicalitySeparations
+import QuantumOperatorLayer.QuantumL3
 import QuantumOperatorLayer.SubalgebraBoundary
 import QuantumOperatorLayer.QuantumCommutativeBridge
 
@@ -22,11 +22,11 @@ import QuantumOperatorLayer.QuantumCommutativeBridge
   separable CHSH `≤ 2`, and `I = J = Unit` collapses `A = A'`.
 -/
 
-namespace Becoming.ScaleIrreducibility.OperatorBoundary
+namespace ScaleIrreducibility.OperatorBoundary
 
 open scoped Matrix Kronecker BigOperators
-open Becoming.ScaleIrreducibility
-open Becoming.ScaleIrreducibility.ContinuousMargin
+open ScaleIrreducibility
+open ScaleIrreducibility.ContinuousMargin
 open QuantumOperatorLayer
 open ObservationalFidelity
 
@@ -127,7 +127,7 @@ theorem quantum_mixed_state_hedges_half_and_capped :
 
 /-- `L2 → L3` Break 1: Classical commuting readouts admit exact joint distributions and ideal
 non-disturbing Lüders channels, whereas non-commuting Pauli `(Z, X)` violates
-`UniversalKernel.JointPOVMCompatiblePair` and `UniversalKernel.ProjectiveNonDisturbing`. -/
+`QuantumOperatorLayer.JointPOVMCompatiblePair` and `QuantumOperatorLayer.ProjectiveNonDisturbing`. -/
 theorem l3_simultaneous_readout_break :
     (∀ {V O₁ O₂ : Type} [Fintype V] [DecidableEq V] [Fintype O₁] [DecidableEq O₁]
         [Fintype O₂] [DecidableEq O₂] (q₁ : V → O₁) (q₂ : V → O₂) (μ : FinDist V),
@@ -140,14 +140,14 @@ theorem l3_simultaneous_readout_break :
       (ludersChannel (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)).apply
         (diagDensity μ).mat = (diagDensity μ).mat) ∧
     (comm pauliX pauliZ ≠ 0 ∧
-      ¬ UniversalKernel.JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus ∧
-      ¬ UniversalKernel.ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily ∧
+      ¬ QuantumOperatorLayer.JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus ∧
+      ¬ QuantumOperatorLayer.ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily ∧
       (pauliX * plusState.mat).trace = 1 ∧
       (pauliX * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply plusState.mat).trace = 0) :=
   ⟨fun q₁ q₂ μ => classical_vs_quantum_incompatibility_contrast.1 q₁ q₂ μ,
    pauli_xz_noncommuting,
-   UniversalKernel.l3_pauli_not_joint_povm_compatible,
-   UniversalKernel.l3_pauliZ_not_nondisturbing,
+   QuantumOperatorLayer.l3_pauli_not_joint_povm_compatible,
+   OperationalSpace.Models.QuantumL3.l3_pauliZ_not_nondisturbing,
    pauli_luders_disturbs_x.1, pauli_luders_disturbs_x.2.1⟩
 
 /-! ## Section 3: `L2 → L3` Break 2 — Entangled Scale-Lift Defeats Local + Classical-Basis Summaries -/
@@ -403,4 +403,4 @@ theorem l3_commutative_recovers_l2 :
     ⟨hd.1, hd.2.2.1, hd.2.2.2.1, hd.2.2.2.2.1⟩,
    fun ρ => unitUnit_full_classical ρ⟩
 
-end Becoming.ScaleIrreducibility.OperatorBoundary
+end ScaleIrreducibility.OperatorBoundary

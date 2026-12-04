@@ -34,7 +34,7 @@ namespace MultiLevelCodes.Learning
 open Becoming
 open Becoming.Kernel.Modal
 open Becoming.Kernel.FiniteCounting
-open Becoming.ScaleIrreducibility
+open ScaleIrreducibility
 open MultiLevelCodes.Core
 
 universe u v w

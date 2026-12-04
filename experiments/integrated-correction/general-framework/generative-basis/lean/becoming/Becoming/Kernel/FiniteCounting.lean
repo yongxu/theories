@@ -239,26 +239,26 @@ section FiniteCycles
 
 /-- Positive-length reachability along a relation `R`. -/
 inductive Reach {α : Type u} (R : α → α → Prop) : α → α → Prop
-  | single {a b : α} : R a b → Reach R a b
-  | step {a b c : α} : R a b → Reach R b c → Reach R a c
+  | one {a b : α} : R a b → Reach R a b
+  | more {a b c : α} : R a b → Reach R b c → Reach R a c
 
 theorem Reach.trans {α : Type u} {R : α → α → Prop} {a b c : α}
     (p : Reach R a b) (q : Reach R b c) : Reach R a c :=
   match p with
-  | .single r => .step r q
-  | .step r rest => .step r (rest.trans q)
+  | .one r => .more r q
+  | .more r rest => .more r (rest.trans q)
 
 theorem Reach.head_step {α : Type u} {R : α → α → Prop} {a b : α} :
     Reach R a b → ∃ y, R a y
-  | .single r => ⟨b, r⟩
-  | .step r _ => ⟨_, r⟩
+  | .one r => ⟨b, r⟩
+  | .more r _ => ⟨_, r⟩
 
 theorem Reach.last_step {α : Type u} {R : α → α → Prop} {a b : α} :
     Reach R a b → R a b ∨ ∃ y, Reach R a y ∧ R y b
-  | .single r => .inl r
-  | .step r rest => match rest.last_step with
-    | .inl r' => .inr ⟨_, .single r, r'⟩
-    | .inr ⟨y, p, r'⟩ => .inr ⟨y, .step r p, r'⟩
+  | .one r => .inl r
+  | .more r rest => match rest.last_step with
+    | .inl r' => .inr ⟨_, .one r, r'⟩
+    | .inr ⟨y, p, r'⟩ => .inr ⟨y, .more r p, r'⟩
 
 /-- An edge of `R` with both endpoints in the list `xs`. -/
 def StepIn {α : Type u} (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
@@ -312,7 +312,7 @@ theorem reach_of_back_chain {α : Type u} {xs : List α} {R : α → α → Prop
     {g : Nat → α} {N : Nat}
     (hgStep : ∀ n, n < N → StepIn xs R (g (n + 1)) (g n)) :
     ∀ d k, k + (d + 1) ≤ N → PathIn xs R (g (k + (d + 1))) (g k)
-  | 0, k, hle => .single (hgStep k hle)
+  | 0, k, hle => .one (hgStep k hle)
   | d + 1, k, hle =>
     have hlt : k + (d + 1) < N :=
       Nat.lt_of_lt_of_le
@@ -322,7 +322,7 @@ theorem reach_of_back_chain {α : Type u} {xs : List α} {R : α → α → Prop
       reach_of_back_chain hgStep d k (Nat.le_of_lt hlt)
     have hStep : StepIn xs R (g (k + (d + 1 + 1))) (g (k + (d + 1))) :=
       (Nat.add_assoc k (d + 1) 1) ▸ hgStep (k + (d + 1)) hlt
-    Reach.step hStep hTail
+    Reach.more hStep hTail
 
 /-- **Every listed member has a listed predecessor exactly when each lies a positive number
 of steps downstream of some listed cycle, with the whole path inside the list (`0` axioms,

@@ -1,4 +1,5 @@
-import PassThrough.ContinualWeightFlow
+import ConstructiveSynthesis.ContinualWeightFlowBridge
+import RealDynamics.OperationalDichotomy
 import OpenFrontier.NonMarkovRobustness
 import Becoming.EvaluativeIndependence
 import Mathlib.LinearAlgebra.LinearIndependent.Defs

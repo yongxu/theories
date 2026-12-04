@@ -1,0 +1,128 @@
+{
+  "target": "ConstructiveSynthesis",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "ConstructiveSynthesis.PartialObsSynthesis",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.ExponentialBarrierCrossing",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.NonStationarySGDTracking",
+        "ConstructiveSynthesis.StochasticDissipativity",
+        "ConstructiveSynthesis.ControlBridge",
+        "ConstructiveSynthesis.GfpBridge",
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_reflective_capture",
+      "kind": "source_mutation",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+      "source_rel": "ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "env_audit_rejects_propext_in_reflective_capture",
+      "kind": "source_mutation",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+      "check": "env_audit",
+      "registry": [
+        {
+          "kind": "theorem",
+          "name": "ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot"
+        }
+      ],
+      "mutation": {
+        "op": "inline_source",
+        "source": "ENV_CONST\tConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot\t[propext]\tfalse\ttrue\tfalse\nENV_AUDIT_DONE COUNT=1\n"
+      },
+      "expect_error": "Disallowed axiom"
+    },
+    {
+      "name": "partial_obs_probe_res4_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.PartialObsSynthesis\nopen ConstructiveSynthesis.PartialObs\ntheorem neg_probe_res4 : probeInitBelief 4 \u2208 WinningBelief (probeGame 3 2) :=\n  (probe_resolution_reserve_iff 3 2 4).mpr (by omega)\n"
+    },
+    {
+      "name": "partial_obs_bus_res5_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.PartialObsSynthesis\nopen ConstructiveSynthesis.PartialObs\ntheorem neg_bus_res5 :\n    (coupledLocalInitBelief 5 \u00d7\u02e2 coupledLocalInitBelief 5) \u2208\n      WinningBelief (coupledPOGame (coupledBusWiring 3 2 2 3 2 2)) :=\n  (coupledBus_winning_iff 3 2 2 5 3 2 2 5).mpr \u27e8by omega, by omega\u27e9\n"
+    },
+    {
+      "name": "aps_below_threshold_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.APSSelfGeneration\nopen ConstructiveSynthesis.APS\ntheorem neg_aps_below : gc2CoopVec gc2WitnessBelow \u2208 SelfGenSet (gc2Game gc2WitnessBelow) 1 :=\n  coop_in_selfGenSet_of_threshold gc2WitnessBelow (by dsimp [gc2WitnessBelow]; norm_num)\n"
+    },
+    {
+      "name": "aps_coexistence_below_threshold_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.APSSelfGeneration\nopen ConstructiveSynthesis.APS\ntheorem neg_aps_coex_below :\n    gc2CoopVec gc2WitnessBelow \u2208 SelfGenSet (gc2Game gc2WitnessBelow) 1 \u2227\n    gc2DefectVec gc2WitnessBelow \u2208 SelfGenSet (gc2Game gc2WitnessBelow) 1 :=\n  (coexistence_preserves_not_entails gc2WitnessBelow (by dsimp [gc2WitnessBelow]; norm_num)).1\n"
+    },
+    {
+      "name": "reflective_competing_clocks_tie_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture\nopen ConstructiveSynthesis.ReflectiveCapture\ntheorem neg_clock_tie : \u2203 \u03c0 : CausalPolicy, EscapesEveryDisturbance \u27e82, 3, 5, 7, 8\u27e9 \u03c0 :=\n  (reflective_competing_clocks_iff \u27e82, 3, 5, 7, 8\u27e9).mpr (by decide)\n"
+    },
+    {
+      "name": "reflective_mutated_lt_to_le_fails",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "C.\u03c4_detect + C.\u03c4_switch < min C.\u03c4_deplete (min C.\u03c4_lockout C.\u03c4_self_blind) := by",
+        "new": "C.\u03c4_detect + C.\u03c4_switch \u2264 min C.\u03c4_deplete (min C.\u03c4_lockout C.\u03c4_self_blind) := by"
+      }
+    },
+    {
+      "name": "ville_tighter_bound_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.VilleSupermartingale\nopen ConstructiveSynthesis.Ville\ntheorem neg_ville_tighter :\n    let K : List Bool \u2192 ObservationalFidelity.FinDist Bool := fun _ => bernoulliDist (1 / 4) (by norm_num) (by norm_num)\n    treeProb K (crossed (sharpVilleWealth (1 / 4)) (1 / (1 / 4))) [] 1 \u2264 1 / 5 := by\n  have h := (anytime_ville_inequality_sharp (\u03b1 := 1 / 4) (by norm_num) (by norm_num)).2.2\n  linarith\n"
+    },
+    {
+      "name": "ville_violated_composite_null_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.VilleSupermartingale\nopen ConstructiveSynthesis.Ville\ntheorem neg_ville_bad_null :\n    let K : List Bool \u2192 ObservationalFidelity.FinDist Bool := fun _ => bernoulliDist (3 / 4) (by norm_num) (by norm_num)\n    treeProb K (crossed (bernoulliEProcess (1 / 4)\n      (ktForecast (1 / 4) (1 / 2) 1 (max (1 / 4) (1 - (1 : \u211d) / 10 ^ 9)))) (1 / (1 / 10))) [] 5 \u2264 1 / 10 :=\n  kt_jeffreys_eprocess_anytime_valid (fun _ => bernoulliDist (3 / 4) (by norm_num) (by norm_num))\n    (p\u2080 := 1 / 4) (\u03b1 := 1 / 10) (by norm_num) (by norm_num) (by norm_num)\n    (fun _ => by simp [bernoulliDist]; norm_num) 5\n"
+    },
+    {
+      "name": "barrier_uphill_drift_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.ExponentialBarrierCrossing\nopen ConstructiveSynthesis.BarrierCrossing\ntheorem neg_barrier_crossing_uphill :\n    let K : List Bool \u2192 ObservationalFidelity.FinDist Bool := fun _ => ConstructiveSynthesis.Ville.bernoulliDist (3 / 4) (by norm_num) (by norm_num)\n    ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed biasedWalkStorage (3 : \u211d)) [] 10 \u2264 ((3 / 4 : \u211d) / (1 - 3 / 4)) ^ 3 :=\n  biasedWalk_crossing_le_ratio_pow (p := 3 / 4) (by norm_num) (by norm_num) 3 10\n"
+    },
+    {
+      "name": "wald_passive_zero_kl_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.WaldChernoffDetection\nopen ConstructiveSynthesis.WaldChernoff\ntheorem neg_wald_passive_lb (test : SeqTest Unit Bool) :\n    binaryKL (1 - (1 / 4 : \u211d)) (1 / 4 : \u211d) / maxActionKL passiveChannel1 passiveChannel0 \u2264 expectedStop passiveChannel1 test [] 5 :=\n  wald_chernoff_lower_bound passiveChannel1 passiveChannel0 passive_actionAbsCont test 5\n    (\u03b1Bar := 1 / 4) (\u03b2Bar := 1 / 4) (by norm_num) (by norm_num) (by norm_num)\n    (by rw [passive_blindness_vs_active_probe_separation.1.1]; norm_num)\n"
+    },
+    {
+      "name": "sgd_overshoot_eta_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.NonStationarySGDTracking\nopen ConstructiveSynthesis.SGDTracking\ntheorem neg_sgd_overshoot :\n    \u2200 s, trackingGuard 1 s \u2192 Becoming.Viability.Kernel (movingTargetProcess (quad1DGrad 2) (3 / 2) 0 0) (trackingGuard 1) s :=\n  (moving_target_asymptotic_radius_certifies_kernel (d := 1)\n    (\u03bc := 1) (L := 2) (\u03b7 := 3 / 2) (b_noise := 0) (\u03b4_drift := 0) (R := 1)\n    (by norm_num) (by norm_num) (by norm_num) (by norm_num)\n    (quad1DGrad 2) (fun wStar => quad1DGrad_cocoercive (by norm_num) le_rfl wStar)\n    (by unfold contractRate; norm_num)).2\n"
+    },
+    {
+      "name": "sgd_small_radius_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import ConstructiveSynthesis.NonStationarySGDTracking\nopen ConstructiveSynthesis.SGDTracking\ntheorem neg_sgd_small_radius :\n    \u2200 s, trackingGuard (1 / 2) s \u2192 Becoming.Viability.Kernel (movingTargetProcess (quad1DGrad 2) (1 / 2) 0 (1 / 2)) (trackingGuard (1 / 2)) s :=\n  (moving_target_asymptotic_radius_certifies_kernel (d := 1)\n    (\u03bc := 1) (L := 2) (\u03b7 := 1 / 2) (b_noise := 0) (\u03b4_drift := 1 / 2) (R := 1 / 2)\n    (by norm_num) (by norm_num) (by norm_num) (by norm_num)\n    (quad1DGrad 2) (fun wStar => quad1DGrad_cocoercive (by norm_num) le_rfl wStar)\n    (by unfold contractRate; norm_num)).2\n"
+    }
+  ]
+}

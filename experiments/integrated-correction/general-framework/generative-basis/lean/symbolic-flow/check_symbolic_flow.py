@@ -72,6 +72,9 @@ FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Lean",
     "Mathlib",
     "OperationalSpace",
+    "ProbabilityCore",
+    "ObservationalChannels",
+    "RealDynamics",
     "ObservationalFidelity",
     "FreeEnergyReals",
     "ExpectedFreeEnergyReals",
@@ -513,7 +516,6 @@ def main() -> None:
             {
                 "checker": digest(helpers["check_symbolic_flow.py"]),
                 "engine": digest(helpers["module_checker.py"]),
-                "check_becoming": digest(helpers["check_becoming.py"]),
                 "scanner": digest(helpers["audit_support.py"]),
                 "core_runner": core.RUNNER,
             },
@@ -629,7 +631,7 @@ def main() -> None:
                     t0 = time.perf_counter()
                     with core.lean_slot(beat):
                         proc = subprocess.run(
-                            command + lean_args,
+                            core.with_lean_threads(command + lean_args),
                             cwd=work,
                             env=env,
                             text=True,

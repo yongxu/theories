@@ -1,0 +1,158 @@
+{
+  "target": "OpenFrontier",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "OpenFrontier.ConcernMorphogenesis",
+        "OpenFrontier.EvolvingCertificatesCore",
+        "OpenFrontier.EvolvingCertificates",
+        "OpenFrontier.NonMarkovRobustness",
+        "OpenFrontier.BasinSelectionFirewall",
+        "OpenFrontier.InfiniteDimAndRecovery",
+        "OpenFrontier.AsymmetricZhige",
+        "OpenFrontier.Synthesis",
+        "OpenFrontier"
+      ]
+    },
+    {
+      "name": "isolation_rejects_direct_std_in_l1",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.ConcernMorphogenesis",
+      "source_rel": "OpenFrontier/ConcernMorphogenesis.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Std\n"
+      },
+      "expect_error": "Zero-axiom transitive external import violation|Zero-axiom isolation"
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_l1",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.EvolvingCertificatesCore",
+      "source_rel": "OpenFrontier/EvolvingCertificatesCore.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom transitive external import violation|Zero-axiom isolation"
+    },
+    {
+      "name": "isolation_rejects_l3_in_l2",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.AsymmetricZhige",
+      "source_rel": "OpenFrontier/AsymmetricZhige.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import QuantumOperatorLayer.QuantumOperatorBase\n"
+      },
+      "expect_error": "Package isolation violation|Transitive isolation violation"
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.Synthesis",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_axiom",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.Synthesis",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\naxiom badAx : False\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_market_word",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.Synthesis",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\ndef profitBudget : Nat := 1\nend T\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "scan_rejects_private",
+      "kind": "source_mutation",
+      "module": "OpenFrontier.Synthesis",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Viability\nnamespace T\ndef ok : Nat := 0\nprivate def hid : Nat := 1\nend T\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "OpenFrontier",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OpenFrontier.Synthesis\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "positive_all_six_tracks_and_synthesis",
+      "kind": "lean_positive",
+      "body": "import OpenFrontier\n#check @OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split\n#check @OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe\n#check @OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem\n#check @OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity\n#check @OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff\n#check @OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi\n#check @OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound\n#check @OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2\n#check @OpenFrontier.Synthesis.open_frontier_six_questions_witness\nnoncomputable example\n    (layers : List OpenFrontier.Synthesis.L1MarkovResidualSpec) {\u039b : \u211d}\n    (hSum : ((layers.map OpenFrontier.Synthesis.L1MarkovResidualSpec.toResidualLayer).map (fun l => l.lam)).sum \u2264 \u039b)\n    (\u03c1 \u03c3 : OperationalSpace.State OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace) :\n    let stack := PassThrough.composeResidualStack OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace\n      (layers.map OpenFrontier.Synthesis.L1MarkovResidualSpec.toResidualLayer)\n    (\u00ac \u2203 (N : \u2115) (T : OpenFrontier.InfiniteDimAndRecovery.L1Seq \u2192\u2097[\u211d] (Fin N \u2192 \u211d)),\n        Function.Injective T) \u2227\n      ((1 - 2 * \u039b) * OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace.baseDist \u03c1.val \u03c3.val \u2264\n        OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace.baseDist (stack.map \u03c1.val) (stack.map \u03c3.val)) \u2227\n      (OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace.baseDist (stack.map \u03c1.val) (stack.map \u03c3.val) \u2264\n        OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace.baseDist \u03c1.val \u03c3.val) :=\n  OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough layers hSum \u03c1 \u03c3\n"
+    },
+    {
+      "name": "of1_coarse_reflux_cannot_give_exact_summary",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.ConcernMorphogenesis\n#check @OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split\n",
+      "body": "import OpenFrontier.ConcernMorphogenesis\nexample : Becoming.Kernel.Modal.ExactSummary OpenFrontier.ConcernMorphogenesis.refluxLive OpenFrontier.ConcernMorphogenesis.coarseObs := by\n  exact OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split.1.1\n"
+    },
+    {
+      "name": "of2_unguarded_cross_feedback_fails_kernel",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.EvolvingCertificates\n#check @OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach_witness\n",
+      "body": "import OpenFrontier.EvolvingCertificates\nexample : Becoming.Viability.Kernel\n    (OperationalSpace.Willems.crossFeedbackProcess\n      (OperationalSpace.Willems.gainComp (3 / 2))\n      (OperationalSpace.Willems.gainComp (3 / 2)))\n    (fun x => OperationalSpace.Willems.smallGainStorage\n      (OperationalSpace.Willems.gainComp (3 / 2))\n      (OperationalSpace.Willems.gainComp (3 / 2)) (3 / 2) (3 / 2) x \u2264 1)\n    (1, 0) := by\n  exact OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem\n"
+    },
+    {
+      "name": "of3_positive_drift_bias_fails_nominal_supermartingale",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.NonMarkovRobustness\n#check @OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias\n",
+      "body": "import OpenFrontier.NonMarkovRobustness\nexample : \u2200 (K : List Bool \u2192 ObservationalFidelity.FinDist Bool) (M : List Bool \u2192 \u211d),\n    OpenFrontier.NonMarkovRobustness.IsDriftBiasedSupermartingale K (fun _ => 1 / 2) M \u2192\n    ConstructiveSynthesis.Ville.IsNonnegSupermartingale K M := by\n  intro K M hBias\n  exact OpenFrontier.NonMarkovRobustness.deflatedProcess_isNonnegSupermartingale K M (fun _ => 1 / 2)\n"
+    },
+    {
+      "name": "of4_firewall2_cannot_coerce_target_from_independent_law",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.BasinSelectionFirewall\n#check @OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence\n",
+      "body": "import OpenFrontier.BasinSelectionFirewall\nexample {D V : Type} (law Target : D \u2192 V \u2192 Prop)\n    (hInd : Becoming.EvaluativeIndependence.Independent law)\n    {d : D} {v v\u2080 : V} (h : law d v) (hc : \u00ac Target d v\u2080) :\n    \u2200 d' v', law d' v' \u2192 Target d' v' := by\n  intro d' v' h'\n  exact False.elim (hc h')\n"
+    },
+    {
+      "name": "of5_l1seq_cannot_inject_into_fin_r",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.InfiniteDimAndRecovery\n#check @OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace_infinite_dim\n",
+      "body": "import OpenFrontier.InfiniteDimAndRecovery\nexample : \u2203 (N : \u2115) (T : OpenFrontier.InfiniteDimAndRecovery.L1Seq \u2192\u2097[\u211d] (Fin N \u2192 \u211d)),\n    Function.Injective T := \u27e80, 0, fun a b _ => by ext; simp\u27e9\n"
+    },
+    {
+      "name": "of6_above_horizon_cannot_deter",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OpenFrontier.AsymmetricZhige\n#check @OpenFrontier.AsymmetricZhige.asymmetric_zhige_concrete_witness\n",
+      "body": "import OpenFrontier.AsymmetricZhige\nexample : OpenFrontier.AsymmetricZhige.netPredationGain 2 1 1 1 4 4 (1 / 4) 3 \u2264 0 := by\n  have h := OpenFrontier.AsymmetricZhige.asymmetric_zhige_concrete_witness.2.2.2.2.2 3\n  linarith\n"
+    }
+  ]
+}

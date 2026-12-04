@@ -15,9 +15,9 @@ Unifies four recurring relational primitives across the `Becoming` spine under o
    `widening_refines_separates` (genuinely consuming `hRefines` to connect coarse preservation with
    strict pair separation), and `0`-axiom contextual summary factorization (`ContextEq`,
    `ContextDominates`, `ExactSummary`, `exactSummary_iff_fibers`, `exactSummary_iff_closed_fibers`).
-3. **3-Line Universal Parameter Firewall (`Closed.false_of_entails`, `ParamIndep`):**
+3. **3-Line Universal Parameter Firewall (`Closed.not_entails`, `ParamIndep`):**
    Identifies parameter independence `ParamIndep law` with modal closure under same-dynamics pairs
-   (`paramIndep_iff_closed`), deriving `ParamIndep.false_of_entails`, `ParamIndep.false_of_entails_dep`,
+   (`paramIndep_iff_closed`), deriving `ParamIndep.not_entails`, `ParamIndep.not_entails_dep`,
    `ParamIndep.cannot_entail`, `ParamIndep.cannot_entail_dep`, `ParamIndep.entails_iff_universal`,
    `ParamIndep.entails_iff_universal_at_dep`, `ParamIndep.admits_rival`, and help-irrelevance laws.
 4. **Abstract `0`-Axiom Knaster–Tarski Greatest Fixed Point (`Gfp`):**
@@ -273,22 +273,22 @@ theorem exactSummary_iff_closed_fibers {C : Type u} {S : Type v} {Q : Type w}
     ⟨fun hFib c s hs t hEq => (hFib s t hEq c).mp hs,
      fun hClosed s t hEq c => ⟨fun hs => hClosed c s hs t hEq, fun ht => hClosed c t ht s hEq.symm⟩⟩
 
-/-! ## 3. Universal Modal Firewall (`Closed.false_of_entails` & `ParamIndep`) -/
+/-! ## 3. Universal Modal Firewall (`Closed.not_entails` & `ParamIndep`) -/
 
-/-- **Universal 1-Line Modal Firewall (`Closed.false_of_entails`):**
+/-- **Universal 1-Line Modal Firewall (`Closed.not_entails`):**
 If `P` is closed under `R`, entails `Target`, and `R u u₀` reaches a counter-instance `¬ Target u₀`,
 then `¬ P u`. -/
-theorem Closed.false_of_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+theorem Closed.not_entails {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
     {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
   fun hu => hFails (hEntails u₀ (hClosed u hu u₀ hRel))
 
-/-- Refutation form of `Closed.false_of_entails`: no satisfiable `R`-closed predicate reaching a
+/-- Refutation form of `Closed.not_entails`: no satisfiable `R`-closed predicate reaching a
 counter-instance of `Target` entails `Target`. -/
 theorem Closed.cannot_entail {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
     (hClosed : Closed R P) {u u₀ : U} (hHolds : P u) (hRel : R u u₀) (hFails : ¬ Target u₀) :
     ¬ (∀ x, P x → Target x) :=
-  fun hEntails => hClosed.false_of_entails hEntails hRel hFails hHolds
+  fun hEntails => hClosed.not_entails hEntails hRel hFails hHolds
 
 /-- Parameter independence: `law : D → V → Prop` does not vary with the parameter `v : V`. -/
 def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
@@ -313,24 +313,24 @@ theorem ParamIndep.admits_rival {D : Type u} {V : Type v} {law : D → V → Pro
     law d v₀ ∧ ¬ Target v₀ :=
   ⟨ind d v v₀ holds, fails⟩
 
-/-- Universal parameter firewall (`ParamIndep.false_of_entails`), derived directly from `Closed.false_of_entails`. -/
-theorem ParamIndep.false_of_entails {D : Type u} {V : Type v} {law : D → V → Prop}
+/-- Universal parameter firewall (`ParamIndep.not_entails`), derived directly from `Closed.not_entails`. -/
+theorem ParamIndep.not_entails {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : V → Prop}
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  ((paramIndep_iff_closed law).mp ind).false_of_entails
+  ((paramIndep_iff_closed law).mp ind).not_entails
     (Target := fun p : D × V => Target p.2)
     (fun p hp => entails p.1 p.2 hp)
     (u := (d, v)) (u₀ := (d, v₀)) rfl fails
 
-/-- Instance-dependent parameter firewall (`ParamIndep.false_of_entails_dep`), derived from `Closed.false_of_entails`. -/
-theorem ParamIndep.false_of_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+/-- Instance-dependent parameter firewall (`ParamIndep.not_entails_dep`), derived from `Closed.not_entails`. -/
+theorem ParamIndep.not_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : D → V → Prop}
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  ((paramIndep_iff_closed law).mp ind).false_of_entails
+  ((paramIndep_iff_closed law).mp ind).not_entails
     (Target := fun p : D × V => Target p.1 p.2)
     (fun p hp => entails p.1 p.2 hp)
     (u := (d, v)) (u₀ := (d, v₀)) rfl fails
@@ -340,14 +340,14 @@ theorem ParamIndep.cannot_entail {D : Type u} {V : Type v} {law : D → V → Pr
     (ind : ParamIndep law) {Target : V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     ¬ (∀ d' v', law d' v' → Target v') :=
-  fun entails => ind.false_of_entails entails fails holds
+  fun entails => ind.not_entails entails fails holds
 
 /-- Instance-dependent refutation form for `Target : D → V → Prop`. -/
 theorem ParamIndep.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀) :
     ¬ (∀ d' v', law d' v' → Target d' v') :=
-  fun entails => ind.false_of_entails_dep entails fails holds
+  fun entails => ind.not_entails_dep entails fails holds
 
 /-- Sharp global holding-witness biconditional: a satisfiable `V`-independent law entails `Target`
 iff `Target` holds for every `v'`. -/
@@ -491,10 +491,10 @@ theorem best_soundFor {U : Type u} (Agree : U → U → Prop) (T : U → Prop) :
   soundFor_iff_postFixed.mpr (gfp_postfixed (guardBoxOp_mono Agree T))
 
 /-- **Every `SoundFor Agree S T` refuses `u₁` (`¬ S u₁`) whenever `Agree u₁ u₂` and `¬ T u₂`**,
-without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.false_of_entails`). -/
+without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.not_entails`). -/
 theorem SoundFor.refuses_blurred {U : Type u} {Agree : U → U → Prop} {S T : U → Prop}
     (sound : SoundFor Agree S T) {u₁ u₂ : U} (agree : Agree u₁ u₂) (no : ¬ T u₂) : ¬ S u₁ :=
-  sound.1.false_of_entails sound.2 agree no
+  sound.1.not_entails sound.2 agree no
 
 /-- Every `PostFixed` witness of `guardBoxOp (procStepRel P) guard` stays inside `K` along any `Trace`. -/
 theorem postFixed_trace_preserved {S : Type u} {A : Type v}

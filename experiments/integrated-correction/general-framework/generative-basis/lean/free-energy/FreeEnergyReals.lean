@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Becoming.ConditionalWeights
 import Becoming.FreeEnergyCounting
+import ProbabilityCore.DonskerVaradhan
 
 /-!
 # Variational free energy over the reals, joined to the core's conditioning and counting form
@@ -151,8 +152,8 @@ noncomputable def freeEnergy (s : Finset ι) (q p : ι → ℝ) : ℝ :=
 
 /-- **The divergence** (Kullback–Leibler) of `q` from `r` over the causes `s`: the `q`-average of
 `log q − log r`. -/
-noncomputable def divergence (s : Finset ι) (q r : ι → ℝ) : ℝ :=
-  ∑ i ∈ s, q i * (Real.log (q i) - Real.log (r i))
+noncomputable abbrev divergence (s : Finset ι) (q r : ι → ℝ) : ℝ :=
+  ProbabilityCore.klDiv s q r
 
 /-- **Free energy is the divergence from the joint weights**, whose total need not be one: the two
 are one average. -/
@@ -359,7 +360,7 @@ theorem freeEnergy_eq_divergence_add_surprisal (s : Finset ι) (q p : ι → ℝ
       ring
     · rw [posterior, Real.log_div hpi hP]
       ring
-  unfold divergence surprisal freeEnergy
+  unfold divergence ProbabilityCore.klDiv surprisal freeEnergy
   rw [Finset.sum_congr rfl key, Finset.sum_add_distrib, ← Finset.sum_mul, hq1]
   ring
 
@@ -412,7 +413,7 @@ theorem freeEnergy_eq_complexity_sub_accuracy (s : Finset ι) (q prior lik : ι 
     (support : ∀ i ∈ s, prior i * lik i = 0 → q i = 0) :
     freeEnergy s q (fun i => prior i * lik i) =
       divergence s q prior - ∑ i ∈ s, q i * Real.log (lik i) := by
-  unfold freeEnergy divergence
+  unfold freeEnergy divergence ProbabilityCore.klDiv
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i hi => ?_
   by_cases zero : prior i * lik i = 0
@@ -1336,5 +1337,43 @@ theorem gap_counts_duplicate :
   simp [freeEnergy, surprisal, countBelief, Becoming.total]
 
 end Witness
+
+section DonskerVaradhanBridge
+
+open ProbabilityCore.DonskerVaradhan
+
+/-- **Endpoint A (`θ = 1` Bayesian Variational Free Energy & Surprisal)**: for any positive
+likelihood `lik : U → ℝ`, setting `ℓ u := Real.log (lik u)` and joint weights `p u := π u * lik u`
+recovers `Becoming.FreeEnergy.freeEnergy`, `Becoming.FreeEnergy.surprisal`, and
+`Becoming.FreeEnergy.posterior` identically from the `θ = 1` slice of the Donsker–Varadhan family. -/
+theorem dv_at_one_recovers_freeEnergy {U : Type*} (S : Finset U) (π lik q : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hlik : ∀ u ∈ S, 0 < lik u) :
+    let ℓ : U → ℝ := fun u => Real.log (lik u)
+    let p : U → ℝ := fun u => π u * lik u
+    (-dvObjective S π ℓ 1 q = freeEnergy S q p) ∧
+    (-riskSensitiveValue S π ℓ 1 = surprisal (∑ u ∈ S, p u)) ∧
+    (∀ u ∈ S, tiltedLaw S π ℓ 1 u = posterior S p u) := by
+  intro ℓ p
+  have hSupp : ∀ u ∈ S, π u * lik u = 0 → q u = 0 := by
+    intro u hu hZero
+    exact absurd hZero (mul_pos (hπ.1 u hu) (hlik u hu)).ne'
+  have hPartEq : partitionFn S π ℓ 1 = ∑ u ∈ S, p u := by
+    unfold partitionFn
+    refine Finset.sum_congr rfl fun u hu => ?_
+    simp [ℓ, p, Real.exp_log (hlik u hu)]
+  refine ⟨?_, ?_, ?_⟩
+  · have hComp := freeEnergy_eq_complexity_sub_accuracy S q π lik hSupp
+    unfold dvObjective
+    simp only [one_div, inv_one, one_mul]
+    linarith [hComp]
+  · unfold riskSensitiveValue surprisal
+    rw [hPartEq]
+    ring
+  · intro u hu
+    unfold tiltedLaw posterior
+    rw [hPartEq]
+    simp [ℓ, p, Real.exp_log (hlik u hu)]
+
+end DonskerVaradhanBridge
 
 end Becoming.FreeEnergy

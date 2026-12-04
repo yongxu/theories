@@ -1,5 +1,5 @@
 import Becoming.VotedElimination
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Probability.ProbabilityMassFunction.Integrals
 import ConstructiveSynthesis.VilleSupermartingale
@@ -15,14 +15,14 @@ potential controls the loss of the mixture and the expected loss of sampling fro
   for a positive rate, a nonempty expert set, and losses in the unit interval.
   `rate_minimum` and `mixed_regret_le_sqrt` give the minimizing rate and its bound
   for `1 < N` and `0 < T`.
-* `one_step_le` uses `OperationalSpace.DonskerVaradhan.tiltedLaw` and
+* `one_step_le` uses `ProbabilityCore.DonskerVaradhan.tiltedLaw` and
   `finite_log_moment_le`. Its proof applies Mathlib's
   `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero` to the loss
   centered under the finite law with masses pᵢ, at parameter −η.
-  Told beside `OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue`,
+  Told beside `ProbabilityCore.DonskerVaradhan.expected_le_riskSensitiveValue`,
   it supplies the upper half of `E_p[−x] ≤ (log Z)/η ≤ E_p[−x] + η/8` for a
   full-support law p, a loss x in [0,1], positive η, and Z = E_p[exp(−ηx)].
-  `comparator_le` calls `OperationalSpace.DonskerVaradhan.le_riskSensitiveValue_of_mem`
+  `comparator_le` calls `ProbabilityCore.DonskerVaradhan.le_riskSensitiveValue_of_mem`
   on the negative cumulative loss of the comparator.
 * `diagonal_escape` applies `Becoming.VotedElimination.two_constant_wall` and
   `mixed_regret_le_sqrt` to the same Boolean label sequence. The deterministic
@@ -43,7 +43,7 @@ Hoeffding’s lemma (1963).
 
 namespace ProbabilisticLearning.Hedge
 
-open Finset OperationalSpace.DonskerVaradhan
+open Finset ProbabilityCore.DonskerVaradhan
 open scoped BigOperators
 
 open MeasureTheory ProbabilityTheory in

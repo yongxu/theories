@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "classical-families-checks",
         scope="In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly where its matrix is diagonal; a family holding those projectors is pairwise compatible exactly where every member is diagonal; every pair of effects is compatible exactly where the index type has at most one element.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

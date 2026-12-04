@@ -35,7 +35,9 @@ imagination and inventing what can be done):
    (`res = 1`) still blocks the option.
 -/
 
-namespace GenerativeViability
+namespace GenerativeViability.PlanTransferAndOptions
+
+open GenerativeViability.Core
 
 open Becoming
 open Becoming.EndogenousHeadroomDP
@@ -383,4 +385,16 @@ theorem macro_option_synthesis_rescues_perfect_observation_deadlock :
     option_synthesis_certifies_macro_viability_kernel
       twoStepOptionPlant optionPrepareLeap false 3 hMicro rfl hRenew⟩
 
+end GenerativeViability.PlanTransferAndOptions
+
+namespace GenerativeViability
+export GenerativeViability.PlanTransferAndOptions (
+  nat_le_of_add_le_add_right nat_succ_sub_succ nat_sub_add_cancel nat_beq_refl planPreSafe
+  planFinalState planFinalReserve ModelErrorOnPlan offline_imagination_safe_transfer
+  modelResidualMismatch modelResidualMismatch_sound cliffPlant boundedCliffModel
+  delusionalCliffModel cliffObs repeatAct delusionalCliffModel_always_self_consistent
+  imagination_transfer_creative_leap_and_delusion_wall optionStep optionProcess
+  option_synthesis_certifies_macro_viability_kernel twoStepOptionPlant optionPrepareLeap
+  perfectBoolObs macro_option_synthesis_rescues_perfect_observation_deadlock
+)
 end GenerativeViability

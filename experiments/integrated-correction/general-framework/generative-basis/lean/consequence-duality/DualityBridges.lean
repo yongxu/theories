@@ -2,7 +2,7 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic
-import FiniteProbKrylov
+import ProbabilityCore.FiniteProbKrylov
 import ConsequenceDuality
 
 /-!
