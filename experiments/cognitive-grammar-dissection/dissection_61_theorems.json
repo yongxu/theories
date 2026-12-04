@@ -1,0 +1,2784 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "cgg2-cognitive-grammar-spec-v1",
+  "count": 61,
+  "theorems": [
+    {
+      "global_index": 1,
+      "theorem": "闭之及",
+      "ascii_mirror": "closed_along_reach",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 367,
+      "line_end": 373,
+      "rosetta_slot": "K3",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "S : Type u",
+        "R : «际» S (S → S → Prop)",
+        "P : S → Prop",
+        "x y : S",
+        "及[R] (transitive reachability)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "及[R]",
+        "且",
+        "则"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "(闭[R] P ∧ P(x) ∧ 及[R](x, y)) 则 P(y)",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "The carrier S and predicate P reduce to typed relation-closure arguments while step-by-step inductive trace recursion compresses completely into C2_CONDENSE(闭[R], 及[R]).",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 2,
+      "theorem": "闭即所闭",
+      "ascii_mirror": "closed_along_closure",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 374,
+      "line_end": 378,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "S : Type u",
+        "R : «际» S (S → S → Prop)",
+        "P : S → Prop",
+        "x y : S",
+        "所闭[R] (reflexive-transitive closure)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "所闭[R]",
+        "且",
+        "则"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "(闭[R] P ∧ P(x) ∧ 所闭[R](x, y)) 则 P(y)",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Reflexive-transitive closure propagation collapses into a single C2_CONDENSE(闭[R], 所闭[R]) rule, eliminating intermediate path constructors.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 3,
+      "theorem": "核即自守",
+      "ascii_mirror": "gfp_is_fixed",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 379,
+      "line_end": 383,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "S : Type u",
+        "F : (S → Prop) → (S → Prop)",
+        "保序[F] (monotone predicate transformer)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "凡",
+        "则",
+        "即"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "[residual: 保序[F]] 则 (凡 x, 核[F](x) 即 F(核[F])(x))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Knaster-Tarski greatest fixed-point unfolding compresses coinductive subset construction into a single C2_CONDENSE(核[F]) fixed-point equivalence, aside from the monotonicity premise 保序[F].",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Add explicit monotonicity combinator 保序[F] (order-preservation on predicate transformers (S → Prop) → (S → Prop)) to C2_CONDENSE as the typing side-condition of 核[F]."
+    },
+    {
+      "global_index": 4,
+      "theorem": "核为至大守",
+      "ascii_mirror": "gfp_greatest_guard",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 384,
+      "line_end": 389,
+      "rosetta_slot": "K3",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "S : Type u",
+        "R : «际» S",
+        "G K : S → Prop",
+        "守步[R, G]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "且",
+        "凡",
+        "则"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "((凡 x, K(x) 则 G(x)) ∧ 闭[R] K) 则 (凡 x, K(x) 则 核[守步[R, G]](x))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Coinductive post-fixed witness packaging compresses cleanly into C2_CONDENSE(闭[R], 守步[R, G], 核[F]) with zero residual domain vocabulary.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 5,
+      "theorem": "核即全步守",
+      "ascii_mirror": "gfp_iff_all_traces_guard",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 390,
+      "line_end": 399,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "S : Type u",
+        "A : Type v",
+        "P : Process S A",
+        "G : S → Prop",
+        "s : S",
+        "procStepRel P",
+        "Trace P s as t"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "守步[R, G]",
+        "必[R]",
+        "凡",
+        "有",
+        "则",
+        "即"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "核[守步[procStepRel P, G]](s) 即 (凡 t, (有 as, Trace(P, s, as, t)) 则 G(t)) [residual: action-erasure procStepRel P and action-witnessed Trace P s as t]",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Viability kernel equivalence over all finite executions compresses into C2_CONDENSE(核[守步[·, G]]) ↔ C5_COMPOSE_MODAL(必[·] G), leaving only labeled-process action erasure as minor API glue.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Add action-erasure projection 迹步[P] : S → S → Prop (to C1_PROJ) and labeled trace reachability 迹[P] (to C2_CONDENSE) so Process S A theorems do not drop into raw procStepRel / Trace."
+    },
+    {
+      "global_index": 6,
+      "theorem": "闭不推",
+      "ascii_mirror": "closed_not_entails",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 400,
+      "line_end": 406,
+      "rosetta_slot": "K1",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "U : Type u",
+        "R : «际» U",
+        "同[R] (R-agreement)",
+        "C P : U → Prop",
+        "u₁ u₂ : U"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "同[R]",
+        "且",
+        "非",
+        "凡",
+        "则"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "(闭[R] C ∧ 同[R](u₁, u₂) ∧ C(u₁) ∧ ¬P(u₂)) 则 ¬(凡 u, C(u) 则 P(u))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "The single-line mother theorem behind quotient blindness and both firewalls compresses directly into C2_CONDENSE(闭[R]) + C3_QUOTIENT(同[R]) + C5_COMPOSE_MODAL with zero residual structure.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 7,
+      "theorem": "同盲不可两全",
+      "ascii_mirror": "quotient_blindness_no_exact_cert",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 407,
+      "line_end": 412,
+      "rosetta_slot": "K1",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "U : Type u",
+        "R : «际» U",
+        "同[R]",
+        "P C : U → Prop",
+        "u₁ u₂ : U"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "同[R]",
+        "闭[R]",
+        "且",
+        "非",
+        "凡",
+        "则",
+        "即"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "(同[R](u₁, u₂) ∧ P(u₁) ∧ ¬P(u₂) ∧ 闭[R] C) 则 ¬(凡 u, C(u) 即 P(u))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "No-exact-certificate impossibility across a blind interface reduces purely to C3_QUOTIENT(同[R]) + C2_CONDENSE(闭[R]) + C5_COMPOSE_MODAL(即, 非).",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 8,
+      "theorem": "同盲三判",
+      "ascii_mirror": "quotient_blindness_trilemma",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 413,
+      "line_end": 420,
+      "rosetta_slot": "K1",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "U : Type u",
+        "R : «际» U",
+        "同[R]",
+        "P C : U → Prop",
+        "u₁ u₂ : U"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "同[R]",
+        "闭[R]",
+        "且",
+        "非",
+        "凡",
+        "则"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "(同[R](u₁, u₂) ∧ P(u₁) ∧ ¬P(u₂) ∧ 闭[R] C) 则 (((凡 u, C(u) 则 P(u)) 则 ¬C(u₁)) ∧ ((凡 u, P(u) 则 C(u)) 则 C(u₂)) ∧ ¬((凡 u, P(u) 则 C(u)) ∧ (凡 u, C(u) 则 P(u))))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "The soundness-vs-completeness trilemma compresses directly into three boolean projections of one C3_QUOTIENT(同[R]) blind pair under C2_CONDENSE(闭[R]).",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 9,
+      "theorem": "闭证即标闭",
+      "ascii_mirror": "closed_cert_iff_target_closed",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 421,
+      "line_end": 425,
+      "rosetta_slot": "K1",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "U : Type u",
+        "R : «际» U",
+        "P : U → Prop"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "有",
+        "且",
+        "凡",
+        "即"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "(有 C, 闭[R] C ∧ (凡 u, C(u) 即 P(u))) 即 (闭[R] P)",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Existential certificate factorizability collapses straight to intrinsic C2_CONDENSE(闭[R] P) with no auxiliary quotient structures.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 10,
+      "theorem": "拟确即分同",
+      "ascii_mirror": "exact_summary_iff_fibers",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 426,
+      "line_end": 432,
+      "rosetta_slot": "K1",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "C : Type u (context)",
+        "S : Type v (state)",
+        "Q : Type w (summary)",
+        "L : C → S → Prop",
+        "q : S → Q",
+        "拟确[L, q]",
+        "界同[L]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π]",
+        "分[π]",
+        "凡",
+        "则",
+        "即"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "拟确[L, q] 即 (凡 s t, (q(s) = q(t)) 则 界同[L](s, t)) [residual: explicit context carrier C in L : C → S → Prop, and dedicated tokens 拟确[L, q] / 界同[L]]",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Summary factorizability compresses into C3_QUOTIENT fiber equality (分[q]), but retains an irreducible S4_CONTEXT carrier C in L : C → S → Prop beyond single-carrier relational dynamics.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Add explicit contextual exact-summary operator 拟确[L, q] and cross-context equivalence 界同[L] (∀ c, L c s ↔ L c t) under C3_QUOTIENT × S4_CONTEXT."
+    },
+    {
+      "global_index": 11,
+      "theorem": "宽界必分盲",
+      "ascii_mirror": "widening_refines_separates",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 433,
+      "line_end": 444,
+      "rosetta_slot": "K1",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "U : Type u",
+        "R R' : «际» U",
+        "P : U → Prop",
+        "u₁ u₂ : U",
+        "细[R', R]",
+        "同[R]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "细[R', R]",
+        "同[R]",
+        "闭[R]",
+        "且",
+        "非",
+        "凡",
+        "有",
+        "则",
+        "即"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "(细[R', R] ∧ 同[R](u₁, u₂) ∧ P(u₁) ∧ ¬P(u₂) ∧ (有 C, 闭[R'] C ∧ (凡 u, C(u) 即 P(u)))) 则 ((凡 C, 闭[R] C 则 闭[R'] C) ∧ ¬(有 C, 闭[R] C ∧ (凡 u, C(u) 即 P(u))) ∧ ¬同[R'](u₁, u₂) ∧ (有 x y, 同[R](x, y) ∧ ¬同[R'](x, y)))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "All four consequences of widening an interface (coarse-closure preservation, coarse exactness failure, pair separation, strict refinement witness) express purely via C2_CONDENSE(闭) + C3_QUOTIENT(细, 同) + C5_COMPOSE_MODAL.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 12,
+      "theorem": "错局无全序",
+      "ascii_mirror": "crossed_contexts_refute_total_order",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 445,
+      "line_end": 451,
+      "rosetta_slot": "K4",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "C : Type u (context)",
+        "S : Type v (state)",
+        "L : C → S → Prop",
+        "LE : S → S → Prop",
+        "全序[LE]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "且",
+        "非",
+        "凡",
+        "则"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "([residual: 全序[LE]] ∧ L(c, a) ∧ ¬L(c, b) ∧ L(d, b) ∧ ¬L(d, a)) 则 ¬(凡 x y, LE(x, y) 则 (凡 k, L(k, x) 则 L(k, y)))",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Crossed-context anti-ranking compresses to a 4-point modal contradiction, but irreducibly requires both S4_CONTEXT (multi-context L : C → S → Prop) and S3_SCALE (total order 全序[LE]).",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Add total-order predicate 全序[LE] to S3_SCALE and context-indexed evaluation notation 内[c, L] to S4_CONTEXT."
+    },
+    {
+      "global_index": 13,
+      "theorem": "限秩必同",
+      "ascii_mirror": "bounded_rank_stabilizes",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 452,
+      "line_end": 456,
+      "rosetta_slot": "K4",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "N : Nat",
+        "C : BoundedRankChain N",
+        "C.rank : Nat → Nat",
+        "k ≤ N - C.rank 0",
+        "C.rank k = C.rank (k + 1)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "AA叠字",
+        "且",
+        "有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "[residual: BoundedRankChain N] 则 (有 k, k ≤ (N - C.rank 0) ∧ C.rank(k) = C.rank(k + 1))",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Iterative stabilization compresses semantically toward C2_CONDENSE(AA叠字), yet depends irreducibly on S3_SCALE discrete Nat counting, upper bound N, and subtraction slack N - rank 0.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Add discrete bounded monotone chain type 限秩链[N] and step-plateau combinator 稳步[C] with Nat slack arithmetic (N - r₀) to S3_SCALE × C2_CONDENSE."
+    },
+    {
+      "global_index": 14,
+      "theorem": "移遗不言",
+      "ascii_mirror": "diagonal_gap_unsaid",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 457,
+      "line_end": 462,
+      "rosetta_slot": "K5",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "A : Type u",
+        "B : Type v",
+        "E : B → B → Prop",
+        "f : B → B",
+        "全移[E, f]",
+        "ψ : A → A → B",
+        "言[E, ψ]",
+        "遗[f, ψ]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "自[R]",
+        "指[ψ]",
+        "移[f]",
+        "非",
+        "则"
+      ],
+      "obligations_triggered": [
+        "OBL_DIAGONAL_INCOMPLETENESS"
+      ],
+      "cognitive_ir_translation": "移[f](E) 则 ¬指[ψ](E, 遗[f, ψ]) [residual: Spec v1 conflates naming family ψ with Says-predicate 言[E, ψ] and lacks explicit 遗[f, ψ] diagonal constructor]",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Lawvere's diagonal obstruction compresses cleanly into C4_REIFY(指[ψ], 移[f]) + C1_PROJ(自) + C5_COMPOSE_MODAL(非), directly triggering OBL_DIAGONAL_INCOMPLETENESS.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Separate naming family ψ from representability predicate 言[E, ψ] (instead of overloading 指[ψ]), parameterize 移[f] by E as 全移[E, f], and add diagonal constructor 遗[f, ψ] to C4_REIFY."
+    },
+    {
+      "global_index": 15,
+      "theorem": "自指无全言",
+      "ascii_mirror": "claims_incomplete",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 463,
+      "line_end": 467,
+      "rosetta_slot": "K5",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "A : Type u",
+        "ψ : A → A → Prop",
+        "Iff : Prop → Prop → Prop",
+        "言[Iff, ψ]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "指[ψ]",
+        "非",
+        "凡",
+        "即"
+      ],
+      "obligations_triggered": [
+        "OBL_DIAGONAL_INCOMPLETENESS"
+      ],
+      "cognitive_ir_translation": "¬(凡 g : (A → Prop), 言[即, ψ](g)) [residual: same C4_REIFY distinction between ψ and 言[Iff, ψ] as #14]",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Cantor/diagonal incompleteness over binary claim families compresses directly into C4_REIFY(指[ψ]) + C5_COMPOSE_MODAL(非, 凡, 即) as the Prop-instantiation of 移遗不言.",
+      "walls_hit": [],
+      "wall_details": "none",
+      "spec_v1_1_upgrade_request": "Same C4_REIFY distinction between ψ and 言[Iff, ψ] as #14."
+    },
+    {
+      "global_index": 16,
+      "theorem": "限态不尽异",
+      "ascii_mirror": "finite_stock_unheld",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 468,
+      "line_end": 478,
+      "rosetta_slot": "K5",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Carrier types A : Type u, B : Type v, index Nat",
+        "Relation E : B → B → Prop (symmetric and transitive)",
+        "Indexed maps r, d : Nat → A → B (finite L-item stock vs unbounded sequence)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π] / 同[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[E] 对称且传递，且 凡[m < n] 非[凡 x, 同[E](d m x, d n x)] ⇒ 非[凡 n, 有[i < L] (凡 x, 同[E](r i x, d n x))]。",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Cleanly reduces the pigeonhole-style impossibility argument to symmetry/transitivity of E plus S3_SCALE counting bound L and order <; avoids needing decidability.",
+      "walls_hit": [],
+      "wall_details": "None — compresses cleanly once S3_SCALE provides finite cardinality bound L : Nat and strict order m < n.",
+      "spec_v1_1_upgrade_request": "Add a finite-pigeonhole / bounded-stock combinator (e.g. 限库[L, E]) and distinguish partial equivalence (对称传递) from reflexive 同[R]."
+    },
+    {
+      "global_index": 17,
+      "theorem": "步储补耗衡",
+      "ascii_mirror": "nat_stretch_balance",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 479,
+      "line_end": 486,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Carriers X, U, Y and discrete time Nat",
+        "DiscreteDissipative Nat natOrderedScale (step : X → U → X → Prop, out : X → U → Y)",
+        "Trajectory x : Nat → X, u : Nat → U with ∀ t, D.step (x t) (u t) (x (t+1))",
+        "Scale functions 储[D] : X → Nat, 补[D] : U × Y → Nat, 耗[D] : U × Y → Nat, Becoming.total over Becoming.steps S n"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "AA叠字",
+        "且/或/非/则/即/凡/有",
+        "储/补/耗 (S3_SCALE)",
+        "∑_[S,S+n) (Becoming.total)"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[t] 际步[D](x t, u t, x(t+1))（于 窗[S, S+n)）⇒ 储[D](x(S+n)) + ∑_{t ∈ 窗[S,S+n)} 补[D](u t, 出[D](x t, u t)) ≤ 储[D](x S) + ∑_{t ∈ 窗[S,S+n)} 耗[D](u t, 出[D](x t, u t))。",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Telescoping step balance reduces directly to additive S3_SCALE arithmetic (储/补/耗 + ∑) over the S4_CONTEXT finite step window [S, S+n).",
+      "walls_hit": [],
+      "wall_details": "None — strictly relies on S3_SCALE (ordered scale + additive cancellation) and S4_CONTEXT (finite step interval Becoming.steps S n), both already budgeted in Spec v1.",
+      "spec_v1_1_upgrade_request": "Promote 储/补/耗 and finite-horizon summation ∑_[S, S+n) from S3_SCALE prose notes into first-class typed operators alongside trajectory folding 步步[D]."
+    },
+    {
+      "global_index": 18,
+      "theorem": "偶环中和守核",
+      "ascii_mirror": "cyclic_pair_neutral_gfp",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 487,
+      "line_end": 506,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Pair carriers X₁×X₂, U₁×U₂, Y₁, Y₂",
+        "Two DiscreteDissipative Nat natOrderedScale components D₁, D₂",
+        "Coupling gate Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop",
+        "Coupled step relation (coupledPair D₁ D₂).allowedStepRel Allowed and process Trace",
+        "Combined storage guard fun p => 储[D₁](p.1) + 储[D₂](p.2) ≤ R"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "合[R, S]",
+        "相[R]",
+        "且/或/非/则/即/凡/有",
+        "储/补/耗 (S3_SCALE)"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "令 际_耦 := 合[D₁, D₂; Allowed]、界_G(p) := (储₁(p₁)+储₂(p₂) ≤ R)。若 凡[Allowed] (耗₁+耗₂ ≤ 补₁+补₂)，则 闭[际_耦] 界_G 且 (凡 x∈界_G, 核[守步[际_耦, 界_G]] x) 且 (凡迹[际_耦] 界_G→界_G)。",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "The invariance/kernel/trace conclusion compresses cleanly into C2_CONDENSE (闭/核/守步) + C5_COMPOSE_MODAL (合/相), leaving only the additive neutrality condition in S3_SCALE.",
+      "walls_hit": [],
+      "wall_details": "None — cyclic pair neutrality sits cleanly inside S3_SCALE + C2_CONDENSE + C5_COMPOSE_MODAL.",
+      "spec_v1_1_upgrade_request": "Add a typed S3_SCALE neutrality combinator 中和[D₁, D₂, Allowed] and unify finite Trace invariance with 及[R] in C2_CONDENSE."
+    },
+    {
+      "global_index": 19,
+      "theorem": "闭核合一",
+      "ascii_mirror": "closed_gfp_dissipative_unification",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 507,
+      "line_end": 530,
+      "rosetta_slot": "K2",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Carriers X, U, Y and scale Nat",
+        "DiscreteDissipative Nat natOrderedScale D with input gate Allowed : X → U → Prop",
+        "stepRel := D.allowedStepRel Allowed and guard := fun x => 储[D](x) ≤ R",
+        "Transitive reachability 及[stepRel] and process trace Trace (D.toProcess Allowed)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "及[R] / 所闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "合[R, S]",
+        "且/或/非/则/即/凡/有",
+        "储/补/耗 (S3_SCALE)"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "令 际 := 合[D, Allowed]、界_G(x) := (储[D](x) ≤ R)。若 凡[Allowed] (耗[D] ≤ 补[D])，则 闭[际] 界_G 且 (界_G 沿 及[际] 保持) 且 (界_G ⊂ 核[守步[际, 界_G]]) 且 (界_G 沿 迹[D, Allowed] 保持)。",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Achieves sharp C2_CONDENSE compression: single-step 闭[stepRel] guard immediately yields 及[stepRel], 核[守步], and full Trace invariance in one native join.",
+      "walls_hit": [],
+      "wall_details": "None — requires only S3_SCALE for 耗 ≤ 补 and 储 ≤ R; the modal-closure-to-Gfp bridge itself is pure C2_CONDENSE.",
+      "spec_v1_1_upgrade_request": "Unify unlabeled transitive reachability 及[stepRel] with labeled Trace (D.toProcess Allowed) in C2_CONDENSE so the parallel conjuncts collapse to one."
+    },
+    {
+      "global_index": 20,
+      "theorem": "窗验不证全",
+      "ascii_mirror": "finite_prefix_monitor_cannot_certify_eternal",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 531,
+      "line_end": 541,
+      "rosetta_slot": "F1",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "State carrier S : Type u, trace space Nat → S, horizon T : Nat",
+        "Prefix indistinguishability relation 窗同[T] : (Nat → S) → (Nat → S) → Prop",
+        "Monitor predicate M : (Nat → S) → Prop closed under 窗同[T], target predicate P : (Nat → S) → Prop",
+        "Separating pair tr₁, tr₂ : Nat → S with 窗同[T] tr₁ tr₂, P tr₁, ¬ P tr₂"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "界[π] / 同[R]",
+        "验[M, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS",
+        "OBL_FIREWALL1_NO_ETERNAL"
+      ],
+      "cognitive_ir_translation": "凡[闭[窗同[T]] M] 且 同[窗[T]] tr₁ tr₂ 且 P tr₁ 且 非[P tr₂] ⇒ ((凡 tr, P tr → M tr) → M tr₂) 且 非[凡 tr, M tr ↔ P tr]。",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Almost lossless 1-line compression of Firewall 1 abstract law via C2 (闭) + C3 (窗同) + C5 (验[M, T]) + S4_CONTEXT (窗[T]) + S3_SCALE (T : Nat).",
+      "walls_hit": [],
+      "wall_details": "None — uses only S3_SCALE (T : Nat) and S4_CONTEXT (finite window 窗[T]) cleanly.",
+      "spec_v1_1_upgrade_request": "Make indexed window equivalence 窗同[T] a built-in composite constructor 同[窗[T]] pairing C3_QUOTIENT with S4_CONTEXT."
+    },
+    {
+      "global_index": 21,
+      "theorem": "窗验无常证",
+      "ascii_mirror": "finite_prefix_no_green_light_witness",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 542,
+      "line_end": 564,
+      "rosetta_slot": "F1",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Concrete state struct ConePlantState (.downReserve, .downBreach)",
+        "Input upStream : Nat → Nat, parameters drainMax T : Nat",
+        "Concrete predicate conePlantPremise drainMax, observation map conePlantUpObs, prefix extractor tracePrefix, upStreamOf",
+        "Monitor record PremiseMonitor Nat with .refutes and soundness predicate MonitorSound"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π] / 同[R]",
+        "验[M, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS",
+        "OBL_FIREWALL1_NO_ETERNAL"
+      ],
+      "cognitive_ir_translation": "凡[upStream, drainMax, T] 有[trGood, trBad : Nat → ConePlantState]：同[窗[T]] trGood trBad 且 conePlantPremise(trGood) 且 (凡 k, 于 T+1+k 坏轨违储/破限) 且 (凡 m : PremiseMonitor 健全于 conePlantUpObs, 凡 t≤T, m.refutes(前缀_t(trBad)) = false)。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Unlike abstract #20, the empirical witness theorem exposes concrete struct fields, truncated Nat subtraction, prefix slicing, and MonitorSound record fields that resist pure combinator compression.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION",
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "W7_WITNESS_CONSTRUCTION: constructs explicit ConePlantState trace witnesses (trGood, trBad) with post-T breach at T+1+k to refute green-light certification. W1_DEPENDENT_TELESCOPE: couples multi-field state/monitor structs (.downReserve, .downBreach, PremiseMonitor, MonitorSound, tracePrefix, upStreamOf) and truncated subtraction.",
+      "spec_v1_1_upgrade_request": "Separate abstract Firewall-1 laws (clean C3+S4 IR) from concrete empirical witness packages (tagged WitnessPkg[ConePlant]) so empirical witnesses need not be expanded inside core IR."
+    },
+    {
+      "global_index": 22,
+      "theorem": "独不推义",
+      "ascii_mirror": "paramIndep_cannot_entail_target",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 565,
+      "line_end": 582,
+      "rosetta_slot": "F2",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Dynamics carrier D : Type u, parameter carrier V : Type v",
+        "Parameterized law «律» : D → V → Prop satisfying 独[«律»] (ParamIndep)",
+        "Target predicate «义» : D → V → Prop (formal Lean seat for Stratum-3 orientation)",
+        "Witnesses d : D, v v₀ : V with «律» d v and ¬ «义» d v₀"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "律[d, v]",
+        "独[律]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_FIREWALL2_NO_ENTAILS"
+      ],
+      "cognitive_ir_translation": "独[律] 且 律[d, v] 且 非[义[d, v₀]] ⇒ 非[凡 d' v', 律[d', v'] → 义[d', v']]。（注：Lean 形式中 «义» : D → V → Prop 为 S5_ORIENTATION 之形式落座。）",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Zero-residual compression: the entire Firewall 2 law maps 1-to-1 onto C4_REIFY (律[d, v]) + C5_COMPOSE_MODAL (独[律], 凡, 非, →) with no scale, context, or structural wall.",
+      "walls_hit": [],
+      "wall_details": "None — fully compressed in Spec v1.",
+      "spec_v1_1_upgrade_request": "None needed for the statement; optionally add an explicit bridge annotation noting S5_ORIENTATION targets instantiate «义» : D → V → Prop across Firewall 2."
+    },
+    {
+      "global_index": 23,
+      "theorem": "四盲合一",
+      "ascii_mirror": "four_blindnesses_unified",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 583,
+      "line_end": 611,
+      "rosetta_slot": "K1",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "(1) Quotient carrier U, R : «际» U, predicates P, C : U → Prop, 同[R], 闭[R]",
+        "(2) Summary map q : S → Q, readout f : S → W, factored judge d : Q → W",
+        "(3) Horizon T : Nat, 窗同[T], monitor M and predicate P over Nat → S",
+        "(4) Parameterized law «律» : D → V → Prop with 独[«律»] and target «义» : D → V → Prop"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "界[π] / 同[R]",
+        "律[d, v]",
+        "而[R, S]",
+        "验[M, T]",
+        "独[律]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS",
+        "OBL_FIREWALL1_NO_ETERNAL",
+        "OBL_FIREWALL2_NO_ENTAILS"
+      ],
+      "cognitive_ir_translation": "(1) 商盲[同[R], 闭[R]] ∧ (2) 读盲[q, f; 界[q]] ∧ (3) 验盲[窗同[T], 闭] ∧ (4) 独不推义[独[律], 义]（四者皆由单一母律 闭不推 实例化并合取封装）。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Each of the 4 clauses compresses sharply on its own (clauses 1, 2, 4 are fully relational/reified; clause 3 uses S3+S4), but the 4-way rank-2 universe-polymorphic conjunction hits the meta-conjunction wall.",
+      "walls_hit": [
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "W8_META_CONJUNCTION_OR_BRIDGE: 4-way meta-level conjunction bundling four independent universally-quantified type-polymorphic theorems (quotient blindness, readout factorization blindness, Firewall 1, Firewall 2).",
+      "spec_v1_1_upgrade_request": "Introduce a schema-level bundle combinator 汇[T₁, ..., Tₙ] (or allow IR lemmas to share a single parameterized master schema 闭不推) instead of flattening rank-2 meta-conjunctions."
+    },
+    {
+      "global_index": 24,
+      "theorem": "验独并锁",
+      "ascii_mirror": "dual_firewall_joint_lock",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 612,
+      "line_end": 622,
+      "rosetta_slot": "F2",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Trace carrier Nat → S, horizon T : Nat, 窗同[T], monitor M and target P",
+        "Dynamics/parameter carriers D, V, law «律» with 独[«律»] and target «义»"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "界[π] / 同[R]",
+        "律[d, v]",
+        "验[M, T]",
+        "独[律]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS",
+        "OBL_FIREWALL1_NO_ETERNAL",
+        "OBL_FIREWALL2_NO_ENTAILS"
+      ],
+      "cognitive_ir_translation": "(闭[窗同[T]] M ∧ 同[窗[T]] tr₁ tr₂ ∧ P tr₁ ∧ 非[P tr₂]) ∧ (独[律] ∧ 律[d, v] ∧ 非[义[d, v₀]]) ⇒ 非[凡 tr, M tr ↔ P tr] ∧ 非[凡 d' v', 律[d', v'] → 义[d', v']]。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Both firewall halves compress cleanly, but pairing Firewall 1 and Firewall 2 into a joint lock theorem is an explicit meta-conjunction wrapper.",
+      "walls_hit": [
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "W8_META_CONJUNCTION_OR_BRIDGE: meta-level conjunction joining two independent firewall conclusions (Firewall 1 prefix-monitor non-equivalence ∧ Firewall 2 parameter-independent non-entailment).",
+      "spec_v1_1_upgrade_request": "Support typed firewall-bundle combinator 锁[F1, F2] in C5_COMPOSE_MODAL for joint dual-firewall assertions."
+    },
+    {
+      "global_index": 25,
+      "theorem": "察转早于三限",
+      "ascii_mirror": "reflective_competing_clocks_iff",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 623,
+      "line_end": 627,
+      "rosetta_slot": "K7",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Record C : CompetingClocks (detect+switch sum vs minimum of three clock bounds)",
+        "Policy type CausalPolicy (π : CausalPolicy)",
+        "Environment-quantified unlock predicate 解锁[C] π and threshold predicate 几[C]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "策[G]",
+        "且/或/非/则/即/凡/有",
+        "解锁[C] (macro)",
+        "几[C] (macro)"
+      ],
+      "obligations_triggered": [
+        "OBL_SELF_REFIT_LOCK"
+      ],
+      "cognitive_ir_translation": "(有[π : 策[因果]] 解锁[C] π) ↔ 几[C]（表层被宏折叠；实质为：察+转 严小于 三限之最小者 ⇔ 存在对一切容许耗损环境有效之因果脱锁策略）。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Surface signature looks deceptively short only because 解锁[C] and 几[C] are opaque Lean domain macros; unpacking them exposes record fields, causal non-anticipativity, and min-clock arithmetic.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE",
+        "W_OTHER"
+      ],
+      "wall_details": "W1_DEPENDENT_TELESCOPE: CompetingClocks and CausalPolicy encapsulate multi-field clock structures and causal environment quantification hidden behind 解锁[C]. W_OTHER: Spec v1 lacks a first-class deadline-race / clock-comparison combinator (察+转 < min(三限)) and causal non-anticipativity qualifier on 策[G].",
+      "spec_v1_1_upgrade_request": "Add S3_SCALE deadline-race operator 早于[t_act, min(τ₁, τ₂, τ₃)] and refine C4_REIFY 策[G] with a causal/non-anticipative context index 顺因策[窗]."
+    },
+    {
+      "global_index": 26,
+      "theorem": "撤接保返",
+      "ascii_mirror": "revocable_handoff_preserves_open_future",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 628,
+      "line_end": 637,
+      "rosetta_slot": "K7",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "State/action carriers S, A, C, B",
+        "Processes P : Process S A, Q : Process C B",
+        "State projection/handoff map π : C → S",
+        "Target family T : (S → Prop) → Prop, open-future modality 返[P, T], revocable handoff predicate «可撤» P Q π s₀ c₀, lifted targets «升标» π T"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π] / 同[R]",
+        "升[f]",
+        "返[P, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "返[P, T] s₀ ∧ 可撤[P, Q, 界[π], s₀, c₀] ⇒ 返[Q, 升[π]^*(T)] c₀。",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Compresses cleanly without S3_SCALE or S4_CONTEXT: pure process/projection dynamics + C4 contravariant target lifting + C5 open-future modality 返[P, T].",
+      "walls_hit": [],
+      "wall_details": "None — purely relational/modal across processes P, Q and projection π : C → S.",
+      "spec_v1_1_upgrade_request": "Add explicit revocable-simulation combinator 撤[P, Q, π] to C5_COMPOSE_MODAL and contravariant target-family lift 升标[π, T] to C4_REIFY."
+    },
+    {
+      "global_index": 27,
+      "theorem": "返大于守",
+      "ascii_mirror": "open_future_strictly_stronger_than_safety",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 638,
+      "line_end": 647,
+      "rosetta_slot": "K7",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Concrete state machine irreversibleBranchProcess with constructors .hub, .collapsed",
+        "Concrete guard safeGuard and target family branchTargets",
+        "Becoming.Viability.Kernel, Reach, and open-future modality 返[P, T]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "及[R] / 所闭[R]",
+        "返[P, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "具象反例机 irreversibleBranchProcess：非[safeGuard .collapsed] ∧ 核[守卫安全] .hub ∧ (凡 g ∈ branchTargets, ∃ u, 及 .hub u ∧ g u) ∧ 非[返[irreversibleBranchProcess, branchTargets] .hub]。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The modal separation concept (Viability.Kernel ∧ reachable targets ⇏ 返) is simple, but the theorem proves strictness via a concrete inductive automaton.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "W7_WITNESS_CONSTRUCTION: relies on concrete inductive constructors (.hub, .collapsed) and explicit finite process irreversibleBranchProcess / safeGuard / branchTargets to witness strict separation between safety kernel and AG EF open future.",
+      "spec_v1_1_upgrade_request": "Add obligation tag OBL_VIABILITY_NOT_OPEN_FUTURE and a dedicated witness-separation marker 析证[守, 返] in Spec v1.1."
+    },
+    {
+      "global_index": 28,
+      "theorem": "复耗必外补",
+      "ascii_mirror": "fed_from_beyond",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 648,
+      "line_end": 655,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Carriers F, C : Type with [DecidableEq C], finite distinct family ds : List C",
+        "Flow L : Becoming.Flow F C and Web W : Becoming.Web F C",
+        "Predicates L.Balances W, L.Dissipative, Distinct ds, L.Around ds t, 0 < L.takers ds t",
+        "External boundary supply predicate 外补[L, ds](t) and temporal bounds T₀, N : Nat"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "所[R]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[L 衡于 W 且 L 耗散 且 异列[ds]]，若 (凡 t≥T₀, 在[L, ds, t]) 且 (凡 N, 有 t≥N, 0 < 取[L, ds, t])，则 凡 N, 非[凡 t≥N, 非[外补[L, ds](t)]]（即 屡得外补）。",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The core physical insight (recurrent dissipation in a balanced finite sub-family forces infinitely-often external inflow) is clear, but Spec v1 lacks boundary-cut flux and GF temporal recurrence operators.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE",
+        "W_OTHER"
+      ],
+      "wall_details": "W1_DEPENDENT_TELESCOPE: indexed Becoming.Flow/Web record fields (Balances, Dissipative, Around, takers) over finite list ds : List C with [DecidableEq C]. W_OTHER: Spec v1 has AG EF (返) and Box (必), but lacks temporal GF (infinitely-often recurrence ∀ N, ∃ t ≥ N) and open-boundary inflow cut (外补[L, ds](t)).",
+      "spec_v1_1_upgrade_request": "Add temporal recurrence modality 屡[P] (GF: ∀ N, ∃ t ≥ N) to C5_COMPOSE_MODAL and open-subcollection external inflow operator 外补[Flow, ds] to C1_PROJ / S3_SCALE."
+    },
+    {
+      "global_index": 29,
+      "theorem": "并溃序守",
+      "ascii_mirror": "concurrent_serial_dichotomy",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 656,
+      "line_end": 700,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Becoming.PolyComposition.ConcurrentSerialWitness.csProc.step",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.st₀",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.stA",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.stB",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.reqA",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.reqB",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.reqB'",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.w₁",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.csGuard",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.concurrentUnguardedProcess",
+        "Becoming.Viability.Kernel",
+        "Becoming.Transactions.fresh",
+        "Becoming.Reconfiguration.reconfigure"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "而[R, S]",
+        "合[R, S]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "单步[csProc, st₀, reqA → stA] ∧ 核[csProc, csGuard](stA) ∧ 单步[csProc, st₀, reqB → stB] ∧ 核[csProc, csGuard](stB) ∧ 并发轨[concurrentOrbit](0↦4, 1↦3, 2↦1, 3↦0) ∧ ¬核[concurrentUnguardedProcess, (· ≥ 3)](orbit 0) ∧ 非新[w₁.installation, reqB.req] ∧ 无重配[reqB', w₁] ∧ (∀ st', ¬csProc.step stA reqB' st') ∧ 核[csProc, csGuard](st₀)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "High-level dichotomy (each request safe alone vs stale-snapshot concurrency collapse vs post-commit reread serialization) is clear, but Spec v1 cannot compress the 14-conjunct concrete witness record, numeric countdown (4→3→1→0), and transaction-freshness API.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "Requires concrete witness state-machine fields (ConcurrentSerialWitness.{csProc, st₀, stA, stB, reqA, reqB, reqB', w₁}), explicit 4-step numeric orbit values (4, 3, 1, 0), and explicit Transactions.fresh / Reconfiguration.reconfigure failure checks.",
+      "spec_v1_1_upgrade_request": "Add explicit concurrency vs post-commit serial-reread combinators (并[P₁, P₂], 序读[R, fresh]) under C5_COMPOSE_MODAL × S4_CONTEXT, plus a WITNESS[name] macro for concrete trace-orbit counterexamples."
+    },
+    {
+      "global_index": 30,
+      "theorem": "中界在粗细间",
+      "ascii_mirror": "boundary_sweet_spot_sandwich",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 701,
+      "line_end": 728,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "GenerativeViability.Partition",
+        "GenerativeViability.classCount",
+        "GenerativeViability.Refines",
+        "GenerativeViability.fiberHeadroom",
+        "GenerativeViability.worstTotalBurden",
+        "GenerativeViability.totalBurden",
+        "GenerativeViability.ExtLt",
+        "GenerativeViability.ExtLe",
+        "Becoming.EndogenousHeadroomDP.ExtNat",
+        "Becoming.EndogenousHeadroomDP.extAdd"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π] / 同[R]",
+        "分[π]",
+        "细[R', R] / 宽[W, C]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "[xs ≠ [] ∧ 单调(ifaceDraw, classCount) ∧ (∃ x ∈ xs, R_max < floor + 分[O_coarse](x).fiberHeadroom) ∧ R_max < floor + ifaceDraw(O_fine) ∧ floor + worstTotalBurden(O_star) ≤ R_max ∧ 细[O_star, O_coarse]] ⇒ (∃ x ∈ xs, R_max < total(O_coarse, x)) ∧ (∀ x ∈ xs, R_max < total(O_fine, x)) ∧ classCount(O_coarse) < classCount(O_star) < classCount(O_fine)",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "C3_QUOTIENT (界, 分, 细) plus S3_SCALE captures the coarse-blindness vs fine-interface-overhead sandwich cleanly, leaving residual parameter plumbing for ExtNat arithmetic, sample list xs, acts, and burden/interface cost functions.",
+      "walls_hit": [],
+      "wall_details": "None",
+      "spec_v1_1_upgrade_request": "Add partition-cost operators 界耗[O] (interface maintenance draw) and 纤裕[O, x] (fiber headroom) under C3_QUOTIENT × S3_SCALE to avoid passing explicit ExtNat/extAdd/List X plumbing."
+    },
+    {
+      "global_index": 31,
+      "theorem": "常律二限步",
+      "ascii_mirror": "pace_law",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 729,
+      "line_end": 734,
+      "rosetta_slot": "K5",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Becoming.Pace.StretchFixes"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "∀ (x ≠ y : O), (N L : 序量 Nat), 辨定[O, N, L] ↔ (2N - 1 ≤ L)",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Single-line biconditional compresses tightly, but intrinsically depends on S3_SCALE counting (N + N - 1 ≤ L) and S4_CONTEXT finite-horizon observation length L inside StretchFixes.",
+      "walls_hit": [],
+      "wall_details": "None",
+      "spec_v1_1_upgrade_request": "Add a bounded-horizon rule-identification operator 辨限[O, N, L] under S4_CONTEXT × S3_SCALE so StretchFixes is not an opaque external predicate."
+    },
+    {
+      "global_index": 32,
+      "theorem": "私探破伪",
+      "ascii_mirror": "private_challenge_catches_facade_before_collapse",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 735,
+      "line_end": 753,
+      "rosetta_slot": "K9",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Becoming.PerformativeRecognition.PlantState",
+        "Becoming.PerformativeRecognition.plantGuard",
+        "Becoming.PerformativeRecognition.auditCatches",
+        "Becoming.PerformativeRecognition.challengeStep",
+        "Becoming.PerformativeRecognition.plantStep",
+        "Becoming.PerformativeRecognition.honestChallengeProc",
+        "Becoming.Viability.Kernel"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "策[G]",
+        "验[M, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "[expected true ≠ expected false ∧ 盲策[facadePolicy] ∧ plantGuard(s)] ⇒ (∃ c : Bool, 验[auditCatches](expected, c, facadePolicy c) = true ∧ 1 ≤ s.sub ∧ 1 ≤ (challengeStep ... s).sub ∧ (2 ≤ s.sub → 1 ≤ (plantStep s (.drain 1)).sub)) ∧ (∀ c : Bool, 验[auditCatches](expected, c, expected c) = false ∧ 核[honestChallengeProc expected c, plantGuard](s))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The core mechanism (blind policy caught by private binary challenge prior to collapse while honest policy passes and preserves viability kernel) maps onto 策/验/核, but the theorem statement hard-wires concrete PlantState, .sub reserve inequalities (1 ≤, 2 ≤), and .drain 1 transitions.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "Anchored to concrete PerformativeRecognition.PlantState, explicit .sub reserve thresholds (1 ≤ s.sub, 2 ≤ s.sub), challengeStep, and plantStep (.drain 1) witness mechanics.",
+      "spec_v1_1_upgrade_request": "Add a private-probe operator 私探[expected, policy] under S4_CONTEXT × C4_REIFY that abstracts binary challenge separation and pre-collapse detection away from concrete PlantState fields."
+    },
+    {
+      "global_index": 33,
+      "theorem": "借复守核",
+      "ascii_mirror": "catalytic_block_gfp_viability",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 754,
+      "line_end": 778,
+      "rosetta_slot": "K11",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "OrderedScale",
+        "DiscreteDissipative",
+        "Interchange",
+        "RightCancellative",
+        "Becoming.Strict",
+        "DiscreteDissipative.toProcess",
+        "DiscreteDissipative.allowedStepRel",
+        "DiscreteDissipative.out",
+        "DiscreteDissipative.sublevel",
+        "补",
+        "耗",
+        "Trace",
+        "闭",
+        "核",
+        "守步",
+        "借复"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "而[R, S]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "[Interchange(M) ∧ RightCancellative(M) ∧ 严增(σ) ∧ 历元步进(Epoch) ∧ s ≤ 补[D] ∧ 耗[D] ≤ d ∧ 整段还清(Σd ≤ Σs) ∧ 段内借限(Σd ≤ B + Σs) ∧ (sublevel(R + B) ⊆ guard) ∧ Epoch(σ 0, x₀) ∧ sublevel(R, x₀)] ⇒ 闭[D.allowedStepRel Allowed](借复) ∧ 核[守步[D.allowedStepRel Allowed, guard]](x₀) ∧ (∀ x', 可达迹(x₀, x') → guard(x'))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Conclusion compresses cleanly via 闭/核/守步, but the 14-hypothesis premise telescope requires OrderedScale algebraic laws (Interchange, RightCancellative) and epoch-indexed borrow/return summation over σ-strides.",
+      "walls_hit": [
+        "W6_MULTISTEP_CATALYTIC",
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "Hits W6_MULTISTEP_CATALYTIC via strict epoch schedule σ, Epoch predicate, bounded intermediate borrowing M.add B (M.sum w s), and full end-of-epoch return M.le (M.sum w d) (M.sum w s); hits W1_DEPENDENT_TELESCOPE via the 14-binder dependent OrderedScale/DiscreteDissipative hypothesis telescope.",
+      "spec_v1_1_upgrade_request": "Introduce an epoch-amortized catalytic block combinator 借复块[D, σ, B] under C2_CONDENSE × S3_SCALE × S4_CONTEXT bundling Epoch, hBorrow (R + B), and hReturn over σ-strides."
+    },
+    {
+      "global_index": 34,
+      "theorem": "二步逾一步",
+      "ascii_mirror": "catalytic_stride_two_strict_separation",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 779,
+      "line_end": 806,
+      "rosetta_slot": "K11",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Becoming.CatalyticBlockViability.catBuf",
+        "Becoming.CatalyticBlockViability.catAllowed",
+        "Becoming.CatalyticBlockViability.catBuf_stride_two_symmetric_laxSim",
+        "Becoming.CatalyticBlockViability.oscRun",
+        "Becoming.LaxSim",
+        "Becoming.SlackDist.nat",
+        "Becoming.Viability.Kernel",
+        "DiscreteDissipative.allowedStepRel",
+        "DiscreteDissipative.toProcess",
+        "DiscreteDissipative.out",
+        "DiscreteDissipative.storage",
+        "DiscreteDissipative.sublevel",
+        "储",
+        "补",
+        "耗",
+        "闭",
+        "核",
+        "守步"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY",
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "设 D := catBuf(B>0), guard(x) := (储[D](x) ≤ R + B): (∃ x u, 允许 ∧ 补 < 耗) ∧ (∀ R', ¬闭[D](sublevel R')) ∧ (¬∃ 储量闭集 I ∋ (R, false), I ⊆ guard) ∧ (∀ 单步非增 LaxSim, ¬(α Δ + ε ≤ Δ)) ∧ (核[守步[D, guard]](R, false) ∧ 二步对称LaxSim满足(α 0 + ε ≤ 0) ∧ 双向核[(R, false), (R, true)] ∧ 振荡活轨 oscRun(2k ↦ (R, false), 2k+1 ↦ (R+B, true)))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Captures the negative-vs-positive separation between 1-step sublevel/LaxSim certificates and 2-step catalytic kernels, but requires inline unpacking of catBuf B, LaxSim fields (α, ε, Epoch), and oscRun parity equations.",
+      "walls_hit": [
+        "W6_MULTISTEP_CATALYTIC",
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "Combines W6_MULTISTEP_CATALYTIC (1-step vs 2-step stride σ LaxSim separation with α Δ + ε ≤ Δ) and W7_WITNESS_CONSTRUCTION (concrete catBuf B on Nat × Bool and alternating 2k / 2k+1 oscRun witness).",
+      "spec_v1_1_upgrade_request": "Add stride-indexed simulation morphism LaxSim[D, R_macro, σ] and stride-separation operator 步距分[k₁, k₂] under C3_QUOTIENT × S4_CONTEXT."
+    },
+    {
+      "global_index": 35,
+      "theorem": "谬证无全合",
+      "ascii_mirror": "contradicts_noGlobal",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 807,
+      "line_end": 814,
+      "rosetta_slot": "K12",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Becoming.Amounts",
+        "Becoming.LinearSystem",
+        "Becoming.Amounts.Additive",
+        "Becoming.LinearSystem.Contradicts",
+        "Becoming.LinearSystem.support",
+        "无全合"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "∀ {S : 线性约束系(M)} {ws : 加性抵消见证(M, N)}, 抵消矛盾[S, ws] → 无全合[S.support]",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Surface statement is brief (Contradicts ws → 无全合 S.support), but all semantic content lives inside algebraic monoid/linear-constraint-system sheaf abstractions absent from Spec v1.",
+      "walls_hit": [
+        "W_OTHER"
+      ],
+      "wall_details": "Algebraic additive linear-constraint / local-to-global sheaf obstruction (Amounts, Amounts.Additive, LinearSystem, Contradicts, 无全合) is neither pure S1_DYNAMICS nor covered by C1..C5 or W1..W8.",
+      "spec_v1_1_upgrade_request": "Add algebraic local-to-global gluing and cancellation-witness combinators (全合[S], 抵证[S, ws]) under S3_SCALE × C3_QUOTIENT, and add an algebraic/sheaf obstruction wall category if needed."
+    },
+    {
+      "global_index": 36,
+      "theorem": "及尽即自证",
+      "ascii_mirror": "lobAt_iff",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 815,
+      "line_end": 819,
+      "rosetta_slot": "K12",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "际",
+        "自证",
+        "尽"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_DIAGONAL_INCOMPLETENESS"
+      ],
+      "cognitive_ir_translation": "∀ (R : 际[S]) (x : S), (∀ P : S → Prop, 自证[R, P](x)) ↔ (局域传递[R](x) ∧ 尽[R](x))",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Sharp, zero-scale, zero-context characterization of Löb modal soundness via local transitivity and converse well-foundedness (尽[R]) using purely S0_CARRIER, S1_DYNAMICS, and S2_STRUCTURE.",
+      "walls_hit": [],
+      "wall_details": "None",
+      "spec_v1_1_upgrade_request": "Promote Lean-native 自证[R, P] (Löb schema 必[R](必[R] P → P) → 必[R] P) and 尽[R] (converse well-foundedness / branch termination) to named operators under C5_COMPOSE_MODAL / C2_CONDENSE."
+    },
+    {
+      "global_index": 37,
+      "theorem": "裕足开界无封",
+      "ascii_mirror": "open_ontology_universal_non_sealing",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 820,
+      "line_end": 840,
+      "rosetta_slot": "K12",
+      "kind": "backend_bridge",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "OpenOntology.OntologyStage",
+        "OpenOntology.nonSealingExtensionStage",
+        "OpenOntology.nonSealingExtensionRefining",
+        "OpenOntology.AdmissibleHandoff",
+        "Becoming.Viability.Kernel",
+        "Reach",
+        "不封"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "及[R] / 所闭[R]",
+        "界[π] / 同[R]",
+        "升[f]",
+        "返[P, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "[核[O.proc, O.fullGuard](s₀) ∧ (∃ a, floor(s₀) + stepDraw(s₀, a) + ifaceDraw(s₀) ≤ reserve(s₀))] ⇒ ∃ 容许交接 h : O ⇀ O', h.pullback = ext.pullback ∧ 不封[ext] ∧ 及[O'.proc](inl s₀, inr unit) ∧ 核[O'.proc, O'.fullGuard](inl s₀) ∧ 核[O'.proc, O'.fullGuard](inr unit) ∧ O.anchorGuard(projState(inl s₀)) ∧ O.anchorGuard(projState(inr unit))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Conceptual statement (one-step headroom yields an anchor-preserving, kernel-preserving, non-sealing extension) is crisp, but the Lean signature exposes dependent OntologyStage/AdmissibleHandoff indices, sum-type injections (.inl/.inr), and pullback.projState equalities.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE",
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "Hits W1_DEPENDENT_TELESCOPE via dependent OntologyStage.{u} and AdmissibleHandoff O O' s₀ (.inl s₀) 0 records plus 7-conjunct projection obligations; hits W7_WITNESS_CONSTRUCTION via explicit sum-type witness (.inl s₀, .inr PUnit.unit) in nonSealingExtensionStage.",
+      "spec_v1_1_upgrade_request": "Add an ontology-extension combinator 开延[O, s₀] under C4_REIFY × C5_COMPOSE_MODAL that encapsulates AdmissibleHandoff, 不封, and anchorGuard preservation over pullback."
+    },
+    {
+      "global_index": 38,
+      "theorem": "码易律不异",
+      "ascii_mirror": "symbol_relabeling_preserves_invariants",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 841,
+      "line_end": 900,
+      "rosetta_slot": "K1",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "互逆",
+        "际",
+        "闭",
+        "及",
+        "核",
+        "守步",
+        "同",
+        "Becoming.保之及"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "逆[R]",
+        "闭[R]",
+        "及[R] / 所闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "界[π] / 同[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "∀ (互逆[f, g] : A ↔ B) (R : 际[A]) (P G : A → Prop), 沿 g 拉回 (R', P', G') ⇒ (闭[R] P ↔ 闭[R'] P') ∧ (及[R] ↔ 及[R'] ∘ f) ∧ (核[守步[R, G]] ↔ 核[守步[R', G']] ∘ f) ∧ (同[R] ↔ 同[R'] ∘ f)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Uses pure S0/S1/S2 without scale or context, but must enumerate and prove invariance for four separate constructions (闭, 及, 核[守步], 同) individually along explicit bijection pullback.",
+      "walls_hit": [
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "Explicitly falls under W8_META_CONJUNCTION_OR_BRIDGE ('arbitrary bijection pullbacks'): proves relabeling invariance by pointwise pullback across four distinct constructors rather than a single structural transport law.",
+      "spec_v1_1_upgrade_request": "Add explicit bijection-transport operator 互逆[f, g] / 拉回[g] and functorial invariance combinator 不变[拉回[g], ·] under C1_PROJ."
+    },
+    {
+      "global_index": 39,
+      "theorem": "无实皆可推",
+      "ascii_mirror": "vacuous_premise_entails_anything",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 901,
+      "line_end": 909,
+      "rosetta_slot": "F1",
+      "kind": "native_proof",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "Carrier α : Type u (pure logical substrate, zero S1 dynamics)",
+        "Predicates H P : α → Prop (vacuous premise vs. arbitrary target)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S2_STRUCTURE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "∀ (H : U → Prop), ((∀ x, ¬H x) → ∀ P x, H x → P x) ∧ ((∃ x₀, H x₀) → ¬∀ x, H x → False)",
+      "compression_class": "FULLY_COMPRESSED",
+      "compression_gain_note": "Already maximally compressed in 4 lines of pure constructive logic over S0_CARRIER and S2_STRUCTURE with zero scale, context, or structural walls.",
+      "walls_hit": [],
+      "wall_details": "None",
+      "spec_v1_1_upgrade_request": null
+    },
+    {
+      "global_index": 40,
+      "theorem": "通而不封",
+      "ascii_mirror": "coherent_yet_unsealed",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 910,
+      "line_end": 940,
+      "rosetta_slot": "K12",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "言",
+        "际",
+        "细",
+        "同",
+        "闭",
+        "OpenOntology.OntologyStage",
+        "OpenOntology.nonSealingExtensionStage",
+        "OpenOntology.nonSealingExtensionRefining",
+        "OpenOntology.AdmissibleHandoff",
+        "Becoming.Viability.Kernel",
+        "Reach",
+        "不封",
+        "自指无全言",
+        "宽界必分盲",
+        "裕足开界无封"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "及[R] / 所闭[R]",
+        "界[π] / 同[R]",
+        "细[R', R] / 宽[W, C]",
+        "指[ψ]",
+        "升[f]",
+        "返[P, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_DIAGONAL_INCOMPLETENESS",
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "合包[自指无全言(¬∀ g, 言[Iff, ψ] g), 宽界必分盲(细[R', R] ∧ 同[R] u₁ u₂ ∧ 分歧P ⇒ 粗闭不可分), 裕足开界无封(核 ∧ 一步余裕 ⇒ 存在不封保锚开放扩展)]",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "In Spec v1 without a native_join package operator, the Lean type re-expands the entire signatures of 自指无全言, 宽界必分盲, and 裕足开界无封 as a 3-way meta-conjunction.",
+      "walls_hit": [
+        "W8_META_CONJUNCTION_OR_BRIDGE",
+        "W1_DEPENDENT_TELESCOPE",
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "Primarily W8_META_CONJUNCTION_OR_BRIDGE (explicit 3-theorem native_join bundle without a unified cross-system theorem); also inherits W1_DEPENDENT_TELESCOPE and W7_WITNESS_CONSTRUCTION from 裕足开界无封.",
+      "spec_v1_1_upgrade_request": "Add a first-class meta-bundle combinator 合包[T₁, T₂, ...] under C5_COMPOSE_MODAL so native_join theorems reference member theorems symbolically rather than duplicating their full dependent signatures."
+    },
+    {
+      "global_index": 41,
+      "theorem": "四盾判真伪",
+      "ascii_mirror": "four_gates_against_fake_symbol_systems",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "line_start": 941,
+      "line_end": 1007,
+      "rosetta_slot": "F1",
+      "kind": "native_join",
+      "expected_axioms": "zero",
+      "pure_dynamics_primitives": [
+        "言",
+        "闭",
+        "窗同",
+        "独",
+        "无实皆可推",
+        "自指无全言",
+        "窗验不证全",
+        "独不推义"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "律[d, v]",
+        "指[ψ]",
+        "验[M, T]",
+        "独[律]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_DIAGONAL_INCOMPLETENESS",
+        "OBL_FIREWALL1_NO_ETERNAL",
+        "OBL_FIREWALL2_NO_ENTAILS"
+      ],
+      "cognitive_ir_translation": "合包[无实皆可推(空前提坍塌 ∧ 见证阻爆), 自指无全言(¬∀ g, 言[Iff, ψ] g), 窗验不证全.2(闭[窗同 T] M ∧ 窗同[T] tr₁ tr₂ ∧ 分岔 P ⇒ ¬(M ↔ P)), 独不推义(独[律] ∧ 律 d v ∧ ¬义 d v₀ ⇒ ¬(∀ d' v', 律 d' v' → 义 d' v'))]",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Each of the four negative gates compresses cleanly into Spec v1 combinators (言, 闭/窗同, 独[律] against S5_ORIENTATION 义), but Spec v1 lacks a meta-bundle combinator so the 4-gate conjunction expands all four quantified bodies.",
+      "walls_hit": [
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "Hits W8_META_CONJUNCTION_OR_BRIDGE: explicit 4-theorem meta-level conjunction packaging 无实皆可推, 自指无全言, the iff-negation half-branch of 窗验不证全, and 独不推义.",
+      "spec_v1_1_upgrade_request": "Add meta-bundle combinator 合包[...] with half-branch projection (半支) under C5_COMPOSE_MODAL so multi-gate firewall packages compose without repeating quantified premises."
+    },
+    {
+      "global_index": 42,
+      "theorem": "正渠不增距",
+      "ascii_mirror": "baseDist_dpi",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 179,
+      "line_end": 186,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "OperationalChannel Φ : State B₁ → State B₂ (generalized morphism / channel)",
+        "State B₁ (normalized positive-cone state subtype)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "者[State]",
+        "凡",
+        "则",
+        "距[B]",
+        "渠[Φ]"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[B₁, B₂ : S3_SCALE(BaseNormSpace(V₁, V₂))] 凡[Φ : S1_DYNAMICS(OperationalChannel B₁ B₂)] 凡[ρ, σ : 者[State B₁]] 则(距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val))",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Compresses into a single universal contraction law once BaseNormSpace (S3_SCALE) and OperationalChannel (S1_DYNAMICS) are assumed, but pure relational dynamics without a real-valued base-norm metric 距[B] and ℝ-linear cone order cannot state distance contraction.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "W1_DEPENDENT_TELESCOPE: B₁ and B₂ depend on bundled [AddCommGroup Vᵢ] [Module ℝ Vᵢ] typeclass instances over universe-polymorphic carriers {V₁ : Type u} {V₂ : Type v}; OperationalChannel B₁ B₂ couples two distinct scale structures across domains, and State B₁ is a normalized cone subtype with coercion .val.",
+      "spec_v1_1_upgrade_request": "Parameterize S1_DYNAMICS channels by source/target scale structures Channel[S3₁, S3₂] and formalize BaseNormSpace[V] as a polymorphic conic metric sort in S3_SCALE with built-in State[B] subtype projection and contraction axiom."
+    },
+    {
+      "global_index": 43,
+      "theorem": "不对易混态不可传",
+      "ascii_mirror": "no_faithful_qubit_pair_broadcasting",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 187,
+      "line_end": 199,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "KrausChannel Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)",
+        "Finite index carrier ι [Fintype ι]",
+        "Bipartite product carrier Fin 2 × Fin 2"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "非",
+        "且",
+        "Trᵣ (partialTraceRightDensity)",
+        "Trₗ (partialTraceLeftDensity)"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "设[ρ := thirdMixture(|0⟩, |+⟩), σ := thirdMixture(|+⟩, |0⟩) : Density(Fin 2)] 凡[ι : Fintype] 凡[Φ : KrausChannel(ι, Fin 2, Fin 2 × Fin 2)] 非(且[Trᵣ(Φ.applyDensity ρ) = ρ, Trₗ(Φ.applyDensity ρ) = ρ, Trᵣ(Φ.applyDensity σ) = σ, Trₗ(Φ.applyDensity σ) = σ])",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Logical quantifier/negation/conjunction skeleton (凡/非/且) translates cleanly, but the theorem fails in classical relational dynamics (where copying is trivial) and depends irreducibly on CPTP Kraus operator sums, bipartite partial traces, and concrete non-commuting qubit mixtures.",
+      "walls_hit": [
+        "W3_OPERATOR_NONCOMMUTATIVE",
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "W3_OPERATOR_NONCOMMUTATIVE: KrausChannel ι (Fin 2) (Fin 2 × Fin 2) operates on complex density matrices via Φ.applyDensity, and requires bipartite tensor carriers (Fin 2 × Fin 2) with partialTraceLeftDensity / partialTraceRightDensity. W7_WITNESS_CONSTRUCTION: Relies on the explicit non-commuting Fin 2 witness pair ρ = thirdMixture zeroQubit plusState and σ = thirdMixture plusState zeroQubit with exact 1/3 and 2/3 convex weights.",
+      "spec_v1_1_upgrade_request": "Add tensor/bipartite carrier constructors S0_TENSOR(A, B), complex operator-channel sort KrausChannel(ι, A, B) in S1_DYNAMICS, partial-trace projection combinators Tr_L / Tr_R in C1_PROJ, and finite-dimensional density-matrix mixture primitives in S3_SCALE."
+    },
+    {
+      "global_index": 44,
+      "theorem": "对易即相通",
+      "ascii_mirror": "comm_eq_zero_iff",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 200,
+      "line_end": 204,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Finite index carrier n [Fintype n]",
+        "Endomorphism composition A * B (non-commutative matrix product)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "即",
+        "易[A, B]"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[n : Fintype] 凡[A, B : Matrix(n, n, ℂ)] 即(易[A, B], A * B = B * A)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Surface form is a minimal equivalence bridge (凡/即), but 易[A, B] (A * B - B * A = 0) depends on the additive inverse and ring multiplication of Matrix n n ℂ rather than pure relational composition 而[R, S].",
+      "walls_hit": [
+        "W3_OPERATOR_NONCOMMUTATIVE"
+      ],
+      "wall_details": "W3_OPERATOR_NONCOMMUTATIVE: Defines commutator vanishing 易[A, B] in terms of complex matrix algebra Matrix n n ℂ (additive subtraction A * B - B * A = 0 and matrix multiplication A * B = B * A), which exceeds boolean relational algebra.",
+      "spec_v1_1_upgrade_request": "Add a LinearOperator[n, ℂ] ring-endomorphism sort to S1_DYNAMICS/S3_SCALE with native commutator predicate Comm[A, B] ↔ A * B = B * A."
+    },
+    {
+      "global_index": 45,
+      "theorem": "非易实证",
+      "ascii_mirror": "pauli_xz_noncommuting",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 205,
+      "line_end": 208,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Concrete 2×2 matrix operators pauliX, pauliZ"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "非",
+        "易[pauliX, pauliZ]"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "非(易[pauliX, pauliZ])",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Syntactically atomic (single negation 非 of 易[pauliX, pauliZ]), yet semantically irreducible to Spec v1 primitives because both pauliX and pauliZ are concrete Fin 2 complex matrix witnesses.",
+      "walls_hit": [
+        "W3_OPERATOR_NONCOMMUTATIVE",
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "W3_OPERATOR_NONCOMMUTATIVE: Requires explicit 2×2 complex matrix multiplication to witness σ_X σ_Z ≠ σ_Z σ_X. W7_WITNESS_CONSTRUCTION: Uses concrete constant witnesses pauliX and pauliZ over Matrix (Fin 2) (Fin 2) ℂ to separate non-commutative from commutative algebras.",
+      "spec_v1_1_upgrade_request": "Provide a Fin 2 complex operator witness primitive library (Pauli basis pauliX, pauliZ) typed under LinearOperator[Fin 2, ℂ] so separation witnesses are first-class IR terms."
+    },
+    {
+      "global_index": 46,
+      "theorem": "无差确可挽",
+      "ascii_mirror": "kl_zero_exact_reversibility",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 209,
+      "line_end": 219,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Finite state spaces X, Y [Fintype X] [Fintype Y]",
+        "Markov transition kernel K : FinKernel X Y",
+        "Forward state pushforward pushKernel K"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "且",
+        "则",
+        "挽[q, K] (Bayesian/Petz recovery)",
+        "klDiv"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[X, Y : Fintype] 凡[p, q : FinDist(X)] 凡[K : FinKernel(X, Y)] 则(且[∀ x, 0 < q.w x, ∀ y, 0 < (pushKernel K q).w y, klDiv p q - klDiv (pushKernel K p) (pushKernel K q) = 0], p = 挽[q, K](pushKernel K p))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Captures the exact-recovery pattern (zero divergence loss implies invertible pushforward under prior-indexed adjoint 挽[q, K]), which is the quantitative analog of relational converse 逆[R], but Spec v1 cannot express real log-sum KL divergence equality or construct Bayesian/Petz recovery maps.",
+      "walls_hit": [
+        "W2_ANALYTIC_CONTINUUM",
+        "W3_OPERATOR_NONCOMMUTATIVE"
+      ],
+      "wall_details": "W2_ANALYTIC_CONTINUUM: Uses real-valued klDiv (involving Real.log sums and exact real subtraction ΔKL = 0) and strict positivity witnesses (0 < q.w x, 0 < (pushKernel K q).w y). W3_OPERATOR_NONCOMMUTATIVE: Per Spec v1 wall taxonomy, Petz/Bayesian recovery maps 挽[q, K] sit in the channel-recovery wall; here 挽[q, K] is the classical finite-kernel Bayes/Petz transpose inverse of pushKernel K.",
+      "spec_v1_1_upgrade_request": "Extend S3_SCALE with FinDist[X] (with FullSupport predicate), FinKernel[X, Y], and divergence functional KL : FinDist × FinDist → ℝ, and add a prior-indexed recovery combinator Recover[q, K] (generalizing C1_PROJ converse 逆[R] to stochastic/quantum channels)."
+    },
+    {
+      "global_index": 47,
+      "theorem": "险差即熵",
+      "ascii_mirror": "dv_gap_eq_kl",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 220,
+      "line_end": 225,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Finite support S : Finset U over carrier U"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "且",
+        "则",
+        "险[S, π, ℓ](θ)",
+        "势[S, π, ℓ](θ, q)",
+        "倾[S, π, ℓ, θ]",
+        "熵[S]"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[U] 凡[S : Finset U] 凡[π, ℓ, q : U → ℝ] 凡[θ : ℝ] 则(且[IsFullSupportPrior S π, IsSimplexDist S q, 0 < θ], 险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ]))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "No relational transition R appears at all; this is a pure real-analytic Donsker–Varadhan variational duality identity between exponential cumulant generating functional 险, variational objective 势, Gibbs tilt 倾, and KL entropy 熵.",
+      "walls_hit": [
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "W2_ANALYTIC_CONTINUUM: Depends on ℝ-valued observables ℓ : U → ℝ, inverse-temperature parameter θ : ℝ (0 < θ) with scalar division (1 / θ), exponential Gibbs tilting 倾[S, π, ℓ, θ] (Real.exp), log-sum-exp cumulant 险, and KL divergence 熵[S].",
+      "spec_v1_1_upgrade_request": "Add an information-thermodynamic sub-algebra to S3_SCALE with Simplex[S], FullSupportPrior[S], temperature parameter θ ∈ (0, ∞], Gibbs tilt Tilt[π, ℓ, θ], CGF 险, DV variational objective 势, and KL 熵."
+    },
+    {
+      "global_index": 48,
+      "theorem": "自由能即相对熵",
+      "ascii_mirror": "free_energy_eq_divergence",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 226,
+      "line_end": 230,
+      "rosetta_slot": "K6",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Finite index support s : Finset ι over carrier ι"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "潜[s](q, p)",
+        "熵[s](q, p)"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[ι] 凡[s : Finset ι] 凡[q, p : ι → ℝ] (潜[s](q, p) = 熵[s](q, p))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "At the surface it is a single universal identity 潜[s](q, p) = 熵[s](q, p) over S3_SCALE functionals, but both 潜 (free energy potential) and 熵 (KL divergence) expand to real-valued Finset sums with Real.log over ι → ℝ.",
+      "walls_hit": [
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "W2_ANALYTIC_CONTINUUM: Equates two real-valued logarithmic sum functionals (free energy 潜[s] and KL divergence 熵[s]) over arbitrary weight maps q p : ι → ℝ, requiring Real.log algebra and Finset.sum over ℝ.",
+      "spec_v1_1_upgrade_request": "Include FreeEnergy[s](q, p) (潜) as a first-class S3_SCALE functional alongside KL[s](q, p) (熵) with built-in Energy-minus-Entropy rewrite laws."
+    },
+    {
+      "global_index": 49,
+      "theorem": "趋拐缓升",
+      "ascii_mirror": "stationary_variance_tendsto",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 231,
+      "line_end": 236,
+      "rosetta_slot": "K10",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Autoregressive damping parameter family a ↦ 缓[a, s]"
+      ],
+      "sorts_used": [
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "凡",
+        "则",
+        "缓[a, s]",
+        "Filter.Tendsto"
+      ],
+      "obligations_triggered": [],
+      "cognitive_ir_translation": "凡[s : ℝ] 则(0 < s, Filter.Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (Set.Iio 1)) Filter.atTop)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Pure critical-slowing-down limit theorem on ℝ; Spec v1 has no filter topology, one-sided neighborhood nhdsWithin 1 (Set.Iio 1), or Filter.atTop divergence primitives.",
+      "walls_hit": [
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "W2_ANALYTIC_CONTINUUM: Directly states Filter.Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (Set.Iio 1)) Filter.atTop over ℝ topology, which relies on Mathlib Filter, nhdsWithin, Set.Iio, and atTop.",
+      "spec_v1_1_upgrade_request": "Add asymptotic/topological limit combinators (Tendsto[f, nhdsWithin(x₀, < x₀), atTop]) over continuous parameter families in S3_SCALE / S4_CONTEXT."
+    },
+    {
+      "global_index": 50,
+      "theorem": "小耦环守核",
+      "ascii_mirror": "quadratic_small_gain_certifies_kernel",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 237,
+      "line_end": 249,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Component transition systems C₁ : RelDissipative X₁ ℝ ℝ, C₂ : RelDissipative X₂ ℝ ℝ",
+        "Cross-feedback coupled process 交耦[C₁, C₂] on X₁ × X₂",
+        "Invariant predicate guard : X₁ × X₂ → Prop"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C1_PROJ",
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "相[C₁, C₂] (交耦)",
+        "核[·, guard] (维)",
+        "者[耦储 ≤ R]",
+        "凡",
+        "且",
+        "则",
+        "耦储[C₁, C₂, γ₁, γ₂]"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "凡[X₁, X₂] 凡[C₁, C₂ : Dissipative(Xᵢ, ℝ, ℝ)] 凡[γ₁, γ₂, R : ℝ] 凡[guard : X₁ × X₂ → Prop] 凡[x : X₁ × X₂] 则(且[0 ≤ γ₁, 0 ≤ γ₂, γ₁ * γ₂ ≤ 1, ∀ u y, C₁.supplyRate u y ≤ γ₁²u² - y², ∀ u y, C₂.supplyRate u y ≤ γ₂²u² - y², ∀ z, 耦储[C₁, C₂, γ₁, γ₂](z) ≤ R → guard z, 耦储[C₁, C₂, γ₁, γ₂](x) ≤ R], 维[交耦[C₁, C₂], guard](x))",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "The outer dynamical conclusion compresses cleanly into cyclic coupling (相/交耦) feeding the greatest-fixed-point viability kernel (核/维) via a storage sublevel guard, directly discharging OBL_CYCLIC_GAIN_DISSIPATIVITY; however, the inner certification premises require quadratic real supply-rate inequalities and real weighted storage.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE",
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "W1_DEPENDENT_TELESCOPE: Dependent RelDissipative Xᵢ ℝ ℝ bundles (each carrying transition relation, supplyRate, storage, and dissipation law) plus a 9-premise hypothesis telescope (hγ₁, hγ₂, hProd, hSup₁, hSup₂, hGuard, hx). W2_ANALYTIC_CONTINUUM: Real-ordered-ring arithmetic (γ₁ * γ₂ ≤ 1, quadratic supply rates γᵢ ^ 2 * u ^ 2 - y ^ 2, and weighted real storage sublevel 耦储 ≤ R), though without topological limits or transcendence.",
+      "spec_v1_1_upgrade_request": "Promote DissipativeModule[X, U, Y, S3] to a composite S1_DYNAMICS+S3_SCALE sort and add a typed SmallGainCert[C₁, C₂, γ₁, γ₂] rule in C5_COMPOSE_MODAL that discharges OBL_CYCLIC_GAIN_DISSIPATIVITY under γ₁ * γ₂ ≤ 1 directly into 维[交耦[C₁, C₂], 耦储 ≤ R]."
+    },
+    {
+      "global_index": 51,
+      "theorem": "逾耦环必逸",
+      "ascii_mirror": "small_gain_gt_one_escapes",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "line_start": 250,
+      "line_end": 285,
+      "rosetta_slot": "K2",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Coupled explicit gain loop 交耦[gainComp γ₁, gainComp γ₂] on ℝ × ℝ",
+        "Reachability relation Becoming.Reach",
+        "Viability kernel 维[·, ·]"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "相[gainComp γ₁, gainComp γ₂] (交耦)",
+        "及[R] (Becoming.Reach)",
+        "核[·] (维)",
+        "非",
+        "且",
+        "有",
+        "凡",
+        "则"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "凡[γ₁, γ₂, w₁, w₂, R : ℝ] 凡[x₀ : ℝ × ℝ] 则(且[0 < γ₁, 0 < γ₂, 1 < γ₁ * γ₂, x₀ ≠ (0, 0), 0 < w₁, 0 < w₂], 且[有[k : Nat, 且[及[交耦[gainComp γ₁, gainComp γ₂]](x₀, (gainLoopRun γ₁ γ₂ x₀).state (2 * k)), R < w₁ * storage₁((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * storage₂((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2]], 非(维[交耦[gainComp γ₁, gainComp γ₂], fun x => w₁ * storage₁ x.1 + w₂ * storage₂ x.2 ≤ R](x₀))])",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The reachability-versus-kernel-refutation duality (∃ k, Reach ∧ R < W(x₂ₖ)) ∧ ¬ Kernel compresses conceptually via C2_CONDENSE (及 vs 非(核)) as the sharp converse failure of OBL_CYCLIC_GAIN_DISSIPATIVITY, yet the theorem relies irreducibly on explicit ℝ × ℝ witness components (gainComp, gainLoopRun), 2 * k round-trip stride indexing, and unbounded real geometric growth.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION",
+        "W2_ANALYTIC_CONTINUUM",
+        "W6_MULTISTEP_CATALYTIC"
+      ],
+      "wall_details": "W7_WITNESS_CONSTRUCTION: Constructs explicit concrete counterexample systems gainComp γ₁, gainComp γ₂ on ℝ × ℝ with x₀ ≠ (0, 0) and explicit trajectory trace (gainLoopRun γ₁ γ₂ x₀).state. W2_ANALYTIC_CONTINUUM: Relies on positive real weights w₁, w₂ > 0, arbitrary real threshold R : ℝ, and Archimedean/geometric growth when 1 < γ₁ * γ₂. W6_MULTISTEP_CATALYTIC: Requires two-step round-trip stride indexing (2 * k) along the alternating feedback trace to extract monotonic divergence.",
+      "spec_v1_1_upgrade_request": "Support concrete witness-component constructors (GainComp[γ]), step-indexed run traces Run.state(stride * k) in S4_CONTEXT, and a converse small-gain instability rule for OBL_CYCLIC_GAIN_DISSIPATIVITY when γ₁ * γ₂ > 1."
+    },
+    {
+      "global_index": 52,
+      "theorem": "守信即有策",
+      "ascii_mirror": "winningBelief_iff_exists_safe_obs_policy",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 172,
+      "line_end": 177,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "X : Type u (latent state carrier)",
+        "Act : Type v (action carrier)",
+        "Obs : Type w (observation carrier)",
+        "B₀ : Set X (initial belief subset)",
+        "G : POGame X Act Obs (partially observable game transition/observation relation)",
+        "ObsPolicy Obs Act (observation-indexed policy)",
+        "信核[G] (winning belief kernel)",
+        "守策[G, B₀] π (safe non-deadlock observation policy)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "守步[R, G]",
+        "界[π] / 同[R]",
+        "分[π]",
+        "策[G]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "∀ B₀ : S0(Set X), B₀ ∈ 核[信][G : S1(POGame X Act Obs)] ↔ 有 π : 策[G, 窗[Obs → Act]], 必_守步[G, B₀](π)",
+      "compression_class": "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+      "compression_gain_note": "Compresses well into belief-space kernel 核[F] + observation policy reification 策[G] + modal safety 守步[R, G] under S4_CONTEXT (Obs interface). However, lifting Set X to Set (Set X) and alternating ∃_Act ∀_Nature quantifiers inside POGame bends Spec v1's flat 1-relation S1_DYNAMICS.",
+      "walls_hit": [
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "POGame X Act Obs packs an alternating two-player (controller action vs latent nature/observation) transition system, and 信核[G] operates on lifted belief sets Set X rather than ground states X, requiring power-set belief lifting and angelic/demonic step alternation not explicit in Spec v1.",
+      "spec_v1_1_upgrade_request": "Add explicit belief-lift sort/combinator 信集[X] (epistemic quotient fiber over Obs) and two-sided game step operator 博步[Act, Nature] distinguishing controllable Act choices from adversarial/latent X resolutions."
+    },
+    {
+      "global_index": 53,
+      "theorem": "余足探乃守",
+      "ascii_mirror": "probe_resolution_reserve_iff",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 178,
+      "line_end": 185,
+      "rosetta_slot": "K3",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "floor : Nat (minimum reserve threshold)",
+        "probeDraw : Nat (probe consumption cost)",
+        "res : Nat (initial reserve)",
+        "probeInitBelief res (initial belief in probe game)",
+        "probeGame floor probeDraw (concrete POGame instance)",
+        "信核[probeGame floor probeDraw] (winning belief kernel)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C3_QUOTIENT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "界[π] / 同[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "∀ floor probeDraw res : S3(Nat), probeInitBelief(res) ∈ 核[信][probeGame(floor, probeDraw)] ↔ floor + probeDraw ≤ res",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The outer iff between winning-kernel membership and reserve sufficiency reads cleanly at the S2_STRUCTURE / S3_SCALE boundary, but the theorem's substance depends on unfolding the concrete state machine probeGame and Nat additive reserve arithmetic.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION"
+      ],
+      "wall_details": "probeGame floor probeDraw and probeInitBelief res are concrete inductive/parametric POGame constructors whose winning-belief equivalence reduces to exact Nat additive conservation floor + probeDraw ≤ res; pure cognitive combinators cannot derive this arithmetic tight bound without unfolding the witness transition table.",
+      "spec_v1_1_upgrade_request": "Add parametric witness-game constructor slot 例构[probeGame] and additive reserve-threshold bridge 储耗限[floor + draw ≤ res] in S3_SCALE."
+    },
+    {
+      "global_index": 54,
+      "theorem": "自复即共衡",
+      "ascii_mirror": "mem_selfGenSet_iff_ppe",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 186,
+      "line_end": 194,
+      "rosetta_slot": "K8",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "n : ℕ (player count)",
+        "A : Fin n → Type (per-player finite nonempty action family)",
+        "Y : Type (finite public signal type)",
+        "G : PublicGame n A Y (discounted repeated public-monitoring game)",
+        "v₀ : BoxVec n G.bound (bounded n-player payoff vector)",
+        "自复[G, 1] (1-step APS self-generating payoff set)",
+        "σ : PublicStrategy G (history-indexed public strategy profile)",
+        "V : List Y → BoxVec n G.bound (history-indexed continuation value map)",
+        "共衡[G](σ, V) (guardian-free public perfect equilibrium)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "策[G]",
+        "相[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "v₀ ∈ 自复_核[G, 1] ↔ 有 (σ : 策[G, 窗[List Y]]) (V : 窗[List Y] → S3(BoxVec n G.bound)), V([]) = v₀ ∧ 相_共衡[G](σ, V)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "APS self-generation conceptually mirrors C2_CONDENSE (fixed-point set) paired with C4_REIFY (history-indexed strategy), but Spec v1 lacks multi-agent indexed action profiles, continuation-value promise maps, and single-period incentive compatibility.",
+      "walls_hit": [
+        "W4_GAME_EQUILIBRIUM",
+        "W1_DEPENDENT_TELESCOPE",
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "Hits W4 directly via PublicGame n A Y, PublicStrategy G, continuation values V : List Y → BoxVec n G.bound, and PPE 共衡[G](σ, V); hits W1 via dependent action family A : Fin n → Type with per-player [Fintype (A i)] [Nonempty (A i)] and BoxVec n G.bound; hits W2 via real-valued payoff vectors over ℝ.",
+      "spec_v1_1_upgrade_request": "Add multi-agent product carrier 群[i : Fin n, A i], promise-keeping continuation map 续值[List Y → BoxVec], and APS 1-step self-generation combinator 自复[G, δ] enforcing per-player unilateral incentive compatibility."
+    },
+    {
+      "global_index": 55,
+      "theorem": "单偏止多偏",
+      "ascii_mirror": "one_shot_deviation_principle",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 195,
+      "line_end": 204,
+      "rosetta_slot": "K8",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "n : ℕ, A : Fin n → Type, Y : Type, G : PublicGame n A Y",
+        "σ σ' : PublicStrategy G (baseline and deviating strategy profiles)",
+        "V : List Y → BoxVec n G.bound (PPE continuation value map)",
+        "共衡[G](σ, V) (PPE hypothesis)",
+        "i : Fin n (deviating player)",
+        "∀ h j, j ≠ i → σ' h j = σ h j (unilateral multi-period deviation)",
+        "h : List Y (public history)",
+        "v' : Fin n → ℝ (realized payoff vector)",
+        "InfiniteReturn G σ' h v' (infinite-horizon discounted expected return)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "策[G]",
+        "相[R]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "[相_共衡[G](σ, V) ∧ (∀ h j, j ≠ i → σ' h j = σ h j) ∧ 无尽折返[G](σ', h, v')] → v' i ≤ (V h).1 i",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The structural moral—local one-period IC implies global multi-period deviation deterrence—resembles C2_CONDENSE (step invariance implies all-step invariance), but proving it requires infinite-horizon discounted summation and unilateral profile substitution.",
+      "walls_hit": [
+        "W4_GAME_EQUILIBRIUM",
+        "W1_DEPENDENT_TELESCOPE",
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "Hits W4 via unilateral multi-period deviation (∀ h j, j ≠ i → σ' h j = σ h j), PPE premise 共衡[G](σ, V), and coordinate return inequality v' i ≤ (V h).1 i; hits W1 via dependent A : Fin n → Type and subtype projection (V h).1 i; hits W2 via infinite-horizon discounted return InfiniteReturn G σ' h v' over ℝ.",
+      "spec_v1_1_upgrade_request": "Add unilateral profile-restriction combinator 单偏[σ, i, σ'] and infinite-horizon discounted return operator 无尽折返[G, σ, h, v'] in S1_DYNAMICS × S3_SCALE."
+    },
+    {
+      "global_index": 56,
+      "theorem": "折足自协",
+      "ascii_mirror": "coop_in_selfGenSet_iff_ge_crit",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 205,
+      "line_end": 212,
+      "rosetta_slot": "K8",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "P : GuardedCommons2Spec (2-player guarded commons parameters g, γ, δ)",
+        "gc2CoopVec P (full-cooperation payoff vector)",
+        "gc2Game P (concrete 2-player PublicGame instance)",
+        "自复[gc2Game P, 1] (1-step self-generating set)",
+        "折限(P.g, P.γ) ≤ P.δ (critical discount factor inequality)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "核[F]",
+        "相[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "∀ P : S0(GuardedCommons2Spec), gc2CoopVec(P) ∈ 自复_核[gc2Game(P), 1] ↔ 折限(P.g, P.γ) ≤ P.δ",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Cleanly states an exact cooperation-sustainability threshold, but relies entirely on unfolding the concrete 2-player GuardedCommons2Spec payoff matrix and solving its real-valued discount inequality.",
+      "walls_hit": [
+        "W4_GAME_EQUILIBRIUM",
+        "W7_WITNESS_CONSTRUCTION",
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "Hits W4 via discount threshold 折限(P.g, P.γ) ≤ P.δ for PPE cooperation sustainability; hits W7 via concrete 2-player game instance gc2Game P / gc2CoopVec P; hits W2 via real-valued algebraic threshold 折限(P.g, P.γ) in ℝ.",
+      "spec_v1_1_upgrade_request": "Add parametric 2-player game witness constructor 公地例[g, γ, δ] and critical-discount order predicate 折限[g, γ] ≤ δ in S3_SCALE."
+    },
+    {
+      "global_index": 57,
+      "theorem": "正鞅随限误",
+      "ascii_mirror": "anytime_ville_inequality",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 213,
+      "line_end": 222,
+      "rosetta_slot": "K9",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Obs : Type* [Fintype Obs] (finite observation alphabet)",
+        "K : List Obs → ObservationalFidelity.FinDist Obs (history-dependent finite transition kernel)",
+        "M : List Obs → ℝ (real-valued trace process)",
+        "α : ℝ with 0 < α (significance level)",
+        "IsNonnegSupermartingale K M (nonnegative supermartingale property)",
+        "M [] ≤ 1 (initial value bound)",
+        "T : ℕ (finite observation horizon)",
+        "穿障[M, 1 / α] (barrier-crossing trace event)",
+        "阶率[K, T](穿障[M, 1 / α], []) (T-step cylinder/tree probability)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "验[M, T]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_FIREWALL1_NO_ETERNAL"
+      ],
+      "cognitive_ir_translation": "[0 < α ∧ 非负上鞅[K](M) ∧ M([]) ≤ 1] → ∀ T : 窗[ℕ], 阶率[K, T](穿障[M, 1/α], []) ≤ α",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Captures Firewall-1 anytime finite-horizon testing (验[M, T]), yet Spec v1 has no formal stochastic kernel K : List Obs → FinDist Obs, no conditional expectation for supermartingales, and no trace-tree measure pushforward 阶率[K, T].",
+      "walls_hit": [
+        "W5_STOCHASTIC_MEASURE",
+        "W2_ANALYTIC_CONTINUUM"
+      ],
+      "wall_details": "Hits W5 directly via history-dependent FinDist kernel K, IsNonnegSupermartingale K M, barrier-hitting event 穿障[M, 1/α], and finite-horizon tree probability 阶率[K, T]; hits W2 via ℝ-valued process M : List Obs → ℝ and real division 1 / α.",
+      "spec_v1_1_upgrade_request": "Add stochastic trace kernel 随机核[List Obs → 率(Obs)], supermartingale predicate 上鞅[K, M], barrier-crossing event 穿障[M, U], and T-step tree measure 阶率[K, T](E, h) in S1_DYNAMICS × S3_SCALE × S4_CONTEXT."
+    },
+    {
+      "global_index": 58,
+      "theorem": "止时不低于熵率",
+      "ascii_mirror": "wald_chernoff_lower_bound",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 223,
+      "line_end": 238,
+      "rosetta_slot": "K9",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Act Obs : Type [Fintype Act] [Nonempty Act] [Fintype Obs]",
+        "P₁ P₀ : Act → ObservationalFidelity.FinDist Obs (alternative & null action-observation kernels)",
+        "ActionAbsCont P₁ P₀ (action-wise absolute continuity)",
+        "test : SeqTest Act Obs (adaptive sequential test)",
+        "T : ℕ (truncation horizon)",
+        "αBar βBar : ℝ (Type-I and Type-II error bounds)",
+        "alarmProb P₀ test [] T ≤ αBar, 1 - alarmProb P₁ test [] T ≤ βBar, αBar + βBar ≤ 1",
+        "极熵(P₁, P₀) (supremum action KL divergence)",
+        "误熵(1 - βBar, αBar) (binary error KL divergence)",
+        "止时[P₁, test, T] (truncated expected stopping time under P₁)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C3_QUOTIENT",
+        "C4_REIFY",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "界[π] / 同[R]",
+        "策[G]",
+        "验[M, T]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_FIREWALL1_NO_ETERNAL",
+        "OBL_QUOTIENT_BLINDNESS"
+      ],
+      "cognitive_ir_translation": "[绝对连续(P₁, P₀) ∧ 警率[P₀, test, T] ≤ αBar ∧ 1 - 警率[P₁, test, T] ≤ βBar ∧ αBar + βBar ≤ 1 ∧ 0 < 极熵(P₁, P₀)] → 误熵(1 - βBar, αBar) / 极熵(P₁, P₀) ≤ 止时[P₁, test, T]",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Expresses a fundamental Firewall-1 adaptive detection limit (empirical separation costs expected time proportional to binary error-KL over action-KL), but requires adaptive stopping-time measure theory and real-analytic KL inequalities completely outside Spec v1.",
+      "walls_hit": [
+        "W5_STOCHASTIC_MEASURE",
+        "W2_ANALYTIC_CONTINUUM",
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "Hits W5 via adaptive SeqTest Act Obs, alarmProb, ActionAbsCont P₁ P₀, and truncated expected stopping time 止时[P₁, test, T]; hits W2 via binary KL 误熵(1 - βBar, αBar), action-supremum KL 极熵(P₁, P₀) (Real.log), and real division; hits W1 via multi-hypothesis action-indexed distribution bundle P₁, P₀ : Act → FinDist Obs with five coupled premises.",
+      "spec_v1_1_upgrade_request": "Add adaptive sequential test sort 序检[Act, Obs], expected stopping-time functional 止时[P, test, T], alarm probability 警率[P, test, T], and KL primitives 极熵 / 误熵 / 绝对连续 in S3_SCALE × S4_CONTEXT."
+    },
+    {
+      "global_index": 59,
+      "theorem": "势障限穿率",
+      "ascii_mirror": "crossing_le_exp_of_dvObjective",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 239,
+      "line_end": 253,
+      "rosetta_slot": "K10",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "Obs : Type* [Fintype Obs]",
+        "K : List Obs → ObservationalFidelity.FinDist Obs (history-dependent stochastic kernel)",
+        "V : List Obs → ℝ (real-valued potential function)",
+        "U β : ℝ (barrier threshold and inverse-temperature parameter, 0 < β)",
+        "穿障[V, U] (barrier-crossing event)",
+        "IsFullSupportPrior Finset.univ (fun o => (K h).w o)",
+        "IsSimplexDist Finset.univ q, dvObjective Finset.univ (K h).w (V(·::h) - V h) β q ≤ 0",
+        "T : ℕ",
+        "阶率[K, T](穿障[V, U], []) ≤ Real.exp (-β * (U - V []))"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "守步[R, G]",
+        "验[M, T]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_FIREWALL1_NO_ETERNAL",
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "[0 < β ∧ (∀ h, ¬ 穿障[V, U] h → 满支(K h) ∧ ∀ q ∈ Δ(Obs), dvObjective(K h, ΔV h, β, q) ≤ 0)] → ∀ T : 窗[ℕ], 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Cleanly bridges Donsker-Varadhan variational dissipativity (dvObjective ≤ 0 before crossing) to exponential barrier-crossing suppression via Ville's inequality (#57), but hits both stochastic measure and real exponential/KL variational walls.",
+      "walls_hit": [
+        "W5_STOCHASTIC_MEASURE",
+        "W2_ANALYTIC_CONTINUUM",
+        "W1_DEPENDENT_TELESCOPE"
+      ],
+      "wall_details": "Hits W5 via stopped/uncrossed history guard ¬ 穿障[V, U] h, stochastic kernel K, and tree probability 阶率[K, T]; hits W2 via Real.exp (-β * (U - V [])), dvObjective (simplex KL variational inequality in ℝ), and 0 < β; hits W1 via doubly nested quantifier ∀ h, ¬ 穿障[V, U] h → ∀ q, IsSimplexDist ... → dvObjective ... ≤ 0.",
+      "spec_v1_1_upgrade_request": "Add simplex-variational DV drift predicate 变分势[K, ΔV, β] ≤ 0 and exponential-tilt martingale bridge 指数穿障界[V, U, β] connecting OperationalSpace.DonskerVaradhan (S3_SCALE) to finite-horizon trace measure 阶率[K, T] (W5)."
+    },
+    {
+      "global_index": 60,
+      "theorem": "协步界守核",
+      "ascii_mirror": "moving_target_sgd_certifies_kernel",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 254,
+      "line_end": 269,
+      "rosetta_slot": "K10",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "d : ℕ, μ L η b_noise δ_drift R : ℝ (dimension, cocoercivity, step size, noise, drift, ball radius)",
+        "gradAt : (Fin d → ℝ) → (Fin d → ℝ) → (Fin d → ℝ) (moving-target gradient field)",
+        "IsMuLCocoercive μ L (gradAt wStar) wStar (star μ-L cocoercivity)",
+        "步缩(μ, L, η) * R + (η * b_noise + δ_drift) ≤ R (contraction-plus-disturbance absorption)",
+        "movingTargetProcess gradAt η b_noise δ_drift (viable process)",
+        "trackingGuard R (ball invariant predicate)",
+        "Becoming.Viability.Certificate, 追核[gradAt, η, b_noise, δ_drift, R] (viable kernel)",
+        "dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ), admissibleDisturbance b_noise δ_drift (dist t)",
+        "Becoming.Viability.history (movingTargetLaw gradAt η) s dist t"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE",
+        "S4_CONTEXT"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "闭[R]",
+        "核[F]",
+        "守步[R, G]",
+        "AA叠字",
+        "相[R]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "[μ ≤ L ∧ 0 ≤ η ∧ (∀ w*, 协强[μ, L](gradAt w*, w*)) ∧ 步缩(μ, L, η) * R + (η * b_noise + δ_drift) ≤ R] → 闭_证[trackingGuard R] ∧ (trackingGuard R ⊆ 核[追]) ∧ (∀ s ∈ trackingGuard R, ∀ adm dist, 必_步步(trackingGuard R ∘ history))",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "The relational viability conclusion (Certificate → inclusion in 追核 → all-time history invariance) compresses cleanly into C2_CONDENSE (闭/核/守步), demonstrating the compositional ladder; however, proving the one-step ball absorption relies on Euclidean inner-product cocoercivity and contraction algebra in ℝ^d.",
+      "walls_hit": [
+        "W2_ANALYTIC_CONTINUUM",
+        "W1_DEPENDENT_TELESCOPE",
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "Hits W2 via Euclidean vector space Fin d → ℝ, star μ-L cocoercivity IsMuLCocoercive, and real contraction factor 步缩(μ, L, η) * R + (η * b_noise + δ_drift) ≤ R; hits W1 via 6 scalar parameters {d μ L η b_noise δ_drift R} and stream quantifier dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ); hits W8 via 3-part meta-conjunction bridging Becoming.Viability.Certificate, 追核 inclusion, and explicit trace history invariance.",
+      "spec_v1_1_upgrade_request": "Add Euclidean normed carrier 欧氏[d] and contraction-absorption inequality 缩吸[ρ, R, ε] (ρ * R + ε ≤ R) in S3_SCALE, plus disturbed-law viability bridge 扰核证[law, adm, G] collapsing the 3-way viability conjunction."
+    },
+    {
+      "global_index": 61,
+      "theorem": "逾步必逸",
+      "ascii_mirror": "sgd_overshoot_diverges_wall",
+      "split_file": "daoli-l2/DaoliNativeSynthesis.lean",
+      "line_start": 270,
+      "line_end": 303,
+      "rosetta_slot": "K10",
+      "kind": "backend_bridge",
+      "expected_axioms": "standard",
+      "pure_dynamics_primitives": [
+        "L η : ℝ with 0 < L and 2 / L < η (overshoot step-size regime)",
+        "w₀ wStar : Fin 1 → ℝ with w₀ ≠ wStar (1D initial and target states)",
+        "quad1DGrad L wStar (concrete 1D quadratic gradient field)",
+        "IsMuLCocoercive L L (quad1DGrad L wStar) wStar",
+        "iterGradStep (quad1DGrad L wStar) η w₀ t (t-step gradient iteration)",
+        "eucNorm (Euclidean norm on Fin 1 → ℝ)",
+        "|1 - η * L| ^ t * eucNorm (w₀ - wStar) (exact geometric divergence factor)"
+      ],
+      "sorts_used": [
+        "S0_CARRIER",
+        "S1_DYNAMICS",
+        "S2_STRUCTURE",
+        "S3_SCALE"
+      ],
+      "combinators_used": [
+        "C2_CONDENSE",
+        "C5_COMPOSE_MODAL"
+      ],
+      "specific_operators": [
+        "AA叠字",
+        "相[R]",
+        "必[R]",
+        "且/或/非/则/即/凡/有"
+      ],
+      "obligations_triggered": [
+        "OBL_CYCLIC_GAIN_DISSIPATIVITY"
+      ],
+      "cognitive_ir_translation": "[0 < L ∧ 2/L < η ∧ w₀ ≠ wStar] → 协强[L, L](quad1DGrad L wStar) ∧ (∀ t, ‖x_t - w*‖ = |1 - η*L|^t ‖w₀ - w*‖) ∧ (∀ t, ‖x_t - w*‖ < ‖x_{t+1} - w*‖) ∧ (∀ R, 有 t, R < ‖x_t - w*‖)",
+      "compression_class": "STRUCTURALLY_RESIDUAL_WALL",
+      "compression_gain_note": "Serves as the sharp Rule-2 refutation wall for #60 (step-size overshoot > 2/L breaks stability even for exact L-L cocoercive 1D quadratics), but requires an explicit concrete Euclidean witness, exact geometric power identity, and Archimedean escape over ℝ.",
+      "walls_hit": [
+        "W7_WITNESS_CONSTRUCTION",
+        "W2_ANALYTIC_CONTINUUM",
+        "W8_META_CONJUNCTION_OR_BRIDGE"
+      ],
+      "wall_details": "Hits W7 via concrete 1D quadratic counterexample quad1DGrad L wStar on Fin 1 → ℝ refuting unconditional gradient stability; hits W2 via real division 2 / L < η, geometric power |1 - η * L| ^ t, eucNorm, and Archimedean unboundedness ∀ R : ℝ, ∃ t : ℕ, R < ...; hits W8 via 4-part witness conjunction.",
+      "spec_v1_1_upgrade_request": "Add explicit counterexample-witness slot 反例构[quad1DGrad] and Archimedean escape combinator 逸界[step, R] (∀ R, ∃ t, R < d(x_t, x*)) dual to C2_CONDENSE sublevel absorption."
+    }
+  ]
+}

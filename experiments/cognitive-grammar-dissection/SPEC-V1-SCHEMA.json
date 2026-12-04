@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "cgg2-cognitive-grammar-spec-v1",
+  "title": "Cognitive Grammar Spec v1 & 61-Theorem DaoliNative Dissection Schema",
+  "owner_row": "CGG2",
+  "epistemic_note": "Formal design specification & empirical theorem-dissection schema; Lean 4 machine-checked proofs reside in Becoming.*, OperationalSpace.*, ConstructiveSynthesis.*, DaoliNative*, and sibling CGG1.",
+  "cognitive_sorts": [
+    {
+      "id": "S0_CARRIER",
+      "zh": "位 / 态",
+      "en": "Carrier / State / Occurrence",
+      "replaces_pos": ["Concrete Nouns (indexical)", "Proper/Deictic Referents"],
+      "formal_domain": "Base carrier types α, State, Fin n, Trace, or lifted morphism/rule carriers",
+      "ir_rule": "Base substrate of distinctions; carriers carry no intrinsic static essence apart from relations."
+    },
+    {
+      "id": "S1_DYNAMICS",
+      "zh": "际 / 化",
+      "en": "Dynamics / Relation / Transition / Channel",
+      "replaces_pos": ["Verbs", "Adverbs (as transition modifiers)", "Action Nominals"],
+      "formal_domain": "R : α → α → Prop, Process, KrausChannel, MarkovKernel, Φ : A → B, f : A → B",
+      "ir_rule": "Primary generative primitive. All action and causal coupling enter here."
+    },
+    {
+      "id": "S2_STRUCTURE",
+      "zh": "界 / 形",
+      "en": "Derived Structure / Boundary / Invariant",
+      "replaces_pos": ["Abstract & Common Nouns", "Adjectives (as state constraints)", "Relational Prepositions"],
+      "formal_domain": "Predicates P : α → Prop, equivalence classes 类, quotients 界, fixed-point kernels 核 (Gfp), sublevels 储 ≤ R",
+      "ir_rule": "Never an independent primitive entity; always explicitly typed with its constructing combinator (C1/C2/C3) or carrier binding."
+    },
+    {
+      "id": "S3_SCALE",
+      "zh": "量 / 序",
+      "en": "Scale / Order / Measure / Resource",
+      "replaces_pos": ["Quantifiers of degree/amount", "Comparatives", "Metric/Measure Nouns"],
+      "formal_domain": "OrderedScale, QuasiDist, BaseNormSpace, simplex probability 率, KL divergence 熵, additive 耗/补/储",
+      "ir_rule": "Required whenever conservation, balance, drawdown, distance contraction, or probability bounds are stated (pure relational grammar cannot express cancellation)."
+    },
+    {
+      "id": "S4_CONTEXT",
+      "zh": "境 / 窗",
+      "en": "Immanent Context / Horizon / Observation Interface",
+      "replaces_pos": ["Pronouns (binding/deixis)", "Tense/Aspect", "Evidentials"],
+      "formal_domain": "Immanent vantage ctx, finite observation window 窗[T], read map 读, local fiber/standpoint 内",
+      "ir_rule": "Enforces immanent causal-flow rule: every observation occurs inside the unfolding through a bounded window or interface."
+    },
+    {
+      "id": "S5_ORIENTATION",
+      "zh": "愿 / 义 [∅_dyn]",
+      "en": "Stratum-3 Open Normative Offer",
+      "replaces_pos": ["Deontic 'ought'", "Evaluative imperatives"],
+      "formal_domain": "Stratum-3 glyphs 生 / 计 / 愿 with zero dynamical Lean anchors (anchors == [])",
+      "ir_rule": "Hard-isolated by Firewall 2 (ParamIndep.not_entails): no typing rule permits deriving S5_ORIENTATION from S0..S4."
+    }
+  ],
+  "combinator_algebras": [
+    {
+      "id": "C1_PROJ",
+      "zh": "端点与关系投影",
+      "en": "Endpoint & Relational Projection (Lossless View Slicing)",
+      "direction": "S1_DYNAMICS -> S2_STRUCTURE | S1_DYNAMICS -> S1_DYNAMICS",
+      "operators": [
+        {"sym": "能[R]", "meaning": "Agent/source domain projection (λ x. ∃ y, R x y)"},
+        {"sym": "所[R]", "meaning": "Patient/target image projection (λ y. ∃ x, R x y)"},
+        {"sym": "逆[R]", "meaning": "Relational converse R˘"},
+        {"sym": "者[P]", "meaning": "Subtype/comprehension {x // P x}"},
+        {"sym": "自[R]", "meaning": "Reflexive/diagonal restriction R x x"}
+      ],
+      "obligations": []
+    },
+    {
+      "id": "C2_CONDENSE",
+      "zh": "不变性与不动点凝聚",
+      "en": "Invariance & Fixed-Point Condensation (Process -> Stabilized Structure)",
+      "direction": "S1_DYNAMICS × S2_STRUCTURE -> S2_STRUCTURE | S1_DYNAMICS",
+      "operators": [
+        {"sym": "闭[R]", "meaning": "Relational closure / post-fixed invariance (Closed R P)"},
+        {"sym": "核[F]", "meaning": "Greatest fixed point / viable kernel (Gfp F)"},
+        {"sym": "及[R] / 所闭[R]", "meaning": "Transitive / reflexive-transitive reachability"},
+        {"sym": "守步[R, G]", "meaning": "Guarded step operator guardBoxOp(R, G)"},
+        {"sym": "AA叠字", "meaning": "Iterative/fixed-point reduplication (步步, 代代, 阶阶, 缓缓, 生生)"}
+      ],
+      "obligations": []
+    },
+    {
+      "id": "C3_QUOTIENT",
+      "zh": "粗粒化与商化打包",
+      "en": "Coarse-Graining & Summary Packaging (Lossy Micro -> Macro)",
+      "direction": "S0_CARRIER / S1_DYNAMICS -> S2_STRUCTURE",
+      "operators": [
+        {"sym": "界[π] / 同[R]", "meaning": "Summary projection / equivalence class ContextEq"},
+        {"sym": "分[π]", "meaning": "Fiber decomposition over summary image"},
+        {"sym": "细[R', R] / 宽[W, C]", "meaning": "Refinement / widening comparison"}
+      ],
+      "obligations": ["OBL_QUOTIENT_BLINDNESS"]
+    },
+    {
+      "id": "C4_REIFY",
+      "zh": "高阶重入与元提升",
+      "en": "Higher-Order Lifting & Meta-Reification (Dynamics -> Higher-Order Carrier)",
+      "direction": "S1_DYNAMICS -> S0_CARRIER(ho) -> S1_DYNAMICS(ho)",
+      "operators": [
+        {"sym": "升[f]", "meaning": "Reify morphism/relation f : A → B into higher-order object/carrier"},
+        {"sym": "律[d, v]", "meaning": "Parameterized dynamical law over dynamics d and parameter v"},
+        {"sym": "策[G]", "meaning": "Policy/strategy over history or belief space"},
+        {"sym": "指[ψ]", "meaning": "Internal self-representation / naming family Says"},
+        {"sym": "移[f]", "meaning": "Diagonal shift map Moves"}
+      ],
+      "obligations": ["OBL_DIAGONAL_INCOMPLETENESS", "OBL_SELF_REFIT_LOCK"]
+    },
+    {
+      "id": "C5_COMPOSE_MODAL",
+      "zh": "耦合组合与三拆模态",
+      "en": "Coupling, Composition & Tri-Split Modality",
+      "direction": "Multi-sort composition & modal/firewall gating",
+      "operators": [
+        {"sym": "而[R, S]", "meaning": "Sequential relational/channel composition"},
+        {"sym": "合[R, S]", "meaning": "Conjunctive / product / parallel coupling"},
+        {"sym": "相[R]", "meaning": "Mutual / cyclic feedback coupling"},
+        {"sym": "必[R]", "meaning": "Dynamic necessity modality Box_R"},
+        {"sym": "返[P, T]", "meaning": "Open-future reachability modality AG EF"},
+        {"sym": "验[M, T]", "meaning": "Firewall-1 finite-horizon empirical monitor"},
+        {"sym": "独[律]", "meaning": "Firewall-2 parameter-independence gate ParamIndep"},
+        {"sym": "且/或/非/则/即/凡/有", "meaning": "Logical & quantifier connectives"}
+      ],
+      "obligations": ["OBL_CYCLIC_GAIN_DISSIPATIVITY", "OBL_FIREWALL1_NO_ETERNAL", "OBL_FIREWALL2_NO_ENTAILS"]
+    }
+  ],
+  "obligation_tags": [
+    "OBL_QUOTIENT_BLINDNESS",
+    "OBL_DIAGONAL_INCOMPLETENESS",
+    "OBL_SELF_REFIT_LOCK",
+    "OBL_CYCLIC_GAIN_DISSIPATIVITY",
+    "OBL_FIREWALL1_NO_ETERNAL",
+    "OBL_FIREWALL2_NO_ENTAILS"
+  ],
+  "glue_classes": [
+    {
+      "id": "Class_I_CognitiveCombinator",
+      "zh": "一等认知组合子",
+      "description": "True cognitive operators (projection, condensation, coupling, negation, modality, universal/existential quantification) to be promoted from untyped 'glue' to first-class IR combinators."
+    },
+    {
+      "id": "Class_II_BindingAndContext",
+      "zh": "指涉绑定与语境标记",
+      "description": "Variable binding, anaphora, deixis, locus/case markers, and immanent observer context indices (之/其/自/于/以/从/由/在)."
+    },
+    {
+      "id": "Class_III_QuantityOrderTemporal",
+      "zh": "数量、序阶与时态体貌",
+      "description": "Cardinals, comparators, extent/degree modifiers, and temporal-aspect markers anchoring S3_SCALE and S4_CONTEXT."
+    },
+    {
+      "id": "Class_IV_RhetoricalSurface",
+      "zh": "纯文言表层修辞糖",
+      "description": "Classical Chinese stylistic connectives, copulas, and euphonic fillers that desugar losslessly in canonical Cognitive IR."
+    }
+  ],
+  "compression_classes": [
+    "FULLY_COMPRESSED",
+    "PARTIALLY_COMPRESSED_WITH_SCALE_OR_CONTEXT",
+    "STRUCTURALLY_RESIDUAL_WALL"
+  ],
+  "wall_taxonomy": [
+    {
+      "id": "W1_DEPENDENT_TELESCOPE",
+      "zh": "依赖类型与多量词望远镜墙",
+      "description": "Deep dependent binders, multi-parameter sigma/subtype telescopes, or indexed fields that resist flat point-free combinators."
+    },
+    {
+      "id": "W2_ANALYTIC_CONTINUUM",
+      "zh": "实分析连续极限与拓扑墙",
+      "description": "Real-valued limits (Tendsto, nhdsWithin), exponentials, log/KL entropy, or continuous convergence bounds requiring Mathlib ℝ."
+    },
+    {
+      "id": "W3_OPERATOR_NONCOMMUTATIVE",
+      "zh": "量子/算子非对易与渠道墙",
+      "description": "Matrix algebra, non-commutativity (A*B ≠ B*A), Kraus channels, partial trace, or Petz recovery maps."
+    },
+    {
+      "id": "W4_GAME_EQUILIBRIUM",
+      "zh": "多主体博弈均衡与折扣阈值墙",
+      "description": "Public perfect equilibrium (PPE), infinite-horizon return, one-shot deviation over history profiles, and discount factor thresholds."
+    },
+    {
+      "id": "W5_STOCHASTIC_MEASURE",
+      "zh": "随机过程、鞅与停时测度墙",
+      "description": "Tree probabilities, supermartingales, hitting/stopping times, Ville inequality, and Wald-Chernoff bounds."
+    },
+    {
+      "id": "W6_MULTISTEP_CATALYTIC",
+      "zh": "多步催化块与历元借贷墙",
+      "description": "Epoch-indexed strides, bounded temporary borrowing (R + B), SealTree recursion, or multi-step horizon coupling."
+    },
+    {
+      "id": "W7_WITNESS_CONSTRUCTION",
+      "zh": "具体有限反例与分离见证构造墙",
+      "description": "Concrete state machines (Fin n / inductive constructors / explicit trace witnesses) needed to refute or separate claims rather than universal relational laws."
+    },
+    {
+      "id": "W8_META_CONJUNCTION_OR_BRIDGE",
+      "zh": "多定理元封装、双射拉回与可判定性校准墙",
+      "description": "Meta-level conjunctions, arbitrary bijection pullbacks, classical vs constructive equivalences, or explicit axiom-boundary bridges."
+    },
+    {
+      "id": "W_OTHER",
+      "zh": "其他新发现墙",
+      "description": "Any genuine empirical wall discovered in the 61-theorem dissection not covered by W1..W8."
+    }
+  ]
+}
