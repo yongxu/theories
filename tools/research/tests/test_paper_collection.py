@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -78,6 +80,34 @@ class PaperCollectionTests(unittest.TestCase):
             msg=f"verify_citations.py --sync failed:\n{proc.stdout}\n{proc.stderr}",
         )
         self.assertIn("already match live line numbers", proc.stdout)
+
+    def test_collection_only_flag_and_incremental_cache_reuse(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "paper-cache.json"
+            env = dict(os.environ, PAPER_COLLECTION_CACHE=str(cache_file))
+            p1 = subprocess.run(
+                [sys.executable, "-B", "-O", str(COLLECTION_VERIFIER), "--gate", "--only", "paper15", "--fresh"],
+                cwd=str(REPO_ROOT),
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            self.assertEqual(p1.returncode, 0, msg=p1.stdout + p1.stderr)
+            self.assertIn("paper15 (Paper 15, PP6): PRESENT (48/48 Lean decls verified)", p1.stdout)
+            self.assertNotIn("[REUSED]", p1.stdout)
+
+            p2 = subprocess.run(
+                [sys.executable, "-B", "-O", str(COLLECTION_VERIFIER), "--gate", "--only", "paper15"],
+                cwd=str(REPO_ROOT),
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            self.assertEqual(p2.returncode, 0, msg=p2.stdout + p2.stderr)
+            self.assertIn("[REUSED]", p2.stdout)
+            self.assertIn("Status            : PASS", p2.stdout)
 
 
 if __name__ == "__main__":

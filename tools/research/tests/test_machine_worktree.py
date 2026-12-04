@@ -245,6 +245,24 @@ class NewWorktreeTests(Case):
         self.assertEqual(out['to_build'], ['Stale', 'Missing'])
         self.assertEqual(out['total_libs'], 3)
 
+    def test_build_target_dry_run_separates_fresh_and_stale_dotted_modules(self):
+        lean_dir = self.main / self.tool.LEAN
+        (lean_dir / 'Mod').mkdir(parents=True)
+        (lean_dir / 'Mod/Fresh.lean').write_text('-- fresh\n')
+        (lean_dir / 'Mod/Stale.lean').write_text('-- stale\n')
+        build_lib = lean_dir / '.lake/build/lib/lean/Mod'
+        build_lib.mkdir(parents=True)
+        (build_lib / 'Fresh.olean').write_bytes(b'ok')
+        (build_lib / 'Stale.olean').write_bytes(b'old')
+        now = os.stat(build_lib / 'Fresh.olean').st_mtime
+        os.utime(lean_dir / 'Mod/Fresh.lean', (now - 60, now - 60))
+        os.utime(build_lib / 'Stale.olean', (now - 60, now - 60))
+        os.utime(lean_dir / 'Mod/Stale.lean', (now, now))
+        out = self.tool.build_target(['Mod.Fresh', 'Mod.Stale'], here=self.main, sync=False, dry_run=True)
+        self.assertEqual(out['already_fresh'], ['Mod.Fresh'])
+        self.assertEqual(out['to_build'], ['Mod.Stale'])
+        self.assertEqual(out['max_slots'], 3)
+
 
 if __name__ == '__main__':
     unittest.main()

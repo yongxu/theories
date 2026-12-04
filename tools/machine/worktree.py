@@ -298,6 +298,92 @@ def warm_lake(here: Path | None = None, *, dry_run: bool = False, threads: int =
     return out
 
 
+def _target_is_fresh(lean_dir: Path, build_lib: Path, target: str, by_name: dict[str, dict]) -> bool:
+    """Return True when ``target`` (a lakefile library or dotted Lean module) has up-to-date .olean output."""
+    if target in by_name:
+        return _lib_is_fresh(lean_dir, build_lib, by_name[target])
+    parts = target.split('.')
+    if not parts:
+        return False
+    # Resolve dotted module relative to known srcDirs or default lean_dir.
+    olean = build_lib / Path(*parts).with_suffix('.olean')
+    if not olean.is_file():
+        return False
+    olean_mtime = olean.stat().st_mtime
+    candidates = [lean_dir / Path(*parts).with_suffix('.lean')]
+    for lib in by_name.values():
+        candidates.append((lean_dir / lib.get('srcDir', '.')).resolve() / Path(*parts).with_suffix('.lean'))
+    for src in candidates:
+        if src.is_file():
+            return src.stat().st_mtime <= olean_mtime
+    return False
+
+
+def build_target(
+    targets: list[str],
+    *,
+    here: Path | None = None,
+    sync: bool = True,
+    threads: int = 2,
+    max_slots: int = 3,
+    dry_run: bool = False,
+) -> dict:
+    """Incrementally sync .lake/build from main and build only stale Lean modules or libraries under a slot cap."""
+    if not targets:
+        raise ValueError('at least one Lean target module or library is required')
+    work = (here or Path.cwd()).expanduser().resolve()
+    source = main_checkout(work)
+    lean_dir = work / LEAN
+    lakefile = lean_dir / 'lakefile.toml'
+    by_name: dict[str, dict] = {}
+    if lakefile.is_file():
+        cfg = tomllib.loads(lakefile.read_text(encoding='utf-8'))
+        by_name = {lib['name']: lib for lib in cfg.get('lean_lib', []) if 'name' in lib}
+
+    sync_info: dict | None = None
+    if sync and work != source and (source / LEAN / '.lake' / 'build').is_dir() and not dry_run:
+        sync_info = sync_lake(work, here=source)
+
+    build_lib = lean_dir / '.lake' / 'build' / 'lib' / 'lean'
+    already_fresh, to_build = [], []
+    for t in targets:
+        (_fresh := already_fresh if _target_is_fresh(lean_dir, build_lib, t, by_name) else to_build).append(t)
+
+    out: dict = {
+        'worktree': str(work),
+        'targets': list(targets),
+        'already_fresh': already_fresh,
+        'to_build': to_build,
+        'threads': max(1, threads),
+        'max_slots': max(1, max_slots),
+        'dry_run': dry_run,
+    }
+    if sync_info is not None:
+        out['sync'] = {'synced': sync_info.get('synced', 0), 'skipped_current': sync_info.get('skipped_current', 0)}
+
+    if not dry_run and to_build:
+        tc_file = lean_dir / 'lean-toolchain'
+        tc = tc_file.read_text(encoding='utf-8').strip() if tc_file.is_file() else ''
+        lake_cmd = ['lake', *(('+' + tc,) if tc else ()), 'build', *to_build]
+        gate_py = work / 'tools/research/gate.py'
+        if gate_py.is_file():
+            cmd = [sys.executable, '-B', str(gate_py), 'hold', '--', *lake_cmd]
+        else:
+            cmd = lake_cmd
+        env = dict(
+            os.environ,
+            LEAN_NUM_THREADS=str(max(1, threads)),
+            BECOMING_LEAN_SLOTS=str(max(1, max_slots)),
+        )
+        began = time.monotonic()
+        proc = subprocess.run(cmd, cwd=lean_dir, env=env, text=True)
+        out['seconds'] = round(time.monotonic() - began, 2)
+        out['returncode'] = proc.returncode
+        if proc.returncode != 0:
+            raise ValueError(f'lake build failed with code {proc.returncode}')
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -314,12 +400,28 @@ def main(argv=None) -> int:
     w.add_argument('--dry-run', action='store_true')
     w.add_argument('--threads', type=int, default=2)
     w.add_argument('--lib', action='append', default=[], help='specific library name(s) to check/build')
+    bt = sub.add_parser('build-target', help='sync .lake/build from main and incrementally build only stale target modules/libs')
+    bt.add_argument('targets', nargs='+', help='Lean module or lakefile library target(s), e.g. Becoming.Kernel.Modal')
+    bt.add_argument('--path', default='.', help='worktree path (default: current directory)')
+    bt.add_argument('--no-sync', action='store_true', help='skip sync-lake before checking target freshness')
+    bt.add_argument('--threads', type=int, default=2)
+    bt.add_argument('--max-slots', type=int, default=3)
+    bt.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     try:
         if args.command == 'sync-lake':
             result = sync_lake(Path(args.path))
         elif args.command == 'warm-lake':
             result = warm_lake(dry_run=args.dry_run, threads=args.threads, libs=args.lib or None)
+        elif args.command == 'build-target':
+            result = build_target(
+                list(args.targets),
+                here=Path(args.path),
+                sync=not args.no_sync,
+                threads=args.threads,
+                max_slots=args.max_slots,
+                dry_run=args.dry_run,
+            )
         else:
             result = new(Path(args.path), args.branch, args.start, args.lake)
     except ValueError as exc:
