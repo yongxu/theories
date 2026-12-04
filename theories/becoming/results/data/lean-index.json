@@ -8059,7 +8059,9 @@
         "RESULTS.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -8071,7 +8073,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
-        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18185,7 +18189,9 @@
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18197,7 +18203,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
-        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -21423,6 +21431,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
         "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/INTERCONNECTED-BECOMING.zh.md"
       ],
@@ -21435,6 +21445,8 @@
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
         "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/INTERCONNECTED-BECOMING.zh.md"
       ],

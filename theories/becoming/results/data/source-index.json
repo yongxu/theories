@@ -7751,6 +7751,50 @@
         "tools/research/daoli_glyph_dag.py"
       ]
     },
+    "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md": {
+      "title": "From Affective Routing to Living Dance: A 10-Minute Human-Reader Overview (`EA1 + EA2 + EA3`)",
+      "local_links": [
+        "COMMONS.md",
+        "experiments/affective-attractors-lab/RESULTS.md",
+        "experiments/cognitive-attractors-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
+        "papers/from-affective-attractors-to-interconnected-becoming/README.md",
+        "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/ONE-PAGE.md"
+      ]
+    },
+    "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md": {
+      "title": "从情绪路由到缘起共舞：一部关于心智、无我与生生不息的十分钟总览（`EA1 + EA2 + EA3`）",
+      "local_links": [
+        "COMMONS.md",
+        "experiments/affective-attractors-lab/RESULTS.md",
+        "experiments/cognitive-attractors-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "papers/affective-attractors-and-moral-alignment/paper-zh.md",
+        "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
+        "papers/from-affective-attractors-to-interconnected-becoming/README.md",
+        "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/ONE-PAGE.zh.md"
+      ]
+    },
     "theories/becoming/HUMAN-AUDIT-GUIDE.md": {
       "title": "Independent 60-Minute External Audit Guide",
       "local_links": [
