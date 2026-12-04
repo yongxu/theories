@@ -15,6 +15,11 @@ from fractions import Fraction
 import re
 from typing import Any
 
+from .classical_substrate import (
+    AppliedReduction,
+    FW2DualPositionHazard,
+    normalize_classical_surface,
+)
 from .ast_schema import (
     OVERALL_CERTIFICATION,
     AnchoredRenewalRule,
@@ -700,6 +705,7 @@ def _detect_xray_anomalies(
     has_modality: bool,
     has_bounds: bool,
     reserve_deficit: bool,
+    fw2_hazards: tuple[FW2DualPositionHazard, ...] | list[FW2DualPositionHazard] = (),
 ) -> tuple[list[XRayDiagnosis], list[FormalTerm], dict[str, bool], list[str]]:
     """Run generalized structural X-Ray checks over arbitrary text."""
     diags: list[XRayDiagnosis] = []
@@ -801,7 +807,15 @@ def _detect_xray_anomalies(
     has_fw2_ant = bool(_RE_FW2_DYNAMICS_ANTECEDENT.search(raw_text))
     has_fw2_cons = bool(_RE_FW2_NORMATIVE_CONSEQUENT.search(raw_text))
 
-    if has_fw2_denial and (has_fw2_ant or has_fw2_cons or "S1" in raw_text or "S3" in raw_text or "规范" in raw_text or "伦理" in raw_text):
+    if has_fw2_denial and (
+        has_fw2_ant
+        or has_fw2_cons
+        or "S1" in raw_text
+        or "S3" in raw_text
+        or "规范" in raw_text
+        or "伦理" in raw_text
+        or ("律" in raw_text and "愿" in raw_text)
+    ):
         flags["fw2_denial"] = True
         rules.append("FW2_POLARITY_META_DENIAL")
         xray_terms.append(
@@ -810,9 +824,16 @@ def _detect_xray_anomalies(
                 target=Carrier("第三层应然规范", stratum="S3"),
             )
         )
-    elif has_fw2_ant and has_fw2_cons and not has_fw2_denial:
+    elif (
+        (has_fw2_ant and has_fw2_cons)
+        or any(h.detected_role in ("S1_to_S3_slippage", "S3_normative_slippage") for h in fw2_hazards)
+    ) and not has_fw2_denial:
         flags["fw2_smuggle"] = True
-        rules.append("XRAY_FW2_S1_TO_S3_SMUGGLING")
+        rules.append(
+            "XRAY_FW2_DUAL_POSITION_SLIPPAGE"
+            if fw2_hazards and not (has_fw2_ant and has_fw2_cons)
+            else "XRAY_FW2_S1_TO_S3_SMUGGLING"
+        )
         diags.append(
             XRayDiagnosis(
                 tag=XRayTag.FIREWALL2_VIOLATION,
@@ -908,6 +929,9 @@ def compute_pp7_telemetry(
     doc: FormalChineseDoc,
     raw_text: str,
     matched_rules: list[str],
+    *,
+    classical_reductions: list[dict[str, Any]] | None = None,
+    fw2_dual_position_warnings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Compute exact deterministic `PP7` (`LightweightRuntimeTheory`) telemetry (zero floats)."""
     roots: list[FormalTerm] = list(doc.premises) + [doc.body]
@@ -921,7 +945,7 @@ def compute_pp7_telemetry(
     step_cost_estimate = char_count + (4 * len(matched_rules)) + (2 * operator_count)
     cost_per_char = Fraction(step_cost_estimate, char_count if char_count > 0 else 1)
 
-    return {
+    payload: dict[str, Any] = {
         "schema": "cgg7-general-translator-telemetry/1",
         "overall_certification": OVERALL_CERTIFICATION,
         "pp7_theory": "LightweightRuntimeTheory",
@@ -942,6 +966,11 @@ def compute_pp7_telemetry(
         "zero_lookup_table": True,
         "zero_floats": True,
     }
+    if classical_reductions is not None:
+        payload["classical_reductions"] = classical_reductions
+    if fw2_dual_position_warnings is not None:
+        payload["fw2_dual_position_warnings"] = fw2_dual_position_warnings
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -958,23 +987,75 @@ def _combine_terms(terms: list[FormalTerm]) -> FormalTerm:
     return acc
 
 
+def _apply_classical_substrate_bridge(
+    text: str,
+    classical_terms: list[FormalTerm],
+    cls_rules: list[str],
+    cls_stratum: str | None,
+) -> tuple[str, list[AppliedReduction], list[FW2DualPositionHazard], str | None]:
+    """Run P0/P1-2 classical reduction & FW2 dual-position watchlist over `text`."""
+    normalized_text, applied_reductions, fw2_hazards = normalize_classical_surface(text)
+    if normalized_text != text:
+        norm_terms, norm_rules, norm_stratum = _extract_classical_terms(normalized_text)
+        existing_rules = set(cls_rules)
+        for term, rule_name in zip(norm_terms, norm_rules):
+            if rule_name not in existing_rules:
+                classical_terms.append(term)
+                cls_rules.append(rule_name)
+                existing_rules.add(rule_name)
+        if cls_stratum is None and norm_stratum is not None:
+            cls_stratum = norm_stratum
+
+    seen_fusions: set[str] = set()
+    has_a_fusion = False
+    for red in applied_reductions:
+        if red.applied_to_surface and red.target != red.source:
+            has_a_fusion = True
+            if red.source not in seen_fusions:
+                seen_fusions.add(red.source)
+                classical_terms.append(
+                    SenseTagged(
+                        glyph=red.source,
+                        sense=f"{red.evidence_grade}:{red.target}",
+                        tradition="先秦古汉语合音通假归约",
+                        body=Carrier(red.target, stratum="S1"),
+                    )
+                )
+    if has_a_fusion or any(r.evidence_grade == "A_consensus" for r in applied_reductions):
+        if "CLASSICAL_FUSION_REDUCTION" not in cls_rules:
+            cls_rules.append("CLASSICAL_FUSION_REDUCTION")
+        if cls_stratum is None:
+            cls_stratum = "S1"
+
+    return normalized_text, applied_reductions, fw2_hazards, cls_stratum
+
+
 def translate_general_text(
     raw_text: str,
     *,
     doc_id: str = "GEN-DOC",
     title_zh: str | None = None,
     source_ref: str = "",
+    include_classical_substrate: bool = False,
 ) -> tuple[FormalChineseDoc, dict[str, Any]]:
     """Translate arbitrary Chinese or English text into `(FormalChineseDoc, telemetry_dict)`.
 
     Uses ZERO passage-ID lookup tables; performs deterministic structural, lexical,
-    relational, rational, and polarity-aware analysis.
+    relational, rational, and polarity-aware analysis. When `include_classical_substrate=True`,
+    runs non-destructive Classical reduction & 16-glyph FW2 dual-position watchlist telemetry.
     """
     text = raw_text.strip()
     horizon = _extract_horizon(text, default=16)
 
     ratios, bounds, sym_res_ok, sym_res_def, rat_rules = _extract_rational_terms(text)
     classical_terms, cls_rules, cls_stratum = _extract_classical_terms(text)
+
+    applied_reductions: list[AppliedReduction] = []
+    fw2_hazards: list[FW2DualPositionHazard] = []
+    if include_classical_substrate:
+        _, applied_reductions, fw2_hazards, cls_stratum = _apply_classical_substrate_bridge(
+            text, classical_terms, cls_rules, cls_stratum
+        )
 
     reserve_deficit = False
     if bounds is not None:
@@ -988,8 +1069,10 @@ def translate_general_text(
 
     has_fw2_denial_pre = bool(_RE_FW2_EXPLICIT_DENIAL.search(text))
     has_fw2_smuggle_pre = (
-        bool(_RE_FW2_DYNAMICS_ANTECEDENT.search(text))
-        and bool(_RE_FW2_NORMATIVE_CONSEQUENT.search(text))
+        (
+            (bool(_RE_FW2_DYNAMICS_ANTECEDENT.search(text)) and bool(_RE_FW2_NORMATIVE_CONSEQUENT.search(text)))
+            or any(h.detected_role in ("S1_to_S3_slippage", "S3_normative_slippage") for h in fw2_hazards)
+        )
         and not has_fw2_denial_pre
     )
 
@@ -1007,6 +1090,7 @@ def translate_general_text(
         has_modality=bool(mod_terms),
         has_bounds=(bounds is not None or sym_res_ok),
         reserve_deficit=reserve_deficit,
+        fw2_hazards=fw2_hazards,
     )
 
     matched_rules = rat_rules + cls_rules + mod_rules + xray_rules
@@ -1111,8 +1195,35 @@ def translate_general_text(
         source_ref=source_ref,
         notes_zh=notes,
     )
-    telemetry = compute_pp7_telemetry(doc, raw_text, matched_rules)
+    telemetry = compute_pp7_telemetry(
+        doc,
+        raw_text,
+        matched_rules,
+        classical_reductions=(
+            [r.to_dict() for r in applied_reductions] if include_classical_substrate else None
+        ),
+        fw2_dual_position_warnings=(
+            [h.to_dict() for h in fw2_hazards] if include_classical_substrate else None
+        ),
+    )
     return doc, telemetry
+
+
+def translate_with_classical_substrate(
+    raw_text: str,
+    *,
+    doc_id: str = "GEN-DOC",
+    title_zh: str | None = None,
+    source_ref: str = "",
+) -> tuple[FormalChineseDoc, dict[str, Any]]:
+    """Translate text with P0 FW2 dual-position watchlist & P1-2 classical reduction telemetry."""
+    return translate_general_text(
+        raw_text,
+        doc_id=doc_id,
+        title_zh=title_zh,
+        source_ref=source_ref,
+        include_classical_substrate=True,
+    )
 
 
 general_translate = translate_general_text
