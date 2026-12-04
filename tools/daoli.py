@@ -207,6 +207,21 @@ def _run_ir(rest: list[str], repo_root: Path) -> int:
     return int(rc) if isinstance(rc, int) else 0
 
 
+def _run_contract(rest: list[str], repo_root: Path) -> int:
+    fcc_dir = repo_root / "experiments" / "formal-chinese-contract"
+    cli_path = fcc_dir / "lang" / "cli.py"
+    if not cli_path.is_file():
+        print(f"Formal Chinese CLI not found at {cli_path}.", file=sys.stderr)
+        return 2
+    fcc_str = str(fcc_dir)
+    if fcc_str not in sys.path:
+        sys.path.insert(0, fcc_str)
+    from lang.cli import main as contract_cli_main
+
+    rc = contract_cli_main(rest)
+    return int(rc) if isinstance(rc, int) else 0
+
+
 def _handle_check(args: argparse.Namespace, repo_root: Path) -> int:
     path = Path(args.spec_path)
     try:
@@ -665,6 +680,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("audit-llm", add_help=False, help="Delegate to guarded_alignment audit-llm.")
     sub.add_parser("ir", add_help=False, help="Delegate to wisdom_ir.py (or daoli_rosetta.py fallback): verify|render|check.")
     sub.add_parser("unify", add_help=False, help="Unified single-track Daoli compiler, semantic guard & provenance runtime.")
+    sub.add_parser("contract", add_help=False, help="Delegate to Formal Chinese (`道言·契证`) contract CLI.")
     return parser
 
 
@@ -678,6 +694,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return _run_ir(arg_list[1:], repo_root)
     if arg_list and arg_list[0] == "unify":
         return run_unified_cli(arg_list[1:], repo_root=repo_root)
+    if arg_list and arg_list[0] == "contract":
+        return _run_contract(arg_list[1:], repo_root)
 
     parser = build_parser()
     args = parser.parse_args(arg_list)
