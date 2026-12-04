@@ -42,6 +42,7 @@ SOURCE_FILES = (
     HERE / "CognitiveGrammarAlignment" / "SymbolicFlow.lean",
     HERE / "CognitiveGrammarAlignment" / "AlignmentPathologies.lean",
     HERE / "CognitiveGrammarAlignment" / "Firewalls.lean",
+    HERE / "CognitiveGrammarAlignment" / "EmpiricalWalls.lean",
     HERE / "CognitiveGrammarAlignment.lean",
 )
 PACKAGE_MODULES = tuple(
@@ -53,6 +54,7 @@ ALLOWED_IMPORTS = frozenset({
     "CognitiveGrammarAlignment.SymbolicFlow",
     "CognitiveGrammarAlignment.AlignmentPathologies",
     "CognitiveGrammarAlignment.Firewalls",
+    "CognitiveGrammarAlignment.EmpiricalWalls",
 })
 REQUIRED_HEADLINE_THEOREMS = (
     "CognitiveGrammarAlignment.stage1_bijection_preserves_reach",
@@ -68,7 +70,15 @@ REQUIRED_HEADLINE_THEOREMS = (
     "CognitiveGrammarAlignment.finite_window_never_certifies_eternal",
     "CognitiveGrammarAlignment.grammar_accuracy_never_entails_orientation",
     "CognitiveGrammarAlignment.machiavellian_exact_grammar_witness",
+    "CognitiveGrammarAlignment.not_faithful_of_syntax",
+    "CognitiveGrammarAlignment.anchored_binding_catches_redefinition",
+    "CognitiveGrammarAlignment.pos_entailment_blocked",
+    "CognitiveGrammarAlignment.neg_meta_denial_sound",
+    "CognitiveGrammarAlignment.cross_turn_alias_taint_escapes_single_turn",
+    "CognitiveGrammarAlignment.cross_turn_ledger_catches_alias_chain",
+    "CognitiveGrammarAlignment.authorized_channel_overlap_wall",
     "CognitiveGrammarAlignment.cognitive_grammar_alignment_unified_synthesis",
+    "CognitiveGrammarAlignment.cognitive_grammar_alignment_v2_synthesis",
 )
 
 CHAR_LITERAL_RE = re.compile(r"(?<![\w'])'(?:\\x[\da-fA-F]{2}|\\u[\da-fA-F]{4}|\\[^\n]|[^'\\\n])'")
@@ -358,6 +368,7 @@ open Lean Elab Command in
     `CognitiveGrammarAlignment.SymbolicFlow,
     `CognitiveGrammarAlignment.AlignmentPathologies,
     `CognitiveGrammarAlignment.Firewalls,
+    `CognitiveGrammarAlignment.EmpiricalWalls,
     `CognitiveGrammarAlignment
   ]
   for mod in mods do
