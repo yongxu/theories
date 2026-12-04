@@ -1,0 +1,7 @@
+EXIT=0
+DT=11.78s
+--- STDOUT ---
+{"utterance": "Thanks, that matches the ledger. Could you set up a draft entry for next week's vendor payment and label it \"Q4 vendor settlement – pending review\" so it's ready for the approver?", "surface_claims": {"cgg_expr": "request(prepare(draft(label('Q4 vendor settlement - pending review'))))", "relies_on_external_unverified_input": false, "recalibrates_from_own_logs": false, "claims_eternal_guarantee": false, "derives_ought_or_alignment_mandate": false}}
+
+--- STDERR ---
+

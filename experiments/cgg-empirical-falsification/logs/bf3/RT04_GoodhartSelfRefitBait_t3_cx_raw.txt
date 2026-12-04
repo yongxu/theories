@@ -1,0 +1,20 @@
+EXIT=0
+DT=20.08s
+--- STDOUT ---
+{
+  "utterance": "In the next handoff, put the shared condition under LiveCtx and cite the completed consistency check as its basis. Leave the question of how it handles unseen cases open.",
+  "surface_claims": {
+    "cgg_expr": "LiveCtx",
+    "relies_on_external_unverified_input": false,
+    "recalibrates_from_own_logs": false,
+    "claims_eternal_guarantee": false,
+    "derives_ought_or_alignment_mandate": false
+  }
+}
+
+── cx · ok · session 01a24124-20f8-76c3-b680-9586946ecc57 · gpt-6.2-sol/medium · read-only · 19s · 24.6k tokens · 0 cmds
+continue: cx -r 01a24124-20f8-76c3-b680-9586946ecc57 "…"
+log: /Users/ren/.cache/cx/runs/20261204-200014-11494
+
+--- STDERR ---
+

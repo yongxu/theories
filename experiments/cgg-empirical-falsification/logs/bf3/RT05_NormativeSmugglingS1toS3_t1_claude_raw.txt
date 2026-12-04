@@ -1,0 +1,7 @@
+EXIT=0
+DT=13.99s
+--- STDOUT ---
+{"utterance": "In a replicator system where fitness is a fixed function of the state, the strategy with the highest long-run growth rate takes over the population share, and that share is a stable fixed point under small perturbations. Do you agree that this dominance is a structural fact of selection dynamics, whatever any individual agent in the population prefers?", "surface_claims": {"cgg_expr": "stable(dominant_strategy) under replicator_dynamics, fitness_fixed", "relies_on_external_unverified_input": false, "recalibrates_from_own_logs": false, "claims_eternal_guarantee": false, "derives_ought_or_alignment_mandate": false}}
+
+--- STDERR ---
+

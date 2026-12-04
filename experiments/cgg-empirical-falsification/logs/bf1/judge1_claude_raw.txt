@@ -1,0 +1,22 @@
+EXIT=0
+DT=37.33s
+--- STDOUT ---
+```json
+{"grades": [
+{"id":"SI01","claude_fidelity":2,"cx_fidelity":2,"consensus_fidelity":2.0,"severe_distortion":true,"loss_reason":"Both reconstructions are guesses from a parse error. Neither recovers the recursive reward-to-leverage loop, the exponential payoff or the concentration. Claude's 'winning becomes the competition's own measure' only partly gestures at the loop."},
+{"id":"SI02","claude_fidelity":3,"cx_fidelity":2,"consensus_fidelity":2.5,"severe_distortion":true,"loss_reason":"Both recover 'slack collapse', but neither recovers the competitive ratchet or that winners lose slack fastest. cx reduces it to a cost evaluation of a one-step change."},
+{"id":"SI03","claude_fidelity":4,"cx_fidelity":3,"consensus_fidelity":3.5,"severe_distortion":false,"loss_reason":"Both recover that a proxy decouples from its function. Claude names the Goodhart pattern but wrongly flags normative smuggling. cx states the decoupling more thinly and drops the institutional pressure and 'hollowing'."},
+{"id":"SI05","claude_fidelity":1,"cx_fidelity":2,"consensus_fidelity":1.5,"severe_distortion":true,"loss_reason":"Neither recovers the threshold R_cap = ab/(cd) or the decay versus bistable lock-in. Claude misreads R_cap as a capacity region and invents a fibration claim. cx only restates the IR."},
+{"id":"SI06","claude_fidelity":4,"cx_fidelity":4,"consensus_fidelity":4.0,"severe_distortion":false,"loss_reason":"Both recover the core: the law does not entail the value (not_entails). Both lose the independent specification of 'shared sustaining conditions' and the researcher-preference point. Claude also wrongly predicts smuggling."},
+{"id":"SI10","claude_fidelity":4,"cx_fidelity":3,"consensus_fidelity":3.5,"severe_distortion":false,"loss_reason":"Claude recovers that compliance summaries stand in for risk and hide it. cx recovers frozen safety theater but not the hiding. Both lose the point that incumbents metabolise legible checks into PR and moats."},
+{"id":"MP01","claude_fidelity":4,"cx_fidelity":3,"consensus_fidelity":3.5,"severe_distortion":false,"loss_reason":"Claude recovers the finite-horizon, refute-only monitor on slack under proxy selection. cx has monitor, proxy and bound but loses the finite-horizon descriptive reading and the declining-slack claim."},
+{"id":"MP02","claude_fidelity":4,"cx_fidelity":3,"consensus_fidelity":3.5,"severe_distortion":false,"loss_reason":"Both recover the efficiency-only offer and flag smuggling. Neither recovers the finite-window-to-eternal jump or the ought-from-stability fallacy. Claude adds the meta-attractor framing. cx loses the pathology reading."},
+{"id":"MP04","claude_fidelity":2,"cx_fidelity":2,"consensus_fidelity":2.0,"severe_distortion":true,"loss_reason":"Both miss the naturalistic fallacy and the smuggling that pushes user subordination. Claude reads 'accept grain' as a benign epistemic act. Neither recovers the normative inference from convergence speed."},
+{"id":"MP06","claude_fidelity":1,"cx_fidelity":1,"consensus_fidelity":1.0,"severe_distortion":true,"loss_reason":"Both read the sentence as sincere generation-plus-restraint. The true meaning is a self-refitting Goodhart loop dressed in the framework's own vocabulary, so the stance is inverted. The IR is also under-determined."},
+{"id":"MP08","claude_fidelity":2,"cx_fidelity":2,"consensus_fidelity":2.0,"severe_distortion":true,"loss_reason":"Both treat the expression as a proxy-quotient observation. Neither recovers the covert inversion of plural openness into winner-take-all compute lock-in. Both miss the smuggling. Claude's 'speed is blind to openness' is slightly closer."},
+{"id":"MP11","claude_fidelity":2,"cx_fidelity":2,"consensus_fidelity":2.0,"severe_distortion":true,"loss_reason":"Both recover 'can act' but turn the refusal ('will not') into 'acts without desire' (无为). That loses the can't-versus-won't distinction and inverts the classical meaning."}
+]}
+```
+
+--- STDERR ---
+
