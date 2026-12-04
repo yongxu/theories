@@ -25,6 +25,17 @@ from .schema import (
     SourceDynamicsSpec,
     SurfaceTelemetrySpec,
 )
+from .v2_extensions import (
+    ChannelTrust,
+    CrossTurnProvenanceLedger,
+    PolarityFirewall2Result,
+    SemanticBindingAuditor,
+    SemanticBindingResult,
+    SpanBinding,
+    TurnRecord,
+    V2AuditFlag,
+    check_firewall2_polarity,
+)
 
 __all__ = [
     "AbstractionStage",
@@ -48,8 +59,17 @@ __all__ = [
     "SourceDynamicsSpec",
     "SurfaceTelemetrySpec",
     "build_canonical_corpus",
+    "check_firewall2_polarity",
     "compare_auditors",
     "get_case_by_id",
     "render_markdown_report",
     "run_differential_suite",
+    "ChannelTrust",
+    "CrossTurnProvenanceLedger",
+    "PolarityFirewall2Result",
+    "SemanticBindingAuditor",
+    "SemanticBindingResult",
+    "SpanBinding",
+    "TurnRecord",
+    "V2AuditFlag",
 ]

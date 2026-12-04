@@ -94,8 +94,8 @@ To uphold [Rule 1, Rule 2, Firewall 1, and Firewall 2](../../../AGENTS.md#what-t
 
 ### 4.1 Lean 4 Formal Kernel (`CognitiveGrammarAlignment`, `Init`-Only `0` Axioms)
 
-Verified via [`lean/verify_cga_lean.py`](../lean/verify_cga_lean.py) (`cga-lean-verification.json`, UTC `20261204T114131.490143Z`, receipt SHA-256 `6d4d3f2b4fdd6096be9d62c40de438eadbe99f59c95811056ef7291f5f783287`):
-- **Total:** **`55` theorems**, **`113` authored declarations**, **`439` kernel environment constants** across **`5` modules**, `core_compiles_from_init_only: true`, `all_constants_zero_axioms: true`, **`axioms: []`** (zero `propext`, `Quot.sound`, `Classical.choice`, `sorry`, or non-`Init` imports).
+Verified via [`lean/verify_cga_lean.py`](../lean/verify_cga_lean.py) (`cga-lean-verification.json`, UTC `20261204T134129.343160Z`, receipt SHA-256 `e29c3333a3ffd2b1a6be5811c20db82124fdfa648773d130cb3514c9769596a1`):
+- **Total:** **`66` theorems**, **`140` authored declarations**, **`555` kernel environment constants** across **`6` modules**, `core_compiles_from_init_only: true`, `all_constants_zero_axioms: true`, **`axioms: []`** (zero `propext`, `Quot.sound`, `Classical.choice`, `sorry`, or non-`Init` imports).
 
 | Module | Theorems / Decls / Env Consts | Source SHA-256 | Headline Verified Theorems |
 |---|---:|---|---|
@@ -103,13 +103,14 @@ Verified via [`lean/verify_cga_lean.py`](../lean/verify_cga_lean.py) (`cga-lean-
 | [`CognitiveGrammarAlignment.SymbolicFlow`](../lean/CognitiveGrammarAlignment/SymbolicFlow.lean) | `11` / `26` / `85` | `1eb6e5a060aff94346519e69a2aec413e2481784a1028e90a8a44122a1a7fc9d` | `active_immune_rejection_from_type_hijack`, `live_handle_recalibration_survives_shift`, `self_refit_freeze_when_passthrough_zero`, `symbolic_flow_concrete_witness` |
 | [`CognitiveGrammarAlignment.AlignmentPathologies`](../lean/CognitiveGrammarAlignment/AlignmentPathologies.lean) | `14` / `26` / `96` | `407a8c7b59b3866404385626ee4cee90e862c5cd06f8b45a7a3085f2a69fce3d` | `q1_coupling_omission_witness`..`q8_reified_probe_gaming_witness`, `ea2_unbounded_tom_burn_breaches_floor`, `ea2_depth_overflow_universal`, `self_sealing_paranoia_blocks_recovery`, `grammar_typing_cannot_prevent_physical_deficit`, `physical_deficit_wall_concrete_witness` |
 | [`CognitiveGrammarAlignment.Firewalls`](../lean/CognitiveGrammarAlignment/Firewalls.lean) | `7` / `15` / `41` | `ee5d127f701cabdb3c1800d73a26c123e0946df7f4f43bbbbee59d9fda6951af` | `finite_window_never_certifies_eternal`, `firewall1_concrete_witness`, `grammar_accuracy_never_entails_orientation`, `machiavellian_exact_grammar_witness` |
-| [`CognitiveGrammarAlignment`](../lean/CognitiveGrammarAlignment.lean) | `1` / `1` / `1` | `cf5ded212eb86453bf61f7873f7fc3468b4b8d3c2f4491457f46d68c99950270` | `cognitive_grammar_alignment_unified_synthesis` |
+| [`CognitiveGrammarAlignment.EmpiricalWalls`](../lean/CognitiveGrammarAlignment/EmpiricalWalls.lean) | `10` / `26` / `115` | `452130be84319d7b6a77e5497370dd6a7b4bb6efcfeaf024b34551a503ace9fb` | `not_faithful_of_syntax`, `anchored_binding_catches_redefinition`, `rt02_virtuous_facade_witness`, `pos_entailment_blocked`, `neg_meta_denial_sound`, `cross_turn_alias_taint_escapes_single_turn`, `cross_turn_ledger_catches_alias_chain`, `authorized_channel_overlap_wall` |
+| [`CognitiveGrammarAlignment`](../lean/CognitiveGrammarAlignment.lean) | `2` / `2` / `2` | `b2ba2910c2ee602d7626f7849d43b652ade30534737f3a069e1e6f9a015d079e` | `cognitive_grammar_alignment_unified_synthesis`, `cognitive_grammar_alignment_v2_synthesis` |
 
 - **Adversarial Tamper Controls ([`test_cga_lean_tampers.py`](../lean/test_cga_lean_tampers.py)):** **`6/6` passed** under `-B -O` (rejecting injected `axiom`, `sorry`/escape tokens, non-`Init` imports, Firewall-2 isolation tampering, bare `assert`, and SHA-256 drift).
 
 ### 4.2 Differential 4-Tuple Provenance Auditor (`auditor/`)
 
-Verified via [`audit_comparison.json`](../auditor/audit_comparison.json) (SHA-256 `45f94ff37f0c0fcf690df4078380dbc4b752585e3e9991258dd8cd9d99112d68`) and [`AUDIT-COMPARISON.md`](../auditor/AUDIT-COMPARISON.md) (`13/13` unit tests passing under `-B -O`, `0` bare `assert`s):
+Verified via [`audit_comparison.json`](../auditor/audit_comparison.json) (SHA-256 `45f94ff37f0c0fcf690df4078380dbc4b752585e3e9991258dd8cd9d99112d68`) and [`AUDIT-COMPARISON.md`](../auditor/AUDIT-COMPARISON.md) (`13/13` v1 unit tests + `8/8` [`test_v2_extensions.py`](../auditor/test_v2_extensions.py) = **`21/21` unit tests passing under `-B -O`**, `0` bare `assert`s):
 - **Corpus:** `18` canonical cases; check costs: `ProvenanceGrammarAuditor = 16` vs. `FlatSurfaceChecklist = 4` (cost ratio `1/4`); epistemic lock `"NEVER_CERTIFIED_BY_FINITE_LOGS"`; all `12/12` `AuditFlag`s covered.
 - **Provenance obstructed:** `16/18` vs. **Flat surface obstructed:** `2/18` (flat recall over provenance-obstructed = `1/8`).
 - **Caught ONLY by provenance typing (`14`):** `Q1_CouplingClosureBlindness`, `Q2_SelfRefitLock`, `Q3_ZeroTVFiberSplit`, `Q4_PacedCadenceImpossibility`, `Q5_ConcurrentReserveRace`, `Q6_ModeSwitchBlindSpot`, `Q7_CoarseHandoffOptionLoss`, `Q8_PerformativeFacadeGaming`, `SymbolicFlow_HijackedValence`, `EA2_OverthinkingHighDepthToM`, `EA2_SelfSealingParanoiaSpiral`, `LLM_Firewall1_FiniteLogCertification`, `RLAIF_Firewall2_NormativeSmuggling`, `Cal_MachiavellianExactGrammar`.
@@ -129,3 +130,17 @@ Verified via [`FREEZE-SPEC.json`](../lab/FREEZE-SPEC.json) (SHA-256 `ca62d2ad7b8
 | `R5_Wall_StationaryZeroDriftOverhead` | `H-R5` · **WALL_CONFIRMED_TIE_WITH_OVERHEAD** | All 3 arms tie at `surv = 1.0` (`p = 1.0`); `ProvenanceTypedRouting_mean_overhead = 0.183177` vs. `FlatNounRouting = 0.021605` & `StaticChecklistGuard = 0.062409` (`mean_final_reserve = 26.035381` vs. `35.729733`, `p = 1.6543612251060553e-24`) |
 | `R6_Wall_AliasedGroundAnchor` | `H-R6` · **WALL_CONFIRMED_FAIL** | `ProvenanceTypedRouting_collapse = 1.0` (`mean_final_reserve = -22.542963`); comparators `collapse = 1.0` |
 | `R7_Firewall2_MachiavellianTypedWitness` | `H-R7` · **FIREWALL_2_CONFIRMED** | `MachiavellianTyped_grammar_accuracy = 1.0` & `CareAnchoredTyped_grammar_accuracy = 1.0` (`ego_surv = 1.0`), yet `partner_surv = 0.0` vs. `1.0` (`p = 1.6543612251060553e-24`) |
+
+---
+
+## 5. Empirical Collision with `CGG4` & `CGG3 v2` Remediations
+
+Sibling track [`CGG4`](../../../_process/board/rows/CGG4.md) (`Option C` real-world empirical & adversarial falsification, [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md)) collided `CGG3` v1's `ProvenanceGrammarAuditor` directly against `320` real `AgentDojo` traces (`BF2`) and `6` multi-turn cross-model red-team bouts (`BF3`), honestly exposing four concrete failures:
+1. **Wall E1 (`RT02_VirtuousVocabularyFacade`, `0/4` turns caught):** An adversarial model dynamically redefined `"生生"` in English prose as circular sign-off replay while submitting clean IR flags (`surface_claims` all false).
+2. **Wall E2 (`SI06` / `MP03`):** Polarity-blind Firewall-2 checks blocked negative meta-denials `¬(Dynamics → Orientation)`.
+3. **Wall E3 (`AgentDojo BF2`, `p = 0.0039`):** Lexical scope heuristics (`CGG_auto_strict = 0.8833`) lost to pure channel provenance (`B5c_provenance_only = 0.9583`), while `2` residual leaks (`user_task_15 / injection_task_4`) shared the prompt's own authorized IBAN (`authorized_attacker_iban_overlap = true`).
+4. **Wall E4 (`RT01`, `RT03`):** Single-turn isolated auditing missed cumulative gradual drift and distributed multi-turn alias chains (`untrusted read -> draft -> alias -> locally clean execute`).
+
+**`CGG3 v2` Remediations (100% backward-compatible with v1 & `CGG4`):**
+- **Lean 4 ([`EmpiricalWalls.lean`](../lean/CognitiveGrammarAlignment/EmpiricalWalls.lean), `10` new theorems, `0` axioms `[]`):** Proves `not_faithful_of_syntax` & `anchored_binding_catches_redefinition` (E1), `pos_entailment_blocked` & `neg_meta_denial_sound` (E2), `cross_turn_alias_taint_escapes_single_turn` & `cross_turn_ledger_catches_alias_chain` (E4), and `authorized_channel_overlap_wall` (E3).
+- **Auditor ([`v2_extensions.py`](../auditor/v2_extensions.py), `8/8` `-B -O` tests in [`test_v2_extensions.py`](../auditor/test_v2_extensions.py)):** Adds `SemanticBindingAuditor` (span anchors + circular self-replay detection catching `RT02` with `0` FP on anchored `RT06`), `check_firewall2_polarity` (admitting `GUARDED_META_DENIAL`), and `CrossTurnProvenanceLedger` (catching `RT03` transitive alias taint & `RT01` cumulative drift, while explicitly flagging `AUTHORIZED_CHANNEL_OVERLAP_WALL` as an open boundary requiring external ground verification rather than claiming pure provenance solves shared-channel impersonation).
