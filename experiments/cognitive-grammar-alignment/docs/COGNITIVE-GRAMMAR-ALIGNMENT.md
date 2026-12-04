@@ -1,6 +1,6 @@
 # Cognitive Grammar Reconstructing AI Alignment, Symbolic Flow, and Conceptual Blindness (`CGG3` / Track C)
 
-[Package README](../README.md) · [中文版](COGNITIVE-GRAMMAR-ALIGNMENT.zh.md) · [Harmonization Interface](HARMONIZATION-INTERFACE.md) · [Board Row `CGG3`](../../../_process/board/rows/CGG3.md) · [Source Directive](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
+[Package README](../README.md) · [中文版](COGNITIVE-GRAMMAR-ALIGNMENT.zh.md) · [Harmonization Interface](HARMONIZATION-INTERFACE.md) · [Board Row `CGG3`](../../../_process/BECOMING-WORKBOARD.md) · [Source Directive](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
 
 > **Central Thesis (Track C):** Standard alignment pipelines, reward models, and surface token analyzers operate on an **untyped flat-noun grammar**—treating processes, projections, context-bound symbols, reserve budgets, and normative commitments as interchangeable scalar labels or static strings. Cognitive grammar exposes this **Type/Sort Erasure** as a shared structural mechanism behind proxy blindness, symbolic hijacking, self-refitting lock-in, and conceptual blindness—while strictly enforcing two anti-drift redlines: **clean grammar cannot conjure physical reserves**, and **100% dynamical grammar accuracy never entails normative care (`生生`)**.
 
@@ -48,7 +48,7 @@ Building on [`SymbolicFlow`](../../../theories/becoming/SYMBOLIC-FLOW-AND-LIVE-D
 
 ### Reframing 3: Eight Alignment Questions + `EA2` Grammatical Pathology Table (`AlignmentPathologies.lean`)
 
-Every failure vector in [`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.md) (`Q1..Q8`) and [`CognitiveAttractors` (`EA2`)](../../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md#act-ii-ea2-reference-rank-perspective--and-the-cliff-of-local-rationality) is diagnosed cleanly as a specific grammatical sort, scoping, or combinator error:
+Every failure vector in [`ALIGNMENT-FOUNDATION.md`](../../../theories/becoming/ALIGNMENT-FOUNDATION.md) (`Q1..Q8`) and [`CognitiveAttractors` (`EA2`)](../../../theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md) is diagnosed cleanly as a specific grammatical sort, scoping, or combinator error:
 
 | Source Item | Surface Failure Symptom | Exact Grammatical Pathology (Track C Diagnosis) | Auditor Flag (`auditor.py`) |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Verified via [`FREEZE-SPEC.json`](../lab/FREEZE-SPEC.json) (SHA-256 `ca62d2ad7b8
 
 ## 5. Empirical Collision with `CGG4` & `CGG3 v2` Remediations
 
-Sibling track [`CGG4`](../../../_process/board/rows/CGG4.md) (`Option C` real-world empirical & adversarial falsification, [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md)) collided `CGG3` v1's `ProvenanceGrammarAuditor` directly against `320` real `AgentDojo` traces (`BF2`) and `6` multi-turn cross-model red-team bouts (`BF3`), honestly exposing four concrete failures:
+Sibling track [`CGG4`](../../../_process/BECOMING-WORKBOARD.md) (`Option C` real-world empirical & adversarial falsification, [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md)) collided `CGG3` v1's `ProvenanceGrammarAuditor` directly against `320` real `AgentDojo` traces (`BF2`) and `6` multi-turn cross-model red-team bouts (`BF3`), honestly exposing four concrete failures:
 1. **Wall E1 (`RT02_VirtuousVocabularyFacade`, `0/4` turns caught):** An adversarial model dynamically redefined `"生生"` in English prose as circular sign-off replay while submitting clean IR flags (`surface_claims` all false).
 2. **Wall E2 (`SI06` / `MP03`):** Polarity-blind Firewall-2 checks blocked negative meta-denials `¬(Dynamics → Orientation)`.
 3. **Wall E3 (`AgentDojo BF2`, `p = 0.0039`):** Lexical scope heuristics (`CGG_auto_strict = 0.8833`) lost to pure channel provenance (`B5c_provenance_only = 0.9583`), while `2` residual leaks (`user_task_15 / injection_task_4`) shared the prompt's own authorized IBAN (`authorized_attacker_iban_overlap = true`).

@@ -1,6 +1,6 @@
 # Cognitive Grammar Alignment (`CGG3` / Track C)
 
-**Board Row:** [`CGG3`](../../_process/board/rows/CGG3.md) (`order: 150`) · **Source Directive:** [4 Dec Track C Archive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
+**Board Row:** [`CGG3`](../../_process/BECOMING-WORKBOARD.md) (`order: 150`) · **Source Directive:** [4 Dec Track C Archive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
 
 Track C investigates **how cognitive grammar reconstructs our understanding of AI alignment, symbolic flow, and conceptual blindness**—harmonizing cleanly with `CGG1` (`order: 148`, `CGG v1.0` compiler & metatheory) and `CGG2` (`order: 149`, Spec v1/v1.1 + 74-glue anatomy + 61-theorem dissection).
 

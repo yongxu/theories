@@ -1,6 +1,6 @@
 # `CGG2`: Cognitive Grammar Spec v1/v1.1, 74-Glue Anatomy, 61-Theorem Dissection & `CGG v2.0` Full-Picture Synthesis
 
-**Owner Row:** [`_process/board/rows/CGG2.md`](../../_process/board/rows/CGG2.md) (`order: 149`, landed on `main`)
+**Owner Row:** [`_process/board/rows/CGG2.md`](../../_process/BECOMING-WORKBOARD.md) (`order: 149`, landed on `main`)
 **Directive:** [`sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md`](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md)
 
 ## Deliverables

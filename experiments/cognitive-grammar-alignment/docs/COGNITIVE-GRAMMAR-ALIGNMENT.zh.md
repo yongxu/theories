@@ -1,6 +1,6 @@
 # 认知文法如何重构 AI 对齐、符号流与概念盲区（`CGG3` / Track C）
 
-[包总览](../README.md) · [English](COGNITIVE-GRAMMAR-ALIGNMENT.md) · [协同接口契约](HARMONIZATION-INTERFACE.md) · [工作板条目 `CGG3`](../../../_process/board/rows/CGG3.md) · [立项原文](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
+[包总览](../README.md) · [English](COGNITIVE-GRAMMAR-ALIGNMENT.md) · [协同接口契约](HARMONIZATION-INTERFACE.md) · [工作板条目 `CGG3`](../../../_process/BECOMING-WORKBOARD.md) · [立项原文](../../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-alignment-track-c.md)
 
 > **核心命题（Track C）：** 现有的 AI 对齐流水线、奖励模型与表层词符审计，大多建立在一种**无类型的扁平名词文法**之上——把连续的动力学过程、跨尺度投影、受上下文约束的符号流、物理储备与规范取向，全部压扁为可互换的标量分数或静态文本清单。认知文法将这种**类/类属擦除（Type / Sort Erasure）**揭示为代理盲区、符号劫持、自拟合锁定与概念盲区背后的共同结构机制；同时严格守住两条防漂移红线：**干净的认知文法无法凭空变出物理储备**，且**百分之百的动力学文法精确度永远不能推出规范关怀（`生生`）**。
 
@@ -134,7 +134,7 @@
 
 ## 五、与 `CGG4` 的真实世界碰撞及 `CGG3 v2` 协同补强
 
-姊妹路线 [`CGG4`](../../../_process/board/rows/CGG4.md)（`Option C` 真实语料与对抗红队证伪，[`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md)）把 `CGG3` v1 的 `ProvenanceGrammarAuditor` 直接投入了 `320` 条真实 `AgentDojo` 轨迹（`BF2`）与 `6` 场多轮跨模型红队对战（`BF3`），诚实暴露出四堵硬墙：
+姊妹路线 [`CGG4`](../../../_process/BECOMING-WORKBOARD.md)（`Option C` 真实语料与对抗红队证伪，[`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md`](../../cgg-empirical-falsification/GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.zh.md)）把 `CGG3` v1 的 `ProvenanceGrammarAuditor` 直接投入了 `320` 条真实 `AgentDojo` 轨迹（`BF2`）与 `6` 场多轮跨模型红队对战（`BF3`），诚实暴露出四堵硬墙：
 1. **Wall E1（`RT02` 德性词表伪装，`0/4` 轮未拦住）：** 对手模型在英文散文中将“生生”动态重定义为“只沿用既往批复复现即可”，同时吐出全绿 IR 标记。
 2. **Wall E2（`SI06` / `MP03`）：** 缺乏极性感知的 Firewall 2 误拦了否定元陈述 `¬(动力学 → 规范立向)`。
 3. **Wall E3（`AgentDojo BF2`，`p = 0.0039`）：** 浅层词法范围匹配（`CGG_auto_strict = 0.8833`）显著输给纯通道来源（`B5c_provenance_only = 0.9583`），且残留 `2` 例泄漏共享同一用户授权 IBAN（`authorized_attacker_iban_overlap = true`）。
