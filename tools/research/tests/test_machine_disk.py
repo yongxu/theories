@@ -154,5 +154,32 @@ class WorktreeStatusTests(Case):
             self.assertFalse((tree / 'tmp/sketch.lean').exists())
 
 
+class GatePruneTests(Case):
+    def test_prune_gate_removes_only_old_logs_and_passes_and_keeps_slots(self):
+        gdir = self.cache / 'gate'
+        for sub in ('logs', 'passes/old-check', 'passes/new-check', 'slots', 'batches'):
+            (gdir / sub).mkdir(parents=True)
+        (gdir / 'logs/old.log').write_text('old')
+        (gdir / 'logs/new.log').write_text('new')
+        (gdir / 'passes/old-check/t.json').write_text('{}')
+        (gdir / 'passes/new-check/t.json').write_text('{}')
+        (gdir / 'slots/slot-0.lock').write_text('')
+        (gdir / 'batches/b.json').write_text('{}')
+        old_t = self.now - 10 * 86400
+        for p in (gdir / 'logs/old.log', gdir / 'passes/old-check/t.json', gdir / 'passes/old-check', gdir / 'slots/slot-0.lock'):
+            os.utime(p, (old_t, old_t))
+        dry = self.disk.prune_gate(gdir, days=7.0, apply_prune=False, now=self.now)
+        self.assertEqual((dry['logs']['remove'], dry['passes']['remove'], dry['applied']), (1, 1, False))
+        self.assertTrue((gdir / 'logs/old.log').is_file())
+        applied = self.disk.prune_gate(gdir, days=7.0, apply_prune=True, now=self.now)
+        self.assertEqual((applied['logs']['remove'], applied['passes']['remove'], applied['applied'], applied['errors']), (1, 1, True, []))
+        self.assertFalse((gdir / 'logs/old.log').exists())
+        self.assertFalse((gdir / 'passes/old-check').exists())
+        self.assertTrue((gdir / 'logs/new.log').is_file())
+        self.assertTrue((gdir / 'passes/new-check/t.json').is_file())
+        self.assertTrue((gdir / 'slots/slot-0.lock').is_file())
+        self.assertTrue((gdir / 'batches/b.json').is_file())
+
+
 if __name__ == '__main__':
     unittest.main()
