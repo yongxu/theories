@@ -3070,7 +3070,7 @@ Definitions and types:
 <a id="module-d6ababa5f72a"></a>
 
 <details>
-<summary>Core.lean — 118 explicit declarations</summary>
+<summary>Core.lean — 113 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md)
 
@@ -3105,60 +3105,56 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.F
 | [Becoming.ScaleIrreducibility.mem_rangeList_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L304) | 304 |
 | [Becoming.ScaleIrreducibility.distinct_rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L317) | 317 |
 | [Becoming.ScaleIrreducibility.rangeList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L321) | 321 |
-| [Becoming.ScaleIrreducibility.list_find?_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L325) | 325 |
-| [Becoming.ScaleIrreducibility.list_find?_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L341) | 341 |
-| [Becoming.ScaleIrreducibility.findCollidingPair_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L363) | 363 |
-| [Becoming.ScaleIrreducibility.findCollidingPair_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L385) | 385 |
-| [Becoming.ScaleIrreducibility.nat_pigeonhole_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L421) | 421 |
-| [Becoming.ScaleIrreducibility.finite_code_complementarity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L427) | 427 |
-| [Becoming.ScaleIrreducibility.mem_zipWith_of_mem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L464) | 464 |
-| [Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L479) | 479 |
-| [Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L501) | 501 |
-| [Becoming.ScaleIrreducibility.twoCoupler_dead_partner_exposes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L519) | 519 |
-| [Becoming.ScaleIrreducibility.nat_sub_le_sub_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L526) | 526 |
-| [Becoming.ScaleIrreducibility.additive_drain_breaches_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L548) | 548 |
-| [Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L573) | 573 |
-| [Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L580) | 580 |
-| [Becoming.ScaleIrreducibility.length_flatMap_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L621) | 621 |
-| [Becoming.ScaleIrreducibility.allWords_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L630) | 630 |
-| [Becoming.ScaleIrreducibility.distinct_append_flatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L640) | 640 |
-| [Becoming.ScaleIrreducibility.allWords_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L654) | 654 |
-| [Becoming.ScaleIrreducibility.allWords_mem_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L670) | 670 |
-| [Becoming.ScaleIrreducibility.crossSupply_solo_exhausts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L727) | 727 |
-| [Becoming.ScaleIrreducibility.crossSupply_context_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L769) | 769 |
-| [Becoming.ScaleIrreducibility.crossSupply_dominance_iff_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L824) | 824 |
-| [Becoming.ScaleIrreducibility.crossSupply_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L839) | 839 |
-| [Becoming.ScaleIrreducibility.getNat_eq_of_lt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L852) | 852 |
-| [Becoming.ScaleIrreducibility.natMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L871) | 871 |
-| [Becoming.ScaleIrreducibility.natMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L877) | 877 |
-| [Becoming.ScaleIrreducibility.natMin_eq_left_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L889) | 889 |
-| [Becoming.ScaleIrreducibility.clampWordFrom_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L903) | 903 |
-| [Becoming.ScaleIrreducibility.getNat_clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L908) | 908 |
-| [Becoming.ScaleIrreducibility.clampWord_mem_allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L918) | 918 |
-| [Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L927) | 927 |
-| [Becoming.ScaleIrreducibility.sat_drain_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1000) | 1000 |
-| [Becoming.ScaleIrreducibility.sat_drain_hits_zero_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1017) | 1017 |
-| [Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1033) | 1033 |
-| [Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1066) | 1066 |
-| [Becoming.ScaleIrreducibility.rigid_info_empty_intersection_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1122) | 1122 |
-| [Becoming.ScaleIrreducibility.evalStages_reach_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1135) | 1135 |
-| [Becoming.ScaleIrreducibility.evalStages_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1150) | 1150 |
-| [Becoming.ScaleIrreducibility.evalStages_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1159) | 1159 |
-| [Becoming.ScaleIrreducibility.chain_depth_reach_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1168) | 1168 |
-| [Becoming.ScaleIrreducibility.buildChain_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1179) | 1179 |
-| [Becoming.ScaleIrreducibility.buildChain_reaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1186) | 1186 |
-| [Becoming.ScaleIrreducibility.catalytic_chain_causally_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1220) | 1220 |
-| [Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1229) | 1229 |
-| [Becoming.ScaleIrreducibility.dissipation_depth_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1278) | 1278 |
-| [Becoming.ScaleIrreducibility.getNat_replicateZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1304) | 1304 |
-| [Becoming.ScaleIrreducibility.getNat_append_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1309) | 1309 |
-| [Becoming.ScaleIrreducibility.getNat_append_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1315) | 1315 |
-| [Becoming.ScaleIrreducibility.replicateZero_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1319) | 1319 |
-| [Becoming.ScaleIrreducibility.generated_context_hierarchy_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1329) | 1329 |
-| [Becoming.ScaleIrreducibility.catalyticRate_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1377) | 1377 |
-| [Becoming.ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1405) | 1405 |
-| [Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1455) | 1455 |
-| [Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1496) | 1496 |
+| [Becoming.ScaleIrreducibility.nat_pigeonhole_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L327) | 327 |
+| [Becoming.ScaleIrreducibility.finite_code_complementarity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L333) | 333 |
+| [Becoming.ScaleIrreducibility.mem_zipWith_of_mem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L370) | 370 |
+| [Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L385) | 385 |
+| [Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L407) | 407 |
+| [Becoming.ScaleIrreducibility.twoCoupler_dead_partner_exposes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L425) | 425 |
+| [Becoming.ScaleIrreducibility.nat_sub_le_sub_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L432) | 432 |
+| [Becoming.ScaleIrreducibility.additive_drain_breaches_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L454) | 454 |
+| [Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L479) | 479 |
+| [Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L486) | 486 |
+| [Becoming.ScaleIrreducibility.length_flatMap_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L527) | 527 |
+| [Becoming.ScaleIrreducibility.allWords_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L536) | 536 |
+| [Becoming.ScaleIrreducibility.distinct_append_flatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L546) | 546 |
+| [Becoming.ScaleIrreducibility.allWords_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L560) | 560 |
+| [Becoming.ScaleIrreducibility.allWords_mem_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L576) | 576 |
+| [Becoming.ScaleIrreducibility.crossSupply_solo_exhausts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L633) | 633 |
+| [Becoming.ScaleIrreducibility.crossSupply_context_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L675) | 675 |
+| [Becoming.ScaleIrreducibility.crossSupply_dominance_iff_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L730) | 730 |
+| [Becoming.ScaleIrreducibility.crossSupply_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L745) | 745 |
+| [Becoming.ScaleIrreducibility.getNat_eq_of_lt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L758) | 758 |
+| [Becoming.ScaleIrreducibility.natMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L777) | 777 |
+| [Becoming.ScaleIrreducibility.natMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L783) | 783 |
+| [Becoming.ScaleIrreducibility.natMin_eq_left_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L795) | 795 |
+| [Becoming.ScaleIrreducibility.clampWordFrom_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L809) | 809 |
+| [Becoming.ScaleIrreducibility.getNat_clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L814) | 814 |
+| [Becoming.ScaleIrreducibility.clampWord_mem_allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L824) | 824 |
+| [Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L833) | 833 |
+| [Becoming.ScaleIrreducibility.sat_drain_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L906) | 906 |
+| [Becoming.ScaleIrreducibility.sat_drain_hits_zero_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L923) | 923 |
+| [Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L939) | 939 |
+| [Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L972) | 972 |
+| [Becoming.ScaleIrreducibility.rigid_info_empty_intersection_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1028) | 1028 |
+| [Becoming.ScaleIrreducibility.evalStages_reach_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1041) | 1041 |
+| [Becoming.ScaleIrreducibility.evalStages_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1056) | 1056 |
+| [Becoming.ScaleIrreducibility.evalStages_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1065) | 1065 |
+| [Becoming.ScaleIrreducibility.chain_depth_reach_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1074) | 1074 |
+| [Becoming.ScaleIrreducibility.buildChain_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1085) | 1085 |
+| [Becoming.ScaleIrreducibility.buildChain_reaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1092) | 1092 |
+| [Becoming.ScaleIrreducibility.catalytic_chain_causally_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1126) | 1126 |
+| [Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1135) | 1135 |
+| [Becoming.ScaleIrreducibility.dissipation_depth_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1184) | 1184 |
+| [Becoming.ScaleIrreducibility.getNat_replicateZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1210) | 1210 |
+| [Becoming.ScaleIrreducibility.getNat_append_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1215) | 1215 |
+| [Becoming.ScaleIrreducibility.getNat_append_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1221) | 1221 |
+| [Becoming.ScaleIrreducibility.replicateZero_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1225) | 1225 |
+| [Becoming.ScaleIrreducibility.generated_context_hierarchy_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1235) | 1235 |
+| [Becoming.ScaleIrreducibility.catalyticRate_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1283) | 1283 |
+| [Becoming.ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1311) | 1311 |
+| [Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1361) | 1361 |
+| [Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1402) | 1402 |
 
 Definitions and types:
 
@@ -3173,34 +3169,33 @@ Definitions and types:
 - `def` [Becoming.ScaleIrreducibility.UpwardClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L247) (L247)
 - `def` [Becoming.ScaleIrreducibility.PairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L271) (L271)
 - `def` [Becoming.ScaleIrreducibility.rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L300) (L300)
-- `def` [Becoming.ScaleIrreducibility.findCollidingPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L356) (L356)
-- `structure` [Becoming.ScaleIrreducibility.OpenSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L451) (L451)
-- `def` [Becoming.ScaleIrreducibility.mfoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L457) (L457)
-- `def` [Becoming.ScaleIrreducibility.allGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L461) (L461)
-- `structure` [Becoming.ScaleIrreducibility.TwoCoupler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L512) (L512)
-- `def` [Becoming.ScaleIrreducibility.getNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L612) (L612)
-- `def` [Becoming.ScaleIrreducibility.allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L617) (L617)
-- `structure` [Becoming.ScaleIrreducibility.CrossSupplyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L705) (L705)
-- `def` [Becoming.ScaleIrreducibility.CrossSupplyLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L716) (L716)
-- `structure` [Becoming.ScaleIrreducibility.SoloRunA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L719) (L719)
-- `structure` [Becoming.ScaleIrreducibility.SoloRunB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L723) (L723)
-- `def` [Becoming.ScaleIrreducibility.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L866) (L866)
-- `def` [Becoming.ScaleIrreducibility.clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L894) (L894)
-- `def` [Becoming.ScaleIrreducibility.clampWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L900) (L900)
-- `def` [Becoming.ScaleIrreducibility.simClampTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1059) (L1059)
-- `def` [Becoming.ScaleIrreducibility.evalStages](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1131) (L1131)
-- `def` [Becoming.ScaleIrreducibility.buildChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1175) (L1175)
-- `structure` [Becoming.ScaleIrreducibility.CatalyticFlowRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1207) (L1207)
-- `def` [Becoming.ScaleIrreducibility.AdmissibleWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1284) (L1284)
-- `def` [Becoming.ScaleIrreducibility.CatalyticRateLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1288) (L1288)
-- `def` [Becoming.ScaleIrreducibility.RateContextWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1294) (L1294)
-- `def` [Becoming.ScaleIrreducibility.ContextEqWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1297) (L1297)
-- `def` [Becoming.ScaleIrreducibility.replicateZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1300) (L1300)
-- `def` [Becoming.ScaleIrreducibility.leftSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1323) (L1323)
-- `def` [Becoming.ScaleIrreducibility.rightSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1324) (L1324)
-- `def` [Becoming.ScaleIrreducibility.separator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1325) (L1325)
-- `def` [Becoming.ScaleIrreducibility.scaleProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1448) (L1448)
-- `def` [Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1490) (L1490)
+- `structure` [Becoming.ScaleIrreducibility.OpenSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L357) (L357)
+- `def` [Becoming.ScaleIrreducibility.mfoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L363) (L363)
+- `def` [Becoming.ScaleIrreducibility.allGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L367) (L367)
+- `structure` [Becoming.ScaleIrreducibility.TwoCoupler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L418) (L418)
+- `def` [Becoming.ScaleIrreducibility.getNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L518) (L518)
+- `def` [Becoming.ScaleIrreducibility.allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L523) (L523)
+- `structure` [Becoming.ScaleIrreducibility.CrossSupplyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L611) (L611)
+- `def` [Becoming.ScaleIrreducibility.CrossSupplyLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L622) (L622)
+- `structure` [Becoming.ScaleIrreducibility.SoloRunA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L625) (L625)
+- `structure` [Becoming.ScaleIrreducibility.SoloRunB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L629) (L629)
+- `def` [Becoming.ScaleIrreducibility.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L772) (L772)
+- `def` [Becoming.ScaleIrreducibility.clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L800) (L800)
+- `def` [Becoming.ScaleIrreducibility.clampWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L806) (L806)
+- `def` [Becoming.ScaleIrreducibility.simClampTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L965) (L965)
+- `def` [Becoming.ScaleIrreducibility.evalStages](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1037) (L1037)
+- `def` [Becoming.ScaleIrreducibility.buildChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1081) (L1081)
+- `structure` [Becoming.ScaleIrreducibility.CatalyticFlowRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1113) (L1113)
+- `def` [Becoming.ScaleIrreducibility.AdmissibleWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1190) (L1190)
+- `def` [Becoming.ScaleIrreducibility.CatalyticRateLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1194) (L1194)
+- `def` [Becoming.ScaleIrreducibility.RateContextWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1200) (L1200)
+- `def` [Becoming.ScaleIrreducibility.ContextEqWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1203) (L1203)
+- `def` [Becoming.ScaleIrreducibility.replicateZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1206) (L1206)
+- `def` [Becoming.ScaleIrreducibility.leftSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1229) (L1229)
+- `def` [Becoming.ScaleIrreducibility.rightSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1230) (L1230)
+- `def` [Becoming.ScaleIrreducibility.separator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1231) (L1231)
+- `def` [Becoming.ScaleIrreducibility.scaleProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1354) (L1354)
+- `def` [Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean#L1396) (L1396)
 
 </details>
 

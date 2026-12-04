@@ -2435,7 +2435,7 @@ Definitions and types:
 <a id="module-51c8761b6d75"></a>
 
 <details>
-<summary>StochasticDissipativity.lean — 41 explicit declarations</summary>
+<summary>StochasticDissipativity.lean — 42 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
@@ -2465,16 +2465,17 @@ Imports: `ConstructiveSynthesis.VilleSupermartingale`, `Becoming.Kernel.Dissipat
 | [ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L309) | 309 |
 | [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.finsetSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L324) | 324 |
 | [ConstructiveSynthesis.StochasticDissipativity.finset_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L343) | 343 |
-| [ConstructiveSynthesis.StochasticDissipativity.parity_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L376) | 376 |
-| [ConstructiveSynthesis.StochasticDissipativity.stepExp_const_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L381) | 381 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L387) | 387 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L398) | 398 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L410) | 410 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L418) | 418 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L424) | 424 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L439) | 439 |
-| [ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L448) | 448 |
-| [ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L461) | 461 |
+| [ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L392) | 392 |
+| [ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L397) | 397 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L402) | 402 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L416) | 416 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L431) | 431 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_depends_on_coin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L439) | 439 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L445) | 445 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L450) | 450 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L467) | 467 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L476) | 476 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L495) | 495 |
 
 Definitions and types:
 
@@ -2482,13 +2483,13 @@ Definitions and types:
 - `abbrev` [ConstructiveSynthesis.StochasticDissipativity.realOrderedScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L151) (L151)
 - `def` [ConstructiveSynthesis.StochasticDissipativity.SureDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L159) (L159)
 - `def` [ConstructiveSynthesis.StochasticDissipativity.historyComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L181) (L181)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.fairCoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L360) (L360)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L364) (L364)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L366) (L366)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L368) (L368)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L370) (L370)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L372) (L372)
-- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L374) (L374)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.fairCoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L364) (L364)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L368) (L368)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L372) (L372)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L376) (L376)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L380) (L380)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L384) (L384)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L388) (L388)
 
 </details>
 

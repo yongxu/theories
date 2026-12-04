@@ -1812,12 +1812,12 @@ Imports: `OperationalSpace.Base`, `OperationalSpace.PureMarginalFactorization`, 
 | Theorem or lemma | Line |
 |---|---:|
 | [Daoli.NativePeriphery.«正渠不增距»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L179) | 179 |
-| [Daoli.NativePeriphery.«非易孤不可传»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L187) | 187 |
+| [Daoli.NativePeriphery.«不对易混态不可传»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L187) | 187 |
 | [Daoli.NativePeriphery.«对易即相通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L200) | 200 |
 | [Daoli.NativePeriphery.«非易实证»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L205) | 205 |
 | [Daoli.NativePeriphery.«无差确可挽»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L209) | 209 |
 | [Daoli.NativePeriphery.«险差即熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L220) | 220 |
-| [Daoli.NativePeriphery.«潜即熵差»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L226) | 226 |
+| [Daoli.NativePeriphery.«自由能即相对熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L226) | 226 |
 | [Daoli.NativePeriphery.«趋拐缓升»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L231) | 231 |
 | [Daoli.NativePeriphery.«小耦环守核»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L237) | 237 |
 | [Daoli.NativePeriphery.«逾耦环必逸»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L250) | 250 |
@@ -1884,7 +1884,7 @@ Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `ConstructiveSynthesis.APS
 | [Daoli.NativeSynthesis.«单偏止多偏»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L195) | 195 |
 | [Daoli.NativeSynthesis.«折足自协»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L205) | 205 |
 | [Daoli.NativeSynthesis.«正鞅随限误»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L213) | 213 |
-| [Daoli.NativeSynthesis.«止时下界熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L223) | 223 |
+| [Daoli.NativeSynthesis.«止时不低于熵率»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L223) | 223 |
 | [Daoli.NativeSynthesis.«势障限穿率»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L239) | 239 |
 | [Daoli.NativeSynthesis.«协步界守核»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L254) | 254 |
 | [Daoli.NativeSynthesis.«逾步必逸»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean#L270) | 270 |

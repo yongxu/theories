@@ -11,13 +11,13 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 204 modules are listed on 3 parts of about equal size, the largest 640,094 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 204 modules are listed on 3 parts of about equal size, the largest 639,063 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 3](../lean-declarations/becoming-periphery-part-1.md) | 56, from AffectiveAttractorsCore.lean to PostQuantumUniversality.lean | 1,717 |
+| [Part 1 of 3](../lean-declarations/becoming-periphery-part-1.md) | 56, from AffectiveAttractorsCore.lean to PostQuantumUniversality.lean | 1,718 |
 | [Part 2 of 3](../lean-declarations/becoming-periphery-part-2.md) | 68, from RevealedPreferenceCore.lean to Classicality.lean | 1,692 |
-| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 80, from CommutingBroadcast.lean to SlowingDown.lean | 1,922 |
+| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 80, from CommutingBroadcast.lean to SlowingDown.lean | 1,918 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -59,7 +59,7 @@ This group's 204 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-aeb8e0df3568"></a>[NonStationarySGDTracking.lean](../lean-declarations/becoming-periphery-part-1.md#module-aeb8e0df3568) | part 1 | 59 |
 | <a id="module-7bc95277032b"></a>[PartialObsSynthesis.lean](../lean-declarations/becoming-periphery-part-1.md#module-7bc95277032b) | part 1 | 63 |
 | <a id="module-c981480dd63e"></a>[ReflectiveCaptureAndOpenFuture.lean](../lean-declarations/becoming-periphery-part-1.md#module-c981480dd63e) | part 1 | 86 |
-| <a id="module-51c8761b6d75"></a>[StochasticDissipativity.lean](../lean-declarations/becoming-periphery-part-1.md#module-51c8761b6d75) | part 1 | 30 |
+| <a id="module-51c8761b6d75"></a>[StochasticDissipativity.lean](../lean-declarations/becoming-periphery-part-1.md#module-51c8761b6d75) | part 1 | 31 |
 | <a id="module-e68f334c3679"></a>[VilleSupermartingale.lean](../lean-declarations/becoming-periphery-part-1.md#module-e68f334c3679) | part 1 | 46 |
 | <a id="module-bd1983206139"></a>[WaldChernoffDetection.lean](../lean-declarations/becoming-periphery-part-1.md#module-bd1983206139) | part 1 | 60 |
 | <a id="module-9b1fd082fa17"></a>[DaoliNativeKernel.lean](../lean-declarations/becoming-periphery-part-1.md#module-9b1fd082fa17) | part 1 | 41 |
@@ -199,7 +199,7 @@ This group's 204 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-6ea4ab657603"></a>[SharedObservationGeometry.lean](../lean-declarations/becoming-periphery-part-3.md#module-6ea4ab657603) | part 3 | 44 |
 | <a id="module-62a5c75c31b5"></a>[ScaleIrreducibility.lean](../lean-declarations/becoming-periphery-part-3.md#module-62a5c75c31b5) | part 3 | 0 |
 | <a id="module-e350854b6a3b"></a>[ContinuousMargin.lean](../lean-declarations/becoming-periphery-part-3.md#module-e350854b6a3b) | part 3 | 19 |
-| <a id="module-d6ababa5f72a"></a>[Core.lean](../lean-declarations/becoming-periphery-part-3.md#module-d6ababa5f72a) | part 3 | 79 |
+| <a id="module-d6ababa5f72a"></a>[Core.lean](../lean-declarations/becoming-periphery-part-3.md#module-d6ababa5f72a) | part 3 | 75 |
 | <a id="module-59d74de9e19a"></a>[LearnedInterface.lean](../lean-declarations/becoming-periphery-part-3.md#module-59d74de9e19a) | part 3 | 5 |
 | <a id="module-445ccc1179aa"></a>[OperatorBoundary.lean](../lean-declarations/becoming-periphery-part-3.md#module-445ccc1179aa) | part 3 | 11 |
 | <a id="module-2abb180f4ce7"></a>[SeeingTheWay.lean](../lean-declarations/becoming-periphery-part-3.md#module-2abb180f4ce7) | part 3 | 0 |
