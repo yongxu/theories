@@ -156,14 +156,14 @@
         "expected_core_receipt_utc": "20261204T150110.247127Z"
       },
       "tier_b": {
-        "expected_entries": 90,
+        "expected_entries": 91,
         "max_stale_entries": 0,
         "expected_mathlib_entries": 85,
-        "expected_non_mathlib_entries": 5,
+        "expected_non_mathlib_entries": 6,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 1,
-          "L1-L3-constructive": 24,
+          "L1-L3-constructive": 25,
           "L2-continuous": 18,
           "L3-operator": 20,
           "bridges-domain": 25,
@@ -208,7 +208,8 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/test_causal_flow_physics_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/test_algebraic_cancellation_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/test_causal_space_projection_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/test_inevitable_laws_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/test_inevitable_laws_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/test_boundary_calculus_tampers.py"
         ]
       }
     },

@@ -423,3 +423,8 @@ roots = ["CompilerTarget.Periphery"]
 name = "CompilerTarget.Way"
 srcDir = "compiler-target"
 roots = ["CompilerTarget.Way"]
+
+[[lean_lib]]
+name = "BoundaryCalculus"
+srcDir = "boundary-calculus"
+roots = ["BoundaryCalculusCore"]

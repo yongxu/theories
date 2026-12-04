@@ -234,7 +234,8 @@
         "CompilerTarget",
         "DaoliDSL",
         "CompilerTarget.Periphery",
-        "CompilerTarget.Way"
+        "CompilerTarget.Way",
+        "BoundaryCalculus"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -264,7 +265,8 @@
         "FrontierB",
         "ComplexityBarriers",
         "CompositionalDepth",
-        "CompilerTarget"
+        "CompilerTarget",
+        "BoundaryCalculus"
       ]
     }
   }
