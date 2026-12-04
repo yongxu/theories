@@ -291,6 +291,7 @@ TESTS = {
     'test_atlas_index': (RECORDS, 'theories/becoming/results/atlas/**', DATA + 'tests.json', BECOMING + '/becoming-verification.json'),
     'test_daoli_rosetta': (DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/DAOLI-ROSETTA*.md',
                            BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
+    'test_fast_check': ('tools/research/fast_check.py',),
     'test_foundation_freeze': ('tools/research/lean_receipts.py', '_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
                                BECOMING + '/becoming-verification.json', BECOMING + '/check_becoming.py',
                                LEAN + '/periphery-manifest.json', LEAN + '/lean-architecture.json', LEAN + '/lakefile.toml',
