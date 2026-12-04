@@ -78,6 +78,6 @@ $$\Gamma \;\vdash\; e \;:\; \tau^{(k)} \;\big|\; \mathcal{A}_i \;\big|\; (\pi_{\
 
 ---
 
-## 4. Why `CGG v2.0` Is a Checkpoint, Not the Endpoint → North-Star Charter
+## 4. Why `CGG v2.0` Is a Checkpoint, Not the Complete Form → North-Star Charter
 
-`CGG v2.0` unifies `CGG1 × CGG2 × CGG3`, but it is still an empirically patched `𝒜₀..𝒜₄` catalog and a static type checker (`Γ ⊢ e`). The true complete form (`终点`) and the 4 essential breakthroughs driving the next stage—starting with **Priority #1: deriving inevitable structure from deep unity beneath the layers**—are codified in [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) ([中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md)).
+`CGG v2.0` unifies `CGG1 × CGG2 × CGG3`, but it is still an empirically patched `𝒜₀..𝒜₄` catalog and a static type checker (`Γ ⊢ e`). One of our major repository breakthrough targets—finding the **true complete form of Cognitive Grammar** alongside our parallel tracks (`CB`, `CFP`, Alignment, `生生`), led by **Priority #1: deriving inevitable structure from deep unity beneath the layers**—is codified in [`CGG-NORTH-STAR-OBJECTIVES.md`](CGG-NORTH-STAR-OBJECTIVES.md) ([中文版](CGG-NORTH-STAR-OBJECTIVES.zh.md)).

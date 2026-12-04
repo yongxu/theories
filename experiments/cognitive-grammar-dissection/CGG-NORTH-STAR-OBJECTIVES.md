@@ -1,7 +1,8 @@
-# North-Star Objectives & Complete-Form Destination for Cognitive Grammar (`CGG-NORTH-STAR-OBJECTIVES`)
+# North-Star Objectives & Complete-Form Target for Cognitive Grammar (`CGG-NORTH-STAR-OBJECTIVES`)
 
-> **Authority & Status (`AGENTS.md` Rules 1 & 5):** Anchored directly on [Ren's 4 December 2026 words (`Message 4` & `Message 5`)](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md). Landed on `main` under Row `CGG2` (`experiments/cognitive-grammar-dissection/`) to align all concurrent cognitive-grammar, compiler, complexity, and physics sessions (`CGG1`, `CGG3`, `PRC1`, `PRC2`, `daoli-wasm`, `CB1–4`, `CFP4–6`).
-> **Epistemic clarity (Rule 1):** This charter records our **targets, gap diagnosis, and complete-form destination**—not claims of theorems already proved beyond what is verified in `Becoming.*`, `OperationalSpace`, `ConstructiveSynthesis`, `DaoliNative*`, `CGG1`, and `CGG3`.
+> **Authority & Status (`AGENTS.md` Rules 1 & 5):** Anchored directly on [Ren's 4 December 2026 words (`Message 4`–`Message 6`)](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-grammar-spec-and-61-theorem-dissection.md). Landed on `main` under Row `CGG2` (`experiments/cognitive-grammar-dissection/`) to inform concurrent sessions (`CGG1`, `CGG3`, `PRC1`, `PRC2`, `daoli-wasm`, `CB1–4`, `CFP4–6`).
+> **Scope & Multi-Session Alignment (`Message 6` calibration):** Cognitive Grammar's complete form (`完备目标态`) is **one major breakthrough target**—arguably the most foundational cognitive/linguistic breakthrough—sitting **alongside** the repository's other core goals (formal kernel laws, computational complexity barriers `CB1–4`, quantum/ontic physics `CFP4–6`, practical AI alignment, and `生生` ethics). It does **not** claim to be the sole endpoint of the entire repository and does **not** constrain or override sibling sessions' missions.
+> **Epistemic clarity (Rule 1):** This charter records our **targets, gap diagnosis, and target architecture**—not claims of theorems already proved beyond what is verified in `Becoming.*`, `OperationalSpace`, `ConstructiveSynthesis`, `DaoliNative*`, `CGG1`, `CGG3`, and `CognitiveSubstrate`.
 
 ---
 
@@ -48,26 +49,27 @@ Measured against Ren's founding question—*finding the true foundation of langu
 
 ---
 
-## 3. The Destination Principle: Not Just a Direction — An Actual Endpoint (*不仅仅有一个方向，还有一个终点*)
+## 3. A Complete-Form Target Alongside Our Other Repository Goals (*不仅有方向，也有完整形态目标*)
 
-> *“真正的完整形态是有的，然后我们现在知道了，我们不仅仅有一个方向，我们还有一个终点。”* — Ren, 4 December 2026
+> *“我觉得你写终点可能也有点过了，因为我们还有很多其他的目标，但是这是其中一个，或者说最重要的一个我们需要突破的东西，对吧？然后你再 update 一下文档，确保终点不会导致其他session出现问题，就可以直接开始突破了。”* — Ren, 4 December 2026 (`Message 6`, clarifying `Message 5`)
 
-How do we reconcile **having a true, reachable complete form (终点)** with our proved theorem **`«通而不封»`** (*never falsely sealing an open unfolding*)?
+How do we reconcile **seeking a true complete form for Cognitive Grammar** with (a) the repository's many other co-equal goals (`CB`, `CFP`, Alignment, `生生`) and (b) our proved theorem **`«通而不封»`** (*never falsely sealing an open unfolding*)?
 
-The apparent paradox vanishes once **form** and **empirical content** are separated:
-- **What stays permanently open (Content & Empirical Claims):** By `«自指无全言»` (Lawvere diagonal), Firewall 1 (`«窗验不证全»`), and Firewall 2 (`«独不推义»`), no finite syntax can pre-enumerate all empirical truths, predict all surprises, or deduce normative `生生` from bare mechanics.
-- **What HAS a true, complete fixed-point form (The Endpoint / `终点`):** There exists a **structural fixed point of the Cognitive Grammar architecture itself**:
-  1. A **minimal, inevitable generative nucleus** (Priority #1) where domains emerge from unified parametric structure rather than patched menus;
-  2. A **live dynamical transition law** (Objective #2) specifying how any bounded mind/AI births concepts, detects blindness, transfers analogies, and expands its ontology revocably when surprised;
-  3. A **complete pragmatic & inter-agent routing protocol** (Objective #3) handling real natural-language context shifts and graded concepts cleanly;
-  4. **Zero-laundering internal invariants** (provenance, loss lattices, dual firewalls) **verified end-to-end across the full mathematical and empirical picture** (Objective #4).
+1. **Co-equal with other tracks (zero override):** Reaching a complete Cognitive Grammar form is **one major target among several** (the foundational one for cognition, language, and unified compilation), serving and illuminated by `CFP`, `CB`, Alignment, and `生生` rather than replacing them.
+2. **Form vs. Content (`«通而不封»`):**
+   - **What stays permanently open (Content & Empirical Claims):** By `«自指无全言»` (Lawvere diagonal), Firewall 1 (`«窗验不证全»`), and Firewall 2 (`«独不推义»`), no finite syntax can pre-enumerate all empirical truths, predict all surprises, or deduce normative `生生` from bare mechanics.
+   - **What has a genuine complete-form target (Cognitive Grammar Architecture):** There is a coherent target architecture where Cognitive Grammar stabilizes as a structural fixed point:
+     1. A **minimal, inevitable generative nucleus** (Priority #1) where domains emerge from unified parametric structure rather than patched menus;
+     2. A **live dynamical transition law** (Objective #2) specifying how any bounded mind/AI births concepts, detects blindness, transfers analogies, and expands its ontology revocably when surprised;
+     3. A **complete pragmatic & inter-agent routing protocol** (Objective #3) handling real natural-language context shifts and graded concepts cleanly;
+     4. **Zero-laundering internal invariants** (provenance, loss lattices, dual firewalls) **verified end-to-end across the full mathematical and empirical picture** (Objective #4).
 
-When a grammar reaches that fixed point—where **even its own wall-hitting, concept-revision, and open-boundary expansion (`Γ ↪ Γ'`) are already natively governed inside the grammar without needing ad-hoc external patches**—we have reached the **complete form of Cognitive Grammar**.
+When Cognitive Grammar reaches that target state—where **even its own wall-hitting, concept-revision, and open-boundary expansion (`Γ ↪ Γ'`) are natively governed inside the grammar without needing ad-hoc structural patches**—that target is fulfilled, while the broader research frontier remains open.
 
 ---
 
 ## 4. Immediate Next Horizon (How Sessions Should Coordinate)
 
-1. **All active `CGG*` / `PRC*` / `daoli-wasm` sessions:** Treat `CGG v2.0` (`FULL-COGNITIVE-GRAMMAR-V2.md`) as the current shared checkpoint, NOT the finish line.
-2. **Next deep theoretical & formal step (Priority #1):** Before adding any more `𝒜₅, 𝒜₆` rows, attack the foundational question: *What is the single minimal parametric enrichment/fibration law from which `OrderedScale`, `BaseNormSpace`, `MarkovKernel`, `KrausChannel`, computational complexity bounds (`CB`), and temporal modalities (`必/返/屡/几`) grow inevitably?*
+1. **All active `CGG*` / `PRC*` / `daoli-wasm` sessions:** Treat `CGG v2.0` (`FULL-COGNITIVE-GRAMMAR-V2.md`) as the current shared checkpoint, and continue executing your own row scopes autonomously (`CGG2`'s targets add shared clarity, never blocking dependencies).
+2. **Priority #1 Execution Started (`CognitiveSubstrate`):** Attack the foundational question directly in `0`-axiom Lean 4: *What is the single minimal parametric substrate from which relational logic, additive drawdown/complexity, multi-agent products, non-commutative operators, and worst-case clocks/depth grow inevitably—and where do proved obstructions force the splits?*
 3. **Rule 1 & Rule 4 discipline:** Keep every breakthrough anchored in machine-checked Lean 4 proofs and falsifiable experiments, preferring one unifying theorem over ten domain-specific patches.
