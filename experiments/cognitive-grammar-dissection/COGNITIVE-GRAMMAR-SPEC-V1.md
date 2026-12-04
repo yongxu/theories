@@ -43,9 +43,9 @@ $$\text{逆}[R] := R^\smile \quad (\mathrm{S1} \to \mathrm{S1}), \qquad \text{�
 - *Classical Chinese realization:* `能生` (agentive producer class), `所生` (patient/generated class), `化者` (that which transforms), `自化` (reflexive orbit). Zero new primitive glyphs needed for noun/verb pairs.
 
 ### 3.2 `C2_CONDENSE` — Invariance & Fixed-Point Condensation (Process → Stabilized Object)
-$$\text{闭}[R](P) := \forall x,\, P(x) \to \forall y,\, R(x,y) \to P(y)$$
-$$\text{核}[F](x) := \exists K,\, (\forall u,\, K(u) \to F(K)(u)) \wedge K(x) \qquad (\text{Knaster–Tarski }\mathrm{Gfp})$$
-$$\text{及}[R] := R^+ \text{ (transitive reach)}, \qquad \text{所闭}[R] := R^* \text{ (reflexive-transitive reach)}, \qquad \text{守步}[R, G](K)(x) := G(x) \wedge \mathrm{Box}_R(K)(x)$$
+$$\text{闭}[R]\,(P) := \forall x,\, P(x) \to \forall y,\, R(x,y) \to P(y)$$
+$$\text{核}[F]\,(x) := \exists K,\, (\forall u,\, K(u) \to F(K)(u)) \wedge K(x) \qquad (\text{Knaster–Tarski }\mathrm{Gfp})$$
+$$\text{及}[R] := R^+ \text{ (transitive reach)}, \qquad \text{所闭}[R] := R^* \text{ (reflexive-transitive reach)}, \qquad \text{守步}[R, G]\,(K)(x) := G(x) \wedge \mathrm{Box}_R(K)(x)$$
 - **`AA` Reduplication Algebra:** Reduplicated words are typed condensation combinators rather than lexical idioms:
   - `步步` (`step-by-step`): inductive path lift over `及[R]` / `历` (`«历之定前»`)
   - `代代` (`generation-by-generation`): per-cohort invariant summation over lineage `LineageInflow`
@@ -54,7 +54,7 @@ $$\text{及}[R] := R^+ \text{ (transitive reach)}, \qquad \text{所闭}[R] := R^
   - `生生` (`self-renewing continuation` — Stratum 3 ethical reading separated from `Becoming.Grammar`'s `«生生»` `Gfp` unfolding under `C2`!)
 
 ### 3.3 `C3_QUOTIENT` — Coarse-Graining & Summary Packaging (Lossy Micro → Macro)
-$$\text{界}[\pi] := \lambda x\, y.\, \pi(x) = \pi(y), \qquad \text{同}[L](s, t) := \text{ContextEq } L\; s\; t, \qquad \text{分}[\pi](s) := \{x \mid \pi(x) = s\}$$
+$$\text{界}[\pi] := \lambda x\, y.\, \pi(x) = \pi(y), \qquad \text{同}[L]\,(s, t) := \text{ContextEq } L\; s\; t, \qquad \text{分}[\pi]\,(s) := \{x \mid \pi(x) = s\}$$
 - **Mandatory Obligation `OBL_QUOTIENT_BLINDNESS`:** Whenever a compiler term constructs an `S2_STRUCTURE` via `C3_QUOTIENT`, the typing context automatically attaches `OBL_QUOTIENT_BLINDNESS`:
   $$\Gamma \vdash \pi : \mathrm{S0} \to S \quad \Longrightarrow \quad \Gamma \vdash \text{界}[\pi] : \mathrm{S2}_{\{\text{OBL\_QUOTIENT\_BLINDNESS}\}}$$
   Downstream judgments reading through $\pi$ cannot assert separation of $\pi$-merged fibers unless an explicit exactness premise (`拟确[L, π]`, `exactSummary_iff_fibers`) discharges the obligation.

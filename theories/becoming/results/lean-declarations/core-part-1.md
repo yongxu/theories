@@ -1505,6 +1505,346 @@ Definitions and types:
 
 </details>
 
+<a id="module-8d5d8cb96dfb"></a>
+
+<details>
+<summary>CognitiveGrammar.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean`
+
+Imports: `CognitiveGrammar.Syntax`, `CognitiveGrammar.Semantics`, `CognitiveGrammar.Metatheory`, `CognitiveGrammar.UCICLowering`, `CognitiveGrammar.ParametricFiber`, `CognitiveGrammar.LiveCognition`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-6dab074998e1"></a>
+
+<details>
+<summary>LiveCognition.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean`
+
+Imports: `CognitiveGrammar.ParametricFiber`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammar.surprise_refutes_current_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L66) | 66 |
+| [CognitiveGrammar.refinement_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L80) | 80 |
+| [CognitiveGrammar.refinement_preserves_prior_distinctions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L91) | 91 |
+| [CognitiveGrammar.refinement_is_revocable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L105) | 105 |
+| [CognitiveGrammar.windowClosed_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L152) | 152 |
+| [CognitiveGrammar.liveRevPath_preserves_windowBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L160) | 160 |
+| [CognitiveGrammar.allRefinementsHold_windowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L170) | 170 |
+| [CognitiveGrammar.ctxMonitor_windowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L178) | 178 |
+| [CognitiveGrammar.live_revision_preserves_firewall1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L190) | 190 |
+| [CognitiveGrammar.live_revision_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L208) | 208 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammar.RevisionObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L17) (L17)
+- `structure` [CognitiveGrammar.LiveCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L25) (L25)
+- `def` [CognitiveGrammar.LiveCtx.summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L32) (L32)
+- `structure` [CognitiveGrammar.SurpriseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L36) (L36)
+- `def` [CognitiveGrammar.refineSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L44) (L44)
+- `def` [CognitiveGrammar.rollbackSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L56) (L56)
+- `inductive` [CognitiveGrammar.LiveRevPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L114) (L114)
+- `def` [CognitiveGrammar.AllWindowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L124) (L124)
+- `def` [CognitiveGrammar.WindowBoundedCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L128) (L128)
+- `inductive` [CognitiveGrammar.PathWindowBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L132) (L132)
+- `def` [CognitiveGrammar.allRefinementsHold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L143) (L143)
+- `def` [CognitiveGrammar.ctxMonitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L148) (L148)
+- `def` [CognitiveGrammar.S1RevisionPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean#L202) (L202)
+
+</details>
+
+<a id="module-612f47950530"></a>
+
+<details>
+<summary>Metatheory.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean`
+
+Imports: `CognitiveGrammar.Semantics`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammar.bool_and_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L15) | 15 |
+| [CognitiveGrammar.natEq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L19) | 19 |
+| [CognitiveGrammar.eq_of_natEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L24) | 24 |
+| [CognitiveGrammar.natLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L37) | 37 |
+| [CognitiveGrammar.natLe_min_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L42) | 42 |
+| [CognitiveGrammar.natLe_min_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L54) | 54 |
+| [CognitiveGrammar.natMin_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L60) | 60 |
+| [CognitiveGrammar.reify_unfold_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L102) | 102 |
+| [CognitiveGrammar.unfold_reify_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L106) | 106 |
+| [CognitiveGrammar.metaApply_reify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L110) | 110 |
+| [CognitiveGrammar.orderTower_lift_unfold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L115) | 115 |
+| [CognitiveGrammar.shengTower_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L120) | 120 |
+| [CognitiveGrammar.coarsening_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L126) | 126 |
+| [CognitiveGrammar.exact_nominalization_iff_fiber_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L136) | 136 |
+| [CognitiveGrammar.lossTag_le_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L146) | 146 |
+| [CognitiveGrammar.coarsening_loss_monotone_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L152) | 152 |
+| [CognitiveGrammar.coarsening_loss_monotone_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L167) | 167 |
+| [CognitiveGrammar.lossTag_join_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L182) | 182 |
+| [CognitiveGrammar.closed_along_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L197) | 197 |
+| [CognitiveGrammar.gfp_greatest_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L204) | 204 |
+| [CognitiveGrammar.gfp_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L212) | 212 |
+| [CognitiveGrammar.river_guardBox_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L234) | 234 |
+| [CognitiveGrammar.river_persists_while_parts_always_change](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L239) | 239 |
+| [CognitiveGrammar.river_cont_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L256) | 256 |
+| [CognitiveGrammar.self_reification_diagonal_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L266) | 266 |
+| [CognitiveGrammar.prop_self_reification_incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L273) | 273 |
+| [CognitiveGrammar.memNat_true_of_append_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L283) | 283 |
+| [CognitiveGrammar.memNat_true_of_append_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L297) | 297 |
+| [CognitiveGrammar.memNat_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L308) | 308 |
+| [CognitiveGrammar.subsetNat_of_forall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L325) | 325 |
+| [CognitiveGrammar.subsetNat_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L344) | 344 |
+| [CognitiveGrammar.subsetNat_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L347) | 347 |
+| [CognitiveGrammar.subsetNat_append_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L352) | 352 |
+| [CognitiveGrammar.subsetNat_append_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L356) | 356 |
+| [CognitiveGrammar.stratum_le_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L360) | 360 |
+| [CognitiveGrammar.stratum_le_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L363) | 363 |
+| [CognitiveGrammar.stratum_join_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L369) | 369 |
+| [CognitiveGrammar.stratum_join_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L373) | 373 |
+| [CognitiveGrammar.taint_le_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L377) | 377 |
+| [CognitiveGrammar.taint_le_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L384) | 384 |
+| [CognitiveGrammar.taint_join_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L397) | 397 |
+| [CognitiveGrammar.taint_join_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L405) | 405 |
+| [CognitiveGrammar.cleanS1_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L413) | 413 |
+| [CognitiveGrammar.cleanS1_comb_seq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L421) | 421 |
+| [CognitiveGrammar.firewall2_param_indep_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L426) | 426 |
+| [CognitiveGrammar.firewall1_finite_prefix_cannot_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L434) | 434 |
+| [CognitiveGrammar.dom_converse_iff_cod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L446) | 446 |
+| [CognitiveGrammar.cod_converse_iff_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L450) | 450 |
+| [CognitiveGrammar.mutual_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L454) | 454 |
+| [CognitiveGrammar.mutual_iff_meet_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L458) | 458 |
+| [CognitiveGrammar.gfp_renewal_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L462) | 462 |
+| [CognitiveGrammar.prc2_embed_preserves_cleanS1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L471) | 471 |
+| [CognitiveGrammar.prc2_embed_preserves_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L481) | 481 |
+| [CognitiveGrammar.prc2_embed_family_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean#L490) | 490 |
+
+</details>
+
+<a id="module-227c8d64436a"></a>
+
+<details>
+<summary>ParametricFiber.lean — 60 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean`
+
+Imports: `CognitiveGrammar.Metatheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammar.ValueBase.le_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L26) | 26 |
+| [CognitiveGrammar.natLe_true_iff_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L50) | 50 |
+| [CognitiveGrammar.natLe_false_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L57) | 57 |
+| [CognitiveGrammar.natLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L62) | 62 |
+| [CognitiveGrammar.natMax_zero_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L67) | 67 |
+| [CognitiveGrammar.natMax_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L69) | 69 |
+| [CognitiveGrammar.natMax_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L73) | 73 |
+| [CognitiveGrammar.natMax_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L79) | 79 |
+| [CognitiveGrammar.natMax_le_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L85) | 85 |
+| [CognitiveGrammar.natMax_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L91) | 91 |
+| [CognitiveGrammar.natMax_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L95) | 95 |
+| [CognitiveGrammar.natMax_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L100) | 100 |
+| [CognitiveGrammar.natMin_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L109) | 109 |
+| [CognitiveGrammar.costFiber_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L193) | 193 |
+| [CognitiveGrammar.costFiber_not_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L210) | 210 |
+| [CognitiveGrammar.costFiber_not_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L216) | 216 |
+| [CognitiveGrammar.quasiMetric_dpi_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L235) | 235 |
+| [CognitiveGrammar.quasiMetric_dpi_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L240) | 240 |
+| [CognitiveGrammar.orderTower_preserves_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L262) | 262 |
+| [CognitiveGrammar.orderTower_unfold_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L270) | 270 |
+| [CognitiveGrammar.lossTag_le_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L277) | 277 |
+| [CognitiveGrammar.lossTag_join_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L301) | 301 |
+| [CognitiveGrammar.stratum_join_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L375) | 375 |
+| [CognitiveGrammar.projectionStage_zero_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L424) | 424 |
+| [CognitiveGrammar.projectionStage_join_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L428) | 428 |
+| [CognitiveGrammar.projectionStage_join_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L432) | 432 |
+| [CognitiveGrammar.projectionStage_toLossTag_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L462) | 462 |
+| [CognitiveGrammar.parametric_coarsening_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L474) | 474 |
+| [CognitiveGrammar.stage1_fwd_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L491) | 491 |
+| [CognitiveGrammar.stage1_inv_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L500) | 500 |
+| [CognitiveGrammar.stage1_unitary_preserves_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L510) | 510 |
+| [CognitiveGrammar.lossy_stage_requires_fiber_constancy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L534) | 534 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammar.ValueBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L16) (L16)
+- `def` [CognitiveGrammar.Idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L30) (L30)
+- `def` [CognitiveGrammar.RightCancellative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L33) (L33)
+- `def` [CognitiveGrammar.Interchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L36) (L36)
+- `def` [CognitiveGrammar.Associative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L39) (L39)
+- `def` [CognitiveGrammar.Commutative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L42) (L42)
+- `def` [CognitiveGrammar.TotalOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L45) (L45)
+- `def` [CognitiveGrammar.boolAndBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L124) (L124)
+- `def` [CognitiveGrammar.natAddBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L136) (L136)
+- `def` [CognitiveGrammar.natMaxBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L146) (L146)
+- `def` [CognitiveGrammar.prodBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L156) (L156)
+- `structure` [CognitiveGrammar.CostPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L174) (L174)
+- `def` [CognitiveGrammar.CostFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L179) (L179)
+- `structure` [CognitiveGrammar.QuasiMetricFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L225) (L225)
+- `def` [CognitiveGrammar.IsScaleDPI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L231) (L231)
+- `def` [CognitiveGrammar.liftQuasiMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L249) (L249)
+- `def` [CognitiveGrammar.liftEndo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L257) (L257)
+- `def` [CognitiveGrammar.lossTagBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L365) (L365)
+- `def` [CognitiveGrammar.stratumBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L382) (L382)
+- `inductive` [CognitiveGrammar.ProjectionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L393) (L393)
+- `def` [CognitiveGrammar.ProjectionStage.rank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L400) (L400)
+- `def` [CognitiveGrammar.ProjectionStage.isLosslessBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L407) (L407)
+- `def` [CognitiveGrammar.ProjectionStage.join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L414) (L414)
+- `def` [CognitiveGrammar.ProjectionStage.toLossTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L417) (L417)
+- `def` [CognitiveGrammar.projectionStageBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L452) (L452)
+- `def` [CognitiveGrammar.VFactorsThrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L469) (L469)
+- `structure` [CognitiveGrammar.Stage1Unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L484) (L484)
+- `structure` [CognitiveGrammar.LossyStageProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean#L527) (L527)
+
+</details>
+
+<a id="module-a3368566b8fd"></a>
+
+<details>
+<summary>Semantics.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean`
+
+Imports: `CognitiveGrammar.Syntax`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `abbrev` [CognitiveGrammar.Rel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L14) (L14)
+- `structure` [CognitiveGrammar.ClassRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L17) (L17)
+- `def` [CognitiveGrammar.seqRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L23) (L23)
+- `def` [CognitiveGrammar.meetRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L26) (L26)
+- `def` [CognitiveGrammar.converseRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L29) (L29)
+- `def` [CognitiveGrammar.mutualRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L32) (L32)
+- `def` [CognitiveGrammar.domProjSem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L36) (L36)
+- `def` [CognitiveGrammar.codProjSem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L40) (L40)
+- `def` [CognitiveGrammar.contRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L44) (L44)
+- `def` [CognitiveGrammar.boxOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L47) (L47)
+- `def` [CognitiveGrammar.diaOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L50) (L50)
+- `def` [CognitiveGrammar.closedPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L53) (L53)
+- `inductive` [CognitiveGrammar.Reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L56) (L56)
+- `def` [CognitiveGrammar.MonotoneOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L60) (L60)
+- `def` [CognitiveGrammar.PostFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L63) (L63)
+- `def` [CognitiveGrammar.Gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L67) (L67)
+- `def` [CognitiveGrammar.guardBoxOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L70) (L70)
+- `def` [CognitiveGrammar.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L75) (L75)
+- `def` [CognitiveGrammar.FactorsThrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L78) (L78)
+- `def` [CognitiveGrammar.HasSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L81) (L81)
+- `structure` [CognitiveGrammar.DynObj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L86) (L86)
+- `def` [CognitiveGrammar.reifyDyn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L89) (L89)
+- `def` [CognitiveGrammar.unfoldDyn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L92) (L92)
+- `def` [CognitiveGrammar.metaApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L95) (L95)
+- `def` [CognitiveGrammar.OrderTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L100) (L100)
+- `def` [CognitiveGrammar.liftStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L104) (L104)
+- `def` [CognitiveGrammar.unfoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L108) (L108)
+- `structure` [CognitiveGrammar.RiverState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L114) (L114)
+- `def` [CognitiveGrammar.riverStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L118) (L118)
+- `def` [CognitiveGrammar.riverStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L121) (L121)
+- `def` [CognitiveGrammar.riverClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L124) (L124)
+- `def` [CognitiveGrammar.riverIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L130) (L130)
+- `structure` [CognitiveGrammar.ShengTowerWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L137) (L137)
+- `def` [CognitiveGrammar.buildShengTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L144) (L144)
+- `def` [CognitiveGrammar.ParamIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L157) (L157)
+- `def` [CognitiveGrammar.WindowEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L160) (L160)
+- `def` [CognitiveGrammar.WindowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean#L163) (L163)
+
+</details>
+
+<a id="module-5abb48e4dc1d"></a>
+
+<details>
+<summary>Syntax.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) · [Theory](../../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean`
+
+Imports: `Init`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [CognitiveGrammar.natEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L12) (L12)
+- `def` [CognitiveGrammar.natLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L18) (L18)
+- `def` [CognitiveGrammar.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L23) (L23)
+- `inductive` [CognitiveGrammar.Stratum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L28) (L28)
+- `def` [CognitiveGrammar.Stratum.le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L34) (L34)
+- `def` [CognitiveGrammar.Stratum.join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L41) (L41)
+- `def` [CognitiveGrammar.memNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L48) (L48)
+- `def` [CognitiveGrammar.subsetNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L56) (L56)
+- `structure` [CognitiveGrammar.Taint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L61) (L61)
+- `def` [CognitiveGrammar.Taint.cleanS1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L66) (L66)
+- `def` [CognitiveGrammar.Taint.isCleanS1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L69) (L69)
+- `def` [CognitiveGrammar.Taint.le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L82) (L82)
+- `def` [CognitiveGrammar.Taint.join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L87) (L87)
+- `inductive` [CognitiveGrammar.LossTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L92) (L92)
+- `def` [CognitiveGrammar.LossTag.le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L97) (L97)
+- `def` [CognitiveGrammar.LossTag.join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L111) (L111)
+- `inductive` [CognitiveGrammar.RoleSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L125) (L125)
+- `inductive` [CognitiveGrammar.Family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L138) (L138)
+- `inductive` [CognitiveGrammar.RedupMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L148) (L148)
+- `inductive` [CognitiveGrammar.CGGType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L155) (L155)
+- `def` [CognitiveGrammar.natMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L167) (L167)
+- `def` [CognitiveGrammar.CGGType.orderLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L172) (L172)
+- `inductive` [CognitiveGrammar.CGGExpr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L184) (L184)
+- `def` [CognitiveGrammar.CGGExpr.family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L215) (L215)
+- `def` [CognitiveGrammar.CGGExpr.taint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L225) (L225)
+- `def` [CognitiveGrammar.CGGExpr.loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L256) (L256)
+- `def` [CognitiveGrammar.CGGExpr.isCleanS1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L286) (L286)
+- `inductive` [CognitiveGrammar.PRC2Constr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L289) (L289)
+- `def` [CognitiveGrammar.embedPRC2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean#L296) (L296)
+
+</details>
+
+<a id="module-0c7722869f60"></a>
+
+<details>
+<summary>UCICLowering.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean`
+
+Imports: `CognitiveGrammar.Metatheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammar.taint_le_join_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L71) | 71 |
+| [CognitiveGrammar.subsetNat_append_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L75) | 75 |
+| [CognitiveGrammar.taint_join_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L85) | 85 |
+| [CognitiveGrammar.lowering_preserves_taint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L111) | 111 |
+| [CognitiveGrammar.cleanS1_of_join_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L144) | 144 |
+| [CognitiveGrammar.cleanS1_of_join_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L151) | 151 |
+| [CognitiveGrammar.lowering_preserves_cleanS1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L158) | 158 |
+
+Definitions and types:
+
+- `inductive` [CognitiveGrammar.UCICTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L11) (L11)
+- `def` [CognitiveGrammar.ucicTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L20) (L20)
+- `def` [CognitiveGrammar.isCleanS1UCIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L29) (L29)
+- `def` [CognitiveGrammar.tagApp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L32) (L32)
+- `def` [CognitiveGrammar.tagApp2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L35) (L35)
+- `def` [CognitiveGrammar.lowerToUCIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean#L38) (L38)
+
+</details>
+
 <a id="module-cb48109db1d1"></a>
 
 <details>

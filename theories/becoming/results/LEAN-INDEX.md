@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,661 `.lean` paths and 2,280 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,690 `.lean` paths and 2,309 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,661 `.lean` paths and 2,280 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,467 |
+| Working source | 1,496 |
 
-The working-source and audit entries contain **46,703 explicit theorem/lemma occurrences** and 70,426 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **47,135 explicit theorem/lemma occurrences** and 71,256 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -51,8 +51,8 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 182 |
-| [Other formal studies](#group-other) | 76 |
+| [Generative core and relational structure](#group-core) | 189 |
+| [Other formal studies](#group-other) | 98 |
 
 <a id="group-becoming-core"></a>
 
@@ -1465,6 +1465,13 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/HeadlineContracts.lean) · [Names](lean-declarations/core-part-1.md#module-dcca45f78005) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md) |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/HeadlineContracts.lean) · [Names](lean-declarations/core-part-1.md#module-fdeabe990248) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [CognitiveAttractorsPhaseTransitions](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean) · [Names](lean-declarations/core-part-1.md#module-22a062c95633) | 12 | 12 | [Theory](../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [CognitiveGrammar](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean) · [Names](lean-declarations/core-part-1.md#module-8d5d8cb96dfb) | 0 | 0 | [Theory](../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [LiveCognition](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/LiveCognition.lean) · [Names](lean-declarations/core-part-1.md#module-6dab074998e1) | 10 | 13 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [Metatheory](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Metatheory.lean) · [Names](lean-declarations/core-part-1.md#module-612f47950530) | 54 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [ParametricFiber](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/ParametricFiber.lean) · [Names](lean-declarations/core-part-1.md#module-227c8d64436a) | 32 | 28 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [Semantics](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Semantics.lean) · [Names](lean-declarations/core-part-1.md#module-a3368566b8fd) | 0 | 37 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [Syntax](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) · [Names](lean-declarations/core-part-1.md#module-5abb48e4dc1d) | 0 | 29 | [Theory](../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [UCICLowering](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/UCICLowering.lean) · [Names](lean-declarations/core-part-1.md#module-0c7722869f60) | 7 | 6 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [ConsequenceDuality](../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean) · [Names](lean-declarations/core-part-1.md#module-cb48109db1d1) | 30 | 20 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [DualityBridges](../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityBridges.lean) · [Names](lean-declarations/core-part-1.md#module-5d64e090ca32) | 17 | 11 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [DualityLifting](../../../experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean) · [Names](lean-declarations/core-part-1.md#module-6972f0e89d4e) | 21 | 8 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
@@ -1616,6 +1623,7 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | Module | theorem/lemma | Other declarations | Interpretation and existing evidence |
 |---|---:|---:|---|
 | [FiniteWitnessSoundness](../../../daoli-wasm/proofs/FiniteWitnessSoundness.lean) · [Names](lean-declarations/other.md#module-43075ae4b968) | 28 | 88 | No direct documentation link found |
+| [OperationalSimulation](../../../daoli-wasm/proofs/OperationalSimulation.lean) · [Names](lean-declarations/other.md#module-4c302ac81138) | 80 | 52 | No direct documentation link found |
 | [TaintPreservation](../../../daoli-wasm/proofs/TaintPreservation.lean) · [Names](lean-declarations/other.md#module-9c50073f1a9c) | 12 | 41 | No direct documentation link found |
 | [TriSurfaceRoundtrip](../../../daoli-wasm/proofs/TriSurfaceRoundtrip.lean) · [Names](lean-declarations/other.md#module-2bcc606cc2a8) | 25 | 74 | No direct documentation link found |
 | [Finite](../../../daoli-wasm/scripts/cert_sources/Finite.lean) · [Names](lean-declarations/other.md#module-44bb49e64f63) | 15 | 50 | No direct documentation link found |
@@ -1638,6 +1646,27 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [delegated_umegaki](../../../daoli-wasm/tests/delegated_umegaki.lean) · [Names](lean-declarations/other.md#module-e6d09b454c8e) | 1 | 0 | No direct documentation link found |
 | [finite_modal_oracle](../../../daoli-wasm/tests/finite_modal_oracle.lean) · [Names](lean-declarations/other.md#module-4de07b2b44de) | 1 | 4 | No direct documentation link found |
 | [finite_modal_refutation](../../../daoli-wasm/tests/finite_modal_refutation.lean) · [Names](lean-declarations/other.md#module-adc2d04dd62f) | 1 | 2 | No direct documentation link found |
+| [CognitiveEmpiricalFoundations](../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations.lean) · [Names](lean-declarations/other.md#module-ff08783571ab) | 0 | 0 | [Package notes](../../../experiments/cgg-empirical-falsification/README.md) |
+| [CrossTurnProvenance](../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/CrossTurnProvenance.lean) · [Names](lean-declarations/other.md#module-d797acace41a) | 13 | 14 | [Package notes](../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found |
+| [PluralClassicalGrammar](../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/PluralClassicalGrammar.lean) · [Names](lean-declarations/other.md#module-4b1de2bd926a) | 7 | 10 | [Package notes](../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found |
+| [SemanticBinding](../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SemanticBinding.lean) · [Names](lean-declarations/other.md#module-caa04d163f36) | 5 | 11 | [Package notes](../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found |
+| [SignedFirewall](../../../experiments/cgg-empirical-falsification/lean/CognitiveEmpiricalFoundations/SignedFirewall.lean) · [Names](lean-declarations/other.md#module-b2ad07fba19c) | 7 | 9 | [Package notes](../../../experiments/cgg-empirical-falsification/README.md) · No direct module-documentation link found |
+| [CognitiveGrammarAlignment](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean) · [Names](lean-declarations/other.md#module-97c205add2b5) | 2 | 0 | [Theory](../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [AlignmentPathologies](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean) · [Names](lean-declarations/other.md#module-1fdfe5b45fd2) | 14 | 12 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [Core](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean) · [Names](lean-declarations/other.md#module-16487eb08eea) | 22 | 23 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [EmpiricalWalls](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean) · [Names](lean-declarations/other.md#module-937bc5e0422a) | 10 | 16 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [Firewalls](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean) · [Names](lean-declarations/other.md#module-6af892ca6f9f) | 7 | 8 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [SymbolicFlow](../../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean) · [Names](lean-declarations/other.md#module-d6940879bafb) | 11 | 15 | [Package notes](../../../experiments/cognitive-grammar-alignment/README.md) |
+| [HostBridge](../../../experiments/cognitive-grammar-dissection/lean-host-bridge/HostBridge.lean) · [Names](lean-declarations/other.md#module-c3441d63d280) | 10 | 4 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [KernelUnification](../../../experiments/cognitive-grammar-dissection/lean-unification/KernelUnification.lean) · [Names](lean-declarations/other.md#module-eac5f9e24b22) | 25 | 13 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [CognitiveSubstrate](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean) · [Names](lean-declarations/other.md#module-ef720f043b75) | 0 | 0 | [Theory](../COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [ComputationFiber](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ComputationFiber.lean) · [Names](lean-declarations/other.md#module-af5213bcb8bf) | 18 | 19 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [LiveCognition](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/LiveCognition.lean) · [Names](lean-declarations/other.md#module-8a227c79cfa1) | 6 | 7 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [PhaseSplits](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/PhaseSplits.lean) · [Names](lean-declarations/other.md#module-548ce5e39abb) | 15 | 0 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [Pragmatics](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/Pragmatics.lean) · [Names](lean-declarations/other.md#module-10d1e303a00a) | 9 | 10 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [SemiringFieldFiber](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/SemiringFieldFiber.lean) · [Names](lean-declarations/other.md#module-78d09d83ec20) | 31 | 17 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [UniversalCombinators](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/UniversalCombinators.lean) · [Names](lean-declarations/other.md#module-280279e435d4) | 13 | 13 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
+| [ValueBase](../../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate/ValueBase.lean) · [Names](lean-declarations/other.md#module-bde9ba53948d) | 24 | 32 | [Package notes](../../../experiments/cognitive-grammar-dissection/README.md) |
 | [Export](../../../experiments/continuation-after-handoff/lean/Export.lean) · [Names](lean-declarations/other.md#module-6c1fd9e1dba5) | 0 | 7 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [HandoffPolicy](../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean) · [Names](lean-declarations/other.md#module-1680ef6cd5e8) | 0 | 17 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [OperationalBound](../../../experiments/continuation-after-handoff/lean/OperationalBound.lean) · [Names](lean-declarations/other.md#module-667b028bf1ab) | 7 | 6 | [Package notes](../../../experiments/README.md) |

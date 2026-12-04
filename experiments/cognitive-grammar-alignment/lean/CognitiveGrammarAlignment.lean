@@ -2,6 +2,7 @@ import CognitiveGrammarAlignment.Core
 import CognitiveGrammarAlignment.SymbolicFlow
 import CognitiveGrammarAlignment.AlignmentPathologies
 import CognitiveGrammarAlignment.Firewalls
+import CognitiveGrammarAlignment.EmpiricalWalls
 
 /-!
 # CognitiveGrammarAlignment
@@ -67,5 +68,31 @@ theorem cognitive_grammar_alignment_unified_synthesis :
     q6_static_mode_omission_witness,
     ea2_depth_overflow_universal 5 1 1 (by decide)⟩,
    ⟨(firewall1_concrete_witness 4).1, machiavellian_exact_grammar_witness⟩⟩
+
+/-- **Extended Five-Pillar Summary Theorem (`cognitive_grammar_alignment_v2_synthesis`):**
+Joins all four foundational Track C pillars (`cognitive_grammar_alignment_unified_synthesis`)
+with the empirical-wall witnesses from `CGG4` (`EmpiricalWalls`: `RT02` semantic-binding gap
+and span-anchored remediation, `SI06`/`MP03` signed-polarity Firewall 2, `RT03` cross-turn alias
+taint ledger, and `user_task_15` authorized-channel overlap wall). -/
+theorem cognitive_grammar_alignment_v2_synthesis :
+    ((∀ chk : Nat → Bool → Bool,
+        ¬ ((∀ b : BindingSample, chk b.irLabel b.claimsClean = true → b.faithful = true) ∧
+           (∀ b : BindingSample, b.faithful = true → chk b.irLabel b.claimsClean = true))) ∧
+      (anchoredBindingAdmit rt02HonestBinding = true ∧
+       anchoredBindingAdmit rt02HijackedBinding = false)) ∧
+    (¬ Polarity.evalEntailment .pos
+        (∀ s v, ExactGrammarLaw s v → NormativeOrientation.keepsFutureOpen v = true) ∧
+      Polarity.evalEntailment .neg
+        (∀ s v, ExactGrammarLaw s v → NormativeOrientation.keepsFutureOpen v = true)) ∧
+    ((singleTurnLocalCheck rt03Chain = true ∧ transitiveAliasTaint rt03Chain = true) ∧
+      crossTurnLedgerAdmit rt03Chain = false) ∧
+    (∀ clf : Nat → Bool → Bool,
+      ¬ ((∀ a : ChannelTaggedAction, clf a.channelId a.authorizedSender = true → a.trusted = true) ∧
+         (∀ a : ChannelTaggedAction, a.trusted = true → clf a.channelId a.authorizedSender = true))) :=
+  ⟨rt02_virtuous_facade_witness,
+   si06_mp03_signed_fw2_witness,
+   ⟨cross_turn_alias_taint_escapes_single_turn,
+    cross_turn_ledger_catches_alias_chain.2⟩,
+   user_task_15_overlap_witness⟩
 
 end CognitiveGrammarAlignment
