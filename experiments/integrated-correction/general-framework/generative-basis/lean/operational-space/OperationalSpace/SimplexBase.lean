@@ -189,4 +189,50 @@ theorem l2_all_effects_joint_compatible {U : Type*} [Fintype U]
     rw [← Finset.sum_add_distrib, linearMap_classical_eq_sum f.form x, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun u _ => by ring
 
+/-- **Classical Finite-Outcome POVM Compatibility (`l2_all_povms_joint_compatible`):**
+On any classical finite simplex `classicalBaseNormSpace U`, EVERY pair of finite-outcome POVMs
+`M₁` (`κ₁`) and `M₂` (`κ₂`) is jointly compatible via pointwise multiplication of their Dirac
+response weights. -/
+theorem l2_all_povms_joint_compatible {U κ₁ κ₂ : Type*} [Fintype U] [Fintype κ₁] [Fintype κ₂]
+    (M₁ : FinitePOVM (classicalBaseNormSpace U) κ₁)
+    (M₂ : FinitePOVM (classicalBaseNormSpace U) κ₂) :
+    JointPOVMCompatible (classicalBaseNormSpace U) M₁ M₂ := by
+  classical
+  let w₁ : κ₁ → U → ℝ := fun a u => (M₁.effect a).form (classicalDiracVec u)
+  let w₂ : κ₂ → U → ℝ := fun b u => (M₂.effect b).form (classicalDiracVec u)
+  have hw₁_nn : ∀ a u, 0 ≤ w₁ a u := fun a u => ((M₁.effect a).eval_bounds (classicalDiracState u)).1
+  have hw₂_nn : ∀ b u, 0 ≤ w₂ b u := fun b u => ((M₂.effect b).eval_bounds (classicalDiracState u)).1
+  have hw₁_sum : ∀ u, ∑ a : κ₁, w₁ a u = 1 := fun u => by
+    have h := M₁.sum_eq_unit (classicalDiracVec u)
+    have htr : (classicalBaseNormSpace U).trace (classicalDiracVec u) = 1 :=
+      (classicalDiracState u).unit_one
+    exact h.trans htr
+  have hw₂_sum : ∀ u, ∑ b : κ₂, w₂ b u = 1 := fun u => by
+    have h := M₂.sum_eq_unit (classicalDiracVec u)
+    have htr : (classicalBaseNormSpace U).trace (classicalDiracVec u) = 1 :=
+      (classicalDiracState u).unit_one
+    exact h.trans htr
+  refine ⟨fun ab => classicalWeightForm fun u => w₁ ab.1 u * w₂ ab.2 u, ?_, ?_, ?_⟩
+  · intro ab x hx
+    exact Finset.sum_nonneg fun u _ =>
+      mul_nonneg (hx u) (mul_nonneg (hw₁_nn ab.1 u) (hw₂_nn ab.2 u))
+  · intro a x
+    change ∑ b : κ₂, ∑ u : U, x u * (w₁ a u * w₂ b u) = (M₁.effect a).form x
+    rw [Finset.sum_comm, linearMap_classical_eq_sum (M₁.effect a).form x]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    calc ∑ b : κ₂, x u * (w₁ a u * w₂ b u)
+        = (x u * w₁ a u) * ∑ b : κ₂, w₂ b u := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun b _ => by ring
+      _ = x u * w₁ a u := by rw [hw₂_sum u, mul_one]
+  · intro b x
+    change ∑ a : κ₁, ∑ u : U, x u * (w₁ a u * w₂ b u) = (M₂.effect b).form x
+    rw [Finset.sum_comm, linearMap_classical_eq_sum (M₂.effect b).form x]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    calc ∑ a : κ₁, x u * (w₁ a u * w₂ b u)
+        = (x u * w₂ b u) * ∑ a : κ₁, w₁ a u := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun a _ => by ring
+      _ = x u * w₂ b u := by rw [hw₁_sum u, mul_one]
+
 end OperationalSpace.SimplexBase

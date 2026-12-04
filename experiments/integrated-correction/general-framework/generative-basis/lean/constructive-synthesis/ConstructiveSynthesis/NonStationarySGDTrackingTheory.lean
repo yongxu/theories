@@ -513,4 +513,200 @@ theorem stochastic_rms_ball_invariant {d : ℕ} {Ξ : Type} [Fintype Ξ]
     mul_le_mul_of_nonneg_left hcur (contractRate_nonneg μ L η)
   linarith
 
+/-! ## Part 4: Multi-Step Iterated Stochastic RMS Tracking & Horizon-Uniform Ball Invariance -/
+
+/-- Discrete Jensen inequality for square root under a finite probability law `ν`:
+`∑ ξ, ν.w ξ * √(f ξ) ≤ √(∑ ξ, ν.w ξ * f ξ)` (via finite Cauchy–Schwarz). -/
+theorem finDist_sum_sqrt_le_sqrt_sum {Ξ : Type} [Fintype Ξ]
+    (ν : ProbabilityCore.FinDist Ξ) (f : Ξ → ℝ) (hf : ∀ ξ, 0 ≤ f ξ) :
+    ∑ ξ : Ξ, ν.w ξ * Real.sqrt (f ξ) ≤ Real.sqrt (∑ ξ : Ξ, ν.w ξ * f ξ) := by
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq (s := (Finset.univ : Finset Ξ))
+    (f := fun ξ => Real.sqrt (ν.w ξ))
+    (g := fun ξ => Real.sqrt (ν.w ξ) * Real.sqrt (f ξ))
+  have hlhs : ∑ ξ : Ξ, Real.sqrt (ν.w ξ) * (Real.sqrt (ν.w ξ) * Real.sqrt (f ξ)) =
+      ∑ ξ : Ξ, ν.w ξ * Real.sqrt (f ξ) := by
+    refine Finset.sum_congr rfl fun ξ _ => ?_
+    rw [← mul_assoc, Real.mul_self_sqrt (ν.nonneg ξ)]
+  have hrhs1 : ∑ ξ : Ξ, Real.sqrt (ν.w ξ) ^ 2 = 1 := by
+    calc ∑ ξ : Ξ, Real.sqrt (ν.w ξ) ^ 2 = ∑ ξ : Ξ, ν.w ξ :=
+          Finset.sum_congr rfl fun ξ _ => Real.sq_sqrt (ν.nonneg ξ)
+      _ = 1 := ν.sum_eq_one
+  have hrhs2 : ∑ ξ : Ξ, (Real.sqrt (ν.w ξ) * Real.sqrt (f ξ)) ^ 2 =
+      ∑ ξ : Ξ, ν.w ξ * f ξ := by
+    refine Finset.sum_congr rfl fun ξ _ => ?_
+    rw [mul_pow, Real.sq_sqrt (ν.nonneg ξ), Real.sq_sqrt (hf ξ)]
+  rw [hlhs, hrhs1, hrhs2, one_mul] at hcs
+  have hsum_nn : 0 ≤ ∑ ξ : Ξ, ν.w ξ * Real.sqrt (f ξ) :=
+    Finset.sum_nonneg fun ξ _ => mul_nonneg (ν.nonneg ξ) (Real.sqrt_nonneg _)
+  have hsqrt := Real.sqrt_le_sqrt hcs
+  rwa [Real.sqrt_sq hsum_nn] at hsqrt
+
+/-- Quadratic Jensen lifting for affine RMS recursions: for `a, b ≥ 0` and `f ≥ 0`,
+`∑ ξ, ν.w ξ * (a * √(f ξ) + b)² ≤ (a * √(∑ ξ, ν.w ξ * f ξ) + b)²`. -/
+theorem finDist_affine_sqrt_sq_le {Ξ : Type} [Fintype Ξ]
+    (ν : ProbabilityCore.FinDist Ξ) (f : Ξ → ℝ) (hf : ∀ ξ, 0 ≤ f ξ)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    ∑ ξ : Ξ, ν.w ξ * (a * Real.sqrt (f ξ) + b) ^ 2 ≤
+      (a * Real.sqrt (∑ ξ : Ξ, ν.w ξ * f ξ) + b) ^ 2 := by
+  have hExpand : ∀ ξ : Ξ,
+      ν.w ξ * (a * Real.sqrt (f ξ) + b) ^ 2 =
+        a ^ 2 * (ν.w ξ * f ξ) + (2 * a * b) * (ν.w ξ * Real.sqrt (f ξ)) + b ^ 2 * ν.w ξ := by
+    intro ξ
+    have hsq : Real.sqrt (f ξ) ^ 2 = f ξ := Real.sq_sqrt (hf ξ)
+    calc ν.w ξ * (a * Real.sqrt (f ξ) + b) ^ 2
+        = a ^ 2 * (ν.w ξ * Real.sqrt (f ξ) ^ 2) +
+            (2 * a * b) * (ν.w ξ * Real.sqrt (f ξ)) + b ^ 2 * ν.w ξ := by ring
+      _ = a ^ 2 * (ν.w ξ * f ξ) +
+            (2 * a * b) * (ν.w ξ * Real.sqrt (f ξ)) + b ^ 2 * ν.w ξ := by rw [hsq]
+  rw [Finset.sum_congr rfl fun ξ _ => hExpand ξ, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, ν.sum_eq_one, mul_one]
+  have hSumNN : 0 ≤ ∑ ξ : Ξ, ν.w ξ * f ξ :=
+    Finset.sum_nonneg fun ξ _ => mul_nonneg (ν.nonneg ξ) (hf ξ)
+  have hSqrtSq : Real.sqrt (∑ ξ : Ξ, ν.w ξ * f ξ) ^ 2 = ∑ ξ : Ξ, ν.w ξ * f ξ :=
+    Real.sq_sqrt hSumNN
+  have hJen := finDist_sum_sqrt_le_sqrt_sum ν f hf
+  have h2ab : 0 ≤ 2 * a * b := by positivity
+  have hCross := mul_le_mul_of_nonneg_left hJen h2ab
+  nlinarith [hSqrtSq, hCross]
+
+/-- Exact `n`-step stochastic tree expected squared tracking error `E[‖w_{t+n} - w*_{t+n}‖₂²]`
+starting from iterate `w` at step `t` under time-indexed moving targets `wStar`, gradients
+`gradAt`, and finite-support stochastic noise kernels `ν`, `noise`. -/
+noncomputable def sgdTreeSqErr {d : ℕ} {Ξ : Type} [Fintype Ξ]
+    (gradAt : ℕ → (Fin d → ℝ) → (Fin d → ℝ))
+    (wStar : ℕ → (Fin d → ℝ)) (η : ℝ)
+    (ν : ℕ → ProbabilityCore.FinDist Ξ)
+    (noise : ℕ → Ξ → (Fin d → ℝ))
+    (t : ℕ) (w : Fin d → ℝ) : ℕ → ℝ
+  | 0 => eucSqNorm (w - wStar t)
+  | n + 1 =>
+      ∑ ξ : Ξ, (ν t).w ξ *
+        sgdTreeSqErr gradAt wStar η ν noise (t + 1)
+          (noisyGradStep (gradAt t) η w (noise t ξ)) n
+
+theorem sgdTreeSqErr_nonneg {d : ℕ} {Ξ : Type} [Fintype Ξ]
+    (gradAt : ℕ → (Fin d → ℝ) → (Fin d → ℝ))
+    (wStar : ℕ → (Fin d → ℝ)) (η : ℝ)
+    (ν : ℕ → ProbabilityCore.FinDist Ξ)
+    (noise : ℕ → Ξ → (Fin d → ℝ)) :
+    ∀ (n t : ℕ) (w : Fin d → ℝ),
+      0 ≤ sgdTreeSqErr gradAt wStar η ν noise t w n
+  | 0, t, w => eucSqNorm_nonneg (w - wStar t)
+  | n + 1, t, _ =>
+      Finset.sum_nonneg fun ξ _ =>
+        mul_nonneg ((ν t).nonneg ξ) (sgdTreeSqErr_nonneg gradAt wStar η ν noise n (t + 1) _)
+
+/-- **True Multi-Step Iterated Stochastic RMS Tracking Recursion (`stochastic_rms_multistep_recursion`):**
+For ANY horizon `n : ℕ` and ANY sequence of `μ`-`L` star-cocoercive moving targets with drift
+`≤ δ_drift` and zero-mean bounded-variance (`≤ σ²`) stochastic noise, the full `n`-step expected
+RMS error obeys the exact geometric contraction bound
+`√(E[‖w_{t+n} - w*_{t+n}‖₂²]) ≤ qⁿ ‖w - w*_t‖₂ + (∑_{k < n} qᵏ) * (η σ + δ_drift)`. -/
+theorem stochastic_rms_multistep_recursion {d : ℕ} {Ξ : Type} [Fintype Ξ]
+    {μ L η σ δ_drift : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (hσ : 0 ≤ σ) (hδ : 0 ≤ δ_drift)
+    (gradAt : ℕ → (Fin d → ℝ) → (Fin d → ℝ))
+    (wStar : ℕ → (Fin d → ℝ))
+    (ν : ℕ → ProbabilityCore.FinDist Ξ)
+    (noise : ℕ → Ξ → (Fin d → ℝ))
+    (hcoco : ∀ t, IsMuLCocoercive μ L (gradAt t) (wStar t))
+    (hmean : ∀ t, ∑ ξ : Ξ, (ν t).w ξ • noise t ξ = 0)
+    (hvar : ∀ t, ∑ ξ : Ξ, (ν t).w ξ * eucSqNorm (noise t ξ) ≤ σ ^ 2)
+    (hdrift : ∀ t, eucNorm (wStar (t + 1) - wStar t) ≤ δ_drift) :
+    ∀ (n t : ℕ) (w : Fin d → ℝ),
+      Real.sqrt (sgdTreeSqErr gradAt wStar η ν noise t w n) ≤
+        contractRate μ L η ^ n * eucNorm (w - wStar t) +
+          (∑ k ∈ Finset.range n, contractRate μ L η ^ k) * (η * σ + δ_drift)
+  | 0, t, w => by
+      simp [sgdTreeSqErr, eucNorm]
+  | n + 1, t, w => by
+      let q : ℝ := contractRate μ L η
+      have hq_nn : 0 ≤ q := contractRate_nonneg μ L η
+      let c : ℝ := (∑ k ∈ Finset.range n, q ^ k) * (η * σ + δ_drift)
+      have hc_nn : 0 ≤ c :=
+        mul_nonneg (Finset.sum_nonneg fun k _ => pow_nonneg hq_nn k)
+          (add_nonneg (mul_nonneg hη hσ) hδ)
+      have hqn_nn : 0 ≤ q ^ n := pow_nonneg hq_nn n
+      have hChild : ∀ ξ : Ξ,
+          sgdTreeSqErr gradAt wStar η ν noise (t + 1)
+            (noisyGradStep (gradAt t) η w (noise t ξ)) n ≤
+          (q ^ n * Real.sqrt (eucSqNorm
+              (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c) ^ 2 := by
+        intro ξ
+        have ih := stochastic_rms_multistep_recursion hμL hη hσ hδ
+          gradAt wStar ν noise hcoco hmean hvar hdrift n (t + 1)
+          (noisyGradStep (gradAt t) η w (noise t ξ))
+        have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) ih 2
+        rw [Real.sq_sqrt (sgdTreeSqErr_nonneg gradAt wStar η ν noise n (t + 1) _)] at hsq
+        exact hsq
+      have hStep1 :
+          sgdTreeSqErr gradAt wStar η ν noise t w (n + 1) ≤
+            (q ^ n * Real.sqrt (∑ ξ : Ξ, (ν t).w ξ *
+                eucSqNorm (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c) ^ 2 := by
+        calc sgdTreeSqErr gradAt wStar η ν noise t w (n + 1)
+            = ∑ ξ : Ξ, (ν t).w ξ *
+                sgdTreeSqErr gradAt wStar η ν noise (t + 1)
+                  (noisyGradStep (gradAt t) η w (noise t ξ)) n := rfl
+          _ ≤ ∑ ξ : Ξ, (ν t).w ξ *
+                (q ^ n * Real.sqrt (eucSqNorm
+                  (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c) ^ 2 :=
+              Finset.sum_le_sum fun ξ _ => mul_le_mul_of_nonneg_left (hChild ξ) ((ν t).nonneg ξ)
+          _ ≤ (q ^ n * Real.sqrt (∑ ξ : Ξ, (ν t).w ξ *
+                  eucSqNorm (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c) ^ 2 :=
+              finDist_affine_sqrt_sq_le (ν t)
+                (fun ξ => eucSqNorm (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1)))
+                (fun ξ => eucSqNorm_nonneg _) hqn_nn hc_nn
+      have hRhsNN : 0 ≤ q ^ n * Real.sqrt (∑ ξ : Ξ, (ν t).w ξ *
+          eucSqNorm (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c :=
+        add_nonneg (mul_nonneg hqn_nn (Real.sqrt_nonneg _)) hc_nn
+      have hRoot :
+          Real.sqrt (sgdTreeSqErr gradAt wStar η ν noise t w (n + 1)) ≤
+            q ^ n * Real.sqrt (∑ ξ : Ξ, (ν t).w ξ *
+              eucSqNorm (noisyGradStep (gradAt t) η w (noise t ξ) - wStar (t + 1))) + c := by
+        have h := Real.sqrt_le_sqrt hStep1
+        rwa [Real.sqrt_sq hRhsNN] at h
+      have hOne := stochastic_rms_linear_step (w := w) hμL hη hσ hδ
+        (hcoco t) (ν t) (noise t) (hmean t) (hvar t) (hdrift t)
+      have hMul := mul_le_mul_of_nonneg_left hOne hqn_nn
+      have hGeom : q ^ (n + 1) * eucNorm (w - wStar t) +
+          (∑ k ∈ Finset.range (n + 1), q ^ k) * (η * σ + δ_drift) =
+          q ^ n * (q * eucNorm (w - wStar t) + η * σ + δ_drift) + c := by
+        rw [Finset.sum_range_succ, pow_succ]
+        dsimp only [c]
+        ring
+      linarith
+
+/-- **Multi-Step Horizon-Uniform Stochastic RMS Ball Invariance
+(`stochastic_rms_multistep_ball_invariant`):**
+Upgrades one-step `stochastic_rms_ball_invariant` to ALL horizons `T : ℕ`: whenever
+`‖w₀ - w*₀‖₂ ≤ R` and `contractRate μ L η * R + η * σ + δ_drift ≤ R`, the full iterated
+stochastic trajectory satisfies `√(E[‖w_T - w*_T‖₂²]) ≤ R` at EVERY time `T : ℕ`. -/
+theorem stochastic_rms_multistep_ball_invariant {d : ℕ} {Ξ : Type} [Fintype Ξ]
+    {μ L η σ δ_drift R : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (hσ : 0 ≤ σ) (hδ : 0 ≤ δ_drift)
+    (gradAt : ℕ → (Fin d → ℝ) → (Fin d → ℝ))
+    (wStar : ℕ → (Fin d → ℝ))
+    (ν : ℕ → ProbabilityCore.FinDist Ξ)
+    (noise : ℕ → Ξ → (Fin d → ℝ))
+    (hcoco : ∀ t, IsMuLCocoercive μ L (gradAt t) (wStar t))
+    (hmean : ∀ t, ∑ ξ : Ξ, (ν t).w ξ • noise t ξ = 0)
+    (hvar : ∀ t, ∑ ξ : Ξ, (ν t).w ξ * eucSqNorm (noise t ξ) ≤ σ ^ 2)
+    (hdrift : ∀ t, eucNorm (wStar (t + 1) - wStar t) ≤ δ_drift)
+    {w₀ : Fin d → ℝ} (hinit : eucNorm (w₀ - wStar 0) ≤ R)
+    (hball : contractRate μ L η * R + η * σ + δ_drift ≤ R) (T : ℕ) :
+    Real.sqrt (sgdTreeSqErr gradAt wStar η ν noise 0 w₀ T) ≤ R := by
+  let q : ℝ := contractRate μ L η
+  have hq_nn : 0 ≤ q := contractRate_nonneg μ L η
+  have hRec := stochastic_rms_multistep_recursion hμL hη hσ hδ
+    gradAt wStar ν noise hcoco hmean hvar hdrift T 0 w₀
+  have hGeomLe : ∀ n : ℕ, q ^ n * R + (∑ k ∈ Finset.range n, q ^ k) * (η * σ + δ_drift) ≤ R := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, pow_succ]
+      have hstep : q ^ k * (q * R + (η * σ + δ_drift)) ≤ q ^ k * R :=
+        mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg hq_nn k)
+      linarith
+  have hMulInit : q ^ T * eucNorm (w₀ - wStar 0) ≤ q ^ T * R :=
+    mul_le_mul_of_nonneg_left hinit (pow_nonneg hq_nn T)
+  linarith [hGeomLe T]
+
 end ConstructiveSynthesis.SGDTracking

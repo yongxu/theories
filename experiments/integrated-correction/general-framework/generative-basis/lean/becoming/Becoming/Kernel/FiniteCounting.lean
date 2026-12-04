@@ -388,4 +388,436 @@ theorem singleton_hasPredecessors_iff {α : Type u} {R : α → α → Prop} (x 
 
 end FiniteCycles
 
+/-! ## 4. General Coprime Phase-Hit / Chinese Remainder Theorem (`0` axioms, `Init`-only) -/
+
+section CoprimePhaseHit
+
+/-- Auxiliary `0`-axiom shift removing `r` from `{0, …, m}` by subtracting `1` above `r`. -/
+def shiftRemoving (r v : Nat) : Nat :=
+  match Nat.decLt v r with
+  | .isTrue _ => v
+  | .isFalse _ => v - 1
+
+theorem shiftRemoving_of_lt {r v : Nat} (hlt : v < r) : shiftRemoving r v = v := by
+  unfold shiftRemoving
+  cases h : Nat.decLt v r with
+  | isTrue _ => rfl
+  | isFalse hge => exact absurd hlt hge
+
+theorem shiftRemoving_of_ge {r v : Nat} (hge : r ≤ v) : shiftRemoving r v = v - 1 := by
+  unfold shiftRemoving
+  cases h : Nat.decLt v r with
+  | isTrue hlt => exact absurd (Nat.lt_of_lt_of_le hlt hge) (Nat.lt_irrefl v)
+  | isFalse _ => rfl
+
+/-- **Constructive Bounded Pigeonhole Surjectivity (`surjective_of_inj_on_lt`, `0` axioms):**
+Any map `f : Nat → Nat` taking `{0, …, q - 1}` injectively into `{0, …, q - 1}` hits every
+target `r < q`. Proved directly via `nat_pigeonhole_bounded` and `first_of_decided` with zero
+axioms (`0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`). -/
+theorem surjective_of_inj_on_lt (q : Nat) (f : Nat → Nat)
+    (hBound : ∀ k, k < q → f k < q)
+    (hInj : ∀ a b, a < q → b < q → f a = f b → a = b)
+    (r : Nat) (hr : r < q) :
+    ∃ k, k < q ∧ f k = r := by
+  cases q with
+  | zero => exact absurd hr (Nat.not_lt_zero r)
+  | succ m =>
+    have hDec : ∀ t, f t ≠ r ∨ f t = r := fun t =>
+      match decEq (f t) r with
+      | .isTrue hEq => .inr hEq
+      | .isFalse hNe => .inl hNe
+    match first_of_decided hDec m with
+    | .inr ⟨k, hkLe, hkEq, _⟩ => exact ⟨k, Nat.lt_succ_of_le hkLe, hkEq⟩
+    | .inl hMiss =>
+      let h : Nat → Nat := fun k => shiftRemoving r (f k)
+      have hLess : ∀ i, i ≤ m → h i < m := by
+        intro i hi
+        have hiLt : i < m + 1 := Nat.lt_succ_of_le hi
+        have hfi : f i < m + 1 := hBound i hiLt
+        have hne : f i ≠ r := hMiss i hi
+        match Nat.lt_or_ge (f i) r with
+        | .inl hlt =>
+          have heq : h i = f i := shiftRemoving_of_lt hlt
+          exact Eq.subst (motive := fun z => z < m) heq.symm
+            (Nat.lt_of_lt_of_le hlt (Nat.le_of_lt_succ hr))
+        | .inr hge =>
+          have heq : h i = f i - 1 := shiftRemoving_of_ge hge
+          have hgt : r < f i := Nat.lt_of_le_of_ne hge (Ne.symm hne)
+          have hpos : 1 ≤ f i := Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.zero_le r) hgt)
+          have hltM : f i - 1 < m :=
+            Nat.lt_of_succ_lt_succ (Eq.subst (motive := fun z => z < m + 1)
+              (Naturals.sub_add_cancel hpos).symm hfi)
+          exact Eq.subst (motive := fun z => z < m) heq.symm hltM
+      match nat_pigeonhole_bounded m h hLess with
+      | ⟨i, j, hij, hjLe, hEq⟩ =>
+        have hiLe : i ≤ m := Nat.le_trans (Nat.le_of_lt hij) hjLe
+        have hiLt : i < m + 1 := Nat.lt_succ_of_le hiLe
+        have hjLt : j < m + 1 := Nat.lt_succ_of_le hjLe
+        have hfiNe : f i ≠ r := hMiss i hiLe
+        have hfjNe : f j ≠ r := hMiss j hjLe
+        have hfeq : f i = f j :=
+          match Nat.lt_or_ge (f i) r, Nat.lt_or_ge (f j) r with
+          | .inl hiR, .inl hjR =>
+            ((shiftRemoving_of_lt hiR).symm.trans hEq).trans (shiftRemoving_of_lt hjR)
+          | .inl hiR, .inr hjGe =>
+            have hjGt : r < f j := Nat.lt_of_le_of_ne hjGe (Ne.symm hfjNe)
+            have hle : r ≤ f j - 1 :=
+              Naturals.le_sub_of_add_le (Nat.add_comm r 1 ▸ Nat.succ_le_of_lt hjGt)
+            have hfiEq : f i = f j - 1 :=
+              ((shiftRemoving_of_lt hiR).symm.trans hEq).trans (shiftRemoving_of_ge hjGe)
+            absurd (Nat.lt_of_lt_of_le hiR (hfiEq ▸ hle)) (Nat.lt_irrefl (f i))
+          | .inr hiGe, .inl hjR =>
+            have hiGt : r < f i := Nat.lt_of_le_of_ne hiGe (Ne.symm hfiNe)
+            have hle : r ≤ f i - 1 :=
+              Naturals.le_sub_of_add_le (Nat.add_comm r 1 ▸ Nat.succ_le_of_lt hiGt)
+            have hfjEq : f j = f i - 1 :=
+              ((shiftRemoving_of_lt hjR).symm.trans hEq.symm).trans (shiftRemoving_of_ge hiGe)
+            absurd (Nat.lt_of_lt_of_le hjR (hfjEq ▸ hle)) (Nat.lt_irrefl (f j))
+          | .inr hiGe, .inr hjGe =>
+            have hiPos : 1 ≤ f i :=
+              Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.zero_le r)
+                (Nat.lt_of_le_of_ne hiGe (Ne.symm hfiNe)))
+            have hjPos : 1 ≤ f j :=
+              Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.zero_le r)
+                (Nat.lt_of_le_of_ne hjGe (Ne.symm hfjNe)))
+            have hSubEq : f i - 1 = f j - 1 :=
+              ((shiftRemoving_of_ge hiGe).symm.trans hEq).trans (shiftRemoving_of_ge hjGe)
+            ((Naturals.sub_add_cancel hiPos).symm.trans (congrArg (· + 1) hSubEq)).trans
+              (Naturals.sub_add_cancel hjPos)
+        exact absurd (hInj i j hiLt hjLt hfeq) (Nat.ne_of_lt hij)
+
+/-- `0`-axiom `Nat` Bézout coprimality: `x * p = y * q + 1 ∨ y * q = x * p + 1`. -/
+def BezoutCoprime (p q : Nat) : Prop :=
+  ∃ x y : Nat, x * p = y * q + 1 ∨ y * q = x * p + 1
+
+/-- Pure `0`-axiom structural Euclidean subtraction GCD (computes `gcd a b` for `fuel ≥ a + b`). -/
+def euclidGcd : Nat → Nat → Nat → Nat
+  | 0, a, _ => a
+  | fuel + 1, a, b =>
+    match a, b with
+    | 0, b => b
+    | a, 0 => a
+    | a + 1, b + 1 =>
+      match Nat.decLe (a + 1) (b + 1) with
+      | .isTrue _ => euclidGcd fuel (a + 1) ((b + 1) - (a + 1))
+      | .isFalse _ => euclidGcd fuel ((a + 1) - (b + 1)) (b + 1)
+
+/-- Pure `0`-axiom `Nat` Bézout witness for `euclidGcd` (zero `Int`, zero `Quot.sound`,
+zero `propext`). -/
+theorem bezout_euclidGcd :
+    ∀ (fuel a b : Nat), a + b ≤ fuel →
+      ∃ x y : Nat,
+        x * a = y * b + euclidGcd fuel a b ∨
+        y * b = x * a + euclidGcd fuel a b
+  | 0, a, b, hle =>
+    have ha0 : a = 0 := Nat.eq_zero_of_le_zero (Naturals.le_of_add_le_right hle)
+    have hb0 : b = 0 := Nat.eq_zero_of_le_zero (Naturals.le_of_add_le_left hle)
+    ⟨0, 0, .inl (by subst ha0; subst hb0; rfl)⟩
+  | fuel + 1, 0, b, _ =>
+    ⟨0, 1, .inr (by
+      show 1 * b = 0 * 0 + b
+      rw [Nat.one_mul, Nat.zero_mul, Nat.zero_add])⟩
+  | fuel + 1, a + 1, 0, _ =>
+    ⟨1, 0, .inl (by
+      show 1 * (a + 1) = 0 * 0 + (a + 1)
+      rw [Nat.one_mul, Nat.zero_mul, Nat.zero_add])⟩
+  | fuel + 1, a + 1, b + 1, hle => by
+    change ∃ x y : Nat,
+      x * (a + 1) = y * (b + 1) +
+        (match Nat.decLe (a + 1) (b + 1) with
+          | .isTrue _ => euclidGcd fuel (a + 1) ((b + 1) - (a + 1))
+          | .isFalse _ => euclidGcd fuel ((a + 1) - (b + 1)) (b + 1)) ∨
+      y * (b + 1) = x * (a + 1) +
+        (match Nat.decLe (a + 1) (b + 1) with
+          | .isTrue _ => euclidGcd fuel (a + 1) ((b + 1) - (a + 1))
+          | .isFalse _ => euclidGcd fuel ((a + 1) - (b + 1)) (b + 1))
+    cases h : Nat.decLe (a + 1) (b + 1) with
+    | isTrue hAB =>
+      have hSub : (a + 1) + ((b + 1) - (a + 1)) ≤ fuel := by
+        have hEq : (a + 1) + ((b + 1) - (a + 1)) = b + 1 := Naturals.add_sub_of_le hAB
+        have hLt : b + 1 < (a + 1) + (b + 1) :=
+          Nat.lt_of_le_of_lt (Nat.le_of_eq (Nat.zero_add (b + 1)).symm)
+            (Nat.add_lt_add_right (Nat.zero_lt_succ a) (b + 1))
+        exact Nat.le_of_lt_succ
+          (Nat.lt_of_le_of_lt (Nat.le_of_eq hEq) (Nat.lt_of_lt_of_le hLt hle))
+      match bezout_euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) hSub with
+      | ⟨x, y, .inl hEq⟩ =>
+        refine ⟨x + y, y, .inl ?_⟩
+        have hb : (b + 1) = (b + 1) - (a + 1) + (a + 1) := (Naturals.sub_add_cancel hAB).symm
+        calc (x + y) * (a + 1)
+            = x * (a + 1) + y * (a + 1) := add_mul_split x y (a + 1)
+          _ = (y * ((b + 1) - (a + 1)) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1))) + y * (a + 1) :=
+              congrArg (· + y * (a + 1)) hEq
+          _ = (y * ((b + 1) - (a + 1)) + y * (a + 1)) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) :=
+              Nat.add_right_comm _ _ _
+          _ = y * ((b + 1) - (a + 1) + (a + 1)) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) :=
+              congrArg (· + _) (CoreHelpers.mul_add_nat y _ _).symm
+          _ = y * (b + 1) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) :=
+              congrArg (fun z => y * z + _) hb.symm
+      | ⟨x, y, .inr hEq⟩ =>
+        refine ⟨x + y, y, .inr ?_⟩
+        have hb : (b + 1) = (b + 1) - (a + 1) + (a + 1) := (Naturals.sub_add_cancel hAB).symm
+        calc y * (b + 1)
+            = y * ((b + 1) - (a + 1) + (a + 1)) := congrArg (y * ·) hb
+          _ = y * ((b + 1) - (a + 1)) + y * (a + 1) := CoreHelpers.mul_add_nat y _ _
+          _ = (x * (a + 1) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1))) + y * (a + 1) :=
+              congrArg (· + y * (a + 1)) hEq
+          _ = (x * (a + 1) + y * (a + 1)) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) :=
+              Nat.add_right_comm _ _ _
+          _ = (x + y) * (a + 1) + euclidGcd fuel (a + 1) ((b + 1) - (a + 1)) :=
+              congrArg (· + _) (add_mul_split x y (a + 1)).symm
+    | isFalse hNotAB =>
+      have hBA : b + 1 ≤ a + 1 := Nat.le_of_lt (Nat.lt_of_not_ge hNotAB)
+      have hSub : ((a + 1) - (b + 1)) + (b + 1) ≤ fuel := by
+        have hEq : ((a + 1) - (b + 1)) + (b + 1) = a + 1 := Naturals.sub_add_cancel hBA
+        have hLt : a + 1 < (a + 1) + (b + 1) :=
+          Nat.lt_of_le_of_lt (Nat.le_of_eq (Nat.add_zero (a + 1)).symm)
+            (Nat.add_lt_add_left (Nat.zero_lt_succ b) (a + 1))
+        exact Nat.le_of_lt_succ
+          (Nat.lt_of_le_of_lt (Nat.le_of_eq hEq) (Nat.lt_of_lt_of_le hLt hle))
+      match bezout_euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) hSub with
+      | ⟨x, y, .inl hEq⟩ =>
+        refine ⟨x, y + x, .inl ?_⟩
+        have ha : (a + 1) = (a + 1) - (b + 1) + (b + 1) := (Naturals.sub_add_cancel hBA).symm
+        calc x * (a + 1)
+            = x * ((a + 1) - (b + 1) + (b + 1)) := congrArg (x * ·) ha
+          _ = x * ((a + 1) - (b + 1)) + x * (b + 1) := CoreHelpers.mul_add_nat x _ _
+          _ = (y * (b + 1) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1)) + x * (b + 1) :=
+              congrArg (· + x * (b + 1)) hEq
+          _ = (y * (b + 1) + x * (b + 1)) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) :=
+              Nat.add_right_comm _ _ _
+          _ = (y + x) * (b + 1) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) :=
+              congrArg (· + _) (add_mul_split y x (b + 1)).symm
+      | ⟨x, y, .inr hEq⟩ =>
+        refine ⟨x, y + x, .inr ?_⟩
+        have ha : (a + 1) = (a + 1) - (b + 1) + (b + 1) := (Naturals.sub_add_cancel hBA).symm
+        calc (y + x) * (b + 1)
+            = y * (b + 1) + x * (b + 1) := add_mul_split y x (b + 1)
+          _ = (x * ((a + 1) - (b + 1)) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1)) + x * (b + 1) :=
+              congrArg (· + x * (b + 1)) hEq
+          _ = (x * ((a + 1) - (b + 1)) + x * (b + 1)) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) :=
+              Nat.add_right_comm _ _ _
+          _ = x * ((a + 1) - (b + 1) + (b + 1)) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) :=
+              congrArg (· + _) (CoreHelpers.mul_add_nat x _ _).symm
+          _ = x * (a + 1) + euclidGcd fuel ((a + 1) - (b + 1)) (b + 1) :=
+              congrArg (fun z => x * z + _) ha.symm
+
+/-- Decidable `0`-axiom witness: `euclidGcd (p + q) p q = 1 → BezoutCoprime p q`. -/
+theorem bezoutCoprime_of_euclidGcd_one {p q : Nat} (h : euclidGcd (p + q) p q = 1) :
+    BezoutCoprime p q :=
+  match bezout_euclidGcd (p + q) p q (Nat.le_refl (p + q)) with
+  | ⟨x, y, hBez⟩ => ⟨x, y, h ▸ hBez⟩
+
+/-- `0`-axiom Euclid's lemma from `BezoutCoprime`: if `BezoutCoprime p q` and `q ∣ k * p`,
+then `q ∣ k`. -/
+theorem dvd_of_bezoutCoprime_mul {p q k : Nat} (hCop : BezoutCoprime p q)
+    (hDvd : ∃ m, k * p = m * q) : ∃ c, k = c * q := by
+  rcases hDvd with ⟨m, hm⟩
+  rcases hCop with ⟨x, y, hBez | hBez⟩
+  · have hEq : (k * y) * q + k = (x * m) * q :=
+      calc (k * y) * q + k
+          = k * (y * q) + k * 1 := by rw [mul_assoc_nat, Nat.mul_one]
+        _ = k * (y * q + 1) := (CoreHelpers.mul_add_nat k _ _).symm
+        _ = k * (x * p) := congrArg (k * ·) hBez.symm
+        _ = x * (k * p) := mul_turn k x p
+        _ = x * (m * q) := congrArg (x * ·) hm
+        _ = (x * m) * q := (mul_assoc_nat x m q).symm
+    cases q with
+    | zero =>
+      rw [Nat.mul_zero, Nat.mul_zero, Nat.zero_add] at hEq
+      exact ⟨0, hEq⟩
+    | succ q' =>
+      have hLe : k * y ≤ x * m := by
+        match Nat.lt_or_ge (x * m) (k * y) with
+        | .inr hge => exact hge
+        | .inl hlt =>
+          have hStrict : (x * m) * (q' + 1) < (k * y) * (q' + 1) :=
+            Nat.mul_lt_mul_of_pos_right hlt (Nat.zero_lt_succ q')
+          have hLe2 : (k * y) * (q' + 1) ≤ (x * m) * (q' + 1) :=
+            hEq ▸ Nat.le_add_right _ k
+          exact absurd (Nat.lt_of_lt_of_le hStrict hLe2) (Nat.lt_irrefl _)
+      refine ⟨x * m - k * y, ?_⟩
+      have hAdd : (k * y) * (q' + 1) + k = (k * y) * (q' + 1) + (x * m - k * y) * (q' + 1) :=
+        calc (k * y) * (q' + 1) + k
+            = (x * m) * (q' + 1) := hEq
+          _ = (k * y + (x * m - k * y)) * (q' + 1) :=
+              congrArg (· * (q' + 1)) (Naturals.add_sub_of_le hLe).symm
+          _ = (k * y) * (q' + 1) + (x * m - k * y) * (q' + 1) := add_mul_split _ _ (q' + 1)
+      exact Naturals.add_left_cancel hAdd
+  · have hEq : (x * m) * q + k = (k * y) * q :=
+      calc (x * m) * q + k
+          = x * (m * q) + k := congrArg (· + k) (mul_assoc_nat x m q)
+        _ = x * (k * p) + k := congrArg (fun z => x * z + k) hm.symm
+        _ = k * (x * p) + k * 1 := by rw [mul_turn x k p, Nat.mul_one]
+        _ = k * (x * p + 1) := (CoreHelpers.mul_add_nat k _ _).symm
+        _ = k * (y * q) := congrArg (k * ·) hBez.symm
+        _ = (k * y) * q := (mul_assoc_nat k y q).symm
+    cases q with
+    | zero =>
+      rw [Nat.mul_zero, Nat.mul_zero, Nat.zero_add] at hEq
+      exact ⟨0, hEq⟩
+    | succ q' =>
+      have hLe : x * m ≤ k * y := by
+        match Nat.lt_or_ge (k * y) (x * m) with
+        | .inr hge => exact hge
+        | .inl hlt =>
+          have hStrict : (k * y) * (q' + 1) < (x * m) * (q' + 1) :=
+            Nat.mul_lt_mul_of_pos_right hlt (Nat.zero_lt_succ q')
+          have hLe2 : (x * m) * (q' + 1) ≤ (k * y) * (q' + 1) :=
+            hEq ▸ Nat.le_add_right _ k
+          exact absurd (Nat.lt_of_lt_of_le hStrict hLe2) (Nat.lt_irrefl _)
+      refine ⟨k * y - x * m, ?_⟩
+      have hAdd : (x * m) * (q' + 1) + k = (x * m) * (q' + 1) + (k * y - x * m) * (q' + 1) :=
+        calc (x * m) * (q' + 1) + k
+            = (k * y) * (q' + 1) := hEq
+          _ = (x * m + (k * y - x * m)) * (q' + 1) :=
+              congrArg (· * (q' + 1)) (Naturals.add_sub_of_le hLe).symm
+          _ = (x * m) * (q' + 1) + (k * y - x * m) * (q' + 1) := add_mul_split _ _ (q' + 1)
+      exact Naturals.add_left_cancel hAdd
+
+/-- `0`-axiom `mod` shift by a multiple of `m`: `(k * m + r) % m = r % m`. -/
+theorem mod_mul_add_self {m : Nat} (hm : 0 < m) (r : Nat) :
+    ∀ k : Nat, (k * m + r) % m = r % m
+  | 0 => by rw [Nat.zero_mul, Nat.zero_add]
+  | k + 1 =>
+    have hEq : (k + 1) * m + r = (k * m + r) + m :=
+      (congrArg (· + r) (Nat.succ_mul k m)).trans (Nat.add_right_comm (k * m) m r)
+    (congrArg (· % m) hEq).trans ((CoreHelpers.mod_add_self m hm (k * m + r)).trans (mod_mul_add_self hm r k))
+
+/-- `0`-axiom `div_le_div_right`: `a ≤ b` and `a % m = b % m` yield `∃ d, b - a = d * m`. -/
+theorem diff_eq_mul_of_mod_eq {m a b : Nat} (hm : 0 < m) (hle : a ≤ b) (hmod : a % m = b % m) :
+    ∃ d, b - a = d * m := by
+  have ha := (CoreHelpers.div_mod_decomp hm a).1
+  have hb := (CoreHelpers.div_mod_decomp hm b).1
+  have hq : a / m ≤ b / m := by
+    match Nat.lt_or_ge (b / m) (a / m) with
+    | .inr hge => exact hge
+    | .inl hlt =>
+      have hStrict : (b / m) * m < (a / m) * m := Nat.mul_lt_mul_of_pos_right hlt hm
+      have hLt2 : b < a := by
+        rw [hb, ha, ← hmod]
+        exact Nat.add_lt_add_right hStrict (a % m)
+      exact absurd (Nat.lt_of_lt_of_le hLt2 hle) (Nat.lt_irrefl b)
+  refine ⟨b / m - a / m, ?_⟩
+  have hEq : (b - a) + a = (b / m - a / m) * m + a :=
+    calc (b - a) + a = b := Naturals.sub_add_cancel hle
+      _ = (b / m) * m + b % m := hb
+      _ = (b / m - a / m + a / m) * m + a % m := by rw [Naturals.sub_add_cancel hq, hmod]
+      _ = (b / m - a / m) * m + (a / m) * m + a % m := by rw [add_mul_split]
+      _ = (b / m - a / m) * m + ((a / m) * m + a % m) := Nat.add_assoc _ _ _
+      _ = (b / m - a / m) * m + a := congrArg ((b / m - a / m) * m + ·) ha.symm
+  exact add_right_cancel a hEq
+
+/-- `0`-axiom subtraction distributes over right multiplication: `a ≤ b → (b - a) * p = b * p - a * p`. -/
+theorem sub_mul_nat {a b : Nat} (hle : a ≤ b) (p : Nat) :
+    b * p - a * p = (b - a) * p := by
+  have hAdd : (b * p - a * p) + a * p = (b - a) * p + a * p :=
+    calc (b * p - a * p) + a * p
+        = b * p := Naturals.sub_add_cancel (Nat.mul_le_mul_right p hle)
+      _ = (b - a + a) * p := congrArg (· * p) (Naturals.sub_add_cancel hle).symm
+      _ = (b - a) * p + a * p := add_mul_split _ _ p
+  exact add_right_cancel (a * p) hAdd
+
+/-- **General Coprime Phase-Hit / Chinese Remainder Theorem (`coprime_phase_hit`, `0` axioms,
+`Init`-only):** for ANY `BezoutCoprime p q` (discharged for any concrete pair via
+`bezoutCoprime_of_euclidGcd_one rfl`) and ANY target phases `r₁ < p`, `r₂ < q`, there exists a
+UNIQUE step `t < p * q` with `t % p = r₁ ∧ t % q = r₂`.
+Pure `0`-axiom (`0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`) generalization of fixed
+`(2, 3)` mod-6 schedule tables to all coprime periods in `Core Kernel I`. -/
+theorem coprime_phase_hit {p q : Nat} (hCop : BezoutCoprime p q)
+    {r₁ r₂ : Nat} (hr₁ : r₁ < p) (hr₂ : r₂ < q) :
+    (∃ t, t < p * q ∧ t % p = r₁ ∧ t % q = r₂) ∧
+    (∀ t₁ t₂, t₁ < p * q → t₂ < p * q →
+      t₁ % p = t₂ % p → t₁ % q = t₂ % q → t₁ = t₂) := by
+  have hp : 0 < p := Nat.lt_of_le_of_lt (Nat.zero_le r₁) hr₁
+  have hq : 0 < q := Nat.lt_of_le_of_lt (Nat.zero_le r₂) hr₂
+  let f : Nat → Nat := fun k => (k * p + r₁) % q
+  have hfBound : ∀ k, k < q → f k < q := fun k _ => (CoreHelpers.div_mod_decomp hq _).2
+  have hfInj : ∀ a b, a < q → b < q → f a = f b → a = b := by
+    intro a b ha hb hEq
+    have aux : ∀ x y, x < y → y < q → f x = f y → False := by
+      intro x y hlt hy hxy
+      have hle : x * p + r₁ ≤ y * p + r₁ :=
+        Nat.add_le_add_right (Nat.mul_le_mul_right p (Nat.le_of_lt hlt)) r₁
+      obtain ⟨m, hm⟩ := diff_eq_mul_of_mod_eq hq hle hxy
+      have hDiff : (y * p + r₁) - (x * p + r₁) = (y - x) * p := by
+        have h1 : (y * p + r₁) - (x * p + r₁) + (x * p + r₁) = (y - x) * p + (x * p + r₁) :=
+          calc (y * p + r₁) - (x * p + r₁) + (x * p + r₁)
+              = y * p + r₁ := Naturals.sub_add_cancel hle
+            _ = ((y - x) * p + x * p) + r₁ := by
+                rw [← sub_mul_nat (Nat.le_of_lt hlt) p,
+                  Naturals.sub_add_cancel (Nat.mul_le_mul_right p (Nat.le_of_lt hlt))]
+            _ = (y - x) * p + (x * p + r₁) := Nat.add_assoc _ _ _
+        exact add_right_cancel (x * p + r₁) h1
+      have hMul : (y - x) * p = m * q := hDiff.symm.trans hm
+      obtain ⟨c, hc⟩ := dvd_of_bezoutCoprime_mul hCop ⟨m, hMul⟩
+      have hpos : 0 < y - x := by
+        cases hdiff : y - x with
+        | zero =>
+          have hleYX : y ≤ x := Nat.le_of_sub_eq_zero hdiff
+          exact absurd (Nat.lt_of_lt_of_le hlt hleYX) (Nat.lt_irrefl x)
+        | succ _ => exact Nat.zero_lt_succ _
+      cases c with
+      | zero =>
+        rw [Nat.zero_mul] at hc
+        exact absurd (hc ▸ hpos) (Nat.lt_irrefl 0)
+      | succ c' =>
+        have hqLe : q ≤ y - x := by
+          rw [hc, Nat.succ_mul]
+          exact Nat.le_add_left q (c' * q)
+        have hltQ : y - x < q := Nat.lt_of_le_of_lt (Nat.sub_le y x) hy
+        exact absurd (Nat.lt_of_le_of_lt hqLe hltQ) (Nat.lt_irrefl q)
+    match Nat.lt_or_ge a b with
+    | .inl hlt => exact False.elim (aux a b hlt hb hEq)
+    | .inr hge =>
+      match Nat.eq_or_lt_of_le hge with
+      | .inl hBA => exact hBA.symm
+      | .inr hgt => exact False.elim (aux b a hgt ha hEq.symm)
+  have hExist : ∃ t, t < p * q ∧ t % p = r₁ ∧ t % q = r₂ := by
+    match surjective_of_inj_on_lt q f hfBound hfInj r₂ hr₂ with
+    | ⟨k, hk, hfk⟩ =>
+      refine ⟨k * p + r₁, ?_, ?_, hfk⟩
+      · have h1 : k * p + r₁ < k * p + p := Nat.add_lt_add_left hr₁ (k * p)
+        have h2 : k * p + p = (k + 1) * p := (Nat.succ_mul k p).symm
+        have h3 : (k + 1) * p ≤ q * p := Nat.mul_le_mul_right p (Nat.succ_le_of_lt hk)
+        exact Nat.lt_of_lt_of_le (h2 ▸ h1) (Nat.mul_comm q p ▸ h3)
+      · exact (mod_mul_add_self hp r₁ k).trans (CoreHelpers.mod_eq_self_of_lt hp hr₁)
+  have hUniq : ∀ t₁ t₂, t₁ < p * q → t₂ < p * q →
+      t₁ % p = t₂ % p → t₁ % q = t₂ % q → t₁ = t₂ := by
+    intro t₁ t₂ ht₁ ht₂ hmp hmq
+    have aux : ∀ x y, x < y → y < p * q → x % p = y % p → x % q = y % q → False := by
+      intro x y hlt hy hxp hxq
+      obtain ⟨a, ha⟩ := diff_eq_mul_of_mod_eq hp (Nat.le_of_lt hlt) hxp
+      obtain ⟨b, hb⟩ := diff_eq_mul_of_mod_eq hq (Nat.le_of_lt hlt) hxq
+      obtain ⟨c, hc⟩ := dvd_of_bezoutCoprime_mul hCop ⟨b, ha.symm.trans hb⟩
+      have hDiff : y - x = c * (q * p) :=
+        calc y - x = a * p := ha
+          _ = (c * q) * p := congrArg (· * p) hc
+          _ = c * (q * p) := mul_assoc_nat c q p
+      have hpos : 0 < y - x := by
+        cases hdiff : y - x with
+        | zero =>
+          have hleYX : y ≤ x := Nat.le_of_sub_eq_zero hdiff
+          exact absurd (Nat.lt_of_lt_of_le hlt hleYX) (Nat.lt_irrefl x)
+        | succ _ => exact Nat.zero_lt_succ _
+      cases c with
+      | zero =>
+        rw [Nat.zero_mul] at hDiff
+        exact absurd (hDiff ▸ hpos) (Nat.lt_irrefl 0)
+      | succ c' =>
+        have hpqLe : p * q ≤ y - x := by
+          rw [hDiff, Nat.succ_mul, Nat.mul_comm q p]
+          exact Nat.le_add_left (p * q) (c' * (p * q))
+        have hltPQ : y - x < p * q := Nat.lt_of_le_of_lt (Nat.sub_le y x) hy
+        exact absurd (Nat.lt_of_le_of_lt hpqLe hltPQ) (Nat.lt_irrefl (p * q))
+    match Nat.lt_or_ge t₁ t₂ with
+    | .inl hlt => exact False.elim (aux t₁ t₂ hlt ht₂ hmp hmq)
+    | .inr hge =>
+      match Nat.eq_or_lt_of_le hge with
+      | .inl hEq => exact hEq.symm
+      | .inr hgt => exact False.elim (aux t₂ t₁ hgt ht₁ hmp.symm hmq.symm)
+  exact ⟨hExist, hUniq⟩
+
+end CoprimePhaseHit
+
 end Becoming.Kernel.FiniteCounting

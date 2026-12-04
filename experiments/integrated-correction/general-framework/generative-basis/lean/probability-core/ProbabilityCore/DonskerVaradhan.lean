@@ -453,5 +453,64 @@ theorem interpolation_strict_witness :
   · rwa [hExp]
   · rwa [hSup]
 
+/-! ## 5. Legendre–Fenchel Variational Dual for KL Divergence (`D_KL(q ‖ π) = sup_ℓ (E_q[ℓ] - log E_π[e^ℓ])`) -/
+
+/-- **Legendre–Fenchel Upper Bound (`dv_legendre_le`):**
+For every full-support prior `π`, every simplex distribution `q` on `S`, and EVERY test function
+`ℓ : U → ℝ`, `E_q[ℓ] - log E_π[exp ℓ] ≤ D_KL(q ‖ π)`. -/
+theorem dv_legendre_le {U : Type*} (S : Finset U) (π q ℓ : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) :
+    (∑ u ∈ S, q u * ℓ u) - Real.log (partitionFn S π ℓ 1) ≤ ProbabilityCore.klDiv S q π := by
+  have hdv := dvObjective_le_riskSensitiveValue S π ℓ q hπ hq zero_lt_one
+  unfold dvObjective riskSensitiveValue at hdv
+  simp only [div_one, one_mul] at hdv
+  linarith
+
+/-- **Exact Legendre–Fenchel Attainment (`dv_legendre_attained`):**
+When `q` has full support on `S`, the log-likelihood ratio `ℓ*(u) = log(q u / π u)` attains exact
+equality `E_q[ℓ*] - log E_π[exp ℓ*] = D_KL(q ‖ π)`. -/
+theorem dv_legendre_attained {U : Type*} (S : Finset U) (π q : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hq : IsFullSupportPrior S q) :
+    let ℓStar : U → ℝ := fun u => Real.log (q u / π u)
+    (∑ u ∈ S, q u * ℓStar u) - Real.log (partitionFn S π ℓStar 1) =
+      ProbabilityCore.klDiv S q π := by
+  intro ℓStar
+  have hZ : partitionFn S π ℓStar 1 = 1 := by
+    unfold partitionFn
+    calc ∑ u ∈ S, π u * Real.exp (1 * ℓStar u)
+        = ∑ u ∈ S, q u := by
+          refine Finset.sum_congr rfl fun u hu => ?_
+          have hπPos : 0 < π u := hπ.1 u hu
+          have hqPos : 0 < q u := hq.1 u hu
+          rw [one_mul, Real.exp_log (div_pos hqPos hπPos), mul_div_cancel₀ _ hπPos.ne']
+      _ = 1 := hq.2
+  rw [hZ, Real.log_one, sub_zero]
+  unfold ProbabilityCore.klDiv
+  refine Finset.sum_congr rfl fun u hu => ?_
+  dsimp only [ℓStar]
+  rw [Real.log_div (hq.1 u hu).ne' (hπ.1 u hu).ne']
+
+/-- **Donsker–Varadhan Legendre–Fenchel Dual (`klDiv_legendre_isLUB`):**
+For full-support distributions `π, q` on `S`, `D_KL(q ‖ π)` is the exact least upper bound of
+`E_q[ℓ] - log E_π[exp ℓ]` over all real observables `ℓ : U → ℝ`. -/
+theorem klDiv_legendre_isLUB {U : Type*} (S : Finset U) (π q : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hq : IsFullSupportPrior S q) :
+    IsLUB
+      { r : ℝ | ∃ ℓ : U → ℝ, r = (∑ u ∈ S, q u * ℓ u) - Real.log (partitionFn S π ℓ 1) }
+      (ProbabilityCore.klDiv S q π) := by
+  constructor
+  · rintro r ⟨ℓ, rfl⟩
+    exact dv_legendre_le S π q ℓ hπ (isSimplexDist_of_isFullSupportPrior hq)
+  · intro B hB
+    exact hB ⟨fun u => Real.log (q u / π u), (dv_legendre_attained S π q hπ hq).symm⟩
+
+/-- Supremum (`sSup`) form of the Donsker–Varadhan Legendre–Fenchel dual. -/
+theorem klDiv_legendre_sSup {U : Type*} (S : Finset U) (π q : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hq : IsFullSupportPrior S q) :
+    sSup { r : ℝ | ∃ ℓ : U → ℝ, r = (∑ u ∈ S, q u * ℓ u) - Real.log (partitionFn S π ℓ 1) } =
+      ProbabilityCore.klDiv S q π :=
+  (klDiv_legendre_isLUB S π q hπ hq).csSup_eq
+    ⟨ProbabilityCore.klDiv S q π, fun u => Real.log (q u / π u),
+      (dv_legendre_attained S π q hπ hq).symm⟩
 
 end ProbabilityCore.DonskerVaradhan

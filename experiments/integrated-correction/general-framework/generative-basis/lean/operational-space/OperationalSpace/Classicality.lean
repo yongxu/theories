@@ -779,4 +779,141 @@ theorem not_stateBroadcastable_of_dist_expansion {V : Type u} {V₂ : Type v}
   rintro ⟨Φ, hB⟩
   exact no_broadcasting_of_dist_expansion C Fam Φ hs₁ hs₂ huniq₁ huniq₂ hexpand hB
 
+/-! ## Section 6: General Finite-Outcome POVMs & Joint POVM Compatibility -/
+
+/-- General finite-outcome operational measurement (POVM) on a `BaseNormSpace`: a finite family of
+effects summing pointwise to `B.trace`. -/
+structure FinitePOVM {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) (κ : Type v) [Fintype κ] where
+  effect : κ → Effect B
+  sum_eq_unit : ∀ x : V, ∑ k : κ, (effect k).form x = B.trace x
+
+/-- Canonical 2-outcome POVM induced by a binary effect `e` (`true ↦ e`, `false ↦ u - e`). -/
+def FinitePOVM.ofBinary {V : Type u} [AddCommGroup V] [Module ℝ V] {B : BaseNormSpace V}
+    (e : Effect B) : FinitePOVM B Bool where
+  effect b := cond b e e.complement
+  sum_eq_unit x := by
+    rw [Fintype.sum_bool]
+    simp [Effect.complement_form]
+
+/-- Finite-outcome POVM induced by an `OperationalInstrument B κ`. -/
+def FinitePOVM.ofInstrument {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} {κ : Type v} [Fintype κ]
+    (I : OperationalInstrument B κ) : FinitePOVM B κ where
+  effect k := I.branchEffect k
+  sum_eq_unit x := I.sum_preserves_unit x
+
+/-- Heisenberg-picture pullback of a finite-outcome POVM along a `PositiveUnitMap`. -/
+def FinitePOVM.pullback {V₁ : Type u} {V₂ : Type v}
+    [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
+    {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} {κ : Type w} [Fintype κ]
+    (Φ : PositiveUnitMap B₁ B₂) (M : FinitePOVM B₂ κ) : FinitePOVM B₁ κ where
+  effect k := (M.effect k).pullback Φ
+  sum_eq_unit x := by
+    change ∑ k : κ, (M.effect k).form (Φ.map x) = B₁.trace x
+    rw [M.sum_eq_unit (Φ.map x), Φ.preserves_trace]
+
+/-- **General Finite-Outcome POVM Compatibility (`JointPOVMCompatible`):**
+Two finite-outcome POVMs `M₁` (outcomes `κ₁`) and `M₂` (outcomes `κ₂`) are jointly measurable
+when a positive linear functional table `G : κ₁ × κ₂ → (V →ₗ[ℝ] ℝ)` recovers both `M₁` and `M₂`
+as exact finite-sum marginals. -/
+def JointPOVMCompatible {V : Type u} [AddCommGroup V] [Module ℝ V]
+    (B : BaseNormSpace V) {κ₁ : Type v} {κ₂ : Type w} [Fintype κ₁] [Fintype κ₂]
+    (M₁ : FinitePOVM B κ₁) (M₂ : FinitePOVM B κ₂) : Prop :=
+  ∃ G : κ₁ × κ₂ → (V →ₗ[ℝ] ℝ),
+    (∀ ab x, B.cone x → 0 ≤ G ab x) ∧
+    (∀ a x, ∑ b : κ₂, G (a, b) x = (M₁.effect a).form x) ∧
+    (∀ b x, ∑ a : κ₁, G (a, b) x = (M₂.effect b).form x)
+
+theorem jointPOVMCompatible_symm {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} {κ₁ : Type v} {κ₂ : Type w} [Fintype κ₁] [Fintype κ₂]
+    {M₁ : FinitePOVM B κ₁} {M₂ : FinitePOVM B κ₂}
+    (h : JointPOVMCompatible B M₁ M₂) : JointPOVMCompatible B M₂ M₁ := by
+  rcases h with ⟨G, hpos, hm1, hm2⟩
+  exact ⟨fun ba => G (ba.2, ba.1), fun ba x hx => hpos (ba.2, ba.1) x hx, hm2, hm1⟩
+
+theorem jointPOVMCompatible_self {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} {κ : Type v} [Fintype κ] (M : FinitePOVM B κ) :
+    JointPOVMCompatible B M M := by
+  classical
+  refine ⟨fun ab => if ab.1 = ab.2 then (M.effect ab.1).form else 0, ?_, ?_, ?_⟩
+  · intro ab x hx
+    by_cases hEq : ab.1 = ab.2
+    · simp only [hEq, ↓reduceIte]
+      exact (M.effect ab.2).nonneg_on_pos hx
+    · simp [hEq]
+  · intro a x
+    rw [Finset.sum_eq_single a]
+    · simp
+    · intro b _ hb
+      simp [Ne.symm hb]
+    · intro hmem
+      exact absurd (Finset.mem_univ a) hmem
+  · intro b x
+    rw [Finset.sum_eq_single b]
+    · simp
+    · intro a _ ha
+      simp [ha]
+    · intro hmem
+      exact absurd (Finset.mem_univ b) hmem
+
+theorem jointPOVMCompatible_pullback {V₁ : Type u} {V₂ : Type v}
+    [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
+    {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂}
+    {κ₁ : Type w} {κ₂ : Type w} [Fintype κ₁] [Fintype κ₂]
+    (Φ : PositiveUnitMap B₁ B₂) {M₁ : FinitePOVM B₂ κ₁} {M₂ : FinitePOVM B₂ κ₂}
+    (h : JointPOVMCompatible B₂ M₁ M₂) :
+    JointPOVMCompatible B₁ (M₁.pullback Φ) (M₂.pullback Φ) := by
+  rcases h with ⟨G, hpos, hm1, hm2⟩
+  exact ⟨fun ab => (G ab).comp Φ.map,
+    fun ab x hx => hpos ab (Φ.map x) (Φ.maps_cone hx),
+    fun a x => hm1 a (Φ.map x),
+    fun b x => hm2 b (Φ.map x)⟩
+
+/-- Binary effect compatibility `BinaryEffectCompatible B e f` is exact finite-outcome POVM
+compatibility on the canonical 2-outcome POVMs `FinitePOVM.ofBinary e` and `ofBinary f`. -/
+theorem binaryEffectCompatible_iff_jointPOVMCompatible {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} (e f : Effect B) :
+    BinaryEffectCompatible B e f ↔
+      JointPOVMCompatible B (FinitePOVM.ofBinary e) (FinitePOVM.ofBinary f) := by
+  constructor
+  · rintro ⟨g, hpos, he1, he0, hf1, hf0⟩
+    refine ⟨g, hpos, ?_, ?_⟩
+    · intro a x
+      cases a <;> rw [Fintype.sum_bool]
+      · simpa [FinitePOVM.ofBinary, Effect.complement_form] using he0 x
+      · simpa [FinitePOVM.ofBinary] using he1 x
+    · intro b x
+      cases b <;> rw [Fintype.sum_bool]
+      · simpa [FinitePOVM.ofBinary, Effect.complement_form] using hf0 x
+      · simpa [FinitePOVM.ofBinary] using hf1 x
+  · rintro ⟨G, hpos, hm1, hm2⟩
+    refine ⟨G, hpos, ?_, ?_, ?_, ?_⟩
+    · intro x; simpa [Fintype.sum_bool, FinitePOVM.ofBinary] using hm1 true x
+    · intro x; simpa [Fintype.sum_bool, FinitePOVM.ofBinary, Effect.complement_form] using hm1 false x
+    · intro x; simpa [Fintype.sum_bool, FinitePOVM.ofBinary] using hm2 true x
+    · intro x; simpa [Fintype.sum_bool, FinitePOVM.ofBinary, Effect.complement_form] using hm2 false x
+
+/-- **General Finite-Outcome Information-Disturbance Theorem
+(`jointPOVMCompatible_of_nonDisturbing_instrument`):**
+In any `BaseNormSpace`, ANY non-disturbing finite-outcome `OperationalInstrument B κ₁` renders its
+induced POVM `FinitePOVM.ofInstrument I` jointly compatible with EVERY finite-outcome POVM
+`M : FinitePOVM B κ₂` via sequential composition `(M.effect b).form ∘ I.branch a`. -/
+theorem jointPOVMCompatible_of_nonDisturbing_instrument {V : Type u} [AddCommGroup V] [Module ℝ V]
+    {B : BaseNormSpace V} {κ₁ : Type v} {κ₂ : Type w} [Fintype κ₁] [Fintype κ₂]
+    {I : OperationalInstrument B κ₁} (hND : InstrumentNonDisturbing B I)
+    (M : FinitePOVM B κ₂) :
+    JointPOVMCompatible B (FinitePOVM.ofInstrument I) M := by
+  refine ⟨fun ab => (M.effect ab.2).form.comp (I.branch ab.1), ?_, ?_, ?_⟩
+  · intro ab x hx
+    exact (M.effect ab.2).nonneg_on_pos (I.maps_pos ab.1 hx)
+  · intro a x
+    change ∑ b : κ₂, (M.effect b).form (I.branch a x) = B.trace (I.branch a x)
+    exact M.sum_eq_unit (I.branch a x)
+  · intro b x
+    have hnd := nonDisturbing_eval_eq_on_vec hND (M.effect b) x
+    change ∑ a : κ₁, (M.effect b).form (I.branch a x) = (M.effect b).form x
+    rw [← map_sum]
+    simpa [OperationalInstrument.totalChannel, LinearMap.sum_apply] using hnd
+
 end OperationalSpace

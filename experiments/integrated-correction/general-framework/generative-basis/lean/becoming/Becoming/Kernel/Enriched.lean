@@ -294,6 +294,67 @@ theorem VSimulation.absorbing_radius_transfer {V : Type u} {M : OrderedScale V}
     gfp_greatest hPostP s ⟨q, hq, sim.near_mono hr₀ hNear⟩
   ⟨hGfp, (gfp_step_viability P guardS s).mp hGfp⟩
 
+/-- Identity lax simulation on any process (`0` axioms): makes `VSimulation` reflexive. -/
+def VSimulation.refl {V : Type u} (M : OrderedScale V)
+    {S : Type v} {A : Type w} (P : Process S A) : VSimulation M P P where
+  near s q _ := s = q
+  gain := id
+  near_mono _ h := h
+  gain_mono h := h
+  step_sim hStep hEq := ⟨_, _, hEq ▸ hStep, rfl⟩
+
+/-- Compositional transitivity of `VSimulation` under any monotone dominating gain `g`
+(`∀ r, sim₁.gain r ≤ g r ∧ sim₂.gain r ≤ g r`, `0` axioms). -/
+def VSimulation.compOfDom {V : Type u} {M : OrderedScale V}
+    {S₁ : Type v} {A₁ : Type w} {S₂ : Type z} {A₂ : Type q} {S₃ : Type v} {A₃ : Type w}
+    {P₁ : Process S₁ A₁} {P₂ : Process S₂ A₂} {P₃ : Process S₃ A₃}
+    (sim₁ : VSimulation M P₁ P₂) (sim₂ : VSimulation M P₂ P₃)
+    (g : V → V) (hgMono : ∀ {r₁ r₂}, M.le r₁ r₂ → M.le (g r₁) (g r₂))
+    (hDom₁ : ∀ r, M.le (sim₁.gain r) (g r))
+    (hDom₂ : ∀ r, M.le (sim₂.gain r) (g r)) :
+    VSimulation M P₁ P₃ where
+  near s₁ s₃ r := ∃ s₂, sim₁.near s₁ s₂ r ∧ sim₂.near s₂ s₃ r
+  gain := g
+  near_mono hLe hNear :=
+    match hNear with
+    | ⟨s₂, h1, h2⟩ => ⟨s₂, sim₁.near_mono hLe h1, sim₂.near_mono hLe h2⟩
+  gain_mono hLe := hgMono hLe
+  step_sim hStep hNear :=
+    match hNear with
+    | ⟨_, h1, h2⟩ =>
+      match sim₁.step_sim hStep h1 with
+      | ⟨_, s₂', hStep₂, h1'⟩ =>
+        match sim₂.step_sim hStep₂ h2 with
+        | ⟨b₃, s₃', hStep₃, h2'⟩ =>
+          ⟨b₃, s₃', hStep₃, ⟨s₂', sim₁.near_mono (hDom₁ _) h1', sim₂.near_mono (hDom₂ _) h2'⟩⟩
+
+/-- Direct composition of two `VSimulation`s sharing the same radius gain (`0` axioms). -/
+def VSimulation.compSameGain {V : Type u} {M : OrderedScale V}
+    {S₁ : Type v} {A₁ : Type w} {S₂ : Type z} {A₂ : Type q} {S₃ : Type v} {A₃ : Type w}
+    {P₁ : Process S₁ A₁} {P₂ : Process S₂ A₂} {P₃ : Process S₃ A₃}
+    (sim₁ : VSimulation M P₁ P₂) (sim₂ : VSimulation M P₂ P₃)
+    (hEq : ∀ r, sim₁.gain r = sim₂.gain r) :
+    VSimulation M P₁ P₃ :=
+  VSimulation.compOfDom sim₁ sim₂ sim₂.gain
+    (fun h => sim₂.gain_mono h)
+    (fun r => M.le_of_eq (hEq r))
+    (fun r => M.le_refl (sim₂.gain r))
+
+/-- Additive composition of two `VSimulation`s whose gains are nonnegative (`0 ≤ gain r`, `0` axioms). -/
+def VSimulation.compAdd {V : Type u} {M : OrderedScale V}
+    {S₁ : Type v} {A₁ : Type w} {S₂ : Type z} {A₂ : Type q} {S₃ : Type v} {A₃ : Type w}
+    {P₁ : Process S₁ A₁} {P₂ : Process S₂ A₂} {P₃ : Process S₃ A₃}
+    (sim₁ : VSimulation M P₁ P₂) (sim₂ : VSimulation M P₂ P₃)
+    (hNonneg₁ : ∀ r, M.le M.zero (sim₁.gain r))
+    (hNonneg₂ : ∀ r, M.le M.zero (sim₂.gain r)) :
+    VSimulation M P₁ P₃ :=
+  VSimulation.compOfDom sim₁ sim₂ (fun r => M.add (sim₁.gain r) (sim₂.gain r))
+    (fun h => M.add_le_add (sim₁.gain_mono h) (sim₂.gain_mono h))
+    (fun r => M.le_trans (M.le_of_eq (M.add_zero (sim₁.gain r)).symm)
+      (M.add_le_add (M.le_refl _) (hNonneg₂ r)))
+    (fun r => M.le_trans (M.le_of_eq (M.zero_add (sim₂.gain r)).symm)
+      (M.add_le_add (hNonneg₁ r) (M.le_refl _)))
+
 /-! ## 3. Universal Anti-Ranking Mother Theorem (`total_refutes_crossed_relations`) -/
 
 /-- Preorder on a carrier `S`. -/

@@ -531,4 +531,118 @@ theorem gfp_step_viability_iff_cert {S : Type u} {A : Type v}
      ⟨K, (postFixed_guardBoxOp_iff (procStepRel P) guard K).mpr
            ⟨hWithin, closed_iff_process_invariant.mpr hInv⟩, hs⟩⟩
 
+/-! ## 5. Unified Reading/Firewall Mother Theorem & Dual Fixed Points (`Diamond`, `PreFixed`, `Lfp`) -/
+
+/-- Modal closure `Closed R P` is definitionally identical (`rfl`) to `PostFixed (Box R) P`. -/
+theorem closed_iff_postFixed {S : Type u} (R : S → S → Prop) (P : S → Prop) :
+    Closed R P ↔ PostFixed (Box R) P :=
+  Iff.rfl
+
+/-- **2-Line Unified Judging/Refuting/Firewall Mother Theorem (`respecting_reads_alike`, `0` axioms):**
+Whenever one output `w` reads at most one answer up to `same` (`hOne`), an `R`-step `u₁ → u₂`
+carries reading `a` from `j u₁` to `j u₂` (`hPass`), and `j u₂` reads `b`, then `same a b`.
+Unifies summary judging (`merged_reads_alike`), indistinguishability refutation
+(`agree_refutes_closed_cert`), and the universal modal firewall (`Closed.not_entails`). -/
+theorem respecting_reads_alike {U : Type u} {W : Type v} {V : Type w}
+    {R : U → U → Prop} {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {j : U → W} {u₁ u₂ : U} (hR : R u₁ u₂) {a b : V}
+    (hPass : R u₁ u₂ → reads (j u₁) a → reads (j u₂) a)
+    (ha : reads (j u₁) a) (hb : reads (j u₂) b) : same a b :=
+  hOne (j u₂) a b (hPass hR ha) hb
+
+/-- `Closed.not_entails` recovered in one call to `respecting_reads_alike` (`0` axioms). -/
+theorem closed_not_entails_of_respecting {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
+    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
+  fun hu =>
+    respecting_reads_alike (R := R)
+      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
+      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
+      (fun _ a => Bool.casesOn a
+        (fun _ _ _ => trivial)
+        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
+      (j := P) (a := true) (b := false) hRel
+      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
+
+/-- Relational modal diamond (dual of `Box`): some `R`-successor of `x` satisfies `P`. -/
+def Diamond {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
+  ∃ y, R x y ∧ P y
+
+/-- `Diamond` is monotone in its predicate argument. -/
+theorem diamond_mono {S : Type u} {R : S → S → Prop} {P Q : S → Prop}
+    (hSub : ∀ x, P x → Q x) {x : S} (hDia : Diamond R P x) : Diamond R Q x :=
+  match hDia with
+  | ⟨y, hxy, hy⟩ => ⟨y, hxy, hSub y hy⟩
+
+/-- `Diamond` is monotone in its transition relation. -/
+theorem diamond_mono_rel {S : Type u} {R R' : S → S → Prop}
+    (hSub : ∀ x y, R x y → R' x y) {P : S → Prop} {x : S} (hDia : Diamond R P x) :
+    Diamond R' P x :=
+  match hDia with
+  | ⟨y, hxy, hy⟩ => ⟨y, hSub x y hxy, hy⟩
+
+/-- Constructive one-step box/diamond duality (`0` axioms, no excluded middle). -/
+theorem box_not_diamond_not {S : Type u} {R : S → S → Prop} {P : S → Prop} {x : S}
+    (hBox : Box R P x) : ¬ Diamond R (fun y => ¬ P y) x :=
+  fun ⟨y, hxy, hNotP⟩ => hNotP (hBox y hxy)
+
+/-- A pre-fixed point (inductive invariant) of `F`: `F K ⊆ K`. -/
+def PreFixed {S : Type u} (F : (S → Prop) → (S → Prop)) (K : S → Prop) : Prop :=
+  ∀ x, F K x → K x
+
+/-- Impredicative `0`-axiom Knaster–Tarski least fixed point of `F`: intersection of all
+pre-fixed points. -/
+def Lfp {S : Type u} (F : (S → Prop) → (S → Prop)) (x : S) : Prop :=
+  ∀ K, PreFixed F K → K x
+
+/-- `Lfp F` is contained in every pre-fixed point of `F` (induction principle). -/
+theorem lfp_least {S : Type u} {F : (S → Prop) → (S → Prop)} {K : S → Prop}
+    (hPre : PreFixed F K) : ∀ x, Lfp F x → K x :=
+  fun _ hx => hx K hPre
+
+/-- For monotone `F`, `Lfp F` is itself a pre-fixed point (`F (Lfp F) ⊆ Lfp F`). -/
+theorem lfp_prefixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    PreFixed F (Lfp F) :=
+  fun x hfx K hPre => hPre x (hMono (Lfp F) K (lfp_least hPre) x hfx)
+
+/-- For monotone `F`, `Lfp F` is also a post-fixed point (`Lfp F ⊆ F (Lfp F)`). -/
+theorem lfp_postfixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    ∀ x, Lfp F x → F (Lfp F) x :=
+  lfp_least (fun x hfx => hMono (F (Lfp F)) (Lfp F) (lfp_prefixed hMono) x hfx)
+
+/-- **Knaster–Tarski Least Fixed-Point Theorem (`lfp_fixed`, `0` axioms):**
+For every monotone operator `F : (S → Prop) → (S → Prop)`, `Lfp F` is pointwise a fixed point of `F`. -/
+theorem lfp_fixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    ∀ x, Lfp F x ↔ F (Lfp F) x :=
+  fun x => ⟨lfp_postfixed hMono x, lfp_prefixed hMono x⟩
+
+/-- `Lfp` is monotone in its operator `F`. -/
+theorem lfp_mono {S : Type u} {F G : (S → Prop) → (S → Prop)}
+    (hLe : ∀ P x, F P x → G P x) : ∀ x, Lfp F x → Lfp G x :=
+  fun _ hx K hPreG => hx K (fun y hfy => hPreG y (hLe K y hfy))
+
+/-- **3-Line Constructive Modal Fixed-Point Duality (`lfp_box_not_gfp_diamond`, `0` axioms):**
+Any state in the well-founded termination kernel `Lfp (Box R)` cannot lie in the eternal
+continuation kernel `Gfp (Diamond R)` (zero excluded middle). -/
+theorem lfp_box_not_gfp_diamond {S : Type u} {R : S → S → Prop} {x : S}
+    (hLfp : Lfp (Box R) x) : ¬ Gfp (Diamond R) x :=
+  hLfp (fun u => ¬ Gfp (Diamond R) u) fun u hBox hGfp =>
+    match gfp_postfixed (F := Diamond R) (fun _ _ hSub _ => diamond_mono hSub) u hGfp with
+    | ⟨v, huv, hGfpV⟩ => hBox v huv hGfpV
+
+/-- **Guarded Modal Fixed-Point Duality (`lfp_force_not_gfp_avoid`, `0` axioms):**
+Any state inevitably forced into `Q` (`Lfp (fun K u => Q u ∨ Box R K u)`, i.e. `AF Q`) cannot
+eternally avoid `Q` along an `R`-path (`Gfp (fun K u => ¬ Q u ∧ Diamond R K u)`, i.e. `EG ¬Q`). -/
+theorem lfp_force_not_gfp_avoid {S : Type u} {R : S → S → Prop} {Q : S → Prop} {x : S}
+    (hForce : Lfp (fun K u => Q u ∨ Box R K u) x) :
+    ¬ Gfp (fun K u => ¬ Q u ∧ Diamond R K u) x :=
+  hForce (fun u => ¬ Gfp (fun K y => ¬ Q y ∧ Diamond R K y) u) fun u hStep hGfp =>
+    match gfp_postfixed (F := fun K y => ¬ Q y ∧ Diamond R K y)
+        (fun _ _ hSub _ h => ⟨h.1, diamond_mono hSub h.2⟩) u hGfp with
+    | ⟨hNotQ, ⟨v, huv, hGfpV⟩⟩ =>
+      match hStep with
+      | .inl hQ => hNotQ hQ
+      | .inr hBox => hBox v huv hGfpV
+
 end Becoming.Kernel.Modal

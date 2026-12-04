@@ -22,7 +22,9 @@ finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer
    - Classical LHV bound `|∑ p(λ) (a₀b₀ + a₀b₁ + a₁b₀ - a₁b₁)| ≤ 2`,
    - Separable quantum bound `|Tr(ρ_sep * S_CHSH).re| ≤ 2` for arbitrary finite convex mixtures of product states,
    - CHSH value `(Tr(bellPhiPlus.mat * bellChshOp)).re = 2 * Real.sqrt 2 > 2` at one Bell state with the
-     standard CHSH observables (the quantum upper bound `2 * Real.sqrt 2` is not proved), with explicit
+     standard CHSH observables, together with the universal quantum Tsirelson upper bound
+     `tsirelson_commuting_bound`, `tsirelson_chsh_bound`, and exact tightness `tsirelson_chsh_tight`
+     (`|Tr(ρ * S_CHSH).re| ≤ 2 * Real.sqrt 2` via sum-of-squares `IsPosSemidef.gram`), with explicit
      Hermitian involution certificates `A₀² = A₁² = B₀² = B₁² = 1`,
    - Non-separability proof `¬ IsSeparable bellPhiPlus` (and `¬ IsSeparable bellPhiMinus`).
 -/
@@ -674,5 +676,198 @@ theorem bellPhiMinus_not_separable : ¬ IsSeparable bellPhiMinus := by
       _ < Real.sqrt 2 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hle' : (bellPhiMinus.mat * chshOp chshA₀ chshA₁ chshB₁ chshB₀).trace.re ≤ 2 := (abs_le.mp hle).2
   linarith
+
+/-! ## Section 4: Universal Quantum Tsirelson Upper Bound (`|CHSH| ≤ 2√2`) & Tightness -/
+
+/-- Exact sum-of-squares operator identity for the CHSH observable `S = A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁`
+under commuting Hermitian involutions `A₀, A₁, B₀, B₁`:
+`(2√2) • I - S = (1/√2) • ((A₀ - (B₀ + B₁)/√2)ᴴ (A₀ - (B₀ + B₁)/√2) + (A₁ - (B₀ - B₁)/√2)ᴴ (A₁ - (B₀ - B₁)/√2))`. -/
+theorem tsirelson_sos_identity {n : Type*} [Fintype n] [DecidableEq n]
+    {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    let c : ℂ := ((1 / Real.sqrt 2 : ℝ) : ℂ)
+    let P₁ : Matrix n n ℂ := A₀ - c • (B₀ + B₁)
+    let P₂ : Matrix n n ℂ := A₁ - c • (B₀ - B₁)
+    ((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) -
+        (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) =
+      c • (P₁ᴴ * P₁ + P₂ᴴ * P₂) := by
+  intro c P₁ P₂
+  have hP₁_herm : P₁ᴴ = P₁ := by
+    simp only [P₁, c, Matrix.conjTranspose_sub, Matrix.conjTranspose_add,
+      Matrix.conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, hA₀.eq, hB₀.eq, hB₁.eq]
+  have hP₂_herm : P₂ᴴ = P₂ := by
+    simp only [P₂, c, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
+      Complex.star_def, Complex.conj_ofReal, hA₁.eq, hB₀.eq, hB₁.eq]
+  have hs_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hc_sq : c * c = ((1 / 2 : ℝ) : ℂ) := by
+    simp only [c]
+    rw [← Complex.ofReal_mul]
+    congr 1
+    field_simp [hs_pos.ne']
+    linarith
+  have hc_four : c * (4 : ℂ) = ((2 * Real.sqrt 2 : ℝ) : ℂ) := by
+    simp only [c]
+    have h4 : (4 : ℂ) = ((4 : ℝ) : ℂ) := by norm_num
+    rw [h4, ← Complex.ofReal_mul]
+    congr 1
+    field_simp [hs_pos.ne']
+    linarith
+  have hP₁_sq : P₁ * P₁ =
+      (1 : Matrix n n ℂ) - (2 * c) • (A₀ * B₀ + A₀ * B₁) +
+        (c * c) • ((1 : Matrix n n ℂ) + B₀ * B₁ + B₁ * B₀ + (1 : Matrix n n ℂ)) := by
+    have hmul : P₁ * P₁ =
+        A₀ * A₀ - c • (A₀ * B₀ + A₀ * B₁) - c • (B₀ * A₀ + B₁ * A₀) +
+          (c * c) • (B₀ * B₀ + B₀ * B₁ + B₁ * B₀ + B₁ * B₁) := by
+      simp only [P₁, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+        Matrix.mul_add, Matrix.add_mul]
+      ext i j
+      simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      ring
+    rw [hmul, hA₀_sq, hB₀_sq, hB₁_sq, ← hComm₀₀, ← hComm₀₁]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  have hP₂_sq : P₂ * P₂ =
+      (1 : Matrix n n ℂ) - (2 * c) • (A₁ * B₀ - A₁ * B₁) +
+        (c * c) • ((1 : Matrix n n ℂ) - B₀ * B₁ - B₁ * B₀ + (1 : Matrix n n ℂ)) := by
+    have hmul : P₂ * P₂ =
+        A₁ * A₁ - c • (A₁ * B₀ - A₁ * B₁) - c • (B₀ * A₁ - B₁ * A₁) +
+          (c * c) • (B₀ * B₀ - B₀ * B₁ - B₁ * B₀ + B₁ * B₁) := by
+      simp only [P₂, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+      ext i j
+      simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      ring
+    rw [hmul, hA₁_sq, hB₀_sq, hB₁_sq, ← hComm₁₀, ← hComm₁₁]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  have h2cc : c * (2 * c) = 1 := by
+    calc c * (2 * c) = 2 * (c * c) := by ring
+      _ = 2 * ((1 / 2 : ℝ) : ℂ) := by rw [hc_sq]
+      _ = 1 := by norm_num
+  have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by norm_num
+  rw [hP₁_herm, hP₂_herm, hP₁_sq, hP₂_sq, hc_sq, hhalf, ← hc_four]
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  calc c * 4 * (1 : Matrix n n ℂ) i j -
+        ((A₀ * B₀) i j + (A₀ * B₁) i j + (A₁ * B₀) i j - (A₁ * B₁) i j)
+      = c * 4 * (1 : Matrix n n ℂ) i j -
+          (c * (2 * c)) * ((A₀ * B₀) i j + (A₀ * B₁) i j + (A₁ * B₀) i j - (A₁ * B₁) i j) := by
+        rw [h2cc, one_mul]
+    _ = c *
+        ((1 : Matrix n n ℂ) i j - 2 * c * ((A₀ * B₀) i j + (A₀ * B₁) i j) +
+          1 / 2 * ((1 : Matrix n n ℂ) i j + (B₀ * B₁) i j + (B₁ * B₀) i j + (1 : Matrix n n ℂ) i j) +
+        ((1 : Matrix n n ℂ) i j - 2 * c * ((A₁ * B₀) i j - (A₁ * B₁) i j) +
+          1 / 2 * ((1 : Matrix n n ℂ) i j - (B₀ * B₁) i j - (B₁ * B₀) i j + (1 : Matrix n n ℂ) i j))) := by
+        ring
+
+/-- One-sided universal Tsirelson inequality for commuting Hermitian involutions:
+`Re Tr(ρ · (A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁)) ≤ 2√2`. -/
+theorem tsirelson_commuting_le {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ : DensityState n) {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    (ρ.mat * (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁)).trace.re ≤ 2 * Real.sqrt 2 := by
+  let S : Matrix n n ℂ := A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁
+  let cR : ℝ := 1 / Real.sqrt 2
+  let P₁ : Matrix n n ℂ := A₀ - (cR : ℂ) • (B₀ + B₁)
+  let P₂ : Matrix n n ℂ := A₁ - (cR : ℂ) • (B₀ - B₁)
+  have hcR_nn : 0 ≤ cR := div_nonneg zero_le_one (Real.sqrt_nonneg 2)
+  have hSOS : ((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) - S =
+      (cR : ℂ) • (P₁ᴴ * P₁ + P₂ᴴ * P₂) :=
+    tsirelson_sos_identity hA₀ hA₁ hB₀ hB₁ hA₀_sq hA₁_sq hB₀_sq hB₁_sq
+      hComm₀₀ hComm₀₁ hComm₁₀ hComm₁₁
+  have hPsd : IsPosSemidef (((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) - S) := by
+    rw [hSOS]
+    exact ((IsPosSemidef.gram P₁).add (IsPosSemidef.gram P₂)).smul_nonneg hcR_nn
+  have hNonneg := ρ.psd.trace_mul_nonneg hPsd
+  rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one, Matrix.trace_sub, Matrix.trace_smul,
+    smul_eq_mul, Complex.sub_re, Complex.re_ofReal_mul, ρ.trace_re, mul_one] at hNonneg
+  linarith
+
+/-- **Universal Quantum Tsirelson Upper Bound (Commuting Observables, `tsirelson_commuting_bound`):**
+For EVERY density state `ρ` on any finite-dimensional Hilbert space and EVERY four Hermitian
+involutory observables `A₀, A₁, B₀, B₁` with `[Aᵢ, Bⱼ] = 0`,
+`|Re Tr(ρ · (A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁))| ≤ 2√2`. -/
+theorem tsirelson_commuting_bound {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ : DensityState n) {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    |(ρ.mat * (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁)).trace.re| ≤ 2 * Real.sqrt 2 := by
+  rw [abs_le]
+  refine ⟨?_, tsirelson_commuting_le ρ hA₀ hA₁ hB₀ hB₁ hA₀_sq hA₁_sq hB₀_sq hB₁_sq
+    hComm₀₀ hComm₀₁ hComm₁₀ hComm₁₁⟩
+  have hNeg := tsirelson_commuting_le ρ (A₀ := -A₀) (A₁ := -A₁) (B₀ := B₀) (B₁ := B₁)
+    (by simp [IsHermitian, Matrix.conjTranspose_neg, hA₀.eq])
+    (by simp [IsHermitian, Matrix.conjTranspose_neg, hA₁.eq])
+    hB₀ hB₁
+    (by simp [hA₀_sq]) (by simp [hA₁_sq]) hB₀_sq hB₁_sq
+    (by simp [hComm₀₀]) (by simp [hComm₀₁]) (by simp [hComm₁₀]) (by simp [hComm₁₁])
+  have hNegS : (-A₀) * B₀ + (-A₀) * B₁ + (-A₁) * B₀ - (-A₁) * B₁ =
+      -(A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) := by
+    simp only [Matrix.neg_mul]
+    abel
+  rw [hNegS, Matrix.mul_neg, Matrix.trace_neg, Complex.neg_re] at hNeg
+  linarith
+
+/-- **Bipartite Quantum Tsirelson Upper Bound (`tsirelson_chsh_bound`):**
+For EVERY bipartite density state `ρ : DensityState (m × n)` and EVERY four local Hermitian
+involutory observables `A₀, A₁ : Matrix m m ℂ` and `B₀, B₁ : Matrix n n ℂ`,
+`|Re Tr(ρ · chshOp A₀ A₁ B₀ B₁)| ≤ 2√2`. -/
+theorem tsirelson_chsh_bound {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    (ρ : DensityState (m × n))
+    {A₀ A₁ : Matrix m m ℂ} {B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀ ∧ A₀ * A₀ = 1) (hA₁ : IsHermitian A₁ ∧ A₁ * A₁ = 1)
+    (hB₀ : IsHermitian B₀ ∧ B₀ * B₀ = 1) (hB₁ : IsHermitian B₁ ∧ B₁ * B₁ = 1) :
+    |(ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2 * Real.sqrt 2 := by
+  let A₀L : Matrix (m × n) (m × n) ℂ := A₀ ⊗ₖ (1 : Matrix n n ℂ)
+  let A₁L : Matrix (m × n) (m × n) ℂ := A₁ ⊗ₖ (1 : Matrix n n ℂ)
+  let B₀R : Matrix (m × n) (m × n) ℂ := (1 : Matrix m m ℂ) ⊗ₖ B₀
+  let B₁R : Matrix (m × n) (m × n) ℂ := (1 : Matrix m m ℂ) ⊗ₖ B₁
+  have hEq : A₀L * B₀R + A₀L * B₁R + A₁L * B₀R - A₁L * B₁R = chshOp A₀ A₁ B₀ B₁ := by
+    simp only [A₀L, A₁L, B₀R, B₁R, chshOp, ← Matrix.mul_kronecker_mul, Matrix.mul_one,
+      Matrix.one_mul]
+  rw [← hEq]
+  exact tsirelson_commuting_bound ρ
+    (by simp [A₀L, IsHermitian, Matrix.conjTranspose_kronecker, hA₀.1.eq])
+    (by simp [A₁L, IsHermitian, Matrix.conjTranspose_kronecker, hA₁.1.eq])
+    (by simp [B₀R, IsHermitian, Matrix.conjTranspose_kronecker, hB₀.1.eq])
+    (by simp [B₁R, IsHermitian, Matrix.conjTranspose_kronecker, hB₁.1.eq])
+    (by simp [A₀L, ← Matrix.mul_kronecker_mul, hA₀.2, Matrix.one_kronecker_one])
+    (by simp [A₁L, ← Matrix.mul_kronecker_mul, hA₁.2, Matrix.one_kronecker_one])
+    (by simp [B₀R, ← Matrix.mul_kronecker_mul, hB₀.2, Matrix.one_kronecker_one])
+    (by simp [B₁R, ← Matrix.mul_kronecker_mul, hB₁.2, Matrix.one_kronecker_one])
+    (by simp only [A₀L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₀L, B₁R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₁L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₁L, B₁R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+
+/-- **Exact Quantum Tsirelson Tightness (`tsirelson_chsh_tight`):**
+Every bipartite density state and local Hermitian involution quadruple obeys
+`|Re Tr(ρ · chshOp A₀ A₁ B₀ B₁)| ≤ 2√2`, and `bellPhiPlus` with `bellChshOp` attains `2√2`
+exactly. -/
+theorem tsirelson_chsh_tight :
+    (∀ (ρ : DensityState (Fin 2 × Fin 2)) (A₀ A₁ B₀ B₁ : Matrix (Fin 2) (Fin 2) ℂ),
+      (IsHermitian A₀ ∧ A₀ * A₀ = 1) → (IsHermitian A₁ ∧ A₁ * A₁ = 1) →
+      (IsHermitian B₀ ∧ B₀ * B₀ = 1) → (IsHermitian B₁ ∧ B₁ * B₁ = 1) →
+      |(ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2 * Real.sqrt 2) ∧
+    (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 :=
+  ⟨fun ρ _ _ _ _ hA₀ hA₁ hB₀ hB₁ => tsirelson_chsh_bound ρ hA₀ hA₁ hB₀ hB₁,
+   bell_chsh_eq_two_sqrt_two.1⟩
 
 end QuantumOperatorLayer

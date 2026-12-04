@@ -717,4 +717,58 @@ theorem kt_jeffreys_eprocess_anytime_valid
     (ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))
     hα hp₀0 hp₀1 (fun h => ktForecast_bounds hp₀1.le hcap1 h) hnull T
 
+/-! ## 5. Additive-Slack Ville Maximal Crossing Inequality -/
+
+/-- Freezing at first crossing preserves a nonnegative additive-slack drift bound globally,
+requiring the one-step slack inequality `E[M_{t+1} | h] ≤ M_t + ε` only on live histories. -/
+theorem stoppedWealth_additive_slack_step {Obs : Type*} [Fintype Obs]
+    (K : List Obs → ObservationalFidelity.FinDist Obs)
+    (M : List Obs → ℝ) (thresh ε : ℝ) (hε : 0 ≤ ε)
+    (hlive : ∀ h, ¬ crossed M thresh h → ∑ o : Obs, (K h).w o * M (o :: h) ≤ M h + ε)
+    (h : List Obs) :
+    ∑ o : Obs, (K h).w o * stoppedWealth M thresh (o :: h) ≤
+      stoppedWealth M thresh h + ε := by
+  by_cases hc : crossed M thresh h
+  · calc
+      ∑ o : Obs, (K h).w o * stoppedWealth M thresh (o :: h)
+          = ∑ o : Obs, (K h).w o * stoppedWealth M thresh h :=
+            Finset.sum_congr rfl fun o _ => by
+              rw [stoppedWealth_step_of_crossed M thresh hc o]
+      _ = (∑ o : Obs, (K h).w o) * stoppedWealth M thresh h := (Finset.sum_mul _ _ _).symm
+      _ = stoppedWealth M thresh h := by rw [(K h).sum_eq_one, one_mul]
+      _ ≤ stoppedWealth M thresh h + ε := le_add_of_nonneg_right hε
+  · calc
+      ∑ o : Obs, (K h).w o * stoppedWealth M thresh (o :: h)
+          = ∑ o : Obs, (K h).w o * M (o :: h) :=
+            Finset.sum_congr rfl fun o _ => by
+              rw [stoppedWealth_step_of_not_crossed M thresh hc o]
+      _ ≤ M h + ε := hlive h hc
+      _ = stoppedWealth M thresh h + ε := by rw [stoppedWealth_of_not_crossed M thresh hc]
+
+/-- **Additive-Slack Ville Maximal Crossing Inequality (`ville_inequality_additive_slack`):**
+For any nonnegative adapted process `M` obeying the live-history additive-slack bound
+`∑ o, (K h).w o * M (o :: h) ≤ M h + ε` (`0 ≤ ε`), any threshold `thresh > 0`, and any horizon
+`T : ℕ`, the crossing probability satisfies
+`treeProb K (crossed M thresh) [] T ≤ (M [] + T * ε) / thresh`.
+Unifies exact supermartingale Ville (`ε = 0`) with bounded-slack barrier crossing and stochastic
+dissipativity. -/
+theorem ville_inequality_additive_slack {Obs : Type*} [Fintype Obs]
+    (K : List Obs → ObservationalFidelity.FinDist Obs)
+    (M : List Obs → ℝ) {thresh ε : ℝ} (hthresh : 0 < thresh) (hε : 0 ≤ ε)
+    (hnonneg : ∀ h, 0 ≤ M h)
+    (hlive : ∀ h, ¬ crossed M thresh h → ∑ o : Obs, (K h).w o * M (o :: h) ≤ M h + ε)
+    (T : ℕ) :
+    treeProb K (crossed M thresh) [] T ≤ (M [] + (T : ℝ) * ε) / thresh := by
+  have hmul : thresh * treeProb K (crossed M thresh) [] T ≤ M [] + (T : ℝ) * ε := by
+    calc
+      thresh * treeProb K (crossed M thresh) [] T
+          = treeExp K (fun h => thresh * (if crossed M thresh h then (1 : ℝ) else 0)) [] T :=
+            (treeExp_smul K thresh (fun h => if crossed M thresh h then (1 : ℝ) else 0) [] T).symm
+      _ ≤ treeExp K (stoppedWealth M thresh) [] T :=
+            treeExp_mono K (thresh_mul_indicator_le_stoppedWealth M thresh hnonneg) [] T
+      _ ≤ M [] + (T : ℝ) * ε :=
+            treeExp_le_of_additive_slack K (stoppedWealth M thresh) ε
+              (stoppedWealth_additive_slack_step K M thresh ε hε hlive) [] T
+  exact (le_div_iff₀ hthresh).mpr (by linarith)
+
 end ConstructiveSynthesis.Ville
