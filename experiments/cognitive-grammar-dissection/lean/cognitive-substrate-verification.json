@@ -3,9 +3,9 @@
   "package": "CognitiveSubstrate",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "PASS",
-  "declarations_total": 240,
-  "theorems_total": 82,
-  "flagships_verified": 28,
+  "declarations_total": 420,
+  "theorems_total": 118,
+  "flagships_verified": 42,
   "axiom_violations": [],
   "tamper_checks": [
     {
@@ -31,8 +31,10 @@
     }
   ],
   "sha256": {
-    "CognitiveSubstrate.lean": "edaf288893468707f58797c4eb1288651e259e5cde092f7a3e1c939128b179d8",
+    "CognitiveSubstrate.lean": "daf7b97b6ca1d70eec386b09d5af5ad2327213a4c4a4d19806dd53492fa4b0f5",
+    "CognitiveSubstrate/LiveCognition.lean": "72487e0abc8fbef32c6d8e2468243a48c4b8acc07662344a6afa8bac82e6ef26",
     "CognitiveSubstrate/PhaseSplits.lean": "428efde0d12de533cca59ac31bfe94a7190cbfd69b04a3176b89443d05fd6aaa",
+    "CognitiveSubstrate/Pragmatics.lean": "d62a2ddd32561bf6b6865c5d3ad150a22ac82eca640d8473cffb41fa370aac36",
     "CognitiveSubstrate/UniversalCombinators.lean": "89d09f7f298cc26ff4b965de512eea8b0d2539c934b4cc69f22dcfbc74da8045",
     "CognitiveSubstrate/ValueBase.lean": "24b3689e332f3adee93eb32585e3ce4d904a1052b6c90328c3a4a315e964c448"
   },

@@ -80,6 +80,10 @@
 
 > 我觉得你写终点可能也有点过了，因为我们还有很多其他的目标，但是这是其中一个，或者说最重要的一个我们需要突破的东西，对吧？然后你再 update 一下文档，确保终点不会导致其他session出现问题，就可以直接开始突破了。
 
+### Message 7 (`2026-12-04T19:09:39+07:00`)
+
+> 好的，请和其他的 session 们一起把这个完全完整做完，追求完美。
+
 ## AI reading (not Ren's words)
 
 - Establishes Board Row `CGG2` (`_process/board/rows/CGG2.md`, `order: 149`), merged into `main` (`3011bfb67d`, `c697a24427`), strictly local (`AGENTS.md` Rule 7) and strictly file-disjoint from `CGG1` (`02195a9c`), `CGG3` (`451ecc41`), `PRC1`, `PRC2`, `daoli-wasm`, `BO1`, `SK1`, `LR1`, `CB1–4`, and `CFP4–6`.
