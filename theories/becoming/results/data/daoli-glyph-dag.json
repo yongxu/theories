@@ -1,7 +1,13 @@
 {
-  "schema_version": "2.4.0",
-  "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 233 / 307 Closed Vocab)",
-  "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
+  "schema_version": "2.5.0",
+  "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 253 / 307 Closed Vocab; Stratified 54-Char Substrate incl. 1 Unmapped-Yet)",
+  "lexical_substrate": {
+    "pure_grammar": "乃之以为于从其亦在故既由然虽至当",
+    "logic_combinators": "不与且互仅全凡则即可各唯得必或所无有每相者而能自若非皆",
+    "order_polarity": "上下大小",
+    "finite_numerals": "一三两二六四",
+    "unmapped_yet": "如"
+  },
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
   "roots": [
     {
@@ -439,7 +445,7 @@
     {
       "char": "续",
       "tag": "关系与模态",
-      "def_expr": "自一步之态由际仍有后步",
+      "def_expr": "从一步之态由际仍有后步",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«续»"
@@ -483,7 +489,7 @@
     {
       "char": "门",
       "tag": "关系与模态",
-      "def_expr": "界上唯合律者方得入出之所",
+      "def_expr": "界上唯合律者乃得入出之所",
       "module": "becoming/Becoming/BalanceRegions.lean",
       "anchors": [
         "closes_iff_notGoingOut"
@@ -1029,7 +1035,7 @@
     {
       "char": "震",
       "tag": "储耗与余量",
-      "def_expr": "单步自外至而非小之大耗或逾界",
+      "def_expr": "单步从外至而非小之大耗或逾界",
       "module": "becoming/Becoming/Joint.lean",
       "anchors": [
         "shock_in_the_step"
@@ -1076,7 +1082,7 @@
     {
       "char": "渠",
       "tag": "空间与量子古典",
-      "def_expr": "保正且保一而不假增两态距之合律流",
+      "def_expr": "保正且保一而不增两态距之合律流",
       "module": "operational-space/OperationalSpace/Base.lean",
       "anchors": [
         "OperationalChannel"
@@ -1755,7 +1761,7 @@
     {
       "char": "察",
       "tag": "锁定与探转",
-      "def_expr": "由探与读于先同之中方分其真异",
+      "def_expr": "由探与读于先同之中乃分其真异",
       "module": "becoming/Becoming/DeadlineCore.lean",
       "anchors": [
         "FirstApart",
@@ -1819,7 +1825,7 @@
     {
       "char": "伪",
       "tag": "锁定与探转",
-      "def_expr": "同外界而内异唯私探方得真分",
+      "def_expr": "同外界而内异唯私探乃得真分",
       "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
       "anchors": [
         "passive_blindness_vs_active_probe_separation"
@@ -2147,7 +2153,7 @@
     {
       "char": "演",
       "tag": "多体与演化",
-      "def_expr": "自先代至后代由共界选分而更其群",
+      "def_expr": "从先代至后代由共界选分而更其群",
       "module": "becoming/Becoming/Evolution.lean",
       "anchors": [
         "price",
@@ -2919,7 +2925,7 @@
     {
       "char": "锐",
       "tag": "L3·量子算子与古典桥",
-      "def_expr": "唯无与一之至极效而必相易方共",
+      "def_expr": "唯无与一之至极效而必相易乃共",
       "module": "layer-joins/LayerJoins/PauliCompatibility.lean",
       "anchors": [
         "unsharp_xz_joint_iff",
@@ -3175,6 +3181,231 @@
         "补",
         "衡"
       ]
+    },
+    {
+      "char": "先",
+      "tag": "关系与模态",
+      "def_expr": "步际所从之态",
+      "module": "becoming/Becoming/Grammar.lean",
+      "anchors": [
+        "«际»"
+      ],
+      "premise_note": "有向步际之起点先态（prior step/state）",
+      "role": "map"
+    },
+    {
+      "char": "后",
+      "tag": "关系与模态",
+      "def_expr": "步际所至之态",
+      "module": "becoming/Becoming/Grammar.lean",
+      "anchors": [
+        "«际»"
+      ],
+      "premise_note": "有向步际之落点后态（posterior step/state）",
+      "role": "map"
+    },
+    {
+      "char": "仍",
+      "tag": "关系与模态",
+      "def_expr": "由步际至后而与先态同",
+      "module": "becoming/Becoming/Kernel/Modal.lean",
+      "anchors": [
+        "Closed"
+      ],
+      "premise_note": "跨步之后性质或归属仍然保持（persistence across transitions）",
+      "role": "map"
+    },
+    {
+      "char": "已",
+      "tag": "关系与模态",
+      "def_expr": "于先步之内所及之态",
+      "module": "becoming/Becoming/Retrodiction.lean",
+      "anchors": [
+        "Record",
+        "fits_iff_same"
+      ],
+      "premise_note": "既有有限先步前缀中已确立之态（committed past prefix）",
+      "role": "map"
+    },
+    {
+      "char": "未",
+      "tag": "锁定与探转",
+      "def_expr": "于有限先步之内所不及之态",
+      "module": "becoming/Becoming/PremiseRecognition.lean",
+      "anchors": [
+        "PremiseMonitor",
+        "passing_finite_monitors_never_entails_eternal_premise"
+      ],
+      "premise_note": "Firewall 1：有限观测窗内尚未到达或未决之悬置态（undecided within finite window）",
+      "role": "map"
+    },
+    {
+      "char": "常",
+      "tag": "关系与模态",
+      "def_expr": "凡步入际而仍同于先",
+      "module": "becoming/Becoming/Kernel/Modal.lean",
+      "anchors": [
+        "closed_iff_process_invariant",
+        "becoming/Becoming/Grammar.lean:«静有常»"
+      ],
+      "premise_note": "跨全部步进皆不变之常驻/不变量（step-invariant / always；严别于有限窗未决）",
+      "role": "map"
+    },
+    {
+      "char": "终",
+      "tag": "关系与模态",
+      "def_expr": "有限步际所至而止之态",
+      "module": "becoming/Becoming/Kernel/Enriched.lean",
+      "anchors": [
+        "BoundedRankChain.stabilizes",
+        "becoming/Becoming/Amounts.lean:falls_end"
+      ],
+      "premise_note": "有界单调链或演化过程最终抵达并止定之终态（eventual stabilization）",
+      "role": "map"
+    },
+    {
+      "char": "早",
+      "tag": "锁定与探转",
+      "def_expr": "于步序先于其限而至",
+      "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "anchors": [
+        "reflective_competing_clocks_iff"
+      ],
+      "premise_note": "竞争时钟严格先于临界期限抵达（τ < τ_crit）",
+      "role": "map"
+    },
+    {
+      "char": "晚",
+      "tag": "锁定与探转",
+      "def_expr": "于步序后于先限而至",
+      "module": "becoming/Becoming/Latency.lean",
+      "anchors": [
+        "Linked.one_le",
+        "answer_alike_far"
+      ],
+      "premise_note": "响应或读选滞后于真实变化或临界期限（lagged / delayed）",
+      "role": "map"
+    },
+    {
+      "char": "更",
+      "tag": "关系与模态",
+      "def_expr": "态或律由步际而异于先",
+      "module": "becoming/Becoming/RuleCapture.lean",
+      "anchors": [
+        "paced_shift"
+      ],
+      "premise_note": "跨步发生状态转移或规则更新（state/rule update）",
+      "role": "map"
+    },
+    {
+      "char": "真",
+      "tag": "边界与对角",
+      "def_expr": "态于全界自同而不失者",
+      "module": "becoming/Becoming/Kernel/Modal.lean",
+      "anchors": [
+        "exactSummary_iff_fibers"
+      ],
+      "premise_note": "不依局读假象的底层真实态与逻辑真值（ground truth / ⊤）",
+      "role": "map"
+    },
+    {
+      "char": "假",
+      "tag": "边界与对角",
+      "def_expr": "非真而与态异者",
+      "module": "becoming/Becoming/HaltingGap.lean",
+      "anchors": [
+        "Decides"
+      ],
+      "premise_note": "逻辑假值或偏离底层真态之伪判（falsity / ⊥）",
+      "role": "map"
+    },
+    {
+      "char": "高",
+      "tag": "储耗与余量",
+      "def_expr": "于序与量在上而不下者",
+      "module": "becoming/Becoming/Kernel/Enriched.lean",
+      "anchors": [
+        "TotalPreorder"
+      ],
+      "premise_note": "沿序阶位于上端或高秩位阶（higher rank / upper pole）",
+      "role": "map"
+    },
+    {
+      "char": "低",
+      "tag": "储耗与余量",
+      "def_expr": "于序与量在下而不上者",
+      "module": "becoming/Becoming/Kernel/Enriched.lean",
+      "anchors": [
+        "TotalPreorder"
+      ],
+      "premise_note": "沿序阶位于下端或低秩位阶（lower rank / lower pole）",
+      "role": "map"
+    },
+    {
+      "char": "多",
+      "tag": "储耗与余量",
+      "def_expr": "合二以上而非一之量",
+      "module": "becoming/Becoming/Amounts.lean",
+      "anchors": [
+        "Amounts"
+      ],
+      "premise_note": "大于一之多重计数或多步叠加量（multiplicity ≥ 2）",
+      "role": "map"
+    },
+    {
+      "char": "少",
+      "tag": "储耗与余量",
+      "def_expr": "于量序小而不大者",
+      "module": "becoming/Becoming/Amounts.lean",
+      "anchors": [
+        "losses_within"
+      ],
+      "premise_note": "沿量序较小或受限之微小额（small magnitude / few）",
+      "role": "map"
+    },
+    {
+      "char": "众",
+      "tag": "多体与演化",
+      "def_expr": "合多态与多律于一界内",
+      "module": "becoming/Becoming/GroupMixing.lean",
+      "anchors": [
+        "among_mixed"
+      ],
+      "premise_note": "多主体/多状态并存于一界之群体集合（finite ensemble）",
+      "role": "map"
+    },
+    {
+      "char": "单",
+      "tag": "边界与对角",
+      "def_expr": "唯一态或一分而不合异",
+      "module": "becoming/Becoming/Kernel/FiniteCounting.lean",
+      "anchors": [
+        "stock_unheld"
+      ],
+      "premise_note": "单一通道/单态/一元划分（unary / singleton）",
+      "role": "map"
+    },
+    {
+      "char": "足",
+      "tag": "储耗与余量",
+      "def_expr": "储量于序不小于其限",
+      "module": "becoming/Becoming/Reserve.lean",
+      "anchors": [
+        "Carries"
+      ],
+      "premise_note": "储量或余量足以覆盖承托门槛（threshold ≤ reserve）",
+      "role": "map"
+    },
+    {
+      "char": "方",
+      "tag": "跨尺度与组合",
+      "def_expr": "于界分与际内各相分之一界",
+      "module": "becoming/Becoming/PolyComposition.lean",
+      "anchors": [
+        "ofOpenState"
+      ],
+      "premise_note": "耦合接口或互动边界中相对立之一侧主体/方向（party / side）",
+      "role": "map"
     }
   ],
   "irreducible_walls": [
@@ -4766,7 +4997,7 @@
     {
       "id": "C37",
       "section": "外篇·全景",
-      "l1_zh": "熵差至无则挽渠全复；锐效易共，非锐入限方同；退斜乃单分正锥，对分二锥，确唯由率判。",
+      "l1_zh": "熵差至无则挽渠全复；锐效易共，非锐入限乃同；退斜乃单分正锥，对分二锥，确唯由率判。",
       "l2_lossless": "[q 与 Kq 逐点正 ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p=bayesRecover q K (Kp)；[0≤η≤1] ⊢ JointEffectCompatible(Xη,Zη) ↔ 2η²≤1；[有限指标 n] ⊢ (量子正锥及其单位泛函与某个有限古典模型线性同构 ↔ Subsingleton n)；[两有限核逐点同支撑] ⊢ 任意时长的越界质量恒为零在两核间等价。",
       "module": "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
       "anchors": [
@@ -5993,7 +6224,7 @@
         "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
       ],
       "mechanism_hooks": [],
-      "homograph_note": "GLUE 中「常」作副词（常/通常）；本条分立《老子》《系辞》动力学名词「复命曰常 / 往来有常」。",
+      "homograph_note": "DAG 形式字「常」指跨全步不变之动力学谓词；本条分立《老子》《系辞》动力学名词「复命曰常 / 往来有常」。",
       "residue": "绝对形而上“恒常实体”被无闭系统律定域。"
     },
     {
@@ -10311,7 +10542,7 @@
         "becoming/Becoming/Horizon.lean:prefix_does_not_decide"
       ],
       "mechanism_hooks": [],
-      "homograph_note": "GLUE 中「无」表否定存在（无/没有）；本条拆立老子「天下万物生于有，有生于无」之未固化开放空间义。",
+      "homograph_note": "逻辑组合子「无」表否定存在（¬∃ / ∅）；本条拆立老子「天下万物生于有，有生于无」之未固化开放空间义。",
       "residue": "形而上学绝对虚无或“无极”在《中论》“有无相生”处已记本末相分。"
     },
     {
@@ -10335,7 +10566,7 @@
         "becoming/Becoming/Grammar.lean:«异»"
       ],
       "mechanism_hooks": [],
-      "homograph_note": "GLUE 中「有」表存在量词；本条拆立道佛「有相/器有」之具现定界态义。",
+      "homograph_note": "逻辑组合子「有」表存在量词（∃）；本条拆立道佛「有相/器有」之具现定界态义。",
       "residue": "佛教“三界实有”之执有论与空宗破执相分。"
     },
     {

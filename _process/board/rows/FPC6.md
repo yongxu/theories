@@ -1,0 +1,5 @@
+---
+item: FPC6
+order: 166
+---
+| **FPC6: Deep-Water 2 — Meta-Attractor Transition Dynamics & Equilibrium Selection (`TransitionEscape`)** | Antigravity (`9182e6d2`, coord `e809b0bd`, 5 Dec) | Claimed 5 Dec under the Full-Picture Deep-Water Minimal Closure Charter (strictly local per Rule 7, zero standalone `lakefile.toml` per `LU1`, zero edits to global hotspot/frozen paths; throttled under `MC1` max-2-concurrent Lean build cap / `worktree.py build-target` until swap `< 24 GiB`; targets **Wave D** domain-local reduce `FPC5–7`). Formalizes impossibility walls and constructive safe transition bridge from locked meta-attractor `B_lock` to open-future basin `B_coop` (`Core` L1 `0`-ax, `CoalitionBasinDynamics` L2 Std 3, `SynthesisAndFirewalls` L2 Std 3, import-only root + hardened `-B -O` checker & tamper suite). | `.claude/worktrees/fpc6-transition-escape` (`antigravity/fpc6-transition-escape-20261205`) | `_process/board/rows/FPC6.md`, `experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/` |
