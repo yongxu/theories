@@ -227,6 +227,22 @@
       "manifest": "papers/from-affective-attractors-to-interconnected-becoming/citations.json",
       "verifier": "papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py",
       "notes": "Unified 3-act synthesis of EA1+EA2+EA3 (113 Lean theorems, 2,720 pre-registered lab episodes, 38/38 verified anchors across 6 Lean files & 3 receipts, Astra R19 ACCEPT). The frozen standalone manuscript carries pre-catalog working label Paper 11; HC-TRAIN-13 registers EA4 at series_number 14 behind CFP2 (Paper 11), CFP3 (Paper 12), and ES1 (Paper 13)."
+    },
+    {
+      "id": "paper15",
+      "series_number": 15,
+      "title": "Alignment as Open-Interface Viability: A Machine-Checked Theory of Coupled Oversight, Cognitive Provenance, and Five Hard Open Walls",
+      "language": "en",
+      "row": "PP6",
+      "status": "on_main",
+      "directory": "papers/compositional-alignment-formal-answer-and-five-walls",
+      "manuscripts": [
+        "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/compositional-alignment-formal-answer-and-five-walls/citations.json",
+      "verifier": "papers/compositional-alignment-formal-answer-and-five-walls/verify_citations.py",
+      "notes": "Flagship English synthesis answering the AI alignment problem (Part I: open-interface viability, 6 constructive principles, 2 firewalls, unified tools/daoli.py runtime, 48 anchored Lean 4 theorems across Becoming/OperationalSpace/ConstructiveSynthesis/SymbolicFlow/CognitiveAttractors/CognitiveGrammarAlignment) alongside an explicit formal+empirical treatment of the five hard open walls (Part II: semantic binding gap, eval-aware strategic deception, authorized-channel overlap impossibility, frontier non-convex/physical/overhead limits, and normative coordination races)."
     }
   ]
 }
