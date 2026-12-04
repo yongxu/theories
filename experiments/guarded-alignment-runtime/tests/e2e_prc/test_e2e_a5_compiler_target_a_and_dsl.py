@@ -1000,7 +1000,9 @@ import CompilerTarget
         if let .const target _ := dVal.value then
           enTargets := enTargets.insert target
     else if s.startsWith "Daoli.Target." then
-      if !(s.splitOn ".").any (fun seg => seg.startsWith "_") then
+      let hasInternalSeg := (s.splitOn ".").any (fun seg => seg.startsWith "_")
+      let isStructAux := env.isProjectionFn n || s.endsWith ".sizeOf_spec" || s.endsWith ".injEq" || s.endsWith ".inj"
+      if !hasInternalSeg && !isStructAux then
         if let some (.thmInfo _) := env.find? n then
           natThms := n :: natThms
   for t in natThms do
