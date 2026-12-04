@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 LAKE = [str(Path.home() / ".elan/bin/lake"), "+" + TOOLCHAIN]
-MODULES = ("Syntax", "Semantics", "Metatheory", "UCICLowering")
+MODULES = ("Syntax", "Semantics", "Metatheory", "UCICLowering", "ParametricFiber", "LiveCognition")
 FORBIDDEN = re.compile(
     r"(?<![\w'])\b(sorry|admit|axiom|unsafe|implemented_by|extern|native_decide)(?![\w'])"
     r"|#\s*(?:eval|print)(?![\w'])|\brun_cmd\b|\binitialize\b"
@@ -53,6 +53,24 @@ FLAGSHIP_THEOREMS = (
     "CognitiveGrammar.prc2_embed_family_exact",
     "CognitiveGrammar.lowering_preserves_taint",
     "CognitiveGrammar.lowering_preserves_cleanS1",
+    "CognitiveGrammar.costFiber_valid",
+    "CognitiveGrammar.costFiber_not_idempotent",
+    "CognitiveGrammar.costFiber_not_total",
+    "CognitiveGrammar.quasiMetric_dpi_id",
+    "CognitiveGrammar.quasiMetric_dpi_comp",
+    "CognitiveGrammar.orderTower_preserves_dpi",
+    "CognitiveGrammar.orderTower_unfold_dpi",
+    "CognitiveGrammar.projectionStage_toLossTag_mono",
+    "CognitiveGrammar.parametric_coarsening_blindness",
+    "CognitiveGrammar.stage1_unitary_preserves_reach",
+    "CognitiveGrammar.lossy_stage_requires_fiber_constancy",
+    "CognitiveGrammar.surprise_refutes_current_summary",
+    "CognitiveGrammar.refinement_separates_witness",
+    "CognitiveGrammar.refinement_preserves_prior_distinctions",
+    "CognitiveGrammar.refinement_is_revocable",
+    "CognitiveGrammar.ctxMonitor_windowClosed",
+    "CognitiveGrammar.live_revision_preserves_firewall1",
+    "CognitiveGrammar.live_revision_preserves_firewall2",
 )
 
 AUDIT_SCRIPT = """import Lean
