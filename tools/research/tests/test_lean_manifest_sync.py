@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
@@ -51,13 +52,25 @@ FROZEN_LEGACY_RECEIPT_DIRS = frozenset({
 PENDING_P7_LEDGER_SYNC_LIBS: frozenset[str] = frozenset()
 PENDING_P7_LEDGER_SYNC_DIRS: frozenset[str] = frozenset()
 
-# Standalone Init-only sub-packages under lean/ that deliberately carry their own
-# lakefile.toml + lean-toolchain + SHA-256 verification receipt so they remain
-# decoupled from the root Mathlib lakefile.toml. Enforced strictly below.
-STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset({
-    "cognitive-grammar",
-    "daoli-ucic-metatheory",
-})
+# Cleared to empty in LU1 (5 Dec): all subpackages including DaoliUCIC and DaoliGrammar
+# now register in the single root lakefile.toml and 4-way ledger. NEVER add exemptions here.
+STANDALONE_SUBPACKAGE_DIRS: frozenset[str] = frozenset()
+
+# Frozen historical pre-LU1 experiment directories containing .lean files, plus the unified
+# Lean workspace and fuzz fixtures. NEVER add new experiment Lean directories here.
+ALLOWED_EXPERIMENT_LEAN_PREFIXES: tuple[str, ...] = (
+    "experiments/integrated-correction/",
+    "experiments/daoli-kernel-verification/fuzz/",
+    "experiments/continuation-after-handoff/",
+    "experiments/empirical-closed-loop/",
+    "experiments/market-generativity/",
+    "experiments/recipient-value-learning/",
+    "experiments/shared-encounter/",
+    "experiments/shared-grammar-coordination/",
+    "experiments/shared-renewal-capability/",
+    "experiments/valuation-development/",
+    "experiments/wenli-reading-transfer/",
+)
 
 # Non-package directories under lean/ that intentionally hold .lean files without a receipt.
 # Do NOT add new package directories here.
@@ -219,6 +232,36 @@ class LeanManifestSyncTest(unittest.TestCase):
                 self.assertTrue(f.is_file(), f"{dirname}: missing hashed file {rel}")
                 actual_sha = hashlib.sha256(f.read_bytes()).hexdigest()
                 self.assertEqual(actual_sha, expected_sha, f"{dirname}: SHA-256 mismatch on {rel}")
+
+    def test_single_active_lakefile_repo_wide(self) -> None:
+        tracked = subprocess.check_output(
+            ["git", "-C", str(REPO), "ls-files", "*lakefile*"],
+            text=True,
+        ).splitlines()
+        expected = {
+            "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-mathlib-pin/sources/lakefile.lean",
+        }
+        self.assertEqual(
+            set(tracked),
+            expected,
+            f"Repo must have strictly ONE active lakefile.toml; found: {sorted(tracked)}",
+        )
+
+    def test_no_unregistered_experiment_lean_islands(self) -> None:
+        tracked = subprocess.check_output(
+            ["git", "-C", str(REPO), "ls-files", "experiments/*.lean", "experiments/**/*.lean"],
+            text=True,
+        ).splitlines()
+        rogue = [
+            p for p in tracked
+            if not any(p.startswith(prefix) for prefix in ALLOWED_EXPERIMENT_LEAN_PREFIXES)
+        ]
+        self.assertEqual(
+            rogue,
+            [],
+            f"Unregistered .lean files found outside unified Lean workspace: {rogue}",
+        )
 
 if __name__ == "__main__":
     unittest.main()

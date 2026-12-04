@@ -373,3 +373,18 @@ roots = ["FrontierB"]
 name = "BoundaryCalculus"
 srcDir = "boundary-calculus"
 roots = ["BoundaryCalculusCore"]
+
+[[lean_lib]]
+name = "DaoliGrammar"
+srcDir = "daoli-grammar"
+roots = ["DaoliGrammar"]
+
+[[lean_lib]]
+name = "DaoliUCIC"
+srcDir = "daoli-ucic-metatheory"
+roots = ["DaoliUCIC"]
+
+[[lean_lib]]
+name = "DaoliGrammarHostBridge"
+srcDir = "daoli-grammar-host-bridge"
+roots = ["DaoliGrammarHostBridge"]

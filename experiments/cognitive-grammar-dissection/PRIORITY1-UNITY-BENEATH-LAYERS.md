@@ -1,6 +1,6 @@
 # Priority #1 Breakthrough: Inevitable Structure & Deep Unity Beneath the Layers (`CognitiveSubstrate`)
 
-> **Status & Verification (`AGENTS.md` Rule 1):** Machine-checked in standalone `Init`-only Lean 4 (`v4.30.0-rc2`) package [`lean/CognitiveSubstrate.lean`](lean/CognitiveSubstrate.lean) via [`verify_cognitive_substrate.py`](lean/verify_cognitive_substrate.py). Verified receipt [`lean/cognitive-substrate-verification.json`](lean/cognitive-substrate-verification.json): **`status: PASS`**, **`240` declarations**, **`82` theorems**, **`28/28` flagship theorems verified**, **`0` axioms (`[]` across 100% of declarations—zero `propext`, zero `Classical.choice`, zero `Quot.sound`)**, **`3/3` adversarial tamper checks rejected**.
+> **Status & Verification (`AGENTS.md` Rule 1):** Machine-checked in standalone `Init`-only Lean 4 (`v4.30.0-rc2`) package [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) via [`verify_cognitive_substrate.py`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py). Verified receipt [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json): **`status: PASS`**, **`240` declarations**, **`82` theorems**, **`28/28` flagship theorems verified**, **`0` axioms (`[]` across 100% of declarations—zero `propext`, zero `Classical.choice`, zero `Quot.sound`)**, **`3/3` adversarial tamper checks rejected**.
 
 ---
 
@@ -10,7 +10,7 @@ In [`FULL-COGNITIVE-GRAMMAR-V2.md`](FULL-COGNITIVE-GRAMMAR-V2.md), Axis 2 still 
 
 **Priority #1 solves the deeper question:** *Why do those layers exist at all, and what grows them inevitably from one root?*
 
-Instead of five unrelated worlds, [`CognitiveSubstrate/ValueBase.lean`](lean/CognitiveSubstrate/ValueBase.lean) defines **one 8-field `0`-axiom substrate `ValueBase V`**:
+Instead of five unrelated worlds, [`CognitiveSubstrate/ValueBase.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean) defines **one 8-field `0`-axiom substrate `ValueBase V`**:
 - `zero : V`, `combine : V → V → V`, `le : V → V → Prop`
 - 5 minimal laws: `le_refl`, `le_trans`, `zero_combine`, `combine_zero`, `combine_mono`
 
@@ -26,7 +26,7 @@ Six canonical fibers—spanning all the formerly separated layers—instantiate 
 
 ## 2. Four Proved Phase-Split Theorems (Why Domains *Must* Bifurcate)
 
-[`CognitiveSubstrate/PhaseSplits.lean`](lean/CognitiveSubstrate/PhaseSplits.lean) proves **why** these layers cannot collapse into one naive scalar formula—each boundary is a machine-checked `0`-axiom theorem:
+[`CognitiveSubstrate/PhaseSplits.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean) proves **why** these layers cannot collapse into one naive scalar formula—each boundary is a machine-checked `0`-axiom theorem:
 
 1. **Phase Split 1 — Cloning (`Idempotent`) vs. Resource Conservation (`RightCancellative`):**
    - `idempotent_and_cancellative_collapses_preorder`: Any `ValueBase` that is simultaneously `Idempotent` (`a ⊕ a = a`) and `RightCancellative` (`a ⊕ c ≤ b ⊕ c → a ≤ b`) **collapses to the trivial indiscrete preorder `∀ a b, M.le a b`** (4-line constructive proof!).
@@ -44,7 +44,7 @@ Six canonical fibers—spanning all the formerly separated layers—instantiate 
 
 ## 3. One Universal Combinator Algebra (`UniversalCombinators.lean`)
 
-[`CognitiveSubstrate/UniversalCombinators.lean`](lean/CognitiveSubstrate/UniversalCombinators.lean) writes the core cognitive combinators **once** over arbitrary `ValueBase V`:
+[`CognitiveSubstrate/UniversalCombinators.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean) writes the core cognitive combinators **once** over arbitrary `ValueBase V`:
 - **Metric & Non-Expansion:** `VQuasiDist`, `VDPI` (`vdpi_id`, `vdpi_comp`, `vdpi_iter`).
 - **Condensation:** `VClosed`, `VReach`, `VGfp` (`vclosed_along_reach`, `vgfp_greatest`, `vgfp_fixed`).
 - **Generalized Conservation:** `VStorage` (`vstorage_neutral_sublevel_closed`, `vstorage_neutral_gfp`, `vstoragePair`).

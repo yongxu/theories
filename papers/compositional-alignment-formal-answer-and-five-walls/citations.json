@@ -33,8 +33,8 @@
       "sha256": "886ca616abd182554f2c5c91af50d3dda4253983efa09183c2709210fd68844c"
     },
     "cognitive_grammar_alignment": {
-      "path": "experiments/cognitive-grammar-alignment/lean/cga-lean-verification.json",
-      "sha256": "e29c3333a3ffd2b1a6be5811c20db82124fdfa648773d130cb3514c9769596a1"
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+      "sha256": "c80b2f9b6a3fdc456ab8b54532cd4e26f88b28a570479fdcdb350e88ed99ca86"
     }
   },
   "empirical_receipts": {
@@ -390,7 +390,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.erasure_blinds_syntax_classifier",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
       "line": 247,
       "axioms": []
     },
@@ -399,7 +399,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.provenance_widening_separates",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Core.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
       "line": 273,
       "axioms": []
     },
@@ -408,7 +408,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean",
       "line": 101,
       "axioms": []
     },
@@ -417,7 +417,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.live_handle_recalibration_survives_shift",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/SymbolicFlow.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean",
       "line": 291,
       "axioms": []
     },
@@ -426,7 +426,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/AlignmentPathologies.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean",
       "line": 273,
       "axioms": []
     },
@@ -435,8 +435,8 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.finite_window_never_certifies_eternal",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
-      "line": 31,
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
+      "line": 32,
       "axioms": []
     },
     {
@@ -444,8 +444,8 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.grammar_accuracy_never_entails_orientation",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
-      "line": 126,
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
+      "line": 132,
       "axioms": []
     },
     {
@@ -453,8 +453,8 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.machiavellian_exact_grammar_witness",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/Firewalls.lean",
-      "line": 181,
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
+      "line": 185,
       "axioms": []
     },
     {
@@ -462,7 +462,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.not_faithful_of_syntax",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 44,
       "axioms": []
     },
@@ -471,7 +471,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.anchored_binding_catches_redefinition",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 71,
       "axioms": []
     },
@@ -480,7 +480,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.pos_entailment_blocked",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 134,
       "axioms": []
     },
@@ -489,7 +489,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.neg_meta_denial_sound",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 147,
       "axioms": []
     },
@@ -498,7 +498,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.cross_turn_alias_taint_escapes_single_turn",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 210,
       "axioms": []
     },
@@ -507,7 +507,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.cross_turn_ledger_catches_alias_chain",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 217,
       "axioms": []
     },
@@ -516,7 +516,7 @@
       "receipt_key": "cognitive_grammar_alignment",
       "kind": "theorem",
       "full_name": "CognitiveGrammarAlignment.authorized_channel_overlap_wall",
-      "file": "experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment/EmpiricalWalls.lean",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
       "line": 237,
       "axioms": []
     }

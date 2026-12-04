@@ -57,27 +57,23 @@ def verify_125_v4(base_dir: Path, write_receipt: bool = False) -> tuple[bool, di
     repo_root = find_repo_root(base_dir)
     v3_path = base_dir / "full_set_125_dissection.json"
     v4_path = base_dir / "full_set_125_v4_dissection.json"
-    csub_receipt_path = base_dir / "lean" / "cognitive-substrate-verification.json"
-    unif_receipt_path = base_dir / "lean-unification" / "unification-verification.json"
+    dg_receipt_path = repo_root / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
     host_receipt_path = base_dir / "host_bridge_receipt.json"
 
     errors: list[str] = []
-    for req in (v3_path, v4_path, csub_receipt_path, unif_receipt_path, host_receipt_path):
+    for req in (v3_path, v4_path, dg_receipt_path, host_receipt_path):
         if not req.is_file():
-            errors.append(f"Missing required artifact: {req.relative_to(base_dir)}")
+            errors.append(f"Missing required artifact: {req}")
     if errors:
         return False, {"status": "FAIL", "errors": errors}
 
     v3 = json.loads(v3_path.read_text(encoding="utf-8"))
     v4 = json.loads(v4_path.read_text(encoding="utf-8"))
-    csub_receipt = json.loads(csub_receipt_path.read_text(encoding="utf-8"))
-    unif_receipt = json.loads(unif_receipt_path.read_text(encoding="utf-8"))
+    dg_receipt = json.loads(dg_receipt_path.read_text(encoding="utf-8"))
     host_receipt = json.loads(host_receipt_path.read_text(encoding="utf-8"))
 
-    if csub_receipt.get("status") != "PASS" or csub_receipt.get("axiom_violations"):
-        errors.append("CognitiveSubstrate receipt is not clean PASS with 0 axioms")
-    if unif_receipt.get("status") != "PASS" or unif_receipt.get("axiom_violations") or unif_receipt.get("mathlib_leaks"):
-        errors.append("KernelUnification receipt is not clean PASS with 0 axioms and 0 Mathlib leaks")
+    if dg_receipt.get("status") != "passed" or dg_receipt.get("axiom_profile") != []:
+        errors.append("DaoliGrammar receipt is not clean passed with 0 axioms")
     if host_receipt.get("status") != "PASS" or host_receipt.get("host_axiom_violations"):
         errors.append("HostBridge receipt is not clean PASS")
 
@@ -185,8 +181,7 @@ def verify_125_v4(base_dir: Path, write_receipt: bool = False) -> tuple[bool, di
         "v4_ext_anchor_counts": dict(v4_ext_anchors),
         "cross_receipt_sha256": {
             "full_set_125_v4_dissection.json": sha256_file(v4_path),
-            "lean/cognitive-substrate-verification.json": sha256_file(csub_receipt_path),
-            "lean-unification/unification-verification.json": sha256_file(unif_receipt_path),
+            "daoli-grammar-verification.json": sha256_file(dg_receipt_path),
             "host_bridge_receipt.json": sha256_file(host_receipt_path),
         },
         "errors": errors,
