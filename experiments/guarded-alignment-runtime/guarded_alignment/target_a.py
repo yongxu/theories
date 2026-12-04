@@ -42,6 +42,7 @@ DSL_LIBRARY = "DaoliDSL"
 
 DEFAULT_IMPORT_MANIFEST_PATH = Path(__file__).resolve().parent / "prc_import_manifest.json"
 DEFAULT_LEAN_TIMEOUT_SECONDS = 360
+DEFAULT_PERIPHERY_LEAN_TIMEOUT_SECONDS = 900
 
 STANDARD_AXIOMS: frozenset[str] = frozenset(
     {"propext", "Classical.choice", "Quot.sound"}
@@ -2005,16 +2006,6 @@ def verify_target_a_lean(
     if not isinstance(thm_name, str) or not lean_witness._NAME.fullmatch(thm_name):
         return _fail("Invalid Lean theorem name")
 
-    if timeout_seconds is not None:
-        effective_timeout = max(1, int(timeout_seconds))
-    else:
-        env_to = os.environ.get("PRC_LEAN_TIMEOUT", "").strip()
-        effective_timeout = (
-            max(DEFAULT_LEAN_TIMEOUT_SECONDS, int(env_to))
-            if env_to.isdigit()
-            else DEFAULT_LEAN_TIMEOUT_SECONDS
-        )
-
     stripped_source = _strip_lean_comments(lean_source)
     forbidden_re = (
         _FORBIDDEN_TARGET_A_PERIPHERY
@@ -2037,6 +2028,21 @@ def verify_target_a_lean(
     candidate_imports, import_err = _extract_lean_imports(lean_source, allowed_imports)
     if import_err:
         return _fail(import_err)
+
+    base_timeout = (
+        DEFAULT_PERIPHERY_LEAN_TIMEOUT_SECONDS
+        if (allowed_axioms or PERIPHERY_LIBRARY in candidate_imports)
+        else DEFAULT_LEAN_TIMEOUT_SECONDS
+    )
+    if timeout_seconds is not None:
+        effective_timeout = max(1, int(timeout_seconds))
+    else:
+        env_to = os.environ.get("PRC_LEAN_TIMEOUT", "").strip()
+        effective_timeout = (
+            max(base_timeout, int(env_to))
+            if env_to.isdigit()
+            else base_timeout
+        )
 
     expected = " ".join((expected_signature or "").split())
     if expected.startswith(thm_name + " : "):
