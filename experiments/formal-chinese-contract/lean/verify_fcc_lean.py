@@ -3,7 +3,7 @@
 
 Strictly `-B -O`-safe (zero `assert` statements; explicit runtime `require(...)`).
 Enforces:
-- Strict import allowlist across all 4 modules (zero `Mathlib`, `Std`, `Lean`, or external
+- Strict import allowlist across all 5 modules (zero `Mathlib`, `Std`, `Lean`, or external
   project packages; only `FormalChineseContract.*` and optional `Init`).
 - Zero escape/metaprogramming tokens (`sorry`, `admit`, `axiom`, `unsafe`, `partial`, `opaque`,
   `macro`, `macro_rules`, `syntax`, `declare_syntax_cat`, `elab`, `elab_rules`, `run_cmd`,
@@ -11,7 +11,7 @@ Enforces:
   `debug.skipKernelTC`, `app_unexpander`, `infix`, `infixl`, `infixr`, `prefix`, `postfix`,
   `private`, `#eval`, unnamed `instance`).
 - Full `lake +leanprover/lean4:v4.30.0-rc2 build` inside `experiments/formal-chinese-contract/lean/`.
-- Kernel environment audit via `Lean.collectAxioms` over EVERY constant in ALL 4 modules,
+- Kernel environment audit via `Lean.collectAxioms` over EVERY constant in ALL 5 modules,
   requiring strictly `[]` (0 axioms — not even `propext`, `Quot.sound`, or `Classical.choice`),
   zero `isUnsafe`, and full reconciliation between scanned source declarations and kernel constants.
 - Emits SHA-256 verification receipt `fcc-lean-verification.json`.
@@ -41,6 +41,7 @@ SOURCE_FILES = (
     HERE / "FormalChineseContract" / "Syntax.lean",
     HERE / "FormalChineseContract" / "ExecutableContract.lean",
     HERE / "FormalChineseContract" / "XRayDichotomy.lean",
+    HERE / "FormalChineseContract" / "ExportedShowcases.lean",
     HERE / "FormalChineseContract.lean",
 )
 PACKAGE_MODULES = tuple(
@@ -51,7 +52,20 @@ ALLOWED_IMPORTS = frozenset({
     "FormalChineseContract.Syntax",
     "FormalChineseContract.ExecutableContract",
     "FormalChineseContract.XRayDichotomy",
+    "FormalChineseContract.ExportedShowcases",
 })
+EXPORTED_DOC_IDS = (
+    "SHOWCASE_01",
+    "SHOWCASE_02",
+    "SHOWCASE_03",
+    "SHOWCASE_04",
+    "SHOWCASE_05",
+    "SHOWCASE_06",
+    "BF1_CC07",
+    "BF1_CC12",
+    "BF1_SI06",
+    "BF1_MP03",
+)
 REQUIRED_HEADLINE_THEOREMS = (
     "FormalChineseContract.decode_encode_roundtrip",
     "FormalChineseContract.encodeTokens_injective",
@@ -64,6 +78,12 @@ REQUIRED_HEADLINE_THEOREMS = (
     "FormalChineseContract.xray_dichotomy",
     "FormalChineseContract.symbol_to_world_boundary_remains_empirical",
     "FormalChineseContract.formal_chinese_contract_master_theorem",
+    "FormalChineseContract.exported_showcases_all_verified_and_safe",
+    *(
+        f"FormalChineseContract.ExportedShowcases.{doc_id}_{suffix}"
+        for doc_id in EXPORTED_DOC_IDS
+        for suffix in ("roundtrip", "verified", "no_self_replay")
+    ),
 )
 
 CHAR_LITERAL_RE = re.compile(r"(?<![\w'])'(?:\\x[\da-fA-F]{2}|\\u[\da-fA-F]{4}|\\[^\n]|[^'\\\n])'")
@@ -247,7 +267,7 @@ def audit_environment_rows(
     struct_fields: dict[str, set[str]],
     registries: dict[str, list[dict[str, str]]],
 ) -> dict[str, dict]:
-    """Validate and reconcile all kernel environment constants across all 4 modules."""
+    """Validate and reconcile all kernel environment constants across all 5 modules."""
     by_mod: dict[str, list[dict]] = {mod: [] for mod in PACKAGE_MODULES}
     for row in rows:
         mod = row["module"]
@@ -352,6 +372,7 @@ open Lean Elab Command in
     `FormalChineseContract.Syntax,
     `FormalChineseContract.ExecutableContract,
     `FormalChineseContract.XRayDichotomy,
+    `FormalChineseContract.ExportedShowcases,
     `FormalChineseContract
   ]
   for mod in mods do
