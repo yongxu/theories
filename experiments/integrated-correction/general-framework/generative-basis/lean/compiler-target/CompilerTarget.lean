@@ -115,7 +115,7 @@ scoped syntax:max atomic("映[撤]" notFollowedBy(ident " :")) term:arg : term
 scoped syntax:max atomic("映[模]" notFollowedBy(ident " :")) term:arg : term
 
 scoped macro_rules
-  | `(映[obs] $f) => `(_root_.Becoming.Kernel.Modal.AdmissibleMap.mk $f)
+  | `(映[obs] $f) => `(_root_.Becoming.AdmissibleMap.mk $f)
   | `(映[撤] $m) => `(($m : Daoli.Target.HandoffMap _ _ _ _))
   | `(映[模] $m) => `(($m : Daoli.Target.SimMap _ _ _))
 

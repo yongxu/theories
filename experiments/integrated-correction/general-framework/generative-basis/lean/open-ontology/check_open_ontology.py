@@ -26,23 +26,49 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
     "OpenOntology.Core",
+    "OpenOntology.ScaleCondensationTheory",
+    "OpenOntology.ScaleCondensationWitnesses",
+    "OpenOntology.ScaleCondensationWalls",
     "OpenOntology.ScaleCondensation",
+    "OpenOntology.ContinuousCondensationTheory",
+    "OpenOntology.ContinuousCondensationWitnesses",
     "OpenOntology.ContinuousCondensation",
+    "OpenOntology.OperatorTowerTheory",
+    "OpenOntology.OperatorTowerWitnesses",
     "OpenOntology.OperatorTower",
     "OpenOntology.CrossLayerCondensation",
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "OpenOntology.CoreTheory",
+    "OpenOntology.CoreBridges",
+    "OpenOntology.CoreWitnesses",
+    "OpenOntology.Core",
+    "OpenOntology.ScaleCondensationTheory",
+    "OpenOntology.ScaleCondensationWitnesses",
+    "OpenOntology.ScaleCondensationWalls",
+    "OpenOntology.ScaleCondensation",
+})
+
+BARREL_MODULES = frozenset({
     "OpenOntology.Core",
     "OpenOntology.ScaleCondensation",
+    "OpenOntology.ContinuousCondensation",
+    "OpenOntology.OperatorTower",
 })
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (
         "Mathlib", "Std", "OperationalSpace", "ObservationalFidelity", "FreeEnergyReals",
         "ExpectedFreeEnergyReals", "QuantumOperatorLayer", "UniversalKernel",
-        "OpenOntology.ContinuousCondensation", "OpenOntology.OperatorTower",
+        "OpenOntology.ContinuousCondensationTheory", "OpenOntology.ContinuousCondensationWitnesses",
+        "OpenOntology.ContinuousCondensation",
+        "OpenOntology.OperatorTowerTheory", "OpenOntology.OperatorTowerWitnesses",
+        "OpenOntology.OperatorTower",
         "OpenOntology.CrossLayerCondensation",
     ),
     "check_kernel_imports": True,
@@ -59,6 +85,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         foundation_freeze_check=True,
         layer="L1-L3-constructive",
         package="BecomingConstructive",

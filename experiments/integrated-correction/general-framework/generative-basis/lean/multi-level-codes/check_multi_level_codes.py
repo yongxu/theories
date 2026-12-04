@@ -27,12 +27,26 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
     "MultiLevelCodes.Core",
     "MultiLevelCodes.Learning",
+    "MultiLevelCodes.DynamicsTheory",
+    "MultiLevelCodes.DynamicsWitnesses",
     "MultiLevelCodes.Dynamics",
 ]
 
-ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
+ZERO_AXIOM_MODULES = frozenset({
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.Learning",
+})
+
+BARREL_MODULES = frozenset({
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.Dynamics",
+})
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (
@@ -45,6 +59,7 @@ ISOLATION_RULES = {
         "ConstructiveSynthesis.GfpBridge", "OpenOntology.ScaleCondensation",
         "OpenOntology.ContinuousCondensation", "OpenOntology.OperatorTower",
         "OpenOntology.CrossLayerCondensation", "ScaleIrreducibility.ContinuousMargin",
+        "MultiLevelCodes.DynamicsTheory", "MultiLevelCodes.DynamicsWitnesses",
         "MultiLevelCodes.Dynamics",
     ),
 }
@@ -60,6 +75,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         layer="L1-L3-constructive",
         package="BecomingConstructive",
         argv=argv,

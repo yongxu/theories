@@ -27,24 +27,47 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "OpenConcern.CoreTheory",
+    "OpenConcern.CoreWitnesses",
     "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensationTheory",
+    "OpenConcern.HarmAwareCondensationW3",
+    "OpenConcern.HarmAwareCondensationWitnesses",
     "OpenConcern.HarmAwareCondensation",
+    "OpenConcern.ReplicatorThresholdsTheory",
+    "OpenConcern.ReplicatorThresholdsWitnesses",
     "OpenConcern.ReplicatorThresholds",
     "OpenConcern.MeasuredHandoffs",
     "OpenConcern.NetworkHandoffs",
+    "OpenConcern.OperatorConcernTheory",
+    "OpenConcern.OperatorConcernWitnesses",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "OpenConcern.CoreTheory",
+    "OpenConcern.CoreWitnesses",
+    "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensationTheory",
+    "OpenConcern.HarmAwareCondensationW3",
+    "OpenConcern.HarmAwareCondensationWitnesses",
+    "OpenConcern.HarmAwareCondensation",
+})
+
+BARREL_MODULES = frozenset({
     "OpenConcern.Core",
     "OpenConcern.HarmAwareCondensation",
+    "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.OperatorConcern",
 })
 
 _PROJECT_L3_PREFIXES = (
     "QuantumOperatorLayer", "OpenOntology.OperatorTower",
     "ScaleIrreducibility.OperatorBoundary", "GenerativeViability.DynamicSubalgebraBoundary",
-    "OpenConcern.OperatorConcern", "UniversalKernel.Instances", "UniversalKernel.ClassicalitySeparations",
+    "OpenConcern.OperatorConcern", "OpenConcern.OperatorConcernTheory",
+    "OpenConcern.OperatorConcernWitnesses", "UniversalKernel.Instances",
+    "UniversalKernel.ClassicalitySeparations",
 )
 
 ISOLATION_RULES = {
@@ -52,11 +75,15 @@ ISOLATION_RULES = {
         "Mathlib", "Std", "OperationalSpace", "ProbabilityCore", "ObservationalChannels",
         "RealDynamics", "FreeEnergyReals",
         "ExpectedFreeEnergyReals", "QuantumOperatorLayer", "UniversalKernel",
+        "OpenConcern.ReplicatorThresholdsTheory", "OpenConcern.ReplicatorThresholdsWitnesses",
         "OpenConcern.ReplicatorThresholds", "OpenConcern.MeasuredHandoffs",
-        "OpenConcern.NetworkHandoffs", "OpenConcern.OperatorConcern",
+        "OpenConcern.NetworkHandoffs", "OpenConcern.OperatorConcernTheory",
+        "OpenConcern.OperatorConcernWitnesses", "OpenConcern.OperatorConcern",
         "OpenConcern.CrossLayerCondensation",
     ),
     "per_module_forbidden_prefixes": {
+        "OpenConcern.ReplicatorThresholdsTheory": _PROJECT_L3_PREFIXES,
+        "OpenConcern.ReplicatorThresholdsWitnesses": _PROJECT_L3_PREFIXES,
         "OpenConcern.ReplicatorThresholds": _PROJECT_L3_PREFIXES,
         "OpenConcern.MeasuredHandoffs": _PROJECT_L3_PREFIXES,
         "OpenConcern.NetworkHandoffs": _PROJECT_L3_PREFIXES,
@@ -75,6 +102,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         foundation_freeze_check=True,
         layer="L1-L3-constructive",
         package="BecomingConstructive",

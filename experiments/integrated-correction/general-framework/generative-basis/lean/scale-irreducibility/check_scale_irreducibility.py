@@ -26,6 +26,9 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
@@ -33,9 +36,14 @@ SUBMODULES = [
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "ScaleIrreducibility.CoreTheory",
+    "ScaleIrreducibility.CoreCatalytic",
+    "ScaleIrreducibility.CoreWitnesses",
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.LearnedInterface",
 })
+
+BARREL_MODULES = frozenset({"ScaleIrreducibility.Core"})
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (
@@ -58,6 +66,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         allow_unreceipted_deps=True,
         extra_roots=EXTRA_ROOTS,
         layer="L1-L3-constructive",

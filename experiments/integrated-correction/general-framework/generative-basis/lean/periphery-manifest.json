@@ -132,6 +132,20 @@
       "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py"
     },
     {
+      "module": "MultiObserverNoGo",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "multi-observer-nogo/MultiObserverNoGo.lean",
+      "receipt": "multi-observer-nogo/multi-observer-nogo-verification.json",
+      "checker": "multi-observer-nogo/check_multi_observer_nogo.py",
+      "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py"
+    },
+    {
       "module": "AlgebraicCancellation",
       "region": "root",
       "layer": "bridges-domain",
@@ -1245,6 +1259,19 @@
       "receipt": "computational-arrow/computational-arrow-verification.json",
       "checker": "computational-arrow/check_computational_arrow.py",
       "record": "computational-arrow"
+    },
+    {
+      "module": "BoundaryCalculus",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "boundary-calculus-word-map-and-compiler-contract",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "boundary-calculus/BoundaryCalculusCore.lean",
+      "receipt": "boundary-calculus/boundary-calculus-verification.json",
+      "checker": "boundary-calculus/check_boundary_calculus.py"
     }
   ]
 }

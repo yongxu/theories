@@ -364,6 +364,7 @@ def main():
     sources = {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
     receipt = {'row': 'CB4', 'package': PACKAGE, 'bridge_module': PACKAGE, 'status': 'failed',
                'python_optimize': sys.flags.optimize,
+               'scope': 'CompositionalDepth (CB4, L1-L3-constructive): Karchmer-Wigderson duality & non-monotone Khrapchenko bounds, theta-tilted Donsker-Varadhan combinatorial rectangles & conditional KRW slope theorems, Markov-Fischer finite-NOT seam bounds & low-negation PRF obstruction, Razborov-Rudich Natural Proofs firewall, equal-fuel bounded-description asymmetry, and Cook <= 20 n^4 Extended-Resolution PHP_n refutation. What is not proved here (Rule 2): P != NP, P not in NC^1, general KRW conjecture, or empirical correspondence.',
                'utc': datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ'), 'source_paths': sources,
                'source_sha256': {},
                'modules': {}, 'counts': {}, 'tests': {}, 'frozen': {},

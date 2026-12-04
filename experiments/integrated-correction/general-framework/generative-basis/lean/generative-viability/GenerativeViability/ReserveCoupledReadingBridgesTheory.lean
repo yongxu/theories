@@ -270,7 +270,7 @@ theorem l2_parametric_ecology_and_fep_flow_bridge
     (hSumLe1 : ∑ u ∈ S, π u * lik u ≤ 1)
     (hIfaceLe : ifaceDraw O_fine ≤ ifaceDraw O_coarse)
     (hLag : 2 ≤ lag) (hdFast : 0 ≤ dFastR) (hdHold : 0 ≤ dHoldR)
-    (hHoldLe : dHoldR ≤ dFastR) (hSafe : dSafeR ≤ renewSafeR) (hdGate : 0 ≤ dGateR)
+    (hSafe : dSafeR ≤ renewSafeR) (hdGate : 0 ≤ dGateR)
     (hκ : 0 < κ)
     (hHeadFine :
       floorR + (dFastR + ((lag - 1 : ℕ) : ℝ) * dHoldR + dGateR +
@@ -481,7 +481,7 @@ theorem l3_parametric_commuting_vs_pauli_wall
     (scaleDist headroomVal : ℕ)
     (floorR res₀ : ℝ) (lag : ℕ) (dFastR dHoldR dSafeR dGateR renewSafeR : ℝ)
     (hLag : 2 ≤ lag) (hdFast : 0 ≤ dFastR) (hdHold : 0 ≤ dHoldR)
-    (hHoldLe : dHoldR ≤ dFastR) (hSafe : dSafeR ≤ renewSafeR) (hdGate : 0 ≤ dGateR)
+    (hSafe : dSafeR ≤ renewSafeR) (hdGate : 0 ≤ dGateR)
     (hHeadZ :
       floorR + (dFastR + ((lag - 1 : ℕ) : ℝ) * dHoldR + dGateR +
         ((headroomVal : ℝ) + (Module.finrank ℂ A_probe : ℝ))) ≤ res₀)
@@ -643,7 +643,7 @@ theorem l3_noncommuting_measurement_disturbs_commuting_widens
   have hScalePosR : (0 : ℝ) < (scale : ℝ) := Nat.cast_pos.mpr hScale
   have hPauliWall := l3_parametric_commuting_vs_pauli_wall A_probe compat2 hPlus scale 0
     1 (7 + (Module.finrank ℂ A_probe : ℝ)) 3 3 1 1 1 1
-    (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num; linarith) (by norm_num; linarith [hScalePosR])
   exact ⟨⟨hInc.1, hInc.2.2.1, hInc.2.2.2.2.2 hScale⟩, ⟨hWid.1, hWid.2.1, hWid.2.2.1⟩,
     ⟨hWidSpec.1, hWidSpec.2.2.1, hPauliWall.2.1, hPauliWall.2.2.2.2.1,

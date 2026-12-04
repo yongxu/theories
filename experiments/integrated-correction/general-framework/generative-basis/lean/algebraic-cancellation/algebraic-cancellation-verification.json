@@ -4,11 +4,11 @@
     "Quot.sound",
     "propext"
   ],
-  "audit_digest": "9f9cda3aaede2d97d20f0914ca8610a26c92bca04e25bd4b8f4361f9420c6052",
+  "audit_digest": "38ae05921bb5113e7da7a1be02dbbc130d99632bca8f171bfc31cadf8cf79d47",
   "bridge_module": "AlgebraicCancellation",
   "checker_files": {
     "HeadlineContracts.lean": "93248beb6974594aa14275cd25213b5748d33dc0a21e10c8fdbe7a907d8cec3d",
-    "check_algebraic_cancellation.py": "5da26fe8cd3e2752ae69913b5a54884f7ad27ac7ef9195d554bcdb7841867b71",
+    "check_algebraic_cancellation.py": "9a0108ca9dbe1b407f32c924f1efa7e4a932573aa3eadde6e27759faf39a7f4d",
     "test_algebraic_cancellation_tampers.py": "b1c7a6429ad1046fc97a47c58fa2f74bec5ab8d89ce1b2c3dda19d8d29a616fe"
   },
   "counts": {
@@ -16,24 +16,25 @@
     "theorem": 85,
     "type": 10
   },
+  "error": "branch edits or dirty frozen paths: ['experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean', 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean'], []",
   "frozen": {
-    "branch": "tw/m2-r4",
-    "diff_merge_base": [],
-    "head": "55e8565427283600393ecde0ed012017f9a04f6c",
-    "main": "55e8565427283600393ecde0ed012017f9a04f6c",
+    "branch": "tw/m3-lean",
+    "diff_merge_base": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean"
+    ],
+    "head": "b6ae11a7f0ead8a6aa783ac9c389e631d37d7d3c",
+    "main": "7bfa4bf829f54ad36dfac649dea2a731ec4a0e31",
     "paths": [
-      "becoming/Becoming",
-      "operational-space/OperationalSpace",
-      "umegaki-dpi/UmegakiDPI",
-      "quantum-operator-layer",
-      "quantum-multi-body/QuantumMultiBody",
-      "layer-joins/LayerJoins",
-      "causal-flow-physics",
-      "projection-audit"
+      "becoming/Becoming/Kernel"
     ],
     "status": []
   },
-  "frozen_paths_checked_untouched": true,
+  "frozen_paths_checked_untouched": false,
   "headline_contracts_verified": true,
   "modules": {
     "AlgebraicCancellation": {
@@ -1844,7 +1845,7 @@
         "Init",
         "AlgebraicCancellation.ArithmeticCircuits",
         "QuantumOperatorLayer",
-        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumL3",
         "QuantumMultiBody.OperationalBridge"
       ],
       "other_constants": {
@@ -1913,7 +1914,7 @@
       },
       "other_constants_count": 8,
       "other_constants_sha256": "b5e74e5b376aaefc44ceb5992f87494de8845cc3a7f2e1faeff57a018e337bb2",
-      "sha256": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+      "sha256": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3160,35 +3161,12 @@
     "AlgebraicCancellation": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
     "AlgebraicCancellation.AlgebraicBooleanFirewall": "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4",
     "AlgebraicCancellation.ArithmeticCircuits": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
-    "AlgebraicCancellation.BosonSamplingPermanent": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+    "AlgebraicCancellation.BosonSamplingPermanent": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
     "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb"
   },
-  "status": "passed",
-  "tampers_checked": true,
-  "tests": {
-    "char_literal_positive_control": "passed",
-    "char_two_permanent_equals_det": "passed",
-    "dag_sharing_and_ordered_words": "passed",
-    "environment_attribute": "passed",
-    "environment_extern": "passed",
-    "environment_implemented_by": "passed",
-    "environment_unsafe": "passed",
-    "evaluative_independence": "passed",
-    "forbidden_imports": "passed",
-    "grenet_det7_escape": "passed",
-    "headline_type_drift": "passed",
-    "hom_boson_vs_fermion_split": "passed",
-    "lexical_injection": "passed",
-    "missing_or_renamed_tamper_receipt": "passed",
-    "polya_n2_sign_flip_escape": "passed",
-    "positive_control": "passed",
-    "receipt_integrity": "passed",
-    "semantic_gap_wall": "passed",
-    "source_hygiene": "passed",
-    "unreferenced_axiom_leak": "passed",
-    "unused_kernel_premise": "passed",
-    "unused_variable_warning": "passed"
-  },
+  "status": "failed",
+  "tampers_checked": false,
+  "tests": {},
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T080655Z"
+  "utc": "20261204T180447Z"
 }

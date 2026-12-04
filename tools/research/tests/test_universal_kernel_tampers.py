@@ -55,8 +55,9 @@ VIABILITY_FILE = LEAN_DIR / "becoming/Becoming/Viability.lean"
 UK_BASE_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/Base.lean"
 UK_LAWS_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/UniversalLaws.lean"
 OS_BASE_FILE = LEAN_DIR / "operational-space/OperationalSpace/Base.lean"
-OS_CLASSICAL_L2_FILE = LEAN_DIR / "operational-space/OperationalSpace/Models/ClassicalL2.lean"
-OS_PURE_MARGINAL_FILE = LEAN_DIR / "operational-space/OperationalSpace/PureMarginalFactorization.lean"
+OS_CLASSICALITY_FILE = LEAN_DIR / "operational-space/OperationalSpace/Classicality.lean"
+OC_CLASSICAL_L2_FILE = LEAN_DIR / "observational-channels/ObservationalChannels/ClassicalL2.lean"
+QOL_PURE_MARGINAL_FILE = LEAN_DIR / "quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean"
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -73,7 +74,10 @@ def _require_built_libraries() -> None:
     GATE.md, section 3.8).
     """
     wanted = (LEAN_DIR / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Init.olean",
-              LEAN_DIR / ".lake/build/lib/lean/UniversalKernel.olean")
+              LEAN_DIR / ".lake/build/lib/lean/UniversalKernel.olean",
+              LEAN_DIR / ".lake/build/lib/lean/OperationalSpace.olean",
+              LEAN_DIR / ".lake/build/lib/lean/QuantumOperatorLayer.olean",
+              LEAN_DIR / ".lake/build/lib/lean/ObservationalChannels.olean")
     missing = [str(path.relative_to(LEAN_DIR)) for path in wanted if not path.is_file()]
     if missing:
         raise AssertionError(
@@ -103,7 +107,7 @@ def _run_lean_snippet(source: str) -> subprocess.CompletedProcess[str]:
 def _broadcast_split_snippets() -> tuple[str, str]:
     """Copy the live `broadcastSplitP` and the proof of `broadcastSplitP_psd` onto `tamperedSplitP`:
     one snippet unperturbed, one with the off-diagonal doubled so that the matrix is not PSD."""
-    src = OS_PURE_MARGINAL_FILE.read_text(encoding="utf-8")
+    src = QOL_PURE_MARGINAL_FILE.read_text(encoding="utf-8")
     d0 = src.index("noncomputable def broadcastSplitP :")
     d1 = src.index("/--", d0)
     t0 = src.index("theorem broadcastSplitP_psd :")
@@ -116,7 +120,7 @@ def _broadcast_split_snippets() -> tuple[str, str]:
     broken_block = block.replace(def_entry, "(-1 / 2 : ℂ); (-1 / 2 : ℂ)").replace(
         proof_entry, "((-1 / 2 : ℝ) : ℂ)")
     head = (
-        "import OperationalSpace.PureMarginalFactorization\n\n"
+        "import QuantumOperatorLayer.PureMarginalFactorization\n\n"
         "open QuantumOperatorLayer\n\n"
         "namespace OperationalSpace.Quantum\n\n"
     )
@@ -133,19 +137,22 @@ class UniversalKernelTamperTests(unittest.TestCase):
         self.assertIn("ScaleTube", text)
 
     def test_universal_base_and_laws_downward_inverted(self) -> None:
-        for path in (UK_BASE_FILE, UK_LAWS_FILE):
+        for path in (UK_BASE_FILE, UK_LAWS_FILE, OS_BASE_FILE, OS_CLASSICALITY_FILE):
             text = path.read_text(encoding="utf-8")
             for forbidden_imp in (
                 "import Becoming.MasterSpine",
                 "import Becoming.SeamLoop",
                 "import ObservationalFidelity",
+                "import ObservationalChannels",
+                "import ProbabilityCore",
+                "import RealDynamics",
                 "import AlignmentReals",
                 "import QuantumOperatorLayer",
             ):
                 self.assertNotIn(forbidden_imp, text, f"{path.name} must not {forbidden_imp}")
 
     def test_operational_space_base_and_classical_l2_isolation(self) -> None:
-        for path in (OS_BASE_FILE, OS_CLASSICAL_L2_FILE):
+        for path in (OS_BASE_FILE, OC_CLASSICAL_L2_FILE):
             text = path.read_text(encoding="utf-8")
             import_lines = [
                 line.strip()
@@ -174,7 +181,7 @@ open Lean in
     (`UniversalKernel.l3_commutant_drain_viability_split, `QuantumOperatorLayer.commutant_drain_blind_to_local),
     (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_iff),
     (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_pair_breaks_agree),
-    (`UniversalKernel.l2_kernel_tv_dpi_via_operational_space, `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm),
+    (`UniversalKernel.l2_kernel_tv_dpi_via_operational_space, `ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm),
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `UniversalKernel.l2_kernel_tv_dpi_via_operational_space),
     (`UniversalKernel.l3_kraus_obeys_dpi, `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm),
     (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState),

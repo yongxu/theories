@@ -470,7 +470,11 @@ def final_checks(modules, frozen, report):
 
 
 def main():
-    receipt = {'row': 'CB1', 'package': PACKAGE, 'status': 'failed', 'python_optimize': sys.flags.optimize,
+    receipt = {'row': 'CB1', 'package': PACKAGE, 'bridge_module': PACKAGE, 'status': 'failed',
+               'python_optimize': sys.flags.optimize,
+               'utc': datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'),
+               'scope': 'ComplexityBarriers (CB1, L1-L3-constructive): time hierarchy P != EXP, Baker-Gill-Solovay relativization firewall, Schaefer polymorphism dichotomy & 3-SAT <=_p 3-Coloring, Haken/Beame-Pitassi exponential Resolution PHP_n lower bound, and Projection-vs-Computation firewall. What is not proved here (Rule 2): P != NP, NP not in P/poly, or empirical correspondence outside formal premises.',
+               'source_paths': {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED},
                'trust_boundary': TRUST_BOUNDARY,
                'toolchain': (LEAN_ROOT / 'lean-toolchain').read_text().strip(), 'allowed_axioms': sorted(STANDARD),
                'headline_contracts_verified': False, 'frozen_paths_checked_untouched': False, 'tampers_checked': False}

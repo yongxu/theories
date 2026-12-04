@@ -26,26 +26,59 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "GenerativeViability.CoreTheory",
+    "GenerativeViability.CoreComposition",
+    "GenerativeViability.CoreWitnesses",
     "GenerativeViability.Core",
+    "GenerativeViability.ReserveCoupledReadingTheory",
+    "GenerativeViability.ReserveCoupledReadingWitnesses",
     "GenerativeViability.ReserveCoupledReading",
+    "GenerativeViability.HoldBeforeSteeringTheory",
+    "GenerativeViability.HoldBeforeSteeringOrdered",
+    "GenerativeViability.HoldBeforeSteeringWitnesses",
     "GenerativeViability.HoldBeforeSteering",
     "GenerativeViability.RefinedReadingPartitions",
     "GenerativeViability.CoRegulationAndNetworks",
     "GenerativeViability.PlanTransferAndOptions",
+    "GenerativeViability.NonPossessiveSupportTheory",
+    "GenerativeViability.NonPossessiveSupportWitnesses",
     "GenerativeViability.NonPossessiveSupport",
     "GenerativeViability.ContinuousFEPBridge",
+    "GenerativeViability.DynamicSubalgebraBoundaryTheory",
+    "GenerativeViability.DynamicSubalgebraBoundaryWitnesses",
     "GenerativeViability.DynamicSubalgebraBoundary",
+    "GenerativeViability.ReserveCoupledReadingBridgesTheory",
+    "GenerativeViability.ReserveCoupledReadingBridgesWitnesses",
     "GenerativeViability.ReserveCoupledReadingBridges",
 ]
 
 ZERO_AXIOM_MODULES = frozenset({
+    "GenerativeViability.CoreTheory",
+    "GenerativeViability.CoreComposition",
+    "GenerativeViability.CoreWitnesses",
     "GenerativeViability.Core",
+    "GenerativeViability.ReserveCoupledReadingTheory",
+    "GenerativeViability.ReserveCoupledReadingWitnesses",
     "GenerativeViability.ReserveCoupledReading",
+    "GenerativeViability.HoldBeforeSteeringTheory",
+    "GenerativeViability.HoldBeforeSteeringOrdered",
+    "GenerativeViability.HoldBeforeSteeringWitnesses",
     "GenerativeViability.HoldBeforeSteering",
     "GenerativeViability.RefinedReadingPartitions",
     "GenerativeViability.CoRegulationAndNetworks",
     "GenerativeViability.PlanTransferAndOptions",
+    "GenerativeViability.NonPossessiveSupportTheory",
+    "GenerativeViability.NonPossessiveSupportWitnesses",
     "GenerativeViability.NonPossessiveSupport",
+})
+
+BARREL_MODULES = frozenset({
+    "GenerativeViability.Core",
+    "GenerativeViability.ReserveCoupledReading",
+    "GenerativeViability.HoldBeforeSteering",
+    "GenerativeViability.NonPossessiveSupport",
+    "GenerativeViability.DynamicSubalgebraBoundary",
+    "GenerativeViability.ReserveCoupledReadingBridges",
 })
 
 ISOLATION_RULES = {
@@ -53,7 +86,12 @@ ISOLATION_RULES = {
         "Std", "Mathlib", "OperationalSpace", "ProbabilityCore", "ObservationalChannels",
         "RealDynamics", "FreeEnergyReals",
         "ExpectedFreeEnergyReals", "QuantumOperatorLayer", "UniversalKernel",
-        "GenerativeViability.ContinuousFEPBridge", "GenerativeViability.DynamicSubalgebraBoundary",
+        "GenerativeViability.ContinuousFEPBridge",
+        "GenerativeViability.DynamicSubalgebraBoundaryTheory",
+        "GenerativeViability.DynamicSubalgebraBoundaryWitnesses",
+        "GenerativeViability.DynamicSubalgebraBoundary",
+        "GenerativeViability.ReserveCoupledReadingBridgesTheory",
+        "GenerativeViability.ReserveCoupledReadingBridgesWitnesses",
         "GenerativeViability.ReserveCoupledReadingBridges",
     ),
 }
@@ -69,6 +107,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         layer="L1-L3-constructive",
         package="BecomingConstructive",
         argv=argv,

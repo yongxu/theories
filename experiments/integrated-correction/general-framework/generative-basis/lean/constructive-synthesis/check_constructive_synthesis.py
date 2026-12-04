@@ -26,12 +26,25 @@ SCOPE = (
 )
 
 SUBMODULES = [
+    "ConstructiveSynthesis.PartialObsSynthesisTheory",
+    "ConstructiveSynthesis.PartialObsSynthesisCoupling",
+    "ConstructiveSynthesis.PartialObsSynthesisWitnesses",
     "ConstructiveSynthesis.PartialObsSynthesis",
+    "ConstructiveSynthesis.APSSelfGenerationTheory",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses",
     "ConstructiveSynthesis.APSSelfGeneration",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
     "ConstructiveSynthesis.VilleSupermartingale",
     "ConstructiveSynthesis.ExponentialBarrierCrossing",
+    "ConstructiveSynthesis.WaldChernoffDetectionTheory",
+    "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
     "ConstructiveSynthesis.WaldChernoffDetection",
+    "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+    "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses",
     "ConstructiveSynthesis.NonStationarySGDTracking",
     "ConstructiveSynthesis.StochasticDissipativity",
     "ConstructiveSynthesis.ControlBridge",
@@ -40,7 +53,21 @@ SUBMODULES = [
     "ConstructiveSynthesis.PassThroughWaldBridge",
 ]
 
-ZERO_AXIOM_MODULES = frozenset({"ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"})
+ZERO_AXIOM_MODULES = frozenset({
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+})
+
+BARREL_MODULES = frozenset({
+    "ConstructiveSynthesis.PartialObsSynthesis",
+    "ConstructiveSynthesis.APSSelfGeneration",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "ConstructiveSynthesis.WaldChernoffDetection",
+    "ConstructiveSynthesis.NonStationarySGDTracking",
+})
 
 ISOLATION_RULES = {
     "zero_axiom_forbidden_prefixes": (
@@ -60,6 +87,7 @@ def main(argv: list[str] | None = None) -> None:
         mathlib=True,
         zero_axiom_modules=ZERO_AXIOM_MODULES,
         isolation_rules=ISOLATION_RULES,
+        barrel_modules=BARREL_MODULES,
         layer="L1-L3-constructive",
         package="BecomingConstructive",
         argv=argv,

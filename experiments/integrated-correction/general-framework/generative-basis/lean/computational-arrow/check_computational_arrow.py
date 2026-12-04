@@ -573,8 +573,10 @@ def main() -> int:
     receipt = {
         'row': 'CB2',
         'package': PACKAGE,
+        'bridge_module': PACKAGE,
         'status': 'failed',
         'python_optimize': sys.flags.optimize,
+        'scope': 'ComputationalArrow (CB2, bridges-domain): non-axiomatic NPHardnessPostulate, Deutsch CTC / PostBQP / nonlinear collapse vs CPTP DPI, entropy vs circuit length two-arrow independence, funnel/scaffold seam verification, and Firewalls 1-2. What is not proved here (Rule 2): P != NP, existence of one-way functions, or empirical correspondence outside formal premises.',
         'toolchain': toolchain,
         'utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'source_paths': {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED},

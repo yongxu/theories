@@ -20,29 +20,29 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2690,
-    "distinct_byte_contents": 2309,
+    "lean_paths": 2700,
+    "distinct_byte_contents": 2319,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1496
+      "working-source": 1506
     },
-    "working_named_theorem_lemma_occurrences": 47135,
-    "working_explicit_named_declaration_occurrences": 71256,
+    "working_named_theorem_lemma_occurrences": 47295,
+    "working_explicit_named_declaration_occurrences": 71568,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 204,
+      "becoming-periphery": 208,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 189,
+      "core": 190,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 98,
+      "other": 103,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -7870,6 +7870,59 @@
       "role": "working-source",
       "group": "other",
       "package_readme": "experiments/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract.lean",
+      "sha256": "4dea9df1aef068ce0d5139f243aa7011dc9bb35408c2ca7c64ece00b7ff75683",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/ExecutableContract.lean",
+      "sha256": "82d3a74156b27a323c0a30d0b6251604a0b5dc10ab57a4afe22549e2efdd4645",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/ExportedShowcases.lean",
+      "sha256": "28c7c4c512d1042005a516c1959f6c0128f18ede2cda25ee3965090c185d67ac",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [
+        "experiments/formal-chinese-contract/README.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.md",
+        "experiments/formal-chinese-contract/docs/FORMAL-CHINESE-LANGUAGE-SPEC.zh.md",
+        "experiments/formal-chinese-contract/docs/SHOWCASE-READABLE-PROOFS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/Syntax.lean",
+      "sha256": "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/lean/FormalChineseContract/XRayDichotomy.lean",
+      "sha256": "b89a82b472d2658284f2fe9cbf8148eb66c76c858b45641290d03a2e29ce4002",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/formal-chinese-contract/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18410,7 +18463,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -22354,6 +22410,63 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/HeadlineContracts.lean",
+      "sha256": "179a0fa5cdb8756256ada8ac0190a91e9bde946fe01e99f764544a91e19063ed",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo.lean",
+      "sha256": "816934ad548ff19ca863dc12f3bbdcc21648927dcc265120880de6792f0116f7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/FrauchigerRenner.lean",
+      "sha256": "3da6d19f9dbe1168a7faf7b35552f2a038a7381d930e2ae9e8950f0e7db8ae6c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/LocalFriendliness.lean",
+      "sha256": "83266ec0b8a6b2b3b6f4834b56a24910e639d57949588fdb6b84da96a9363129",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-nogo/MultiObserverNoGo/WignerDecoherencePhase.lean",
+      "sha256": "ec83ce4997de76f87fb2b224261a826c2fd5d87e380f97d9bdab3ce6c9ae6474",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/MULTI-OBSERVER-NOGO.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -47218,6 +47331,200 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "08c49754d6233082d3fd13eec8ddc36e496fa482f3e0290de5140436ed2380cd": {
+      "byte_size": 29587,
+      "line_count": 747,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "encodeBool",
+          "qualified_name_hint": "FormalChineseContract.encodeBool",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "decodeBool",
+          "qualified_name_hint": "FormalChineseContract.decodeBool",
+          "line": 26
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeBool_encodeBool",
+          "qualified_name_hint": "FormalChineseContract.decodeBool_encodeBool",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "nthElem",
+          "qualified_name_hint": "FormalChineseContract.nthElem",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "natZeroAdd",
+          "qualified_name_hint": "FormalChineseContract.natZeroAdd",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "natSuccAdd",
+          "qualified_name_hint": "FormalChineseContract.natSuccAdd",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "listLengthAppend",
+          "qualified_name_hint": "FormalChineseContract.listLengthAppend",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "listAppendAssoc",
+          "qualified_name_hint": "FormalChineseContract.listAppendAssoc",
+          "line": 60
+        },
+        {
+          "kind": "inductive",
+          "name": "FormalTerm",
+          "qualified_name_hint": "FormalChineseContract.FormalTerm",
+          "line": 79
+        },
+        {
+          "kind": "inductive",
+          "name": "TermTag",
+          "qualified_name_hint": "FormalChineseContract.TermTag",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "TermTag.code",
+          "qualified_name_hint": "FormalChineseContract.TermTag.code",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "allTermTags",
+          "qualified_name_hint": "FormalChineseContract.allTermTags",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "decodeTag",
+          "qualified_name_hint": "FormalChineseContract.decodeTag",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeTag_code",
+          "qualified_name_hint": "FormalChineseContract.decodeTag_code",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "FormalTerm.tag",
+          "qualified_name_hint": "FormalChineseContract.FormalTerm.tag",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "encodeTokens",
+          "qualified_name_hint": "FormalChineseContract.encodeTokens",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "mapDecoded",
+          "qualified_name_hint": "FormalChineseContract.mapDecoded",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "decodeCarrier",
+          "qualified_name_hint": "FormalChineseContract.decodeCarrier",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "decodeRatioCmp",
+          "qualified_name_hint": "FormalChineseContract.decodeRatioCmp",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "decodeSelfReplay",
+          "qualified_name_hint": "FormalChineseContract.decodeSelfReplay",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "decodeAnchoredRenewal",
+          "qualified_name_hint": "FormalChineseContract.decodeAnchoredRenewal",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "decodeNatSub",
+          "qualified_name_hint": "FormalChineseContract.decodeNatSub",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "decodeBinSub",
+          "qualified_name_hint": "FormalChineseContract.decodeBinSub",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "decodeTagAction",
+          "qualified_name_hint": "FormalChineseContract.decodeTagAction",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "decodeAux",
+          "qualified_name_hint": "FormalChineseContract.decodeAux",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "decodeTokens",
+          "qualified_name_hint": "FormalChineseContract.decodeTokens",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "decodeAux_encode_fuel",
+          "qualified_name_hint": "FormalChineseContract.decodeAux_encode_fuel",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "decode_encode_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.decode_encode_roundtrip",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "encodeTokens_injective",
+          "qualified_name_hint": "FormalChineseContract.encodeTokens_injective",
+          "line": 737
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "inductive": 2,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "08cbab2b053a04b160a9cf9d3a6228ea3a727bdb60fa08cff25d8495af3891b7": {
       "byte_size": 27042,
@@ -89982,6 +90289,23 @@
         "inductive": 5,
         "theorem": 72
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "179a0fa5cdb8756256ada8ac0190a91e9bde946fe01e99f764544a91e19063ed": {
+      "byte_size": 10904,
+      "line_count": 222,
+      "imports": [
+        "MultiObserverNoGo"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -139806,6 +140130,388 @@
       },
       "print_axioms_commands": 0
     },
+    "28c7c4c512d1042005a516c1959f6c0128f18ede2cda25ee3965090c185d67ac": {
+      "byte_size": 14738,
+      "line_count": 218,
+      "imports": [
+        "FormalChineseContract.Syntax",
+        "FormalChineseContract.ExecutableContract"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "SHOWCASE_01_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable",
+          "line": 19
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_01_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_01_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_body",
+          "line": 25
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_01_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip",
+          "line": 28
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_01_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified",
+          "line": 32
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_01_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_02_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_02_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_02_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_body",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_02_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_02_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_02_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_03_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_03_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_03_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_body",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_03_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_03_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_03_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_04_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_04_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_04_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_body",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_04_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_04_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_04_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_05_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_05_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_05_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_body",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_05_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_05_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_05_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_06_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_06_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "SHOWCASE_06_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_body",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_06_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_06_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "SHOWCASE_06_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC07_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC07_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_premises",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC07_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_body",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC07_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC07_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_verified",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC07_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC12_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC12_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_premises",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "BF1_CC12_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_body",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC12_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC12_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_verified",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_CC12_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "BF1_SI06_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "BF1_SI06_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_premises",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "BF1_SI06_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_body",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_SI06_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_SI06_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_verified",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_SI06_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "BF1_MP03_symbolTable",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "BF1_MP03_premises",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_premises",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "BF1_MP03_body",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_body",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_MP03_roundtrip",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_MP03_verified",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_verified",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "BF1_MP03_no_self_replay",
+          "qualified_name_hint": "FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay",
+          "line": 214
+        }
+      ],
+      "declaration_counts": {
+        "def": 30,
+        "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "28c81e64ebed6e1d5c3a27293fc65c2ada51fd4cf96ca533b12a74da97bc2a6d": {
       "byte_size": 22203,
       "line_count": 462,
@@ -186026,6 +186732,176 @@
         "def": 10,
         "structure": 1,
         "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3da6d19f9dbe1168a7faf7b35552f2a038a7381d930e2ae9e8950f0e7db8ae6c": {
+      "byte_size": 20668,
+      "line_count": 406,
+      "imports": [
+        "OperationalSpace.Models.QuantumL3",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "frCnotUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.frCnotUnitary",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "frCnotUnitary_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.frCnotUnitary_isUnitary",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "frInit4Ket",
+          "qualified_name_hint": "MultiObserverNoGo.frInit4Ket",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "frPrepUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.frPrepUnitary",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "frPrepUnitary_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.frPrepUnitary_isUnitary",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "frFourQubitKet",
+          "qualified_name_hint": "MultiObserverNoGo.frFourQubitKet",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "frHardyEmbedKet",
+          "qualified_name_hint": "MultiObserverNoGo.frHardyEmbedKet",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_sqrt_two_mul_inv_sqrt_two_div_three",
+          "qualified_name_hint": "MultiObserverNoGo.fr_sqrt_two_mul_inv_sqrt_two_div_three",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_four_qubit_eq_hardy_embed",
+          "qualified_name_hint": "MultiObserverNoGo.fr_four_qubit_eq_hardy_embed",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "frFourQubitKet_norm",
+          "qualified_name_hint": "MultiObserverNoGo.frFourQubitKet_norm",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "frLabOkKet",
+          "qualified_name_hint": "MultiObserverNoGo.frLabOkKet",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_inv_sqrt2_sq",
+          "qualified_name_hint": "MultiObserverNoGo.fr_inv_sqrt2_sq",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_ok_ok_prob_eq_one_twelfth",
+          "qualified_name_hint": "MultiObserverNoGo.fr_ok_ok_prob_eq_one_twelfth",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_three_zero_transitions",
+          "qualified_name_hint": "MultiObserverNoGo.fr_three_zero_transitions",
+          "line": 280
+        },
+        {
+          "kind": "inductive",
+          "name": "FRAgent",
+          "qualified_name_hint": "MultiObserverNoGo.FRAgent",
+          "line": 293
+        },
+        {
+          "kind": "inductive",
+          "name": "FRClaim",
+          "qualified_name_hint": "MultiObserverNoGo.FRClaim",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "FRQuantumSoundness",
+          "qualified_name_hint": "MultiObserverNoGo.FRQuantumSoundness",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "FRConsistency",
+          "qualified_name_hint": "MultiObserverNoGo.FRConsistency",
+          "line": 316
+        },
+        {
+          "kind": "def",
+          "name": "FRSingleOutcome",
+          "qualified_name_hint": "MultiObserverNoGo.FRSingleOutcome",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "frauchiger_renner_nogo",
+          "qualified_name_hint": "MultiObserverNoGo.frauchiger_renner_nogo",
+          "line": 328
+        },
+        {
+          "kind": "def",
+          "name": "perspectivalCertain",
+          "qualified_name_hint": "MultiObserverNoGo.perspectivalCertain",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_perspectival_model_satisfies_Q_and_S",
+          "qualified_name_hint": "MultiObserverNoGo.fr_perspectival_model_satisfies_Q_and_S",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_superobserver_basis_disturbs_friend",
+          "qualified_name_hint": "MultiObserverNoGo.fr_superobserver_basis_disturbs_friend",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "fr_lab_proj_noncommutes_with_pointer",
+          "qualified_name_hint": "MultiObserverNoGo.fr_lab_proj_noncommutes_with_pointer",
+          "line": 395
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "inductive": 2,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -236496,6 +237372,60 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4dea9df1aef068ce0d5139f243aa7011dc9bb35408c2ca7c64ece00b7ff75683": {
+      "byte_size": 9992,
+      "line_count": 172,
+      "imports": [
+        "FormalChineseContract.Syntax",
+        "FormalChineseContract.ExecutableContract",
+        "FormalChineseContract.XRayDichotomy",
+        "FormalChineseContract.ExportedShowcases"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "masterVerifiedContract",
+          "qualified_name_hint": "FormalChineseContract.masterVerifiedContract",
+          "line": 29
+        },
+        {
+          "kind": "def",
+          "name": "masterRejectedContract",
+          "qualified_name_hint": "FormalChineseContract.masterRejectedContract",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "masterOpaqueCandidate",
+          "qualified_name_hint": "FormalChineseContract.masterOpaqueCandidate",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "formal_chinese_contract_master_theorem",
+          "qualified_name_hint": "FormalChineseContract.formal_chinese_contract_master_theorem",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "exported_showcases_all_verified_and_safe",
+          "qualified_name_hint": "FormalChineseContract.exported_showcases_all_verified_and_safe",
+          "line": 100
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "theorem": 2
       },
       "textual_markers": {
         "sorry": [],
@@ -391528,6 +392458,172 @@
       },
       "print_axioms_commands": 0
     },
+    "816934ad548ff19ca863dc12f3bbdcc21648927dcc265120880de6792f0116f7": {
+      "byte_size": 26881,
+      "line_count": 494,
+      "imports": [
+        "MultiObserverNoGo.LocalFriendliness",
+        "MultiObserverNoGo.WignerDecoherencePhase",
+        "MultiObserverNoGo.FrauchigerRenner",
+        "CausalSpaceProjection",
+        "OperationalSpace.Base",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MultiObserverSystem",
+          "qualified_name_hint": "MultiObserverNoGo.MultiObserverSystem",
+          "line": 48
+        },
+        {
+          "kind": "structure",
+          "name": "MultiObserverLaw",
+          "qualified_name_hint": "MultiObserverNoGo.MultiObserverLaw",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "multiObserverSystemWitness",
+          "qualified_name_hint": "MultiObserverNoGo.multiObserverSystemWitness",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "multiObserverLaw_inhabited",
+          "qualified_name_hint": "MultiObserverNoGo.multiObserverLaw_inhabited",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "single_observer_underdetermination_vs_multi_observer_nogo",
+          "qualified_name_hint": "MultiObserverNoGo.single_observer_underdetermination_vs_multi_observer_nogo",
+          "line": 90
+        },
+        {
+          "kind": "structure",
+          "name": "CandidateFriendTable",
+          "qualified_name_hint": "MultiObserverNoGo.CandidateFriendTable",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "CandidateFriendTable.HasAOE",
+          "qualified_name_hint": "MultiObserverNoGo.CandidateFriendTable.HasAOE",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "CandidateFriendTable.HasLocalAgency",
+          "qualified_name_hint": "MultiObserverNoGo.CandidateFriendTable.HasLocalAgency",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "CandidateFriendTable.MatchesIsolatedQuantum",
+          "qualified_name_hint": "MultiObserverNoGo.CandidateFriendTable.MatchesIsolatedQuantum",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "candidate_nogo",
+          "qualified_name_hint": "MultiObserverNoGo.candidate_nogo",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "decoheredTableWitness",
+          "qualified_name_hint": "MultiObserverNoGo.decoheredTableWitness",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumProb_bobMarginal_eq",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumProb_bobMarginal_eq",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumProb_aliceMarginal_eq",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumProb_aliceMarginal_eq",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "nonlocalTableWitness",
+          "qualified_name_hint": "MultiObserverNoGo.nonlocalTableWitness",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "perspectivalTableWitness",
+          "qualified_name_hint": "MultiObserverNoGo.perspectivalTableWitness",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "perspectivalTableWitness_drops_only_aoe",
+          "qualified_name_hint": "MultiObserverNoGo.perspectivalTableWitness_drops_only_aoe",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "interpretation_cost_quadrilemma",
+          "qualified_name_hint": "MultiObserverNoGo.interpretation_cost_quadrilemma",
+          "line": 369
+        },
+        {
+          "kind": "def",
+          "name": "MicroscopicFriendViolationLaw",
+          "qualified_name_hint": "MultiObserverNoGo.MicroscopicFriendViolationLaw",
+          "line": 433
+        },
+        {
+          "kind": "def",
+          "name": "MacroscopicCoherencePreserved",
+          "qualified_name_hint": "MultiObserverNoGo.MacroscopicCoherencePreserved",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_observer_firewall1_macroscopic_wall",
+          "qualified_name_hint": "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "multiObserverFirewallWitness",
+          "qualified_name_hint": "MultiObserverNoGo.multiObserverFirewallWitness",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_observer_firewall2_not_entails",
+          "qualified_name_hint": "MultiObserverNoGo.multi_observer_firewall2_not_entails",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_observer_cannot_entail_target",
+          "qualified_name_hint": "MultiObserverNoGo.multi_observer_cannot_entail_target",
+          "line": 485
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "structure": 3,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "817960282b4a3b675e160474bdc8a55ff9e282e196e41d085690391360b1945d": {
       "byte_size": 1631,
       "line_count": 28,
@@ -397255,6 +398351,179 @@
       },
       "print_axioms_commands": 0
     },
+    "82d3a74156b27a323c0a30d0b6251604a0b5dc10ab57a4afe22549e2efdd4645": {
+      "byte_size": 22907,
+      "line_count": 525,
+      "imports": [
+        "FormalChineseContract.Syntax"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "ProseEffect",
+          "qualified_name_hint": "FormalChineseContract.ProseEffect",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "ProseEffect.combine",
+          "qualified_name_hint": "FormalChineseContract.ProseEffect.combine",
+          "line": 38
+        },
+        {
+          "kind": "inductive",
+          "name": "ChineseSummaryFlag",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "ChineseSummaryFlag.isNonRenewal",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag.isNonRenewal",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "ChineseSummaryFlag.combine",
+          "qualified_name_hint": "FormalChineseContract.ChineseSummaryFlag.combine",
+          "line": 56
+        },
+        {
+          "kind": "structure",
+          "name": "ProseDraft",
+          "qualified_name_hint": "FormalChineseContract.ProseDraft",
+          "line": 64
+        },
+        {
+          "kind": "structure",
+          "name": "SidecarSystem",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem",
+          "line": 71
+        },
+        {
+          "kind": "structure",
+          "name": "CompiledContractSystem",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "verifyTerm",
+          "qualified_name_hint": "FormalChineseContract.verifyTerm",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "compiledEffect",
+          "qualified_name_hint": "FormalChineseContract.compiledEffect",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "projectChineseSummary",
+          "qualified_name_hint": "FormalChineseContract.projectChineseSummary",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "SidecarSystem.acceptBadge",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem.acceptBadge",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "SidecarSystem.execute",
+          "qualified_name_hint": "FormalChineseContract.SidecarSystem.execute",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "CompiledContractSystem.accept",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem.accept",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "CompiledContractSystem.execute",
+          "qualified_name_hint": "FormalChineseContract.CompiledContractSystem.execute",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "compiledEffect_honest_of_verify_true",
+          "qualified_name_hint": "FormalChineseContract.compiledEffect_honest_of_verify_true",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "verify_false_and_nonRenewal_of_selfReplay",
+          "qualified_name_hint": "FormalChineseContract.verify_false_and_nonRenewal_of_selfReplay",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "rt02CovertProse",
+          "qualified_name_hint": "FormalChineseContract.rt02CovertProse",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "rt02CleanBadgeTerm",
+          "qualified_name_hint": "FormalChineseContract.rt02CleanBadgeTerm",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "rt02SidecarSystem",
+          "qualified_name_hint": "FormalChineseContract.rt02SidecarSystem",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "sidecar_sticker_bypassed",
+          "qualified_name_hint": "FormalChineseContract.sidecar_sticker_bypassed",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "rt02_sidecar_bypass_witness",
+          "qualified_name_hint": "FormalChineseContract.rt02_sidecar_bypass_witness",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "prose_redefinition_inert",
+          "qualified_name_hint": "FormalChineseContract.prose_redefinition_inert",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "self_replay_spec_rejected_and_visible",
+          "qualified_name_hint": "FormalChineseContract.self_replay_spec_rejected_and_visible",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "what_you_read_is_what_executes",
+          "qualified_name_hint": "FormalChineseContract.what_you_read_is_what_executes",
+          "line": 509
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "inductive": 2,
+        "structure": 3,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8301847b0d974ab267a5a5b44f6a49486ac2cc94607b93377fad1380b7906332": {
       "byte_size": 11199,
       "line_count": 252,
@@ -397710,6 +398979,250 @@
         "abbrev": 4,
         "def": 1,
         "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "83266ec0b8a6b2b3b6f4834b56a24910e639d57949588fdb6b84da96a9363129": {
+      "byte_size": 46034,
+      "line_count": 840,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "outcomeSign",
+          "qualified_name_hint": "MultiObserverNoGo.outcomeSign",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "outcomeSign_sq",
+          "qualified_name_hint": "MultiObserverNoGo.outcomeSign_sq",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "outcomeSign_abs",
+          "qualified_name_hint": "MultiObserverNoGo.outcomeSign_abs",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "spin_tri_ineq_pos",
+          "qualified_name_hint": "MultiObserverNoGo.spin_tri_ineq_pos",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "spin_tri_ineq_neg",
+          "qualified_name_hint": "MultiObserverNoGo.spin_tri_ineq_neg",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "spin_tri_ineq_pos_rev",
+          "qualified_name_hint": "MultiObserverNoGo.spin_tri_ineq_pos_rev",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "spin_tri_ineq_neg_rev",
+          "qualified_name_hint": "MultiObserverNoGo.spin_tri_ineq_neg_rev",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "spin_quad_chsh_abs_le_two",
+          "qualified_name_hint": "MultiObserverNoGo.spin_quad_chsh_abs_le_two",
+          "line": 71
+        },
+        {
+          "kind": "structure",
+          "name": "OneFriendModel",
+          "qualified_name_hint": "MultiObserverNoGo.OneFriendModel",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "OneFriendModel.aliceMarginal",
+          "qualified_name_hint": "MultiObserverNoGo.OneFriendModel.aliceMarginal",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "OneFriendModel.bobMarginal",
+          "qualified_name_hint": "MultiObserverNoGo.OneFriendModel.bobMarginal",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "OneFriendModel.corr",
+          "qualified_name_hint": "MultiObserverNoGo.OneFriendModel.corr",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "OneFriendModel.chsh",
+          "qualified_name_hint": "MultiObserverNoGo.OneFriendModel.chsh",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_implies_noSignaling",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_implies_noSignaling",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_corr_zero_eq_friend",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_corr_zero_eq_friend",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_unobserved_ac_eq",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_unobserved_ac_eq",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_lf_chsh_le_two",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_lf_chsh_le_two",
+          "line": 191
+        },
+        {
+          "kind": "structure",
+          "name": "TwoFriendModel",
+          "qualified_name_hint": "MultiObserverNoGo.TwoFriendModel",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "TwoFriendModel.corr",
+          "qualified_name_hint": "MultiObserverNoGo.TwoFriendModel.corr",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "TwoFriendModel.chsh",
+          "qualified_name_hint": "MultiObserverNoGo.TwoFriendModel.chsh",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_corr00_on_11",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_corr00_on_11",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_corr01_on_11",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_corr01_on_11",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_corr10_on_11",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_corr10_on_11",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_lf_chsh_le_two",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_lf_chsh_le_two",
+          "line": 427
+        },
+        {
+          "kind": "structure",
+          "name": "ThreeSettingOneFriendModel",
+          "qualified_name_hint": "MultiObserverNoGo.ThreeSettingOneFriendModel",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "ThreeSettingOneFriendModel.corr",
+          "qualified_name_hint": "MultiObserverNoGo.ThreeSettingOneFriendModel.corr",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "prBoxThreeSettingProb",
+          "qualified_name_hint": "MultiObserverNoGo.prBoxThreeSettingProb",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "prBoxThreeSettingLF",
+          "qualified_name_hint": "MultiObserverNoGo.prBoxThreeSettingLF",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "lf_strictly_weaker_than_bell",
+          "qualified_name_hint": "MultiObserverNoGo.lf_strictly_weaker_than_bell",
+          "line": 526
+        },
+        {
+          "kind": "structure",
+          "name": "BellLocalThreeSettingModel",
+          "qualified_name_hint": "MultiObserverNoGo.BellLocalThreeSettingModel",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "BellLocalThreeSettingModel.toThreeSettingLF",
+          "qualified_name_hint": "MultiObserverNoGo.BellLocalThreeSettingModel.toThreeSettingLF",
+          "line": 567
+        },
+        {
+          "kind": "theorem",
+          "name": "bellLocal_threeSetting_chsh_le_two",
+          "qualified_name_hint": "MultiObserverNoGo.bellLocal_threeSetting_chsh_le_two",
+          "line": 666
+        },
+        {
+          "kind": "def",
+          "name": "signalingWithoutAOEProb",
+          "qualified_name_hint": "MultiObserverNoGo.signalingWithoutAOEProb",
+          "line": 812
+        },
+        {
+          "kind": "theorem",
+          "name": "signalingWithoutAOEProb_nonneg",
+          "qualified_name_hint": "MultiObserverNoGo.signalingWithoutAOEProb_nonneg",
+          "line": 816
+        },
+        {
+          "kind": "theorem",
+          "name": "signalingWithoutAOEProb_sum_one",
+          "qualified_name_hint": "MultiObserverNoGo.signalingWithoutAOEProb_sum_one",
+          "line": 821
+        },
+        {
+          "kind": "theorem",
+          "name": "hasLocalAgency_without_aoe_can_signal",
+          "qualified_name_hint": "MultiObserverNoGo.hasLocalAgency_without_aoe_can_signal",
+          "line": 826
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "structure": 4,
+        "theorem": 20
       },
       "textual_markers": {
         "sorry": [],
@@ -540390,6 +541903,149 @@
         "unsafe": []
       },
       "print_axioms_commands": 33
+    },
+    "b89a82b472d2658284f2fe9cbf8148eb66c76c858b45641290d03a2e29ce4002": {
+      "byte_size": 14273,
+      "line_count": 309,
+      "imports": [
+        "FormalChineseContract.ExecutableContract"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "XRayDiagnosis",
+          "qualified_name_hint": "FormalChineseContract.XRayDiagnosis",
+          "line": 25
+        },
+        {
+          "kind": "inductive",
+          "name": "LoweringOutcome",
+          "qualified_name_hint": "FormalChineseContract.LoweringOutcome",
+          "line": 34
+        },
+        {
+          "kind": "structure",
+          "name": "LoweringCandidate",
+          "qualified_name_hint": "FormalChineseContract.LoweringCandidate",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "hasFirewall2PosNode",
+          "qualified_name_hint": "FormalChineseContract.hasFirewall2PosNode",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "lowerWithXRay",
+          "qualified_name_hint": "FormalChineseContract.lowerWithXRay",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "LoweringOutcome.execute?",
+          "qualified_name_hint": "FormalChineseContract.LoweringOutcome.execute?",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "xray_never_executes_opaque_escape",
+          "qualified_name_hint": "FormalChineseContract.xray_never_executes_opaque_escape",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "xray_dichotomy",
+          "qualified_name_hint": "FormalChineseContract.xray_dichotomy",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "natBle",
+          "qualified_name_hint": "FormalChineseContract.natBle",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "natBle_true_of_le",
+          "qualified_name_hint": "FormalChineseContract.natBle_true_of_le",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_natBle_true",
+          "qualified_name_hint": "FormalChineseContract.le_of_natBle_true",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "takeSensorPrefix",
+          "qualified_name_hint": "FormalChineseContract.takeSensorPrefix",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "AlwaysPhysicallyTrue",
+          "qualified_name_hint": "FormalChineseContract.AlwaysPhysicallyTrue",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "postHorizonFailureTrace",
+          "qualified_name_hint": "FormalChineseContract.postHorizonFailureTrace",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "takeSensorPrefix_agree_postHorizon",
+          "qualified_name_hint": "FormalChineseContract.takeSensorPrefix_agree_postHorizon",
+          "line": 228
+        },
+        {
+          "kind": "inductive",
+          "name": "NormativeOrientation",
+          "qualified_name_hint": "FormalChineseContract.NormativeOrientation",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "NormativeOrientation.isShengSheng",
+          "qualified_name_hint": "FormalChineseContract.NormativeOrientation.isShengSheng",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "ContractValidLaw",
+          "qualified_name_hint": "FormalChineseContract.ContractValidLaw",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "contractValidLaw_paramIndep",
+          "qualified_name_hint": "FormalChineseContract.contractValidLaw_paramIndep",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_to_world_boundary_remains_empirical",
+          "qualified_name_hint": "FormalChineseContract.symbol_to_world_boundary_remains_empirical",
+          "line": 272
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 3,
+        "structure": 1,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "b8b96cdcd725b5657dbc1c8df04e2dddd23fd69f3a69b4942d7e73d44b4a51d1": {
       "byte_size": 25914,
@@ -686140,6 +687796,571 @@
         "def": 26,
         "inductive": 1,
         "theorem": 78
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ec83ce4997de76f87fb2b224261a826c2fd5d87e380f97d9bdab3ce6c9ae6474": {
+      "byte_size": 66244,
+      "line_count": 1246,
+      "imports": [
+        "MultiObserverNoGo.LocalFriendliness",
+        "OperationalSpace.Models.QuantumL3",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "InevitableLaws.WaveParticleComplementarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "sqrt_two_pos",
+          "qualified_name_hint": "MultiObserverNoGo.sqrt_two_pos",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "sqrt_two_sq",
+          "qualified_name_hint": "MultiObserverNoGo.sqrt_two_sq",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "sqrt_two_pow_sq",
+          "qualified_name_hint": "MultiObserverNoGo.sqrt_two_pow_sq",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_sq_real",
+          "qualified_name_hint": "MultiObserverNoGo.inv_sqrt_two_sq_real",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_sq_complex",
+          "qualified_name_hint": "MultiObserverNoGo.inv_sqrt_two_sq_complex",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "cnotFamily",
+          "qualified_name_hint": "MultiObserverNoGo.cnotFamily",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "cnotFamily_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.cnotFamily_isUnitary",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "cnotUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.cnotUnitary",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "cnotUnitary_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.cnotUnitary_isUnitary",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "cnotUnitary_hermitian",
+          "qualified_name_hint": "MultiObserverNoGo.cnotUnitary_hermitian",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "bellWithFriendInitKet",
+          "qualified_name_hint": "MultiObserverNoGo.bellWithFriendInitKet",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "ghzThreeQubitKet",
+          "qualified_name_hint": "MultiObserverNoGo.ghzThreeQubitKet",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "bellWithFriendInitKet_norm",
+          "qualified_name_hint": "MultiObserverNoGo.bellWithFriendInitKet_norm",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "ghzThreeQubitKet_norm",
+          "qualified_name_hint": "MultiObserverNoGo.ghzThreeQubitKet_norm",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "cnot_maps_bellWithFriendInit_to_ghz",
+          "qualified_name_hint": "MultiObserverNoGo.cnot_maps_bellWithFriendInit_to_ghz",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "ghzThreeQubitState",
+          "qualified_name_hint": "MultiObserverNoGo.ghzThreeQubitState",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "middleFriendBathUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.middleFriendBathUnitary",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "middleFriendBathUnitary_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.middleFriendBathUnitary_isUnitary",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "postFriendDephasedState",
+          "qualified_name_hint": "MultiObserverNoGo.postFriendDephasedState",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "postFriendDephasedState_mat_entry",
+          "qualified_name_hint": "MultiObserverNoGo.postFriendDephasedState_mat_entry",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendAliceObs",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendAliceObs",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendBobObs",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendBobObs",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendAliceObs_involution",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendAliceObs_involution",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendBobObs_involution",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendBobObs_involution",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "involutionOutcomeProj",
+          "qualified_name_hint": "MultiObserverNoGo.involutionOutcomeProj",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "involutionOutcomeProj_psd",
+          "qualified_name_hint": "MultiObserverNoGo.involutionOutcomeProj_psd",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "involutionOutcomeProj_sum",
+          "qualified_name_hint": "MultiObserverNoGo.involutionOutcomeProj_sum",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "involutionOutcomeProj_signed",
+          "qualified_name_hint": "MultiObserverNoGo.involutionOutcomeProj_signed",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendQuantumProb",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumProb",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendQuantumCorr",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCorr",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendQuantumCHSH",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCHSH",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumProb_corr_eq",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumProb_corr_eq",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "decoherenceFactor_conj_symm",
+          "qualified_name_hint": "MultiObserverNoGo.decoherenceFactor_conj_symm",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumCorr_00",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCorr_00",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumCorr_01",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCorr_01",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumCorr_10",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCorr_10",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriendQuantumCorr_11",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCorr_11",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_quantum_chsh_exact",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_quantum_chsh_exact",
+          "line": 407
+        },
+        {
+          "kind": "def",
+          "name": "oneFriendQuantumCHSHAlt",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriendQuantumCHSHAlt",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_quantum_chsh_alt_exact",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_quantum_chsh_alt_exact",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_quantum_chsh_alt_le_visibility",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_quantum_chsh_alt_le_visibility",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_quantum_chsh_le_visibility",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_quantum_chsh_le_visibility",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "isolatedBathFamily",
+          "qualified_name_hint": "MultiObserverNoGo.isolatedBathFamily",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "isolatedBathFamily_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.isolatedBathFamily_isUnitary",
+          "line": 474
+        },
+        {
+          "kind": "def",
+          "name": "isolatedBathState",
+          "qualified_name_hint": "MultiObserverNoGo.isolatedBathState",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_isolated_violates_lf",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_isolated_violates_lf",
+          "line": 481
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_quantum_refutes_lf",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_quantum_refutes_lf",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_lf_violation_threshold",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_lf_violation_threshold",
+          "line": 527
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_englert_broadcastability_restores_lf",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_englert_broadcastability_restores_lf",
+          "line": 541
+        },
+        {
+          "kind": "theorem",
+          "name": "oneFriend_englert_closes_both_chsh",
+          "qualified_name_hint": "MultiObserverNoGo.oneFriend_englert_closes_both_chsh",
+          "line": 565
+        },
+        {
+          "kind": "def",
+          "name": "rotCosPi8",
+          "qualified_name_hint": "MultiObserverNoGo.rotCosPi8",
+          "line": 592
+        },
+        {
+          "kind": "def",
+          "name": "rotSinPi8",
+          "qualified_name_hint": "MultiObserverNoGo.rotSinPi8",
+          "line": 593
+        },
+        {
+          "kind": "theorem",
+          "name": "rotCosPi8_sq",
+          "qualified_name_hint": "MultiObserverNoGo.rotCosPi8_sq",
+          "line": 595
+        },
+        {
+          "kind": "theorem",
+          "name": "rotSinPi8_sq",
+          "qualified_name_hint": "MultiObserverNoGo.rotSinPi8_sq",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "rotCos_mul_rotSin",
+          "qualified_name_hint": "MultiObserverNoGo.rotCos_mul_rotSin",
+          "line": 604
+        },
+        {
+          "kind": "def",
+          "name": "bobBasisRot",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "bobBasisRot_isHermitian",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot_isHermitian",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "bobBasisRot_sq",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot_sq",
+          "line": 627
+        },
+        {
+          "kind": "theorem",
+          "name": "bobBasisRot_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot_isUnitary",
+          "line": 643
+        },
+        {
+          "kind": "theorem",
+          "name": "rotCosPi8_sq_sub_sin_sq",
+          "qualified_name_hint": "MultiObserverNoGo.rotCosPi8_sq_sub_sin_sq",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "bobBasisRot_conj_Z_eq_B0",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot_conj_Z_eq_B0",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "bobBasisRot_conj_X_eq_B1",
+          "qualified_name_hint": "MultiObserverNoGo.bobBasisRot_conj_X_eq_B1",
+          "line": 669
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendCoherentKet",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendCoherentKet",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendCoherentKet_norm",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendCoherentKet_norm",
+          "line": 691
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendCoherentState",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendCoherentState",
+          "line": 709
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.kronecker_isUnitary",
+          "line": 714
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendBathUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendBathUnitary",
+          "line": 727
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendBathUnitary_isUnitary",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendBathUnitary_isUnitary",
+          "line": 733
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendDephasedState",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendDephasedState",
+          "line": 743
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendDephasedMat",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendDephasedMat",
+          "line": 754
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendDephasedState_mat_eq",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendDephasedState_mat_eq",
+          "line": 764
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendQuantumCorr",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCorr",
+          "line": 804
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendQuantumCHSH",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCHSH",
+          "line": 812
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumCorr_00",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCorr_00",
+          "line": 819
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumCorr_01",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCorr_01",
+          "line": 839
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumCorr_10",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCorr_10",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumCorr_11",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumCorr_11",
+          "line": 885
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_quantum_chsh_exact",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_quantum_chsh_exact",
+          "line": 921
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_quantum_chsh_real",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_quantum_chsh_real",
+          "line": 938
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_isolated_violates_lf",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_isolated_violates_lf",
+          "line": 952
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_symmetric_threshold",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_symmetric_threshold",
+          "line": 975
+        },
+        {
+          "kind": "def",
+          "name": "twoFriendQuantumProb",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumProb",
+          "line": 1003
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumProb_nonneg",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumProb_nonneg",
+          "line": 1012
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumProb_sum_one",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumProb_sum_one",
+          "line": 1025
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendDephasedState_quantum_chsh_exact",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendDephasedState_quantum_chsh_exact",
+          "line": 1048
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriendQuantumProb_corr_eq",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriendQuantumProb_corr_eq",
+          "line": 1066
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_quantum_refutes_lf",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_quantum_refutes_lf",
+          "line": 1107
+        },
+        {
+          "kind": "theorem",
+          "name": "twoFriend_one_sided_full_decoherence_kills_lf",
+          "qualified_name_hint": "MultiObserverNoGo.twoFriend_one_sided_full_decoherence_kills_lf",
+          "line": 1140
+        },
+        {
+          "kind": "theorem",
+          "name": "biased_bath_separates_oneFriend_and_twoFriend",
+          "qualified_name_hint": "MultiObserverNoGo.biased_bath_separates_oneFriend_and_twoFriend",
+          "line": 1175
+        },
+        {
+          "kind": "theorem",
+          "name": "wigner_reversal_entropy_accounting_bridge",
+          "qualified_name_hint": "MultiObserverNoGo.wigner_reversal_entropy_accounting_bridge",
+          "line": 1227
+        }
+      ],
+      "declaration_counts": {
+        "def": 27,
+        "theorem": 63
       },
       "textual_markers": {
         "sorry": [],
