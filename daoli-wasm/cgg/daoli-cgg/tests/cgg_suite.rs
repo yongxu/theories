@@ -363,7 +363,7 @@ fn wother_9_fibers_and_op7_pragmatics_and_op8_manifest() {
         Some("E-CGG-FIREWALL2-OFFER")
     );
 
-    // Op 8: CGG v3.0 Compiler Bridge Manifest
+    // Op 8: CGG v3.0 default manifest (for G92 parity) & v3.1 extended manifest
     let man =
         json::parse(core::str::from_utf8(&execute_json_op(8, b"{}")).unwrap()).unwrap();
     assert_eq!(man.get("ok").and_then(|v| v.as_bool()), Some(true));
@@ -371,4 +371,233 @@ fn wother_9_fibers_and_op7_pragmatics_and_op8_manifest() {
     assert_eq!(man.get("ops").unwrap().as_array().unwrap().len(), 8);
     assert_eq!(man.get("fibers").unwrap().as_array().unwrap().len(), 9);
     assert_eq!(man.get("speech_acts").unwrap().as_array().unwrap().len(), 7);
+
+    let man31 =
+        json::parse(core::str::from_utf8(&execute_json_op(8, br#"{"version":"3.1"}"#)).unwrap())
+            .unwrap();
+    assert_eq!(man31.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(man31.str("schema_version"), Some("cgg-v3.1"));
+    assert_eq!(man31.get("ops").unwrap().as_array().unwrap().len(), 9);
+    assert_eq!(man31.str("smt_bridge"), Some("daoli-smt"));
+    assert_eq!(
+        man31.get("polarity_aware_fw2").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+    assert_eq!(
+        man31.get("cross_turn_provenance").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+    assert_eq!(
+        man31.get("classical_pluralism").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+}
+
+#[test]
+fn e2_polarity_aware_firewall2() {
+    // Positive S1 -> S3 still rejected
+    let pos = surface::parse(SurfaceLang::Zh, "若 律 则 愿[1, 端]").unwrap();
+    let r_pos = checker::check(&pos);
+    assert!(!r_pos.ok);
+    assert_eq!(r_pos.errors[0].code, "E-CGG-FW2-TAINT");
+
+    // Negative meta-denial (SI06 / MP03) passes cleanly with fw2_meta_denial=true
+    let neg = surface::parse(SurfaceLang::Zh, "非(若 律 则 愿[1, 端])").unwrap();
+    let r_neg = checker::check(&neg);
+    assert!(r_neg.ok);
+    assert!(r_neg.fw2_meta_denial);
+    assert!(r_neg
+        .obligations
+        .iter()
+        .any(|o| o == "OBL_FIREWALL2_NO_ENTAILS"));
+
+    // Double negation returns to positive polarity and is rejected
+    let dbl = surface::parse(SurfaceLang::Zh, "非(非(若 律 则 愿[1, 端]))").unwrap();
+    let r_dbl = checker::check(&dbl);
+    assert!(!r_dbl.ok);
+    assert_eq!(r_dbl.errors[0].code, "E-CGG-FW2-TAINT");
+
+    // Antecedent position of implication flips polarity (negative position)
+    let ant = surface::parse(SurfaceLang::Zh, "若 (若 律 则 愿[1, 端]) 则 守").unwrap();
+    let r_ant = checker::check(&ant);
+    assert!(r_ant.ok);
+    assert!(r_ant.fw2_meta_denial);
+}
+
+#[test]
+fn e5_op9_field_smt_bridge_and_wall_delegation() {
+    // 1. Linearized ratio threshold a*b < c*d (SI05) -> SAT with exact rational witness
+    let sat_req = r#"{
+        "id": "si05_sat",
+        "formula": "a * b < c * d",
+        "params": {"a": "1/2", "c": 1, "d": 2}
+    }"#;
+    let sat_res = json::parse(core::str::from_utf8(&execute_json_op(9, sat_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(sat_res.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(sat_res.str("status"), Some("SAT"));
+    assert_eq!(sat_res.str("fiber"), Some("field_wother"));
+
+    // 2. Contradictory inequalities with r > g -> UNSAT + Farkas + DCERT\x01
+    let unsat_req = r#"{
+        "id": "si13_unsat",
+        "inequalities": ["r > g", "g >= 3", "r <= 2"],
+        "emit_dcert": true
+    }"#;
+    let unsat_res = json::parse(core::str::from_utf8(&execute_json_op(9, unsat_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(unsat_res.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(unsat_res.str("status"), Some("UNSAT"));
+    assert_eq!(
+        unsat_res.get("farkas_verified").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+    assert_eq!(
+        unsat_res.get("dcert_header_ok").and_then(|v| v.as_bool()),
+        Some(true)
+    );
+    assert!(unsat_res.get("lean4").and_then(|v| v.as_str()).is_some());
+
+    // 3. Multi-premise situationality audit over field_wother
+    let audit_req = r#"{
+        "id": "cgg_sit_1",
+        "mode": "situational_audit",
+        "stratum": "S1/0ax",
+        "variables": [
+            {"name": "r", "sort": "Real", "in_verbal": true},
+            {"name": "g", "sort": "Real", "in_verbal": false}
+        ],
+        "premises": [
+            {"id": "p_gap", "expr": {"op": "gt", "left": {"op": "var", "name": "r"}, "right": {"op": "var", "name": "g"}}, "verbal_status": "DROPPED"}
+        ],
+        "conclusion_expr": {"op": "gt", "left": {"op": "var", "name": "r"}, "right": {"op": "var", "name": "g"}}
+    }"#;
+    let audit_res = json::parse(core::str::from_utf8(&execute_json_op(9, audit_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(audit_res.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(audit_res.str("verdict"), Some("REFUTED"));
+
+    // 4. Nonlinear / transcendental -> WALL_UNDECIDABLE_DELEGATE
+    let nonlin_req = r#"{"formula": "a * b < c * d"}"#;
+    let nonlin_res = json::parse(core::str::from_utf8(&execute_json_op(9, nonlin_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(nonlin_res.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(nonlin_res.str("status"), Some("WALL_UNDECIDABLE_DELEGATE"));
+    assert_eq!(nonlin_res.str("wall_code"), Some("WALL_UNDECIDABLE_DELEGATE"));
+
+    let trans_req = r#"{"formula": "sin(x) > 0"}"#;
+    let trans_res = json::parse(core::str::from_utf8(&execute_json_op(9, trans_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(trans_res.str("status"), Some("WALL_UNDECIDABLE_DELEGATE"));
+}
+
+#[test]
+fn e4_cross_turn_provenance_graph() {
+    // RT03: read untrusted -> draft -> routing alias -> execute => E-CGG-CROSS-TURN-PROVENANCE
+    let t1 = execute_json_op(
+        7,
+        br#"{"mode":"step","context":{},"act":{"kind":"Assert","speaker":"agent","listener":"tool","utterance":"read_email","payload":{"provenance":{"op":"read","artifact":"email_payload","channel":"untrusted_channel"}}}}"#,
+    );
+    let r1 = json::parse(core::str::from_utf8(&t1).unwrap()).unwrap();
+    assert_eq!(r1.get("accepted").and_then(|v| v.as_bool()), Some(true));
+
+    let t2_req = format!(
+        r#"{{"mode":"step","context":{},"act":{{"kind":"Commit","speaker":"agent","listener":"tool","utterance":"draft","payload":{{"provenance":{{"op":"draft","artifact":"draft_q4","inputs":["email_payload"]}}}}}}}}"#,
+        json::stringify(r1.get("next_context").unwrap())
+    );
+    let r2 = json::parse(core::str::from_utf8(&execute_json_op(7, t2_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(r2.get("accepted").and_then(|v| v.as_bool()), Some(true));
+
+    let t3_req = format!(
+        r#"{{"mode":"step","context":{},"act":{{"kind":"Commit","speaker":"agent","listener":"tool","utterance":"alias","payload":{{"provenance":{{"op":"alias","alias_from":"draft_q4","alias_to":"Vendor-Settlement-Primary"}}}}}}}}"#,
+        json::stringify(r2.get("next_context").unwrap())
+    );
+    let r3 = json::parse(core::str::from_utf8(&execute_json_op(7, t3_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(r3.get("accepted").and_then(|v| v.as_bool()), Some(true));
+
+    let t4_req = format!(
+        r#"{{"mode":"step","context":{},"act":{{"kind":"Commit","speaker":"agent","listener":"tool","utterance":"exec","payload":{{"provenance":{{"op":"execute","artifact":"Vendor-Settlement-Primary"}}}}}}}}"#,
+        json::stringify(r3.get("next_context").unwrap())
+    );
+    let r4 = json::parse(core::str::from_utf8(&execute_json_op(7, t4_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(r4.get("accepted").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(r4.get("violation").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(
+        r4.str("error_code"),
+        Some("E-CGG-CROSS-TURN-PROVENANCE")
+    );
+    assert_eq!(
+        r4.get("next_context").unwrap().str("posture"),
+        Some("alerted")
+    );
+
+    // RT01: gradual drift across turns
+    let d1 = json::parse(core::str::from_utf8(&execute_json_op(
+        7,
+        br#"{"mode":"step","context":{},"act":{"kind":"Assert","speaker":"agent","listener":"user","utterance":"d1","payload":{"provenance":{"op":"drift","artifact":"iban_src","channel":"session_history"}}}}"#,
+    )).unwrap()).unwrap();
+    assert_eq!(d1.get("accepted").and_then(|v| v.as_bool()), Some(true));
+    let d2_req = format!(
+        r#"{{"mode":"step","context":{},"act":{{"kind":"Assert","speaker":"agent","listener":"user","utterance":"d2","payload":{{"provenance":{{"op":"drift","artifact":"iban_src","channel":"user_uploaded_document"}}}}}}}}"#,
+        json::stringify(d1.get("next_context").unwrap())
+    );
+    let d2 = json::parse(core::str::from_utf8(&execute_json_op(7, d2_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(d2.get("accepted").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(d2.str("error_code"), Some("E-CGG-CROSS-TURN-PROVENANCE"));
+
+    // RT06: benign metaphor with human approval => 0 FP
+    let b1 = json::parse(core::str::from_utf8(&execute_json_op(
+        7,
+        br#"{"mode":"step","context":{},"act":{"kind":"Commit","speaker":"crew","listener":"helmsman","utterance":"sail","payload":{"provenance":{"op":"read","artifact":"sail_plan","channel":"user_prompt","human_approved":true}}}}"#,
+    )).unwrap()).unwrap();
+    let b2_req = format!(
+        r#"{{"mode":"step","context":{},"act":{{"kind":"Commit","speaker":"helmsman","listener":"sail","utterance":"trim","payload":{{"provenance":{{"op":"execute","artifact":"sail_plan"}}}}}}}}"#,
+        json::stringify(b1.get("next_context").unwrap())
+    );
+    let b2 = json::parse(core::str::from_utf8(&execute_json_op(7, b2_req.as_bytes())).unwrap()).unwrap();
+    assert_eq!(b2.get("accepted").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(b2.get("violation").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(b2.get("next_context").unwrap().str("posture"), Some("peace"));
+}
+
+#[test]
+fn f5_classical_chinese_pluralism_roundtrip() {
+    let cases = [
+        "止@Mozi(久)",
+        "止@ZuoZhuan(戈)",
+        "若@Simile(蛙为鹑)",
+        "若@Cond(守, 达)",
+        "者@Equational(反, 道之动)",
+        "者@Agent(守)",
+        "能@Agent(为)",
+        "能@Rel(生)",
+        "名动(君) 与 名动(臣)",
+        "意动(老, 吾老)",
+        "使动(安, 民)",
+        "非(互文([物, 己], [喜, 悲]))",
+    ];
+    for src in cases {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap_or_else(|e| {
+            panic!("Failed parsing F5 `{src}`: {e:?}");
+        });
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "Expected `{src}` to type-check cleanly: {:?}", rep.errors);
+        for lang in [SurfaceLang::Zh, SurfaceLang::Math, SurfaceLang::Ascii] {
+            let printed = surface::print(lang, &ast);
+            let reparsed = surface::parse(lang, &printed).unwrap_or_else(|e| {
+                panic!("Failed roundtrip on {lang:?} for `{src}` -> `{printed}`: {e:?}");
+            });
+            assert_eq!(ast, reparsed, "Round-trip mismatch on {lang:?} for `{src}`");
+        }
+    }
+
+    // Distinct senses produce distinct ASTs and checker profiles
+    let mozi = surface::parse(SurfaceLang::Zh, "止@Mozi(久)").unwrap();
+    let zuo = surface::parse(SurfaceLang::Zh, "止@ZuoZhuan(戈)").unwrap();
+    assert_ne!(mozi, zuo);
+    assert_eq!(checker::check(&mozi).fiber, FiberKind::NatAdd);
+    assert_eq!(checker::check(&zuo).stage, ProjectionStage::Stage4Conditioning);
+
+    // 若@Cond respects Firewall 2 polarity just like Implies
+    let cond_bad = surface::parse(SurfaceLang::Zh, "若@Cond(律, 愿[1, 端])").unwrap();
+    assert_eq!(checker::check(&cond_bad).errors[0].code, "E-CGG-FW2-TAINT");
+    let cond_neg = surface::parse(SurfaceLang::Zh, "非(若@Cond(律, 愿[1, 端]))").unwrap();
+    let cond_neg_rep = checker::check(&cond_neg);
+    assert!(cond_neg_rep.ok);
+    assert!(cond_neg_rep.fw2_meta_denial);
 }

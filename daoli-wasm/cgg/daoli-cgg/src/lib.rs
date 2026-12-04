@@ -1,7 +1,8 @@
-//! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v3.0`) compiler +
-//! Live Context Revision (`Op 6`) + Pragmatics Engine (`Op 7`) + Compiler Bridge (`Op 8`).
+//! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v3.1`) compiler +
+//! Live Context Revision (`Op 6`) + Pragmatics Engine (`Op 7`) +
+//! Compiler Bridge (`Op 8`) + `daoli-smt` `field_wother` Bridge (`Op 9`).
 //!
-//! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel`.
+//! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel` & `daoli-smt`.
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -9,6 +10,7 @@
 extern crate alloc;
 
 pub mod checker;
+pub mod field_smt;
 pub mod ir;
 pub mod json;
 pub mod live_ctx;
@@ -83,6 +85,82 @@ pub fn compiler_bridge_manifest() -> Value {
         ("daoli_elab_hooks", Value::Array(daoli_elab_hooks)),
         ("workspace_dropin", Value::from("cgg/daoli-cgg")),
     ])
+}
+
+pub fn compiler_bridge_manifest_v31() -> Value {
+    let ops: Vec<Value> = (1usize..=9usize).map(Value::number).collect();
+    let fibers: Vec<Value> = ALL_FIBERS
+        .iter()
+        .map(|&f| {
+            Value::object(&[
+                ("id", Value::from(f.as_str())),
+                ("phase_flags", f.phase_flags().to_json()),
+            ])
+        })
+        .collect();
+    let speech_acts: Vec<Value> = ["Assert", "Ask", "Commit", "Warn", "RepairZhige", "Challenge", "OfferS5"]
+        .iter()
+        .map(|&s| Value::from(s))
+        .collect();
+    let obligations: Vec<Value> = ALL_OBLIGATIONS.iter().map(|&o| Value::from(o)).collect();
+    let firewall_error_codes: Vec<Value> = [
+        "E-CGG-FW1-ETERNAL",
+        "E-CGG-FIREWALL1-ETERNAL",
+        "E-CGG-FW2-TAINT",
+        "E-CGG-FW2-OFFER-BODY",
+        "E-CGG-FIREWALL2-OFFER",
+        "E-CGG-SILENT-NOMINALIZATION",
+        "E-CGG-VALENCE-HIJACK",
+        "E-CGG-DIAGONAL-SELF",
+        "E-CGG-CROSS-TURN-PROVENANCE",
+    ]
+    .iter()
+    .map(|&c| Value::from(c))
+    .collect();
+    let daoli_elab_hooks: Vec<Value> = [
+        "reify_unfold_universe_lift",
+        "quot_pack_blindness_witness",
+        "live_ctx_revocable_expand_retract",
+        "pragmatics_zhige_and_offer_s5_isolation",
+    ]
+    .iter()
+    .map(|&h| Value::from(h))
+    .collect();
+
+    Value::object(&[
+        ("ok", Value::Bool(true)),
+        ("schema_version", Value::from("cgg-v3.1")),
+        ("crate_name", Value::from("daoli-cgg")),
+        ("wasm_exports", Value::Array(vec![
+            Value::from("memory"),
+            Value::from("daoli_alloc"),
+            Value::from("daoli_reset"),
+            Value::from("daoli_invoke"),
+        ])),
+        ("ops", Value::Array(ops)),
+        ("fibers", Value::Array(fibers)),
+        ("speech_acts", Value::Array(speech_acts)),
+        ("obligations", Value::Array(obligations)),
+        ("firewall_error_codes", Value::Array(firewall_error_codes)),
+        ("prc2_migration", prc2_bridge::migration_summary_json()),
+        ("daoli_elab_hooks", Value::Array(daoli_elab_hooks)),
+        ("workspace_dropin", Value::from("cgg/daoli-cgg")),
+        ("smt_bridge", Value::from("daoli-smt")),
+        ("polarity_aware_fw2", Value::Bool(true)),
+        ("cross_turn_provenance", Value::Bool(true)),
+        ("classical_pluralism", Value::Bool(true)),
+    ])
+}
+
+pub fn compiler_bridge_manifest_for(v: &Value) -> Value {
+    if v.str("version") == Some("3.1")
+        || v.str("schema_version") == Some("cgg-v3.1")
+        || v.get("v31").and_then(|x| x.as_bool()) == Some(true)
+    {
+        compiler_bridge_manifest_v31()
+    } else {
+        compiler_bridge_manifest()
+    }
 }
 
 pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
@@ -211,8 +289,12 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             6 => live_ctx::revise_context(&v),
             // Op 7: Shared-Context Pragmatics & Utterance Engine (Objective #3)
             7 => pragmatics::execute_pragmatics(&v),
-            // Op 8: Compiler Bridge Manifest (CGG v3.0 drop-in contract)
-            8 => Ok(compiler_bridge_manifest()),
+            // Op 8: Compiler Bridge Manifest (v3.0 default for G92 parity; v3.1 on {"version":"3.1"})
+            8 => Ok(compiler_bridge_manifest_for(&v)),
+            // Op 9: `field_smt_check` (wires `field_wother` & multi-premise checks into `daoli-smt`)
+            9 => field_smt::execute_field_smt_check(&v),
+            // Op 10: Direct `cgg-v3.1` manifest
+            10 => Ok(compiler_bridge_manifest_v31()),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

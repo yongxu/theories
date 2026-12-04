@@ -5,4 +5,6 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+daoli-core = { path = "../../crates/daoli-core" }
 daoli-kernel = { path = "../../crates/daoli-kernel" }
+daoli-smt = { path = "../../crates/daoli-smt" }
