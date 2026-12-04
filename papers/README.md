@@ -6,7 +6,7 @@
 
 ---
 
-## 一、论文总目录（Papers 1–13）
+## 一、论文总目录（Papers 1–14）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -23,8 +23,9 @@
 | **Paper 11** | *Why Complex Numbers, Which Spaces, What Situations, and Where Projections Arise* | EN | 复数的操作必要性、空间层级、区分情境与投影分类（`CFP2`） | `CFP2` · **`on_main`** | [complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md](complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md) | `papers/complex-spaces-situations-and-projections/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | EN | 波粒互补、不确定性、普朗克辐射、视界热力学与算术信息损失（`CFP3`） | `CFP3` · **`on_main`** | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) | `papers/inevitable-laws-and-information-loss/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 13** | **进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究** | ZH | `EvolutionaryWay`（`45` 条手写定理，其中 `39` 条公开），长视界生态选择、良知内化与异化机制（`36/36` 条引证） | `ES1` · **`on_main`** | [evolution-selecting-the-way-and-conscience/paper-zh.md](evolution-selecting-the-way-and-conscience/paper-zh.md) | `papers/evolution-selecting-the-way-and-conscience/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 14** | **从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事** | ZH | `EA1+EA2+EA3` 三部曲统一综合（`113` 条定理、`2,720` 预注册实验局、`38/38` 跨包锚点，冻结稿内工作标签为 Paper 11） | `EA4` · **`on_main`** | [from-affective-attractors-to-interconnected-becoming/paper-zh.md](from-affective-attractors-to-interconnected-becoming/paper-zh.md) | `papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–13 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 13 篇论文与绑定收据。)*
+*(注：Papers 1–14 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 14 篇论文与绑定收据。)*
 
 ---
 

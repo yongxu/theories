@@ -211,6 +211,22 @@
       "manifest": "papers/evolution-selecting-the-way-and-conscience/citations.json",
       "verifier": "papers/evolution-selecting-the-way-and-conscience/verify_citations.py",
       "notes": "The frozen standalone manuscript carries the pre-catalog working label Paper 11. HC-TRAIN-12 registers ES1 at series number 13 after CFP2 (Paper 11) and CFP3 (Paper 12). Its 36 anchors bind to the EvolutionaryWay receipt."
+    },
+    {
+      "id": "paper14",
+      "series_number": 14,
+      "title": "从情绪与心智吸引子到缘起共舞：局部理性、无我边界与生生不息的完整形式化叙事",
+      "language": "zh",
+      "row": "EA4",
+      "status": "on_main",
+      "directory": "papers/from-affective-attractors-to-interconnected-becoming",
+      "manuscripts": [
+        "papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/from-affective-attractors-to-interconnected-becoming/citations.json",
+      "verifier": "papers/from-affective-attractors-to-interconnected-becoming/verify_citations.py",
+      "notes": "Unified 3-act synthesis of EA1+EA2+EA3 (113 Lean theorems, 2,720 pre-registered lab episodes, 38/38 verified anchors across 6 Lean files & 3 receipts, Astra R19 ACCEPT). The frozen standalone manuscript carries pre-catalog working label Paper 11; HC-TRAIN-13 registers EA4 at series_number 14 behind CFP2 (Paper 11), CFP3 (Paper 12), and ES1 (Paper 13)."
     }
   ]
 }
