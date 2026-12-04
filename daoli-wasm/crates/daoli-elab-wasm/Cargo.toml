@@ -1,0 +1,14 @@
+[package]
+name = "daoli-elab-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure zero-WASI zero-float wasm32 wrapper for daoli-elab"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+daoli-elab = { path = "../daoli-elab" }
+daoli-kernel = { path = "../daoli-kernel" }
+daoli-core = { path = "../daoli-core" }
