@@ -203,12 +203,6 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
-    'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json', DATA + 'daoli-rosetta.json',
-                            'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
-                            'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
-                            'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
-                            'theories/becoming/DAOLI-*.zh.md', LEAN + '/**/*.lean',
-                            LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
     'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
                                    LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
                                    LEAN + '/compiler-target/check_compiler_target.py',
