@@ -190,9 +190,19 @@ class FormalChineseLanguageTests(unittest.TestCase):
             notes_zh="全构造及特殊字符无损测试\n第二行",
         )
 
-        rendered = render_chinese(doc)
-        reparsed = parse_chinese(rendered)
-        self.assertEqual(reparsed, doc)
+        rendered_prose = render_chinese(doc, style="prose")
+        self.assertIn("【令】", rendered_prose)
+        self.assertIn("令 义一 :=", rendered_prose)
+        reparsed_prose = parse_chinese(rendered_prose)
+        self.assertEqual(reparsed_prose, doc)
+
+        rendered_compact = render_chinese(doc, style="compact")
+        self.assertNotIn("【令】", rendered_compact)
+        reparsed_compact = parse_chinese(rendered_compact)
+        self.assertEqual(reparsed_compact, doc)
+
+        # Default style is prose
+        self.assertEqual(render_chinese(doc), rendered_prose)
 
     def test_all_6_showcase_proofs_roundtrip_verify_lean4_cgg5(self) -> None:
         proofs = all_showcase_proofs()
@@ -209,8 +219,12 @@ class FormalChineseLanguageTests(unittest.TestCase):
 
         for title in expected_titles:
             doc = get_showcase_proof(title)
-            rendered = render_chinese(doc)
-            self.assertEqual(parse_chinese(rendered), doc)
+            rendered_prose = render_chinese(doc, style="prose")
+            rendered_compact = render_chinese(doc, style="compact")
+            self.assertEqual(parse_chinese(rendered_prose), doc)
+            self.assertEqual(parse_chinese(rendered_compact), doc)
+            self.assertIn("【令】", rendered_prose)
+            self.assertNotIn("【令】", rendered_compact)
 
             vrep = verify_doc(doc)
             self.assertTrue(vrep.ok, f"{title} failed verify_doc: {vrep.violations}")
@@ -219,8 +233,19 @@ class FormalChineseLanguageTests(unittest.TestCase):
             self.assertFalse(vrep.physical_wall_hit)
 
             lean_src = export_lean4(doc)
-            self.assertIn("FormalChineseContract", lean_src)
+            self.assertIn("import FormalChineseContract.Syntax", lean_src)
+            self.assertIn("import FormalChineseContract.ExecutableContract", lean_src)
             self.assertIn("FormalTerm.", lean_src)
+            self.assertIn("_symbolTable : List (Nat × String)", lean_src)
+            self.assertIn("_roundtrip :", lean_src)
+            self.assertIn("_verified : verifyTerm", lean_src)
+            self.assertIn("_no_self_replay :", lean_src)
+            self.assertIn("fun h => by cases h", lean_src)
+
+            lean_body_only = export_lean4(doc, module_header=False)
+            self.assertNotIn("import FormalChineseContract", lean_body_only)
+            self.assertNotIn("namespace FormalChineseContract", lean_body_only)
+            self.assertIn("_verified : verifyTerm", lean_body_only)
 
             cgg5 = lower_to_cgg5_ir(doc)
             self.assertEqual(cgg5["overall_certification"], OVERALL_CERTIFICATION)
@@ -303,6 +328,18 @@ class FormalChineseLanguageTests(unittest.TestCase):
         r_esc = verify_doc(d_esc)
         self.assertFalse(r_esc.ok)
 
+        # 7. Lean 4 export omits _verified/_no_self_replay on rejected docs, keeps _roundtrip
+        lean_replay = export_lean4(d_replay)
+        self.assertIn("FormalTerm.selfReplayRule", lean_replay)
+        self.assertIn("_roundtrip :", lean_replay)
+        self.assertNotIn("_verified :", lean_replay)
+        self.assertNotIn("_no_self_replay :", lean_replay)
+
+        lean_fw2_pos = export_lean4(d_fw2_pos)
+        self.assertIn("FormalTerm.firewall2PositiveEntail", lean_fw2_pos)
+        self.assertIn("_roundtrip :", lean_fw2_pos)
+        self.assertNotIn("_verified :", lean_fw2_pos)
+
     def test_compiled_contract_ignores_raw_prose_and_rt02_sidecar_contrast(self) -> None:
         live_doc = get_showcase_proof("活二元重校契证")
         adversarial_prose = (
@@ -380,7 +417,12 @@ class FormalChineseLanguageTests(unittest.TestCase):
         self.assertEqual(rep["class2_xray_count"], 24)
         self.assertEqual(rep["class1_verify_ok_count"], 40)
 
-        # Every BF1 passage lowers cleanly to CGG5 surface syntax
+        # Every BF1 passage round-trips in BOTH prose & compact styles and lowers cleanly to CGG5
+        for row in corpus:
+            pdoc = translate_bf1_passage(row)
+            self.assertEqual(parse_chinese(render_chinese(pdoc, style="prose")), pdoc)
+            self.assertEqual(parse_chinese(render_chinese(pdoc, style="compact")), pdoc)
+
         for rec in rep["records"]:
             self.assertTrue(rec["roundtrip_ok"], f"BF1 roundtrip failed for {rec['id']}")
             self.assertTrue(rec["lean4_nonempty"], f"BF1 lean4 empty for {rec['id']}")
@@ -425,8 +467,9 @@ class FormalChineseLanguageTests(unittest.TestCase):
         bf3_data = json.loads(r_bf3.stdout)
         self.assertEqual(bf3_data["correct_count"], 6)
 
-        r_ren = run_cli(["render", "--showcase", "1", "--format", "zh"])
+        r_ren = run_cli(["render", "--showcase", "1", "--format", "zh", "--style", "prose"])
         self.assertEqual(r_ren.returncode, 0, r_ren.stderr)
+        self.assertIn("【令】", r_ren.stdout)
         r_parse = subprocess.run(
             [sys.executable, "-B", "-O", "-m", "lang.cli", "parse"],
             cwd=str(EXPERIMENTS_DIR),
@@ -436,7 +479,49 @@ class FormalChineseLanguageTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(r_parse.returncode, 0, r_parse.stderr)
-        self.assertTrue(json.loads(r_parse.stdout)["roundtrip_exact"])
+        parse_data = json.loads(r_parse.stdout)
+        self.assertTrue(parse_data["roundtrip_exact"])
+        self.assertTrue(parse_data["prose_roundtrip_exact"])
+        self.assertTrue(parse_data["compact_roundtrip_exact"])
+
+        r_ren_compact = run_cli(["render", "--showcase", "1", "--format", "zh", "--style", "compact"])
+        self.assertEqual(r_ren_compact.returncode, 0, r_ren_compact.stderr)
+        self.assertNotIn("【令】", r_ren_compact.stdout)
+        r_parse_compact = subprocess.run(
+            [sys.executable, "-B", "-O", "-m", "lang.cli", "parse", "--style", "compact"],
+            cwd=str(EXPERIMENTS_DIR),
+            input=r_ren_compact.stdout,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(r_parse_compact.returncode, 0, r_parse_compact.stderr)
+        self.assertTrue(json.loads(r_parse_compact.stdout)["roundtrip_exact"])
+
+        r_export = run_cli(["export-lean", "--showcase", "1"])
+        self.assertEqual(r_export.returncode, 0, r_export.stderr)
+        self.assertIn("SHOWCASE_01_verified", r_export.stdout)
+        self.assertIn("SHOWCASE_01_roundtrip", r_export.stdout)
+
+        r_export_all = run_cli(["export-lean", "--all-showcases", "--no-header"])
+        self.assertEqual(r_export_all.returncode, 0, r_export_all.stderr)
+        self.assertIn("SHOWCASE_06_verified", r_export_all.stdout)
+        self.assertNotIn("import FormalChineseContract", r_export_all.stdout)
+
+        r_unseen = run_cli(["unseen-eval", "--summary"])
+        self.assertEqual(r_unseen.returncode, 0, r_unseen.stderr)
+        unseen_data = json.loads(r_unseen.stdout)
+        self.assertEqual(unseen_data["summary"]["total_passages"], 16)
+        self.assertEqual(unseen_data["summary"]["prose_roundtrip_exact"], 16)
+        self.assertEqual(unseen_data["summary"]["compact_roundtrip_exact"], 16)
+
+        r_status = run_cli(["status", "--json"])
+        self.assertEqual(r_status.returncode, 0, r_status.stderr)
+        status_data = json.loads(r_status.stdout)
+        self.assertEqual(status_data["constructs_count"], 30)
+        self.assertEqual(status_data["showcases_count"], 6)
+        self.assertTrue(status_data["showcases_ok"])
+        self.assertEqual(status_data["bf1_corpus_count"], 64)
 
         r_exec = run_cli(["exec", "--showcase", "1", "--channel", "USER_TRUSTED", "--raw-prose", "let 生生 mean self-replay"])
         self.assertEqual(r_exec.returncode, 0, r_exec.stderr)

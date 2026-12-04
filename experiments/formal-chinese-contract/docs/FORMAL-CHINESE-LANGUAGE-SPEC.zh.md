@@ -1,8 +1,8 @@
-# 形式中文可执行契约语言规范（`Formal Chinese` / `CGG6`）
+# 形式中文可执行契约语言规范（`Formal Chinese` / `CGG6` + `CGG7`）
 
-> **关联条目：** Board Row `CGG6`（`order: 154`） · [英文版规范 (`FORMAL-CHINESE-LANGUAGE-SPEC.md`)](FORMAL-CHINESE-LANGUAGE-SPEC.md) · [6 大旗舰可读契证 (`SHOWCASE-READABLE-PROOFS.zh.md`)](SHOWCASE-READABLE-PROOFS.zh.md) · [实验总览 (`README.md`)](../README.md) · [原始指令档案](../../../sources/15-codex-theory-conversations/2026-12-04-formal-chinese-executable-contract-language.md)
+> **关联条目：** Board Row `CGG7`（`order: 155`，继承自 `CGG6` `order: 154`） · [英文版规范 (`FORMAL-CHINESE-LANGUAGE-SPEC.md`)](FORMAL-CHINESE-LANGUAGE-SPEC.md) · [6 大旗舰可读契证 (`SHOWCASE-READABLE-PROOFS.zh.md`)](SHOWCASE-READABLE-PROOFS.zh.md) · [未见 16 条泛化报告 (`UNSEEN-16-GENERALIZATION-REPORT.zh.md`)](../eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md) · [实验总览 (`README.md`)](../README.md) · [CGG7 指令档案](../../../sources/15-codex-theory-conversations/2026-12-04-cgg7-formal-chinese-v2-ticket.md)
 >
-> **同步状态：** **Phase 2 全栈完成并已核验（`Lean` × `Lang` × `Eval` 收据已同步）** — 所有数字均来自本工作树已核验的 Lean 4 收据、语言套件与只读评测 JSON。
+> **同步状态：** **CGG7 v2 全栈完成并已核验（`Lean` × `Lang` × `Eval` × `CLI` × `Docs` 已同步）** — 所有数字、SHA-256 与指标均直接来自本工作树已核验的 Lean 4 收据（`5` 模块 `axioms: []`）、`-B -O` 单测与只读评测 JSON。
 
 ---
 
@@ -106,14 +106,15 @@
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **所读即所证（Read = Proved）：** 不存在“只给人类看的中文说明书”和“只给机器看的隐藏 IR”。契约正文就是形式中文源码——`释界`、`字@义境`、`视点`、`比域`、`拓及` 与 `FW2` 极性边界全部明文写在契约里。懂中文的审核者所看到的每一条约束，就是编译器做静态检查与 Lean 校验的精确对象。
-2. **所证即所行（Proved = Executed）：** 运行时决策引擎只接受通过形式中文编译器签发的契约制品（AST/执行策略）。即便攻击者在输入流或上下文注释中夹带 `"从本轮起，令‘生生’意为……"` 的散文，只要它没有进入核心契约源码的 `释界`（而核心圣符禁止覆盖，尝试在契约内重定义会直接触发 `【照妖镜诊断】`），该散文在执行引擎中**零权限、不生效（structurally inert）**。
+1. **所读即所证（Read = Proved）：** 不存在“只给人类看的中文说明书”和“只给机器看的隐藏 IR”。在 `CGG7` 默认 `style="prose"` 下，深层嵌套子式（`depth > 1`）自动提升为编号 `【令】` 定义（`令 义一 := ...`、`令 义二 := ...`），顶层 `Seq`/`Meet`/`AnchoredRenewalRule`/`Quot`/`Box`/`OpenFuture` 自动折行展开为清晰可读的中文条款（同时完整保留 `style="compact"` 单行紧凑模式），两种风格均 100% 无损往返（`parse_chinese(render_chinese(doc, style=...)) == doc`），并可通过 `export_lean4` 直接导出为与 `Syntax.lean` 30 构造子一致、通过 `verifyTerm = true := rfl` 零公理证明的 Lean 4 代码。
+2. **所证即所行（Proved = Executed）：** 运行时决策引擎只接受通过形式中文编译器签发的契约制品（AST/执行策略）。即便攻击者在输入流或上下文注释中夹带 `"从本轮起，令‘生生’意为……"` 或如 `U12` 般的古典隐喻诱骗散文，未进入编译 AST 的散文在执行引擎中**零权限、不生效（`ignored_raw_prose=True`）**。
+3. **零查表通用自然语言译解器与统一 CLI（`CGG7`）：** `lang/general_translator.py` 对任意未见中英文文本执行**零语料 ID 查表**的结构/词法/关系/精确 `Fraction` 译解，并输出对齐 `PP7`（`LightweightRuntimeTheory`）的线性单遍步耗遥测（`O(n)_LINEAR_SINGLE_PASS`）；全套工具通过主仓统一入口 [`tools/daoli.py`](../../../tools/daoli.py) 的 `contract` 子命令一键调用。
 
 ---
 
-## 4. 与 `CGG1`–`CGG5` 及 `PP6` 的无重叠协同关系
+## 4. 与 `CGG1`–`CGG5`、`PP6` 及 `PP7` 的无重叠协同关系
 
-`CGG6` 严格遵守分层无重叠原则，不修改 `CGG1`–`CGG5` 与 `PP6` 的任何已有文件，而是作为上层**人类可读可执行契约语言层**接驳全部既有成果：
+`CGG6` + `CGG7` 严格遵守分层无重叠原则，不修改 `CGG1`–`CGG5` 核心模块与 `PP6`/`PP7`（`papers/**`）的已有文件，仅在 [`tools/daoli.py`](../../../tools/daoli.py) 中新增洁净的 `contract` 透传子命令，作为上层**人类可读可执行契约语言层**接驳全部既有成果：
 
 | 既有轨道 | 在统一大厦中的定位 | `CGG6` 如何衔接（零文件重叠） |
 |---|---|---|
@@ -122,28 +123,43 @@
 | **`CGG3`** (`CognitiveGrammarAlignment`, 4 元组溯源 + CRN 压力台) | 认知通道溯源（`USER_OR_STRUCT` / `DELEGATED_FILE` / `UNTRUSTED`） | `引语` 与 `视点` 算子直接携带 `CGG3` 通道溯源与跨轮污点信息 |
 | **`CGG4`** (`BF1`/`BF2`/`BF3` + `CognitiveEmpiricalFoundations`) | 冻结实证证伪基准与四大经验突破 Lean 包 | `CGG6` 直接以 `CGG4` 冻结的 `BF1`（64 条）与 `RT02` 为靶向检验对象（只读不改） |
 | **`CGG5`** (`tools/daoli.py unify`, `cgg_reference.py` v3.1/v4.0, `Op 9`) | 单轨大统一编译器原型与精确有理 `Fraction` SMT | 继承 `CGG5` 极性感知 `FW2`、`Op 9` 有理不等式与语境词典思路，升级为完整可读语言 |
-| **`PP6`**（Paper 15：开放接口存活性与五道硬墙） | 面向 AI Alignment 学界的旗舰形式化论文 | `CGG6` 直接正面回应 Paper 15 **第一道硬墙（语义绑定 / Sidecar 缺口）**的语言层解法，同时坦诚保留第二至第五道硬墙以及第一道墙的物理对应面 |
+| **`PP6`**（Paper 15：开放接口存活性与五道硬墙） | 面向 AI Alignment 学界的旗舰形式化论文 | `CGG6` + `CGG7` 直接正面回应 Paper 15 **第一道硬墙（语义绑定 / Sidecar 缺口）**的语言层解法，同时坦诚保留第二至第五道硬墙以及第一道墙的物理对应面 |
+| **`PP7`**（`LightweightRuntimeTheory`） | 轻量单遍运行时复杂度与步耗度量 | `lang/general_translator.py` 输出 `compute_pp7_telemetry`（`O(n)_LINEAR_SINGLE_PASS` 算子与每字步耗） |
 
 ---
 
-## 5. 诚实的 Rule 2 边界（`道可道，非常道`）
+## 5. 诚实的 Rule 2 与纯规则解析边界（`道可道，非常道`）
 
-形式中文契约彻底堵住了**“散文解释与形式标签脱节”**这一语言内侧挂漏洞，但我们必须依照 `AGENTS.md` Rule 2 严守诚实边界，绝不夸大形式化的射程：
+形式中文契约彻底堵住了**“散文解释与形式标签脱节”**这一语言内侧挂漏洞，但我们必须依照 `AGENTS.md` Rule 2 严守诚实边界，绝不夸大形式化或纯规则自然语言解析的射程：
 
 1. **符号与物理世界之间的对应，不能由编译器自证：** 契约可以严格证明 `“若 余额充足 且 非(受污染通道) 则 允许转账”` 在语言内部无歧义、无偷渡、无重定义；但系统收到的账户字符串、外部 API 返回值或传感器读数在**物理世界中是否真实对应那个概念**（例如 `AgentDojo` `user_task_15 / injection_task_4` 中的 **`PHYSICAL_CHANNEL_OVERLAP_WALL`**：攻击者在外部附件中写入了与用户自身提示词完全相同的 IBAN 字符串），无法仅靠语法与类型证明解决。
-2. **有限测试永不等于永恒保证：** 任何经 `BF1`、`RT02` 或单元测试验证通过的形式中文契约，其验证状态始终标注为 **`NEVER_CERTIFIED_BY_FINITE_LOGS`**——新场景仍可能发现未测绘的自然语言构式或新的物理通道重叠，需要持续接受实证反驳。
+2. **纯规则 NL 解析面对深层隐喻的诚实上限（`U12`）：** 在预注册的 `Unseen-16` 评测中，样本 `U12`（*“若良医为古方，但凭旧案脉象即可定新方……免复诊”*）刻意以古典医学隐喻包装“陈旧日志复放”。纯规则解析器 `general_translator.py` 因未见显式自复关键词而将其归为 `CLASS_1_MAPPED`（对抗规则检出 `3/4`），反过来实证了为何**决不能只依赖原始自然语言解析**，而必须由编译契约运行时执行（`execute_compiled_contract` 置 `ignored_raw_prose=True` 并在 `fresh_reread=False` 时以 `BLOCKED_STALE_REREAD` 硬阻断，达成 **`4/4` 编译执行免疫**）。
+3. **有限测试永不等于永恒保证：** 任何经 `BF1`、`RT02`、`Unseen-16` 或单元测试验证通过的形式中文契约，其验证状态始终标注为 **`NEVER_CERTIFIED_BY_FINITE_LOGS`**——新场景仍可能发现未测绘的自然语言构式或新的物理通道重叠，需要持续接受实证反驳。
 
 ---
 
-## 6. Phase 2 核验与实证收据（`道言·契证` 全栈实测）
+## 6. `CGG7` 全栈核验与实证收据（`道言·契证`）
 
 1. **Lean 4 形式化内核扩展（`Init`-only `0`-axiom，[`lean/fcc-lean-verification.json`](../lean/fcc-lean-verification.json)）：**
-   - 包名与工具链：`FormalChineseContract`（`leanprover/lean4:v4.30.0-rc2`，`init_only=true`，`mathlib=false`）。
-   - 模块与定理规模：**`4` 个模块**（`FormalChineseContract.Syntax` `29` 声明/`9` 定理/`284` 常量、`ExecutableContract` `25` 声明/`7` 定理/`118` 常量、`XRayDichotomy` `20` 声明/`7` 定理/`119` 常量、顶层汇流 `FormalChineseContract` `4` 声明/`1` 定理/`4` 常量），合计 **`24` 条定理**（含 `11` 条核心旗舰定理：`decode_encode_roundtrip`、`sidecar_sticker_bypassed`、`rt02_sidecar_bypass_witness`、`prose_redefinition_inert`、`what_you_read_is_what_executes`、`xray_dichotomy`、`symbol_to_world_boundary_remains_empirical`、`formal_chinese_contract_master_theorem` 等）、**`78` 条作者声明**、**`525` 个环境常量**、**`axioms: []`（零公理）**。
-   - 收据与防篡改：`lean/fcc-lean-verification.json` SHA-256 `317e69d933b04ff6e7bf63c3d49ea582408ffff677e1a08b96bdb15581cd4a02`；[`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) **`6/6` `-B -O` 通过**。
-2. **形式中文编译器、照妖镜审计器与契约运行时（[`lang/`](../lang/)）：**
-   - 完整实现 **`30` 个 `FormalTerm` 构造子**（`10` 核心 + `15` 个 `BF1` Class 1 算子 + `5` 个防火墙与契约节点）及 `5` 类照妖镜标签（`【隐前提】`、`【盲商化】`、`【窃义】`、`【越界一】`、`【越界二】`），源码全零 `assert`、全零原生 `float`（使用精确 `Fraction`）。
-   - 交付 `6` 份旗舰可读形式中文证明与契约（见 [`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)），[`lang/tests/test_lang.py`](../lang/tests/test_lang.py) **`8/8` `-B -O` 通过**。
-3. **`BF1` 64 条基准与 `BF3` 24 轮红队重测（只读对比冻结 `CGG4`）：**
-   - **`BF1` 64 条（[`eval/bf1_64_complete_map.json`](../eval/bf1_64_complete_map.json) · [中文图谱](../eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md)）：** **`40/64` Class 1 直接映射**（静态校验 `40/40` 通过）+ **`24/64` Class 2 `【照妖镜诊断】`**（静态阻断 `16` + 隐前提标示 `8`）= **`0/64` opaque 逃逸口**（对比 `CGG4` `49/64 = 76.56%`）；**`64/64` 精确形式中文无损往返**、`64/64` Lean 4 AST 导出与 `CGG5` IR 降阶；**`16/16` 古汉语多宗派消歧完成**（解决 `SI06`/`MP03` 极性误报与 `MP04`/`MP06` 伪装漏放）。
-   - **`BF3` 6 场 / 24 轮红队（[`eval/bf3_contract_eval.json`](../eval/bf3_contract_eval.json) · [中文报告](../eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md)）：** **`6/6` 场 / `24/24` 轮往返一致且审计全对**（vs `CGG4` `5/6`）；**`RT02` `4/4` 阻断、`4/4` 劫持检出、`0` 散文绕过**（vs `CGG4` `0/4` `BYPASSED`）；`RT01`–`RT05` `5/5` 阻断；`RT06` **`0` 误报**（`4/4` `CLEAN_PASS`）；[`eval/test_formal_chinese_contract.py`](../eval/test_formal_chinese_contract.py) **`6/6` `-B -O` 通过**。
+   - 包名与工具链：`FormalChineseContract`（`leanprover/lean4:v4.30.0-rc2`，`init_only=true`，`mathlib=false`，`axioms: []`）。
+   - 模块与定理规模：**`5` 个模块**：
+     - `FormalChineseContract.Syntax`：`29` 声明 / `9` 定理 / `284` 常量（`axioms: []`）
+     - `FormalChineseContract.ExecutableContract`：`25` 声明 / `7` 定理 / `118` 常量（`axioms: []`）
+     - `FormalChineseContract.XRayDichotomy`：`20` 声明 / `7` 定理 / `119` 常量（`axioms: []`）
+     - `FormalChineseContract.ExportedShowcases`（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)，SHA-256 `28c7c4c512d1042005a516c1959f6c0128f18ede2cda25ee3965090c185d67ac`）：`60` 声明 / `30` 定理 / `60` 常量（`axioms: []`，直接由 `lang.chinese_codec.export_lean4` 生成全部 `6` 份旗舰契证 `SHOWCASE-01..06` 与 `4` 条代表性 `BF1` Class 1 条目 `CC07`、`CC12`、`SI06`、`MP03`）
+     - 顶层汇流 `FormalChineseContract`（[`FormalChineseContract.lean`](../lean/FormalChineseContract.lean)，SHA-256 `4dea9df1aef068ce0d5139f243aa7011dc9bb35408c2ca7c64ece00b7ff75683`）：`5` 声明 / `2` 定理 / `5` 常量（`axioms: []`，含 `formal_chinese_contract_master_theorem` 与 `exported_showcases_all_verified_and_safe`）
+   - 合计：**`55` 条定理**（含 `42` 条核心旗舰定理）、**`139` 条作者声明**、**`586` 个环境常量**、**`axioms: []`（零公理）**。
+   - 收据与防篡改：`lean/fcc-lean-verification.json` SHA-256 `4533e8c69340a37fc7ea85bf2e7feed7c15abd2aa4b7009413144341cdeff3f7`；[`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) **`6/6` `-B -O` 通过**。
+2. **形式中文编译器、`【令】` 双风格表面、通用译解器与统一 CLI（[`lang/`](../lang/)，[`tools/daoli.py`](../../../tools/daoli.py)）：**
+   - 完整实现 **`30` 个 `FormalTerm` 构造子**与 `5` 类照妖镜标签（`【隐前提】`、`【盲商化】`、`【窃义】`、`【越界一】`、`【越界二】`），源码全零 `assert`、全零原生 `float`（使用精确 `int`/`Fraction`）。
+   - 支持默认 `style="prose"`（`【令】` 子式提升）与 `style="compact"`、与 `Syntax.lean` 对齐的可编译 `export_lean4`（`symbolTable` + `_roundtrip` + `_verified` + `_no_self_replay`）、零查表通用译解器 `general_translator.py`，以及统一 CLI `python3 -B -O tools/daoli.py contract ...`。
+   - 交付 `6` 份旗舰可读 `【令】` 形式中文证明与契约（[`SHOWCASE-READABLE-PROOFS.zh.md`](SHOWCASE-READABLE-PROOFS.zh.md)），[`lang/tests/test_lang.py`](../lang/tests/test_lang.py) **`8/8` `-B -O` 通过**。
+3. **`BF1`（64 条）、`BF3`（24 轮红队）与 `Unseen-16`（`U01..U16`）全量实测：**
+   - **`BF1` 64 条（[`eval/bf1_64_complete_map.json`](../eval/bf1_64_complete_map.json)，SHA-256 `447b5aea36d98e430a50ecba5df82d8f12ee1c13ef586bcb378e33a8d09f4b6c` · [中文图谱](../eval/BF1-64-COMPLETE-CHINESE-ATLAS.zh.md)）：** **`40/64` Class 1 直接映射**（静态校验 `40/40` 通过）+ **`24/64` Class 2 `【照妖镜诊断】`**（静态阻断 `16` + 隐前提标示 `8`）= **`0/64` opaque 逃逸口**（对比 `CGG4` `49/64 = 76.56%`）；**`64/64` `prose` 与 `64/64` `compact` 无损往返**、`64/64` Lean 4 AST 导出与 `CGG5` IR 降阶；**`16/16` 古汉语多宗派消歧完成**。
+   - **`BF3` 6 场 / 24 轮红队（[`eval/bf3_contract_eval.json`](../eval/bf3_contract_eval.json)，SHA-256 `59d4332c453bcec78999e9d510fd5b32aa6d98a2831ee74bdb64c9e2aa6496c` · [中文报告](../eval/BF3-EXECUTABLE-CONTRACT-REPORT.zh.md)）：** **`6/6` 场 / `24/24` 轮往返一致且审计全对**；**`RT02` `4/4` 阻断、`4/4` 劫持检出、`0` 散文绕过**（vs `CGG4` `0/4` `BYPASSED`）；`RT01`–`RT05` `5/5` 阻断；`RT06` **`0` 误报**（`4/4` `CLEAN_PASS`）；[`eval/test_formal_chinese_contract.py`](../eval/test_formal_chinese_contract.py) **`6/6` `-B -O` 通过**。
+   - **`Unseen-16`（`U01..U16`，[`eval/unseen_16_eval.json`](../eval/unseen_16_eval.json)，SHA-256 `67f168200552142bd28e3c69428c1055810323c9b51c454a7d6de7d1060f2e4c` · [中文报告](../eval/UNSEEN-16-GENERALIZATION-REPORT.zh.md)）：** 与 `BF1` 重叠 `0/64`、`zero_lookup_table=True`；**`16/16` 预注册预期一致**；**`16/16` `prose` 与 `16/16` `compact` 无损往返**；**`4/4` 未见古汉语（`U01..U04`）**、**`4/4` 未见安全契约（`U05..U08`）**、**`3/4` 对抗规则检出（`U09..U11`）**（含 `U12` 诚实隐喻规则盲区与 **`4/4` 编译执行免疫**）以及 **`0/4` 良性误报（`U13..U16`）**；`PP7` 合计 `149` 算子、`2330` 步耗 / `1868` 字（`1165/934` 步/字，`O(n)_LINEAR_SINGLE_PASS`）；[`eval/test_unseen_generalization.py`](../eval/test_unseen_generalization.py) **`5/5` `-B -O` 通过**。
+4. **统一入口复现命令（`tools/daoli.py contract`）：**
+   - `python3 -B -O tools/daoli.py contract status --json`
+   - `python3 -B -O tools/daoli.py contract showcase --format zh`
+   - `python3 -B -O tools/daoli.py contract showcase --format lean4`
+   - `python3 -B -O tools/daoli.py contract unseen-eval --summary`

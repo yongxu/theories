@@ -335,6 +335,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "AffectiveAttractors",
     "AlgebraicCancellation",
     "BecomingReals",
+    "BoundaryCalculus",
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",
@@ -437,6 +438,12 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("computational-arrow/ComputationalArrow.lean", "ComputationalArrow.computational_arrow_firewall_not_entails"),
     ("compositional-depth/CompositionalDepth.lean", "CompositionalDepth.compositional_depth_firewall_not_entails"),
     ("compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean", "CompositionalDepth.natural_proofs_paramIndep_firewall"),
+    # Pre-SK1 main modules landed during SK1 merge (BC1 + CFP4):
+    ("boundary-calculus/BoundaryCalculusCore.lean", "BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies"),
+    ("boundary-calculus/BoundaryCalculusCore.lean", "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multiObserverFirewallWitness"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"),
+    ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall2_not_entails"),
 })
 
 

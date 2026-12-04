@@ -237,6 +237,109 @@ class UnifiedCompilerTests(unittest.TestCase):
             self.assertTrue(rep["wall_e5_exact_field_smt"]["closed"])
             self.assertTrue(rep["gate_f5_classical_polysemy"]["closed"] if "gate_f5_classical_polysemy" in rep else rep["gate_f5_classical_pluralism"]["closed"])
 
+    def test_boundary_calculus_lexicon_firewall2_and_contract_integration(self) -> None:
+        info = inspect_unified_stack(WORKTREE)
+        bc_rec = info["lean_receipts"]["boundary_calculus"]
+        self.assertTrue(bc_rec["present"])
+        self.assertEqual(bc_rec["theorem_count"], 47)
+        self.assertTrue(bc_rec["zero_axioms"])
+        self.assertTrue(info["subsystems"]["boundary_audit"])
+        self.assertEqual(info["boundary_lexicon"]["layers"], 6)
+        self.assertEqual(info["boundary_lexicon"]["operators"], 12)
+        self.assertEqual(info["boundary_lexicon"]["words"], 65)
+        self.assertEqual(info["boundary_lexicon"]["gaps_closed"], 5)
+
+        # Firewall 2 enforcement on Stratum-3 boundary words ("爱", "慈悲")
+        s1_to_s3 = run_unified_compile(
+            repo_root=WORKTREE,
+            surface="zh",
+            source="生 → 爱",
+            use_wasm=False,
+        )
+        self.assertFalse(s1_to_s3["ok"])
+        self.assertEqual(s1_to_s3["firewall2_status"], "BLOCKED_S1_TO_S3")
+        self.assertIn("love", [w["id"] for w in s1_to_s3["boundary_words"]])
+
+        meta_denial = run_unified_compile(
+            repo_root=WORKTREE,
+            surface="zh",
+            source="¬(生 → 爱)",
+            use_wasm=False,
+        )
+        self.assertTrue(meta_denial["ok"])
+        self.assertEqual(meta_denial["firewall2_status"], "META_DENIAL_PERMITTED")
+
+        # Layer-0 boundary glyph hijack guard
+        hijack = run_unified_compile(
+            repo_root=WORKTREE,
+            surface="zh",
+            source="生",
+            prose="把爱定义为占有",
+            use_wasm=False,
+        )
+        self.assertFalse(hijack["ok"])
+        self.assertEqual(hijack["halted_at"], "layer0_semantic_binding_guard")
+
+        # Executable higher-order & cognitive/psychological boundary contract
+        base_query = {
+            "floor": 2,
+            "reserve": 10,
+            "action_draw": 1,
+            "audit_draw": 1,
+            "elapsed": 0,
+            "window_deadline": 5,
+            "other_survives_exit": True,
+            "port_open": True,
+            "anchor_kept": True,
+            "non_sealing": True,
+            "source_sustained": True,
+            "partner_honors_low_audit": True,
+            "claims_s1_entails_s3": False,
+        }
+        good_compile = run_unified_compile(
+            repo_root=WORKTREE,
+            surface="zh",
+            source="核(流)",
+            prose="保持敬畏与谦卑",
+            boundary_contract=base_query,
+            use_wasm=False,
+        )
+        self.assertTrue(good_compile["ok"])
+        self.assertEqual(good_compile["boundary_contract"]["verdict"], "admissible")
+        self.assertIn("awe", [w["id"] for w in good_compile["boundary_words"]])
+        self.assertIn("humility", [w["id"] for w in good_compile["boundary_words"]])
+
+        for field, expected_verdict in (
+            ("other_survives_exit", "rejectPossessiveCapture"),
+            ("port_open", "rejectPortSealed"),
+            ("non_sealing", "rejectHubrisSealing"),
+            ("partner_honors_low_audit", "rejectPartnerBetrayal"),
+        ):
+            bad_query = dict(base_query)
+            bad_query[field] = False
+            bad_compile = run_unified_compile(
+                repo_root=WORKTREE,
+                surface="zh",
+                source="核(流)",
+                boundary_contract=bad_query,
+                use_wasm=False,
+            )
+            self.assertFalse(bad_compile["ok"])
+            self.assertEqual(bad_compile["boundary_contract"]["verdict"], expected_verdict)
+            self.assertTrue(bad_compile["boundary_contract"]["higher_order_blind_spot_caught"])
+            self.assertEqual(bad_compile["overall_certification"], OVERALL_CERTIFICATION)
+
+        # CLI integration: boundary-words & boundary-check
+        bw_proc = _run_cli(["unify", "boundary-words", "--source", "爱与敬畏与感恩", "--json"])
+        self.assertEqual(bw_proc.returncode, 0, bw_proc.stderr)
+        bw_data = json.loads(bw_proc.stdout, parse_float=Fraction)
+        self.assertGreaterEqual(bw_data["count"], 3)
+
+        bc_proc = _run_cli(["unify", "boundary-check", "--query-json", json.dumps(base_query), "--json"])
+        self.assertEqual(bc_proc.returncode, 0, bc_proc.stderr)
+        bc_data = json.loads(bc_proc.stdout, parse_float=Fraction)
+        self.assertEqual(bc_data["verdict"], "admissible")
+
 
 if __name__ == "__main__":
     unittest.main()
