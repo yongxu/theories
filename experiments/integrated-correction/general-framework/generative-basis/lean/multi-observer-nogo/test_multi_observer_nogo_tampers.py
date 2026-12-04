@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 import check_multi_observer_nogo as check
 
 PRELUDE = '''import MultiObserverNoGo
-open MultiObserverNoGo OperationalSpace QuantumOperatorLayer.QuantumL3
+open MultiObserverNoGo OperationalSpace OperationalSpace.Models.QuantumL3
 open QuantumOperatorLayer QuantumMultiBody CausalFlowPhysics CausalSpaceProjection InevitableLaws
 open scoped Matrix Kronecker BigOperators
 '''

@@ -41,7 +41,7 @@ namespace MultiObserverNoGo
 
 open scoped Matrix Kronecker BigOperators
 open QuantumOperatorLayer QuantumMultiBody OperationalSpace
-open QuantumOperatorLayer.QuantumL3 CausalFlowPhysics InevitableLaws
+open OperationalSpace.Models.QuantumL3 CausalFlowPhysics InevitableLaws
 
 /-! ## Section 1: Elementary `√2` & `1/√2` Arithmetic Helpers -/
 

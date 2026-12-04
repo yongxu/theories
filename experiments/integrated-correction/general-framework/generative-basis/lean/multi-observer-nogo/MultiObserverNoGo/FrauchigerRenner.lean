@@ -39,7 +39,7 @@ All declarations are named and non-private, avoid `lemma`/`class`/`instance`/`op
 namespace MultiObserverNoGo
 
 open scoped Matrix Kronecker BigOperators
-open QuantumOperatorLayer OperationalSpace QuantumOperatorLayer.QuantumL3
+open QuantumOperatorLayer OperationalSpace OperationalSpace.Models.QuantumL3
 open CausalFlowPhysics CausalSpaceProjection
 
 /-! ## Section 1: Explicit 4-Qubit Unitary Memory-Register Construction -/

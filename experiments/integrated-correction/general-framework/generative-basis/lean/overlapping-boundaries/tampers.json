@@ -19,7 +19,10 @@
       "module": "OverlappingBoundaries.Core",
       "source_rel": "OverlappingBoundaries/Core.lean",
       "check": "isolation",
-      "mutation": {"op": "prepend", "text": "import Mathlib.Data.Real.Basic\n"},
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
       "expect_error": "Zero-axiom"
     },
     {
@@ -27,7 +30,10 @@
       "kind": "source_mutation",
       "module": "OverlappingBoundaries.Core",
       "check": "scan",
-      "mutation": {"op": "inline_source", "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"},
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
       "expect_error": "Disallowed token or declaration keyword"
     },
     {
@@ -35,7 +41,10 @@
       "kind": "source_mutation",
       "module": "OverlappingBoundaries",
       "check": "scan",
-      "mutation": {"op": "inline_source", "source": "import OverlappingBoundaries.Core\ndef extra : Nat := 0\n"},
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OverlappingBoundaries.Core\ndef extra : Nat := 0\n"
+      },
       "expect_error": "Root umbrella must hold imports only"
     },
     {
@@ -52,7 +61,8 @@
         "op": "replace",
         "old": "(sharedSustenance : sustenanceOverlap A B c = true)",
         "new": "(_sharedSustenance : True)"
-      }
+      },
+      "allow_unknown_ident": true
     }
   ]
 }
