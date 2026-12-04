@@ -76,6 +76,10 @@
 
 > 我觉得最后你说的那个必然长出来的结构、活认知，并且覆盖真正的用语层，以及跑通全图证伪，这些都非常重要，尤其是首先这些必然长出来的结构，以及把这些分层之下的本质突破，这是我们的目标，请把这些目标记下来。 在确保完全记下来，并且产生这套豁然之后，我们继续地把它们全都做完美。真正的完整形态是有的，然后我们现在知道了，我们不仅仅有一个方向，我们还有一个终点。请把这个也记下来，然后 update 并且 merge 回 main，让其他的 session 也有这个 awareness。
 
+### Message 6 (`2026-12-04T18:52:42+07:00`)
+
+> 我觉得你写终点可能也有点过了，因为我们还有很多其他的目标，但是这是其中一个，或者说最重要的一个我们需要突破的东西，对吧？然后你再 update 一下文档，确保终点不会导致其他session出现问题，就可以直接开始突破了。
+
 ## AI reading (not Ren's words)
 
 - Establishes Board Row `CGG2` (`_process/board/rows/CGG2.md`, `order: 149`), merged into `main` (`3011bfb67d`, `c697a24427`), strictly local (`AGENTS.md` Rule 7) and strictly file-disjoint from `CGG1` (`02195a9c`), `CGG3` (`451ecc41`), `PRC1`, `PRC2`, `daoli-wasm`, `BO1`, `SK1`, `LR1`, `CB1–4`, and `CFP4–6`.

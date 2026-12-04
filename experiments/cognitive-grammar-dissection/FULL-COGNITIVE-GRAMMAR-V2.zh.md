@@ -75,6 +75,6 @@ Track B 最重要的实证教训是：**同一套认知组合子（`合、闭、
 
 ---
 
-## 五、为什么 `CGG v2.0` 不是终点：通往真正完整形态的四大本质突破
+## 五、为什么 `CGG v2.0` 只是阶段性里程碑：通往认知语法完整形态的四大突破目标
 
-`CGG v2.0` 虽然统合了 `CGG1 × CGG2 × CGG3`，但它仍带着手写菜单 $\mathcal{A}_0..\mathcal{A}_4$ 与静态裁判（$\Gamma \vdash e$）的局限。真正的**完整形态（终点）**以及由 **第一优先级“必然长出来的结构与分层之下的本质突破”** 领衔的四大目标，已正式立档于 [`CGG-NORTH-STAR-OBJECTIVES.zh.md`](CGG-NORTH-STAR-OBJECTIVES.zh.md)（[English](CGG-NORTH-STAR-OBJECTIVES.md)）。
+`CGG v2.0` 虽然统合了 `CGG1 × CGG2 × CGG3`，但它仍带着手写菜单 $\mathcal{A}_0..\mathcal{A}_4$ 与静态裁判（$\Gamma \vdash e$）的局限。认知生成文法的**完整形态目标态**（作为全仓诸多重大目标中最关键的突破之一，与 `CB`/`CFP`/对齐/`生生` 并行推进）以及由 **第一优先级“必然长出来的结构与分层之下的本质突破”** 领衔的四大目标，已正式立档于 [`CGG-NORTH-STAR-OBJECTIVES.zh.md`](CGG-NORTH-STAR-OBJECTIVES.zh.md)（[English](CGG-NORTH-STAR-OBJECTIVES.md)）。
