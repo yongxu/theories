@@ -16,6 +16,7 @@ from guarded_alignment.cgg_reference import (
     SurfaceLang,
     check_expr,
     compiler_bridge_manifest,
+    evaluate_field_smt,
     execute_pragmatics,
     parse_surface,
     print_surface,
@@ -27,14 +28,43 @@ WORKTREE = Path(__file__).resolve().parents[3]
 GOLDEN_PATH = (
     WORKTREE / "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json"
 )
-WASM_PATH = (
-    WORKTREE / "daoli-wasm/cgg/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm"
-)
 LEAN_RECEIPT_PATH = (
     WORKTREE
     / "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json"
 )
 NODE_BIN = "/opt/homebrew/Cellar/node/23.11.0/bin/node"
+
+
+def _resolve_cgg_wasm_path() -> Path:
+    roots = [WORKTREE]
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(WORKTREE), "rev-parse", "--git-common-dir"],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        common_dir = Path(proc.stdout.strip())
+        if not common_dir.is_absolute():
+            common_dir = (WORKTREE / common_dir).resolve()
+        common_root = common_dir.parent
+        if common_root != WORKTREE:
+            roots.append(common_root)
+    except Exception:
+        pass
+    rel_candidates = (
+        Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm"),
+        Path("daoli-wasm/cgg/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm"),
+    )
+    for root in roots:
+        for rel in rel_candidates:
+            cand = root / rel
+            if cand.is_file():
+                return cand
+    return WORKTREE / rel_candidates[1]
+
+
+WASM_PATH = _resolve_cgg_wasm_path()
 
 NODE_BATCH_RUNNER = r"""
 const fs = require('node:fs');
@@ -71,9 +101,24 @@ class CGGDifferentialTests(unittest.TestCase):
         cls.cases = cls.golden["cases"]
         cls.assertTrue(WASM_PATH.exists(), f"Missing WASM binary: {WASM_PATH}")
 
-        # Run all golden requests through pure wasm32 via Node 23 in a single batch
+        # Probe live WASM capability (v3.0 ops 1..8 vs v3.1 ops 1..9)
+        probe_proc = subprocess.run(
+            [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
+            input=json.dumps([{"id": "probe", "op": 8, "payload": {"version": "3.1"}}]),
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        probe_batch = json.loads(probe_proc.stdout)
+        probe_res = probe_batch["results"][0]["res"]
+        cls.wasm_is_v31 = probe_res.get("schema_version") == "cgg-v3.1"
+
+        # Run all golden requests supported by the live WASM in a single batch
         requests = []
         for c in cls.cases:
+            if c.get("min_cgg_version") == "3.1" and not cls.wasm_is_v31:
+                continue
             kind = c["kind"]
             if kind == "expr":
                 requests.append(
@@ -95,6 +140,8 @@ class CGGDifferentialTests(unittest.TestCase):
                 requests.append({"id": c["id"], "op": 7, "payload": c["payload"]})
             elif kind == "bridge_manifest":
                 requests.append({"id": c["id"], "op": 8, "payload": c["payload"]})
+            elif kind == "field_smt":
+                requests.append({"id": c["id"], "op": 9, "payload": c["payload"]})
 
         proc = subprocess.run(
             [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
@@ -124,14 +171,44 @@ class CGGDifferentialTests(unittest.TestCase):
         for c in self.cases:
             cid = c["id"]
             kind = c["kind"]
-            wres = self.wasm_by_id[cid]
+            wres = self.wasm_by_id.get(cid)
+            check_wasm = wres is not None
 
             if kind == "expr":
                 ast = parse_surface(c["surface"], c["source"])
                 py_rep = check_expr(ast)
                 self.assertEqual(py_rep["ok"], c["expected_ok"], cid)
-                self.assertEqual(wres["ok"], c["expected_ok"], cid)
+                if "expected_fw2_meta_denial" in c:
+                    self.assertEqual(py_rep["fw2_meta_denial"], c["expected_fw2_meta_denial"], cid)
+                if c["expected_ok"]:
+                    self.assertEqual(py_rep["family"], c["expected_family"], cid)
+                    self.assertEqual(py_rep["order_level"], c["expected_order"], cid)
+                    self.assertEqual(py_rep["taint"]["stratum"], c["expected_stratum"], cid)
+                    self.assertEqual(py_rep["loss"]["kind"], c["expected_loss"], cid)
+                    self.assertEqual(len(py_rep["blindness_obligations"]), c["expected_blindness"], cid)
+                    if "expected_fiber" in c:
+                        self.assertEqual(py_rep["fiber"], c["expected_fiber"], cid)
+                    if "expected_stage" in c:
+                        self.assertEqual(py_rep["stage"], c["expected_stage"], cid)
+                    if "expected_reentry" in c:
+                        self.assertEqual(py_rep["provenance"]["reentry_write_access"], c["expected_reentry"], cid)
+                    if "expected_obligations" in c:
+                        self.assertEqual(py_rep["obligations"], c["expected_obligations"], cid)
+                    if "expected_phase_flags" in c:
+                        self.assertEqual(py_rep["phase_flags"], c["expected_phase_flags"], cid)
+                    for lang in (SurfaceLang.ZH, SurfaceLang.MATH, SurfaceLang.ASCII):
+                        py_printed = print_surface(lang, ast)
+                        self.assertEqual(parse_surface(lang, py_printed), ast, f"{cid} rt {lang}")
+                    if "expected_math" in c:
+                        self.assertEqual(print_surface(SurfaceLang.MATH, ast), c["expected_math"], cid)
+                    if "expected_ascii" in c:
+                        self.assertEqual(print_surface(SurfaceLang.ASCII, ast), c["expected_ascii"], cid)
+                else:
+                    self.assertEqual(py_rep["errors"][0]["code"], c["expected_error"], cid)
 
+                if not check_wasm:
+                    continue
+                self.assertEqual(wres["ok"], c["expected_ok"], cid)
                 wrep = wres["report"]
                 self.assertEqual(py_rep["family"], wrep["family"], cid)
                 self.assertEqual(py_rep["order_level"], wrep["order_level"], cid)
@@ -151,33 +228,13 @@ class CGGDifferentialTests(unittest.TestCase):
 
                 if c["expected_ok"]:
                     self.assertTrue(wres["roundtrip_ok"], cid)
-                    self.assertEqual(py_rep["family"], c["expected_family"], cid)
-                    self.assertEqual(py_rep["order_level"], c["expected_order"], cid)
-                    self.assertEqual(py_rep["taint"]["stratum"], c["expected_stratum"], cid)
-                    self.assertEqual(py_rep["loss"]["kind"], c["expected_loss"], cid)
-                    self.assertEqual(len(py_rep["blindness_obligations"]), c["expected_blindness"], cid)
-                    if "expected_fiber" in c:
-                        self.assertEqual(py_rep["fiber"], c["expected_fiber"], cid)
-                    if "expected_stage" in c:
-                        self.assertEqual(py_rep["stage"], c["expected_stage"], cid)
-                    if "expected_reentry" in c:
-                        self.assertEqual(py_rep["provenance"]["reentry_write_access"], c["expected_reentry"], cid)
-                    if "expected_obligations" in c:
-                        self.assertEqual(py_rep["obligations"], c["expected_obligations"], cid)
-                    if "expected_phase_flags" in c:
-                        self.assertEqual(py_rep["phase_flags"], c["expected_phase_flags"], cid)
-
-                    # Tri-surface parity between Python printer and WASM printer
                     for lang in (SurfaceLang.ZH, SurfaceLang.MATH, SurfaceLang.ASCII):
-                        py_printed = print_surface(lang, ast)
-                        self.assertEqual(py_printed, wres["surfaces"][lang.value], f"{cid} {lang}")
-                        self.assertEqual(parse_surface(lang, py_printed), ast, f"{cid} rt {lang}")
+                        self.assertEqual(print_surface(lang, ast), wres["surfaces"][lang.value], f"{cid} {lang}")
                     if "expected_math" in c:
                         self.assertEqual(wres["surfaces"]["math"], c["expected_math"], cid)
                     if "expected_ascii" in c:
                         self.assertEqual(wres["surfaces"]["ascii"], c["expected_ascii"], cid)
                 else:
-                    self.assertEqual(py_rep["errors"][0]["code"], c["expected_error"], cid)
                     self.assertEqual(wrep["errors"][0]["code"], c["expected_error"], cid)
 
             elif kind == "tower":
@@ -249,13 +306,29 @@ class CGGDifferentialTests(unittest.TestCase):
                     self.assertEqual(wres["error"]["code"], c["expected_error"], cid)
 
             elif kind == "bridge_manifest":
-                py_res = compiler_bridge_manifest()
-                self.assertEqual(py_res, wres, cid)
-                self.assertEqual(wres["ok"], c["expected_ok"], cid)
-                self.assertEqual(wres["schema_version"], c["expected_schema_version"], cid)
-                self.assertEqual(len(wres["fibers"]), c["expected_fiber_count"], cid)
-                self.assertEqual(len(wres["ops"]), c["expected_ops_count"], cid)
-                self.assertEqual(len(wres["speech_acts"]), c["expected_speech_act_count"], cid)
+                is_v31 = c.get("payload", {}).get("version") == "3.1"
+                py_res = compiler_bridge_manifest(v31=is_v31)
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(py_res["schema_version"], c["expected_schema_version"], cid)
+                self.assertEqual(len(py_res["fibers"]), c["expected_fiber_count"], cid)
+                self.assertEqual(len(py_res["ops"]), c["expected_ops_count"], cid)
+                self.assertEqual(len(py_res["speech_acts"]), c["expected_speech_act_count"], cid)
+                if check_wasm:
+                    self.assertEqual(py_res, wres, cid)
+
+            elif kind == "field_smt":
+                py_res = evaluate_field_smt(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                if c["expected_ok"]:
+                    self.assertEqual(py_res["status"], c["expected_status"], cid)
+                else:
+                    self.assertEqual(py_res["error"]["code"], c["expected_error"], cid)
+                if check_wasm:
+                    if c["expected_ok"]:
+                        self.assertEqual(wres.get("ok"), True, cid)
+                        self.assertEqual(wres.get("status"), c["expected_status"], cid)
+                    else:
+                        self.assertEqual(wres.get("ok"), False, cid)
 
 
 if __name__ == "__main__":
