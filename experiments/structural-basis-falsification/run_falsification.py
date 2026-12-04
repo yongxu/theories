@@ -1136,7 +1136,11 @@ def run_experiment_3(dag: dict[str, Any]) -> dict[str, Any]:
 
     has_v26_fields = {
         "fw2_dual_guard": isinstance(dag.get("fw2_dual_guard"), (dict, list)),
-        "normative_modals_fw2": isinstance(dag.get("normative_modals_fw2"), str),
+        "normative_modals_fw2": isinstance(dag.get("normative_modals_fw2"), str)
+        or (
+            isinstance(dag.get("lexical_substrate"), dict)
+            and isinstance(dag["lexical_substrate"].get("normative_modals_fw2"), str)
+        ),
         "three_tier_boundary_law": isinstance(dag.get("three_tier_boundary_law"), dict),
         "domain_hijack_registry": isinstance(dag.get("domain_hijack_registry"), (dict, list)),
         "classical_reductions": isinstance(dag.get("classical_reductions"), (dict, list)),
