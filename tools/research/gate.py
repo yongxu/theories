@@ -73,8 +73,8 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**', 'papers/**', 'sources/**', 'theories/**',
-         'tools/**', 'worldbuilding/**')
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
+         'papers/**', 'sources/**', 'theories/**', 'tmp/**', 'tools/**', 'work/**', 'worldbuilding/**')
 
 
 @dataclass(frozen=True)
@@ -334,6 +334,25 @@ TESTS = {
                        'theories/becoming/WISDOM-KERNEL*.md', 'theories/becoming/DAOLI-ROSETTA*.md',
                        'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
                        LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
+    'test_board': ('tools/research/board.py', 'tools/research/moves.py', 'tools/research/stores.py'),
+    'test_daoli_glyph_dag': (DATA + 'daoli-glyph-dag.json', DATA + 'daoli-rosetta.json',
+                             'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
+                             'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar_golden_v1.json',
+                             'experiments/guarded-alignment-runtime/guarded_alignment/prc_v3_adt_schema.json',
+                             'theories/becoming/DAOLI-*.zh.md', LEAN + '/**/*.lean',
+                             LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
+    'test_index_render': (),
+    'test_machine_disk': ('tools/machine/disk.py',),
+    'test_machine_packages': ('tools/machine/packages.py', 'tools/machine/worktree.py'),
+    'test_machine_worktree': ('tools/machine/worktree.py',),
+    'test_migrate_wisdom': ('theories/becoming/results/atlas/entries/correspondences.json',
+                            'theories/becoming/results/atlas/entries/correspondence_groups.json',
+                            DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json',
+                            'theories/becoming/results/wisdom/**', 'theories/becoming/DAOLI-ROSETTA*.md'),
+    'test_scratch_prune': (BECOMING + '/scratch_build.py', BECOMING + '/check_becoming.py'),
+    'test_stores': (),
+    'test_wisdom': ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json', 'sources/**'),
+    'test_wisdom_pages': ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json'),
     'test_systemic_root_causes': (BECOMING + '/check_becoming.py', BECOMING + '/scratch_build.py',
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
                                   LEAN + '/periphery-manifest.json',
@@ -414,7 +433,7 @@ def test_checks() -> tuple:
     for f in sorted(folder.glob('test_*.py')):
         extra = TESTS.get(f.stem)
         out.append(Check(f'test:{f.stem}', (*PY, '-m', 'unittest', 'discover', '-s', TEST_DIR, '-p', f.name),
-                         (*TOOLS, *test_sources(f, has_packages), *extra) if extra is not None else ('**',), heavy=True,
+                         (*test_sources(f, has_packages), *extra) if extra is not None else ('**',), heavy=True,
                          derived=TEST_DERIVED.get(f.stem, ''),
                          env=TEST_ENV.get(f.stem, ()), note='a research test' if extra is not None else 'a test with no entry: every path'))
     return tuple(out)
@@ -579,14 +598,128 @@ def base_commit(base: str) -> str:
 
 # --- selection -------------------------------------------------------------------------------------------------
 
-CODE = ('tools/research/*.py', '_process/research-config.json')  # every check runs the research tools or is read by them
+CODE = ('tools/research/*.py', '_process/research-config.json')  # fallback when a script or its research-tool deps cannot be traced statically
+
+
+def _resolve_tool_module(root: Path, name: str) -> Path | None:
+    if name in ('tools.research', 'tools.publishing') or name.startswith(('tools.research.', 'tools.publishing.')):
+        mod = root.joinpath(*name.split('.'))
+        if mod.with_suffix('.py').is_file():
+            return mod.with_suffix('.py')
+        if (mod / '__init__.py').is_file():
+            return mod / '__init__.py'
+    return None
+
+
+_DYN_LOADERS = frozenset({
+    '__import__', 'eval', 'exec', 'import_module', 'spec_from_file_location',
+    'find_spec', 'SourceFileLoader', 'SourcelessFileLoader', 'load_module', 'run_module', 'run_path',
+})
+
+
+@lru_cache(maxsize=None)
+def _direct_tool_imports(root_str: str, rel: str) -> tuple[bool, tuple[str, ...]]:
+    """Parse `root/rel` once per process and return `(fallback_to_CODE, direct_next_repo_rels)`."""
+    root = Path(root_str)
+    source = root / rel
+    if not source.is_file():
+        return True, ()
+    is_tool = rel.startswith(('tools/research/', 'tools/publishing/')) and not rel.startswith(TEST_DIR + '/')
+    try:
+        tree = ast.parse(source.read_bytes(), filename=str(source))
+    except (OSError, SyntaxError, ValueError):
+        return True, ()
+    nxt: set[str] = set()
+
+    def add_path(p: Path) -> bool:
+        try:
+            nxt.add(p.relative_to(root).as_posix())
+            return True
+        except ValueError:
+            return False
+
+    for node in ast.walk(tree):
+        if is_tool and isinstance(node, ast.Call):
+            fn = (node.func.id if isinstance(node.func, ast.Name)
+                  else (node.func.attr if isinstance(node.func, ast.Attribute) else ''))
+            if fn in ('import_module', '__import__') and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                target_name = node.args[0].value
+                if target_name in ('tools.research', 'tools.publishing') or target_name.startswith(('tools.research.', 'tools.publishing.')):
+                    m = _resolve_tool_module(root, target_name)
+                    if m is None or not add_path(m):
+                        return True, ()
+                continue
+            if fn == 'spec_from_file_location' and len(node.args) >= 2:
+                arg1 = node.args[1]
+                if (isinstance(arg1, ast.Call) and isinstance(arg1.func, ast.Attribute) and arg1.func.attr == 'with_name'
+                        and arg1.args and isinstance(arg1.args[0], ast.Constant) and isinstance(arg1.args[0].value, str)):
+                    cand = source.parent / arg1.args[0].value
+                    if cand.is_file() and add_path(cand):
+                        continue
+                if isinstance(arg1, ast.Name) and arg1.id in ('TC', 'MEASURE', 'mod_path'):
+                    continue  # external targets already tracked in check.reads
+                return True, ()
+            if fn in _DYN_LOADERS:
+                return True, ()
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if isinstance(node, ast.ImportFrom) and node.level > 0:
+                if node.level > 1:
+                    return True, ()
+                if is_tool:
+                    pkg = '.'.join(source.relative_to(root).parent.parts)
+                    base = f'{pkg}.{node.module}' if node.module else pkg
+                    for alias in node.names:
+                        m = _resolve_tool_module(root, f'{base}.{alias.name}') or _resolve_tool_module(root, base)
+                        if m is None or not add_path(m):
+                            return True, ()
+                    continue
+            for name in test_imports(node):
+                if name == TEST_PACKAGE or name.startswith(TEST_PACKAGE + '.'):
+                    sibling = name.removeprefix(TEST_PACKAGE + '.')
+                    if sibling and sibling.isidentifier():
+                        cand = root / TEST_DIR / f'{sibling}.py'
+                        if cand.is_file() and not add_path(cand):
+                            return True, ()
+                elif name in ('tools.research', 'tools.publishing') or name.startswith(('tools.research.', 'tools.publishing.')):
+                    m = _resolve_tool_module(root, name)
+                    if m is None or not add_path(m):
+                        return True, ()
+                elif rel.startswith(TEST_DIR + '/') and name.split('.')[0].startswith('test_'):
+                    cand = root / TEST_DIR / f"{name.split('.')[0]}.py"
+                    if cand.is_file() and not add_path(cand):
+                        return True, ()
+    return False, tuple(sorted(nxt))
+
+
+@lru_cache(maxsize=None)
+def research_tool_deps(script: str | None) -> tuple[str, ...]:
+    """Transitive `tools/research/` and `tools/publishing/` Python dependencies of `script`, plus `_process/research-config.json`.
+    Falls back to `CODE` when `script` is absent (inline `-c`) or a tool module uses unresolvable dynamic imports."""
+    if not script:
+        return CODE
+    root_str = str(ROOT)
+    pending, seen, deps = [script], set(), set()
+    while pending:
+        rel = pending.pop()
+        if rel in seen:
+            continue
+        seen.add(rel)
+        if rel.startswith(('tools/research/', 'tools/publishing/')) and not rel.startswith(TEST_DIR + '/'):
+            deps.add(rel)
+        fallback, nxt = _direct_tool_imports(root_str, rel)
+        if fallback:
+            return CODE
+        pending.extend(nxt)
+    if deps and (ROOT / 'tools/research/__init__.py').is_file():
+        deps.add('tools/research/__init__.py')
+    return (*sorted(deps), '_process/research-config.json')
 
 
 def reads(check: Check) -> tuple:
     """Its globs (an optional one, marked '?', watches for a path that may appear), its derived paths, and its own
-    code: the research tools and the script its command runs, which its pass's key holds too."""
+    code: the research tools it imports and the script its command runs, which its pass's key holds too."""
     script = script_of(check)
-    return (tuple(q.lstrip('?') for q in check.reads) + CODE + ((script,) if script else ())
+    return (tuple(q.lstrip('?') for q in check.reads) + research_tool_deps(script) + ((script,) if script else ())
             + tuple(globals()[check.derived]() if check.derived else ()))
 
 
@@ -681,11 +814,16 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
 # --- passes kept -----------------------------------------------------------------------------------------------
 
 def code_hash(check: Check) -> str:
-    """The checkers' own code: the research tools and the command's script, by blob. The tree already holds
-    them; keying on them too keeps a pass reused across commits from outliving a change to its checker."""
+    """The checkers' own code: the research tools it reaches and the command's script, by blob. The tree already
+    holds them; keying on them too keeps a pass reused across commits from outliving a change to its checker."""
     script = script_of(check) or ''
-    listing = '\n'.join(l for l in git('ls-tree', '-r', 'HEAD', '--', 'tools/research', *([script] if script else [])).splitlines()
-                         if '\ttools/research/tests/' not in l or (script and l.endswith('\t' + script)))  # not the tests, but a test's own file
+    deps = research_tool_deps(script or None)
+    if deps == CODE:
+        listing = '\n'.join(l for l in git('ls-tree', '-r', 'HEAD', '--', 'tools/research', *([script] if script else [])).splitlines()
+                             if '\ttools/research/tests/' not in l or (script and l.endswith('\t' + script)))  # not the tests, but a test's own file
+    else:
+        targets = sorted({p for p in deps if p.startswith(('tools/research/', 'tools/publishing/'))} | ({script} if script else set()))
+        listing = git('ls-tree', 'HEAD', '--', *targets) if targets else ''
     return hashlib.sha256(listing.encode()).hexdigest()[:16]
 
 
@@ -1128,6 +1266,33 @@ def frozen_check(base='main', everything=False) -> dict:
     touched = {p for _, p in changed}
     modified = {p for s, p in changed if s != 'A'}
     ack = acknowledged()
+    disk_sha: dict[str, str | None] = {}
+    git_sha_cache: dict[tuple[str, str], str | None] = {}
+    anc_cache: dict[str, bool] = {}
+    salvage_cache: dict[str, bool] = {}
+
+    def disk_sha_of(path: str) -> str | None:
+        if path not in disk_sha:
+            f = ROOT / path
+            disk_sha[path] = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
+        return disk_sha[path]
+
+    def git_sha_of(rev: str, path: str) -> str | None:
+        key_pair = (rev, path)
+        if key_pair not in git_sha_cache:
+            git_sha_cache[key_pair] = sha_at(rev, path)
+        return git_sha_cache[key_pair]
+
+    def anc_of(commit: str) -> bool:
+        if commit not in anc_cache:
+            anc_cache[commit] = is_ancestor(commit)
+        return anc_cache[commit]
+
+    def salvage_of(commit: str) -> bool:
+        if commit not in salvage_cache:
+            salvage_cache[commit] = salvaged(commit)
+        return salvage_cache[commit]
+
     before, now = manifests(start), manifests()
     for m in before:
         if m not in now and m not in ack:
@@ -1146,32 +1311,32 @@ def frozen_check(base='main', everything=False) -> dict:
         mine = m in touched or any(p in touched for p, _ in entries)
         parent = pinned_parent(m)
         for p, sha in entries:
-            f = ROOT / p
-            now = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
-            if parent and sha_at(parent, p) is not None:
+            cur = disk_sha_of(p)
+            parent_sha = git_sha_of(parent, p) if parent else None
+            if parent and parent_sha is not None:
                 # a record bound to a parent commit: its sources are judged there, and may move on after it; one written
                 # after the parent to its frozen bytes, or differing from them in link targets only, holds too
-                if sha_at(parent, p) == sha:
-                    if now != sha:
+                if parent_sha == sha:
+                    if cur != sha:
                         moved.append(f'{m}: {p} moved on since its pinned parent {parent[:9]}')
-                elif now == sha:
+                elif cur == sha:
                     pass
                 elif link_only(p, sha):
                     links.append(f'{m}: {p} differs from its frozen bytes in link targets only')
                 else:
                     (errors if mine and p not in ack else standing).append(f'{m}: {p} is at its frozen bytes neither at its pinned parent {parent[:9]} nor now')
                 continue
-            if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() != sha and link_only(p, sha):
+            if cur is not None and cur != sha and link_only(p, sha):
                 links.append(f'{m}: {p} differs from its frozen bytes in link targets only')
                 continue  # a move rewrote its links; its content is the frozen content
-            if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() != sha and p not in modified and not ever_frozen(p, sha):
+            if cur is not None and cur != sha and p not in modified and not ever_frozen(p, sha):
                 never.append(f'{m}: {p} was never at its frozen bytes in history (the record states a state before its first commit)')
                 continue
             if p in modified and p not in ack and m not in touched:
                 errors.append(f'{m}: this landing changes {p}, which it froze; if that is meant, name it in GATE_FROZEN_ACK with the reason')
                 continue
-            problem = (f'{m}: {p} is missing' if not f.is_file() else
-                       f'{m}: {p} is not the bytes frozen' if hashlib.sha256(f.read_bytes()).hexdigest() != sha else None)
+            problem = (f'{m}: {p} is missing' if cur is None else
+                       f'{m}: {p} is not the bytes frozen' if cur != sha else None)
             if problem:
                 (errors if mine and p not in ack else standing).append(problem)
     for pin in pins(start):
@@ -1183,14 +1348,14 @@ def frozen_check(base='main', everything=False) -> dict:
         if not commits:
             (errors if mine else standing).append(f'{pin}: names no commit')
             continue
-        if not any(is_ancestor(c) for c in commits):  # a pin may name a pre-rebase or salvage commit beside the one on main
+        if not any(anc_of(c) for c in commits):  # a pin may name a pre-rebase or salvage commit beside the one on main
             (errors if mine else standing).append(f'{pin}: names no commit in HEAD\'s history')
         for x in REBASED.findall((ROOT / pin).read_text(errors='replace')):
             c = git('rev-parse', '--verify', '-q', x + '^{commit}', check=False).strip()
-            if not c or not is_ancestor(c):
+            if not c or not anc_of(c):
                 (errors if mine else standing).append(f'{pin}: its rebased commit {x} is not in HEAD\'s history')
         for c in commits:
-            if not is_ancestor(c) and not salvaged(c):
+            if not anc_of(c) and not salvage_of(c):
                 (errors if mine else standing).append(f'{pin}: {c[:9]} is neither in HEAD\'s history nor kept under refs/salvage/')
         if any(p == pin for s, p in changed if s != 'A'):
             errors.append(f'{pin}: a pin is committed once and never changed')
@@ -1200,7 +1365,7 @@ def frozen_check(base='main', everything=False) -> dict:
                 errors.append(f'{pin}: changes {p}, which {folder} held at a pinned commit; if it is not frozen, '
                               'name it in GATE_FROZEN_ACK with the reason')
         if everything:
-            since = {p for c in commits if is_ancestor(c) for _, p in changes(c, 'HEAD')} & held - {pin} - ack
+            since = {p for c in commits if anc_of(c) for _, p in changes(c, 'HEAD')} & held - {pin} - ack
             standing += [f'{pin}: {p} changed on main since its pin' for p in sorted(since)]
     by_record = {}
     for s in standing:

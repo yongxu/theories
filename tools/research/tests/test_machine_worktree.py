@@ -201,6 +201,50 @@ class NewWorktreeTests(Case):
         self.assertTrue(again['packages'].startswith('cloned ('))
         self.assertEqual(again['build'], 'already there, left as it is')
 
+    def test_sync_lake_clones_missing_and_newer_build_files_only(self):
+        lake = self.lake_in_main()
+        _, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        # Add a missing file and a newer file in main; make another file newer in worktree
+        (lake / 'build/lib/New.olean').write_bytes(b'new-main')
+        keep_path = mine / 'build/lib/Keep.olean'
+        keep_path.write_bytes(b'newer-wt')
+        src_keep = lake / 'build/lib/Keep.olean'
+        src_keep.write_bytes(b'older-main')
+        now = os.stat(keep_path).st_mtime
+        os.utime(src_keep, (now - 60, now - 60))
+        out = self.tool.sync_lake(path, here=self.main)
+        self.assertGreaterEqual(out['synced'], 1)
+        self.assertEqual((mine / 'build/lib/New.olean').read_bytes(), b'new-main')
+        self.assertEqual(keep_path.read_bytes(), b'newer-wt')
+
+    def test_warm_lake_dry_run_separates_fresh_and_missing_or_stale_libs(self):
+        lean_dir = self.main / self.tool.LEAN
+        (lean_dir / 'fresh').mkdir(parents=True)
+        (lean_dir / 'fresh/Fresh.lean').write_text('-- fresh\n')
+        (lean_dir / 'stale').mkdir(parents=True)
+        (lean_dir / 'stale/Stale.lean').write_text('-- stale\n')
+        (lean_dir / 'missing').mkdir(parents=True)
+        (lean_dir / 'missing/Missing.lean').write_text('-- missing\n')
+        (lean_dir / 'lakefile.toml').write_text(
+            'name = "test"\n'
+            '[[lean_lib]]\nname = "Fresh"\nsrcDir = "fresh"\nroots = ["Fresh"]\n'
+            '[[lean_lib]]\nname = "Stale"\nsrcDir = "stale"\nroots = ["Stale"]\n'
+            '[[lean_lib]]\nname = "Missing"\nsrcDir = "missing"\nroots = ["Missing"]\n'
+        )
+        build_lib = lean_dir / '.lake/build/lib/lean'
+        build_lib.mkdir(parents=True)
+        (build_lib / 'Fresh.olean').write_bytes(b'ok')
+        (build_lib / 'Stale.olean').write_bytes(b'old')
+        now = os.stat(build_lib / 'Fresh.olean').st_mtime
+        os.utime(lean_dir / 'fresh/Fresh.lean', (now - 60, now - 60))
+        os.utime(build_lib / 'Stale.olean', (now - 60, now - 60))
+        os.utime(lean_dir / 'stale/Stale.lean', (now, now))
+        out = self.tool.warm_lake(here=self.main, dry_run=True)
+        self.assertEqual(out['already_fresh'], ['Fresh'])
+        self.assertEqual(out['to_build'], ['Stale', 'Missing'])
+        self.assertEqual(out['total_libs'], 3)
+
 
 if __name__ == '__main__':
     unittest.main()
