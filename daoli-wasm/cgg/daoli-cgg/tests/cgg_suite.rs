@@ -294,3 +294,81 @@ fn op6_live_context_revision_and_revocable_rollback() {
     assert_eq!(r_fw2.get("ok").and_then(|v| v.as_bool()), Some(false));
     assert_eq!(r_fw2.get("error").unwrap().str("code"), Some("E-CGG-FW2-TAINT"));
 }
+
+#[test]
+fn wother_9_fibers_and_op7_pragmatics_and_op8_manifest() {
+    // W_OTHER forward-compatible fibers (FieldWOther & CompWOther)
+    let field_ast = surface::parse(SurfaceLang::Zh, "纤[域纤维](流)").unwrap();
+    let field_rep = checker::check(&field_ast);
+    assert!(field_rep.ok);
+    assert_eq!(field_rep.fiber, FiberKind::FieldWOther);
+    assert!(!field_rep.phase_flags.idempotent);
+    assert!(field_rep.phase_flags.cancellative);
+    assert!(field_rep.phase_flags.commutative);
+    assert!(!field_rep.phase_flags.total);
+
+    let comp_ast = surface::parse(SurfaceLang::Zh, "纤[算纤维](流)").unwrap();
+    let comp_rep = checker::check(&comp_ast);
+    assert!(comp_rep.ok);
+    assert_eq!(comp_rep.fiber, FiberKind::CompWOther);
+    assert!(!comp_rep.phase_flags.commutative);
+    assert!(!comp_rep.phase_flags.cancellative);
+
+    // Op 7: scenario_suite (S1..S6)
+    let suite_req = r#"{"mode": "scenario_suite"}"#;
+    let suite_resp =
+        json::parse(core::str::from_utf8(&execute_json_op(7, suite_req.as_bytes())).unwrap())
+            .unwrap();
+    assert_eq!(suite_resp.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(suite_resp.get("passed_count").and_then(|v| v.as_u64()), Some(6));
+    assert_eq!(suite_resp.get("total_count").and_then(|v| v.as_u64()), Some(6));
+
+    // Op 7: adversarial VDPI expansion violation
+    let vdpi_bad = r#"{
+        "mode": "vdpi",
+        "source_radius": 2,
+        "target_radius": 2,
+        "samples": [{"label": "x", "src_d_proto": 1, "tgt_d_proto": 3}],
+        "pairs": [{"d_s": 1, "d_t": 3}]
+    }"#;
+    let vdpi_resp =
+        json::parse(core::str::from_utf8(&execute_json_op(7, vdpi_bad.as_bytes())).unwrap())
+            .unwrap();
+    assert_eq!(vdpi_resp.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(vdpi_resp.get("vdpi_holds").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(
+        vdpi_resp.get("membership_preserved").and_then(|v| v.as_bool()),
+        Some(false)
+    );
+
+    // Op 7: Firewall 1 & Firewall 2 rejections
+    let fw1 = json::parse(
+        core::str::from_utf8(&execute_json_op(7, br#"{"mode":"step","certify_eternal":true}"#))
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(fw1.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(
+        fw1.get("error").unwrap().str("code"),
+        Some("E-CGG-FIREWALL1-ETERNAL")
+    );
+
+    let fw2 = json::parse(
+        core::str::from_utf8(&execute_json_op(7, br#"{"mode":"derive_offer"}"#)).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(fw2.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(
+        fw2.get("error").unwrap().str("code"),
+        Some("E-CGG-FIREWALL2-OFFER")
+    );
+
+    // Op 8: CGG v3.0 Compiler Bridge Manifest
+    let man =
+        json::parse(core::str::from_utf8(&execute_json_op(8, b"{}")).unwrap()).unwrap();
+    assert_eq!(man.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(man.str("schema_version"), Some("cgg-v3.0"));
+    assert_eq!(man.get("ops").unwrap().as_array().unwrap().len(), 8);
+    assert_eq!(man.get("fibers").unwrap().as_array().unwrap().len(), 9);
+    assert_eq!(man.get("speech_acts").unwrap().as_array().unwrap().len(), 7);
+}

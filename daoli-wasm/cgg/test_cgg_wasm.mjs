@@ -153,4 +153,50 @@ const r6Fw2 = callOp(6, {
 assert.equal(r6Fw2.ok, false);
 assert.equal(r6Fw2.error.code, 'E-CGG-FW2-TAINT');
 
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, all ops 1..6 passed)`);
+// CGG v3.0: 9 fibers (W_OTHER FieldWOther & CompWOther)
+const rField = callOp(1, { surface: 'zh', source: '纤[域纤维](流)' });
+assert.equal(rField.ok, true);
+assert.equal(rField.roundtrip_ok, true);
+assert.equal(rField.report.fiber, 'field_wother');
+assert.equal(rField.report.phase_flags.cancellative, true);
+assert.equal(rField.report.phase_flags.total, false);
+
+const rComp = callOp(1, { surface: 'ascii', source: 'fiber[comp_wother](flow)' });
+assert.equal(rComp.ok, true);
+assert.equal(rComp.report.fiber, 'comp_wother');
+assert.equal(rComp.report.phase_flags.commutative, false);
+
+// Op 7: Shared-Context Pragmatics Engine (Objective #3)
+const r7Suite = callOp(7, { mode: 'scenario_suite' });
+assert.equal(r7Suite.ok, true);
+assert.equal(r7Suite.passed_count, 6);
+assert.equal(r7Suite.total_count, 6);
+
+const r7Fw1 = callOp(7, { mode: 'step', certify_eternal: true });
+assert.equal(r7Fw1.ok, false);
+assert.equal(r7Fw1.error.code, 'E-CGG-FIREWALL1-ETERNAL');
+
+const r7Fw2 = callOp(7, { mode: 'derive_offer' });
+assert.equal(r7Fw2.ok, false);
+assert.equal(r7Fw2.error.code, 'E-CGG-FIREWALL2-OFFER');
+
+const r7VdpiBad = callOp(7, {
+  mode: 'vdpi',
+  source_radius: 2,
+  target_radius: 2,
+  samples: [{ label: 'x', src_d_proto: 1, tgt_d_proto: 3 }],
+  pairs: [{ d_s: 1, d_t: 3 }],
+});
+assert.equal(r7VdpiBad.ok, true);
+assert.equal(r7VdpiBad.vdpi_holds, false);
+assert.equal(r7VdpiBad.membership_preserved, false);
+
+// Op 8: CGG v3.0 Compiler Bridge Manifest
+const r8 = callOp(8, {});
+assert.equal(r8.ok, true);
+assert.equal(r8.schema_version, 'cgg-v3.0');
+assert.deepEqual(r8.ops, [1, 2, 3, 4, 5, 6, 7, 8]);
+assert.equal(r8.fibers.length, 9);
+assert.equal(r8.speech_acts.length, 7);
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, all ops 1..8 passed)`);

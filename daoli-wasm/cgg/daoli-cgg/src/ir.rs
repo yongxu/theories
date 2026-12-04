@@ -194,7 +194,7 @@ impl LossTag {
     }
 }
 
-/// Seven canonical algebraic fibers instantiating `ValueBase V` across `𝒜₀..𝒜₄` + `CB1–4` + `CFP4–6`.
+/// Nine canonical algebraic fibers instantiating `ValueBase V` across `𝒜₀..𝒜₄` + `CB1–4` + `CFP4–6` + `W_OTHER`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FiberKind {
     BoolAnd,
@@ -204,7 +204,21 @@ pub enum FiberKind {
     ProdMulti,
     CostCb,
     MetricCfp,
+    FieldWOther,
+    CompWOther,
 }
+
+pub const ALL_FIBERS: [FiberKind; 9] = [
+    FiberKind::BoolAnd,
+    FiberKind::NatAdd,
+    FiberKind::NatMax,
+    FiberKind::Mat2Noncomm,
+    FiberKind::ProdMulti,
+    FiberKind::CostCb,
+    FiberKind::MetricCfp,
+    FiberKind::FieldWOther,
+    FiberKind::CompWOther,
+];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct PhaseFlags {
@@ -235,6 +249,8 @@ impl FiberKind {
             Self::ProdMulti => "prod_multi",
             Self::CostCb => "cost_cb",
             Self::MetricCfp => "metric_cfp",
+            Self::FieldWOther => "field_wother",
+            Self::CompWOther => "comp_wother",
         }
     }
 
@@ -247,6 +263,8 @@ impl FiberKind {
             "prod_multi" => Some(Self::ProdMulti),
             "cost_cb" => Some(Self::CostCb),
             "metric_cfp" => Some(Self::MetricCfp),
+            "field_wother" | "域纤维" => Some(Self::FieldWOther),
+            "comp_wother" | "算纤维" => Some(Self::CompWOther),
             _ => None,
         }
     }
@@ -295,6 +313,18 @@ impl FiberKind {
                 commutative: true,
                 total: true,
             },
+            Self::FieldWOther => PhaseFlags {
+                idempotent: false,
+                cancellative: true,
+                commutative: true,
+                total: false,
+            },
+            Self::CompWOther => PhaseFlags {
+                idempotent: false,
+                cancellative: false,
+                commutative: false,
+                total: false,
+            },
         }
     }
 
@@ -306,6 +336,7 @@ impl FiberKind {
         match (self, other) {
             (Self::BoolAnd, x) | (x, Self::BoolAnd) => x,
             (Self::Mat2Noncomm, _) | (_, Self::Mat2Noncomm) => Self::Mat2Noncomm,
+            (Self::CompWOther, _) | (_, Self::CompWOther) => Self::CompWOther,
             (Self::NatAdd, Self::NatMax)
             | (Self::NatMax, Self::NatAdd)
             | (Self::CostCb, Self::NatAdd)

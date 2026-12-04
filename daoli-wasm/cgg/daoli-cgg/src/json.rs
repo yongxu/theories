@@ -53,6 +53,10 @@ impl Value {
         Self::Int(n as i64)
     }
 
+    pub fn i64_num(n: i64) -> Self {
+        Self::Int(n)
+    }
+
     pub fn get(&self, k: &str) -> Option<&Value> {
         match self {
             Self::Object(m) => m.get(k),
@@ -88,9 +92,23 @@ impl Value {
         }
     }
 
+    pub fn as_i64(&self) -> Option<i64> {
+        match self {
+            Self::Int(n) => Some(*n),
+            _ => None,
+        }
+    }
+
     pub fn as_array(&self) -> Option<&[Value]> {
         match self {
             Self::Array(a) => Some(a.as_slice()),
+            _ => None,
+        }
+    }
+
+    pub fn as_object(&self) -> Option<&BTreeMap<String, Value>> {
+        match self {
+            Self::Object(m) => Some(m),
             _ => None,
         }
     }

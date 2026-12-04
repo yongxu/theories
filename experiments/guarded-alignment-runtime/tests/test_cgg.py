@@ -15,6 +15,8 @@ from pathlib import Path
 from guarded_alignment.cgg_reference import (
     SurfaceLang,
     check_expr,
+    compiler_bridge_manifest,
+    execute_pragmatics,
     parse_surface,
     print_surface,
     resolve_ab_compound,
@@ -89,6 +91,10 @@ class CGGDifferentialTests(unittest.TestCase):
                 )
             elif kind == "live_ctx":
                 requests.append({"id": c["id"], "op": 6, "payload": c["payload"]})
+            elif kind == "pragmatics":
+                requests.append({"id": c["id"], "op": 7, "payload": c["payload"]})
+            elif kind == "bridge_manifest":
+                requests.append({"id": c["id"], "op": 8, "payload": c["payload"]})
 
         proc = subprocess.run(
             [NODE_BIN, "-e", NODE_BATCH_RUNNER, str(WASM_PATH)],
@@ -229,6 +235,27 @@ class CGGDifferentialTests(unittest.TestCase):
                 else:
                     self.assertEqual(py_res["error"]["code"], c["expected_error"], cid)
                     self.assertEqual(wres["error"]["code"], c["expected_error"], cid)
+
+            elif kind == "pragmatics":
+                py_res = execute_pragmatics(c["payload"])
+                self.assertEqual(py_res["ok"], c["expected_ok"], cid)
+                self.assertEqual(wres["ok"], c["expected_ok"], cid)
+                if c["expected_ok"]:
+                    self.assertEqual(py_res, wres, cid)
+                    for k, expected_v in c.get("expected_fields", {}).items():
+                        self.assertEqual(wres[k], expected_v, f"{cid} field {k}")
+                else:
+                    self.assertEqual(py_res["error"]["code"], c["expected_error"], cid)
+                    self.assertEqual(wres["error"]["code"], c["expected_error"], cid)
+
+            elif kind == "bridge_manifest":
+                py_res = compiler_bridge_manifest()
+                self.assertEqual(py_res, wres, cid)
+                self.assertEqual(wres["ok"], c["expected_ok"], cid)
+                self.assertEqual(wres["schema_version"], c["expected_schema_version"], cid)
+                self.assertEqual(len(wres["fibers"]), c["expected_fiber_count"], cid)
+                self.assertEqual(len(wres["ops"]), c["expected_ops_count"], cid)
+                self.assertEqual(len(wres["speech_acts"]), c["expected_speech_act_count"], cid)
 
 
 if __name__ == "__main__":

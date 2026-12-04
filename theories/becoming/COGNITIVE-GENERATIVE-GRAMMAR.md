@@ -1,85 +1,58 @@
-# Complete Cognitive-Generative Grammar (`CGG v1.0`)
+# Unified Cognitive-Generative Grammar (`CGG v3.0`)
 
-[中文版](COGNITIVE-GENERATIVE-GRAMMAR.zh.md) · [Formal Kernel](KERNEL.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [Native Glyph Kernel](DAOLI-NATIVE-KERNEL.zh.md) · [Source Directive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md)
+[中文版](COGNITIVE-GENERATIVE-GRAMMAR.zh.md) · [Formal Kernel](KERNEL.md) · [`CGG2` v3.0 Synthesis](../../experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md) · [Cross-Session Handoff](../../experiments/cognitive-grammar-dissection/CROSS-SESSION-HANDOFF.md) · [`CGG3` Alignment Suite](../../experiments/cognitive-grammar-alignment/README.md) · [`daoli-cgg` Integration Contract](../../daoli-wasm/cgg/INTEGRATION-CONTRACT.md) · [Source Directive](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md)
 
-**North Star.** Traditional parts of speech (*noun, verb, adjective, preposition*) classify surface grammatical roles in a sentence, not the underlying cognitive operations that organize reality. Grounded in [Ren's 4 December 2026 formulation](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md) and integrated with the one interconnected causal unfolding of [01-ROOT.md](chapters/01-ROOT.md), **`CGG v1.0`** replaces static parts of speech with a **stratified Structure / Dynamics / Recursive-Abstraction calculus**:
+**North Star.** Traditional parts of speech (*noun, verb, adjective, preposition*) classify surface grammatical roles in a sentence, not the underlying cognitive operations that organize reality. Grounded in [Ren's 4 December 2026 formulation](../../sources/15-codex-theory-conversations/2026-12-04-cognitive-generative-grammar-and-compiler.md) and integrated with the one interconnected causal unfolding of [01-ROOT.md](chapters/01-ROOT.md), **`CGG v3.0`** (converged file-disjointly across `CGG1 × CGG2 × CGG3`) unifies substrate algebra, live ontology revision, shared-context pragmatics, and dual-firewall compilation:
 
 1. **Structure and Dynamics are not two separate ontological kinds.** A mountain, a flow, a river (macro-pattern sustained by constantly changing water), and life are appearances of one causal web across scales and invariants (`续` / `核`).
 2. **"Turning dynamics into structure" splits into two mathematically distinct operations** with opposite information profiles:
-   - **Abstraction I — Coarse-Graining / Quotient Nominalization (`凝化 / Quot`, `类 / Class`, `续 / Cont`):** Folds micro-states by equivalence or projection $\pi : X \to S$. Always carries `LossTag = coarsened` and emits a mandatory `BlindnessObligation` (proving `coarsening_blindness`: no predicate factoring through $\pi$ can separate merged fibers).
+   - **Abstraction I — Coarse-Graining / Quotient Nominalization (`凝化 / Quot`, `类 / Class`, `续 / Cont`):** Folds micro-states by equivalence or projection $\pi : X \to S$. Always carries `LossTag = coarsened` and emits a mandatory `BlindnessObligation` (proved in `coarsening_blindness` and `surprise_witnesses_blindness`).
    - **Abstraction II — Higher-Order Reification (`物化 / Reify`, `展开 / Unfold`, `递升 / MetaLift`):** Lifts a relation or transformation $f : \alpha \to \beta$ into a higher-order object $\mathrm{DynObj}\;\alpha\;\beta$ without losing information (`LossTag = exact`, `reify_unfold_id : unfoldDyn (reifyDyn f) = f`), enabling arbitrary recursive cognitive towers (`OrderTower n α`), bounded at self-completeness by Lawvere's diagonal wall (`self_reification_diagonal_wall`).
-3. **Three interconnected layers within one unfolding:** Reality's causal unfolding (`缘 / 及`) $\to$ bounded cognitive subsystems performing coarse-graining and higher-order reification $\to$ public Tri-Surface language (`Zh ⇄ Math ⇄ Ascii`) aligning abstractions across humans and AI, guarded by **Firewall 1** (finite prefix monitors never certify eternal premises) and **Firewall 2** (`S1` dynamics never entail bodyless `S3` normative offers, and `[U]` readings never leak into logical terms).
+3. **One interconnected causal flow across live cognition and pragmatics:** One minimal 8-field `ValueBase V` generator unfolds via 4 necessary phase splits into 9 algebraic fibers; Live Cognition (`Γ ──e──▶ Γ'`, `Op 6`) performs surprise-driven revocable `破界` refinement; Shared-Context Pragmatics (`Γ_shared ──act──▶ Γ'_shared`, `Op 7`) handles underspecification compression, `止戈` repair, `私探` challenge, and `VDPI`-stable `MetricConcept` boundaries; and Dual Firewalls enforce Rule 2 empirical humility (`Firewall 1`) and ParamIndep evaluative isolation (`Firewall 2`).
 
 ---
 
-## 1. The Eight Orthogonal Combinator Families (`CGG-IR v1`)
+## 1. Unified 4-Layer Architecture (`CGG v3.0`)
 
-Every CGG expression belongs to one of 8 orthogonal families (`Family` in [`Syntax.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) and [`ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/ir.rs)):
-
-| # | Family | Core Constructors (`CGGExpr`) | Tri-Surface (`Zh` / `Math` / `Ascii`) | Cognitive Role & Order |
-|---:|---|---|---|---|
-| 1 | **Substrate & Dynamics** (`substrate_dyn`) | `Var`, `Root(name, taint)` | `元(x)` / `var(x)` / `var(x)`; `生` / `生` / `生` | Ground carriers, bare relations/processes (`order 0`) |
-| 2 | **Composition & Coupling** (`compose_coupling`) | `Seq`, `Meet`, `Prod`, `Converse`, `Mutual` | `而` / `;` / `seq`; `且` / `⊓` / `meet`; `与` / `×` / `prod`; `逆` / `˘` / `converse`; `相(R)` / `Mutual(R)` / `mutual(R)` | Sequential, conjunctive, parallel, reversed, and cyclic mutual coupling |
-| 3 | **Boundary & Qualification** (`boundary_qual`) | `Guard`, `Restrict`, `Not`, `Implies` | `护(P, B)` / `Guard(P, B)` / `guard`; `限(D, B)` / `Restrict(D, B)` / `restrict`; `非` / `¬` / `not`; `若…则…` / `→` / `imp` | Sub-state qualification, domain restriction, negation, implication |
-| 4 | **Projection & Role** (`projection_role`) | `DomProj` (`能`), `CodProj` (`所`), `Bearer` (`者`), `RoleApp` (`施`) | `能(R)` (`能生`) / `Dom(R)` / `dom(R)`; `所(R)` (`所生`) / `Cod(R)` / `cod(R)`; `者(P)` / `Bearer(P)` / `bearer(P)`; `施[r](F, A)` / `Role[r](F, A)` / `app[r](F, A)` | Explicit Classical Chinese combinators projecting agent/patient/bearer poles |
-| 5 | **Coarse-Graining & Packaging** (`coarse_package`) | `ClassPack` (`类`), `ContPack` (`续`), `ClosedPack` (`闭`), `QuotPack` (`凝化`) | `类(E)` / `Class(E)` / `class(E)`; `续(R, C)` / `Cont(R, C)` / `cont`; `闭(R, P)` / `Closed(R, P)` / `closed`; `凝化[π](E)` / `Quot[π](E)` / `quot[π](E)` | Abstraction I: equivalence classes, continuation, invariance, quotient packaging (`LossTag=coarsened` on class/cont/quot; emits `BlindnessObligation`) |
-| 6 | **Higher-Order Reification** (`higher_reify`) | `Reify` (`物化`), `Unfold` (`展开`), `MetaLift` (`递升`), `SelfCompleteClaim` (rejected) | `物化(E)` / `Reify(E)` / `reify(E)`; `展开(E)` / `Unfold(E)` / `unfold(E)`; `递升(F, B)` / `Lift(F, B)` / `lift(F, B)`; `自全(T)` (error) | Abstraction II: exact order-ascending lifting (`+1`), exact unfolding (`-1`, rejected at order `0`), Lawvere completeness wall (`E-CGG-DIAGONAL-SELF`) |
-| 7 | **Iteration, Modality & Fixed Points** (`iter_modal_fixed`) | `Reach` (`及`), `BoxModal` (`必`), `DiaModal` (`可`), `Lfp` (`始`), `Gfp` (`核`), `Redup` (`叠`), `Forall`, `Exists` | `及(R)` / `Reach(R)`; `必(R, P)` / `Box[R](P)`; `可(R, P)` / `Dia[R](P)`; `始` / `Lfp`; `核` / `Gfp`; `叠[mode](E)` (`生生/步步/层层/人人/试试`) / `Redup`; `凡` / `∀`; `有` / `∃` | Transitive closure, modal necessity/possibility, least/greatest fixed points, 5-mode reduplication law |
-| 8 | **Immanent Context & Firewalls** (`immanent_firewall`) | `AtCtx` (`位`), `Monitor` (`验`), `OfferNode` (`愿`), `EternalCertClaim` (rejected) | `位[ctx](E)` / `At[ctx](E)`; `验[M, T](E)` / `Monitor[M, T](E)`; `愿[id, label]` / `Offer[id, label]`; `永证[M, T]` (error) | Immanent causal viewpoint, Firewall 1 finite-horizon monitors (`S2`, `FiniteWindow`), Firewall 2 bodyless Stratum-3 offers (`S3`) |
-
-### Stratified Order & Classical Chinese Morphology
-
-- **5-Stage Cognitive Abstraction Tower (`生 → 生长 → 生长规律 → 规律的演化 → 演化规律`):** Modeled in Lean (`ShengTowerWitness` over `OrderTower : Nat → Type u → Type u`) and verified in Rust/WASM (`Op 5`) & Python at exact ascending orders `[0, 1, 2, 3, 4]`.
-- **Classical Chinese Combinator Morphology:** Single-character roots (`生`, `化`) combine deterministically without pre-assigned noun/verb tags:
-  - `能生` $\equiv \mathrm{Dom}(\text{生})$ (agentive enabling pole)
-  - `所生` $\equiv \mathrm{Cod}(\text{生})$ (generated patient pole)
-  - `相生` $\equiv \mathrm{Mutual}(\text{生})$ (cyclic bidirectional coupling)
-  - `生生` $\equiv \mathrm{Redup}[\text{gfp\_renewal}](\text{生})$ (greatest invariant renewal fixed point)
-  - `化生` $\equiv \text{化} ; \mathrm{Cod}(\text{生})$ (resultative generation via transformation) vs. `生化` $\equiv \text{生} \times \text{化}$ (parallel coupling)
-- **Asymmetric `AB` vs `BA` Compound Resolution (`prc2_bridge.rs`):** Enforces Construction Uniqueness (`|parses| = 1`): `蜜蜂` (head=`蜂`), `蜂蜜` (head=`蜜`), `牛奶` (head=`奶`), `奶牛` (head=`牛`), rejecting `0` parses (`E-CGG-ILL-TYPED`) and `>= 2` parses (`E-CGG-AMBIG`).
+1. **Eight Orthogonal Combinator Families + `U1..U8` + `CGG3` Provenance Guards:** Preserves the 8 orthogonal families in [`Syntax.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar/Syntax.lean) and [`ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/ir.rs), extended with `U1..U8` (`ClockGate` `几`, `InfOften` `屡`, `CatalyticStride` `步步[k]`, `FreshRead` `序读`, `StaleRead` `陈读`, `WitnessTag` `见证[T]`, `TelescopePack` `显束`, `MetaBundle` `合包`) and `LiveHandle` (`活柄`) / `FrozenSymbol` (`冻符`) guards (`E-CGG-SILENT-NOMINALIZATION`, `E-CGG-VALENCE-HIJACK`).
+2. **Nine Parametric Algebraic Fibers (`FiberKind`, matching `ValueBase V`, `CB`/`CFP`, and `W_OTHER`):**
+   `bool_and`, `nat_add`, `nat_max`, `mat2_noncomm`, `prod_multi`, `cost_cb`, `metric_cfp`, `field_wother` (`域纤维`), and `comp_wother` (`算纤维`), inferring exact `(idempotent, cancellative, commutative, total)` phase flags, 5-stage `ProjectionStage`, and the 6-obligation `OBL_*` anti-washout ledger.
+3. **5-Stage Cognitive Abstraction Tower & Classical Chinese `AB/BA` Asymmetry:**
+   `生 → 生长 → 生长规律 → 规律的演化 → 演化规律` checks at strictly ascending orders `[0, 1, 2, 3, 4]`; asymmetric `AB/BA` compounds (`蜜蜂`/`蜂蜜`, `牛奶`/`奶牛`) enforce Construction Uniqueness (`|parses| = 1`).
+4. **Live Cognition (`Op 6`) & Shared-Context Pragmatics (`Op 7`):**
+   - `Op 6` ([`live_ctx.rs`](../../daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs)): Splits merged blind pairs upon surprise witnesses, emits deterministic `cgg-rb-v1:` rollback tokens, and forbids erasing `OBL_FIREWALL1_NO_ETERNAL` or `OBL_FIREWALL2_NO_ENTAILS`.
+   - `Op 7` ([`pragmatics.rs`](../../daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs)): Uses `#![no_std]` zero-float exact rationals (`Rat`) for `SharedContext` transitions over all 7 `SpeechAct`s (`Assert`, `Ask`, `Commit`, `Warn`, `RepairZhige`, `Challenge`, `OfferS5`), context-drift gating, grim-trigger vs `止戈` reopening, `私探` facade separation, `MetricConcept` `VDPI` transport verification, and hard Dual Firewall isolation.
 
 ---
 
-## 2. Machine-Checked Verification Receipts
+## 2. Machine-Checked Verification Receipts (Triad Landed on `main`)
 
-### 2.1 Lean 4 Formalization (`0` Axioms, `Init`-Only)
+### 2.1 Lean 4 Formalization (`0` Axioms, `Init`-Only: `425` Theorems Combined)
 
-Verified in [`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean) via `verify_cognitive_grammar.py` (`lake +leanprover/lean4:v4.30.0-rc2 --wfail build CognitiveGrammar` + independent `Lean.collectAxioms` stdin audit):
+1. **`CGG1` — [`CognitiveGrammar`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/CognitiveGrammar.lean)** (receipt: [`cognitive-grammar-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json)):
+   - 7 modules (`Syntax`, `Semantics`, `Metatheory`, `UCICLowering`, `ParametricFiber`, `LiveCognition`, root), **`252` theorems** (`51` flagship, `985` declarations) — **`0` axioms (`[]`)**.
+2. **`CGG2` — [`CognitiveSubstrate`](../../experiments/cognitive-grammar-dissection/lean/CognitiveSubstrate.lean)** (synthesis: [`COMPLETE-COGNITIVE-GRAMMAR-V3.md`](../../experiments/cognitive-grammar-dissection/COMPLETE-COGNITIVE-GRAMMAR-V3.md)):
+   - 5 modules (`ValueBase`, `PhaseSplits`, `UniversalCombinators`, `LiveCognition`, `Pragmatics`), **`118` theorems** (`42` flagship, `420` declarations) — **`0` axioms (`[]`)**, paired with [`live_cognition_lab.py`](../../experiments/cognitive-grammar-dissection/live_cognition_lab.py) (`9/9 OK`), [`pragmatics_engine.py`](../../experiments/cognitive-grammar-dissection/pragmatics_engine.py) (`6/6 PASS`, `10/10 OK`), and the **`125/125` Ring 1–3 falsification** (`70` absorbed, `26` Mathlib bridge, `29` honest residual walls).
+3. **`CGG3` — [`CognitiveGrammarAlignment`](../../experiments/cognitive-grammar-alignment/lean/CognitiveGrammarAlignment.lean)** (overview: [`experiments/cognitive-grammar-alignment/README.md`](../../experiments/cognitive-grammar-alignment/README.md)):
+   - 4-tuple provenance conservation & `SilentNominalization`/`ValenceHijack` obstructions, **`55` theorems** (`113` declarations) — **`0` axioms (`[]`)**, paired with a 7-regime CRN stress lab.
 
-- **Package receipt:** [`cognitive-grammar-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json)
-- **Totals:** `158` theorems (`676` declarations) across `CognitiveGrammar.{Syntax, Semantics, Metatheory, UCICLowering}` — **`0` axioms (`[]`, no `propext`, no `Classical.choice`, no `Quot.sound`)**.
-- **33 Flagship Theorems (all `axioms == []`):**
-  - **T1 — Lossless Reification:** `reify_unfold_id`, `unfold_reify_id`, `metaApply_reify`, `orderTower_lift_unfold`, `shengTower_roundtrip`
-  - **T2 — Coarse-Graining Blindness:** `coarsening_blindness`, `exact_nominalization_iff_fiber_constant`, `coarsening_loss_monotone_left`, `coarsening_loss_monotone_right`
-  - **T3 — Dynamics-as-Structure ("River Theorem"):** `closed_along_reach`, `gfp_greatest_invariant`, `gfp_fixed`, `river_persists_while_parts_always_change`, `river_cont_gfp`
-  - **T4 — Lawvere Diagonal Wall:** `self_reification_diagonal_wall`, `prop_self_reification_incomplete`
-  - **T5 — Dual Firewalls & Taint Lattice:** `taint_le_refl`, `taint_le_trans`, `taint_join_le_left`, `taint_join_le_right`, `cleanS1_comb_seq`, `firewall2_param_indep_not_entails`, `firewall1_finite_prefix_cannot_certify_eternal`
-  - **T6 — Classical Chinese Combinator Algebra:** `dom_converse_iff_cod`, `cod_converse_iff_dom`, `mutual_symm`, `mutual_iff_meet_converse`, `gfp_renewal_fixed`
-  - **T7 — Faithful `PRC2` Embedding:** `prc2_embed_preserves_cleanS1`, `prc2_embed_preserves_loss`, `prc2_embed_family_exact`
-  - **T8 — Taint-Preserving `μCIC` Lowering:** `lowering_preserves_taint`, `lowering_preserves_cleanS1`
+> **Combined `Init`-only `0`-axiom Lean 4 base on `main`:** `252 + 118 + 55 = 425` theorems. *(In parallel, sibling `CGG2` is actively advancing Lean mathematical kernel unification, `W_OTHER` semiring/computation fibers, and an automated Mathlib Host Bridge.)*
 
 ### 2.2 Pure-Rust, Pure-`wasm32` (`daoli-kernel` Verified), and Python Differential Oracle
 
-- **Rust + `daoli-kernel` (`daoli-wasm/cgg/`):**
-  - `cargo test` (`daoli-cgg/tests/cgg_suite.rs`): `6/6` tests passed (`0` warnings).
-  - Pure `wasm32-unknown-unknown` release build (`daoli_cgg_wasm.wasm`): `289,389` bytes, **`0` host/WASI imports**, exports `memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke` (Ops 1–5).
-  - Node 23 headless test (`test_cgg_wasm.mjs`): all ops 1–5 passed, including in-WASM `daoli_kernel::verify_dcert_against_goal_bundle` (`"DCERT\x01"`) and `daoli_kernel::export_env_to_lean4`.
+- **Rust + `daoli-kernel` ([`daoli-wasm/cgg/`](../../daoli-wasm/cgg/daoli-cgg/src/lib.rs)):**
+  - `cargo test` ([`cgg_suite.rs`](../../daoli-wasm/cgg/daoli-cgg/tests/cgg_suite.rs)): **`10/10` passed** (`0` warnings).
+  - Pure `wasm32-unknown-unknown` release binary (`daoli_cgg_wasm.wasm`): **`394,753` bytes**, **`0` host/WASI imports**, exports `memory`, `daoli_alloc`, `daoli_reset`, `daoli_invoke` (**Ops `1..8`**).
+  - Node 23 headless test ([`test_cgg_wasm.mjs`](../../daoli-wasm/cgg/test_cgg_wasm.mjs)): **all Ops `1..8` passed**, including in-WASM `daoli_kernel::verify_dcert_against_goal_bundle` (`"DCERT\x01"`), `daoli_kernel::export_env_to_lean4`, `Op 6` live revision, `Op 7` `6/6` pragmatics + firewall rejections, and `Op 8` compiler manifest.
 - **Python Reference & Differential Corpus (`experiments/guarded-alignment-runtime/`):**
-  - [`cgg_reference.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py), [`cgg_golden_v1.json`](../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json) (`54` cases `G01–G54`), [`test_cgg.py`](../../experiments/guarded-alignment-runtime/tests/test_cgg.py): `3/3` `-B -O` unittest suites passed (`0.159s`), confirming 100% parity across Python, pure `wasm32`, and the Lean 4 `0`-axiom receipt.
+  - [`cgg_reference.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_reference.py), [`cgg_golden_v1.json`](../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json) (**`92` cases `G01–G92`**), [`test_cgg.py`](../../experiments/guarded-alignment-runtime/tests/test_cgg.py): **`3/3` `-B -O` unittest suites passed (`0.290s`)**, verifying 100% parity across Python, pure `wasm32`, and the Lean 4 `0`-axiom receipt.
 
 ---
 
-## 3. Compiler & Theory Iteration Roadmap (Non-Theorem Engineering Plan)
+## 3. Downstream Compiler Integration Contract ([`INTEGRATION-CONTRACT.md`](../../daoli-wasm/cgg/INTEGRATION-CONTRACT.md))
 
-> *The items below are the planned integration roadmap across peer compiler tracks once active worktrees land; they are not claims about already-modified peer crates.*
-
-1. **Iterating `PRC2` ([`zh_grammar.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py)) & `daoli-core/tri_surface`:**
-   - Replace the static 9-way `RoleKind` taxonomy (`Entity` vs `Action` vs `State`) with stratified `CGGType` (`Carrier`, `Dyn`, `Quot`, `Reified`, `Tower`) using `prc2_bridge.rs`'s explicit 9-to-8 upgrade map.
-   - Replace the 5 ad-hoc phrase construction templates with `CGGExpr` composition (`Guard`, `RoleApp`, `Seq`, `Prod`, `CodProj`), preserving `AB/BA` Construction Uniqueness (`蜜蜂`/`蜂蜜`, `牛奶`/`奶牛`).
-2. **Iterating `daoli-elab` (`daoli-wasm/crates/daoli-elab/`):**
-   - Add direct elaboration rules lowering `Reify`/`Unfold`/`MetaLift` into `daoli_kernel::Term` universe-stratified definitions and `QuotPack`/`ContPack` into fiber-indexed pairs carrying explicit `BlindnessObligation` witnesses verified by `daoli_kernel::verify_dcert_against_goal_bundle`.
-3. **Iterating `wen-compiler` (`daoli-wasm/wen-compiler/`):**
-   - Adopt `CGG` cognitive combinators (`能`/`所`/`相`/`物化`/`凝化`/`续`/`核`) as first-class surface forms in self-hosted `文` source files, carrying `LossTag` alongside `anf_eff` so projection loss and taint are jointly tracked across compilation stages.
-4. **Iterating `DAOLI-ROSETTA` / `《生生字经》` & Alignment Theory:**
-   - **Combinators before lexicon:** Fix the tiny closed set of CGG combinators (`能/所/相/而/且/与/逆/护/限/类/续/闭/凝化/物化/展开/递升/及/必/可/核/位/验/愿`) first, letting content roots remain pure relational/dynamical primitives rather than fixed noun/verb entries.
-   - **Alignment & Meta-Attractor diagnostics:** Separate **quotient blindness** (Abstraction I: unavoidable fiber-merging error in reward/proxy metrics, dual to Firewall 1) from **self-referential capture** (Abstraction II: higher-order rule rewriting hitting the Lawvere diagonal wall and `RuleCapture`), ensuring `CGG` tracks both in one unified compiler pipeline.
+Once peer compiler branches (`daoli-compiler-walls`, `tw/m1-prc12`) and `CGG2`'s Option B land on `main`:
+1. Add `"cgg/daoli-cgg"` and `"cgg/daoli-cgg-wasm"` to `daoli-wasm/Cargo.toml` and query **`Op 8`** for the 9 fibers, 7 speech acts, firewall codes, and `daoli_elab_hooks`;
+2. Migrate `PRC2` ([`zh_grammar.py`](../../experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py)) static `RoleKind` tags via `Op 4` `migration_summary` while keeping `AB/BA` Construction Uniqueness;
+3. Wire `daoli-elab` and `wen-compiler` to `Op 3` (`.dcert`), `Op 6` (live `破界`/rollback), and `Op 7` (shared-context `止戈`/`私探`/`VDPI`/`OfferS5` isolation);
+4. Align `field_wother` / `comp_wother` runtime fibers with `CGG2`'s upcoming Lean `SemiringFieldFiber` / `ComputationFiber` proofs and Mathlib Host Bridge without enlarging the `0`-axiom micro-kernel.

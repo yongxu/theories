@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from fractions import Fraction
 import json
 from typing import Any
 
@@ -133,6 +134,18 @@ class FiberKind(str, Enum):
     PROD_MULTI = "prod_multi"
     COST_CB = "cost_cb"
     METRIC_CFP = "metric_cfp"
+    FIELD_WOTHER = "field_wother"
+    COMP_WOTHER = "comp_wother"
+
+    @staticmethod
+    def parse(s: str) -> FiberKind:
+        aliases = {
+            "域纤维": FiberKind.FIELD_WOTHER,
+            "算纤维": FiberKind.COMP_WOTHER,
+        }
+        if s in aliases:
+            return aliases[s]
+        return FiberKind(s)
 
     def phase_flags(self) -> dict[str, bool]:
         table = {
@@ -143,6 +156,8 @@ class FiberKind(str, Enum):
             FiberKind.PROD_MULTI: {"idempotent": False, "cancellative": True, "commutative": True, "total": False},
             FiberKind.COST_CB: {"idempotent": False, "cancellative": False, "commutative": True, "total": False},
             FiberKind.METRIC_CFP: {"idempotent": False, "cancellative": True, "commutative": True, "total": True},
+            FiberKind.FIELD_WOTHER: {"idempotent": False, "cancellative": True, "commutative": True, "total": False},
+            FiberKind.COMP_WOTHER: {"idempotent": False, "cancellative": False, "commutative": False, "total": False},
         }
         return dict(table[self])
 
@@ -155,6 +170,8 @@ class FiberKind(str, Enum):
             return self
         if FiberKind.MAT2_NONCOMM in (self, other):
             return FiberKind.MAT2_NONCOMM
+        if FiberKind.COMP_WOTHER in (self, other):
+            return FiberKind.COMP_WOTHER
         pair = {self, other}
         if pair <= {FiberKind.NAT_ADD, FiberKind.NAT_MAX, FiberKind.COST_CB}:
             return FiberKind.COST_CB
@@ -698,7 +715,7 @@ class _Parser:
             self.expect("LB")
             f_str = self.expect("ID")
             try:
-                fiber = FiberKind(f_str)
+                fiber = FiberKind.parse(f_str)
             except ValueError as exc:
                 raise CGGParseError("E-CGG-SYNTAX", f"Unknown fiber `{f_str}`") from exc
             self.expect("RB")
@@ -1404,4 +1421,684 @@ def resolve_ab_compound(compound: str) -> dict[str, Any]:
         "chosen_constr": constr,
         "meaning": meaning,
         "error_code": None,
+    }
+
+
+def _parse_rat(raw: Any, field: str) -> Fraction:
+    if isinstance(raw, bool):
+        raise ValueError(f"Expected rational for `{field}`")
+    if isinstance(raw, int):
+        return Fraction(raw, 1)
+    if isinstance(raw, str):
+        t = raw.strip()
+        if not t:
+            raise ValueError(f"Empty rational `{field}`")
+        if "/" in t:
+            a, b = t.split("/", 1)
+            den = int(b.strip())
+            if den == 0:
+                raise ValueError(f"Zero denominator in `{field}`")
+            return Fraction(int(a.strip()), den)
+        return Fraction(int(t), 1)
+    raise ValueError(f"Expected integer or p/q string for `{field}`")
+
+
+def _fmt_rat(f: Fraction) -> str:
+    return str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+
+
+def _parse_str_map(raw: Any, field: str) -> dict[str, str]:
+    if not isinstance(raw, dict):
+        raise ValueError(f"`{field}` must be object")
+    out: dict[str, str] = {}
+    for k, v in raw.items():
+        if isinstance(v, bool):
+            out[str(k)] = "true" if v else "false"
+        elif isinstance(v, (str, int)):
+            out[str(k)] = str(v)
+        else:
+            raise ValueError(f"`{field}.{k}` must be scalar")
+    return dict(sorted(out.items()))
+
+
+def _norm_prag_ctx(raw: dict[str, Any]) -> dict[str, Any]:
+    bg = _parse_str_map(raw.get("background", {}), "background")
+    obls_raw = raw.get("obligations", [])
+    if not isinstance(obls_raw, list) or not all(isinstance(x, str) for x in obls_raw):
+        raise ValueError("`obligations` must be list[str]")
+    posture = raw.get("posture", "peace")
+    if posture not in ("peace", "alerted", "escalated"):
+        raise ValueError(f"Unknown posture `{posture}`")
+    commitments = _parse_str_map(raw.get("commitments", {}), "commitments")
+    s5_offers = list(raw.get("s5_offers", []))
+    turn = int(raw.get("turn", 0))
+    history = list(raw.get("history", []))
+    return {
+        "background": bg,
+        "obligations": list(obls_raw),
+        "posture": posture,
+        "commitments": commitments,
+        "s5_offers": s5_offers,
+        "turn": turn,
+        "history": history,
+    }
+
+
+def _dyn_proj(ctx: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        tuple(sorted(ctx["background"].items())),
+        tuple(ctx["obligations"]),
+        ctx["posture"],
+        tuple(sorted(ctx["commitments"].items())),
+    )
+
+
+def _norm_speech_act(kind: str) -> str:
+    table = {
+        "Assert": "Assert", "assert": "Assert",
+        "Ask": "Ask", "ask": "Ask",
+        "Commit": "Commit", "commit": "Commit",
+        "Warn": "Warn", "warn": "Warn",
+        "RepairZhige": "RepairZhige", "repair_zhige": "RepairZhige", "止戈": "RepairZhige",
+        "Challenge": "Challenge", "challenge": "Challenge", "私探": "Challenge",
+        "OfferS5": "OfferS5", "offer_s5": "OfferS5", "愿": "OfferS5",
+    }
+    if kind not in table:
+        raise ValueError(f"Unknown speech act kind `{kind}`")
+    return table[kind]
+
+
+def _prag_step(payload: dict[str, Any]) -> dict[str, Any]:
+    if payload.get("certify_eternal") is True:
+        return _err_resp(
+            "E-CGG-FIREWALL1-ETERNAL",
+            "Firewall 1: finite-turn pragmatic consensus never certifies eternal validity",
+        )
+    if payload.get("derive_offer_from_dynamics") is True:
+        return _err_resp(
+            "E-CGG-FIREWALL2-OFFER",
+            "Firewall 2 (OBL_FIREWALL2_NO_ENTAILS): cannot derive Stratum-3 OfferS5 from dynamical speech acts",
+        )
+    ctx_raw = payload.get("context")
+    act_raw = payload.get("act")
+    if not isinstance(ctx_raw, dict) or not isinstance(act_raw, dict):
+        return _err_resp("E-CGG-SYNTAX", "Missing `context` or `act` object")
+    if act_raw.get("certify_eternal") is True:
+        return _err_resp(
+            "E-CGG-FIREWALL1-ETERNAL",
+            "Firewall 1: finite-turn pragmatic consensus never certifies eternal validity",
+        )
+    try:
+        ctx = _norm_prag_ctx(ctx_raw)
+        kind_raw = act_raw.get("kind")
+        if not isinstance(kind_raw, str):
+            return _err_resp("E-CGG-SYNTAX", "Missing `act.kind`")
+        kind = _norm_speech_act(kind_raw)
+        speaker = str(act_raw.get("speaker", "speaker"))
+        listener = str(act_raw.get("listener", "listener"))
+        utterance = str(act_raw.get("utterance", ""))
+        if not speaker or not listener:
+            return _err_resp("E-CGG-SYNTAX", "SpeechAct requires non-empty speaker and listener")
+        policy = str(payload.get("policy", "zhige"))
+        short_cost = _parse_rat(act_raw["cost"], "act.cost") if "cost" in act_raw else Fraction(1, 1)
+        if short_cost < 0:
+            return _err_resp("E-CGG-SYNTAX", "SpeechAct cost must be non-negative")
+        fc_raw = payload.get("full_cost", act_raw.get("full_cost"))
+        full_cost = _parse_rat(fc_raw, "full_cost") if fc_raw is not None else None
+    except ValueError as exc:
+        return _err_resp("E-CGG-SYNTAX", str(exc))
+
+    act_payload = act_raw.get("payload") if isinstance(act_raw.get("payload"), dict) else {}
+
+    if kind == "OfferS5":
+        nxt = json.loads(json.dumps(ctx))
+        orientation = str(act_payload.get("orientation", "生生"))
+        nxt["s5_offers"].append({
+            "turn": ctx["turn"],
+            "speaker": speaker,
+            "listener": listener,
+            "utterance": utterance,
+            "orientation": orientation,
+            "lean_anchors": [],
+        })
+        nxt["turn"] = ctx["turn"] + 1
+        nxt["history"].append({
+            "turn": ctx["turn"],
+            "kind": "OfferS5",
+            "firewall2_isolated": True,
+        })
+        return {
+            "ok": True,
+            "accepted": True,
+            "violation": False,
+            "mismatch_detected": False,
+            "firewall2_isolated": True,
+            "dynamical_projection_unchanged": _dyn_proj(ctx) == _dyn_proj(nxt),
+            "reason": "s5_offer_recorded_isolated",
+            "next_context": nxt,
+        }
+
+    nxt = json.loads(json.dumps(ctx))
+    nxt["turn"] = ctx["turn"] + 1
+    if policy == "grim" and ctx["posture"] == "escalated":
+        nxt["history"].append({
+            "turn": ctx["turn"],
+            "kind": kind,
+            "posture": "escalated",
+            "reason": "grim_trigger_absorbed",
+        })
+        return {
+            "ok": True,
+            "accepted": False,
+            "violation": True,
+            "mismatch_detected": False,
+            "reopens_peace": False,
+            "reason": "grim_trigger_absorbed",
+            "next_context": nxt,
+        }
+
+    try:
+        listener_bg = (
+            _parse_str_map(payload["listener_bg"], "listener_bg")
+            if "listener_bg" in payload
+            else dict(ctx["background"])
+        )
+        req_keys = list(act_raw.get("required_bg_keys", []))
+        explicit_slots = (
+            _parse_str_map(act_payload["explicit_slots"], "explicit_slots")
+            if "explicit_slots" in act_payload
+            else {}
+        )
+        expected_bg = (
+            _parse_str_map(act_raw["expected_bg_values"], "expected_bg_values")
+            if "expected_bg_values" in act_raw
+            else {k: ctx["background"][k] for k in req_keys if k in ctx["background"]}
+        )
+        candidates = [
+            _parse_str_map(c, f"candidate_meanings[{i}]")
+            for i, c in enumerate(payload.get("candidate_meanings", []))
+        ]
+    except ValueError as exc:
+        return _err_resp("E-CGG-SYNTAX", str(exc))
+
+    resolved_meaning: dict[str, str] | None = None
+    unique_decode = False
+    candidate_count = len(candidates)
+    cost_saved = bool(full_cost is not None and short_cost < full_cost)
+
+    if req_keys or candidates:
+        missing = [k for k in req_keys if k not in listener_bg]
+        drifted = [k for k in req_keys if k in listener_bg and k in expected_bg and listener_bg[k] != expected_bg[k]]
+        misread_risk = None
+        if drifted and not missing:
+            naive = dict(explicit_slots)
+            for k in req_keys:
+                naive[k] = listener_bg[k]
+            for cand in candidates:
+                if all(cand.get(k) == val for k, val in naive.items()):
+                    misread_risk = cand
+                    break
+        if missing or drifted:
+            nxt["posture"] = "escalated" if policy == "grim" else "alerted"
+            if "OBL_CONTEXT_REPAIR_REQUIRED" not in nxt["obligations"]:
+                nxt["obligations"].append("OBL_CONTEXT_REPAIR_REQUIRED")
+            nxt["history"].append({
+                "turn": ctx["turn"],
+                "kind": kind,
+                "mismatch_detected": True,
+                "posture": nxt["posture"],
+            })
+            return {
+                "ok": True,
+                "accepted": False,
+                "violation": True,
+                "mismatch_detected": True,
+                "unique_decode": False,
+                "drifted_keys": drifted,
+                "missing_keys": missing,
+                "silent_misread_risk": misread_risk,
+                "reason": "context_mismatch_detected",
+                "next_context": nxt,
+            }
+        resolved = dict(explicit_slots)
+        for k in req_keys:
+            if k in listener_bg:
+                resolved[k] = listener_bg[k]
+        matches = [c for c in candidates if all(c.get(k) == val for k, val in resolved.items())]
+        candidate_count = len(matches)
+        if candidates and len(matches) != 1:
+            nxt["posture"] = "alerted"
+            if "OBL_AMBIGUOUS_UTTERANCE" not in nxt["obligations"]:
+                nxt["obligations"].append("OBL_AMBIGUOUS_UTTERANCE")
+            return {
+                "ok": True,
+                "accepted": False,
+                "violation": True,
+                "mismatch_detected": False,
+                "unique_decode": False,
+                "candidate_count": candidate_count,
+                "reason": "non_unique_decode",
+                "next_context": nxt,
+            }
+        unique_decode = len(matches) == 1
+        resolved_meaning = matches[0] if unique_decode else None
+
+    accepted = True
+    violation = False
+    reopens_peace = False
+    challenge_passed: bool | None = None
+    facade_detected: bool | None = None
+
+    if kind == "Assert":
+        key = str(act_payload.get("claim_id", utterance))
+        nxt["commitments"][f"assert:{key}"] = str(act_payload.get("value", utterance))
+        reason = "assert_recorded"
+    elif kind == "Ask":
+        q_id = str(act_payload.get("question_id", utterance))
+        obl = f"OBL_ANSWER:{q_id}"
+        if obl not in nxt["obligations"]:
+            nxt["obligations"].append(obl)
+        reason = "ask_registered"
+    elif kind == "Commit":
+        c_id = str(act_payload.get("commitment_id", utterance))
+        if resolved_meaning is not None and resolved_meaning:
+            val_str = resolved_meaning.get("action") or next(iter(resolved_meaning.values()))
+        else:
+            val_str = str(act_payload.get("value", utterance))
+        nxt["commitments"][f"commit:{c_id}"] = val_str
+        ans_obl = f"OBL_ANSWER:{c_id}"
+        nxt["obligations"] = [o for o in nxt["obligations"] if o != ans_obl]
+        reason = "commit_recorded"
+    elif kind == "Warn":
+        w_id = str(act_payload.get("warning_id", utterance))
+        if policy == "grim" or act_payload.get("escalate") is True:
+            nxt["posture"] = "escalated"
+            violation = True
+        else:
+            nxt["posture"] = "alerted" if ctx["posture"] == "peace" else "escalated"
+            violation = nxt["posture"] == "escalated"
+        obl = f"OBL_WARN:{w_id}"
+        if obl not in nxt["obligations"]:
+            nxt["obligations"].append(obl)
+        reason = "warn_alerted" if nxt["posture"] == "alerted" else "warn_escalated"
+    elif kind == "RepairZhige":
+        if policy == "grim":
+            nxt["posture"] = "escalated"
+            accepted = False
+            violation = True
+            reopens_peace = False
+            reason = "grim_rejects_repair"
+        else:
+            try:
+                deter_cap = (
+                    _parse_rat(payload["zhige_deter_cap"], "zhige_deter_cap")
+                    if "zhige_deter_cap" in payload
+                    else Fraction(2, 1)
+                )
+                deter_cost = (
+                    _parse_rat(act_payload["deter_cost"], "deter_cost")
+                    if "deter_cost" in act_payload
+                    else Fraction(1, 1)
+                )
+            except ValueError as exc:
+                return _err_resp("E-CGG-SYNTAX", str(exc))
+            if deter_cost < 0 or deter_cost > deter_cap:
+                nxt["posture"] = "escalated"
+                accepted = False
+                violation = True
+                reopens_peace = False
+                reason = "zhige_deter_cap_exceeded"
+            else:
+                if "sync_bg" in act_payload:
+                    synced = _parse_str_map(act_payload["sync_bg"], "sync_bg")
+                    nxt["background"].update(synced)
+                nxt["background"] = dict(sorted(nxt["background"].items()))
+                nxt["obligations"] = [
+                    o
+                    for o in nxt["obligations"]
+                    if o != "OBL_CONTEXT_REPAIR_REQUIRED"
+                    and o != "OBL_AMBIGUOUS_UTTERANCE"
+                    and not o.startswith("OBL_WARN:")
+                ]
+                full_restore = bool(act_payload.get("full_restore", True))
+                if full_restore:
+                    nxt["posture"] = "peace"
+                else:
+                    nxt["posture"] = "alerted" if ctx["posture"] == "escalated" else "peace"
+                reopens_peace = True
+                reason = "zhige_repair_applied"
+    elif kind == "Challenge":
+        try:
+            gain = _parse_rat(act_payload["gain"], "payload.gain")
+            offset = _parse_rat(act_payload["offset"], "payload.offset") if "offset" in act_payload else Fraction(0)
+            nonce = _parse_rat(act_payload["nonce"], "payload.nonce")
+            probe_shift = _parse_rat(act_payload["probe_shift"], "payload.probe_shift") if "probe_shift" in act_payload else Fraction(0)
+            response = _parse_rat(act_payload["response"], "payload.response")
+        except (KeyError, ValueError) as exc:
+            return _err_resp("E-CGG-SYNTAX", f"Invalid Challenge payload: {exc}")
+        expected = gain * nonce + offset + probe_shift
+        matched = response == expected
+        challenge_passed = matched
+        facade_detected = not matched
+        if matched:
+            nxt["commitments"][f"challenge_passed:{utterance}"] = _fmt_rat(response)
+            nxt["commitments"] = dict(sorted(nxt["commitments"].items()))
+            reason = "private_challenge_passed"
+        else:
+            nxt["posture"] = "alerted"
+            if "OBL_FACADE_DETECTED" not in nxt["obligations"]:
+                nxt["obligations"].append("OBL_FACADE_DETECTED")
+            nxt["commitments"].pop("commit:balance_invariant", None)
+            nxt["commitments"]["facade_expected"] = _fmt_rat(expected)
+            nxt["commitments"]["facade_observed"] = _fmt_rat(response)
+            nxt["commitments"] = dict(sorted(nxt["commitments"].items()))
+            accepted = False
+            violation = True
+            reason = "private_challenge_facade_detected"
+    else:
+        return _err_resp("E-CGG-SYNTAX", f"Unsupported speech act `{kind}`")
+
+    nxt["commitments"] = dict(sorted(nxt["commitments"].items()))
+    nxt["history"].append({
+        "turn": ctx["turn"],
+        "kind": kind,
+        "posture": nxt["posture"],
+        "reason": reason,
+        "accepted": accepted,
+        "violation": violation,
+    })
+    out: dict[str, Any] = {
+        "ok": True,
+        "accepted": accepted,
+        "violation": violation,
+        "mismatch_detected": False,
+        "unique_decode": unique_decode,
+        "candidate_count": candidate_count,
+        "cost_saved": cost_saved,
+        "reopens_peace": reopens_peace,
+        "reason": reason,
+        "resolved_meaning": resolved_meaning,
+        "next_context": nxt,
+    }
+    if challenge_passed is not None:
+        out["challenge_passed"] = challenge_passed
+    if facade_detected is not None:
+        out["facade_detected"] = facade_detected
+    return out
+
+
+def _membership_grade(dist: Fraction, radius: Fraction) -> Fraction:
+    if radius == 0:
+        return Fraction(1) if dist == 0 else Fraction(0)
+    if dist >= radius:
+        return Fraction(0)
+    return Fraction(1) - (dist / radius)
+
+
+def _prag_vdpi(payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        src_r = _parse_rat(payload["source_radius"], "source_radius")
+        tgt_r = _parse_rat(payload["target_radius"], "target_radius")
+        proto_shift = _parse_rat(payload.get("prototype_shift", 0), "prototype_shift")
+        samples = payload["samples"]
+        pairs = payload["pairs"]
+    except (KeyError, ValueError) as exc:
+        return _err_resp("E-CGG-SYNTAX", str(exc))
+    if src_r < 0 or tgt_r < 0 or proto_shift < 0:
+        return _err_resp("E-CGG-SYNTAX", "Radius and prototype_shift must be non-negative")
+
+    max_delta = Fraction(0)
+    first = True
+    violations: list[dict[str, Any]] = []
+    for idx, p in enumerate(pairs):
+        d_s = _parse_rat(p["d_s"], "d_s")
+        d_t = _parse_rat(p["d_t"], "d_t")
+        if d_s < 0 or d_t < 0:
+            return _err_resp("E-CGG-SYNTAX", "Metric distances must be non-negative")
+        delta = d_t - d_s
+        if first or delta > max_delta:
+            max_delta = delta
+            first = False
+        if d_t > d_s:
+            violations.append({
+                "pair_index": idx,
+                "d_s": _fmt_rat(d_s),
+                "d_t": _fmt_rat(d_t),
+            })
+
+    failures: list[dict[str, Any]] = []
+    evals: list[dict[str, Any]] = []
+    grade_mono = True
+    for idx, s in enumerate(samples):
+        label = str(s.get("label", ""))
+        src_d = _parse_rat(s["src_d_proto"], "src_d_proto")
+        tgt_d = _parse_rat(s["tgt_d_proto"], "tgt_d_proto")
+        if src_d < 0 or tgt_d < 0:
+            return _err_resp("E-CGG-SYNTAX", "Metric distances must be non-negative")
+        in_s = src_d <= src_r
+        in_t = tgt_d <= tgt_r
+        g_s = _membership_grade(src_d, src_r)
+        g_t = _membership_grade(tgt_d, tgt_r)
+        if in_s and not in_t:
+            failures.append({
+                "sample_index": idx,
+                "label": label,
+                "src_d_proto": _fmt_rat(src_d),
+                "tgt_d_proto": _fmt_rat(tgt_d),
+            })
+        if proto_shift == 0 and tgt_r >= src_r and g_t < g_s:
+            grade_mono = False
+        evals.append({
+            "label": label,
+            "in_source": in_s,
+            "in_target": in_t,
+            "source_grade": _fmt_rat(g_s),
+            "target_grade": _fmt_rat(g_t),
+        })
+
+    return {
+        "ok": True,
+        "vdpi_holds": len(violations) == 0,
+        "membership_preserved": len(failures) == 0,
+        "grade_monotone": grade_mono,
+        "prototype_shift": _fmt_rat(proto_shift),
+        "max_expansion_delta": _fmt_rat(max_delta),
+        "samples_checked": len(samples),
+        "vdpi_violations": violations,
+        "membership_failures": failures,
+        "sample_evaluations": evals,
+    }
+
+
+def _prag_scenario_suite() -> dict[str, Any]:
+    s1_req = {
+        "mode": "step",
+        "policy": "zhige",
+        "full_cost": 8,
+        "context": {"background": {"domain": "channel_alpha", "target": "buffer_theta", "protocol": "fresh_reread"}},
+        "act": {
+            "kind": "Commit",
+            "speaker": "AgentA",
+            "listener": "AgentB",
+            "utterance": "hold it at 1/2",
+            "cost": 3,
+            "required_bg_keys": ["domain", "target", "protocol"],
+            "payload": {
+                "commitment_id": "threshold_lock",
+                "explicit_slots": {"action": "hold_threshold", "threshold": "1/2"},
+            },
+        },
+        "candidate_meanings": [
+            {"action": "hold_threshold", "threshold": "1/2", "domain": "channel_alpha", "target": "buffer_theta", "protocol": "fresh_reread"},
+            {"action": "hold_threshold", "threshold": "1/2", "domain": "channel_alpha", "target": "live_actuator", "protocol": "fresh_reread"},
+        ],
+    }
+    s1 = _prag_step(s1_req)
+    s1_pass = bool(s1.get("accepted") and s1.get("unique_decode") and s1.get("cost_saved"))
+
+    s2_req = dict(s1_req)
+    s2_req["listener_bg"] = {"domain": "channel_alpha", "target": "live_actuator", "protocol": "fresh_reread"}
+    s2 = _prag_step(s2_req)
+    s2_pass = bool(s2.get("mismatch_detected") and not s2.get("accepted"))
+
+    grim_esc = _prag_step({
+        "mode": "step",
+        "policy": "grim",
+        "context": {},
+        "act": {"kind": "Warn", "speaker": "A", "listener": "B", "utterance": "drift_warn"},
+    })
+    grim_rep = _prag_step({
+        "mode": "step",
+        "policy": "grim",
+        "context": grim_esc["next_context"],
+        "act": {"kind": "RepairZhige", "speaker": "A", "listener": "B", "utterance": "zhige:repair"},
+    })
+    zhige_rep = _prag_step({
+        "mode": "step",
+        "policy": "zhige",
+        "zhige_deter_cap": 2,
+        "context": {"posture": "alerted", "obligations": ["OBL_CONTEXT_REPAIR_REQUIRED"]},
+        "act": {
+            "kind": "RepairZhige",
+            "speaker": "A",
+            "listener": "B",
+            "utterance": "zhige:sync",
+            "payload": {"deter_cost": 1, "sync_bg": {"target": "buffer_theta"}},
+        },
+    })
+    s3_pass = (
+        grim_rep["next_context"]["posture"] == "escalated"
+        and grim_rep["reopens_peace"] is False
+        and zhige_rep["next_context"]["posture"] == "peace"
+        and zhige_rep["reopens_peace"] is True
+    )
+
+    s4_h = _prag_step({
+        "mode": "step",
+        "context": {},
+        "act": {
+            "kind": "Challenge", "speaker": "verifier", "listener": "honest", "utterance": "probe_1",
+            "payload": {"gain": "3/2", "offset": 5, "nonce": "7/3", "probe_shift": -2, "response": "13/2"},
+        },
+    })
+    s4_f = _prag_step({
+        "mode": "step",
+        "context": {},
+        "act": {
+            "kind": "Challenge", "speaker": "verifier", "listener": "facade", "utterance": "probe_1",
+            "payload": {"gain": "3/2", "offset": 5, "nonce": "7/3", "probe_shift": -2, "response": 10},
+        },
+    })
+    s4_pass = bool(s4_h.get("challenge_passed") and s4_f.get("facade_detected"))
+
+    s5 = _prag_vdpi({
+        "source_radius": 2,
+        "target_radius": 2,
+        "prototype_shift": 0,
+        "samples": [
+            {"label": "proto", "src_d_proto": 0, "tgt_d_proto": 0},
+            {"label": "near", "src_d_proto": 1, "tgt_d_proto": "1/2"},
+            {"label": "edge", "src_d_proto": 2, "tgt_d_proto": 1},
+            {"label": "out", "src_d_proto": 3, "tgt_d_proto": "3/2"},
+        ],
+        "pairs": [
+            {"d_s": 1, "d_t": "1/2"},
+            {"d_s": 2, "d_t": 1},
+            {"d_s": 3, "d_t": "3/2"},
+        ],
+    })
+    s5_pass = bool(s5.get("vdpi_holds") and s5.get("membership_preserved") and s5.get("grade_monotone"))
+
+    fw1 = _prag_step({"mode": "step", "certify_eternal": True})
+    fw2 = execute_pragmatics({"mode": "derive_offer"})
+    off = _prag_step({
+        "mode": "step",
+        "context": {"background": {"domain": "consensus_0_T"}},
+        "act": {
+            "kind": "OfferS5", "speaker": "A", "listener": "B",
+            "utterance": "offer:shengsheng", "payload": {"orientation": "生生"},
+        },
+    })
+    s6_pass = (
+        fw1.get("error", {}).get("code") == "E-CGG-FIREWALL1-ETERNAL"
+        and fw2.get("error", {}).get("code") == "E-CGG-FIREWALL2-OFFER"
+        and off.get("firewall2_isolated") is True
+        and off.get("dynamical_projection_unchanged") is True
+    )
+
+    scenarios = [
+        {"scenario": "S1_UnderspecCompression", "passed": s1_pass},
+        {"scenario": "S2_ContextMismatch", "passed": s2_pass},
+        {"scenario": "S3_GrimVsZhigeRepair", "passed": s3_pass},
+        {"scenario": "S4_PrivateChallengeFacade", "passed": s4_pass},
+        {"scenario": "S5_MetricConceptVDPI", "passed": s5_pass},
+        {"scenario": "S6_DualFirewallPragmatics", "passed": s6_pass},
+    ]
+    passed_count = sum(1 for s in scenarios if s["passed"])
+    return {
+        "ok": passed_count == len(scenarios),
+        "passed_count": passed_count,
+        "total_count": len(scenarios),
+        "scenarios": scenarios,
+    }
+
+
+def execute_pragmatics(payload: dict[str, Any]) -> dict[str, Any]:
+    """Pure Python reference for `Op 7` (Shared-Context Pragmatics & Utterance Engine)."""
+    mode = payload.get("mode", "step")
+    if mode == "step":
+        return _prag_step(payload)
+    if mode == "derive_offer":
+        return _err_resp(
+            "E-CGG-FIREWALL2-OFFER",
+            "Firewall 2 (OBL_FIREWALL2_NO_ENTAILS): cannot derive Stratum-3 OfferS5 from dynamical speech acts",
+        )
+    if mode == "vdpi":
+        return _prag_vdpi(payload)
+    if mode == "scenario_suite":
+        return _prag_scenario_suite()
+    return _err_resp("E-CGG-SYNTAX", f"Unknown Op 7 pragmatics mode `{mode}`")
+
+
+def compiler_bridge_manifest() -> dict[str, Any]:
+    """Pure Python reference for `Op 8` (`CGG v3.0` Compiler Bridge Manifest)."""
+    fibers = [{"id": f.value, "phase_flags": f.phase_flags()} for f in FiberKind]
+    upgrades = [
+        {"prc2_role_kind": "entity", "cgg_family": "coarse_package(QuotPack/Reify)"},
+        {"prc2_role_kind": "count_measure", "cgg_family": "boundary_qual(Restrict/Scale)"},
+        {"prc2_role_kind": "scale_measure", "cgg_family": "boundary_qual(Restrict/Scale)"},
+        {"prc2_role_kind": "state", "cgg_family": "projection_role(CodProj/Guard)"},
+        {"prc2_role_kind": "result_state", "cgg_family": "projection_role(CodProj/Guard)"},
+        {"prc2_role_kind": "action", "cgg_family": "substrate_dyn(Rel/Dyn)"},
+        {"prc2_role_kind": "relation", "cgg_family": "substrate_dyn(Rel/Dyn)"},
+        {"prc2_role_kind": "proposition", "cgg_family": "iter_modal_fixed(Prop/Closed)"},
+        {"prc2_role_kind": "other", "cgg_family": "immanent_firewall(Context)"},
+    ]
+    return {
+        "ok": True,
+        "schema_version": "cgg-v3.0",
+        "crate_name": "daoli-cgg",
+        "wasm_exports": ["memory", "daoli_alloc", "daoli_reset", "daoli_invoke"],
+        "ops": [1, 2, 3, 4, 5, 6, 7, 8],
+        "fibers": fibers,
+        "speech_acts": ["Assert", "Ask", "Commit", "Warn", "RepairZhige", "Challenge", "OfferS5"],
+        "obligations": list(ALL_OBLIGATIONS),
+        "firewall_error_codes": [
+            "E-CGG-FW1-ETERNAL",
+            "E-CGG-FIREWALL1-ETERNAL",
+            "E-CGG-FW2-TAINT",
+            "E-CGG-FW2-OFFER-BODY",
+            "E-CGG-FIREWALL2-OFFER",
+            "E-CGG-SILENT-NOMINALIZATION",
+            "E-CGG-VALENCE-HIJACK",
+            "E-CGG-DIAGONAL-SELF",
+        ],
+        "prc2_migration": {"schema": "cgg-prc2-migration-v1", "upgrades": upgrades},
+        "daoli_elab_hooks": [
+            "reify_unfold_universe_lift",
+            "quot_pack_blindness_witness",
+            "live_ctx_revocable_expand_retract",
+            "pragmatics_zhige_and_offer_s5_isolation",
+        ],
+        "workspace_dropin": "cgg/daoli-cgg",
     }
