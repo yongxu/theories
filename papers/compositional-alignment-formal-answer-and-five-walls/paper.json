@@ -1,0 +1,17 @@
+{
+  "id": "paper15",
+  "series_number": 15,
+  "title": "Alignment as Open-Interface Viability: A Machine-Checked Theory of Coupled Oversight, Cognitive Provenance, and Five Hard Open Walls",
+  "language": "en",
+  "row": "PP6",
+  "status": "on_main",
+  "directory": "papers/compositional-alignment-formal-answer-and-five-walls",
+  "manuscripts": [
+    "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/compositional-alignment-formal-answer-and-five-walls/citations.json",
+  "verifier": "papers/compositional-alignment-formal-answer-and-five-walls/verify_citations.py",
+  "notes": "Flagship English synthesis answering the AI alignment problem (Part I: open-interface viability, 6 constructive principles, 2 firewalls, unified tools/daoli.py runtime, 48 anchored Lean 4 theorems across Becoming/OperationalSpace/ConstructiveSynthesis/SymbolicFlow/CognitiveAttractors/CognitiveGrammarAlignment) alongside an explicit formal+empirical treatment of the five hard open walls (Part II: semantic binding gap, eval-aware strategic deception, authorized-channel overlap impossibility, frontier non-convex/physical/overhead limits, and normative coordination races).",
+  "core_topics": "AI 对齐问题的完整形式化与架构回答（Part I：开放接口存续、6 项构造原则、双防火墙、`CGG1–CGG5` 统一运行时、`48` 项机检定理）与五大未解硬墙（Part II：语义绑定鸿沟、评估感知欺骗、授权通道重叠不可能、前沿非凸训练与开销极限、规范竞争博弈）"
+}

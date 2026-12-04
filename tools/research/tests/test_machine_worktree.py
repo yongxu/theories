@@ -263,6 +263,53 @@ class NewWorktreeTests(Case):
         self.assertEqual(out['to_build'], ['Mod.Stale'])
         self.assertEqual(out['max_slots'], 3)
 
+    def test_prune_merged_dry_run_and_apply_protects_dirty_untracked_unmerged_and_protected(self):
+        _, wt_clean = self.new('old-merged')
+        _, wt_protected = self.new('hc-train-1')
+        _, wt_untracked = self.new('has-untracked')
+        _, wt_dirty = self.new('has-dirty')
+        _, wt_unmerged = self.new('unmerged-wip')
+
+        (wt_untracked / 'notes.tmp').write_text('keep untracked\n')
+        (wt_dirty / 'a.txt').write_text('edited tracked file\n')
+        (wt_unmerged / 'wip.txt').write_text('unmerged commit\n')
+        self.git('add', 'wip.txt', cwd=wt_unmerged)
+        self.git('commit', '-q', '-m', 'wip commit', cwd=wt_unmerged)
+
+        # Default min_age_minutes=30 protects freshly created worktrees as too_recent.
+        patched = dict(os.environ)
+        os.environ.update(self.env)
+        try:
+            age_guarded = self.tool.prune_merged(here=self.main, min_age_minutes=30, apply=False)
+            reasons = {rec['name']: rec['reason'] for rec in age_guarded['skipped']}
+            self.assertEqual(age_guarded['eligible'], [])
+            self.assertEqual(reasons['old-merged'], 'too_recent')
+
+            dry = self.tool.prune_merged(here=self.main, min_age_minutes=0, apply=False)
+            self.assertTrue(dry['dry_run'])
+            self.assertEqual([r['name'] for r in dry['eligible']], ['old-merged'])
+            self.assertEqual(dry['removed'], [])
+            self.assertTrue(wt_clean.exists())
+            dry_reasons = {rec['name']: rec['reason'] for rec in dry['skipped']}
+            self.assertEqual(dry_reasons['hc-train-1'], 'protected')
+            self.assertEqual(dry_reasons['has-untracked'], 'dirty_or_untracked')
+            self.assertEqual(dry_reasons['has-dirty'], 'dirty_or_untracked')
+            self.assertEqual(dry_reasons['unmerged-wip'], 'not_merged')
+
+            applied = self.tool.prune_merged(here=self.main, min_age_minutes=0, apply=True)
+            self.assertFalse(applied['dry_run'])
+            self.assertEqual([r['name'] for r in applied['removed']], ['old-merged'])
+            self.assertEqual(len(applied['salvaged_refs']), 1)
+            salvage_ref = applied['salvaged_refs'][0]
+            self.assertTrue(salvage_ref.startswith('refs/salvage/worktree-prune/old-merged-'))
+            self.assertEqual(self.git('rev-parse', salvage_ref).strip(), self.second)
+            self.assertFalse(wt_clean.exists())
+            for kept in (wt_protected, wt_untracked, wt_dirty, wt_unmerged):
+                self.assertTrue(kept.exists(), f'{kept} must remain intact')
+        finally:
+            os.environ.clear()
+            os.environ.update(patched)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -28,6 +28,104 @@ sys.dont_write_bytecode = True
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TIERS = ("inner", "seal")
 
+PRESETS: dict[str, dict] = {
+    "paper-collection": {
+        "tier": "seal",
+        "inputs": [
+            "papers/**",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/**/*.lean",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/**/*-verification.json",
+        ],
+        "command": [sys.executable, "-B", "-O", "papers/verify_collection.py", "--gate"],
+        "description": "Full paper collection refactor-guard gate across all registered papers",
+    },
+    "paper-catalog-check": {
+        "tier": "inner",
+        "inputs": ["papers/*/paper.json", "papers/CATALOG.json", "papers/README.md", "papers/render_catalog.py"],
+        "command": [sys.executable, "-B", "-O", "papers/render_catalog.py", "--check"],
+        "description": "Verify papers/CATALOG.json and papers/README.md match declarative */paper.json",
+    },
+    "periphery-stale-audit": {
+        "tier": "inner",
+        "inputs": [
+            "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/**/*.lean",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/**/*-verification.json",
+        ],
+        "command": [
+            sys.executable,
+            "-B",
+            "-O",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py",
+            "--check-stale",
+        ],
+        "description": "Read-only SHA-256 and toolchain audit across periphery-manifest receipts",
+    },
+    "cga-tampers": {
+        "tier": "seal",
+        "inputs": [
+            "experiments/cognitive-grammar-alignment/lean/**/*.lean",
+            "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
+            "experiments/cognitive-grammar-alignment/lean/cga-verification.json",
+        ],
+        "command": [
+            sys.executable,
+            "-B",
+            "-O",
+            "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
+        ],
+        "description": "CognitiveGrammarAlignment Lean 4 tamper test suite",
+    },
+    "hard-unknowns-tampers": {
+        "tier": "seal",
+        "inputs": ["experiments/hard-unknowns/*.py", "tools/daoli.py"],
+        "command": [
+            sys.executable,
+            "-B",
+            "-O",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "experiments/hard-unknowns",
+            "-p",
+            "test_*_tampers.py",
+        ],
+        "description": "Hard-unknowns tamper resistance unit test suite",
+    },
+    "shared-grammar-tampers": {
+        "tier": "seal",
+        "inputs": ["experiments/shared-grammar-coordination/*.py"],
+        "command": [
+            sys.executable,
+            "-B",
+            "-O",
+            "experiments/shared-grammar-coordination/test_shared_grammar_tampers.py",
+        ],
+        "description": "Shared grammar coordination tamper suite",
+    },
+    "daoli-wasm-inner": {
+        "tier": "inner",
+        "inputs": [
+            "daoli-wasm/Cargo.toml",
+            "daoli-wasm/crates/**",
+            "daoli-wasm/cgg/**",
+            "daoli-wasm/tests/**",
+            "daoli-wasm/referee-py/**",
+            "daoli-wasm/bridge/**",
+        ],
+        "command": ["node", "daoli-wasm/tests/run_all.mjs", "--tier", "inner"],
+        "description": "All Rust/WASM/Node/Python inner-loop checks for daoli-wasm (skips slow Lean re-checks)",
+    },
+    "daoli-wasm-seal": {
+        "tier": "seal",
+        "inputs": ["daoli-wasm/**", "experiments/guarded-alignment-runtime/tests/test_cgg.py"],
+        "command": ["node", "daoli-wasm/tests/run_all.mjs"],
+        "description": "Complete 21-stage daoli-wasm + Lean zero-axiom verification seal",
+    },
+}
+
 
 def _git_common_dir(root: Path = REPO_ROOT) -> Path:
     proc = subprocess.run(
@@ -217,6 +315,18 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("status", help="show shared fast-check cache summary")
     sub.add_parser("clear", help="remove shared fast-check cache")
 
+    pre_p = sub.add_parser("preset", help="run a named pre-configured check preset or list presets")
+    pre_p.add_argument("preset_name", nargs="?", help="preset name (omit with --list)")
+    pre_p.add_argument("--list", action="store_true", help="list available built-in presets")
+    pre_p.add_argument(
+        "--active-tier",
+        choices=("inner", "seal", "all"),
+        default=os.environ.get("FAST_CHECK_TIER", "all"),
+        help="inner skips seal presets; all/seal runs everything",
+    )
+    pre_p.add_argument("--fresh", action="store_true", help="ignore prior cache entry")
+    pre_p.add_argument("--no-cache", action="store_true", help="neither read nor write cache")
+
     args = parser.parse_args(argv)
     cpath = cache_path(REPO_ROOT)
 
@@ -229,6 +339,38 @@ def main(argv: list[str] | None = None) -> int:
             cpath.unlink()
         print(json.dumps({"cache_path": str(cpath), "cleared": True}, indent=2))
         return 0
+    if args.subcommand == "preset":
+        if args.list:
+            listing = {
+                k: {"tier": v["tier"], "description": v["description"], "inputs": v["inputs"]}
+                for k, v in sorted(PRESETS.items())
+            }
+            print(json.dumps({"presets": listing}, indent=2))
+            return 0
+        if not args.preset_name or args.preset_name not in PRESETS:
+            print(
+                json.dumps(
+                    {
+                        "error": f"Unknown preset: {args.preset_name!r}",
+                        "available": sorted(PRESETS),
+                    },
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 2
+        spec = PRESETS[args.preset_name]
+        rc, summary = run_check(
+            name=f"preset:{args.preset_name}",
+            tier=spec["tier"],
+            active_tier=args.active_tier,
+            inputs=spec["inputs"],
+            command=spec["command"],
+            fresh=args.fresh,
+            no_cache=args.no_cache,
+        )
+        print(json.dumps(summary, indent=2))
+        return rc
 
     cmd = list(args.cmd)
     if cmd and cmd[0] == "--":
