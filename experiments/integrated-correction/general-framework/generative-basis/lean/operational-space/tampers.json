@@ -85,6 +85,27 @@
         "old": "  maps_cone : \u2200 {x : V\u2081}, B\u2081.cone x \u2192 B\u2082.cone (map x)",
         "new": "  maps_cone : \u2200 {x : V\u2081}, B\u2081.cone x \u2192 True"
       }
+    },
+    {
+      "name": "finite_povm_non_disturbing_needs_nd",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OperationalSpace.Classicality\nopen OperationalSpace\nexample {V : Type} [AddCommGroup V] [Module \u211d V] {B : BaseNormSpace V}\n    {\u03ba\u2081 \u03ba\u2082 : Type} [Fintype \u03ba\u2081] [Fintype \u03ba\u2082] {I : OperationalInstrument B \u03ba\u2081}\n    (hND : InstrumentNonDisturbing B I) (M : FinitePOVM B \u03ba\u2082) :\n    JointPOVMCompatible B (FinitePOVM.ofInstrument I) M :=\n  jointPOVMCompatible_of_nonDisturbing_instrument hND M\n",
+      "body": "import OperationalSpace.Classicality\nopen OperationalSpace\nexample {V : Type} [AddCommGroup V] [Module \u211d V] {B : BaseNormSpace V}\n    {\u03ba\u2081 \u03ba\u2082 : Type} [Fintype \u03ba\u2081] [Fintype \u03ba\u2082] {I : OperationalInstrument B \u03ba\u2081}\n    (hND : True) (M : FinitePOVM B \u03ba\u2082) :\n    JointPOVMCompatible B (FinitePOVM.ofInstrument I) M :=\n  jointPOVMCompatible_of_nonDisturbing_instrument hND M\n"
+    },
+    {
+      "name": "nNode_small_gain_needs_mMatrix_col",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OperationalSpace.WillemsDissipative\nopen OperationalSpace.Willems\nnoncomputable example {\u03b9 : Type} [Fintype \u03b9] {X U Y : \u03b9 \u2192 Type}\n    (comp : \u2200 i, RelDissipative (X i) (U i) (Y i))\n    (Allowed : (\u2200 i, X i) \u2192 (\u2200 i, U i) \u2192 Prop)\n    (\u03c6 : \u2200 i, Y i \u2192 \u211d) (h\u03c6 : \u2200 i y, 0 \u2264 \u03c6 i y)\n    (G : \u03b9 \u2192 \u03b9 \u2192 \u211d) (v : \u03b9 \u2192 \u211d) (hv : \u2200 i, 0 \u2264 v i)\n    (hCol : \u2200 j, \u2211 i : \u03b9, v i * G i j \u2264 v j)\n    (hSup : \u2200 x u, Allowed x u \u2192 \u2200 i,\n      (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) \u2264\n        (\u2211 j : \u03b9, G i j * \u03c6 j ((comp j).out (x j) (u j))) - \u03c6 i ((comp i).out (x i) (u i))) :\n    CyclicNetwork \u03b9 :=\n  nNodeSmallGainNetwork comp Allowed \u03c6 h\u03c6 G v hv hCol hSup\n",
+      "body": "import OperationalSpace.WillemsDissipative\nopen OperationalSpace.Willems\nnoncomputable example {\u03b9 : Type} [Fintype \u03b9] {X U Y : \u03b9 \u2192 Type}\n    (comp : \u2200 i, RelDissipative (X i) (U i) (Y i))\n    (Allowed : (\u2200 i, X i) \u2192 (\u2200 i, U i) \u2192 Prop)\n    (\u03c6 : \u2200 i, Y i \u2192 \u211d) (h\u03c6 : \u2200 i y, 0 \u2264 \u03c6 i y)\n    (G : \u03b9 \u2192 \u03b9 \u2192 \u211d) (v : \u03b9 \u2192 \u211d) (hv : \u2200 i, 0 \u2264 v i)\n    (hCol : \u2200 j, \u2211 i : \u03b9, v i * G i j \u2264 2 * v j)\n    (hSup : \u2200 x u, Allowed x u \u2192 \u2200 i,\n      (comp i).supplyRate (u i) ((comp i).out (x i) (u i)) \u2264\n        (\u2211 j : \u03b9, G i j * \u03c6 j ((comp j).out (x j) (u j))) - \u03c6 i ((comp i).out (x i) (u i))) :\n    CyclicNetwork \u03b9 :=\n  nNodeSmallGainNetwork comp Allowed \u03c6 h\u03c6 G v hv hCol hSup\n"
+    },
+    {
+      "name": "exp_decay_needs_gamma_le_one",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import OperationalSpace.WillemsDissipative\nopen OperationalSpace.Willems\nexample {X U Y : Type} (C : RelDissipative X U Y) {Allowed : X \u2192 U \u2192 Prop} {\u03b3 : \u211d}\n    (h\u03b31 : \u03b3 \u2264 1)\n    (hDecay : \u2200 x u, Allowed x u \u2192 C.supplyRate u (C.out x u) \u2264 -\u03b3 * C.storage x)\n    (r : Becoming.Run (C.toProcess Allowed)) (n : Nat) :\n    C.storage (r.state n) \u2264 (1 - \u03b3) ^ n * C.storage (r.state 0) :=\n  C.storage_exp_decay_run h\u03b31 hDecay r n\n",
+      "body": "import OperationalSpace.WillemsDissipative\nopen OperationalSpace.Willems\nexample {X U Y : Type} (C : RelDissipative X U Y) {Allowed : X \u2192 U \u2192 Prop} {\u03b3 : \u211d}\n    (h\u03b31 : \u03b3 \u2264 2)\n    (hDecay : \u2200 x u, Allowed x u \u2192 C.supplyRate u (C.out x u) \u2264 -\u03b3 * C.storage x)\n    (r : Becoming.Run (C.toProcess Allowed)) (n : Nat) :\n    C.storage (r.state n) \u2264 (1 - \u03b3) ^ n * C.storage (r.state 0) :=\n  C.storage_exp_decay_run h\u03b31 hDecay r n\n"
     }
   ]
 }
