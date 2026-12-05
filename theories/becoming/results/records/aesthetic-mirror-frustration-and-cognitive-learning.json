@@ -80,7 +80,25 @@
       ]
     }
   ],
-  "limits": [
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 AestheticCognitionMirror package: 177 explicit theorem declarations (140 Init-only zero-axiom L1 + 37 standard-Mathlib L2) / 189 receipt-classified authored theorems and 597 authored declarations in aesthetic-cognition-mirror-verification.json across 4 L1 modules, 2 L2 modules, and root barrel."
+    },
+    {
+      "en": "Positive reserve floors and headroom bounds (T1), multi-party taste-cycle transition rules and effort-backed probes (T2), nonempty arbitrary-length XOR/real cycle holonomy and pinned triangle scalar frustration (T3), supplied-lag dynamic six-gate hypotheses hWindow = N + N - 1 (T4), and scalar plasticity tracking tubes paired with HA1/NeuralCognitiveDynamics carrier arguments (T5)."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical aesthetic or cognitive correspondence on live human corpora or large-scale neural training runs beyond the five pre-registered synthetic/tiny-MLP labs (WALL-T1..WALL-T5)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing observation prefixes never certify eternal premise satisfaction (NEVER_CERTIFIED_BY_FINITE_LOGS), and dynamics never entail evaluative selection (frustration_mechanics_never_entails_value_selection, learning_persistence_leaves_value_open). T4 gate latency hWindow is an explicit hypothesis rather than derived directly from Becoming.Pace, and T5 replay alters minibatch mixture relative to B-only blocked controls."
+    }
+  ],
+  "counterexamples": [
     {
       "path": "experiments/aesthetic-cognition-mirror-lab/t1_negative_aesthetics/RESULTS.md",
       "detail": {
