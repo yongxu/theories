@@ -123,7 +123,7 @@ fn keyword_of(word: &str) -> Option<Kw> {
     match word {
         "prelude" | "序" | "引入序" => Some(Kw::Prelude),
         "inductive" | "归纳" | "型" => Some(Kw::Inductive),
-        "def" | "定义" | "定" | "术" => Some(Kw::Def),
+        "def" | "fn" | "定义" | "定" | "术" => Some(Kw::Def),
         "theorem" | "定理" | "律" => Some(Kw::Theorem),
         "partial" | "偏" => Some(Kw::Partial),
         "transparent" | "透明" => Some(Kw::Transparent),

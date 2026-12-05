@@ -1,50 +1,27 @@
-# Offline playground
+# Offline Seeing the Way IDE (`PRC6` v1)
 
-Build all three wrappers with the already installed Rust toolchain, copy them,
-and start the dependency-free loopback server:
+Build the zero-import Rust WASM modules and self-hosted Stage 2 compiler, copy them into `web/dist/`, and start the dependency-free loopback server:
 
 ```sh
 export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
 cargo build --manifest-path daoli-wasm/Cargo.toml \
   -p daoli-core-wasm -p daoli-kernel-wasm -p daoli-stage0-wasm \
+  -p daoli-elab-wasm -p daoli-smt-wasm \
   --target wasm32-unknown-unknown --release
+/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_bootstrap_phase4b.mjs
 /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/copy_wasm.mjs
 /opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/serve_local.mjs
 ```
 
-To enable **Stage 2 (Self-Hosted 文)**, run the bootstrap harness after the Rust
-build and before `copy_wasm.mjs`. The copy step includes the compiler from
-`target/phase4b/wen-stage2.wasm` when available. Select the compiler on the
-Live compiler tab. Stage 2 compiles executable 文 text to MVP or native tail-call WASM and reports
-its ANF effects. The finite closure example runs with either compiler.
+Open `http://127.0.0.1:8787`. All assets, SVG visualizers, and WASM modules run 100% locally under strict CSP (`default-src 'self'`; zero npm packages, zero CDN requests, zero WASI imports).
 
-```sh
-/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_bootstrap_phase4b.mjs
-```
+## Six Unified Workbench Tabs
 
-Open `http://127.0.0.1:8787`. All assets, fonts and WASM execute locally; there
-are no npm packages, CDN requests or bundlers. HTTP is needed for ES module
-workers, so opening `index.html` with `file://` is not sufficient.
+1. **`证 · Prove (文 1.0)`**: Elaborates Unified `文 1.0` tactics (`序/型/函/律/证/引/施/确/分`) in `daoli-elab`, independently replays the emitted `DCERT\x01` in the frozen `daoli-kernel` micro-kernel, toggles live between `文 ⇄ 中文骨架 ⇄ EN ASCII`, and exports 0-axiom `.lean` and `.dcert`.
+2. **`文 · Three surfaces`**: Live `daoli-core` Tri-Surface elaboration and printing.
+3. **`公 · Dual referee`**: Finite modal refutation + independent kernel certificate replay + SVG state-transition graph (`P` vs escape `¬P`), or `PRC3` projection-loss audit.
+4. **`索 · Symbolic SMT`**: Zero-float exact-rational `QF_LRA + Bool + EUF` solver & unbounded `PRC3` audits via `daoli-smt`.
+5. **`监 · Observe & refute`**: Target C / `FB4` four-observable monitor with SVG step chart and Rule-2 non-certification discipline (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
+6. **`行 · Live compiler`**: Compiles and executes Unified `文` via either **Stage 0 (Rust)** or **Stage 2 (Self-Hosted `wen-stage2.wasm`)** — both compilers now support 100% of built-in examples including `Acc.rec` and `Shared DAG` (`promote`).
 
-The tabs cover the Step 4 logical Tri-Surface interface; finite Modal
-refutations with actual independent-kernel certificate replay and Lean export;
-PRC3 audits; Target C/FB4 observations; and Stage 0 compilation/execution.
-The referee operation selector accepts a full PRC3 audit request. A PRC3 verdict
-is displayed separately from a kernel-checked Modal certificate; arbitrary
-projection audits are not silently reinterpreted as logical certificates.
-
-The worker can be stopped and is automatically replaced after 30 seconds.
-Ctrl/Cmd+Enter runs the current request. Source text remains in memory only.
-
-`createHandler(readBytes)` is the same handler used by the browser and the
-headless Node suite. It accepts `runtimeInput` (bytes or a UTF-8 string) and
-`op` for executing a three-argument compiled entry. The core and kernel are
-separate WebAssembly instances. `copy_wasm.mjs` validates zero imports before
-copying and records hashes in the ignored `dist/manifest.json`.
-
-`audit-example.json` is PA01 from the frozen PRC3 projection audit corpus
-(`prc3-projection-audit/experiments/guarded-alignment-runtime/guarded_alignment/projection_audit_golden_v1.json`),
-with expected-output fields removed. It is an example input, not a runtime oracle.
-
-See [the executable language reference](../LANGUAGE.md) for Stage 0 syntax,
-limits, integer semantics and the separation from logical proof admission.
+See [`LANGUAGE.md`](../LANGUAGE.md) and [`_process/PRC6-PHASE4-CONVERGENCE-PLAN.md`](../../_process/PRC6-PHASE4-CONVERGENCE-PLAN.md).

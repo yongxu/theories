@@ -1,15 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline laboratory for formal language, finite evidence, independent verification and executable WASM."><title>Seeing the Way · 见道</title><link rel="stylesheet" href="./styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
-<header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>A common ground for reasoning</small></span></a><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></header>
+<header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>Unified 文 1.0 · Offline Dual-Referee IDE</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer v1 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
 <main>
-<section class="intro"><div><p class="eyebrow">THE EXECUTABLE MAP</p><h1>See the grain.<br><em>Check what follows.</em></h1></div><p class="lede">Write in 文. Test a finite claim. Ask an independent referee. Run the result in your browser.<span>道理 / wisdom, made inspectable.</span></p></section>
-<nav class="tabs" role="tablist" aria-label="Laboratory"><button role="tab" id="tab-surface" data-tab="surface" aria-selected="true" aria-controls="workbench">文 · Three surfaces</button><button role="tab" id="tab-referee" data-tab="referee" aria-selected="false" aria-controls="workbench">公 · Dual referee</button><button role="tab" id="tab-monitor" data-tab="monitor" aria-selected="false" aria-controls="workbench">监 · Observe & refute</button><button role="tab" id="tab-stage0" data-tab="stage0" aria-selected="false" aria-controls="workbench">行 · Live compiler</button></nav>
-<section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-surface">
-<div class="context"><div><h2 id="heading">One expression, three surfaces</h2><p id="description">Parse, type-check and print through the live core.</p></div><span id="engine" class="engine">daoli-core.wasm</span></div>
-<div class="toolbar"><label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label><label id="example-label" hidden>Example <select id="example"></select></label><label id="profile-label" hidden>WASM profile <select id="profile"><option value="mvp">MVP · all browsers</option><option value="tail-call">Native tail calls</option></select></label><label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option></select></label><span class="spacer"></span><button id="reset" class="quiet">Reset example</button><button id="run" class="primary">Check expression</button><button id="stop" hidden>Stop</button></div>
-<div class="panes"><div class="pane"><div class="pane-title"><label for="source" id="source-label">SOURCE REQUEST</label><span>Editable · stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div><div class="pane output"><div class="pane-title"><span>LIVE RESULT</span><span id="status" role="status" aria-live="polite">Ready</span></div><div id="summary" hidden></div><pre id="output" tabindex="0">The result will appear here.</pre><div id="downloads" hidden><button id="download-lean">Export .lean</button><button id="download-cert">Export .dcert</button><button id="download-wasm">Export .wasm</button></div></div></div>
+<section id="primer-drawer" class="primer" hidden>
+  <div class="primer-grid">
+    <div><h3>Register 1 · 形式理 (S1)</h3><p><code>序</code> prelude · <code>型</code> inductive · <code>函</code> fn/def/λ · <code>律</code> theorem/law · <code>前[H] ⊩ C</code> premises · <code>∀ / → / ↔</code></p></div>
+    <div><h3>Tactics · 证 { ... }</h3><p><code>引</code> intro · <code>施</code> apply · <code>确</code> exact · <code>分</code> cases · <code>归</code> induction · <code>自反</code> rfl · <code>决</code> decide · <code>改写</code> rw</p></div>
+    <div><h3>Register 2 &amp; 3 · 用 / 向 (S2 / S3 / U)</h3><p><code>测</code> check · <code>监</code> monitor · <code>行</code> run · <code>愿</code> S3 offer (0 lean_anchors) · <code>读</code> U reading (non-importable)</p></div>
+    <div><h3>Two Firewalls (⊭)</h3><p><strong>验 ⊭</strong> Finite passing prefixes never certify eternal truth.<br><strong>独 ⊭</strong> Dynamics laws (S1) never entail normative offers (S3).</p></div>
+  </div>
 </section>
-<footer><span>Seeing the Way / 见道</span><p>Finite passing observations remain undecided. Executable code and checked logical evidence keep their separate roles.</p></footer>
+<section class="intro"><div><p class="eyebrow">UNIFIED 文 1.0 · EXECUTABLE MAP</p><h1>See the grain.<br><em>Prove, refute, run.</em></h1></div><p class="lede">Write in Unified 文 1.0. Verify proofs through independent μCIC + Lean 4 referees. Refute with exact-rational SAT/SMT. Compile via self-hosted Stage 2 WASM.<span>道理 / wisdom, inspectable in one offline workbench.</span></p></section>
+<nav class="tabs" role="tablist" aria-label="Laboratory">
+  <button role="tab" id="tab-elab" data-tab="elab" aria-selected="true" aria-controls="workbench">证 · Prove (文 1.0)</button>
+  <button role="tab" id="tab-surface" data-tab="surface" aria-selected="false" aria-controls="workbench">文 · Three surfaces</button>
+  <button role="tab" id="tab-referee" data-tab="referee" aria-selected="false" aria-controls="workbench">公 · Dual referee</button>
+  <button role="tab" id="tab-smt" data-tab="smt" aria-selected="false" aria-controls="workbench">索 · Symbolic SMT</button>
+  <button role="tab" id="tab-monitor" data-tab="monitor" aria-selected="false" aria-controls="workbench">监 · Observe &amp; refute</button>
+  <button role="tab" id="tab-stage0" data-tab="stage0" aria-selected="false" aria-controls="workbench">行 · Live compiler</button>
+</nav>
+<section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-elab">
+<div class="context"><div><h2 id="heading">Unified 文 1.0 Proof &amp; Dual Referee</h2><p id="description">Elaborate tactics in daoli-elab, replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4.</p></div><span id="engine" class="engine">daoli-elab + daoli-kernel WASM</span></div>
+<div class="toolbar">
+  <label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label>
+  <label id="example-label">Example <select id="example"></select></label>
+  <label id="profile-label" hidden>WASM profile <select id="profile"><option value="mvp">MVP · all browsers</option><option value="tail-call">Native tail calls</option></select></label>
+  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option></select></label>
+  <div id="surface-switcher" class="surface-switcher"><span>Surface:</span><button type="button" data-surface="wen" class="quiet">文</button><button type="button" data-surface="zh" class="quiet">中文</button><button type="button" data-surface="ascii" class="quiet">EN</button></div>
+  <span class="spacer"></span>
+  <button id="reset" class="quiet">Reset</button>
+  <button id="run" class="primary">Prove &amp; verify</button>
+  <button id="stop" hidden>Stop</button>
+</div>
+<div class="panes">
+  <div class="pane"><div class="pane-title"><label for="source" id="source-label">UNIFIED 文 1.0 SOURCE</label><span>Ctrl/Cmd+Enter · Stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div>
+  <div class="pane output"><div class="pane-title"><span>LIVE INFOVIEW &amp; RECEIPT</span><span id="status" role="status" aria-live="polite">Ready</span></div><div id="summary" hidden></div><div id="visual" hidden></div><pre id="output" tabindex="0">The result will appear here.</pre><div id="downloads" hidden><button id="download-lean">Export .lean</button><button id="download-cert">Export .dcert</button><button id="download-wasm">Export .wasm</button></div></div>
+</div>
+</section>
+<footer><span>Seeing the Way / 见道 · PRC6 IDE v1</span><p>Finite passing observations remain undecided (验 ⊭). Executable code never grants logical admission; every proof is replayed by the frozen independent μCIC kernel and exportable to 0-axiom Lean 4.</p></footer>
 </main><script type="module" src="./app.mjs"></script>
 </body></html>
