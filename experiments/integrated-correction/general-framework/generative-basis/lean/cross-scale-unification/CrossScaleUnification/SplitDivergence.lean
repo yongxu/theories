@@ -11,19 +11,22 @@ Joins the qualitative window order (`ScaleRenormalization.RenormalizationCore.Fi
 
 On `main`, relative entropy cannot increase under coarse-graining
 (`divergence_push_le`, `divergence_push_push_le`), so a Boolean property `p` read off a window `q`
-(`p = d ∘ q`) has `KL(p#μ ‖ p#ν) ≤ KL(q#μ ‖ q#ν)` for all distributions. What is proved here is
-the converse direction at its sharpest:
+(`p = d ∘ q`) has `KL(p#μ ‖ p#ν) ≤ KL(q#μ ‖ q#ν)` for all distributions. What is proved here goes
+one way, from a split pair to a divergence witness:
 
 * **`push_massShift`:** moving mass `ε` from `t` to `s` changes the push-forward along `f` only
   through the fibres of `f` containing `s` and `t`.
-* **`fiber_split_kl_witness`:** if `q s = q t` while `p s ≠ p t`, then for every full-support `ν`
-  there is a full-support `μ` with `KL(q#μ ‖ q#ν) = 0` and `0 < KL(p#μ ‖ p#ν)`. A split pair is
-  exactly a place where the coarse divergence vanishes while the property's divergence does not;
-  so `p` violates data processing through `q`, and cannot be read off `q`.
+* **`fiber_split_kl_witness` (split ⇒ witness):** if `q s = q t` while `p s ≠ p t`, then for
+  every full-support `ν` there is a full-support `μ` with `KL(q#μ ‖ q#ν) = 0` and
+  `0 < KL(p#μ ‖ p#ν)`. So every split pair yields a distribution at which the coarse divergence
+  vanishes while the property's divergence does not, and `p` then violates the data-processing
+  inequality through `q`.
 * **`fiberSplit_kl_witness`:** the same statement from a `FiberSplit` on a finite carrier.
 
-Together with the landed data-processing inequality, this makes the qualitative walls of
-Pillar 3 the zero set of the quantitative order.
+Not stated here: the converse (a pair of distributions with equal `q`-push and different `p`-push
+yields a split pair of `q` for `p`). It follows from the landed DPI and `reads_off_iff_fibers`
+on paper, but no Lean theorem in this package states it, so the qualitative walls are shown to
+*lie in* the zero set of the coarse divergence, not to *be* it.
 -/
 
 namespace CrossScaleUnification

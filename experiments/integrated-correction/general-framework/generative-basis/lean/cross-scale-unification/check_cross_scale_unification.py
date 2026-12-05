@@ -23,19 +23,25 @@ RECEIPT_FILE = HERE / "cross-scale-unification-verification.json"
 SCOPE = (
     "CrossScaleUnification (Direction C, grand-unification bridge, L1-L2 joins over landed main "
     "packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, "
-    "QuantumShallowAdvantage #112, ProbabilityCore, Becoming.Kernel.Modal): strong composition "
-    "KW_f ⊛ KW_g is KW_{f ⋄ g} strengthened by KW_f pulled back along the block map evalBlocks g; "
-    "the SC2 gap is a FiberSplit of g and refutes every block-map certificate through RG1's fibre "
-    "wall on the stride-1 image RG morphism, and stays invisible up every RG tower; conditioning "
-    "chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) with SC5 (uniform prior), the Dirac "
-    "identity (singleton E), the vanishing-mass wall, and the exact DV theta-axis conditioning gap "
-    "as cases; window order with qualitative data processing, BGK1 light-cone and WG1 lag-window "
-    "walls as the kernel theorem agree_refutes_closed_cert at those windows; and the split-to-"
-    "divergence bridge: a fibre split yields a full-support distribution whose push along the "
-    "window has zero KL while the property's push has positive KL. Proved hooks: BGK1 "
-    "(eval_closed_under_lightCone is the light-cone window instance). Deferred hooks, not proved "
-    "here: WF1 PACBayes (not on main; its Dirac identity and Wall B2 are stated here as the "
-    "singleton and small-mass cases), RG2 bilateral tower (would inherit "
+    "QuantumShallowAdvantage #112, ProbabilityCore, Becoming.Kernel.Modal): by rfl, strong "
+    "composition KW_f ⊛ KW_g is KW_{f ⋄ g} strengthened by KW_f pulled back along the block map "
+    "evalBlocks g; a pulled-back acceptance is Closed (FiberRel fa) (one direction); strong "
+    "acceptance iff standard acceptance off FiberRel g; the SC2 gap is exactly a bit difference "
+    "between FiberRel g-related blocks and yields a FiberSplit of g (one direction), refuting "
+    "every certificate Closed under FiberRel g through RG1's fibre wall on the stride-1 image RG "
+    "morphism imageRG U g, whose projection is g itself (U unused), and stays a split up every "
+    "composite projection (coarsening blindness along function composition, not RG dynamics); "
+    "conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) with SC5 (uniform prior), "
+    "the Dirac identity (singleton E), the vanishing-mass wall, and the exact DV conditioning "
+    "gap for finite theta > 0 as cases (the theta -> infinity end is proved on main in RG1 and "
+    "KRW1 but not called here); window order with qualitative data processing; KRW1 SC2 gap, "
+    "BGK1 light-cone and WG1 lag-window walls as the kernel theorem agree_refutes_closed_cert "
+    "at those windows (ParamIndep is not invoked here); and the split-to-divergence bridge in "
+    "one direction: a fibre split yields a full-support distribution whose push along the "
+    "window has zero KL while the property's push has positive KL (converse not stated). Proved "
+    "hooks: BGK1 (eval_closed_under_lightCone is the light-cone window instance). Deferred hooks, "
+    "not proved here: WF1 PACBayes (not on main; its Dirac identity and Wall B2 are stated here "
+    "as the singleton and small-mass cases), RG2 bilateral tower (would inherit "
     "rg_comp_preserves_fiberSplit level by level). Open, not stated here: WH1 measure-theoretic "
     "Donsker-Varadhan (measure form of the chain rule and of the split-divergence bridge) and "
     "OGP1 overlap-gap gluing (stability is a connectivity invariant, not yet a window). No new "
@@ -47,12 +53,15 @@ SCOPE = (
 EXPECTED = {
     PACKAGE + ".CompositionAsRenormalization": [
         "strongComposeKW_eq_blockSpin_pullback",
+        "pullRel_accepts_closed",
+        "strongAccepts_iff_composed_not_fiberRel",
         "bool_ne_split",
         "composed_gap_iff_fiber",
         "composed_gap_fiberSplit",
         "blockSpin_fiberSplit_iff",
         "composed_gap_refutes_block_cert",
         "sc2_witness_splits_andTwo_fiber",
+        "sc2_valid_gap_is_fiberRel_pair",
     ],
     PACKAGE + ".ConditioningLedger": [
         "supported_sum_eq_one",
@@ -430,6 +439,68 @@ def compile_and_audit(build: Path, context: tuple[str, dict[str, str]]) -> dict:
     return modules
 
 
+def anti_drift_gates(sources: dict) -> dict:
+    """Call the anti-drift gate functions of tools/research/tests/test_anti_drift_gates.py on this
+    package's files directly. The live gate tests only scan packages listed in lakefile.toml, which
+    this package is not yet, so running that test file would not see it."""
+    import importlib.util
+
+    gate_path = LEAN_ROOT.parents[4] / "tools/research/tests/test_anti_drift_gates.py"
+    require(gate_path.is_file(), "anti-drift gate module not found")
+    spec = importlib.util.spec_from_file_location("csu1_anti_drift_gates", gate_path)
+    require(spec is not None and spec.loader is not None, "anti-drift gate module not loadable")
+    gates = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = gates
+    spec.loader.exec_module(gates)
+    files = [(path, (LEAN_ROOT / path).read_text(encoding="utf-8")) for path in sources.values()]
+    theorems = gates.scan_theorems(files)
+    declarations = gates.scan_declarations(files)
+    root_text = (HERE / relative(PACKAGE)).read_text(encoding="utf-8")
+    scope_text = SCOPE.strip()
+    findings = {
+        "gate2_underscore_premises": sorted(map(list, gates.find_underscore_premises(theorems))),
+        "gate3a_empty_firewall2": sorted(map(list, gates.find_empty_firewall2(theorems))),
+        "gate3b_tuple_conjunctions": sorted(map(list, gates.find_tuple_conjunctions(theorems))),
+        "gate3c_firewall_boilerplate": sorted(map(list, gates.find_new_firewall_boilerplate(declarations))),
+        "gate4_admission_card": [] if (
+            len(scope_text) >= 80
+            and not gates.LAYER_TAG_ONLY_RE.match(scope_text)
+            and gates.LIMITATION_RE.search(
+                scope_text + "\n" + root_text[:4000] + "\n" + gates._checker_scope(Path(__file__).resolve())
+            )
+        ) else [PACKAGE],
+    }
+    report = {
+        "gate_module": gate_path.relative_to(LEAN_ROOT.parents[4]).as_posix(),
+        "theorems_scanned": len(theorems),
+        "declarations_scanned": len(declarations),
+        "findings": findings,
+    }
+    require(len(theorems) > 0, "anti-drift gates scanned no theorems")
+    # Positive controls: each gate function must fire on a planted offender inside this namespace.
+    planted = [(
+        "planted/Positive.lean",
+        "namespace CrossScaleUnification\n"
+        "theorem planted_surplus (n : Nat) (_h : n = n) : True := trivial\n"
+        "theorem planted_not_entails (b : Bool) : True := trivial\n"
+        "theorem planted_quad (a : Nat) : a = a ∧ a = a ∧ a = a ∧ a = a := ⟨rfl, rfl, rfl, rfl⟩\n"
+        "def plantedFirewall : Nat := 0\n"
+        "end CrossScaleUnification\n",
+    )]
+    planted_theorems = gates.scan_theorems(planted)
+    controls = {
+        "gate2": bool(gates.find_underscore_premises(planted_theorems)),
+        "gate3a": bool(gates.find_empty_firewall2(planted_theorems)),
+        "gate3b": bool(gates.find_tuple_conjunctions(planted_theorems)),
+        "gate3c": bool(gates.find_new_firewall_boilerplate(gates.scan_declarations(planted))),
+    }
+    require(all(controls.values()), f"anti-drift gate positive control did not fire: {controls}")
+    report["positive_controls"] = controls
+    offenders = {gate: hits for gate, hits in findings.items() if hits}
+    require(not offenders, f"anti-drift gate findings: {offenders}")
+    return report
+
+
 def scan_only(with_tampers: bool) -> int:
     """Zero-Lean scan: hygiene of every module and checker file, static counts, static tampers."""
     sources = {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
@@ -446,6 +517,7 @@ def scan_only(with_tampers: bool) -> int:
         "source_sha256": {},
         "counts": {},
         "static_tampers": {},
+        "anti_drift_gates": {},
     }
     try:
         require(len(SCOPE) >= 80, "scope shorter than 80 characters")
@@ -464,6 +536,7 @@ def scan_only(with_tampers: bool) -> int:
             )
             require(not missing, f"{mod}: missing headline theorem text: {sorted(missing)}")
         report["counts"] = counts
+        report["anti_drift_gates"] = anti_drift_gates(sources)
         if with_tampers:
             from test_cross_scale_unification_tampers import run_static_controls
 

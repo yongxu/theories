@@ -24,7 +24,10 @@ with mass `P = ∑_{E} π`:
    and the remaining gap to the risk-sensitive value is `(1 / θ) KL(π|_E ‖ π_θ)`.
 
 The identity in (1) is algebra on `ProbabilityCore.klDiv` (`divergence_div_const` and support
-restriction); Donsker–Varadhan enters only in (5).
+restriction); Donsker–Varadhan enters only in (5), and only for `0 < θ` (finite `θ`). The
+`θ → ∞` (min-entropy) end is not stated or called here: it is proved on `main` in
+`ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis` and
+`KRWComposition.min_entropy_heavy_branch_drift`, and joining it to (5) is a later step.
 -/
 
 namespace CrossScaleUnification

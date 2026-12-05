@@ -10,6 +10,8 @@ Between these two messages the session surveyed the sibling fronts (`BGK1` `Quan
 - **Direction B** — `KRW2`: a PAC-Bayes / Markov-kernel KL-DPI single-trajectory attack on the `O1-ST` gap left open by `KRW1`.
 - **Direction C** — the most elegant unification: a cross-package bridge with zero duplicated code relating `StrongComposeKW` to `RG1`'s `FiberClosed` / `FiberSplit`, and one Donsker–Varadhan `θ ∈ (0, ∞]` axis across `KRW1` (`O3` / `SC5`), `WF1` (`PACBayes` Wall B), `WH1`, and `RG1` (`rg_dv_averaging_to_minimax_axis`).
 
+  *Note added after the 6 December referee audit:* this line records the session's proposal as worded then, not what was proved. `FiberClosed` is not an identifier in `RG1` (`ScaleRenormalization.RenormalizationCore`); `RG1` defines `FiberRel` and `FiberSplit` and uses `Becoming.Kernel.Modal.Closed (FiberRel proj)` for closure. A different `FiberClosed` exists in `DaoliGrammar.Alignment.Core`, unrelated to this bridge. What the Lean states, with each direction, is on the [blueprint](../../drafts/2026-12-06-grand-unification/GRAND-UNIFICATION-ARCHITECTURE.md#pillar-1--strong-composition-read-through-the-block-map); its Donsker–Varadhan statements cover finite `θ > 0` only.
+
 > **Ren (2026-12-06 00:34:32+07:00):** 这三个方向同时做，全做 - 并且成为新的coordinator - 最终目的最优雅的理论大统一，各个相关session应当和谐共处，相向而行，以圆满为目标
 >
 > 同时，我们的token也的确不多了 - 给各个session说一下，换成Claude opus来implement，重要的地方可以使用fable
