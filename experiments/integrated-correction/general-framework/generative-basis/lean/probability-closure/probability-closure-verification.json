@@ -1,0 +1,495 @@
+{
+  "package": "ProbabilityClosure",
+  "track": "FPC2",
+  "status": "passed",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "python_optimize": true,
+  "utc": "20261205T060410.351934Z",
+  "source_paths": [
+    "probability-closure/ProbabilityClosure/CausalCore.lean",
+    "probability-closure/ProbabilityClosure/SequentialDetection.lean",
+    "probability-closure/ProbabilityClosure/DriftCoupling.lean",
+    "probability-closure/ProbabilityClosure/CausalSCM.lean",
+    "probability-closure/ProbabilityClosure.lean"
+  ],
+  "source_sha256": {
+    "probability-closure/ProbabilityClosure/CausalCore.lean": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a",
+    "probability-closure/ProbabilityClosure/SequentialDetection.lean": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
+    "probability-closure/ProbabilityClosure/DriftCoupling.lean": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
+    "probability-closure/ProbabilityClosure/CausalSCM.lean": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
+    "probability-closure/ProbabilityClosure.lean": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
+  },
+  "summary": {
+    "module_count": 5,
+    "l1_zero_axiom_theorems": 15,
+    "l2_mathlib_theorems": 66,
+    "total_authored_theorems": 81,
+    "total_authored_defs_and_types": 97,
+    "total_env_constants": 299
+  },
+  "modules": {
+    "ProbabilityClosure.CausalCore": {
+      "layer": "L1-zero-axiom",
+      "source_path": "probability-closure/ProbabilityClosure/CausalCore.lean",
+      "source_sha256": "b6109122c6ea7a121c9356bb86d21c551f21083c5ae607ab73e7434ea47f435a",
+      "direct_imports": [
+        "Becoming.CausalAbstraction",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 669,
+      "authored_theorem_count": 15,
+      "authored_def_count": 25,
+      "compiler_helper_count": 10,
+      "total_env_constants": 50,
+      "authored_axioms_union": [],
+      "authored_theorems": {
+        "ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness": [],
+        "ProbabilityClosure.CausalCore.delayedConfoundStream_not_eternal": [],
+        "ProbabilityClosure.CausalCore.delayedConfoundStream_prefix_agree": [],
+        "ProbabilityClosure.CausalCore.doHelpsEverywhere_closed_wide": [],
+        "ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded": [],
+        "ProbabilityClosure.CausalCore.prob_closure_firewall2": [],
+        "ProbabilityClosure.CausalCore.relConfounded_not_helps": [],
+        "ProbabilityClosure.CausalCore.relConfounded_obsRealized_iff": [],
+        "ProbabilityClosure.CausalCore.relHelpSparse_helps": [],
+        "ProbabilityClosure.CausalCore.relHelpSparse_obsRealized_iff": [],
+        "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do": [],
+        "ProbabilityClosure.CausalCore.relWideAgree_refines_obsAgree": [],
+        "ProbabilityClosure.CausalCore.rel_backdoor_widening_separates": [],
+        "ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert": [],
+        "ProbabilityClosure.CausalCore.rel_twins_obsAgree": []
+      }
+    },
+    "ProbabilityClosure.SequentialDetection": {
+      "layer": "L2-mathlib-std3",
+      "source_path": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "source_sha256": "ead3ee4b96b07f1bfb07e59b374d83b66eb0b7a4cfe33d60455d0f5b5dd2552f",
+      "direct_imports": [
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "FreeEnergyReals",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ObservationalFidelity"
+      ],
+      "transitive_import_count": 5608,
+      "authored_theorem_count": 31,
+      "authored_def_count": 21,
+      "compiler_helper_count": 18,
+      "total_env_constants": 70,
+      "authored_axioms_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "authored_theorems": {
+        "ProbabilityClosure.SequentialDetection.abs_weighted_diff_le_tvDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.adaptive_distinguishing_advantage_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.alarmProb_lrSeqTest_eq_treeProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.constructive_competing_clocks_sufficiency": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.exists_maxActionKL_achiever": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.leafWeight_constAct_eq_pathProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.log_sub_le_maxLogJump": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrProcess_cons": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrProcess_isNonnegSupermartingale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrProcess_nil": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrProcess_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_anytime_typeI_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_expectedStop_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_expectedStop_le_canonical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_horizon_mul_missProb_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_leaf_log_lr_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_missProb_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.lrSeqTest_uncrossed_leaf_length": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.maxLogJump_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.pathProb_absCont": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.pathProb_mul_leafWeight_constAct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_postprocess": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_prod": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_query_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_refl": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_symm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.statIndist_triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.stoppedLeaves_eq_singleton_of_stop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.treeKL_constAct_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.treeProb_crossed_eq_one_of_crossed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.SequentialDetection.wald_chernoff_two_sided_sandwich": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ProbabilityClosure.DriftCoupling": {
+      "layer": "L2-mathlib-std3",
+      "source_path": "probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "source_sha256": "deed7e8d00b15ad1588b99eb54fb9ca9468c4e842bb1848945b5f33ceda8d304",
+      "direct_imports": [
+        "Becoming.Viability",
+        "ConstructiveSynthesis.NonStationarySGDTracking",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ObservationalFidelity"
+      ],
+      "transitive_import_count": 5613,
+      "authored_theorem_count": 11,
+      "authored_def_count": 16,
+      "compiler_helper_count": 33,
+      "total_env_constants": 60,
+      "authored_axioms_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "authored_theorems": {
+        "ProbabilityClosure.DriftCoupling.continuous_drift_exceeds_contraction_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.eulerDriftSeq_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.euler_drift_continuous_envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.euler_drift_discrete_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.grid_quantized_drift_tube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.nonstatTV_iter_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.nonstatTV_step_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.nonstat_tv_certifies_viability_kernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.tvDist_boolDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.DriftCoupling.tv_drift_exceeds_contraction_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ProbabilityClosure.CausalSCM": {
+      "layer": "L2-mathlib-std3",
+      "source_path": "probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "source_sha256": "c64e2cee80e800f7b99e1de6bf570e71cec8b0cca525ae101398b2efb5d4b30f",
+      "direct_imports": [
+        "Becoming.CausalAbstraction",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "ObservationalFidelity",
+        "ProbabilityClosure.CausalCore"
+      ],
+      "transitive_import_count": 5602,
+      "authored_theorem_count": 24,
+      "authored_def_count": 35,
+      "compiler_helper_count": 60,
+      "total_env_constants": 119,
+      "authored_axioms_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "authored_theorems": {
+        "ProbabilityClosure.CausalSCM.backdoorAdj_congr_obsJointZ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.backdoorWideEquiv_refines_obsEquiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.backdoor_identifies_of_outcome_unconfounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.backdoor_identifies_of_treatment_unconfounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.backdoor_widening_separates_scm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.doDist_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.finSCM_causalSystem_recovers_obs_and_do": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsJointZ_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsJointZ_marginal_eq_obsJoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsJoint_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsTreat_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsZMarg_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.obsZX_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.observational_equivalence_opposite_do_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.overlapPositiveATE_closed_backdoorWide": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.prob_scm_firewall2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scmHarm_doDist_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scmHarm_fullOverlap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scmHelp_doDist_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scmHelp_fullOverlap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scm_confounding_refutes_obs_closed_cert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.scm_twins_obsJoint_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.stratumOverlap_id_of_fullOverlap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalSCM.unconfounded_doDist_eq_obsCond": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ProbabilityClosure": {
+      "layer": "root-umbrella",
+      "source_path": "probability-closure/ProbabilityClosure.lean",
+      "source_sha256": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55",
+      "direct_imports": [
+        "Init",
+        "Init",
+        "ProbabilityClosure.CausalCore",
+        "ProbabilityClosure.CausalSCM",
+        "ProbabilityClosure.DriftCoupling",
+        "ProbabilityClosure.SequentialDetection"
+      ],
+      "transitive_import_count": 5624,
+      "authored_theorem_count": 0,
+      "authored_def_count": 0,
+      "compiler_helper_count": 0,
+      "total_env_constants": 0,
+      "authored_axioms_union": [],
+      "authored_theorems": {}
+    }
+  }
+}

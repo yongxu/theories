@@ -1352,6 +1352,97 @@
       "source": "lightweight-runtime-theory/LightweightRuntimeTheory.lean",
       "receipt": "lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
       "checker": "lightweight-runtime-theory/verify_lrt_lean.py"
+    },
+    {
+      "module": "InfoTheoryClosure",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "information-theory-minimal-closure-context-side-info-fano-slepian-wolf-rate-distortion",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "info-theory-closure/InfoTheoryClosure.lean",
+      "receipt": "info-theory-closure/info-theory-closure-verification.json",
+      "checker": "info-theory-closure/check_info_theory_closure.py"
+    },
+    {
+      "module": "ProbabilityClosure",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "probability-minimal-closure-causal-scm-sequential-detection-drift-coupling",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "probability-closure/ProbabilityClosure.lean",
+      "receipt": "probability-closure/probability-closure-verification.json",
+      "checker": "probability-closure/check_probability_closure.py"
+    },
+    {
+      "module": "CryptoClosure",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "cryptography-minimal-closure-comp-indist-commitments-zk-threshold-aps-bridge",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "crypto-closure/CryptoClosure.lean",
+      "receipt": "crypto-closure/crypto-closure-verification.json",
+      "checker": "crypto-closure/check_crypto_closure.py"
+    },
+    {
+      "module": "CatClosure",
+      "region": "map",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "category-theory-minimal-zero-axiom-closure-fibration-sheaf-gluing-passthrough-lens",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "cat-closure/CatClosure.lean",
+      "receipt": "cat-closure/cat-closure-verification.json",
+      "checker": "cat-closure/check_cat_closure.py"
+    },
+    {
+      "module": "EndogenousDiscovery",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "deep-water-endogenous-concept-discovery-semantic-grounding-and-distributional-wall",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "endogenous-discovery/EndogenousDiscovery.lean",
+      "receipt": "endogenous-discovery/endogenous-discovery-verification.json",
+      "checker": "endogenous-discovery/check_endogenous_discovery.py"
+    },
+    {
+      "module": "TransitionEscape",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "deep-water-meta-attractor-transition-dynamics-and-coalition-basin-equilibrium-selection",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "transition-escape/TransitionEscape.lean",
+      "receipt": "transition-escape/transition-escape-verification.json",
+      "checker": "transition-escape/check_transition_escape.py"
+    },
+    {
+      "module": "ScopeOrderFormation",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "deep-water-endogenous-self-boundary-scope-widening-and-revealed-order-formation",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "scope-order-formation/ScopeOrderFormation.lean",
+      "receipt": "scope-order-formation/scope-order-formation-verification.json",
+      "checker": "scope-order-formation/check_scope_order_formation.py"
     }
   ]
 }

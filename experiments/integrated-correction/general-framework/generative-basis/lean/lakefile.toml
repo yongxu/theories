@@ -453,3 +453,38 @@ roots = ["DaoliGrammarHostBridge"]
 name = "LightweightRuntimeTheory"
 srcDir = "lightweight-runtime-theory"
 roots = ["LightweightRuntimeTheory"]
+
+[[lean_lib]]
+name = "InfoTheoryClosure"
+srcDir = "info-theory-closure"
+roots = ["InfoTheoryClosure"]
+
+[[lean_lib]]
+name = "ProbabilityClosure"
+srcDir = "probability-closure"
+roots = ["ProbabilityClosure"]
+
+[[lean_lib]]
+name = "CryptoClosure"
+srcDir = "crypto-closure"
+roots = ["CryptoClosure"]
+
+[[lean_lib]]
+name = "CatClosure"
+srcDir = "cat-closure"
+roots = ["CatClosure"]
+
+[[lean_lib]]
+name = "EndogenousDiscovery"
+srcDir = "endogenous-discovery"
+roots = ["EndogenousDiscovery"]
+
+[[lean_lib]]
+name = "TransitionEscape"
+srcDir = "transition-escape"
+roots = ["TransitionEscape"]
+
+[[lean_lib]]
+name = "ScopeOrderFormation"
+srcDir = "scope-order-formation"
+roots = ["ScopeOrderFormation"]

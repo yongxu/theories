@@ -134,12 +134,17 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
     ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall"),
     ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stateless_blind_to_k_hop_split"),
+    # Pre-SK1 Wave-B-based sealed FPC2 package landed by HC-TRAIN-23 (0 new allowed):
+    ("probability-closure/ProbabilityClosure/DriftCoupling.lean", "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich"),
 })
 
 # Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
 GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
     ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
     ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    # Pre-SK1 Wave-B-based sealed FPC3 package landed by HC-TRAIN-23 (0 new allowed):
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth"),
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep"),
 })
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
@@ -344,6 +349,10 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.borrowed_id_dual_taint_witness"),
     ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.concurrent_vs_post_commit_witness"),
     ("lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean", "LightweightRuntimeTheory.scoped_taint_separation_witness"),
+    # Pre-SK1 Wave-B-based sealed FPC2/FPC5 packages landed by HC-TRAIN-23 (0 new allowed):
+    ("endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean", "EndogenousDiscovery.CrossTrackBridges.groundingWorld_toCausalSystem_passive_vs_do"),
+    ("endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean", "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -356,6 +365,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",
+    "CryptoClosure",  # Pre-SK1 Wave-B sealed FPC3 receipt landed by HC-TRAIN-23
     "DaoliUCIC",
     "EvolutionaryWay",
     "FiniteProbKrylov",
@@ -384,6 +394,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
+    "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
 })
 
@@ -482,6 +493,20 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned):
     ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies"),
     ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall"),
+    # Pre-SK1 Wave-B-based sealed FPC1-7 packages landed by HC-TRAIN-23 (authored atop 30c2104b70 before SK1 Gate 3c):
+    ("cat-closure/CatClosure.lean", "CatClosure.catClosure_firewall2_not_entails"),
+    ("crypto-closure/CryptoClosure.lean", "CryptoClosure.crypto_verifiability_firewall_concrete_witness"),
+    ("endogenous-discovery/EndogenousDiscovery/SemanticGrounding.lean", "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness"),
+    ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.prob_closure_firewall2"),
+    ("probability-closure/ProbabilityClosure/CausalSCM.lean", "ProbabilityClosure.CausalSCM.prob_scm_firewall2"),
+    ("scope-order-formation/ScopeOrderFormation/WideningAndFirewall.lean", "ScopeOrderFormation.WideningAndFirewall.endogenous_persistence_paramIndep_firewall2"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall1_concrete_witness"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall1_finite_prefix_wall"),
+    ("transition-escape/TransitionEscape/Core.lean", "TransitionEscape.transition_firewall2_not_entails_l1"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.firewall2_viable_transition_declinable_witness"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails"),
+    ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility"),
 })
 
 
