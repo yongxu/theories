@@ -73,7 +73,7 @@ WALLS = {
     'evaluative_independence': (
         """∀ (s : BGKSystem) (sig : Unit → Nat → Unit → Prop),
           BGKLaw s → Becoming.Unrestricted sig""",
-        'exact bgk_evaluative_firewall_not_entails.1',
+        'exact bgk_evaluative_non_entails.1',
         """intro s sig law
   exact law""",
         r'type mismatch.*Unrestricted',
@@ -257,8 +257,18 @@ def letter' : Char := 'a'
     def receipt_mismatch():
         path = build / 'quantum-shallow-advantage-verification.json'
         fresh = {
+            'schema_version': 3,
+            'package': 'QuantumShallowAdvantage',
+            'bridge_module': 'QuantumShallowAdvantage',
             'utc': 'now',
             'status': 'passed',
+            'python_optimize': True,
+            'toolchain': check.TOOLCHAIN,
+            'frozen_paths_checked_untouched': True,
+            'tampers_checked': False,
+            'scope': check.SCOPE,
+            'source_paths': check.expected_source_paths(),
+            'source_sha256': {mod: modules[mod]['sha256'] for mod in check.EXPECTED},
             'modules': modules,
             'headline_contracts': list(check.HEADLINE_THEOREMS),
             'counts': {'type': 1},

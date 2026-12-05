@@ -19,11 +19,11 @@ Integrates the four formal BGK1 submodules with Becoming's L0/L1 firewalls:
    - Separation (`RandomizedSeparation`): randomized `NC^0` mixtures suffer the ceiling
      `3/4 + 27 * K^d * L^4 / (4 * (L - 1)^2 * (L - 2)^2 * (L - 3))`, staying strictly below `7/8`
      for `1728 * K^d + 6 ≤ L`, forcing classical depth `d ≥ log (L / 1728) / log K = Ω(log L)`.
-2. **Firewall 1 — Model–World Boundary (`bgk_finite_grid_prefix_firewall`,
+2. **Firewall 1 — Model–World Boundary (`bgk_finite_grid_prefix_wall`,
    `bgk_sound_monitor_passes_hardware_collapse`):**
    Finite grid fidelity benchmarks (`prefixTrace T`) cannot certify eternal fidelity or avoid
    passing delayed hardware collapse.
-3. **Firewall 2 — Is–Ought Boundary (`bgk_evaluative_firewall_not_entails`,
+3. **Firewall 2 — Is–Ought Boundary (`bgk_evaluative_non_entails`,
    `bgk_cannot_entail_target`):**
    Descriptive circuit-complexity separation `BGKLaw` never entails `Becoming.Unrestricted` or
    an arbitrary evaluative target (`Dynamics ⊭ Orientation`).
@@ -105,11 +105,11 @@ theorem collapseAfterHardware_fails (T : Nat) : ¬ AlwaysFidelitous (collapseAft
   have hLt : T < T := of_decide_eq_true hFalse
   exact Nat.lt_irrefl T hLt
 
-/-- **Firewall 1 (`bgk_finite_grid_prefix_firewall`):**
+/-- **Firewall 1 (`bgk_finite_grid_prefix_wall`):**
 Any certificate factoring through horizon-`T` hardware fidelity benchmarks (`prefixTrace T`)
 either falsely certifies delayed hardware collapse (`collapseAfterHardware T`) or refuses to
 certify `idealHardware`; no finite-horizon test can be both complete and sound. -/
-theorem bgk_finite_grid_prefix_firewall (T : Nat) (cert : (Nat → Bool) → Prop)
+theorem bgk_finite_grid_prefix_wall (T : Nat) (cert : (Nat → Bool) → Prop)
     (hClosed : Becoming.Kernel.Modal.Closed
       (fun a b => prefixTrace T a = prefixTrace T b) cert) :
     ((∀ tr, cert tr → AlwaysFidelitous tr) → ¬ cert idealHardware) ∧
@@ -149,7 +149,7 @@ theorem bgkWitnessSystem_holds : BGKLaw bgkWitnessSystem :=
 
 /-- Evaluative-independence witness pairing the true BGK separation theorem `BGKLaw` with an
 adverse evaluation falsifying `Becoming.Unrestricted`. -/
-def bgkFirewallWitness : OperationalSpace.MetaethicalFirewallWitness Unit Unit BGKSystem where
+def bgkEvaluativeWitness : OperationalSpace.MetaethicalFirewallWitness Unit Unit BGKSystem where
   Law := BGKLaw
   d := bgkWitnessSystem
   holds := bgkWitnessSystem_holds
@@ -158,13 +158,13 @@ def bgkFirewallWitness : OperationalSpace.MetaethicalFirewallWitness Unit Unit B
   adverseEval := fun _ _ _ => False
   notUnrestricted := fun h => h ((), 0, ())
 
-/-- **Firewall 2 (`bgk_evaluative_firewall_not_entails`):**
+/-- **Firewall 2 (`bgk_evaluative_non_entails`):**
 The unconditional `QNC^0` vs. `NC^0` theorem `BGKLaw` does not entail `Becoming.Unrestricted`,
 via `OperationalSpace.metaethical_firewall_universal`. -/
-theorem bgk_evaluative_firewall_not_entails :
+theorem bgk_evaluative_non_entails :
     ¬ (∀ s' (sig : Unit → Nat → Unit → Prop), BGKLaw s' → Becoming.Unrestricted sig) ∧
-    ¬ Becoming.Unrestricted bgkFirewallWitness.adverseEval :=
-  OperationalSpace.metaethical_firewall_universal bgkFirewallWitness
+    ¬ Becoming.Unrestricted bgkEvaluativeWitness.adverseEval :=
+  OperationalSpace.metaethical_firewall_universal bgkEvaluativeWitness
 
 /-- **Normative Target Non-Entailment (`bgk_cannot_entail_target`):**
 If `Target s v₀` fails at any evaluation `v₀ : V`, `BGKLaw` cannot entail `Target`. -/

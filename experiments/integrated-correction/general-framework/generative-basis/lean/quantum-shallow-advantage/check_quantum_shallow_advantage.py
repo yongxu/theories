@@ -17,9 +17,21 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
 REPO = next((p for p in (HERE, *HERE.parents) if (p / '.git').exists()), HERE)
-TOOLCHAIN = 'leanprover/lean4:v4.30.0-rc2'
+TOOLCHAIN = (LEAN_ROOT / 'lean-toolchain').read_text(encoding='utf-8').strip()
 RECEIPT = HERE / 'quantum-shallow-advantage-verification.json'
 CONTRACTS = HERE / 'HeadlineContracts.lean'
+SCOPE = (
+    'Formal Lean 4 verification of Bravyi-Gosset-Konig (Science 2018) unconditional QNC^0 vs. '
+    'randomized NC^0 quantum advantage (Row BGK1) across one zero-axiom Init+Becoming L1 core '
+    '(QuantumShallowAdvantage.ClassicalLightCone) and four standard-Mathlib L2/root modules '
+    '(GHZQuantumPrimitives, QNC0GridProtocol, RandomizedSeparation, QuantumShallowAdvantage): '
+    'exact depth-5 2D-local quantum protocol winning with Born probability 1, maximally mixed '
+    'single-qubit marginal blindness, deterministic/randomized NC^0 upper bound 3/4 + O(K^d/L), '
+    'and Omega(log L) classical depth lower bound. Limitations and failure walls: finite-horizon '
+    'hardware benchmarks never certify eternal fidelity (Rule 2 boundary wall), descriptive '
+    'circuit complexity never entails normative orientation, and shallow QNC^0 != NC^0 does not '
+    'entail P != BQP, P != NP, or AC^0 separation.'
+)
 
 L1 = 'QuantumShallowAdvantage.ClassicalLightCone'
 L1_FLAGS = ('-DgenInjectivity=false', '-DgenSizeOfSpec=false')
@@ -93,9 +105,9 @@ HEADLINE_THEOREMS = (
     'QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound',
     'QuantumShallowAdvantage.bgk_headline_separation',
     'QuantumShallowAdvantage.bgk_ghz_marginal_blindness',
-    'QuantumShallowAdvantage.bgk_finite_grid_prefix_firewall',
+    'QuantumShallowAdvantage.bgk_finite_grid_prefix_wall',
     'QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse',
-    'QuantumShallowAdvantage.bgk_evaluative_firewall_not_entails',
+    'QuantumShallowAdvantage.bgk_evaluative_non_entails',
     'QuantumShallowAdvantage.bgk_cannot_entail_target',
     'QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp',
 )
@@ -418,14 +430,28 @@ def validate_tamper_results(results):
     require(not bad, f'failed tamper controls: {bad}')
 
 
-def build_receipt(audited, frozen, contracts):
+def expected_source_paths():
+    return {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
+
+
+def build_receipt(audited, frozen, contracts, tampers_checked=False, tamper_results=None):
     thm_count = sum(len(v['expected_theorems']) for v in audited.values())
     def_count = sum(1 for v in audited.values() for d in v['authored'].values() if d['kind'] == 'def')
     l1_ax = sorted({ax for d in audited[L1]['authored'].values() for ax in d['axioms']}
                    | {ax for d in audited[L1]['other_constants'].values() for ax in d['axioms']})
-    return {
-        'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+    receipt = {
+        'schema_version': 3,
+        'package': 'QuantumShallowAdvantage',
+        'bridge_module': 'QuantumShallowAdvantage',
         'status': 'passed',
+        'python_optimize': bool(sys.flags.optimize),
+        'toolchain': TOOLCHAIN,
+        'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'frozen_paths_checked_untouched': True,
+        'tampers_checked': bool(tampers_checked),
+        'scope': SCOPE,
+        'source_paths': expected_source_paths(),
+        'source_sha256': {mod: audited[mod]['sha256'] for mod in EXPECTED},
         'modules': audited,
         'headline_contracts': contracts,
         'counts': {
@@ -437,12 +463,22 @@ def build_receipt(audited, frozen, contracts):
         },
         'frozen': frozen,
     }
+    if tamper_results is not None:
+        receipt['tamper_results'] = tamper_results
+    return receipt
 
 
 def validate_saved_receipt(path, fresh):
     saved = json.loads(Path(path).read_text(encoding='utf-8'))
     require(set(saved.keys()) == set(fresh.keys()), f'receipt mismatch: field names: {sorted(saved.keys())}')
-    for key in ('status', 'modules', 'counts', 'headline_contracts'):
+    keys = [
+        'schema_version', 'package', 'bridge_module', 'status', 'python_optimize',
+        'toolchain', 'frozen_paths_checked_untouched', 'tampers_checked', 'scope',
+        'source_paths', 'source_sha256', 'modules', 'counts', 'headline_contracts',
+    ]
+    if 'tamper_results' in fresh:
+        keys.append('tamper_results')
+    for key in keys:
         require(json.dumps(saved[key], sort_keys=True) == json.dumps(fresh[key], sort_keys=True),
                 f'receipt mismatch: {key}')
     sf, ff = saved['frozen'], fresh['frozen']
@@ -455,12 +491,23 @@ def run_check_only():
     frozen = frozen_evidence()
     check_frozen(frozen)
     saved = json.loads(RECEIPT.read_text(encoding='utf-8'))
+    require(saved.get('schema_version') == 3, f'receipt schema_version mismatch: {saved.get("schema_version")}')
+    require(saved.get('package') == 'QuantumShallowAdvantage', f'receipt package mismatch: {saved.get("package")}')
+    require(saved.get('bridge_module') == 'QuantumShallowAdvantage',
+            f'receipt bridge_module mismatch: {saved.get("bridge_module")}')
+    require(saved.get('toolchain') == TOOLCHAIN, f'receipt toolchain mismatch: {saved.get("toolchain")}')
+    require(len((saved.get('scope') or '').strip()) >= 80, 'receipt scope missing or too short')
     require(saved.get('status') == 'passed', f'receipt status is not passed: {saved.get("status")}')
+    paths = expected_source_paths()
+    require(saved.get('source_paths') == paths, 'receipt source_paths mismatch')
     mods = saved.get('modules', {})
     require(set(mods.keys()) == set(EXPECTED), 'receipt module set mismatch')
+    live_hashes = {}
     for mod in EXPECTED:
         scan_source(HERE / relative(mod), module_name=mod)
-        require(mods[mod]['sha256'] == digest(HERE / relative(mod)), f'stale receipt sha256 for {mod}')
+        live_hashes[mod] = digest(HERE / relative(mod))
+        require(mods[mod]['sha256'] == live_hashes[mod], f'stale receipt sha256 for {mod}')
+    require(saved.get('source_sha256') == live_hashes, 'receipt source_sha256 mismatch')
     require(saved['counts']['l1_axioms'] == [], 'L1 axiom footprint in receipt is non-empty')
     require(sorted(saved['headline_contracts']) == sorted(HEADLINE_THEOREMS), 'receipt headline contracts mismatch')
     check_frozen(saved['frozen'])
@@ -469,6 +516,7 @@ def run_check_only():
 
 def main():
     check_only = '--check-only' in sys.argv[1:]
+    with_tampers = '--with-tampers' in sys.argv[1:]
     if check_only:
         run_check_only()
         return
@@ -479,10 +527,19 @@ def main():
         context = lean_context(build)
         audited = compile_and_audit(build, context)
         contracts = verify_contracts(build, context, CONTRACTS, HEADLINE_THEOREMS)
-        fresh = build_receipt(audited, frozen, contracts)
+        tamper_results = None
+        if with_tampers:
+            if str(HERE) not in sys.path:
+                sys.path.insert(0, str(HERE))
+            import test_quantum_shallow_advantage_tampers as tamper_suite
+            tamper_results = tamper_suite.run_tests(build, context, audited)
+            validate_tamper_results(tamper_results)
+        fresh = build_receipt(
+            audited, frozen, contracts, tampers_checked=with_tampers, tamper_results=tamper_results
+        )
     RECEIPT.write_text(json.dumps(fresh, indent=2) + '\n', encoding='utf-8')
     validate_saved_receipt(RECEIPT, fresh)
-    print(json.dumps({'mode': 'full', 'status': 'passed', 'counts': fresh['counts']}, indent=2))
+    print(json.dumps({'mode': 'full', 'status': 'passed', 'tampers_checked': with_tampers, 'counts': fresh['counts']}, indent=2))
 
 
 if __name__ == '__main__':

@@ -46,8 +46,8 @@
 
 ## 4. 诚实边界与数值检验
 
-- **边界 1 — 有限检验 `⊭` 永恒保真（`Finite ⊭ Eternal`）：** 通过有限步硬件基准测试（`prefixTrace T`）永不蕴含渐近或永恒硬件保真（`bgk_finite_grid_prefix_firewall`）；任何不误报理想硬件的有限监测器必定放过在 `T` 步后崩溃的轨迹（`bgk_sound_monitor_passes_hardware_collapse`）。
-- **边界 2 — 是 `⊭` 应当（`Dynamics ⊭ Orientation`）：** 纯电路复杂度分离定理（`BGKLaw`）不蕴含任意规范性结论或 `Becoming.Unrestricted`（`bgk_evaluative_firewall_not_entails`、`bgk_cannot_entail_target`）。
+- **边界 1 — 有限检验 `⊭` 永恒保真（`Finite ⊭ Eternal`）：** 通过有限步硬件基准测试（`prefixTrace T`）永不蕴含渐近或永恒硬件保真（`bgk_finite_grid_prefix_wall`）；任何不误报理想硬件的有限监测器必定放过在 `T` 步后崩溃的轨迹（`bgk_sound_monitor_passes_hardware_collapse`）。
+- **边界 2 — 是 `⊭` 应当（`Dynamics ⊭ Orientation`）：** 纯电路复杂度分离定理（`BGKLaw`）不蕴含任意规范性结论或 `Becoming.Unrestricted`（`bgk_evaluative_non_entails`、`bgk_cannot_entail_target`）。
 - **复杂度边界（`QNC^0 ≠ NC^0 ⊭ P ≠ BQP`）：** 在 [`bgk_separation_cannot_entail_p_ne_bqp`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean) 中直接通过 `ParamIndep.cannot_entail` 证伪“由常深度量子分离推出 `P ≠ BQP`”。
 
 ### 形式化与实验校验工具

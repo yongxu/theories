@@ -46,8 +46,8 @@ Any classical gate of fan-in `K` and depth `d` reaches at most `K^d` grid sites 
 
 ## 4. Boundaries and Empirical Simulation
 
-- **Firewall 1 — Model–World Boundary (`Finite ⊭ Eternal`):** Passing finite-horizon grid hardware benchmarks (`prefixTrace T`) never certifies eternal hardware fidelity (`bgk_finite_grid_prefix_firewall`), and every sound finite refuter must let delayed collapse pass (`bgk_sound_monitor_passes_hardware_collapse`).
-- **Firewall 2 — Is–Ought Boundary (`Dynamics ⊭ Orientation`):** Descriptive circuit-complexity theorems (`BGKLaw`) never entail normative claims or `Becoming.Unrestricted` (`bgk_evaluative_firewall_not_entails`, `bgk_cannot_entail_target`).
+- **Firewall 1 — Model–World Boundary (`Finite ⊭ Eternal`):** Passing finite-horizon grid hardware benchmarks (`prefixTrace T`) never certifies eternal hardware fidelity (`bgk_finite_grid_prefix_wall`), and every sound finite refuter must let delayed collapse pass (`bgk_sound_monitor_passes_hardware_collapse`).
+- **Firewall 2 — Is–Ought Boundary (`Dynamics ⊭ Orientation`):** Descriptive circuit-complexity theorems (`BGKLaw`) never entail normative claims or `Becoming.Unrestricted` (`bgk_evaluative_non_entails`, `bgk_cannot_entail_target`).
 - **Complexity Scope Boundary (`QNC^0 ≠ NC^0 ⊭ P ≠ BQP`):** Proved explicitly via `ParamIndep.cannot_entail` in `bgk_separation_cannot_entail_p_ne_bqp`. Shallow constant-depth circuit separation makes no claim about polynomial-time separations (`P ≠ BQP`, `P ≠ NP`) or `AC^0`.
 
 ### Running Verification & Boundary Trials

@@ -1,6 +1,28 @@
 {
-  "utc": "2026-12-05T16:26:42Z",
+  "schema_version": 3,
+  "package": "QuantumShallowAdvantage",
+  "bridge_module": "QuantumShallowAdvantage",
   "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "2026-12-05T17:16:06Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "scope": "Formal Lean 4 verification of Bravyi-Gosset-Konig (Science 2018) unconditional QNC^0 vs. randomized NC^0 quantum advantage (Row BGK1) across one zero-axiom Init+Becoming L1 core (QuantumShallowAdvantage.ClassicalLightCone) and four standard-Mathlib L2/root modules (GHZQuantumPrimitives, QNC0GridProtocol, RandomizedSeparation, QuantumShallowAdvantage): exact depth-5 2D-local quantum protocol winning with Born probability 1, maximally mixed single-qubit marginal blindness, deterministic/randomized NC^0 upper bound 3/4 + O(K^d/L), and Omega(log L) classical depth lower bound. Limitations and failure walls: finite-horizon hardware benchmarks never certify eternal fidelity (Rule 2 boundary wall), descriptive circuit complexity never entails normative orientation, and shallow QNC^0 != NC^0 does not entail P != BQP, P != NP, or AC^0 separation.",
+  "source_paths": {
+    "QuantumShallowAdvantage.ClassicalLightCone": "quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
+    "QuantumShallowAdvantage.GHZQuantumPrimitives": "quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
+    "QuantumShallowAdvantage.QNC0GridProtocol": "quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
+    "QuantumShallowAdvantage.RandomizedSeparation": "quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
+    "QuantumShallowAdvantage": "quantum-shallow-advantage/QuantumShallowAdvantage.lean"
+  },
+  "source_sha256": {
+    "QuantumShallowAdvantage.ClassicalLightCone": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
+    "QuantumShallowAdvantage.GHZQuantumPrimitives": "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa",
+    "QuantumShallowAdvantage.QNC0GridProtocol": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
+    "QuantumShallowAdvantage.RandomizedSeparation": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
+    "QuantumShallowAdvantage": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007"
+  },
   "modules": {
     "QuantumShallowAdvantage.ClassicalLightCone": {
       "sha256": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
@@ -4598,7 +4620,7 @@
       ]
     },
     "QuantumShallowAdvantage": {
-      "sha256": "fb1ed452038c0ec9fe29aa755c3d0d65dd9de1b0ce7f42cbe879e2e62ce585db",
+      "sha256": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007",
       "header_imports": [
         "Init",
         "Init",
@@ -4612,6 +4634,14 @@
       "authored": {
         "QuantumShallowAdvantage.bgk_headline_separation": {
           "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkEvaluativeWitness": {
+          "kind": "def",
           "axioms": [
             "propext",
             "Classical.choice",
@@ -4634,16 +4664,16 @@
           "kind": "inductive",
           "axioms": []
         },
-        "QuantumShallowAdvantage.BGKSystem.d": {
-          "kind": "def",
-          "axioms": []
-        },
-        "QuantumShallowAdvantage.bgk_finite_grid_prefix_firewall": {
+        "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall": {
           "kind": "theorem",
           "axioms": [
             "propext",
             "Quot.sound"
           ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.d": {
+          "kind": "def",
+          "axioms": []
         },
         "QuantumShallowAdvantage.bgkWitnessSystem": {
           "kind": "def",
@@ -4673,6 +4703,14 @@
           "kind": "def",
           "axioms": []
         },
+        "QuantumShallowAdvantage.bgk_evaluative_non_entails": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
         "QuantumShallowAdvantage.idealHardware": {
           "kind": "def",
           "axioms": []
@@ -4695,14 +4733,6 @@
           "kind": "def",
           "axioms": []
         },
-        "QuantumShallowAdvantage.bgkFirewallWitness": {
-          "kind": "def",
-          "axioms": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
         "QuantumShallowAdvantage.collapseAfterHardware_fails": {
           "kind": "theorem",
           "axioms": []
@@ -4710,14 +4740,6 @@
         "QuantumShallowAdvantage.BGKSystem.K": {
           "kind": "def",
           "axioms": []
-        },
-        "QuantumShallowAdvantage.bgk_evaluative_firewall_not_entails": {
-          "kind": "theorem",
-          "axioms": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ]
         },
         "QuantumShallowAdvantage.BGKSystem.casesOn": {
           "kind": "def",
@@ -4815,7 +4837,7 @@
             "propext"
           ]
         },
-        "QuantumShallowAdvantage.bgkFirewallWitness._proof_1": {
+        "QuantumShallowAdvantage.bgkEvaluativeWitness._proof_1": {
           "kind": "theorem",
           "axioms": []
         },
@@ -4829,12 +4851,12 @@
       "expected_theorems": [
         "QuantumShallowAdvantage.bgk_headline_separation",
         "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
-        "QuantumShallowAdvantage.bgk_finite_grid_prefix_firewall",
+        "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
         "QuantumShallowAdvantage.bgk_cannot_entail_target",
         "QuantumShallowAdvantage.BGKSystem.mk.inj",
+        "QuantumShallowAdvantage.bgk_evaluative_non_entails",
         "QuantumShallowAdvantage.BGKSystem.mk.injEq",
         "QuantumShallowAdvantage.collapseAfterHardware_fails",
-        "QuantumShallowAdvantage.bgk_evaluative_firewall_not_entails",
         "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp",
         "QuantumShallowAdvantage.ideal_collapse_prefix_agree",
         "QuantumShallowAdvantage.idealHardware_alwaysFidelitous",
@@ -4871,9 +4893,9 @@
     "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound",
     "QuantumShallowAdvantage.bgk_headline_separation",
     "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
-    "QuantumShallowAdvantage.bgk_finite_grid_prefix_firewall",
+    "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
     "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
-    "QuantumShallowAdvantage.bgk_evaluative_firewall_not_entails",
+    "QuantumShallowAdvantage.bgk_evaluative_non_entails",
     "QuantumShallowAdvantage.bgk_cannot_entail_target",
     "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
   ],
@@ -4892,10 +4914,33 @@
       "papers/CATALOG.json",
       "results/FOUNDATION-FREEZE-v1.json"
     ],
-    "main": "0e020f0220bcd6f4dc511fa87ff16aff64f8f236",
-    "head": "3da44ea162320b3a884596f3304e52f4599f0d93",
+    "main": "6f0f67a6d449dd09e87b129581689c551b0f2e70",
+    "head": "a87564dab4978819f9c58a76987a2597a883fb9b",
     "diff_merge_base": [],
     "diff_main_tip": [],
     "status": []
+  },
+  "tamper_results": {
+    "ghz_local_3_of_4_wall": "passed",
+    "nonisolated_depth1_cheat": "passed",
+    "finite_grid_prefix_wall": "passed",
+    "evaluative_independence": "passed",
+    "qnc0_not_entails_p_ne_bqp": "passed",
+    "lexical_injection": "passed",
+    "forbidden_imports": "passed",
+    "source_hygiene": "passed",
+    "unused_variable_warning": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "l1_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "char_literal_positive_control": "passed",
+    "headline_type_drift": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "positive_control": "passed"
   }
 }

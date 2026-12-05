@@ -208,7 +208,7 @@ example : ∀ (T : Nat) (cert : (Nat → Bool) → Prop)
     ((∀ tr, cert tr → AlwaysFidelitous tr) → ¬ cert idealHardware) ∧
     ((∀ tr, AlwaysFidelitous tr → cert tr) → cert (collapseAfterHardware T)) ∧
     ¬ ((∀ tr, AlwaysFidelitous tr → cert tr) ∧ (∀ tr, cert tr → AlwaysFidelitous tr)) :=
-  @QuantumShallowAdvantage.bgk_finite_grid_prefix_firewall
+  @QuantumShallowAdvantage.bgk_finite_grid_prefix_wall
 
 example : ∀ (T : Nat) (refutes : (Nat → Bool) → Bool)
     (_ : ∀ tr, AlwaysFidelitous tr → refutes (prefixTrace T tr) = false),
@@ -217,8 +217,8 @@ example : ∀ (T : Nat) (refutes : (Nat → Bool) → Bool)
 
 example :
     ¬ (∀ s' (sig : Unit → Nat → Unit → Prop), BGKLaw s' → Becoming.Unrestricted sig) ∧
-    ¬ Becoming.Unrestricted bgkFirewallWitness.adverseEval :=
-  @QuantumShallowAdvantage.bgk_evaluative_firewall_not_entails
+    ¬ Becoming.Unrestricted bgkEvaluativeWitness.adverseEval :=
+  @QuantumShallowAdvantage.bgk_evaluative_non_entails
 
 example : ∀ {V : Type} (Target : BGKSystem → V → Prop) (v₀ : V)
     (_ : ¬ Target bgkWitnessSystem v₀),
