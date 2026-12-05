@@ -1599,6 +1599,19 @@
       "source": "overlap-gap-gluing/OverlapGapGluing.lean",
       "receipt": "overlap-gap-gluing/overlap-gap-gluing-verification.json",
       "checker": "overlap-gap-gluing/check_overlap_gap_gluing.py"
+    },
+    {
+      "module": "CrossScaleUnification",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "cross-scale-unification-strong-composition-as-renormalization-conditioning-kl-dv-window-order-and-split-divergence-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "cross-scale-unification/CrossScaleUnification.lean",
+      "receipt": "cross-scale-unification/cross-scale-unification-verification.json",
+      "checker": "cross-scale-unification/check_cross_scale_unification.py"
     }
   ]
 }

@@ -548,3 +548,8 @@ roots = ["InfiniteDimOperational"]
 name = "OverlapGapGluing"
 srcDir = "overlap-gap-gluing"
 roots = ["OverlapGapGluing"]
+
+[[lean_lib]]
+name = "CrossScaleUnification"
+srcDir = "cross-scale-unification"
+roots = ["CrossScaleUnification"]
