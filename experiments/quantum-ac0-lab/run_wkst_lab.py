@@ -693,6 +693,52 @@ def verify_collapsed_loses(trials: int = 60, seed: int = 17, n: int = 12) -> dic
     return {"n": n, "eligible": eligible, "eligible_by_depth": by_depth, "lost_somewhere": lost_somewhere}
 
 
+def verify_collapsed_rphp_ceiling(trials: int = 40, seed: int = 19, rows: int = 2, cols: int = 3) -> dict:
+    """collapsed_rphp_success_le on the comb grid (full cube, A = V): random depth-<=t trees for every
+    vertex output Y_v and edge output Dd_e. Checks (i) every RPHP win is a PHP win of the parity-lifted
+    family (rphp_reduction_correct), (ii) RPHP success <= 1/2 + 1/sqrt(2)^|S| for the greedy separated S
+    of the lifted read sets {vars(TY_v)} and {v} | vars(TD_e) (locality <= 2^t + 1), (iii) the greedy
+    size bound |V| <= 2|S|((2^t+1) floor(2 m' (2^t+1) / |V|) + 1) with m' = |V| + sum_v |walk v|."""
+    rng = random.Random(seed)
+    n, edges, paths = comb_paths(rows, cols)
+    m_lift = n + sum(len(p) for p in paths)
+    evens = 2 ** (n - 1)
+    injection_failures = ceiling_violations = 0
+    worst_slack = None
+    worst_margin = None
+    best_success = 0.0
+    for _ in range(trials):
+        t = rng.randint(0, 2)
+        ty = [random_tree(rng, n, t) for _ in range(n)]
+        td = [random_tree(rng, n, t) for _ in range(len(edges))]
+        wins = 0
+        for x in even_inputs(n):
+            y = [tree_eval(tr, x) for tr in ty]
+            d = [tree_eval(tr, x) for tr in td]
+            if rphp_wins(x, y, d, edges):
+                wins += 1
+                extra = [x[v] & d[e] for v in range(n) for e in paths[v]]
+                if not php_wins(x, y + extra):
+                    injection_failures += 1
+        deps = [tuple(sorted(tree_vars(tr))) for tr in ty]
+        deps += [tuple(sorted({v} | tree_vars(td[e]))) for v in range(n) for e in paths[v]]
+        sep = greedy_separated(n, deps)
+        success = wins / evens
+        ceiling = 0.5 + 1.0 / math.sqrt(2) ** len(sep)
+        if success > ceiling + TOL:
+            ceiling_violations += 1
+        slack = ceiling - success
+        worst_slack = slack if worst_slack is None else min(worst_slack, slack)
+        best_success = max(best_success, success)
+        ell = 2 ** t + 1
+        margin = 2 * len(sep) * (ell * ((2 * m_lift * ell) // n) + 1) - n
+        worst_margin = margin if worst_margin is None else min(worst_margin, margin)
+    return {"trials": trials, "vertices": n, "lifted_outputs": m_lift,
+            "injection_failures": injection_failures, "ceiling_violations": ceiling_violations,
+            "worst_ceiling_slack": worst_slack, "best_rphp_success": best_success,
+            "worst_greedy_margin": worst_margin}
+
+
 def main() -> int:
     report = {
         "A1_local_ghz_ceiling": verify_local_ghz_ceiling(),
@@ -712,6 +758,7 @@ def main() -> int:
         "A2_tree_normal_forms": verify_tree_normal_forms(),
         "A2_collapsed_ceiling": verify_collapsed_ceiling(),
         "A2_collapsed_loses": verify_collapsed_loses(),
+        "A2_collapsed_rphp_ceiling": verify_collapsed_rphp_ceiling(),
     }
     print(json.dumps(report, indent=2, default=str))
     return 0

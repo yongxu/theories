@@ -41,9 +41,17 @@ information `∑ weight l · KL(post l ‖ uniform)`.
 | `leaky_ghz_isolated_three_quarters` | `B = 0` recovers `BGK1`'s `3/4` |
 | `leaky_ghz_threshold_tight` | an explicit strategy with `B = log(4/3)` wins with probability exactly `1` |
 
-So the threshold `log(4/3)` nats is the exact leakage at which a classical Mermin–GHZ strategy can
-reach certainty. The DV line at a single `c` is not the optimal curve; the lab tabulates the optimal
-curve `ψ(B)` beside it (`A1_leaky_bounds.curve_table`) and the Lean does not claim it.
+So the threshold `log(4/3)` nats is the exact leakage at which a leaky (`LeakyStrategy`) Mermin–GHZ
+strategy can reach certainty. The DV line at a single `c` is not the optimal curve; the lab tabulates
+the optimal curve `ψ(B)` beside it (`A1_leaky_bounds.curve_table`) and the Lean does not claim it.
+
+**What A1 answers, and what it does not yet.** Pillar A1 proves a *measurement-dependence ceiling*:
+for every `LeakyStrategy` with bounded leakage `B` on the `4`-input Mermin–GHZ relation (and on
+`BGK1`'s Pauli-framed relation), winning is bounded by the curve above, and `B = 0` is exactly
+`BGK1`'s isolated local ceiling `≤ 3/4`. It does **not** yet turn `BGK1`'s light-cone dichotomy into a
+curve on grids. The missing link is a **bridging premise**: that a classical circuit whose light
+cones overlap on a general grid induces a `LeakyStrategy` on the relation with leakage at most some
+`B` computed from the overlap. That premise is stated, not proved; it is the next step of A1.
 
 ### Pillar A2, classical half — `AC0SwitchingWall` (no quantum import)
 
@@ -88,11 +96,17 @@ interface between them:
 |---|---|
 | `subcube_eq_slice` | the two modules' restrictions are one set |
 | `dtree_family_readsOnly` | an output family that agrees with trees on a slice reads only the trees' variables there |
-| `collapsed_php_success_le` | if every output agrees on `slice A z` with a tree of depth `≤ t`, then `PHP` success on the slice is `≤ 1/2 + 1/(√2)^{|S|}` for a separated `S` with `|A| ≤ 2|S|(2^t ⌊2m·2^t/|A|⌋ + 1)` |
-| `collapsed_php_loses_somewhere` | if moreover `4(2^t ⌊2m·2^t/|A|⌋ + 1) < |A|`, the family loses some even-weight input of the slice, while every cat-state outcome with nonzero amplitude wins (`php_cat_exact`) |
+| `DTree.card_vars_le_pow`, `ceiling_lt_one_of_large` | depth `≤ t` ⇒ at most `2^t` queried variables; `4K < |A| ≤ 2|S|K` ⇒ `1/2 + 1/(√2)^{|S|} < 1` (the numeric step shared by both `loses_somewhere` theorems) |
+| `collapsed_rphp_success_le` | if every vertex output `Y_v` and edge output `Dd_e` of an `RPHP` solver agrees on `slice A z` with a tree of depth `≤ t`, its parity-lifted family `reductionOutput R (Y x) x (Dd x)` (`m' = |V| + ∑_v |walk v|` outputs, each reading `≤ 2^t + 1` coordinates) gives `RPHP` success on the slice `≤ 1/2 + 1/(√2)^{|S|}` for a separated `S` with `|A| ≤ 2|S|((2^t+1) ⌊2m'(2^t+1)/|A|⌋ + 1)` |
+| `collapsed_rphp_loses_somewhere` | if moreover `4((2^t+1) ⌊2m'(2^t+1)/|A|⌋ + 1) < |A|`, the collapsed `RPHP` solver loses some even-weight input of the slice, while the poor man's cat circuit wins `RPHP` on every outcome with nonzero amplitude (`rphp_quantum_exact`) |
+| `collapsed_php_success_le`, `collapsed_php_loses_somewhere` | the same wall for a `PHP` solver (`m` outputs, locality `2^t`); its contrast `php_cat_exact` uses the cat state, which is not prepared in constant depth, so this pair is the plain case of the wall, not the separation |
 
 This is the WKST argument after the switching step: collapse ⇒ locality `2^t` ⇒ separated set ⇒
-ceiling strictly below `1`.
+ceiling strictly below `1`. The separation's two sides are the `RPHP` pair: `collapsed_rphp_*` for
+the collapsed (`AC^0`-after-restriction) solver and `rphp_quantum_exact` for the poor man's cat
+state, whose preparation (one round of edge-parity measurements, one layer of `S^{x_v}`, one of `H`)
+has a number of layers independent of `|V|` on bounded-degree graphs such as the grid. Low-diameter
+routing keeps `m'` small enough for `hlarge`; the grid routing instance is a Phase-2 premise (below).
 
 ## What is not proved (Rule 2)
 
@@ -106,6 +120,9 @@ ceiling strictly below `1`.
   `stateAmp` is the sum-over-paths formula for the stated gate sequence, checked by statevector
   simulation in `experiments/quantum-ac0-lab/`, not derived from a gate model in Lean.
 * **Born normalization for general graphs** (proved only for the cat state).
+* **The A1 bridging premise:** that overlapping classical light cones on a general grid induce a
+  `LeakyStrategy` with bounded leakage `B`. Without it, A1 is a ceiling for leaky strategies on the
+  game, not a grid-level curve.
 * **Physical recognition:** that any device realizes a given leakage `B`, or that a given classical
   pipeline is `AC^0` of a given size. These are recognitions, to be tested with a stated defeat
   condition, not consequences of the theorems.
@@ -125,8 +142,8 @@ ceiling strictly below `1`.
 (hsupp : …) (hkl : klDiv Z q uniform ≤ B) : exp (−B) ≤ |E| / |Z|`.
 
 **Out of this package:** `CollapsesTo` and `parity_not_collapses` are the classical hooks a later
-switching-lemma module must meet; `collapsed_php_success_le` is the hook from that module to the
-quantum separation. A Phase-2 switching module should conclude `∀ j, CollapsesTo (fun x => F x j) A z t`
+switching-lemma module must meet; `collapsed_rphp_success_le` (and its `PHP` case
+`collapsed_php_success_le`) is the hook from that module to the quantum separation. A Phase-2 switching module should conclude `∀ j, CollapsesTo (fun x => F x j) A z t`
 on some restriction, from which both `Parity ∉ AC^0` and `QNC^0 ⊄ AC^0` follow by the theorems above.
 
 **`RP3`:** the closed row `_process/board/closed/RP3.md` (local main) placed `AC0SwitchingWall` in
@@ -148,9 +165,12 @@ offers it; neither is stated against it yet.
    axioms (`Classical.choice`, `Quot.sound`, `propext` only), run the Lean-backed tampers
    (`leaky_threshold_strict_bypass`, `parity_shallow_tree_bypass`, `parity_narrow_dnf_bypass`,
    `pair_gates_sharpness_bypass`, environment flags, unused-premise kernel audit), and write the
-   receipt. Expect proof repairs: the text was written without a Lean run (one placeholder remark
-   remains in `rphp_reduction_correct`).
-3. The scan lists nine signature premises consumed only by context tactics (`omega`, `linarith`,
+   receipt. Expect proof repairs: the text was written without a Lean run. Repairs already made by
+   reading against the pinned Mathlib source (no Lean run): `ZMod.natCast_eq_zero_iff` in
+   `rphp_reduction_correct` (the earlier name does not exist), the rewrite order there (`hinner`
+   rewrites the hypothesis, not the goal), and `simp; norm_num` sequences in
+   `QuantitativeLeakageBGK` that fail once `simp` closes the goal.
+3. The scan lists eight signature premises consumed only by context tactics (`omega`, `linarith`,
    `interval_cases`); the kernel audit settles them.
 4. Fold: once compiled, `WKSTSeparation.slice` can be replaced by `AC0SwitchingWall.subcube`
    (`subcube_eq_slice` already proves them equal), saying the restriction once.

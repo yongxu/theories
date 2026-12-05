@@ -113,6 +113,13 @@ class AC0SwitchingWallTests(unittest.TestCase):
         self.assertGreater(res["eligible_by_depth"][1], 0)
         self.assertEqual(res["lost_somewhere"], res["eligible"])
 
+    def test_collapsed_rphp_families_obey_wkst_ceiling(self) -> None:
+        res = lab.verify_collapsed_rphp_ceiling(trials=20)
+        self.assertEqual(res["injection_failures"], 0)
+        self.assertEqual(res["ceiling_violations"], 0)
+        self.assertGreaterEqual(res["worst_ceiling_slack"], -1e-12)
+        self.assertGreaterEqual(res["worst_greedy_margin"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

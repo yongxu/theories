@@ -860,9 +860,8 @@ theorem rphp_reduction_correct {ends : E → V × V} (R : Routing ends) (x y : V
   obtain ⟨z, hz, hrel⟩ := hwin
   unfold PHPWins
   rw [← ZMod.natCast_eq_natCast_iff'] at hrel ⊢
-  have hx0 : ((hw x : ℕ) : ZMod 2) = 0 := by
-    rw [ZMod.natCast_eq_zero_iff_dvd]  -- placeholder name checked in Phase 2
-    omega
+  have hx0 : ((hw x : ℕ) : ZMod 2) = 0 :=
+    (ZMod.natCast_eq_zero_iff (hw x) 2).mpr (Nat.dvd_of_mod_eq_zero hx)
   -- hw of the reduction output splits into `y` and the extra AND outputs
   have hsplit : ((hw (reductionOutput R y x d) : ℕ) : ZMod 2) =
       ((hw y : ℕ) : ZMod 2) + ∑ v, ∑ k : Fin (R.path v).length, zb (x v) * zb (d ((R.path v)[k.1])) := by
@@ -875,14 +874,13 @@ theorem rphp_reduction_correct {ends : E → V × V} (R : Routing ends) (x y : V
     have hstep : ∀ v, zb (andVec x z v) =
         zb (x v) * zb (z R.root) + ∑ k : Fin (R.path v).length, zb (x v) * zb (d ((R.path v)[k.1])) := by
       intro v
-      unfold andVec
-      rw [zb_and, walk_telescope ends d z hz (R.walk v), mul_add, ← Finset.mul_sum,
+      rw [show andVec x z v = (x v && z v) from rfl, zb_and, walk_telescope ends d z hz (R.walk v), mul_add, ← Finset.mul_sum,
         Fin.sum_univ_fun_getElem (R.path v) (fun e => zb (d e))]
     simp_rw [hstep]
     rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← hw_cast_zmod, hx0, zero_mul, zero_add]
-  rw [hsplit, hinner]
+  -- hrel : |y| = |x|/2 + Σ, so |out| = |y| + Σ = |x|/2 + Σ + Σ = |x|/2 in `ZMod 2`
   rw [Nat.cast_add, hinner] at hrel
-  rw [hrel]
+  rw [hsplit, hrel]
   have hself := zmod_two_add_self
     (∑ v, ∑ k : Fin (R.path v).length, zb (x v) * zb (d ((R.path v)[k.1])))
   linear_combination hself

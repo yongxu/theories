@@ -24,19 +24,23 @@ RECEIPT_FILE = HERE / "quantum-ac0-advantage-verification.json"
 
 SCOPE = (
     "QuantumAC0Advantage (WKST1, GU0 Track A, Phase-1 text not yet compiled). Proved in the source: "
-    "(A1) leaky Donsker-Varadhan line c*win <= B + log(w e^c + 1 - w) for leaky classical strategies, "
-    "certainty needs leakage B >= log(1/w) via KRW1 SC5 kl_support_density_lower_bound, B = 0 recovers "
-    "BGK1's local 3/4 ceiling, GHZ threshold log(4/3) attained exactly; (A2) classical AC0SwitchingWall "
+    "(A1) a measurement-dependence ceiling for bounded-leakage LeakyStrategy on finite games: "
+    "Donsker-Varadhan line c*win <= B + log(w e^c + 1 - w), certainty needs leakage B >= log(1/w) via "
+    "KRW1 SC5 kl_support_density_lower_bound; on the 4-input Mermin-GHZ relation B = 0 is BGK1's "
+    "isolated local 3/4 ceiling and the threshold log(4/3) is attained exactly; (A2) classical AC0SwitchingWall "
     "(no quantum import): parity full sensitivity, decision-tree locality (< 2^t queried variables), "
     "sensitivity depth wall, parity never collapses below the alive count, trees are width-t DNFs/CNFs, "
     "parity DNF width wall; WKSTSeparation: cat-state and poor man's cat exactness for PHP/RPHP, "
     "separated-set bias wall, greedy separated sets, NC0 ceiling 1/2 + 1/sqrt(2)^|S|, RPHP -> PHP "
     "reduction, pair-gate sharpness; root join: collapsed (depth <= t) solvers obey the WKST ceiling and "
-    "lose an even input on large alive sets. Open / deferred (Rule 2): the Hastad switching lemma "
+    "lose an even input on large alive sets, for PHP and for RPHP through the parity-lifted reduction "
+    "family (collapsed_rphp_success_le, collapsed_rphp_loses_somewhere), contrasted with the poor man's "
+    "cat exactness rphp_quantum_exact. Open / deferred (Rule 2): the Hastad switching lemma "
     "(random-restriction collapse with probability bound), hence unconditional QNC0 not subset AC0 and "
     "Parity not in AC0 size bounds; the 2D-grid gate layout and routing of the poor man's cat circuit; "
-    "that any physical device realizes a given leakage B; any Lean compile, axiom or kernel receipt "
-    "(Phase 2)."
+    "the A1 bridging premise that overlapping classical light cones on a general grid induce a "
+    "bounded-B LeakyStrategy (so BGK1's dichotomy is not yet a curve across grids); that any physical "
+    "device realizes a given leakage B; any Lean compile, axiom or kernel receipt (Phase 2)."
 )
 
 EXPECTED = {
@@ -95,6 +99,8 @@ EXPECTED = {
         "dtree_family_readsOnly",
         "collapsed_php_success_le",
         "collapsed_php_loses_somewhere",
+        "collapsed_rphp_success_le",
+        "collapsed_rphp_loses_somewhere",
     ],
 }
 
@@ -474,10 +480,44 @@ def static_scan() -> dict:
         }
     files = owned_text_files()
     check_no_user_paths(files)
+    gate_sources = [
+        (relative(mod).as_posix(), (HERE / relative(mod)).read_text(encoding="utf-8")) for mod in EXPECTED
+    ]
     return {
         "modules": modules,
         "owned_files_scanned": len(files),
         "premises_for_phase2_kernel_audit": soft_total,
+        "anti_drift_gates": check_anti_drift_gates(gate_sources),
+    }
+
+
+def check_anti_drift_gates(sources: list[tuple[str, str]]) -> dict:
+    """The repository's own Gate 2/3a/3b/4 functions (tools/research/tests/test_anti_drift_gates.py),
+    run on this package's sources, so the scan does not rely only on this checker's re-implementation."""
+    tools_tests = REPO_ROOT / "tools" / "research" / "tests"
+    if str(tools_tests) not in sys.path:
+        sys.path.insert(0, str(tools_tests))
+    import test_anti_drift_gates as gates
+
+    theorems = gates.scan_theorems(sources)
+    gate2 = sorted(gates.find_underscore_premises(theorems))
+    gate3a = gates.find_empty_firewall2(theorems)
+    gate3b = sorted(gates.find_tuple_conjunctions(theorems))
+    require(theorems, "anti-drift gates: no theorems scanned")
+    require(not gate2, f"Gate 2 violation, unused underscore premises: {gate2}")
+    require(not gate3a, f"Gate 3a violation, empty Firewall 2 over primitives: {gate3a}")
+    require(not gate3b, f"Gate 3b violation, pure tuple-conjunction master theorems: {gate3b}")
+    scope = SCOPE.strip()
+    require(
+        len(scope) >= 80 and not gates.LAYER_TAG_ONLY_RE.match(scope) and gates.LIMITATION_RE.search(scope),
+        "Gate 4 violation: scope shorter than 80 characters or without limitation wording",
+    )
+    return {
+        "scanned_theorems": len(theorems),
+        "gate2_underscore_premises": len(gate2),
+        "gate3a_empty_firewall2": len(gate3a),
+        "gate3b_tuple_conjunctions": len(gate3b),
+        "gate4_scope_valid": True,
     }
 
 

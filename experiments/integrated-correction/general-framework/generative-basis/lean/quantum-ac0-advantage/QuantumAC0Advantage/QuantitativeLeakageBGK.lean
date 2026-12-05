@@ -10,9 +10,15 @@ import Mathlib.Tactic
 `BGK1` proves a binary dichotomy: on a light-cone *isolated* grid specification, the classical
 circuit collapses to a local deterministic Mermin–GHZ strategy (`≤ 3` of `4` promise triples,
 `QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three`); on a non-isolated specification
-nothing is claimed. This module replaces the dichotomy by a quantitative statement in the
-mutual information `B` between the hidden variable of a classical strategy and the game input
-(a *measurement-dependent* or *leaky* local model):
+nothing is claimed. This module proves a **measurement-dependence ceiling** for finite games: a
+classical strategy whose hidden variable carries bounded information `B` (mutual information, a
+weighted KL divergence) about the input — a `LeakyStrategy`, the *measurement-dependent* local model
+— wins at most along an explicit curve in `B`. On the Mermin–GHZ promise relation (`4` inputs,
+`ω = 3/4`), `B = 0` is exactly `BGK1`'s isolated local ceiling `≤ 3/4`. What is proved is the
+ceiling for `LeakyStrategy`; that a classical circuit whose light cones overlap on a general grid
+induces a `LeakyStrategy` with a bounded `B` is the **bridging premise**, stated here and not proved
+(the next step, below). So `BGK1`'s dichotomy is *not* yet turned into a curve end-to-end across
+grids; the curve is proved for the game, in `B`.
 
 1. **Universal Donsker–Varadhan line (`leaky_dv_win_bound`):** for every finite game in which every
    deterministic response wins on at most a fraction `ω` of the uniformly drawn inputs, every
@@ -28,9 +34,11 @@ mutual information `B` between the hidden variable of a classical strategy and t
    specifications reduce to), and sharpness `leaky_ghz_threshold_tight`: an explicit leaky strategy
    with `B = log (4/3)` wins with probability exactly `1`.
 
-What is not proved here (Rule 2): that any physical device or circuit family realizes a given
-leakage `B` (that is a recognition, to be tested), any statement about non-isolated grid
-specifications beyond the information they carry, or any quantum statement.
+What is not proved here (Rule 2): the bridging premise — that a classical circuit on a general grid
+with overlapping light cones induces a `LeakyStrategy` on the Mermin–GHZ relation with leakage at
+most some `B` (computed from the overlap) — so no grid-level bound for non-isolated specifications
+follows from this module alone; that any physical device or circuit family realizes a given
+leakage `B` (a recognition, to be tested); any quantum statement.
 -/
 
 namespace QuantumAC0Advantage
@@ -414,9 +422,12 @@ def pauliFramedWins (r : PauliFramedResponse) (i : Fin 4) : Bool :=
     (r.s₁ (ghzTriple i).1) (r.s₂ (ghzTriple i).2.1) (r.s₃ (ghzTriple i).2.2)
     (r.t₁ (ghzTriple i).1) (r.t₂ (ghzTriple i).2.1) (r.t₃ (ghzTriple i).2.2) r.m₀ r.m₂ r.m₃
 
-/-- **Leaky Pauli-framed GHZ (the quantitative light-cone step):** if the hidden variable driving
-the Pauli-framed endpoint responses carries less than `log (4/3)` nats about the promise triple,
-winning stays strictly below certainty (`BGK1`'s `ghz_pauli_framed_local_bound` as density). -/
+/-- **Leaky Pauli-framed GHZ (measurement-dependence ceiling on the Pauli-framed relation):** for a
+`LeakyStrategy` on the `4` promise triples whose hidden variable drives Pauli-framed endpoint
+responses and carries less than `log (4/3)` nats about the triple, winning stays strictly below
+certainty (`BGK1`'s `ghz_pauli_framed_local_bound` as density; `B = 0` is `BGK1`'s isolated case).
+This is a statement about `LeakyStrategy`, not about grids: that a non-isolated grid specification
+induces such a strategy with bounded leakage is the bridging premise, not proved here. -/
 theorem leaky_pauli_framed_win_lt_one (S : LeakyStrategy (Fin 4) Λ) (resp : Λ → PauliFramedResponse)
     (hlt : leakage S < Real.log (4 / 3)) :
     winProb S (fun l i => pauliFramedWins (resp l) i) < 1 := by
@@ -455,7 +466,7 @@ def thresholdStrategy : LeakyStrategy (Fin 4) (Fin 4) where
   weight := fun _ => 1 / 4
   post := fun k t => if t = k then 0 else 1 / 3
   weight_nonneg := fun _ => by norm_num
-  weight_sum := by simp [Fin.sum_univ_four]; norm_num
+  weight_sum := by norm_num [Fin.sum_univ_four]
   post_simplex := fun k => by
     refine ⟨fun t _ => by split_ifs <;> norm_num, ?_⟩
     fin_cases k <;> simp [Fin.sum_univ_four] <;> norm_num
@@ -478,14 +489,17 @@ theorem leaky_ghz_threshold_tight :
       simp [ProbabilityCore.klDiv, thresholdStrategy, uniformLaw, Fin.sum_univ_four] <;>
       linarith [hlog]
   refine ⟨?_, ?_⟩
-  · unfold leakage
-    simp_rw [hkl]
-    simp [thresholdStrategy, Fin.sum_univ_four]
-    ring
-  · unfold winProb postWin wonSet
-    simp [thresholdStrategy, thresholdResp, ghzLocalWins, ghzTriple, Fin.sum_univ_four,
+  · -- no `simp` here: `hkl` is used pointwise, then `weight_sum` (no unfolding of the strategy)
+    have hsum : leakage thresholdStrategy =
+        ∑ k : Fin 4, thresholdStrategy.weight k * Real.log (4 / 3) := by
+      unfold leakage
+      exact Finset.sum_congr rfl fun k _ => by rw [hkl k]
+    rw [hsum, ← Finset.sum_mul, thresholdStrategy.weight_sum, one_mul]
+  · -- one closing call: `norm_num [..]` runs the simp set and the numeric normalizer together, so
+    -- it cannot fail with "no goals" the way `simp [..]; norm_num` does when `simp` already closes
+    unfold winProb postWin wonSet
+    norm_num [thresholdStrategy, thresholdResp, ghzLocalWins, ghzTriple, Fin.sum_univ_four,
       QuantumShallowAdvantage.ghzWins, QuantumShallowAdvantage.ghzTarget]
-    norm_num
 
 end
 
