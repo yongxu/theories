@@ -1,6 +1,7 @@
 import Becoming.Reading
 import Becoming.Propagation
 import Becoming.Branching
+import Becoming.Kernel.DissipativeOpen
 
 /-!
 # Runs: every reading of the unfolding is a run
@@ -275,5 +276,137 @@ theorem carriedRun_level (t : Nat) (c : C) :
   rfl
 
 end Carried
+
+/-! ## Balanced worlds as Kernel dissipative networks and `Modal.Gfp` viable processes -/
+
+section DissipativeWorldBridge
+
+/-- The law of exchange on webs restricted to a condition family `cs` is a `0`-axiom
+`Kernel.DissipativeOpen.Network` over `natEqScale`. -/
+def exchangeAtEqNetwork (R : Type) (cs : List R) :
+    Kernel.DissipativeOpen.Network Nat Kernel.DissipativeOpen.natEqScale R (WebAt R) (Exchange R) where
+  nodes := cs
+  step := (exchangeAt R).step
+  storage := fun c x => x.level c
+  inRate := fun c _ m => m.given c
+  outRate := fun c _ m => m.taken c
+  dissipative := fun c _ _ _ _ hStep => hStep c
+
+/-- Pooled `natEqScale` dissipative component of `exchangeAt R` on `cs`. -/
+def exchangeAtEqComponent (R : Type) (cs : List R) :
+    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natEqScale
+      (WebAt R) (Exchange R) (WebAt R) :=
+  (exchangeAtEqNetwork R cs).pooled Kernel.DissipativeOpen.natEqScale_interchange
+
+/-- **Multi-step stock conservation along any `exchangeAt` trace (`exchangeAt_trace_stock_balance`):**
+joins `World`/`Web`/`Flow` stock conservation directly to `Generative.Trace` via
+`Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le`. -/
+theorem exchangeAt_trace_stock_balance {R : Type} (cs : List R) {x x' : WebAt R}
+    {ms : List (Exchange R)} (tr : Trace (exchangeAt R) x ms x') :
+    total cs x'.level + total ms (fun m => total cs m.taken) =
+      total cs x.level + total ms (fun m => total cs m.given) := by
+  have h := (exchangeAtEqComponent R cs).trace_paired_le
+    Kernel.DissipativeOpen.natEqScale_interchange (P := exchangeAt R)
+    (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.taken)
+    (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.given)
+    (fun _ _ _ hStep => hStep) (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl) tr
+  have hS : ∀ (q : R → Nat), Kernel.DissipativeOpen.natEqScale.sum cs q = total cs q := fun q =>
+    Kernel.DissipativeOpen.OrderedScale.sum_eq_total Kernel.DissipativeOpen.natEqScale
+      rfl (fun _ _ => rfl) q cs
+  have hM : ∀ (f : Exchange R → Nat),
+      Kernel.DissipativeOpen.natEqScale.sum ms f = total ms f := fun f =>
+    Kernel.DissipativeOpen.OrderedScale.sum_eq_total Kernel.DissipativeOpen.natEqScale
+      rfl (fun _ _ => rfl) f ms
+  change Kernel.DissipativeOpen.natEqScale.sum cs x'.level +
+      Kernel.DissipativeOpen.natEqScale.sum ms (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.taken) =
+    Kernel.DissipativeOpen.natEqScale.sum cs x.level +
+      Kernel.DissipativeOpen.natEqScale.sum ms (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.given) at h
+  rw [hS x'.level, hS x.level, hM, hM] at h
+  have hT : total ms (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.taken) =
+      total ms (fun m => total cs m.taken) :=
+    total_congr (fun m => hS m.taken) ms
+  have hG : total ms (fun m => Kernel.DissipativeOpen.natEqScale.sum cs m.given) =
+      total ms (fun m => total cs m.given) :=
+    total_congr (fun m => hS m.given) ms
+  rw [hT, hG] at h
+  exact h
+
+/-- Order-dual `natGeScale` dissipative network of `exchangeAt R` on `cs`, whose sublevels are
+reserve floors `floor ≤ total cs x.level`. -/
+def exchangeAtFloorNetwork (R : Type) (cs : List R) :
+    Kernel.DissipativeOpen.Network Nat Kernel.DissipativeOpen.natGeScale R (WebAt R) (Exchange R) where
+  nodes := cs
+  step := (exchangeAt R).step
+  storage := fun c x => x.level c
+  inRate := fun c _ m => m.given c
+  outRate := fun c _ m => m.taken c
+  dissipative := fun c _ _ _ _ hStep => Nat.le_of_eq (hStep c).symm
+
+/-- Pooled `natGeScale` dissipative component of `exchangeAt R` on `cs`. -/
+def exchangeAtFloorComponent (R : Type) (cs : List R) :
+    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natGeScale
+      (WebAt R) (Exchange R) (WebAt R) :=
+  (exchangeAtFloorNetwork R cs).pooled Kernel.DissipativeOpen.natGeScale_interchange
+
+/-- **Non-depleting balanced exchange `Gfp` viability (`exchangeAt_nondepleting_gfp_viability`):**
+Whenever every allowed exchange on `cs` has replenishment covering uptake
+(`total cs m.taken ≤ total cs m.given`), starting at `floor ≤ total cs x.level` certifies both
+`Kernel.Modal.Gfp` and eternal floor preservation across every reachable `Generative.Trace`,
+directly via `Kernel.DissipativeOpen.neutral_pair_gfp_viability`. -/
+theorem exchangeAt_nondepleting_gfp_viability {R : Type} (cs : List R)
+    {Allowed : WebAt R → Exchange R → Prop} (floor : Nat)
+    (hNonDep : ∀ x m, Allowed x m → total cs m.taken ≤ total cs m.given)
+    {x : WebAt R} (hStart : floor ≤ total cs x.level) :
+    Kernel.Modal.Gfp
+        (Kernel.Modal.guardBoxOp ((exchangeAtFloorComponent R cs).allowedStepRel Allowed)
+          (fun y => floor ≤ total cs y.level)) x ∧
+      (∀ x', (∃ ms, Trace ((exchangeAtFloorComponent R cs).toProcess Allowed) x ms x') →
+        floor ≤ total cs x'.level) := by
+  have hS : ∀ (q : R → Nat), Kernel.DissipativeOpen.natGeScale.sum cs q = total cs q := fun q =>
+    Kernel.DissipativeOpen.OrderedScale.sum_eq_total Kernel.DissipativeOpen.natGeScale
+      rfl (fun _ _ => rfl) q cs
+  have hSub : (exchangeAtFloorComponent R cs).sublevel floor x := by
+    change floor ≤ Kernel.DissipativeOpen.natGeScale.sum cs x.level
+    rw [hS x.level]
+    exact hStart
+  exact Kernel.DissipativeOpen.neutral_pair_gfp_viability (exchangeAtFloorComponent R cs)
+    (Allowed := Allowed) (guard := fun y => floor ≤ total cs y.level) floor
+    Kernel.DissipativeOpen.natGeScale_rightCancellative
+    (fun y m hA => by
+      change Kernel.DissipativeOpen.natGeScale.sum cs m.taken ≤
+        Kernel.DissipativeOpen.natGeScale.sum cs m.given
+      rw [hS m.taken, hS m.given]
+      exact hNonDep y m hA)
+    (fun y hy => by
+      change floor ≤ Kernel.DissipativeOpen.natGeScale.sum cs y.level at hy
+      rw [hS y.level] at hy
+      exact hy)
+    hSub
+
+/-- **World-to-Process `Gfp` floor preservation (`World.balancedRun_nondepleting_floor`):**
+Any balanced `World` whose exchanges keep `total cs (w.move t).taken ≤ total cs (w.move t).given`
+preserves `floor ≤ total cs (w.web.level t)` at every step `t`, proved through the `Process` /
+`Trace` / `Kernel.Modal.Gfp` certificate above. -/
+theorem World.balancedRun_nondepleting_floor (w : World) (bal : w.Balanced) (cs : List w.Relatum)
+    (floor : Nat)
+    (hNonDep : ∀ t, total cs (w.move t).taken ≤ total cs (w.move t).given)
+    (hStart : floor ≤ total cs (w.web.level 0)) :
+    ∀ t, floor ≤ total cs (w.web.level t) := by
+  let Allowed : WebAt w.Relatum → Exchange w.Relatum → Prop :=
+    fun _ m => total cs m.taken ≤ total cs m.given
+  have hCert := (exchangeAt_nondepleting_gfp_viability cs (Allowed := Allowed) floor
+    (fun _ _ h => h) hStart).2
+  let r : Run ((exchangeAtFloorComponent w.Relatum cs).toProcess Allowed) :=
+    ⟨w.webAt, w.move, fun t => ⟨hNonDep t, bal t⟩⟩
+  intro t
+  have hTr : Trace ((exchangeAtFloorComponent w.Relatum cs).toProcess Allowed)
+      (w.webAt 0) (r.window 0 t) (w.webAt t) :=
+    Eq.subst
+      (motive := fun k => Trace ((exchangeAtFloorComponent w.Relatum cs).toProcess Allowed)
+        (w.webAt 0) (r.window 0 t) (w.webAt k))
+      (Nat.zero_add t) (r.window_trace t 0)
+  exact hCert (w.webAt t) ⟨r.window 0 t, hTr⟩
+
+end DissipativeWorldBridge
 
 end Becoming

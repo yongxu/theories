@@ -1,4 +1,5 @@
 import LinearInternalModel
+import Becoming.InternalModel
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Algebra.Module.Basic
@@ -929,5 +930,72 @@ theorem regulates_of_open_matrices {n r : ℕ} [Module ℝ P] [Module ℝ U] [Mo
     interior_maximal inc (ho.preimage (continuous_id.add_const M₀)) (by simpa using h₀)⟩
   obtain ⟨M, rfl⟩ := Matrix.toLin'.surjective D
   exact (show M ∈ H by rw [full]; trivial)
+
+section CoreBlanketBridge
+
+variable {𝕜₀ W₀ P₀ U₀ Y₀ V₀ : Type} [Field 𝕜₀]
+  [AddCommGroup W₀] [Module 𝕜₀ W₀] [AddCommGroup P₀] [Module 𝕜₀ P₀]
+  [AddCommGroup U₀] [Module 𝕜₀ U₀] [AddCommGroup Y₀] [Module 𝕜₀ Y₀]
+  [AddCommGroup V₀] [Module 𝕜₀ V₀]
+
+/-- **Linear Feedback Loop as a Core `Becoming.Blanket.Blanketed` System:**
+Internal state = controller `V₀`, sensory state = error `Y₀`, active state = input `U₀`,
+external state = `(exosystem W₀, plant P₀)`. Internal and active transitions read only
+`(controller, error)` while sensory and external transitions read only `(input, exosystem, plant)`. -/
+def Loop.toBlanketed (L : Loop 𝕜₀ P₀ U₀ Y₀ V₀) (S : Module.End 𝕜₀ W₀)
+    (E : W₀ →ₗ[𝕜₀] P₀) (D : W₀ →ₗ[𝕜₀] Y₀) :
+    Becoming.Blanket.Blanketed V₀ Y₀ U₀ (W₀ × P₀) where
+  nextInternal := fun c e _ => L.F c + L.G e
+  nextSensory := fun _ u vx => L.C (L.A vx.2 + L.B u + E vx.1) + D (S vx.1)
+  nextActive := fun c e _ => L.K (L.F c + L.G e)
+  nextExternal := fun _ u vx => (S vx.1, L.A vx.2 + L.B u + E vx.1)
+
+/-- Along any `RegulatedCourse`, the `toBlanketed` orbit stays exactly on the zero-error manifold. -/
+theorem RegulatedCourse.blanket_course_eq {L : Loop 𝕜₀ P₀ U₀ Y₀ V₀} {S : Module.End 𝕜₀ W₀}
+    {E : W₀ →ₗ[𝕜₀] P₀} {D : W₀ →ₗ[𝕜₀] Y₀} {π : W₀ →ₗ[𝕜₀] P₀} {σ : W₀ →ₗ[𝕜₀] V₀}
+    (h : RegulatedCourse L S E D π σ) (w : W₀) :
+    ∀ t : ℕ,
+      (L.toBlanketed S E D).course ⟨σ w, 0, L.K (σ w), (w, π w)⟩ t =
+        ⟨σ ((S ^ t) w), 0, L.K (σ ((S ^ t) w)), ((S ^ t) w, π ((S ^ t) w))⟩
+  | 0 => rfl
+  | t + 1 => by
+    have ih := h.blanket_course_eq w t
+    change (L.toBlanketed S E D).step
+      ((L.toBlanketed S E D).course ⟨σ w, 0, L.K (σ w), (w, π w)⟩ t) = _
+    rw [ih]
+    have hStepW : (S ^ (t + 1)) w = S ((S ^ t) w) := by
+      rw [pow_succ', Module.End.mul_apply]
+    have hPlant := LinearMap.congr_fun h.plant ((S ^ t) w)
+    have hInter := LinearMap.congr_fun h.intertwines ((S ^ t) w)
+    have hErr := LinearMap.congr_fun h.error (S ((S ^ t) w))
+    simp only [Becoming.Blanket.Blanketed.step, Loop.toBlanketed, map_zero, add_zero, hStepW]
+    simp only [LinearMap.comp_apply, LinearMap.add_apply] at hPlant hInter hErr
+    rw [← hInter, ← hPlant, hErr]
+
+/-- **Formal Bridge to Core `Becoming.InternalModel.runs_frozen_of_sensed`:**
+On any `RegulatedCourse`, the blanket sensory signal is held identically at `0`, so
+`Becoming.InternalModel.runs_frozen_of_sensed` directly identifies the controller-action
+trajectory with the frozen orbit `Law.orbit (InternalModel.frozen (L.toBlanketed S E D) 0)`
+and with the autonomous linear orbit `((L.F ^ t) (σ w), L.K ((L.F ^ t) (σ w)))`. -/
+theorem RegulatedCourse.runs_frozen_as_blanket {L : Loop 𝕜₀ P₀ U₀ Y₀ V₀} {S : Module.End 𝕜₀ W₀}
+    {E : W₀ →ₗ[𝕜₀] P₀} {D : W₀ →ₗ[𝕜₀] Y₀} {π : W₀ →ₗ[𝕜₀] P₀} {σ : W₀ →ₗ[𝕜₀] V₀}
+    (h : RegulatedCourse L S E D π σ) (w : W₀) (t : ℕ) :
+    let b := L.toBlanketed S E D
+    let z : Becoming.Blanket.Parts V₀ Y₀ U₀ (W₀ × P₀) := ⟨σ w, 0, L.K (σ w), (w, π w)⟩
+    Becoming.BlanketCouplings.agentParts (b.course z t) =
+        Becoming.Law.orbit (Becoming.InternalModel.frozen b 0)
+          (Becoming.BlanketCouplings.agentParts z) t ∧
+      Becoming.BlanketCouplings.agentParts (b.course z t) =
+        ((L.F ^ t) (σ w), L.K ((L.F ^ t) (σ w))) := by
+  intro b z
+  have hSensed : ∀ n, (b.course z n).sensory = 0 := fun n => by
+    rw [h.blanket_course_eq w n]
+  refine ⟨Becoming.InternalModel.runs_frozen_of_sensed b hSensed t, ?_⟩
+  rw [h.blanket_course_eq w t]
+  have hF : σ ((S ^ t) w) = (L.F ^ t) (σ w) := by
+    simpa using intertwines_polynomial h.intertwines (X ^ t) w
+  simp [Becoming.BlanketCouplings.agentParts, hF]
+
+end CoreBlanketBridge
 
 end Becoming.RobustInternalModel

@@ -96,7 +96,8 @@ class LRTLearnTamperTests(unittest.TestCase):
             "import Mathlib.Data.Real.Basic\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
             "import Lean\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
             "import Std.Data.HashMap\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
-            "import Becoming.Kernel.Modal\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
+            "import Becoming.World\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
+            "import OperationalSpace.Base\nnamespace LightweightRuntimeTheory\ndef ok : Nat := 0\nend LightweightRuntimeTheory\n",
         )
         for idx, snippet in enumerate(bad_imports):
             with self.subTest(idx=idx):
@@ -110,6 +111,7 @@ class LRTLearnTamperTests(unittest.TestCase):
             pkg_lib = build_lib / "LightweightRuntimeTheory"
             pkg_lib.mkdir(parents=True, exist_ok=True)
             lean_env = dict(os.environ, LEAN_PATH=str(build_lib), LEAN_NUM_THREADS="1")
+            verifier.prepare_kernel_deps(lean_bin, build_lib, lean_env)
             for mod_name in ("TieredRouting", "PredictionContract"):
                 src = HERE / "LightweightRuntimeTheory" / f"{mod_name}.lean"
                 out_olean = pkg_lib / f"{mod_name}.olean"

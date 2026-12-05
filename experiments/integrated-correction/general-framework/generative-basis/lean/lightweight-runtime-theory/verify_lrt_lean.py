@@ -44,6 +44,8 @@ PACKAGE_MODULES = tuple(
 )
 ALLOWED_IMPORTS = frozenset({
     "Init",
+    "Becoming.Kernel.Modal",
+    "Becoming.Kernel.FiniteCounting",
     "LightweightRuntimeTheory.TieredRouting",
     "LightweightRuntimeTheory.DualTaintAndDAG",
     "LightweightRuntimeTheory.AnytimeVilleAndRollback",
@@ -51,6 +53,13 @@ ALLOWED_IMPORTS = frozenset({
     "LightweightRuntimeTheory.FineGrainedTaint",
     "LightweightRuntimeTheory.RLHFLineageAndReanchor",
 })
+KERNEL_DEP_SOURCES = (
+    ("GenerativeCore", LEAN_ROOT / "GenerativeCore.lean"),
+    ("Becoming.Prelude", LEAN_ROOT / "becoming" / "Becoming" / "Prelude.lean"),
+    ("Becoming.CoreHelpers", LEAN_ROOT / "becoming" / "Becoming" / "CoreHelpers.lean"),
+    ("Becoming.Kernel.Modal", LEAN_ROOT / "becoming" / "Becoming" / "Kernel" / "Modal.lean"),
+    ("Becoming.Kernel.FiniteCounting", LEAN_ROOT / "becoming" / "Becoming" / "Kernel" / "FiniteCounting.lean"),
+)
 REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow",
     "LightweightRuntimeTheory.precheck_strictly_cheaper_iff",
@@ -59,6 +68,7 @@ REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id",
     "LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist",
     "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall",
+    "LightweightRuntimeTheory.dual_taint_widening_refines_separates",
     "LightweightRuntimeTheory.stateless_blind_to_k_hop_split",
     "LightweightRuntimeTheory.dag_taint_reaches_k_hop",
     "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall",
@@ -72,6 +82,7 @@ REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin",
     "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
     "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
+    "LightweightRuntimeTheory.runtimeOptimal_paramIndep",
     "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
     "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
     "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
@@ -355,6 +366,15 @@ def run_cmd(argv: list[str], *, cwd: Path, env: dict[str, str] | None = None, st
     return proc.stdout
 
 
+def prepare_kernel_deps(lean_bin: str, build_lib: Path, lean_env: dict[str, str]) -> None:
+    """Compile the 5-file Init-only 0-axiom BecomingKernel closure into `build_lib` (-j 1)."""
+    for mod, src in KERNEL_DEP_SOURCES:
+        require(src.is_file(), f"Missing BecomingKernel dependency source: {src}")
+        olean_out = build_lib / (mod.replace(".", "/") + ".olean")
+        olean_out.parent.mkdir(parents=True, exist_ok=True)
+        run_cmd([lean_bin, "-DwarningAsError=true", "-o", str(olean_out), str(src)], cwd=LEAN_ROOT, env=lean_env)
+
+
 def run_tamper_self_check(lean_bin: str, lean_env: dict[str, str]) -> None:
     """In-process tamper checks exercised when invoked with `--with-tampers`."""
     try:
@@ -460,7 +480,8 @@ def main() -> None:
             "LEAN_PATH": str(build_lib),
             "LEAN_NUM_THREADS": "1",
         }
-        # Compile sequentially (-j 1) in topological dependency order directly from Init.
+        # Compile Init-only 0-axiom BecomingKernel dependencies first, then LRT modules (-j 1).
+        prepare_kernel_deps(lean_bin, build_lib, lean_env)
         for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
             olean_out = build_lib / (mod.replace(".", "/") + ".olean")
             olean_out.parent.mkdir(parents=True, exist_ok=True)

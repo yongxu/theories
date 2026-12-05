@@ -14,6 +14,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import Becoming.Kernel.Modal
 
 /-!
 # Polynomial constraints on a controller generating one input course
@@ -894,4 +895,73 @@ theorem rotation_generated_in_dimension_two (w : Plane) :
   ⟨Module.finrank_fin_fun ℝ, fun _ => rfl⟩
 
 end Rotation
+
+section CoreKernelBridge
+
+variable {𝕜 V U W : Type*} [Field 𝕜]
+  [AddCommGroup V] [Module 𝕜 V] [AddCommGroup U] [Module 𝕜 U]
+  [AddCommGroup W] [Module 𝕜 W]
+
+/-- Output-trace agreement on the excited orbit span `cyclicSpan S w`. -/
+def outputAgreeOnSpan (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W)
+    (u₁ u₂ : cyclicSpan S w) : Prop :=
+  ∀ t : ℕ, Γ ((S ^ t) u₁.1) = Γ ((S ^ t) u₂.1)
+
+/-- **Observability as Core Kernel I Modal Closure (`observableOnOrbit_iff_zero_closed_outputAgree`):**
+`ObservableOnOrbit S Γ w` holds iff `{u | u.1 = 0}` is `Becoming.Kernel.Modal.Closed` under
+output-trace agreement on `cyclicSpan S w`. -/
+theorem observableOnOrbit_iff_zero_closed_outputAgree
+    (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) :
+    ObservableOnOrbit S Γ w ↔
+      Becoming.Kernel.Modal.Closed (outputAgreeOnSpan S Γ w) (fun u => u.1 = 0) := by
+  constructor
+  · intro obs u₁ hu₁ u₂ hAgree
+    apply obs u₂.1 u₂.2
+    intro t
+    have hEq := (hAgree t).symm
+    simpa [hu₁] using hEq
+  · intro hClosed u hu hZero
+    have h0 : (⟨0, Submodule.zero_mem _⟩ : cyclicSpan S w).1 = 0 := rfl
+    have hAgree : outputAgreeOnSpan S Γ w ⟨0, Submodule.zero_mem _⟩ ⟨u, hu⟩ := by
+      intro t
+      simpa using (hZero t).symm
+    exact hClosed ⟨0, Submodule.zero_mem _⟩ h0 ⟨u, hu⟩ hAgree
+
+/-- **Exact Zero-State Certificate Equivalence (`observableOnOrbit_iff_factorizing_zero_cert`):**
+Directly instantiates `Becoming.Kernel.Modal.factorizing_cert_iff_closed`. -/
+theorem observableOnOrbit_iff_factorizing_zero_cert
+    (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) :
+    ObservableOnOrbit S Γ w ↔
+      ∃ cert : cyclicSpan S w → Prop,
+        Becoming.Kernel.Modal.Closed (outputAgreeOnSpan S Γ w) cert ∧
+        ∀ u, cert u ↔ u.1 = 0 :=
+  (observableOnOrbit_iff_zero_closed_outputAgree S Γ w).trans
+    Becoming.Kernel.Modal.factorizing_cert_iff_closed.symm
+
+/-- **Unobservable-Mode Refutation (`not_observableOnOrbit_refutes_closed_cert`):**
+Whenever observability fails on `cyclicSpan S w`, `Becoming.Kernel.Modal.agree_refutes_closed_cert`
+refutes every output-agreement-closed sound-and-complete zero-state certificate. -/
+theorem not_observableOnOrbit_refutes_closed_cert
+    {S : Module.End 𝕜 W} {Γ : W →ₗ[𝕜] U} {w : W}
+    (hNotObs : ¬ ObservableOnOrbit S Γ w)
+    (cert : cyclicSpan S w → Prop)
+    (hClosed : Becoming.Kernel.Modal.Closed (outputAgreeOnSpan S Γ w) cert) :
+    ¬ ((∀ u, u.1 = 0 → cert u) ∧ (∀ u, cert u → u.1 = 0)) := by
+  classical
+  have hEx : ∃ u : cyclicSpan S w, (∀ t : ℕ, Γ ((S ^ t) u.1) = 0) ∧ u.1 ≠ 0 := by
+    by_contra hAll
+    apply hNotObs
+    intro u hu hZero
+    by_contra hNe
+    exact hAll ⟨⟨u, hu⟩, hZero, hNe⟩
+  obtain ⟨u, hZero, hNe⟩ := hEx
+  have hAgree : outputAgreeOnSpan S Γ w ⟨0, Submodule.zero_mem _⟩ u := by
+    intro t
+    simpa using (hZero t).symm
+  exact (Becoming.Kernel.Modal.agree_refutes_closed_cert
+    (Agree := outputAgreeOnSpan S Γ w)
+    (PropU := fun x : cyclicSpan S w => x.1 = 0)
+    hAgree rfl hNe cert hClosed).2.2
+
+end CoreKernelBridge
 end Becoming.LinearInternalModel

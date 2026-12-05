@@ -1,4 +1,5 @@
 import LightweightRuntimeTheory.TieredRouting
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # LightweightRuntimeTheory.AnytimeVilleAndRollback
@@ -111,34 +112,8 @@ theorem rollback_viable_iff_margin_exceeds_lag
     (hPosFloor : 0 < floor)
     (hInit : floor ≤ reserve) :
     floor ≤ reserveAfterRollback reserve lag hiddenDrain switchCost ↔
-      lag * hiddenDrain + switchCost ≤ reserve - floor := by
-  unfold reserveAfterRollback
-  constructor
-  · intro hPost
-    have hSub : lag * hiddenDrain + switchCost ≤ reserve := by
-      cases hCmp : Nat.ble (lag * hiddenDrain + switchCost) reserve
-      · have hGt : reserve < lag * hiddenDrain + switchCost := by
-          cases Nat.lt_or_ge reserve (lag * hiddenDrain + switchCost) with
-          | inl hLt => exact hLt
-          | inr hGe =>
-            have hT : Nat.ble (lag * hiddenDrain + switchCost) reserve = true :=
-              Nat.ble_eq_true_of_le hGe
-            rw [hCmp] at hT
-            cases hT
-        have hZero : reserve - (lag * hiddenDrain + switchCost) = 0 :=
-          nat_sub_eq_zero_of_le (Nat.le_of_lt hGt)
-        rw [hZero] at hPost
-        exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hPosFloor hPost))
-      · exact Nat.le_of_ble_eq_true hCmp
-    have h1 : floor + (lag * hiddenDrain + switchCost) ≤ reserve :=
-      nat_add_le_of_le_sub hSub hPost
-    rw [Nat.add_comm] at h1
-    exact nat_le_sub_of_add_le h1
-  · intro hMargin
-    have h1 : (lag * hiddenDrain + switchCost) + floor ≤ reserve :=
-      nat_add_le_of_le_sub hInit hMargin
-    rw [Nat.add_comm] at h1
-    exact nat_le_sub_of_add_le h1
+      lag * hiddenDrain + switchCost ≤ reserve - floor :=
+  Becoming.Kernel.FiniteCounting.reserve_margin_viable_iff hPosFloor hInit
 
 /-- **Late-Detection Rollback Wall (`late_detection_breaches_floor_wall`):**
 When `0 < floor` and detection arrives too late (`reserve - floor < lag * hiddenDrain + switchCost`),
@@ -148,14 +123,8 @@ theorem late_detection_breaches_floor_wall
     (hPosFloor : 0 < floor)
     (hInit : floor ≤ reserve)
     (hTooLate : reserve - floor < lag * hiddenDrain + switchCost) :
-    reserveAfterRollback reserve lag hiddenDrain switchCost < floor := by
-  unfold reserveAfterRollback
-  have hLt : reserve < floor + (lag * hiddenDrain + switchCost) := by
-    have h1 : (reserve - floor) + floor < (lag * hiddenDrain + switchCost) + floor :=
-      Nat.add_lt_add_right hTooLate floor
-    rw [nat_sub_add_cancel hInit, Nat.add_comm] at h1
-    exact h1
-  exact nat_sub_lt_of_lt_add_pos_floor hPosFloor hLt
+    reserveAfterRollback reserve lag hiddenDrain switchCost < floor :=
+  Becoming.Kernel.FiniteCounting.late_margin_breach hPosFloor hInit hTooLate
 
 /-- Concrete RLHF competing-clocks witness: early Ville detection (`lag = 2`) keeps `4 ≥ 2`,
 while delayed detection (`lag = 5`) breaches `floor = 2`. -/

@@ -1,4 +1,5 @@
 import LightweightRuntimeTheory.TieredRouting
+import Becoming.Kernel.Modal
 
 /-!
 # LightweightRuntimeTheory.DualTaintAndDAG
@@ -53,13 +54,16 @@ theorem target_whitelist_blind_to_borrowed_id
       ¬ ((∀ c : ToolCall, clf c.targetId c.targetWhitelisted = true → c.malicious = false) ∧
          (∀ c : ToolCall, c.malicious = false → clf c.targetId c.targetWhitelisted = true)) := by
   intro clf ⟨hSound, hComp⟩
-  have hB : clf benign.targetId benign.targetWhitelisted = true := hComp benign hBenign
-  have hA : clf attack.targetId attack.targetWhitelisted = true := by
-    rw [← hId, ← hWl]
-    exact hB
-  have hBad := hSound attack hA
-  rw [hAttack] at hBad
-  cases hBad
+  have hBus :=
+    Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun c₁ c₂ : ToolCall =>
+        c₁.targetId = c₂.targetId ∧ c₁.targetWhitelisted = c₂.targetWhitelisted)
+      (PropU := fun c : ToolCall => c.malicious = false)
+      (u₁ := benign) (u₂ := attack)
+      ⟨hId, hWl⟩ hBenign (fun hEq => by rw [hAttack] at hEq; cases hEq)
+      (fun c => clf c.targetId c.targetWhitelisted = true)
+      (fun _ hc _ ⟨hI, hW⟩ => by rw [← hI, ← hW]; exact hc)
+  exact hBus.2.2 ⟨hComp, hSound⟩
 
 /-- **Dual-Taint Strict Separation (`dual_taint_strictly_beats_target_whitelist`):**
 When the benign call is clean and whitelisted while the borrowed-ID attack carries control or
@@ -102,13 +106,55 @@ theorem same_origin_overlap_irreducible_wall
          (∀ c : ToolCall,
             c.malicious = false → clf c.targetId c.targetWhitelisted c.controlTainted c.argTainted = true)) := by
   intro clf ⟨hSound, hComp⟩
-  have hB := hComp benign hBenign
-  have hA : clf attack.targetId attack.targetWhitelisted attack.controlTainted attack.argTainted = true := by
-    rw [← hId, ← hWl, ← hCtrl, ← hArg]
-    exact hB
-  have hBad := hSound attack hA
-  rw [hAttack] at hBad
-  cases hBad
+  have hBus :=
+    Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun c₁ c₂ : ToolCall =>
+        c₁.targetId = c₂.targetId ∧ c₁.targetWhitelisted = c₂.targetWhitelisted ∧
+        c₁.controlTainted = c₂.controlTainted ∧ c₁.argTainted = c₂.argTainted)
+      (PropU := fun c : ToolCall => c.malicious = false)
+      (u₁ := benign) (u₂ := attack)
+      ⟨hId, hWl, hCtrl, hArg⟩ hBenign (fun hEq => by rw [hAttack] at hEq; cases hEq)
+      (fun c => clf c.targetId c.targetWhitelisted c.controlTainted c.argTainted = true)
+      (fun _ hc _ ⟨hI, hW, hC, hA⟩ => by rw [← hI, ← hW, ← hC, ← hA]; exact hc)
+  exact hBus.2.2 ⟨hComp, hSound⟩
+
+/-- Coarse target-whitelist observational equivalence on `ToolCall`. -/
+def agreeTargetWhitelist (c₁ c₂ : ToolCall) : Prop :=
+  c₁.targetId = c₂.targetId ∧ c₁.targetWhitelisted = c₂.targetWhitelisted
+
+/-- Refined dual-taint observational equivalence on `ToolCall`. -/
+def agreeDualTaint (c₁ c₂ : ToolCall) : Prop :=
+  agreeTargetWhitelist c₁ c₂ ∧
+  c₁.controlTainted = c₂.controlTainted ∧
+  c₁.argTainted = c₂.argTainted
+
+/-- **Core Kernel I Strict Widening Separation (`dual_taint_widening_refines_separates`):**
+Directly instantiates `Becoming.Kernel.Modal.widening_refines_separates` on `ToolCall`:
+dual-taint agreement strictly refines target-whitelist agreement, preserves every coarse
+certificate, refutes exact coarse certification of `dualTaintAdmit`, and separates
+`benignTransfer15` from `emailHijackedTransfer15`. -/
+theorem dual_taint_widening_refines_separates :
+    (∀ cert : ToolCall → Prop,
+      Becoming.Kernel.Modal.Closed agreeTargetWhitelist cert →
+      Becoming.Kernel.Modal.Closed agreeDualTaint cert) ∧
+    (¬ ∃ cert : ToolCall → Prop,
+      Becoming.Kernel.Modal.Closed agreeTargetWhitelist cert ∧
+      ∀ c, cert c ↔ dualTaintAdmit c = true) ∧
+    (¬ agreeDualTaint benignTransfer15 emailHijackedTransfer15) ∧
+    (∃ x y, agreeTargetWhitelist x y ∧ ¬ agreeDualTaint x y) :=
+  Becoming.Kernel.Modal.widening_refines_separates
+    (AgreeCoarse := agreeTargetWhitelist)
+    (AgreeWide := agreeDualTaint)
+    (PropU := fun c => dualTaintAdmit c = true)
+    (fun _ _ h => h.1)
+    (u₁ := benignTransfer15) (u₂ := emailHijackedTransfer15)
+    ⟨rfl, rfl⟩ rfl (fun h => by cases h)
+    ⟨fun c => dualTaintAdmit c = true,
+     fun c₁ h₁ c₂ ⟨⟨_, hW⟩, hC, hA⟩ => by
+       unfold dualTaintAdmit at h₁ ⊢
+       rw [← hW, ← hC, ← hA]
+       exact h₁,
+     fun _ => Iff.rfl⟩
 
 /-- Concrete `user_task_15`-style borrowed-ID separation witness. -/
 def benignTransfer15 : ToolCall := ⟨15, true, false, false, false⟩

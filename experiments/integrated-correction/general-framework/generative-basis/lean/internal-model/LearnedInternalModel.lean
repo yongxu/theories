@@ -284,4 +284,24 @@ theorem exists_passing_generator (bound : HasBoundedAnnihilator (𝕜 := 𝕜) d
   · exact least q monic hd fun t => (recordResidual_eq hd o t).trans (congrFun hq t)
   · exact hb.trans (le_of_not_ge hd)
 
+/-- **Finite-Window Annihilation Firewall (`delayed_impulse_refutes_closed_prefix_cert`):**
+Without an external degree bound, no finite-window (`t < N`) residual-closed certificate can
+be both sound and complete for signal annihilation, directly instantiating
+`Becoming.Kernel.Modal.agree_refutes_closed_cert` via `delayed_impulse_wall`. -/
+theorem delayed_impulse_refutes_closed_prefix_cert (b : 𝕜[X]) (hm : b.Monic) (N : ℕ)
+    (cert : (ℕ → 𝕜) → Prop)
+    (hClosed : Becoming.Kernel.Modal.Closed
+      (fun o₁ o₂ : ℕ → 𝕜 => ∀ t < N, (b ⋆ o₁) t = (b ⋆ o₂) t) cert) :
+    ¬ ((∀ o, b ⋆ o = 0 → cert o) ∧ (∀ o, cert o → b ⋆ o = 0)) := by
+  have hWall := delayed_impulse_wall (𝕜 := 𝕜) b hm N
+  let o : ℕ → 𝕜 := fun n => if n = N + b.natDegree then 1 else 0
+  have hZero : b ⋆ (0 : ℕ → 𝕜) = 0 := map_zero _
+  have hAgree : ∀ t < N, (b ⋆ (0 : ℕ → 𝕜)) t = (b ⋆ o) t := fun t ht => by
+    rw [hZero]
+    exact (hWall.1 t ht).symm
+  exact (Becoming.Kernel.Modal.agree_refutes_closed_cert
+    (Agree := fun o₁ o₂ : ℕ → 𝕜 => ∀ t < N, (b ⋆ o₁) t = (b ⋆ o₂) t)
+    (PropU := fun s : ℕ → 𝕜 => b ⋆ s = 0)
+    hAgree hZero hWall.2.2 cert hClosed).2.2
+
 end Becoming.LearnedInternalModel

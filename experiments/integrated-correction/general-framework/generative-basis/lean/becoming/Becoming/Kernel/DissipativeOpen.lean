@@ -120,6 +120,24 @@ def natEqScale : OrderedScale Nat where
 
 theorem natEqScale_interchange : Interchange natEqScale := natOrderedScale_interchange
 
+/-- Order-dual `Nat` scale (`le a b := b ≤ a`): sublevels `{x | floor ≤ storage x}` are reserve
+floors preserved whenever replenishment covers uptake (`taken ≤ given`). -/
+def natGeScale : OrderedScale Nat where
+  zero := 0
+  add := Nat.add
+  le := fun a b => b ≤ a
+  le_refl := Nat.le_refl
+  le_trans := fun h₁ h₂ => Nat.le_trans h₂ h₁
+  zero_add := Nat.zero_add
+  add_zero := Nat.add_zero
+  add_le_add := fun h₁ h₂ => Nat.add_le_add h₁ h₂
+
+/-- `natGeScale` is right-cancellative (`0` axioms via `Becoming.le_of_add_le_add_right`). -/
+theorem natGeScale_rightCancellative : RightCancellative natGeScale :=
+  fun {_ _ c} h => le_of_add_le_add_right c h
+
+theorem natGeScale_interchange : Interchange natGeScale := natOrderedScale_interchange
+
 /-! ### Pools over a list of nodes -/
 
 /-- The pool of `f` over a list of nodes, by the scale's `zero` and `add`. -/
