@@ -21,8 +21,15 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O`` (zero
 
 from __future__ import annotations
 
+import base64
+import json
+import os
+import shutil
+import subprocess
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from pathlib import Path
 from typing import Any
 
 from .algebra import (
@@ -402,6 +409,9 @@ def _lower_node(expr: SemExpr) -> dict[str, Any]:
             }
             for role_name, role_expr in expr.roles
         },
+        # JSON objects lose insertion order on the Rust side (`BTreeMap`); this list
+        # lets `daoli-cgg` Op 12 walk roles in the same order as `polarity_check_fw2`.
+        "role_order": [role_name for role_name, _ in expr.roles],
     }
     return node
 
@@ -573,11 +583,333 @@ def verb_schema_to_cgg_spec(
     }
 
 
+# ---------------------------------------------------------------------------
+# `daoli-cgg` WASM Op 12: SemExpr wire -> Rust FW2 re-check -> daoli-kernel DCERT
+# ---------------------------------------------------------------------------
+
+CGG_WIRE_OP: int = 12
+CGG_WASM_RELPATH: tuple[str, ...] = (
+    "daoli-wasm",
+    "target",
+    "wasm32-unknown-unknown",
+    "release",
+    "daoli_cgg_wasm.wasm",
+)
+_PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
+_CGG_WASM_TIMEOUT_SECONDS: int = 120
+
+# Statuses shared with `daoli-cgg/src/wire_v1.rs`.
+STATUS_KERNEL_VERIFIED: str = "KERNEL_VERIFIED"
+STATUS_UNMAPPED_YET: str = "UNDECIDED_UNMAPPED_YET"
+STATUS_REJECTED_FW2: str = "REJECTED_FW2"
+STATUS_REJECTED_READING_U: str = "REJECTED_READING_U"
+STATUS_KERNEL_ADMISSIBLE: str = "KERNEL_ADMISSIBLE"
+STATUS_WASM_UNAVAILABLE: str = "WASM_UNAVAILABLE"
+STATUS_BRIDGE_ERROR: str = "BRIDGE_ERROR"
+STATUS_WIRE_ERROR: str = "WIRE_ERROR"
+ENVIRONMENT_STATUSES: frozenset[str] = frozenset({STATUS_WASM_UNAVAILABLE, STATUS_BRIDGE_ERROR})
+
+# Inline Node 23 runner: user data stays opaque (base64) to JavaScript; the module
+# must validate and declare zero imports before it is instantiated.
+_CGG_OP_RUNNER = r"""
+const fs = require('node:fs');
+const req = JSON.parse(fs.readFileSync(0, 'utf8'));
+const bytes = fs.readFileSync(req.wasm_path);
+if (!WebAssembly.validate(bytes)) {
+  console.error('daoli_cgg_wasm.wasm failed WebAssembly.validate');
+  process.exit(4);
+}
+const mod = new WebAssembly.Module(bytes);
+const imports = WebAssembly.Module.imports(mod);
+if (imports.length !== 0) {
+  console.error('daoli_cgg_wasm.wasm has forbidden imports: ' + imports.length);
+  process.exit(4);
+}
+const inst = new WebAssembly.Instance(mod, {});
+const e = inst.exports;
+const data = Buffer.from(req.input_b64, 'base64');
+const ptr = e.daoli_alloc(data.length) >>> 0;
+new Uint8Array(e.memory.buffer, ptr, data.length).set(data);
+const packed = BigInt.asUintN(64, BigInt(e.daoli_invoke(req.op, ptr, data.length)));
+if (packed === 0n) {
+  console.error('daoli_invoke rejected the input frame');
+  process.exit(4);
+}
+const outPtr = Number(packed >> 32n);
+const outLen = Number(packed & 0xffffffffn);
+const out = Buffer.from(new Uint8Array(e.memory.buffer, outPtr, outLen));
+process.stdout.write(JSON.stringify({
+  imports: imports.length,
+  byte_length: bytes.length,
+  result_b64: out.toString('base64'),
+}));
+"""
+
+
+def _default_repo_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def cgg_wasm_path(repo_root: Path | None = None) -> Path:
+    """Return ``<repo_root>/daoli-wasm/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm``."""
+    root = Path(repo_root) if repo_root is not None else _default_repo_root()
+    return root.joinpath(*CGG_WASM_RELPATH)
+
+
+def _resolve_node(node_bin: str | None) -> str:
+    if node_bin:
+        return node_bin
+    if _PINNED_NODE.is_file() and os.access(_PINNED_NODE, os.X_OK):
+        return str(_PINNED_NODE)
+    found = shutil.which("node")
+    if found is None:
+        raise RuntimeError("daoli-cgg WASM verification requires Node 23 on PATH")
+    return found
+
+
+def _reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant rejected: {token!r}")
+
+
+def invoke_cgg_wasm_op(
+    op: int,
+    payload: Mapping[str, Any],
+    *,
+    repo_root: Path | None = None,
+    node_bin: str | None = None,
+) -> dict[str, Any]:
+    """Run one ``daoli_cgg_wasm.wasm`` op (zero imports enforced) and parse its JSON exactly.
+
+    Raises ``FileNotFoundError`` when the WASM is not built, ``RuntimeError`` when Node
+    or the module refuses the request, and ``ValueError`` on a malformed response.
+    """
+    wasm = cgg_wasm_path(repo_root)
+    if not wasm.is_file():
+        raise FileNotFoundError(f"daoli-cgg WASM not built at {wasm}")
+    body = json.dumps(
+        _reject_float(dict(payload), "cgg_payload"),
+        ensure_ascii=False,
+        allow_nan=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    request = {
+        "wasm_path": str(wasm),
+        "op": int(op),
+        "input_b64": base64.b64encode(body).decode("ascii"),
+    }
+    proc = subprocess.run(
+        [_resolve_node(node_bin), "-e", _CGG_OP_RUNNER],
+        input=json.dumps(request).encode("utf-8"),
+        capture_output=True,
+        timeout=_CGG_WASM_TIMEOUT_SECONDS,
+    )
+    if proc.returncode != 0:
+        detail = proc.stderr.decode("utf-8", "replace").strip()
+        raise RuntimeError(detail or f"daoli-cgg WASM runner exited with status {proc.returncode}")
+    envelope = json.loads(proc.stdout.decode("utf-8"))
+    if not isinstance(envelope, dict) or envelope.get("imports") != 0:
+        raise RuntimeError("daoli-cgg WASM runner did not confirm zero imports")
+    raw = base64.b64decode(str(envelope.get("result_b64", "")), validate=True)
+    result = json.loads(
+        raw.decode("utf-8"),
+        parse_float=Fraction,
+        parse_constant=_reject_nonfinite_constant,
+    )
+    if not isinstance(result, dict):
+        raise ValueError("daoli-cgg WASM returned a non-object JSON value")
+    return result
+
+
+def _bridge_failure(status: str, code: str, message: str) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "schema_version": "cgg-wall3-v1",
+        "status": status,
+        "kernel_verified": False,
+        "error": {"code": code, "message": message},
+        "error_codes": [code],
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
+def verify_expr_via_cgg_wasm(
+    expr_or_wire: SemExpr | Mapping[str, Any],
+    *,
+    repo_root: Path | None = None,
+    export_lean: bool = False,
+    node_bin: str | None = None,
+    raise_on_fw2: bool = False,
+) -> dict[str, Any]:
+    """Verify a ``SemExpr`` (or a ``cgg-wall3-v1`` wire dict) through ``daoli-cgg`` WASM Op 12.
+
+    By default the unfiltered wire (``raise_on_fw2=False``) is sent, so Rust re-checks
+    Firewall 2 independently of Python; ``raise_on_fw2=True`` raises ``FirewallError``
+    on a Python-side FW2 failure before any WASM call. The returned dict is the parsed
+    Op 12 JSON (``parse_float=Fraction``) with ``status`` one of ``KERNEL_VERIFIED``,
+    ``UNDECIDED_UNMAPPED_YET``, ``REJECTED_FW2``, ``REJECTED_READING_U``,
+    ``KERNEL_REJECTED``, ``WIRE_ERROR``, or an environment status
+    (``WASM_UNAVAILABLE`` / ``BRIDGE_ERROR``).
+    """
+    if isinstance(expr_or_wire, SemExpr):
+        wire = expr_to_cgg_wire(expr_or_wire, raise_on_fw2=raise_on_fw2)
+    elif isinstance(expr_or_wire, Mapping):
+        wire = dict(expr_or_wire)
+        if raise_on_fw2 and wire.get("ok") is False:
+            errors = wire.get("errors") or [{}]
+            first = errors[0] if isinstance(errors[0], Mapping) else {}
+            raise FirewallError(
+                str(first.get("code", "E-CGG-FW2-TAINT")),
+                str(first.get("message", "wire reports a Firewall 2 violation")),
+            )
+    else:
+        raise TypeError("verify_expr_via_cgg_wasm expects a SemExpr or a cgg-wall3-v1 mapping")
+
+    payload = dict(wire)
+    payload["export_lean"] = bool(export_lean)
+    try:
+        result = invoke_cgg_wasm_op(
+            CGG_WIRE_OP,
+            payload,
+            repo_root=repo_root,
+            node_bin=node_bin,
+        )
+    except FileNotFoundError as exc:
+        return _bridge_failure(STATUS_WASM_UNAVAILABLE, "E-CGG-WASM-UNAVAILABLE", str(exc))
+    except (OSError, RuntimeError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+        return _bridge_failure(STATUS_BRIDGE_ERROR, "E-CGG-BRIDGE", str(exc))
+
+    if "status" not in result:
+        # Malformed wire: Op 12 answers `{"ok": false, "error": {...}}`.
+        err = result.get("error")
+        code = str(err.get("code")) if isinstance(err, Mapping) and err.get("code") else "E-CGG-SYNTAX"
+        result["status"] = STATUS_WIRE_ERROR
+        result.setdefault("error_codes", [code])
+        result.setdefault("kernel_verified", False)
+    result.setdefault("overall_certification", OVERALL_CERTIFICATION)
+    result["engine"] = "daoli-cgg-wasm op 12"
+    result["python_wire_ok"] = wire.get("ok")
+    return result
+
+
+def _is_unmapped_node(node: SemExpr) -> bool:
+    if node.kind is OperatorKind.UNMAPPED_YET:
+        return True
+    meta = dict(node.meta)
+    if meta.get("unmapped") is True:
+        return True
+    if meta.get("epistemic_status") in ("unmapped_yet", "依然未知"):
+        return True
+    return node.label == "依然未知"
+
+
+def collect_unmapped_glyphs(expr: SemExpr) -> list[str]:
+    """Unmapped (``依然未知``) glyphs in preorder (``args`` then ``roles``), first occurrence kept."""
+    glyphs: list[str] = []
+    seen: set[int] = set()
+    stack: list[SemExpr] = [expr]
+    while stack:
+        node = stack.pop()
+        nid = id(node)
+        if nid in seen:
+            continue
+        seen.add(nid)
+        if _is_unmapped_node(node):
+            raw_glyph = dict(node.meta).get("glyph")
+            glyph = raw_glyph if isinstance(raw_glyph, str) else node.label
+            if glyph not in glyphs:
+                glyphs.append(glyph)
+        ordered = [*node.args, *(role_val for _, role_val in node.roles)]
+        stack.extend(reversed(ordered))
+    return glyphs
+
+
+def python_cgg_verdict(expr: SemExpr) -> dict[str, Any]:
+    """Python-side Op 12 verdict: FW2 first, then Rule 2, then ``[U]`` isolation."""
+    fw2 = check_cgg_fw2(expr)
+    glyphs = collect_unmapped_glyphs(expr)
+    stratum = expr.taint.stratum
+    codes = sorted({str(err["code"]) for err in fw2["errors"]})
+    if not fw2["ok"]:
+        ok, status, expected = False, STATUS_REJECTED_FW2, STATUS_REJECTED_FW2
+    elif glyphs:
+        ok, status, expected = True, STATUS_UNMAPPED_YET, STATUS_UNMAPPED_YET
+    elif stratum is Stratum.U:
+        ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
+        codes = ["E-CGG-FW2-TAINT"]
+    else:
+        ok, status, expected = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED
+    return {
+        "ok": ok,
+        "status": status,
+        "expected_wasm_status": expected,
+        "error_codes": codes,
+        "errors": fw2["errors"],
+        "fw2_meta_denial": bool(fw2["fw2_meta_denial"]),
+        "unmapped_glyphs": glyphs,
+        "stratum": stratum.value,
+    }
+
+
+def differential_check_cgg_wasm(
+    expr: SemExpr,
+    *,
+    repo_root: Path | None = None,
+    node_bin: str | None = None,
+    export_lean: bool = False,
+) -> dict[str, Any]:
+    """Compare the Python verdict with ``daoli-cgg`` WASM Op 12 on the unfiltered wire.
+
+    ``agree`` requires the same ``ok``, the expected status (Python's
+    ``KERNEL_ADMISSIBLE`` must become ``KERNEL_VERIFIED`` in the kernel), the same set
+    of CGG error codes, the same ``fw2_meta_denial`` when Firewall 2 passes, and the
+    same unmapped glyphs when Rule 2 holds the expression open.
+    """
+    py = python_cgg_verdict(expr)
+    wasm = verify_expr_via_cgg_wasm(
+        expr,
+        repo_root=repo_root,
+        export_lean=export_lean,
+        node_bin=node_bin,
+        raise_on_fw2=False,
+    )
+    wasm_status = str(wasm.get("status", ""))
+    raw_codes = wasm.get("error_codes")
+    wasm_codes = sorted({str(c) for c in raw_codes}) if isinstance(raw_codes, list) else []
+    checks: dict[str, bool] = {
+        "status": wasm_status == py["expected_wasm_status"],
+        "ok": bool(wasm.get("ok")) == py["ok"],
+        "error_codes": wasm_codes == py["error_codes"],
+    }
+    if py["status"] != STATUS_REJECTED_FW2:
+        checks["fw2_meta_denial"] = bool(wasm.get("fw2_meta_denial")) == py["fw2_meta_denial"]
+    if py["status"] == STATUS_UNMAPPED_YET:
+        raw_glyphs = wasm.get("unmapped_glyphs")
+        wasm_glyphs = [str(g) for g in raw_glyphs] if isinstance(raw_glyphs, list) else []
+        checks["unmapped_glyphs"] = wasm_glyphs == py["unmapped_glyphs"]
+    mismatches = sorted(name for name, passed in checks.items() if not passed)
+    return {
+        "agree": not mismatches,
+        "checks": checks,
+        "mismatches": mismatches,
+        "wasm_available": wasm_status not in ENVIRONMENT_STATUSES,
+        "python_verdict": py,
+        "wasm_result": wasm,
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
 __all__ = [
+    "CGG_WIRE_OP",
     "CombinatorSpec",
     "operator_to_combinator",
     "map_fw2_error",
     "check_cgg_fw2",
     "expr_to_cgg_wire",
     "verb_schema_to_cgg_spec",
+    "cgg_wasm_path",
+    "invoke_cgg_wasm_op",
+    "verify_expr_via_cgg_wasm",
+    "collect_unmapped_glyphs",
+    "python_cgg_verdict",
+    "differential_check_cgg_wasm",
 ]

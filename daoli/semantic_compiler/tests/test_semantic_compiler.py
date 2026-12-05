@@ -16,6 +16,10 @@ Verifies:
      binding-derived lexicon (global `LEXICON` untouched, unbound glyphs stay
      `UNMAPPED_YET`), negated putative perspective, generalized live verb
      definitions (`遮`, `夺`, `劫`, `禁`), and package export of the new bridges
+  7. `PRC8 v4`: `劫` halts the explicit causee (`$recipient`) and leaves a distinct
+     target's transitions open; inner negated putative `彼以为不真` (NOT inside
+     the view slot) on the deception situation and on a blind false-view state
+     (CGG WASM Op 12 roundtrip and `daoli lsp` live in `test_v4_roundtrip_and_lsp.py`)
 """
 from __future__ import annotations
 
@@ -999,6 +1003,60 @@ class TestNegatedPutativePerspectiveV3(unittest.TestCase):
         self.assertEqual(j_unknown.verdict, VerdictKind.UNDECIDED)
         self.assertIn("unmapped_yet:诳", j_unknown.missing_premises)
 
+    def test_inner_negated_putative_yiwei_bu_zhen(self) -> None:
+        """`彼以为不真` negates the viewed predicate inside the view slot, not the view itself."""
+        _, reg = define_verb_from_chinese("诳者，使彼以为真而实非真也。")
+        sit, bind = build_five_domain_situations()["epistemic_deception_inquiry"]
+
+        inner = compile_chinese_sentence("甲诳彼，则彼以为不真。", registry=reg)
+        self.assertTrue(inner.ok, inner.diagnostics)
+        perspectives = [n for n in _walk_expr(inner.expr) if n.kind is OperatorKind.PERSPECTIVE]
+        self.assertTrue(perspectives, "inner negated putative must compile to a PERSPECTIVE node")
+        self.assertTrue(
+            any(
+                n.kind is OperatorKind.NOT
+                for p in perspectives
+                for n in _walk_expr(p)
+            ),
+            "`以为不真` must keep its NOT inside the PERSPECTIVE subtree",
+        )
+
+        # After `诳`, `彼`'s view of `实.truth` is True, so `彼以为不真` is refuted
+        j_inner = judge_sentence_in_situation("甲诳彼，则彼以为不真。", sit, bind, registry=reg)
+        self.assertEqual(j_inner.verdict, VerdictKind.REFUTED, j_inner.reasons)
+        self.assertEqual(j_inner.overall_certification, OVERALL_CERTIFICATION)
+
+        # A blind state where `彼` already views `实.truth` as False: the inner negated
+        # view holds and the positive view is refuted, with the same binding.
+        s_false_view = RelationalState(
+            state_id="epistemic_false_view_s0",
+            entities=frozenset({"甲", "彼", "实", "system"}),
+            attrs=(
+                (("实", "truth"), False),
+                (("system", "tick"), 0),
+                (("system", "obs_sig"), "EPISTEMIC_OPEN"),
+                (("system", "ground_ok"), True),
+            ),
+            views=(
+                (("彼", "实", "truth"), False),
+            ),
+        )
+        sit_false_view = Situation(
+            name="epistemic_false_view",
+            domain="epistemic_deception",
+            states=(s_false_view,),
+            state_transitions=(),
+            dynamics_rules=(),
+            horizon=16,
+        )
+        j_bu_zhen = judge_sentence_in_situation("彼以为不真。", sit_false_view, bind)
+        self.assertEqual(j_bu_zhen.verdict, VerdictKind.HOLD_WITHIN_WINDOW, j_bu_zhen.reasons)
+        self.assertEqual(j_bu_zhen.overall_certification, OVERALL_CERTIFICATION)
+
+        j_zhen = judge_sentence_in_situation("彼以为真。", sit_false_view, bind)
+        self.assertEqual(j_zhen.verdict, VerdictKind.REFUTED, j_zhen.reasons)
+        self.assertEqual(j_zhen.overall_certification, OVERALL_CERTIFICATION)
+
 
 class TestGeneralizedVerbSchemasV3(unittest.TestCase):
     """Generalized `X者，Y也` compilation: causee slot propagation and halted transitions."""
@@ -1090,9 +1148,11 @@ class TestGeneralizedVerbSchemasV3(unittest.TestCase):
 
         jie, reg_jie = define_verb_from_chinese("劫者，使彼止还也。")
         self.assertEqual(jie.name, "劫")
-        self.assertEqual(jie.effects, (RestrictTransitions("$target", ("free_return",)),))
+        # `使彼` names an explicit causee (`彼` -> `$recipient`): the causee is the
+        # would-be performer of the halted return, so its transition is blocked.
+        self.assertEqual(jie.effects, (RestrictTransitions("$recipient", ("free_return",)),))
         self.assertIn("agent", jie.roles)
-        self.assertIn("target", jie.roles)
+        self.assertIn("recipient", jie.roles)
 
         jin, reg_jin = define_verb_from_chinese("禁者，止动也。")
         self.assertEqual(jin.name, "禁")
@@ -1121,6 +1181,28 @@ class TestGeneralizedVerbSchemasV3(unittest.TestCase):
         )
         post_return = apply_verb(s_return, "劫", bind_return, registry=reg_jie)
         self.assertTrue(post_return.is_transition_blocked("彼", "free_return"))
+
+        # Multi-entity: with target `璧` and recipient `彼` bound to distinct entities,
+        # `劫` halts the causee `彼`'s return and leaves the object `璧`'s return open.
+        s_multi = RelationalState(
+            state_id="road_multi_s0",
+            entities=frozenset({"甲", "彼", "璧"}),
+            transitions=frozenset({
+                ("彼", "free_return", "allowed"),
+                ("璧", "free_return", "allowed"),
+            }),
+        )
+        bind_multi = SituationBinding(
+            domain="custom_road_multi",
+            active_agent="甲",
+            active_target="璧",
+            active_recipient="彼",
+        )
+        post_multi = apply_verb(s_multi, "劫", bind_multi, registry=reg_jie)
+        self.assertTrue(post_multi.is_transition_blocked("彼", "free_return"))
+        self.assertFalse(post_multi.is_transition_blocked("璧", "free_return"))
+        self.assertIn(("璧", "free_return", "allowed"), post_multi.transitions)
+        self.assertNotIn(("彼", "free_return", "allowed"), post_multi.transitions)
 
         s_cart = RelationalState(
             state_id="cart_s0",

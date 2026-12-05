@@ -45,6 +45,10 @@ _CANONICAL_ROLE_ORDER: tuple[str, ...] = (
 
 _PRECONDITION_KINDS: frozenset[str] = frozenset({"attr", "edge", "entity", "view"})
 
+# Slots a causative's explicit causee can occupy as the actor of its effect
+# (the causer stays ``$agent``); used to route halted actions to the causee.
+_CAUSEE_ACTOR_SLOTS: frozenset[str] = frozenset({"$recipient", "$observer"})
+
 _SLOT_BY_LABEL: dict[str, str] = {
     "彼": "$recipient",
     "他": "$recipient",
@@ -1414,10 +1418,20 @@ def compile_verb_definition(
                 else:
                     sub_target = resolved
             if verb_name == "止":
+                # Whose action is halted: an enclosing causative with an explicit
+                # causee (e.g. `使彼` -> `$recipient`) hands that causee down as
+                # ``actor_slot``; the causee is the would-be performer of the halted
+                # action, so it is the entity whose transition is blocked. Without a
+                # causee (bare `止 + V`), the halted action belongs to ``$target``.
+                halt_default = (
+                    actor_slot
+                    if actor_slot in _CAUSEE_ACTOR_SLOTS
+                    else sub_target
+                )
                 halted = _resolve_halted_action(
                     caus_target,
                     reg,
-                    default_target=sub_target,
+                    default_target=halt_default,
                     prop_for_deictic=rhs_has_prop,
                 )
                 if halted is None and eff is not None and eff is not node:
@@ -1426,7 +1440,7 @@ def compile_verb_definition(
                     halted = _resolve_halted_action(
                         eff_tgt,
                         reg,
-                        default_target=sub_target,
+                        default_target=halt_default,
                         prop_for_deictic=rhs_has_prop,
                     )
                 if halted is not None:

@@ -18,6 +18,7 @@ pub mod lower_ucic;
 pub mod pragmatics;
 pub mod prc2_bridge;
 pub mod surface;
+pub mod wire_v1;
 
 use alloc::format;
 use alloc::string::String;
@@ -341,6 +342,9 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             10 => Ok(compiler_bridge_manifest_v31()),
             // Op 11: Converged Wall 3 (`K_1..K_5 + K_6a/b/c`, `ConstId 1..23`, `23->11->8`) manifest
             11 => Ok(compiler_bridge_manifest_wall3()),
+            // Op 12: `cgg-wall3-v1` wire (Python `SemExpr`) -> FW2 re-check -> Rule 2 ->
+            // `lower_ucic` -> independent `daoli-kernel` DCERT verification
+            12 => wire_v1::execute_wire_op(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

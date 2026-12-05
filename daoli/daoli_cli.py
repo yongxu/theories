@@ -693,6 +693,28 @@ def build_parser() -> argparse.ArgumentParser:
     add_prc_commands(sub)
     add_zh_compiler_commands(sub)
 
+    # `zh-compile --verify-kernel`: the flag is read by `semantic_compiler.cli` as
+    # `args.verify_kernel`; register it here only if that module has not already.
+    p_zh_compile = sub.choices.get("zh-compile")
+    if p_zh_compile is not None and "--verify-kernel" not in p_zh_compile._option_string_actions:
+        p_zh_compile.add_argument(
+            "--verify-kernel",
+            action="store_true",
+            dest="verify_kernel",
+            help="Re-verify the compiled expression's CGG wire against the kernel reference.",
+        )
+
+    p_lsp = sub.add_parser(
+        "lsp",
+        help="Run the 道理 / 文 Chinese semantic language server (JSON-RPC 2.0 over LSP framing).",
+    )
+    p_lsp.add_argument(
+        "--stdio",
+        action="store_true",
+        default=True,
+        help="Serve over stdin/stdout (default and only transport).",
+    )
+
     p_prove = sub.add_parser(
         "prove",
         help="Elaborate a 文/ASCII proof via daoli-elab WASM and independently verify DCERT in daoli-kernel WASM.",
@@ -766,6 +788,10 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return run_prc_command(args, repo_root)
     if args.command in {"zh-compile", "zh-judge", "zh-target-b"}:
         return run_zh_compiler_command(args)
+    if args.command == "lsp":
+        from .lsp import run_lsp_stdio
+        run_lsp_stdio()
+        return 0
     if args.command == "prove":
         from .wasm_dispatch import run_prove_cli
         return run_prove_cli(args, repo_root)
