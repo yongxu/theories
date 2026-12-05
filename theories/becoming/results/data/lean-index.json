@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2902,
-    "distinct_byte_contents": 2522,
+    "lean_paths": 2906,
+    "distinct_byte_contents": 2526,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1708
+      "working-source": 1712
     },
-    "working_named_theorem_lemma_occurrences": 49774,
-    "working_explicit_named_declaration_occurrences": 76129,
+    "working_named_theorem_lemma_occurrences": 49883,
+    "working_explicit_named_declaration_occurrences": 76302,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 444,
+      "becoming-periphery": 448,
       "becoming-ring": 19,
       "concern": 15,
       "core": 175,
@@ -22858,6 +22858,42 @@
       "direct_documentation_links_from": [
         "RESULTS.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+      "sha256": "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean",
+      "sha256": "db35afa2aa39d7a971a981a1154c1f11357c864e45fa9ffa488085cd1aa88986",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean",
+      "sha256": "8cd80001380e8145a1e912e6aea408685b849b41a1bdcc0b5a9d12997cd6a35b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean",
+      "sha256": "3c27cebb80728c17a7f2a05c65dee61d6afe1dd6fac060c93efd141318be4b4b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -201418,6 +201454,499 @@
       },
       "print_axioms_commands": 0
     },
+    "3c27cebb80728c17a7f2a05c65dee61d6afe1dd6fac060c93efd141318be4b4b": {
+      "byte_size": 48778,
+      "line_count": 986,
+      "imports": [
+        "CompositionalDepth.KarchmerWigderson",
+        "CompositionalDepth.KRWPotentialAndTilting",
+        "ProbabilityCore.DonskerVaradhan",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "RelProtocol",
+          "qualified_name_hint": "KRWComposition.RelProtocol",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.depth",
+          "qualified_name_hint": "KRWComposition.RelProtocol.depth",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.leaves",
+          "qualified_name_hint": "KRWComposition.RelProtocol.leaves",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.run",
+          "qualified_name_hint": "KRWComposition.RelProtocol.run",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.mapInput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.mapInput",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.mapOutput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.mapOutput",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.bind",
+          "qualified_name_hint": "KRWComposition.RelProtocol.bind",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.leaves_le_pow_depth",
+          "qualified_name_hint": "KRWComposition.RelProtocol.leaves_le_pow_depth",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.run_mapInput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.run_mapInput",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.depth_mapInput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.depth_mapInput",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.leaves_mapInput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.leaves_mapInput",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.run_mapOutput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.run_mapOutput",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.depth_mapOutput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.depth_mapOutput",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.leaves_mapOutput",
+          "qualified_name_hint": "KRWComposition.RelProtocol.leaves_mapOutput",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.run_bind",
+          "qualified_name_hint": "KRWComposition.RelProtocol.run_bind",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.depth_bind",
+          "qualified_name_hint": "KRWComposition.RelProtocol.depth_bind",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.leaves_bind",
+          "qualified_name_hint": "KRWComposition.RelProtocol.leaves_bind",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "kwToRel",
+          "qualified_name_hint": "KRWComposition.kwToRel",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "relToKW",
+          "qualified_name_hint": "KRWComposition.relToKW",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "kwToRel_run",
+          "qualified_name_hint": "KRWComposition.kwToRel_run",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "kwToRel_depth",
+          "qualified_name_hint": "KRWComposition.kwToRel_depth",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "kwToRel_leaves",
+          "qualified_name_hint": "KRWComposition.kwToRel_leaves",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "relToKW_run",
+          "qualified_name_hint": "KRWComposition.relToKW_run",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "relToKW_depth",
+          "qualified_name_hint": "KRWComposition.relToKW_depth",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "relToKW_leaves",
+          "qualified_name_hint": "KRWComposition.relToKW_leaves",
+          "line": 213
+        },
+        {
+          "kind": "structure",
+          "name": "SearchRel",
+          "qualified_name_hint": "KRWComposition.SearchRel",
+          "line": 223
+        },
+        {
+          "kind": "def",
+          "name": "SolvesRel",
+          "qualified_name_hint": "KRWComposition.SolvesRel",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "kwRel",
+          "qualified_name_hint": "KRWComposition.kwRel",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "UnivRel",
+          "qualified_name_hint": "KRWComposition.UnivRel",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "solves_kwRel_iff",
+          "qualified_name_hint": "KRWComposition.solves_kwRel_iff",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "solves_univRel_iff",
+          "qualified_name_hint": "KRWComposition.solves_univRel_iff",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "ComposedKW",
+          "qualified_name_hint": "KRWComposition.ComposedKW",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "kw_of_composedKW",
+          "qualified_name_hint": "KRWComposition.kw_of_composedKW",
+          "line": 264
+        },
+        {
+          "kind": "abbrev",
+          "name": "TwoStageInput",
+          "qualified_name_hint": "KRWComposition.TwoStageInput",
+          "line": 284
+        },
+        {
+          "kind": "def",
+          "name": "ComposedRel",
+          "qualified_name_hint": "KRWComposition.ComposedRel",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "UnivCompose",
+          "qualified_name_hint": "KRWComposition.UnivCompose",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "composeRelProtocol",
+          "qualified_name_hint": "KRWComposition.composeRelProtocol",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "composed_rel_upper",
+          "qualified_name_hint": "KRWComposition.composed_rel_upper",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_two_stage_compose_upper",
+          "qualified_name_hint": "KRWComposition.univ_two_stage_compose_upper",
+          "line": 343
+        },
+        {
+          "kind": "abbrev",
+          "name": "ProdInput",
+          "qualified_name_hint": "KRWComposition.ProdInput",
+          "line": 356
+        },
+        {
+          "kind": "def",
+          "name": "UnivDirectProd",
+          "qualified_name_hint": "KRWComposition.UnivDirectProd",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "constBlockEmbed",
+          "qualified_name_hint": "KRWComposition.constBlockEmbed",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_direct_prod_of_two_stage",
+          "qualified_name_hint": "KRWComposition.univ_direct_prod_of_two_stage",
+          "line": 369
+        },
+        {
+          "kind": "def",
+          "name": "opOfKernel",
+          "qualified_name_hint": "KRWComposition.opOfKernel",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "opOfKernel_add",
+          "qualified_name_hint": "KRWComposition.opOfKernel_add",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_range_add_le",
+          "qualified_name_hint": "KRWComposition.finrank_range_add_le",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "rectKernel",
+          "qualified_name_hint": "KRWComposition.rectKernel",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_range_rectKernel_le_one",
+          "qualified_name_hint": "KRWComposition.finrank_range_rectKernel_le_one",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "neqKernel",
+          "qualified_name_hint": "KRWComposition.neqKernel",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "neqInvKernel",
+          "qualified_name_hint": "KRWComposition.neqInvKernel",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "card_word_eq",
+          "qualified_name_hint": "KRWComposition.card_word_eq",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "neqKernel_mul_inv",
+          "qualified_name_hint": "KRWComposition.neqKernel_mul_inv",
+          "line": 435
+        },
+        {
+          "kind": "def",
+          "name": "univProdKernel",
+          "qualified_name_hint": "KRWComposition.univProdKernel",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "univProdInvKernel",
+          "qualified_name_hint": "KRWComposition.univProdInvKernel",
+          "line": 481
+        },
+        {
+          "kind": "theorem",
+          "name": "univProdKernel_comp_inv",
+          "qualified_name_hint": "KRWComposition.univProdKernel_comp_inv",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_range_univProdKernel",
+          "qualified_name_hint": "KRWComposition.finrank_range_univProdKernel",
+          "line": 529
+        },
+        {
+          "kind": "def",
+          "name": "restrictKernel",
+          "qualified_name_hint": "KRWComposition.restrictKernel",
+          "line": 540
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_leaf_univProd_le_four",
+          "qualified_name_hint": "KRWComposition.finrank_leaf_univProd_le_four",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_restrict_univProd_le",
+          "qualified_name_hint": "KRWComposition.finrank_restrict_univProd_le",
+          "line": 635
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_direct_prod_leaves_lower_bound",
+          "qualified_name_hint": "KRWComposition.univ_direct_prod_leaves_lower_bound",
+          "line": 699
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_direct_prod_depth_lower_bound",
+          "qualified_name_hint": "KRWComposition.univ_direct_prod_depth_lower_bound",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_two_stage_compose_leaves_lower_bound",
+          "qualified_name_hint": "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+          "line": 725
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_two_stage_compose_depth_lower_bound",
+          "qualified_name_hint": "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_two_stage_compose_tight_at_one",
+          "qualified_name_hint": "KRWComposition.univ_two_stage_compose_tight_at_one",
+          "line": 746
+        },
+        {
+          "kind": "def",
+          "name": "relLeafRects",
+          "qualified_name_hint": "KRWComposition.relLeafRects",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafRects_length_eq",
+          "qualified_name_hint": "KRWComposition.relLeafRects_length_eq",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "rel_partitionFn_sum_leafRects_eq",
+          "qualified_name_hint": "KRWComposition.rel_partitionFn_sum_leafRects_eq",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafRects_run_constant",
+          "qualified_name_hint": "KRWComposition.relLeafRects_run_constant",
+          "line": 788
+        },
+        {
+          "kind": "def",
+          "name": "IsRelCombRect",
+          "qualified_name_hint": "KRWComposition.IsRelCombRect",
+          "line": 805
+        },
+        {
+          "kind": "def",
+          "name": "IsRelMono",
+          "qualified_name_hint": "KRWComposition.IsRelMono",
+          "line": 808
+        },
+        {
+          "kind": "def",
+          "name": "IsRelMonoRect",
+          "qualified_name_hint": "KRWComposition.IsRelMonoRect",
+          "line": 811
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafRects_isCombRect",
+          "qualified_name_hint": "KRWComposition.relLeafRects_isCombRect",
+          "line": 814
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafRects_mono",
+          "qualified_name_hint": "KRWComposition.relLeafRects_mono",
+          "line": 832
+        },
+        {
+          "kind": "theorem",
+          "name": "rel_protocol_dv_leaves_lower_bound",
+          "qualified_name_hint": "KRWComposition.rel_protocol_dv_leaves_lower_bound",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "rel_protocol_dv_log_depth_lower_bound",
+          "qualified_name_hint": "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+          "line": 857
+        },
+        {
+          "kind": "theorem",
+          "name": "dv_uniform_min_entropy_depth_bound",
+          "qualified_name_hint": "KRWComposition.dv_uniform_min_entropy_depth_bound",
+          "line": 873
+        },
+        {
+          "kind": "theorem",
+          "name": "univ_direct_prod_nonneg_leaf_wall",
+          "qualified_name_hint": "KRWComposition.univ_direct_prod_nonneg_leaf_wall",
+          "line": 900
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 28,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 45
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3c3abf704346ad6ab7481cc2bc6ac99ed877d4115d480555c38772e1b76ea928": {
       "byte_size": 5611,
       "line_count": 120,
@@ -262274,6 +262803,40 @@
       "declaration_counts": {
         "def": 9,
         "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80": {
+      "byte_size": 3995,
+      "line_count": 63,
+      "imports": [
+        "KRWComposition.TwoStageUniversal",
+        "KRWComposition.StrongComposition",
+        "KRWComposition.FrontierBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "strong_compose_xor2_and2_exact_eight_leaves",
+          "qualified_name_hint": "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "xor2_maj3_beats_static_dv_ceiling",
+          "qualified_name_hint": "KRWComposition.xor2_maj3_beats_static_dv_ceiling",
+          "line": 56
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 2
       },
       "textual_markers": {
         "sorry": [],
@@ -445819,6 +446382,354 @@
         "abbrev": 1,
         "def": 29,
         "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8cd80001380e8145a1e912e6aea408685b849b41a1bdcc0b5a9d12997cd6a35b": {
+      "byte_size": 76394,
+      "line_count": 1430,
+      "imports": [
+        "KRWComposition.TwoStageUniversal",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "BlockWord",
+          "qualified_name_hint": "KRWComposition.BlockWord",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "evalBlocks",
+          "qualified_name_hint": "KRWComposition.evalBlocks",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "blockComposeFn",
+          "qualified_name_hint": "KRWComposition.blockComposeFn",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "StrongComposeKW",
+          "qualified_name_hint": "KRWComposition.StrongComposeKW",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "solves_composedKW_of_strong",
+          "qualified_name_hint": "KRWComposition.solves_composedKW_of_strong",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "formulaStrongCompose",
+          "qualified_name_hint": "KRWComposition.formulaStrongCompose",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "formulaStrongCompose_depth",
+          "qualified_name_hint": "KRWComposition.formulaStrongCompose_depth",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "formulaStrongCompose_leaves",
+          "qualified_name_hint": "KRWComposition.formulaStrongCompose_leaves",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "formulaStrongCompose_solves",
+          "qualified_name_hint": "KRWComposition.formulaStrongCompose_solves",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_compose_formula_upper",
+          "qualified_name_hint": "KRWComposition.strong_compose_formula_upper",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_compose_protocol_upper",
+          "qualified_name_hint": "KRWComposition.strong_compose_protocol_upper",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_vs_std_compose_gap_witness",
+          "qualified_name_hint": "KRWComposition.strong_vs_std_compose_gap_witness",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "flipBit",
+          "qualified_name_hint": "KRWComposition.flipBit",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "flipBit_involutive",
+          "qualified_name_hint": "KRWComposition.flipBit_involutive",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "flipBit_injective",
+          "qualified_name_hint": "KRWComposition.flipBit_injective",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_flipBit_of_hammingOne",
+          "qualified_name_hint": "KRWComposition.eq_flipBit_of_hammingOne",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_coord_of_hammingOne",
+          "qualified_name_hint": "KRWComposition.unique_coord_of_hammingOne",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "onesFinset",
+          "qualified_name_hint": "KRWComposition.onesFinset",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "zerosFinset",
+          "qualified_name_hint": "KRWComposition.zerosFinset",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "sideFinset",
+          "qualified_name_hint": "KRWComposition.sideFinset",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "hammingOnePairs",
+          "qualified_name_hint": "KRWComposition.hammingOnePairs",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_hammingOnePairs",
+          "qualified_name_hint": "KRWComposition.mem_hammingOnePairs",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "relLeafPairs",
+          "qualified_name_hint": "KRWComposition.relLeafPairs",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_length",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_length",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_spec",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_spec",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "finset_card_filter_bit",
+          "qualified_name_hint": "KRWComposition.finset_card_filter_bit",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_rect_conservation",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_rect_conservation",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_mapInput_map",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_mapInput_map",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_mapOutput_map",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_mapOutput_map",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "RelProtocol.swapSides",
+          "qualified_name_hint": "KRWComposition.RelProtocol.swapSides",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "RelProtocol.run_swapSides",
+          "qualified_name_hint": "KRWComposition.RelProtocol.run_swapSides",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "relLeafPairs_swapSides",
+          "qualified_name_hint": "KRWComposition.relLeafPairs_swapSides",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "kappaHalf",
+          "qualified_name_hint": "KRWComposition.kappaHalf",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "kappaHalf_eq_swap",
+          "qualified_name_hint": "KRWComposition.kappaHalf_eq_swap",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingOnePairs_leaf_bound",
+          "qualified_name_hint": "KRWComposition.hammingOnePairs_leaf_bound",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingOnePairs_sum_leaves",
+          "qualified_name_hint": "KRWComposition.hammingOnePairs_sum_leaves",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "sqrt_khrap_le_kappaHalf",
+          "qualified_name_hint": "KRWComposition.sqrt_khrap_le_kappaHalf",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "finset_sum_sqrt_le",
+          "qualified_name_hint": "KRWComposition.finset_sum_sqrt_le",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "list_sum_sqrt_le",
+          "qualified_name_hint": "KRWComposition.list_sum_sqrt_le",
+          "line": 621
+        },
+        {
+          "kind": "def",
+          "name": "fiberFinset",
+          "qualified_name_hint": "KRWComposition.fiberFinset",
+          "line": 641
+        },
+        {
+          "kind": "def",
+          "name": "offFiber",
+          "qualified_name_hint": "KRWComposition.offFiber",
+          "line": 644
+        },
+        {
+          "kind": "def",
+          "name": "updateBlock",
+          "qualified_name_hint": "KRWComposition.updateBlock",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberFinset_card_nonempty",
+          "qualified_name_hint": "KRWComposition.fiberFinset_card_nonempty",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "offFiber_card_mul_side",
+          "qualified_name_hint": "KRWComposition.offFiber_card_mul_side",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "card_inter_fiber_sum_offFiber",
+          "qualified_name_hint": "KRWComposition.card_inter_fiber_sum_offFiber",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_compose_kappa_lower_bound",
+          "qualified_name_hint": "KRWComposition.strong_compose_kappa_lower_bound",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_compose_unconditional_khrap_product",
+          "qualified_name_hint": "KRWComposition.strong_compose_unconditional_khrap_product",
+          "line": 1167
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_compose_xor_and_breaks_cb4_gap",
+          "qualified_name_hint": "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+          "line": 1203
+        },
+        {
+          "kind": "def",
+          "name": "trivKWFrom",
+          "qualified_name_hint": "KRWComposition.trivKWFrom",
+          "line": 1236
+        },
+        {
+          "kind": "def",
+          "name": "trivKWProtocol",
+          "qualified_name_hint": "KRWComposition.trivKWProtocol",
+          "line": 1247
+        },
+        {
+          "kind": "theorem",
+          "name": "trivKWFrom_run_diff",
+          "qualified_name_hint": "KRWComposition.trivKWFrom_run_diff",
+          "line": 1250
+        },
+        {
+          "kind": "theorem",
+          "name": "sqrt_add_sqrt_le_sqrt_mul",
+          "qualified_name_hint": "KRWComposition.sqrt_add_sqrt_le_sqrt_mul",
+          "line": 1283
+        },
+        {
+          "kind": "theorem",
+          "name": "trivKWFrom_sqrt_sum_le",
+          "qualified_name_hint": "KRWComposition.trivKWFrom_sqrt_sum_le",
+          "line": 1300
+        },
+        {
+          "kind": "theorem",
+          "name": "kappaHalf_triv_le_k",
+          "qualified_name_hint": "KRWComposition.kappaHalf_triv_le_k",
+          "line": 1386
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 17,
+        "theorem": 36
       },
       "textual_markers": {
         "sorry": [],
@@ -664276,6 +665187,270 @@
         "def": 12,
         "structure": 1,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "db35afa2aa39d7a971a981a1154c1f11357c864e45fa9ffa488085cd1aa88986": {
+      "byte_size": 140236,
+      "line_count": 2366,
+      "imports": [
+        "KRWComposition.StrongComposition",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "monoCoverRect",
+          "qualified_name_hint": "KRWComposition.monoCoverRect",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "monoCoverRect_subset",
+          "qualified_name_hint": "KRWComposition.monoCoverRect_subset",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "monoCoverRect_isMonoRect",
+          "qualified_name_hint": "KRWComposition.monoCoverRect_isMonoRect",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "static_dv_log_two_n_ceiling",
+          "qualified_name_hint": "KRWComposition.static_dv_log_two_n_ceiling",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "blockCount",
+          "qualified_name_hint": "KRWComposition.blockCount",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "blockMarg",
+          "qualified_name_hint": "KRWComposition.blockMarg",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "renyiBlockDeficiency",
+          "qualified_name_hint": "KRWComposition.renyiBlockDeficiency",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "minEntropyBlockDeficiency",
+          "qualified_name_hint": "KRWComposition.minEntropyBlockDeficiency",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "renyi_heavy_branch_drift",
+          "qualified_name_hint": "KRWComposition.renyi_heavy_branch_drift",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "min_entropy_heavy_branch_drift",
+          "qualified_name_hint": "KRWComposition.min_entropy_heavy_branch_drift",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "switchA0",
+          "qualified_name_hint": "KRWComposition.switchA0",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "switchA1",
+          "qualified_name_hint": "KRWComposition.switchA1",
+          "line": 301
+        },
+        {
+          "kind": "def",
+          "name": "switchA",
+          "qualified_name_hint": "KRWComposition.switchA",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "switching_component_kl_jump_witness",
+          "qualified_name_hint": "KRWComposition.switching_component_kl_jump_witness",
+          "line": 313
+        },
+        {
+          "kind": "structure",
+          "name": "SpecBound",
+          "qualified_name_hint": "KRWComposition.SpecBound",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_mono_entries",
+          "qualified_name_hint": "KRWComposition.specBound_mono_entries",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_submatrix",
+          "qualified_name_hint": "KRWComposition.specBound_submatrix",
+          "line": 409
+        },
+        {
+          "kind": "theorem",
+          "name": "cauchy_two_terms",
+          "qualified_name_hint": "KRWComposition.cauchy_two_terms",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_alice_split",
+          "qualified_name_hint": "KRWComposition.specBound_alice_split",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_bob_split",
+          "qualified_name_hint": "KRWComposition.specBound_bob_split",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_protocol_leaves",
+          "qualified_name_hint": "KRWComposition.specBound_protocol_leaves",
+          "line": 506
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_directSum",
+          "qualified_name_hint": "KRWComposition.specBound_directSum",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_block_lift",
+          "qualified_name_hint": "KRWComposition.specBound_block_lift",
+          "line": 606
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_product",
+          "qualified_name_hint": "KRWComposition.specBound_product",
+          "line": 652
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_identity",
+          "qualified_name_hint": "KRWComposition.specBound_identity",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_transpose",
+          "qualified_name_hint": "KRWComposition.specBound_transpose",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_scale",
+          "qualified_name_hint": "KRWComposition.specBound_scale",
+          "line": 723
+        },
+        {
+          "kind": "def",
+          "name": "symInnerKernel",
+          "qualified_name_hint": "KRWComposition.symInnerKernel",
+          "line": 741
+        },
+        {
+          "kind": "def",
+          "name": "compatBlockFactor",
+          "qualified_name_hint": "KRWComposition.compatBlockFactor",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "compatLiftKernel",
+          "qualified_name_hint": "KRWComposition.compatLiftKernel",
+          "line": 753
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_fiber_tensor",
+          "qualified_name_hint": "KRWComposition.specBound_fiber_tensor",
+          "line": 764
+        },
+        {
+          "kind": "theorem",
+          "name": "compat_bilinear_compose_leaves_bound",
+          "qualified_name_hint": "KRWComposition.compat_bilinear_compose_leaves_bound",
+          "line": 958
+        },
+        {
+          "kind": "def",
+          "name": "hammingOneKernel",
+          "qualified_name_hint": "KRWComposition.hammingOneKernel",
+          "line": 1471
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_hammingOne_mono",
+          "qualified_name_hint": "KRWComposition.specBound_hammingOne_mono",
+          "line": 1476
+        },
+        {
+          "kind": "theorem",
+          "name": "xor2_and2_exact_eight_leaves",
+          "qualified_name_hint": "KRWComposition.xor2_and2_exact_eight_leaves",
+          "line": 1522
+        },
+        {
+          "kind": "def",
+          "name": "maj3",
+          "qualified_name_hint": "KRWComposition.maj3",
+          "line": 1651
+        },
+        {
+          "kind": "theorem",
+          "name": "specBound_maj3_hammingOne",
+          "qualified_name_hint": "KRWComposition.specBound_maj3_hammingOne",
+          "line": 1656
+        },
+        {
+          "kind": "theorem",
+          "name": "xor2_maj3_sixteen_leaves",
+          "qualified_name_hint": "KRWComposition.xor2_maj3_sixteen_leaves",
+          "line": 1797
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_support_density_lower_bound",
+          "qualified_name_hint": "KRWComposition.kl_support_density_lower_bound",
+          "line": 1908
+        },
+        {
+          "kind": "theorem",
+          "name": "relaxed_strong_compose_mi_decay",
+          "qualified_name_hint": "KRWComposition.relaxed_strong_compose_mi_decay",
+          "line": 1957
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 1,
+        "theorem": 26
       },
       "textual_markers": {
         "sorry": [],

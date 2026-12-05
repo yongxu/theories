@@ -4607,18 +4607,153 @@ Definitions and types:
 
 </details>
 
-<a id="module-79e9d8071811"></a>
+<a id="module-49c7ace8cbea"></a>
 
 <details>
-<summary>ClassicalFamilies.lean — 0 explicit declarations</summary>
+<summary>KRWComposition.lean — 2 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean`
 
-Imports: `QuantumOperatorLayer.ClassicalFamilies`
+Imports: `KRWComposition.TwoStageUniversal`, `KRWComposition.StrongComposition`, `KRWComposition.FrontierBridge`
 
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.strong_compose_xor2_and2_exact_eight_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean#L46) | 46 |
+| [KRWComposition.xor2_maj3_beats_static_dv_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean#L56) | 56 |
+
+</details>
+
+<a id="module-fc966e7d8705"></a>
+
+<details>
+<summary>FrontierBridge.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean`
+
+Imports: `KRWComposition.StrongComposition`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.monoCoverRect_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L51) | 51 |
+| [KRWComposition.monoCoverRect_isMonoRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L55) | 55 |
+| [KRWComposition.static_dv_log_two_n_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L69) | 69 |
+| [KRWComposition.renyi_heavy_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L160) | 160 |
+| [KRWComposition.min_entropy_heavy_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L242) | 242 |
+| [KRWComposition.switching_component_kl_jump_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L313) | 313 |
+| [KRWComposition.specBound_mono_entries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L400) | 400 |
+| [KRWComposition.specBound_submatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L409) | 409 |
+| [KRWComposition.cauchy_two_terms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L450) | 450 |
+| [KRWComposition.specBound_alice_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L456) | 456 |
+| [KRWComposition.specBound_bob_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L482) | 482 |
+| [KRWComposition.specBound_protocol_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L506) | 506 |
+| [KRWComposition.specBound_directSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L563) | 563 |
+| [KRWComposition.specBound_block_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L606) | 606 |
+| [KRWComposition.specBound_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L652) | 652 |
+| [KRWComposition.specBound_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L696) | 696 |
+| [KRWComposition.specBound_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L712) | 712 |
+| [KRWComposition.specBound_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L723) | 723 |
+| [KRWComposition.specBound_fiber_tensor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L764) | 764 |
+| [KRWComposition.compat_bilinear_compose_leaves_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L958) | 958 |
+| [KRWComposition.specBound_hammingOne_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1476) | 1476 |
+| [KRWComposition.xor2_and2_exact_eight_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1522) | 1522 |
+| [KRWComposition.specBound_maj3_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1656) | 1656 |
+| [KRWComposition.xor2_maj3_sixteen_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1797) | 1797 |
+| [KRWComposition.kl_support_density_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1908) | 1908 |
+| [KRWComposition.relaxed_strong_compose_mi_decay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1957) | 1957 |
+
+Definitions and types:
+
+- `def` [KRWComposition.monoCoverRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L48) (L48)
+- `def` [KRWComposition.blockCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L135) (L135)
+- `def` [KRWComposition.blockMarg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L139) (L139)
+- `def` [KRWComposition.renyiBlockDeficiency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L145) (L145)
+- `def` [KRWComposition.minEntropyBlockDeficiency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L151) (L151)
+- `def` [KRWComposition.switchA0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L298) (L298)
+- `def` [KRWComposition.switchA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L301) (L301)
+- `def` [KRWComposition.switchA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L304) (L304)
+- `structure` [KRWComposition.SpecBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L394) (L394)
+- `def` [KRWComposition.symInnerKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L741) (L741)
+- `def` [KRWComposition.compatBlockFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L747) (L747)
+- `def` [KRWComposition.compatLiftKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L753) (L753)
+- `def` [KRWComposition.hammingOneKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1471) (L1471)
+- `def` [KRWComposition.maj3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1651) (L1651)
+
+</details>
+
+<a id="module-937cab1f5984"></a>
+
+<details>
+<summary>StrongComposition.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean`
+
+Imports: `KRWComposition.TwoStageUniversal`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.solves_composedKW_of_strong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L55) | 55 |
+| [KRWComposition.formulaStrongCompose_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L76) | 76 |
+| [KRWComposition.formulaStrongCompose_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L89) | 89 |
+| [KRWComposition.formulaStrongCompose_solves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L102) | 102 |
+| [KRWComposition.strong_compose_formula_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L149) | 149 |
+| [KRWComposition.strong_compose_protocol_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L168) | 168 |
+| [KRWComposition.strong_vs_std_compose_gap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L187) | 187 |
+| [KRWComposition.flipBit_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L215) | 215 |
+| [KRWComposition.flipBit_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L222) | 222 |
+| [KRWComposition.eq_flipBit_of_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L227) | 227 |
+| [KRWComposition.unique_coord_of_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L236) | 236 |
+| [KRWComposition.mem_hammingOnePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L253) | 253 |
+| [KRWComposition.relLeafPairs_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L267) | 267 |
+| [KRWComposition.relLeafPairs_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L275) | 275 |
+| [KRWComposition.finset_card_filter_bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L302) | 302 |
+| [KRWComposition.relLeafPairs_rect_conservation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L312) | 312 |
+| [KRWComposition.relLeafPairs_mapInput_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L388) | 388 |
+| [KRWComposition.relLeafPairs_mapOutput_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L456) | 456 |
+| [KRWComposition.RelProtocol.run_swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L470) | 470 |
+| [KRWComposition.relLeafPairs_swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L478) | 478 |
+| [KRWComposition.kappaHalf_eq_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L497) | 497 |
+| [KRWComposition.hammingOnePairs_leaf_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L510) | 510 |
+| [KRWComposition.hammingOnePairs_sum_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L543) | 543 |
+| [KRWComposition.sqrt_khrap_le_kappaHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L577) | 577 |
+| [KRWComposition.finset_sum_sqrt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L612) | 612 |
+| [KRWComposition.list_sum_sqrt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L621) | 621 |
+| [KRWComposition.fiberFinset_card_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L650) | 650 |
+| [KRWComposition.offFiber_card_mul_side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L662) | 662 |
+| [KRWComposition.card_inter_fiber_sum_offFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L696) | 696 |
+| [KRWComposition.strong_compose_kappa_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L760) | 760 |
+| [KRWComposition.strong_compose_unconditional_khrap_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1167) | 1167 |
+| [KRWComposition.strong_compose_xor_and_breaks_cb4_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1203) | 1203 |
+| [KRWComposition.trivKWFrom_run_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1250) | 1250 |
+| [KRWComposition.sqrt_add_sqrt_le_sqrt_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1283) | 1283 |
+| [KRWComposition.trivKWFrom_sqrt_sum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1300) | 1300 |
+| [KRWComposition.kappaHalf_triv_le_k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1386) | 1386 |
+
+Definitions and types:
+
+- `abbrev` [KRWComposition.BlockWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L36) (L36)
+- `def` [KRWComposition.evalBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L38) (L38)
+- `def` [KRWComposition.blockComposeFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L41) (L41)
+- `def` [KRWComposition.StrongComposeKW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L49) (L49)
+- `def` [KRWComposition.formulaStrongCompose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L62) (L62)
+- `def` [KRWComposition.flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L212) (L212)
+- `def` [KRWComposition.onesFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L241) (L241)
+- `def` [KRWComposition.zerosFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L244) (L244)
+- `def` [KRWComposition.sideFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L247) (L247)
+- `def` [KRWComposition.hammingOnePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L250) (L250)
+- `def` [KRWComposition.relLeafPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L257) (L257)
+- `def` [KRWComposition.RelProtocol.swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L465) (L465)
+- `def` [KRWComposition.kappaHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L491) (L491)
+- `def` [KRWComposition.fiberFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L641) (L641)
+- `def` [KRWComposition.offFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L644) (L644)
+- `def` [KRWComposition.updateBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L647) (L647)
+- `def` [KRWComposition.trivKWFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1236) (L1236)
+- `def` [KRWComposition.trivKWProtocol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1247) (L1247)
 
 </details>
 
