@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "lab": "aesthetic-cognition-mirror-lab/t1_negative_aesthetics",
+  "row": "HA2",
+  "track": "T1",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-05T19:06:29Z",
+  "n_per_arm": 80,
+  "seeds": {
+    "held_out_start": 75101,
+    "calibration_start": 99001,
+    "calibration_n": 200,
+    "dev_unit_test_seeds_disjoint": [
+      98101,
+      98102,
+      98103,
+      98104
+    ]
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "d3610485a38d0db6471975701506904a148394fcaf79f9d0079126e6f1902b6b",
+    "sim.py": "a9c1208d4fb35c1d48b17ae49da5696c9ff0fe7ffd5969ecaf4056e401ccb5d8",
+    "run_lab.py": "306c53958c9f342b54a3eddcb32c30f6153985a68aff79d68bbbf473a989eb77",
+    "test_lab.py": "8cc090f8ebf641ae7053877f1466396bd35e181f83d46ecc3e0d4d48a1f522ae"
+  },
+  "thresholds": {
+    "fisher_p_max": 1e-10,
+    "H1": {
+      "zero_tong_min": 0.95,
+      "bounded_he_min": 0.9,
+      "bounded_breach_max": 0.0,
+      "excess_luan_min": 0.95
+    },
+    "H2": {
+      "monotone_cross_max": 0.0,
+      "funded_cross_min": 0.7,
+      "funded_floor_kept_min": 1.0,
+      "unfunded_cross_max": 0.0
+    },
+    "H3": {
+      "sub_headroom_intact_min": 1.0,
+      "over_headroom_persistent_min": 1.0
+    },
+    "H4": {
+      "wabi_survival_min": 0.95,
+      "dead_survival_max": 0.05,
+      "chaotic_survival_max": 0.0,
+      "wabi_cocreation_min": 0.5,
+      "dead_cocreation_max": 0.0
+    },
+    "WALL-T1": {
+      "low_variance_breach_max": 0.1,
+      "high_variance_breach_min": 0.45
+    }
+  },
+  "pre_registered_criteria": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "WALL-T1"
+  ],
+  "lean_anchors": {
+    "H1": "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+    "H2": "AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion",
+    "H3": "AestheticCognitionMirror.excursion_exceeding_headroom_causes_irreversible_trauma",
+    "H4": "AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future",
+    "WALL-T1": null
+  }
+}

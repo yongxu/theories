@@ -223,3 +223,63 @@ fn w3f1_cp1_canonical_shi_eff_brackets_and_dang_split() {
         );
     }
 }
+
+#[test]
+fn prelude_dcert_matches_install_prelude_byte_for_byte() {
+    let mut state = daoli_elab::unify::ElabState::new();
+    let mut decls = Vec::new();
+    daoli_elab::install_prelude(&mut state, &mut decls).unwrap();
+    let expected = encode_dcert(
+        &CertBundle {
+            root_id: 35,
+            decls,
+        },
+        &mut KernelBudget::default(),
+    )
+    .unwrap();
+    if daoli_goal::PRELUDE_DCERT != expected.as_slice() {
+        let hex: Vec<String> = expected.iter().map(|b| format!("0x{:02x}", b)).collect();
+        panic!("PRELUDE_DCERT len={}: [{}]", expected.len(), hex.join(", "));
+    }
+    assert_eq!(daoli_goal::PRELUDE_DCERT, expected.as_slice());
+}
+
+#[test]
+fn parameterized_s2_thm_and_def_goal_parity() {
+    for src in [
+        r#"
+prelude;
+offer shengsheng (id := 1) : "keep future open";
+def tainted_bool [S2@1] : DBool := btrue;
+theorem thm_with_param [S2@1] (x : DBool) : DEq DBool x x := by {
+  exact (let _ := tainted_bool in DEq.refl x);
+};
+"#,
+        r#"
+prelude;
+offer shengsheng (id := 1) : "keep future open";
+theorem clean_body_with_param [S2@1] (x : DBool) : DEq DBool x x := by {
+  exact (DEq.refl x);
+};
+"#,
+        r#"
+prelude;
+offer shengsheng (id := 1) : "keep future open";
+def tainted_bool [S2@1] : DBool := btrue;
+def def_with_param [S2@1] (x : DBool) : DBool := let _ := tainted_bool in x;
+"#,
+        r#"
+prelude;
+offer shengsheng (id := 1) : "keep future open";
+def tainted_bool [S2@1] : DBool := btrue;
+def def_with_param [S2@1] (x : DBool) : DBool := let _ := tainted_bool in x;
+theorem use_def_with_param [S2@1] (x : DBool) : DEq DBool x x := by {
+  exact (let _ := def_with_param x in DEq.refl x);
+};
+"#,
+    ] {
+        let out = compile_and_verify(src, None, false)
+            .unwrap_or_else(|e| panic!("failed parity for `{src}`: {e:?}"));
+        assert!(out.dcert_bytes.starts_with(b"DCERT\x01"));
+    }
+}

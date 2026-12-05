@@ -954,3 +954,528 @@ fn v4_time_support_chang_split_and_fw1_temporal_mix() {
     let good_meta_rep = checker::check(&good_meta);
     assert!(good_meta_rep.ok, "Meta-denial should pass: {:?}", good_meta_rep.errors);
 }
+
+#[test]
+fn cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants() {
+    use daoli_cgg::ir::{CombinatorSymbol, ALL_COMBINATOR_SYMBOLS};
+    use daoli_cgg::lower_ucic::{cgg_prelude_decls, expr_to_ucic_term};
+    use daoli_kernel::{
+        check::{is_def_eq_with_ctx, LocalEntry},
+        encode_dcert, export_env_to_lean4, verify_dcert_against_goal_bundle, CertBundle,
+        DeclInput, KernelBudget, Level, RoleSlot as KRole, Stratum as KStratum,
+        TaintEffect as KTaint, Term as KTerm, Totality,
+    };
+
+    // 1. All 23 combinators (ConstId 1..=23) have pairwise-distinct types AND pairwise-distinct bodies.
+    let prelude = cgg_prelude_decls();
+    let mut comb_tys: Vec<(u32, KTerm)> = Vec::new();
+    let mut comb_vals: Vec<(u32, KTerm)> = Vec::new();
+    for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
+        let cid = sym.const_id();
+        let decl = prelude
+            .iter()
+            .find(|d| matches!(d, DeclInput::Def { id, .. } if *id == cid))
+            .expect("missing combinator decl");
+        let DeclInput::Def {
+            name,
+            declared_eff,
+            ty,
+            val,
+            ..
+        } = decl
+        else {
+            panic!("combinator {cid} must be a Def");
+        };
+        assert_eq!(name, sym.kernel_decl_name());
+        assert_eq!(declared_eff.stratum, sym.stratum().to_kernel());
+        assert_ne!(declared_eff.stratum, KStratum::U);
+        for (other_id, other_ty) in &comb_tys {
+            assert_ne!(
+                ty, other_ty,
+                "Combinators {cid} and {other_id} must not share identical types"
+            );
+        }
+        for (other_id, other_val) in &comb_vals {
+            assert_ne!(
+                val, other_val,
+                "Combinators {cid} and {other_id} must not share identical dummy bodies"
+            );
+        }
+        comb_tys.push((cid, ty.clone()));
+        comb_vals.push((cid, val.clone()));
+    }
+    assert_eq!(comb_tys.len(), 23);
+
+    // 2. Operational algebraic check in daoli-kernel:
+    //    K2_ProjDom(K3_Swap(K3_Prod x y)) == y and K2_ProjCod(K3_Swap(K3_Prod x y)) id == x
+    let env = build_cgg_kernel_env().expect("prelude must check cleanly");
+    let mut budget = KernelBudget::default();
+    for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
+        let exported = export_env_to_lean4(&env, sym.const_id()).expect("lean4 export");
+        assert!(exported.contains(sym.kernel_decl_name()));
+    }
+
+    let s1 = KTaint::clean_s1();
+    let prop = KTerm::Sort(Level::Zero);
+    let mut ctx = vec![
+        LocalEntry { ty: prop.clone(), eff: s1.clone(), val: None }, // A = Var(2)
+        LocalEntry { ty: KTerm::Var(0), eff: s1.clone(), val: None }, // x = Var(1)
+        LocalEntry { ty: KTerm::Var(1), eff: s1.clone(), val: None }, // y = Var(0)
+    ];
+    let a_ref = KTerm::Var(2);
+    let x_ref = KTerm::Var(1);
+    let y_ref = KTerm::Var(0);
+    let pair_xy = KTerm::app(
+        KTerm::app(
+            KTerm::app(
+                KTerm::const_with(CombinatorSymbol::K3Prod.const_id(), vec![], vec![s1.clone(), s1.clone()]),
+                a_ref.clone(),
+            ),
+            x_ref.clone(),
+        ),
+        y_ref.clone(),
+    );
+    let swapped = KTerm::app(
+        KTerm::app(
+            KTerm::const_with(CombinatorSymbol::K3Swap.const_id(), vec![], vec![s1.clone()]),
+            a_ref.clone(),
+        ),
+        pair_xy,
+    );
+    let proj_dom_swapped = KTerm::app(
+        KTerm::app(
+            KTerm::const_with(CombinatorSymbol::K2ProjDom.const_id(), vec![], vec![s1.clone()]),
+            a_ref.clone(),
+        ),
+        swapped.clone(),
+    );
+    let id_a = KTerm::lam_clean(KRole::Value, a_ref.clone(), KTerm::Var(0));
+    let proj_cod_swapped = KTerm::app(
+        KTerm::app(
+            KTerm::app(
+                KTerm::const_with(CombinatorSymbol::K2ProjCod.const_id(), vec![], vec![s1.clone()]),
+                a_ref,
+            ),
+            swapped,
+        ),
+        id_a,
+    );
+    assert!(
+        is_def_eq_with_ctx(&env, &mut ctx, &proj_dom_swapped, &y_ref, &mut budget).unwrap(),
+        "K2_ProjDom(K3_Swap(K3_Prod x y)) must reduce to y"
+    );
+    assert!(
+        is_def_eq_with_ctx(&env, &mut ctx, &proj_cod_swapped, &x_ref, &mut budget).unwrap(),
+        "K2_ProjCod(K3_Swap(K3_Prod x y)) id must reduce to x"
+    );
+
+    // 3. All S1 combinator groups compile & verify cleanly against daoli-kernel
+    let s1_cases = [
+        "凡 x : 域, 非 消(x)",
+        "物化(生)",
+        "施[means](道, 理)",
+        "限(域, 动)",
+        "能(流)",
+        "所(守)",
+        "流 逆",
+        "生 × 化",
+        "守 与 达",
+        "相生",
+        "所生",
+        "展开(物化(生))",
+        "护(稳, 河)",
+        "可(流, 达)",
+        "递升(物化(生), 生)",
+        "位[现场](生)",
+        "凝化[河形](流)",
+        "守 ; 达",
+        "及(流)",
+        "必(流, 形同)",
+        "称[2](曰[1](道))",
+    ];
+    for src in s1_cases {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let out = compile_and_verify_kernel(&ast)
+            .unwrap_or_else(|e| panic!("S1 kernel compile failed for `{src}`: {e:?}"));
+        assert_eq!(out.report.taint.stratum, Stratum::S1, "{src}");
+        assert_eq!(&out.dcert_bytes[0..6], b"DCERT\x01");
+    }
+
+    // 4. S2 finite monitor nested inside S1 negation compiles at S2 and fails an S1 goal
+    let s2_nested = surface::parse(SurfaceLang::Zh, "非(验[边检, 10](流))").unwrap();
+    let s2_bundle = compile_and_verify_kernel(&s2_nested).expect("nested S2 must compile");
+    assert_eq!(s2_bundle.report.taint.stratum, Stratum::S2);
+
+    // Build clean S1 goal bundle
+    let mut goal_decls = cgg_prelude_decls();
+    let s1_goal_ty = KTerm::Pi {
+        role: KRole::Domain,
+        dom_eff: s1.clone(),
+        latent_eff: s1.clone(),
+        dom: Box::new(prop.clone()),
+        cod: Box::new(KTerm::Pi {
+            role: KRole::Witness,
+            dom_eff: s1.clone(),
+            latent_eff: s1.clone(),
+            dom: Box::new(KTerm::Var(0)),
+            cod: Box::new(KTerm::Var(1)),
+        }),
+    };
+    goal_decls.push(DeclInput::Thm {
+        id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+        name: String::from("cgg_compiled_witness"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1.clone(),
+        totality: Totality::Total,
+        ty: s1_goal_ty.clone(),
+        proof: prop.clone(),
+        level_constraints: vec![],
+    });
+    let s1_goal_bytes = encode_dcert(
+        &CertBundle {
+            root_id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+            decls: goal_decls,
+        },
+        &mut budget,
+    )
+    .unwrap();
+    assert!(
+        verify_dcert_against_goal_bundle(&s2_bundle.dcert_bytes, &s1_goal_bytes, &mut budget).is_err(),
+        "S2 monitor bundle must not satisfy an S1 goal"
+    );
+
+    // 5. FW2: positive S1 -> S3 smuggle rejected; negative meta-denial allowed at S3 (not S1)
+    let smuggle = surface::parse(SurfaceLang::Zh, "若 律 则 愿[1, 端]").unwrap();
+    assert_eq!(compile_and_verify_kernel(&smuggle).err().unwrap().code, "E-CGG-FW2-TAINT");
+
+    let denial = surface::parse(SurfaceLang::Zh, "非(若 律 则 愿[1, 端])").unwrap();
+    let denial_bundle = compile_and_verify_kernel(&denial).expect("negative FW2 denial must verify");
+    assert!(denial_bundle.report.fw2_meta_denial);
+    assert_eq!(denial_bundle.report.taint.stratum, Stratum::S3);
+    assert!(denial_bundle.report.taint.offers.contains(&1));
+    assert!(
+        verify_dcert_against_goal_bundle(&denial_bundle.dcert_bytes, &s1_goal_bytes, &mut budget)
+            .is_err(),
+        "S3 negative meta-denial must remain S3-tainted and fail an S1 goal"
+    );
+
+    // 6. Stratum U isolation: rejected at compile_and_verify_kernel AND rejected by daoli-kernel directly
+    let u_ast = surface::parse(SurfaceLang::Ascii, "root[U](leak)").unwrap();
+    assert_eq!(compile_and_verify_kernel(&u_ast).err().unwrap().code, "E-CGG-FW2-TAINT");
+    let u_term = expr_to_ucic_term(&u_ast);
+    let mut u_env = build_cgg_kernel_env().unwrap();
+    let u_res = u_env.add_decl(
+        DeclInput::Thm {
+            id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+            name: String::from("u_smuggle"),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: s1,
+            totality: Totality::Total,
+            ty: s1_goal_ty,
+            proof: u_term,
+            level_constraints: vec![],
+        },
+        &mut budget,
+    );
+    assert!(u_res.is_err(), "daoli-kernel must reject U-tainted lowered term");
+}
+
+// ---------------------------------------------------------------------------
+// Op 12: `cgg-wall3-v1` wire (Python `SemExpr` via `bridge_cgg.expr_to_cgg_wire`)
+// ---------------------------------------------------------------------------
+
+/// Build one wire node shaped like `bridge_cgg.py::_lower_node` output.
+fn op12_node(
+    op: &str,
+    label: &str,
+    const_id: usize,
+    stratum: &str,
+    offers: &[&str],
+    anchors: &[&str],
+    args: Vec<json::Value>,
+    meta: &[(&str, json::Value)],
+) -> json::Value {
+    use json::Value;
+    let strs = |xs: &[&str]| Value::Array(xs.iter().map(|&s| Value::from(s)).collect());
+    Value::object(&[
+        ("operator_kind", Value::from(op)),
+        ("label", Value::from(label)),
+        ("const_id", Value::number(const_id)),
+        ("stratum", Value::from(stratum)),
+        (
+            "taint",
+            Value::object(&[
+                ("stratum", Value::from(stratum)),
+                ("offers", strs(offers)),
+                ("eff_vars", Value::Array(vec![])),
+            ]),
+        ),
+        ("lean_anchors", strs(anchors)),
+        ("unmapped_yet", Value::Bool(op == "UNMAPPED_YET")),
+        (
+            "epistemic_status",
+            Value::from(if op == "UNMAPPED_YET" { "依然未知" } else { "mapped" }),
+        ),
+        ("meta", Value::object(meta)),
+        ("args", Value::Array(args)),
+        ("roles", Value::object(&[])),
+    ])
+}
+
+fn op12_carrier(label: &str, stratum: &str, offers: &[&str]) -> json::Value {
+    op12_node("CARRIER", label, 1, stratum, offers, &[], vec![], &[])
+}
+
+fn op12_wire(ast: json::Value, extra: &[(&str, json::Value)]) -> String {
+    let stratum = String::from(ast.str("stratum").unwrap());
+    let mut top = json::Value::object(&[
+        ("schema_version", json::Value::from("cgg-wall3-v1")),
+        ("stratum", json::Value::from(stratum.as_str())),
+        ("ast", ast),
+    ]);
+    for (k, v) in extra {
+        top.insert(k, v.clone());
+    }
+    json::stringify(&top)
+}
+
+fn op12(payload: &str) -> json::Value {
+    let out = execute_json_op(12, payload.as_bytes());
+    json::parse(core::str::from_utf8(&out).unwrap()).unwrap()
+}
+
+fn op12_codes(resp: &json::Value) -> Vec<String> {
+    resp.get("error_codes")
+        .and_then(|v| v.as_array())
+        .unwrap()
+        .iter()
+        .map(|v| String::from(v.as_str().unwrap()))
+        .collect()
+}
+
+#[test]
+fn op12_wire_s1_s2_verify_in_daoli_kernel() {
+    // S1 carrier: kernel-verified DCERT with the `23->11->8` retraction tag
+    let s1 = op12(&op12_wire(op12_carrier("律", "S1", &[]), &[]));
+    assert_eq!(s1.get("ok").and_then(|v| v.as_bool()), Some(true), "{s1:?}");
+    assert_eq!(s1.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(s1.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(s1.str("stratum"), Some("S1"));
+    assert_eq!(s1.str("kernel_stratum"), Some("S1"));
+    assert_eq!(s1.get("root_id").and_then(|v| v.as_u64()), Some(34));
+    assert!(s1.get("dcert_len").and_then(|v| v.as_u64()).unwrap() > 6);
+    assert_eq!(s1.str("role_retraction"), Some("23->11->8"));
+    assert_eq!(s1.str("overall_certification"), Some("NEVER_CERTIFIED_BY_FINITE_LOGS"));
+    assert_eq!(s1.str("schema_version"), Some("cgg-wall3-v1"));
+    assert!(s1.get("lean4").is_none(), "lean4 only on export_lean");
+    assert!(op12_codes(&s1).is_empty());
+
+    // S1 compound (K1.App over two carriers, joined by K3.Meet) + extra metadata tolerated
+    let pred = op12_node(
+        "VERB_ACTION",
+        "坠",
+        4,
+        "S1",
+        &[],
+        &["Becoming.Kernel.Modal.gfp_fixed"],
+        vec![op12_carrier("杯", "S1", &[]), op12_carrier("桌", "S1", &[])],
+        &[],
+    );
+    let conj = op12_node("AND", "and", 11, "S1", &[], &[], vec![pred, op12_carrier("边", "S1", &[])], &[]);
+    let compound = op12(&op12_wire(
+        conj,
+        &[
+            ("export_lean", json::Value::Bool(true)),
+            ("lean4", json::Value::Bool(true)),
+            ("verb_schema", json::Value::object(&[("name", json::Value::from("坠"))])),
+        ],
+    ));
+    assert_eq!(compound.str("status"), Some("KERNEL_VERIFIED"), "{compound:?}");
+    let ids: Vec<u64> = compound
+        .get("const_ids")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_u64().unwrap())
+        .collect();
+    assert_eq!(ids, vec![1, 4, 11]);
+    assert!(
+        compound.get("lean4").and_then(|v| v.as_str()).is_some()
+            || compound.get("lean4_error").is_some(),
+        "export_lean must report the Lean export or its failure"
+    );
+
+    // S2: finite FW1 window stays S2 in the kernel (never an eternal certificate)
+    let fw1 = op12_node(
+        "FW1_WINDOW",
+        "fw1_window",
+        21,
+        "S2",
+        &[],
+        &[],
+        vec![op12_carrier("道", "S1", &[])],
+        &[("horizon", json::Value::number(8))],
+    );
+    let s2 = op12(&op12_wire(fw1, &[]));
+    assert_eq!(s2.str("status"), Some("KERNEL_VERIFIED"), "{s2:?}");
+    assert_eq!(s2.str("stratum"), Some("S2"));
+    assert_eq!(s2.str("kernel_stratum"), Some("S2"));
+
+    // Wrapped envelope form `{"wire": {...}}` is accepted
+    let inner = json::parse(&op12_wire(op12_carrier("流", "S1", &[]), &[])).unwrap();
+    let wrapped = json::Value::object(&[("wire", inner), ("export_lean", json::Value::Bool(false))]);
+    let w = op12(&json::stringify(&wrapped));
+    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+}
+
+#[test]
+fn op12_wire_s3_denial_verifies_and_smuggle_rejected() {
+    let law = || op12_carrier("律", "S1", &[]);
+    let ought = || op12_carrier("义", "S3", &["ought"]);
+    let implies = || op12_node("IMPLIES", "implies", 4, "S3", &["ought"], &[], vec![law(), ought()], &[]);
+
+    // Positive S1 -> S3 smuggle: rejected exactly as `check_cgg_fw2`
+    let smuggle = op12(&op12_wire(implies(), &[]));
+    assert_eq!(smuggle.get("ok").and_then(|v| v.as_bool()), Some(false), "{smuggle:?}");
+    assert_eq!(smuggle.str("status"), Some("REJECTED_FW2"));
+    assert_eq!(op12_codes(&smuggle), vec![String::from("E-CGG-FW2-TAINT")]);
+    let first = &smuggle.get("errors").unwrap().as_array().unwrap()[0];
+    assert_eq!(first.str("python_code"), Some("E-FW2-SMUGGLE"));
+    assert!(smuggle.get("dcert_len").is_none());
+
+    // Negative meta-denial ¬(S1 -> S3): verified, and stays S3 in the kernel
+    let denial = op12_node("NOT", "not", 4, "S3", &["ought"], &[], vec![implies()], &[]);
+    let den = op12(&op12_wire(denial, &[]));
+    assert_eq!(den.str("status"), Some("KERNEL_VERIFIED"), "{den:?}");
+    assert_eq!(den.get("fw2_meta_denial").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(den.str("kernel_stratum"), Some("S3"));
+
+    // Explicit S3 offer (K6b.OfferFW2): verified at S3, body kept behind Firewall 2
+    let offer = op12_node(
+        "FW2_OFFER",
+        "offer:o1",
+        22,
+        "S3",
+        &["o1"],
+        &[],
+        vec![op12_carrier("义", "S1", &[])],
+        &[("offer_id", json::Value::from("o1"))],
+    );
+    let off = op12(&op12_wire(offer, &[]));
+    assert_eq!(off.str("status"), Some("KERNEL_VERIFIED"), "{off:?}");
+    assert_eq!(off.str("kernel_stratum"), Some("S3"));
+
+    // S1 node smuggling an S3 child
+    let nested = op12_node("PRED", "p", 4, "S1", &[], &[], vec![ought()], &[]);
+    let nest = op12(&op12_wire(nested, &[]));
+    assert_eq!(nest.str("status"), Some("REJECTED_FW2"), "{nest:?}");
+    assert_eq!(op12_codes(&nest), vec![String::from("E-CGG-FW2-TAINT")]);
+
+    // lean_anchors on S3: E-CGG-FW2-TAINT; on an FW2_OFFER (below S3): E-CGG-FW2-OFFER-BODY
+    let anchored_s3 = op12_node("CARRIER", "义", 1, "S3", &["o"], &["Becoming.X"], vec![], &[]);
+    let a3 = op12(&op12_wire(anchored_s3, &[]));
+    assert_eq!(op12_codes(&a3), vec![String::from("E-CGG-FW2-TAINT")], "{a3:?}");
+    let anchored_offer = op12_node("FW2_OFFER", "offer_s2_anchor", 22, "S2", &[], &["Becoming.X"], vec![], &[]);
+    let ao = op12(&op12_wire(anchored_offer, &[]));
+    assert_eq!(op12_codes(&ao), vec![String::from("E-CGG-FW2-OFFER-BODY")], "{ao:?}");
+    let ao_first = &ao.get("errors").unwrap().as_array().unwrap()[0];
+    assert_eq!(ao_first.str("python_code"), Some("E-FW2-SMUGGLE"));
+}
+
+#[test]
+fn op12_wire_reading_u_rejected_and_unmapped_yet_preserved() {
+    // Isolated reading [U] root cannot enter the kernel
+    let quote = op12_node(
+        "META_QUOTE",
+        "quote:道可道",
+        23,
+        "U",
+        &[],
+        &[],
+        vec![],
+        &[("isolated_reading", json::Value::Bool(true))],
+    );
+    let u = op12(&op12_wire(quote.clone(), &[]));
+    assert_eq!(u.get("ok").and_then(|v| v.as_bool()), Some(false), "{u:?}");
+    assert_eq!(u.str("status"), Some("REJECTED_READING_U"));
+    assert_eq!(op12_codes(&u), vec![String::from("E-CGG-FW2-TAINT")]);
+
+    // [U] leaking into an S1 conjunction: E-READ-IMPORT -> E-CGG-FW2-TAINT
+    let leak = op12_node("AND", "u_leak", 11, "S1", &[], &[], vec![op12_carrier("律", "S1", &[]), quote], &[]);
+    let lk = op12(&op12_wire(leak, &[]));
+    assert_eq!(lk.str("status"), Some("REJECTED_FW2"), "{lk:?}");
+    assert_eq!(op12_codes(&lk), vec![String::from("E-CGG-FW2-TAINT")]);
+    let py_codes: Vec<&str> = lk
+        .get("errors")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e.str("python_code").unwrap())
+        .collect();
+    assert!(py_codes.contains(&"E-READ-IMPORT"));
+
+    // Rule 2: UNMAPPED_YET (依然未知) is never certified and never erased
+    let kun = || {
+        op12_node(
+            "UNMAPPED_YET",
+            "鲲",
+            1,
+            "S1",
+            &[],
+            &[],
+            vec![],
+            &[
+                ("glyph", json::Value::from("鲲")),
+                ("epistemic_status", json::Value::from("unmapped_yet")),
+            ],
+        )
+    };
+    let alone = op12(&op12_wire(kun(), &[]));
+    assert_eq!(alone.get("ok").and_then(|v| v.as_bool()), Some(true), "{alone:?}");
+    assert_eq!(alone.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(alone.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(alone.str("overall_certification"), Some("NEVER_CERTIFIED_BY_FINITE_LOGS"));
+    assert!(alone.get("dcert_len").is_none());
+    let glyphs = alone.get("unmapped_glyphs").unwrap().as_array().unwrap();
+    assert_eq!(glyphs.len(), 1);
+    assert_eq!(glyphs[0].as_str(), Some("鲲"));
+
+    let compound = op12_node("VERB_ACTION", "游", 4, "S1", &[], &[], vec![kun(), op12_carrier("溟", "S1", &[])], &[]);
+    let cp = op12(&op12_wire(compound, &[]));
+    assert_eq!(cp.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{cp:?}");
+    assert_eq!(cp.get("unmapped_glyphs").unwrap().as_array().unwrap()[0].as_str(), Some("鲲"));
+}
+
+#[test]
+fn op12_wire_syntax_errors() {
+    let err_code = |resp: &json::Value| {
+        resp.get("error").and_then(|e| e.str("code")).map(String::from)
+    };
+    // Missing schema_version
+    let missing = op12(r#"{"ast": {"operator_kind": "CARRIER", "label": "x", "const_id": 1, "stratum": "S1"}}"#);
+    assert_eq!(missing.get("ok").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(err_code(&missing).as_deref(), Some("E-CGG-SYNTAX"));
+    // Wrong schema
+    let wrong = op12(r#"{"schema_version": "cgg-v3.1", "ast": {"label": "x", "const_id": 1, "stratum": "S1"}}"#);
+    assert_eq!(err_code(&wrong).as_deref(), Some("E-CGG-SYNTAX"));
+    // ConstId outside 1..=23
+    let bad_id = op12(r#"{"schema_version": "cgg-wall3-v1", "ast": {"label": "x", "const_id": 24, "stratum": "S1"}}"#);
+    assert_eq!(err_code(&bad_id).as_deref(), Some("E-CGG-SYNTAX"));
+    // const_id disagrees with combinator_symbol
+    let clash = op12(
+        r#"{"schema_version": "cgg-wall3-v1", "ast": {"label": "x", "const_id": 1, "combinator_symbol": "K3.Meet", "stratum": "S1"}}"#,
+    );
+    assert_eq!(err_code(&clash).as_deref(), Some("E-CGG-SYNTAX"));
+    // Missing / invalid stratum
+    let no_st = op12(r#"{"schema_version": "cgg-wall3-v1", "ast": {"label": "x", "const_id": 1}}"#);
+    assert_eq!(err_code(&no_st).as_deref(), Some("E-CGG-SYNTAX"));
+    // Floats are rejected by the codec
+    let float = op12(
+        r#"{"schema_version": "cgg-wall3-v1", "ast": {"label": "x", "const_id": 1, "stratum": "S1", "meta": {"ratio": 0.75}}}"#,
+    );
+    assert_eq!(err_code(&float).as_deref(), Some("E-CGG-SYNTAX"));
+}

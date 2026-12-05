@@ -55,6 +55,7 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Anytime-Valid Ville Audits & Active Private Probes](ir-k9-anytime-ville-and-probes.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Guardian-Free Open Common Ground](ir-s3-open-common-ground.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Ethics of Shengsheng (Counting One-Way Losses)](ir-s3-shengsheng-one-way-care.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning](w-aesthetic-mirror-and-learning.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies](w-harmony-six-word-boundaries.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 

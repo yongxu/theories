@@ -1,0 +1,18 @@
+{
+  "id": "paper21",
+  "series_number": 21,
+  "title": "美之镜像、受挫粘合与认知学习的统一边界",
+  "language": "zh+en",
+  "row": "HA2",
+  "status": "on_main",
+  "directory": "papers/aesthetic-mirror-frustration-and-cognitive-learning",
+  "manuscripts": [
+    "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
+    "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-en.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/aesthetic-mirror-frustration-and-cognitive-learning/citations.json",
+  "verifier": "papers/aesthetic-mirror-frustration-and-cognitive-learning/verify_citations.py",
+  "notes": "Row HA2 AestheticCognitionMirror bilingual paper covering negative aesthetics & headroom/slack boundaries (T1), taste communities & grounded-probe separation (T2), arbitrary-length cycle holonomy & pinned scalar frustration dead zones / Pareto domination by (0,1) (T3), coarse-observation/Goodhart/supplied-lag dynamic six-word gate (T4), and shared structural mechanisms alongside NeuralCognitiveDynamics & tiny-MLP empirical validation (T5). Built cleanly under Lean v4.30.0-rc2 (3699 jobs, 0 errors, 0 warnings): 177 explicit theorem declarations (140 [] L1 + 37 Std-3 L2) / 189 receipt-classified authored theorems and 597 authored declarations; 10/10 tamper tests OK; receipt SHA-256 4f6c406e3817f6af0a8237df01c65a174555bf73d67f7b38b2bab52726af763f; Codex gpt-6.2-astra/high adversarial review findings resolved in ADVERSARIAL-REVIEW-NOTES.md.",
+  "core_topics": "美之镜像（`腻/不协和/创伤/侘寂`）、品味共同体与媚俗泡沫（`T2`）、任意长度受挫粘合环与帕累托插值死区（`T3`）、粗观测与古德哈特滞后下的动态六字门控机制（`T4`）、审美—认知—学习同源定理与微型多层感知机验证（`T5`，`HA2`）"
+}
