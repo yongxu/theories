@@ -158,7 +158,9 @@
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
-        "StatisticalLearningBounds"
+        "StatisticalLearningBounds",
+        "InfiniteDimOperational",
+        "CrossScaleUnification"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -194,7 +196,9 @@
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
-        "StatisticalLearningBounds"
+        "StatisticalLearningBounds",
+        "InfiniteDimOperational",
+        "CrossScaleUnification"
       ]
     },
     "bridges-legacy": {
@@ -262,7 +266,8 @@
         "ScaleRenormalization",
         "OpenCarrierEmergence",
         "KRWComposition",
-        "QuantumShallowAdvantage"
+        "QuantumShallowAdvantage",
+        "OverlapGapGluing"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -311,7 +316,8 @@
         "ScaleRenormalization",
         "OpenCarrierEmergence",
         "KRWComposition",
-        "QuantumShallowAdvantage"
+        "QuantumShallowAdvantage",
+        "OverlapGapGluing"
       ]
     }
   }

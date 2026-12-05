@@ -1652,7 +1652,7 @@ pub fn elaborate_module(
                             let mut tmp_ctx = p_ctx[..=idx].to_vec();
                             ectx.infer_eterm_type(&mut tmp_ctx, &rebuilt_body, 0)?
                         };
-                        let cap = outer_cap.join(&b_eff)?;
+                        let cap = outer_cap.join(&b_eff)?.join(&decl_eff)?;
                         rebuilt_ty = ETerm::Pi {
                             role: pb.role,
                             dom_eff: dom_eff.clone(),

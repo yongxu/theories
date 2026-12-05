@@ -538,3 +538,18 @@ roots = ["RobustInternalModelStability"]
 name = "StatisticalLearningBounds"
 srcDir = "statistical-learning-bounds"
 roots = ["StatisticalLearningBounds"]
+
+[[lean_lib]]
+name = "InfiniteDimOperational"
+srcDir = "infinite-dim-operational"
+roots = ["InfiniteDimOperational"]
+
+[[lean_lib]]
+name = "OverlapGapGluing"
+srcDir = "overlap-gap-gluing"
+roots = ["OverlapGapGluing"]
+
+[[lean_lib]]
+name = "CrossScaleUnification"
+srcDir = "cross-scale-unification"
+roots = ["CrossScaleUnification"]

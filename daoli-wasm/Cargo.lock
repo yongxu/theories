@@ -36,6 +36,7 @@ dependencies = [
 name = "daoli-elab"
 version = "0.1.0"
 dependencies = [
+ "daoli-goal",
  "daoli-kernel",
 ]
 
@@ -45,6 +46,13 @@ version = "0.1.0"
 dependencies = [
  "daoli-core",
  "daoli-elab",
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-goal"
+version = "0.1.0"
+dependencies = [
  "daoli-kernel",
 ]
 
