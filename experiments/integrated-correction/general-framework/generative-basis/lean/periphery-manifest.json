@@ -1625,6 +1625,19 @@
       "source": "aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
       "receipt": "aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
       "checker": "aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py"
+    },
+    {
+      "module": "QuantumAC0Advantage",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "quantitative-leakage-bgk-measurement-dependence-ceiling-reusable-classical-ac0-switching-wall-and-wkst-cat-vs-local-rphp-separation",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-ac0-advantage/QuantumAC0Advantage.lean",
+      "receipt": "quantum-ac0-advantage/quantum-ac0-advantage-verification.json",
+      "checker": "quantum-ac0-advantage/check_quantum_ac0_advantage.py"
     }
   ]
 }

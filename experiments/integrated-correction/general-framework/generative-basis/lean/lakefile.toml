@@ -558,3 +558,8 @@ roots = ["CrossScaleUnification"]
 name = "AestheticCognitionMirror"
 srcDir = "aesthetic-cognition-mirror"
 roots = ["AestheticCognitionMirror"]
+
+[[lean_lib]]
+name = "QuantumAC0Advantage"
+srcDir = "quantum-ac0-advantage"
+roots = ["QuantumAC0Advantage"]
