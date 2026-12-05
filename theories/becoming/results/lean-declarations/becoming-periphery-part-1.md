@@ -4387,5 +4387,69 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-151d288f9dad"></a>
+
+<details>
+<summary>ReplicatorThresholdsTheory.lean — 45 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean`
+
+Imports: `Mathlib.Analysis.ODE.Gronwall`, `Mathlib.Analysis.ODE.PicardLindelof`, `OperationalSpace.ContinuousDissipative`, `OpenConcern.Core`, `OpenOntology.ContinuousCondensation`, `OperationalSpace.Base`, `ObservationalChannels.ObservationalFidelity`, `Becoming.EvaluativeIndependence`, `GenerativeViability.ContinuousFEPBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.ReplicatorThresholds.geom_pow_eventually_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L101) | 101 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_denom_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L165) | 165 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L176) | 176 |
+| [OpenConcern.ReplicatorThresholds.one_sub_replicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L187) | 187 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_sub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L193) | 193 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L199) | 199 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_invOdds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L208) | 208 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L216) | 216 |
+| [OpenConcern.ReplicatorThresholds.replicatorStep_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L221) | 221 |
+| [OpenConcern.ReplicatorThresholds.effectiveCoupling_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L250) | 250 |
+| [OpenConcern.ReplicatorThresholds.effectiveCoupling_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L255) | 255 |
+| [OpenConcern.ReplicatorThresholds.wideReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L272) | 272 |
+| [OpenConcern.ReplicatorThresholds.narrowReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L281) | 281 |
+| [OpenConcern.ReplicatorThresholds.wideReturn_sub_narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L289) | 289 |
+| [OpenConcern.ReplicatorThresholds.assortOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L303) | 303 |
+| [OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L313) | 313 |
+| [OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L348) | 348 |
+| [OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L426) | 426 |
+| [OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L547) | 547 |
+| [OpenConcern.ReplicatorThresholds.tippingPoint_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L602) | 602 |
+| [OpenConcern.ReplicatorThresholds.synergyWideReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L615) | 615 |
+| [OpenConcern.ReplicatorThresholds.synergyWideReturn_sub_narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L621) | 621 |
+| [OpenConcern.ReplicatorThresholds.synergyOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L636) | 636 |
+| [OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L650) | 650 |
+| [OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L847) | 847 |
+| [OpenConcern.ReplicatorThresholds.bistable_rational_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L927) | 927 |
+
+Definitions and types:
+
+- `def` [OpenConcern.ReplicatorThresholds.replicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L162) (L162)
+- `structure` [OpenConcern.ReplicatorThresholds.AssortmentParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L231) (L231)
+- `def` [OpenConcern.ReplicatorThresholds.effectiveCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L247) (L247)
+- `def` [OpenConcern.ReplicatorThresholds.wideReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L261) (L261)
+- `def` [OpenConcern.ReplicatorThresholds.narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L265) (L265)
+- `def` [OpenConcern.ReplicatorThresholds.assortAdvantage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L269) (L269)
+- `def` [OpenConcern.ReplicatorThresholds.assortStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L295) (L295)
+- `def` [OpenConcern.ReplicatorThresholds.assortOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L299) (L299)
+- `def` [OpenConcern.ReplicatorThresholds.subcriticalAssortWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L513) (L513)
+- `def` [OpenConcern.ReplicatorThresholds.supercriticalAssortWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L529) (L529)
+- `structure` [OpenConcern.ReplicatorThresholds.BistableSynergyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L586) (L586)
+- `def` [OpenConcern.ReplicatorThresholds.tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L599) (L599)
+- `def` [OpenConcern.ReplicatorThresholds.synergyWideReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L608) (L608)
+- `def` [OpenConcern.ReplicatorThresholds.synergyNarrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L612) (L612)
+- `def` [OpenConcern.ReplicatorThresholds.synergyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L628) (L628)
+- `def` [OpenConcern.ReplicatorThresholds.synergyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L632) (L632)
+- `def` [OpenConcern.ReplicatorThresholds.bistableWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L885) (L885)
+- `def` [OpenConcern.ReplicatorThresholds.hysteresisLowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L898) (L898)
+- `def` [OpenConcern.ReplicatorThresholds.hysteresisHighWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L911) (L911)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

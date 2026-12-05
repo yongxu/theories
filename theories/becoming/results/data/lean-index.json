@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2896,
-    "distinct_byte_contents": 2516,
+    "lean_paths": 2902,
+    "distinct_byte_contents": 2522,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1702
+      "working-source": 1708
     },
-    "working_named_theorem_lemma_occurrences": 49675,
-    "working_explicit_named_declaration_occurrences": 75940,
+    "working_named_theorem_lemma_occurrences": 49774,
+    "working_explicit_named_declaration_occurrences": 76129,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 438,
+      "becoming-periphery": 444,
       "becoming-ring": 19,
       "concern": 15,
       "core": 175,
@@ -23732,6 +23732,60 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence.lean",
+      "sha256": "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/CarrierDynamics.lean",
+      "sha256": "9d973573a1c2ca20f5dfdd95bda358a8fff8ee5fa2adcd3c4e878f71cf3c137b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Firewall.lean",
+      "sha256": "a93400a492c976f1addbbd25dedd8f34e867a922e023f7815e4eb6fe8417f12c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/MultiAgentHistory.lean",
+      "sha256": "49a86654f662feed53f20655351544189dc07a39dc07102950401d2f6f32135c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean",
+      "sha256": "5693d4e66d209b57b9bbae2cf8eb57da5acfa34f5ac12d6cea92579782479d73",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Witnesses.lean",
+      "sha256": "c1081848c156e28b157e45ff6fe4e49c9a977ef8da19c9b8dd837478f1090ac5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -123649,6 +123703,27 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a": {
+      "byte_size": 1633,
+      "line_count": 27,
+      "imports": [
+        "OpenCarrierEmergence.CarrierDynamics",
+        "OpenCarrierEmergence.MultiAgentHistory",
+        "OpenCarrierEmergence.RenewalRichness",
+        "OpenCarrierEmergence.Firewall",
+        "OpenCarrierEmergence.Witnesses"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1f979f1b275c51a98147a31a984a32859a0470710ec16f232134537a30db9860": {
       "byte_size": 86135,
@@ -243590,6 +243665,322 @@
       },
       "print_axioms_commands": 0
     },
+    "49a86654f662feed53f20655351544189dc07a39dc07102950401d2f6f32135c": {
+      "byte_size": 34285,
+      "line_count": 593,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "Becoming.EndogenousOrder",
+        "OpenCarrierEmergence.CarrierDynamics"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "takePrefix",
+          "qualified_name_hint": "OpenCarrierEmergence.takePrefix",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_length_le",
+          "qualified_name_hint": "OpenCarrierEmergence.takePrefix_length_le",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_of_le_eq",
+          "qualified_name_hint": "OpenCarrierEmergence.takePrefix_of_le_eq",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_ne_of_le",
+          "qualified_name_hint": "OpenCarrierEmergence.takePrefix_ne_of_le",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "recordObsAct",
+          "qualified_name_hint": "OpenCarrierEmergence.recordObsAct",
+          "line": 91
+        },
+        {
+          "kind": "structure",
+          "name": "HistoryPolicy",
+          "qualified_name_hint": "OpenCarrierEmergence.HistoryPolicy",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "HistoryPolicy.choose",
+          "qualified_name_hint": "OpenCarrierEmergence.HistoryPolicy.choose",
+          "line": 101
+        },
+        {
+          "kind": "abbrev",
+          "name": "Markov1Policy",
+          "qualified_name_hint": "OpenCarrierEmergence.Markov1Policy",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "historyPolicy_lockstep",
+          "qualified_name_hint": "OpenCarrierEmergence.historyPolicy_lockstep",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "lag_window_lockstep_wall",
+          "qualified_name_hint": "OpenCarrierEmergence.lag_window_lockstep_wall",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "delay2Branch0",
+          "qualified_name_hint": "OpenCarrierEmergence.delay2Branch0",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "delay2Branch1",
+          "qualified_name_hint": "OpenCarrierEmergence.delay2Branch1",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "delay2_branches_agree_two",
+          "qualified_name_hint": "OpenCarrierEmergence.delay2_branches_agree_two",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "delay2_lockstep_wall",
+          "qualified_name_hint": "OpenCarrierEmergence.delay2_lockstep_wall",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "delay3Decide",
+          "qualified_name_hint": "OpenCarrierEmergence.delay3Decide",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "delay3Policy",
+          "qualified_name_hint": "OpenCarrierEmergence.delay3Policy",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "delay3Policy_succeeds",
+          "qualified_name_hint": "OpenCarrierEmergence.delay3Policy_succeeds",
+          "line": 167
+        },
+        {
+          "kind": "structure",
+          "name": "MultiAgentOpenSystem",
+          "qualified_name_hint": "OpenCarrierEmergence.MultiAgentOpenSystem",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "measuredFeedback",
+          "qualified_name_hint": "OpenCarrierEmergence.measuredFeedback",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "JointReturnAboveBase",
+          "qualified_name_hint": "OpenCarrierEmergence.JointReturnAboveBase",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "measuredFeedback_true_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.measuredFeedback_true_iff",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "measuredFeedback_false_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.measuredFeedback_false_iff",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "posAt",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt",
+          "line": 213
+        },
+        {
+          "kind": "def",
+          "name": "liveScopeAt",
+          "qualified_name_hint": "OpenCarrierEmergence.liveScopeAt",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "liveScopeAt_true_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.liveScopeAt_true_iff",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "posAt_birth_no_feedback",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt_birth_no_feedback",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "liveScopeAt_birth_no_feedback",
+          "qualified_name_hint": "OpenCarrierEmergence.liveScopeAt_birth_no_feedback",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "posAt_parent_le",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt_parent_le",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "posAt_merge_ge_max",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt_merge_ge_max",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "posAt_ge_stepGain_of_feedback",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt_ge_stepGain_of_feedback",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_eq_mul_cond_one",
+          "qualified_name_hint": "OpenCarrierEmergence.cond_eq_mul_cond_one",
+          "line": 284
+        },
+        {
+          "kind": "def",
+          "name": "chainHitCount",
+          "qualified_name_hint": "OpenCarrierEmergence.chainHitCount",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "posAt_lineage_chain_accumulates",
+          "qualified_name_hint": "OpenCarrierEmergence.posAt_lineage_chain_accumulates",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "liveScopeAt_of_jointReturn",
+          "qualified_name_hint": "OpenCarrierEmergence.liveScopeAt_of_jointReturn",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "liveScope_increasingInOwn_strict",
+          "qualified_name_hint": "OpenCarrierEmergence.liveScope_increasingInOwn_strict",
+          "line": 345
+        },
+        {
+          "kind": "structure",
+          "name": "ProbeHeadroomCert",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert",
+          "line": 385
+        },
+        {
+          "kind": "def",
+          "name": "ProbeHeadroomCert.runState",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.runState",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "ProbeHeadroomCert.runAct",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.runAct",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "ProbeHeadroomCert.runState_in_band",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.runState_in_band",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "ProbeHeadroomCert.continuingRun",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.continuingRun",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "ProbeHeadroomCert.postFixed",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.postFixed",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "ProbeHeadroomCert.certifies_gfp_and_run",
+          "qualified_name_hint": "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "natOrderedScale_sum_pair",
+          "qualified_name_hint": "OpenCarrierEmergence.natOrderedScale_sum_pair",
+          "line": 442
+        },
+        {
+          "kind": "def",
+          "name": "UncoupledAgentsFail",
+          "qualified_name_hint": "OpenCarrierEmergence.UncoupledAgentsFail",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "split_dilution_vs_joint_pooling",
+          "qualified_name_hint": "OpenCarrierEmergence.split_dilution_vs_joint_pooling",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "twoAgentPoolNetwork",
+          "qualified_name_hint": "OpenCarrierEmergence.twoAgentPoolNetwork",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "twoAgentPool_split_vs_joint",
+          "qualified_name_hint": "OpenCarrierEmergence.twoAgentPool_split_vs_joint",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "nonMarkov_open_scope_emergence_and_obstructions",
+          "qualified_name_hint": "OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions",
+          "line": 531
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 17,
+        "structure": 3,
+        "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "49affa84a76679f1a8f7a8d514a7fefaa66ca6b3cdb371697f70387249ea8c0b": {
       "byte_size": 21742,
       "line_count": 353,
@@ -283010,6 +283401,360 @@
         "inductive": 1,
         "structure": 9,
         "theorem": 49
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5693d4e66d209b57b9bbae2cf8eb57da5acfa34f5ac12d6cea92579782479d73": {
+      "byte_size": 46453,
+      "line_count": 858,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "OpenCarrierEmergence.CarrierDynamics"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "filter_append",
+          "qualified_name_hint": "OpenCarrierEmergence.filter_append",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_one_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierEmergence.total_cond_one_eq_filter_length",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "pairsWith",
+          "qualified_name_hint": "OpenCarrierEmergence.pairsWith",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "orderedPairs",
+          "qualified_name_hint": "OpenCarrierEmergence.orderedPairs",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "countPairsWith",
+          "qualified_name_hint": "OpenCarrierEmergence.countPairsWith",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "orderedPairCount",
+          "qualified_name_hint": "OpenCarrierEmergence.orderedPairCount",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "countPairsWith_map",
+          "qualified_name_hint": "OpenCarrierEmergence.countPairsWith_map",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_map",
+          "qualified_name_hint": "OpenCarrierEmergence.orderedPairCount_map",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "countPairsWith_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierEmergence.countPairsWith_eq_filter_length",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierEmergence.orderedPairCount_eq_filter_length",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_pairsWith_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.mem_pairsWith_iff",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_mem",
+          "qualified_name_hint": "OpenCarrierEmergence.mem_orderedPairs_mem",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_ne",
+          "qualified_name_hint": "OpenCarrierEmergence.mem_orderedPairs_ne",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "not_mem_orderedPairs_swap",
+          "qualified_name_hint": "OpenCarrierEmergence.not_mem_orderedPairs_swap",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_pairsWith",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_pairsWith",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_orderedPairs",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_orderedPairs",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_or_swap",
+          "qualified_name_hint": "OpenCarrierEmergence.mem_orderedPairs_or_swap",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "activeCount_le_of_inj",
+          "qualified_name_hint": "OpenCarrierEmergence.activeCount_le_of_inj",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "activeCount_lt_of_inj_extra",
+          "qualified_name_hint": "OpenCarrierEmergence.activeCount_lt_of_inj_extra",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_le_of_inj",
+          "qualified_name_hint": "OpenCarrierEmergence.orderedPairCount_le_of_inj",
+          "line": 284
+        },
+        {
+          "kind": "structure",
+          "name": "RenewalWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "renewalGives",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.renewalGives",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "renewalTakes",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.renewalTakes",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "OpenFloorSafe",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.OpenFloorSafe",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "activeRenewingCount",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.activeRenewingCount",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "renewingPair",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.renewingPair",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "relRichness",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.relRichness",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "renewingPair_symm",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWeb.renewingPair_symm",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "SurplusAtLeast",
+          "qualified_name_hint": "OpenCarrierEmergence.SurplusAtLeast",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "StrictSurplusAbove",
+          "qualified_name_hint": "OpenCarrierEmergence.StrictSurplusAbove",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "surplusAtLeast_refl",
+          "qualified_name_hint": "OpenCarrierEmergence.surplusAtLeast_refl",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "surplusAtLeast_trans",
+          "qualified_name_hint": "OpenCarrierEmergence.surplusAtLeast_trans",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "StructuralRenewalDominates",
+          "qualified_name_hint": "OpenCarrierEmergence.StructuralRenewalDominates",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "StrictStructuralRenewalDominates",
+          "qualified_name_hint": "OpenCarrierEmergence.StrictStructuralRenewalDominates",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "StructuralRenewalDominates.trans",
+          "qualified_name_hint": "OpenCarrierEmergence.StructuralRenewalDominates.trans",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "StrictStructuralRenewalDominates.irrefl",
+          "qualified_name_hint": "OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl",
+          "line": 466
+        },
+        {
+          "kind": "structure",
+          "name": "RenewalWebIso",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWebIso",
+          "line": 479
+        },
+        {
+          "kind": "theorem",
+          "name": "RenewalWebIso.invariants_eq",
+          "qualified_name_hint": "OpenCarrierEmergence.RenewalWebIso.invariants_eq",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "structuralRenewal_mono_of_inj_openWidens",
+          "qualified_name_hint": "OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens",
+          "line": 551
+        },
+        {
+          "kind": "inductive",
+          "name": "Node3",
+          "qualified_name_hint": "OpenCarrierEmergence.Node3",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_node3_all",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_node3_all",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_node3_01",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_node3_01",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_node3_12",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_node3_12",
+          "line": 617
+        },
+        {
+          "kind": "def",
+          "name": "couple01",
+          "qualified_name_hint": "OpenCarrierEmergence.couple01",
+          "line": 624
+        },
+        {
+          "kind": "def",
+          "name": "couple01_12",
+          "qualified_name_hint": "OpenCarrierEmergence.couple01_12",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "coupleAllDistinct",
+          "qualified_name_hint": "OpenCarrierEmergence.coupleAllDistinct",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "healthyTurnoverWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.healthyTurnoverWeb",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "staticBaselineWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.staticBaselineWeb",
+          "line": 667
+        },
+        {
+          "kind": "def",
+          "name": "drainingChurnWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.drainingChurnWeb",
+          "line": 683
+        },
+        {
+          "kind": "theorem",
+          "name": "turnover_separates_and_churn_rejected",
+          "qualified_name_hint": "OpenCarrierEmergence.turnover_separates_and_churn_rejected",
+          "line": 699
+        },
+        {
+          "kind": "def",
+          "name": "mixedProfileA",
+          "qualified_name_hint": "OpenCarrierEmergence.mixedProfileA",
+          "line": 741
+        },
+        {
+          "kind": "def",
+          "name": "mixedProfileB",
+          "qualified_name_hint": "OpenCarrierEmergence.mixedProfileB",
+          "line": 757
+        },
+        {
+          "kind": "def",
+          "name": "LinearWeightsRankHigher",
+          "qualified_name_hint": "OpenCarrierEmergence.LinearWeightsRankHigher",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_profiles_incomparable_and_reversed",
+          "qualified_name_hint": "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
+          "line": 783
+        },
+        {
+          "kind": "theorem",
+          "name": "structuralRenewal_coherence_invariance_and_mixed_separation",
+          "qualified_name_hint": "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation",
+          "line": 816
+        }
+      ],
+      "declaration_counts": {
+        "def": 23,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 29
       },
       "textual_markers": {
         "sorry": [],
@@ -487015,6 +487760,293 @@
       },
       "print_axioms_commands": 21
     },
+    "9d973573a1c2ca20f5dfdd95bda358a8fff8ee5fa2adcd3c4e878f71cf3c137b": {
+      "byte_size": 29813,
+      "line_count": 532,
+      "imports": [
+        "Becoming.Growth",
+        "Becoming.CoreHelpers"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "distinct_filter",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_filter",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "le_total_of_mem",
+          "qualified_name_hint": "OpenCarrierEmergence.le_total_of_mem",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "two_le_length_of_distinct_two",
+          "qualified_name_hint": "OpenCarrierEmergence.two_le_length_of_distinct_two",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "add_le_total_of_distinct_two",
+          "qualified_name_hint": "OpenCarrierEmergence.add_le_total_of_distinct_two",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_sum_lists",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_sum_lists",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "total_map",
+          "qualified_name_hint": "OpenCarrierEmergence.total_map",
+          "line": 114
+        },
+        {
+          "kind": "structure",
+          "name": "OpenCarrierWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "Active",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.Active",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "ActiveAdmits",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.ActiveAdmits",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "parentsOf",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.parentsOf",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "childrenOf",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.childrenOf",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "totalGivesAt",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.totalGivesAt",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "totalTakesAt",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.totalTakesAt",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_parentsOf_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.mem_parentsOf_iff",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_childrenOf_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.mem_childrenOf_iff",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_parentsOf",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.distinct_parentsOf",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_childrenOf",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.distinct_childrenOf",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "IsBirth",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsBirth",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "IsSplit",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsSplit",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "IsMerge",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsMerge",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "isBirth_iff_no_active_parent",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.isBirth_iff_no_active_parent",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "IsSplit.two_le_children_length",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.two_le_children_length",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "IsMerge.two_le_parents_length",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.two_le_parents_length",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "SplitAllocationBound",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.SplitAllocationBound",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "IsSplit.allocation_conserved",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.allocation_conserved",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "LineageInherits",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.LineageInherits",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "IsMerge.inherits_obligation",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.inherits_obligation",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "IsMerge.natMax_le_parents",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.natMax_le_parents",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "IsMerge.add_le_parents_total",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.add_le_parents_total",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "OpenIncludes",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenIncludes",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "OpenExceeds",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenExceeds",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "OpenWidens",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenWidens",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenIncludes.comp",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenIncludes.comp",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenIncludes.openWidens_comp",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenWidens.comp_of_witness_survives",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenWidens.comp_of_witness_survives",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenWidens.comp_of_inj",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenWidens.comp_of_inj",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "ofFixedWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.ofFixedWeb",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "ofGrownWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.ofGrownWeb",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "openWidens_fixedWeb_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.openWidens_fixedWeb_iff",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "openWidens_grownWeb_iff",
+          "qualified_name_hint": "OpenCarrierEmergence.openWidens_grownWeb_iff",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "unitCarrierWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.unitCarrierWeb",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "boolCarrierWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.boolCarrierWeb",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_collapses_earlier_openWidens",
+          "qualified_name_hint": "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "openWidens_conservative_splitMerge_and_D6",
+          "qualified_name_hint": "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6",
+          "line": 493
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "structure": 1,
+        "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9e026d4696228592ef13cc35a6604a8413555e4a2044ce31eb868196f75a15ab": {
       "byte_size": 51686,
       "line_count": 949,
@@ -518109,6 +519141,123 @@
         "abbrev": 1,
         "def": 2,
         "theorem": 41
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a93400a492c976f1addbbd25dedd8f34e867a922e023f7815e4eb6fe8417f12c": {
+      "byte_size": 12034,
+      "line_count": 212,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.ScopeDynamics",
+        "OpenCarrierEmergence.CarrierDynamics",
+        "OpenCarrierEmergence.MultiAgentHistory",
+        "OpenCarrierEmergence.RenewalRichness"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "OpenRunCode",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenRunCode",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "feedback",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenRunCode.feedback",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "posAt",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenRunCode.posAt",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "liveScopeAt",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenRunCode.liveScopeAt",
+          "line": 65
+        },
+        {
+          "kind": "abbrev",
+          "name": "OpenStanding",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenStanding",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "OpenUnrestricted",
+          "qualified_name_hint": "OpenCarrierEmergence.OpenUnrestricted",
+          "line": 76
+        },
+        {
+          "kind": "structure",
+          "name": "OneWayNewbornLineage",
+          "qualified_name_hint": "OpenCarrierEmergence.OneWayNewbornLineage",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "oneWay_newborn_dependent_zero_forever",
+          "qualified_name_hint": "OpenCarrierEmergence.oneWay_newborn_dependent_zero_forever",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "returning_vs_oneWay_newborn_split",
+          "qualified_name_hint": "OpenCarrierEmergence.returning_vs_oneWay_newborn_split",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "PositiveWeightPrefersA",
+          "qualified_name_hint": "OpenCarrierEmergence.PositiveWeightPrefersA",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "PositiveWeightPrefersB",
+          "qualified_name_hint": "OpenCarrierEmergence.PositiveWeightPrefersB",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "weight12_refutes_prefersA",
+          "qualified_name_hint": "OpenCarrierEmergence.weight12_refutes_prefersA",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "weight21_refutes_prefersB",
+          "qualified_name_hint": "OpenCarrierEmergence.weight21_refutes_prefersB",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_tradeoff_resolution_unentailed",
+          "qualified_name_hint": "OpenCarrierEmergence.mixed_tradeoff_resolution_unentailed",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_emergence_non_entailment",
+          "qualified_name_hint": "OpenCarrierEmergence.open_carrier_emergence_non_entailment",
+          "line": 188
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 6,
+        "structure": 2,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -592212,6 +593361,198 @@
         "abbrev": 1,
         "def": 2,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c1081848c156e28b157e45ff6fe4e49c9a977ef8da19c9b8dd837478f1090ac5": {
+      "byte_size": 30560,
+      "line_count": 585,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "Becoming.ScopeDynamics",
+        "OpenCarrierEmergence.CarrierDynamics",
+        "OpenCarrierEmergence.MultiAgentHistory",
+        "OpenCarrierEmergence.RenewalRichness",
+        "OpenCarrierEmergence.Firewall"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "WitnessTag",
+          "qualified_name_hint": "OpenCarrierEmergence.WitnessTag",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_witness_t0",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_witness_t0",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_witness_t1",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_witness_t1",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_witness_t2",
+          "qualified_name_hint": "OpenCarrierEmergence.distinct_witness_t2",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "witnessLineage",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessLineage",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "witnessOpenWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessOpenWeb",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "witnessCoupled",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessCoupled",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "witnessRenewalWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessRenewalWeb",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "baselineRenewalWeb",
+          "qualified_name_hint": "OpenCarrierEmergence.baselineRenewalWeb",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "witnessRunCode",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessRunCode",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "witnessMultiAgentSystem",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessMultiAgentSystem",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "witnessReserveProcess",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessReserveProcess",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "witnessHeadroomCert",
+          "qualified_name_hint": "OpenCarrierEmergence.witnessHeadroomCert",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_carrier_events",
+          "qualified_name_hint": "OpenCarrierEmergence.witness_carrier_events",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_strict_renewal_dominance",
+          "qualified_name_hint": "OpenCarrierEmergence.witness_strict_renewal_dominance",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_oneWayDep_lineage",
+          "qualified_name_hint": "OpenCarrierEmergence.witness_oneWayDep_lineage",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_nonMarkov_emergence_instantiation",
+          "qualified_name_hint": "OpenCarrierEmergence.witness_nonMarkov_emergence_instantiation",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "master_open_carrier_witness",
+          "qualified_name_hint": "OpenCarrierEmergence.master_open_carrier_witness",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "worldWithNewborn",
+          "qualified_name_hint": "OpenCarrierEmergence.worldWithNewborn",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "worldWithoutNewborn",
+          "qualified_name_hint": "OpenCarrierEmergence.worldWithoutNewborn",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "projFixedCore",
+          "qualified_name_hint": "OpenCarrierEmergence.projFixedCore",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "FixedCarrierAgree",
+          "qualified_name_hint": "OpenCarrierEmergence.FixedCarrierAgree",
+          "line": 491
+        },
+        {
+          "kind": "def",
+          "name": "HasAdmittedNewborn",
+          "qualified_name_hint": "OpenCarrierEmergence.HasAdmittedNewborn",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "wall1_fixed_carrier_projection_blindness",
+          "qualified_name_hint": "OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness",
+          "line": 502
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2_delayed_return_d2_trap",
+          "qualified_name_hint": "OpenCarrierEmergence.wall2_delayed_return_d2_trap",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "wall3_split_dilution_vs_joint_pooling",
+          "qualified_name_hint": "OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "wall4_one_way_newborn_dependent_vs_returning",
+          "qualified_name_hint": "OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning",
+          "line": 555
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "inductive": 1,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],

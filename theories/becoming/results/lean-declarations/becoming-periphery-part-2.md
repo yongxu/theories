@@ -11,70 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 5
 
-<a id="module-151d288f9dad"></a>
-
-<details>
-<summary>ReplicatorThresholdsTheory.lean — 45 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean`
-
-Imports: `Mathlib.Analysis.ODE.Gronwall`, `Mathlib.Analysis.ODE.PicardLindelof`, `OperationalSpace.ContinuousDissipative`, `OpenConcern.Core`, `OpenOntology.ContinuousCondensation`, `OperationalSpace.Base`, `ObservationalChannels.ObservationalFidelity`, `Becoming.EvaluativeIndependence`, `GenerativeViability.ContinuousFEPBridge`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenConcern.ReplicatorThresholds.geom_pow_eventually_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L101) | 101 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_denom_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L165) | 165 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L176) | 176 |
-| [OpenConcern.ReplicatorThresholds.one_sub_replicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L187) | 187 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_sub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L193) | 193 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L199) | 199 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_invOdds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L208) | 208 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L216) | 216 |
-| [OpenConcern.ReplicatorThresholds.replicatorStep_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L221) | 221 |
-| [OpenConcern.ReplicatorThresholds.effectiveCoupling_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L250) | 250 |
-| [OpenConcern.ReplicatorThresholds.effectiveCoupling_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L255) | 255 |
-| [OpenConcern.ReplicatorThresholds.wideReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L272) | 272 |
-| [OpenConcern.ReplicatorThresholds.narrowReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L281) | 281 |
-| [OpenConcern.ReplicatorThresholds.wideReturn_sub_narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L289) | 289 |
-| [OpenConcern.ReplicatorThresholds.assortOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L303) | 303 |
-| [OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L313) | 313 |
-| [OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L348) | 348 |
-| [OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L426) | 426 |
-| [OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L547) | 547 |
-| [OpenConcern.ReplicatorThresholds.tippingPoint_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L602) | 602 |
-| [OpenConcern.ReplicatorThresholds.synergyWideReturn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L615) | 615 |
-| [OpenConcern.ReplicatorThresholds.synergyWideReturn_sub_narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L621) | 621 |
-| [OpenConcern.ReplicatorThresholds.synergyOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L636) | 636 |
-| [OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L650) | 650 |
-| [OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L847) | 847 |
-| [OpenConcern.ReplicatorThresholds.bistable_rational_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L927) | 927 |
-
-Definitions and types:
-
-- `def` [OpenConcern.ReplicatorThresholds.replicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L162) (L162)
-- `structure` [OpenConcern.ReplicatorThresholds.AssortmentParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L231) (L231)
-- `def` [OpenConcern.ReplicatorThresholds.effectiveCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L247) (L247)
-- `def` [OpenConcern.ReplicatorThresholds.wideReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L261) (L261)
-- `def` [OpenConcern.ReplicatorThresholds.narrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L265) (L265)
-- `def` [OpenConcern.ReplicatorThresholds.assortAdvantage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L269) (L269)
-- `def` [OpenConcern.ReplicatorThresholds.assortStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L295) (L295)
-- `def` [OpenConcern.ReplicatorThresholds.assortOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L299) (L299)
-- `def` [OpenConcern.ReplicatorThresholds.subcriticalAssortWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L513) (L513)
-- `def` [OpenConcern.ReplicatorThresholds.supercriticalAssortWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L529) (L529)
-- `structure` [OpenConcern.ReplicatorThresholds.BistableSynergyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L586) (L586)
-- `def` [OpenConcern.ReplicatorThresholds.tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L599) (L599)
-- `def` [OpenConcern.ReplicatorThresholds.synergyWideReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L608) (L608)
-- `def` [OpenConcern.ReplicatorThresholds.synergyNarrowReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L612) (L612)
-- `def` [OpenConcern.ReplicatorThresholds.synergyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L628) (L628)
-- `def` [OpenConcern.ReplicatorThresholds.synergyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L632) (L632)
-- `def` [OpenConcern.ReplicatorThresholds.bistableWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L885) (L885)
-- `def` [OpenConcern.ReplicatorThresholds.hysteresisLowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L898) (L898)
-- `def` [OpenConcern.ReplicatorThresholds.hysteresisHighWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsTheory.lean#L911) (L911)
-
-</details>
-
 <a id="module-9796f5a423f7"></a>
 
 <details>
@@ -4644,6 +4580,148 @@ Definitions and types:
 - `def` [DaoliUCIC.Plane1Closure.imaxSort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Plane1Closure.lean#L216) (L216)
 - `def` [DaoliUCIC.Plane1Closure.taggedProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Plane1Closure.lean#L219) (L219)
 - `def` [DaoliUCIC.Plane1Closure.propArrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Plane1Closure.lean#L346) (L346)
+
+</details>
+
+<a id="module-a26776a5f21a"></a>
+
+<details>
+<summary>Soundness.lean — 123 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean`
+
+Imports: `DaoliUCIC.LevelAlgebra`, `DaoliUCIC.TaintLattice`, `DaoliUCIC.Syntax`, `DaoliUCIC.Typing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliUCIC.setoidPi_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L83) | 83 |
+| [DaoliUCIC.setoidPi_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L87) | 87 |
+| [DaoliUCIC.no_iso_induced_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L133) | 133 |
+| [DaoliUCIC.checkClosedTerm_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L248) | 248 |
+| [DaoliUCIC.VerifiedEnv.nil_of_length_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L265) | 265 |
+| [DaoliUCIC.VerifiedEnv.singleton_of_length_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L268) | 268 |
+| [DaoliUCIC.VerifiedEnv.inferredType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L277) | 277 |
+| [DaoliUCIC.VerifiedEnv.emptyFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L283) | 283 |
+| [DaoliUCIC.VerifiedEnv.withEmpty_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L303) | 303 |
+| [DaoliUCIC.VerifiedEnv.propId_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L308) | 308 |
+| [DaoliUCIC.VerifiedEnv.propId_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L310) | 310 |
+| [DaoliUCIC.VerifiedEnv.monoSchema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L361) | 361 |
+| [DaoliUCIC.VerifiedEnv.iotaHead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L371) | 371 |
+| [DaoliUCIC.VerifiedEnv.normalVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L377) | 377 |
+| [DaoliUCIC.VerifiedEnv.allAbsentNil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L391) | 391 |
+| [DaoliUCIC.VerifiedEnv.cleanScan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L394) | 394 |
+| [DaoliUCIC.VerifiedEnv.oneRecSchema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L397) | 397 |
+| [DaoliUCIC.VerifiedEnv.unitFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L435) | 435 |
+| [DaoliUCIC.VerifiedEnv.boolFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L440) | 440 |
+| [DaoliUCIC.VerifiedEnv.natFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L446) | 446 |
+| [DaoliUCIC.VerifiedEnv.orFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L471) | 471 |
+| [DaoliUCIC.VerifiedEnv.withOr_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L476) | 476 |
+| [DaoliUCIC.VerifiedEnv.certifyApp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L507) | 507 |
+| [DaoliUCIC.VerifiedEnv.certifyPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L514) | 514 |
+| [DaoliUCIC.VerifiedEnv.scopeNil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L523) | 523 |
+| [DaoliUCIC.VerifiedEnv.scopeOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L525) | 525 |
+| [DaoliUCIC.VerifiedEnv.certifyVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L535) | 535 |
+| [DaoliUCIC.VerifiedEnv.certifyConst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L544) | 544 |
+| [DaoliUCIC.VerifiedEnv.schemaOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L565) | 565 |
+| [DaoliUCIC.VerifiedEnv.schemaTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L577) | 577 |
+| [DaoliUCIC.VerifiedEnv.absentVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L617) | 617 |
+| [DaoliUCIC.VerifiedEnv.noMentionCons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L621) | 621 |
+| [DaoliUCIC.VerifiedEnv.eqFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L630) | 630 |
+| [DaoliUCIC.VerifiedEnv.normalAppVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L640) | 640 |
+| [DaoliUCIC.VerifiedEnv.accFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L656) | 656 |
+| [DaoliUCIC.VerifiedEnv.standard_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L677) | 677 |
+| [DaoliUCIC.VerifiedEnv.reflAtNat_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L685) | 685 |
+| [DaoliUCIC.VerifiedEnv.natRec_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L688) | 688 |
+| [DaoliUCIC.VerifiedEnv.accRec_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L692) | 692 |
+| [DaoliUCIC.VerifiedEnv.withId_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L700) | 700 |
+| [DaoliUCIC.VerifiedEnv.withTheorem_wf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L707) | 707 |
+| [DaoliUCIC.VerifiedEnv.id_delta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L714) | 714 |
+| [DaoliUCIC.VerifiedEnv.propIdTy_checked_as_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L718) | 718 |
+| [DaoliUCIC.VerifiedEnv.highUniverseLet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L724) | 724 |
+| [DaoliUCIC.VerifiedEnv.UniverseTransport.motiveTyped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L755) | 755 |
+| [DaoliUCIC.VerifiedEnv.UniverseTransport.atRefl_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L765) | 765 |
+| [DaoliUCIC.VerifiedEnv.UniverseTransport.castTerm_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L790) | 790 |
+| [DaoliUCIC.VerifiedEnv.UniverseTransport.cast_soundness_requires_small_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L800) | 800 |
+
+Definitions and types:
+
+- `structure` [DaoliUCIC.SemSetoid.](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L13) (L13)
+- `abbrev` [DaoliUCIC.Setoid0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L20) (L20)
+- `abbrev` [DaoliUCIC.Setoid1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L21) (L21)
+- `def` [DaoliUCIC.PropSetoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L23) (L23)
+- `def` [DaoliUCIC.proofSetoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L26) (L26)
+- `def` [DaoliUCIC.discreteSetoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L29) (L29)
+- `structure` [DaoliUCIC.SemIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L31) (L31)
+- `def` [DaoliUCIC.SemIso.ident](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L39) (L39)
+- `def` [DaoliUCIC.SemIso.inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L42) (L42)
+- `def` [DaoliUCIC.SemIso.compose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L45) (L45)
+- `def` [DaoliUCIC.setoidUniverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L50) (L50)
+- `abbrev` [DaoliUCIC.Setoid0Setoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L57) (L57)
+- `structure` [DaoliUCIC.SemFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L61) (L61)
+- `def` [DaoliUCIC.SemFamily.across](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L70) (L70)
+- `def` [DaoliUCIC.setoidPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L73) (L73)
+- `abbrev` [DaoliUCIC.SetoidFun0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L80) (L80)
+- `abbrev` [DaoliUCIC.SetoidFun1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L81) (L81)
+- `def` [DaoliUCIC.setoidPi_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L92) (L92)
+- `def` [DaoliUCIC.propPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L104) (L104)
+- `def` [DaoliUCIC.setoidUniverse_transport_yields_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L109) (L109)
+- `def` [DaoliUCIC.decodingFamily_yields_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L122) (L122)
+- `def` [DaoliUCIC.boolFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L127) (L127)
+- `structure` [DaoliUCIC.SpecChecker.Inferred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L146) (L146)
+- `def` [DaoliUCIC.SpecChecker.ascribe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L154) (L154)
+- `def` [DaoliUCIC.SpecChecker.checkWF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L166) (L166)
+- `def` [DaoliUCIC.SpecChecker.certifyOption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L169) (L169)
+- `def` [DaoliUCIC.SpecChecker.infer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L176) (L176)
+- `def` [DaoliUCIC.checkClosedTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L240) (L240)
+- `def` [DaoliUCIC.VerifiedEnv.initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L262) (L262)
+- `def` [DaoliUCIC.VerifiedEnv.withEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L263) (L263)
+- `def` [DaoliUCIC.VerifiedEnv.propId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L305) (L305)
+- `def` [DaoliUCIC.VerifiedEnv.propIdTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L306) (L306)
+- `def` [DaoliUCIC.VerifiedEnv.rebaseTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L315) (L315)
+- `def` [DaoliUCIC.VerifiedEnv.rebase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L324) (L324)
+- `def` [DaoliUCIC.VerifiedEnv.unitBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L341) (L341)
+- `def` [DaoliUCIC.VerifiedEnv.withUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L342) (L342)
+- `def` [DaoliUCIC.VerifiedEnv.boolBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L343) (L343)
+- `def` [DaoliUCIC.VerifiedEnv.withBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L344) (L344)
+- `def` [DaoliUCIC.VerifiedEnv.natBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L345) (L345)
+- `def` [DaoliUCIC.VerifiedEnv.withNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L346) (L346)
+- `def` [DaoliUCIC.VerifiedEnv.orBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L347) (L347)
+- `def` [DaoliUCIC.VerifiedEnv.withOr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L348) (L348)
+- `def` [DaoliUCIC.VerifiedEnv.eqBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L349) (L349)
+- `def` [DaoliUCIC.VerifiedEnv.withEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L350) (L350)
+- `def` [DaoliUCIC.VerifiedEnv.accBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L351) (L351)
+- `def` [DaoliUCIC.VerifiedEnv.standard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L352) (L352)
+- `def` [DaoliUCIC.VerifiedEnv.inferredLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L356) (L356)
+- `def` [DaoliUCIC.VerifiedEnv.sortOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L483) (L483)
+- `def` [DaoliUCIC.VerifiedEnv.candidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L487) (L487)
+- `def` [DaoliUCIC.VerifiedEnv.asPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L503) (L503)
+- `def` [DaoliUCIC.VerifiedEnv.lookupLocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L532) (L532)
+- `def` [DaoliUCIC.VerifiedEnv.lookupDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L541) (L541)
+- `def` [DaoliUCIC.VerifiedEnv.natZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L680) (L680)
+- `def` [DaoliUCIC.VerifiedEnv.natSucc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L681) (L681)
+- `def` [DaoliUCIC.VerifiedEnv.equalityAtNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L682) (L682)
+- `def` [DaoliUCIC.VerifiedEnv.reflAtNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L683) (L683)
+- `def` [DaoliUCIC.VerifiedEnv.idDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L696) (L696)
+- `def` [DaoliUCIC.VerifiedEnv.withId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L697) (L697)
+- `def` [DaoliUCIC.VerifiedEnv.reflDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L698) (L698)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L730) (L730)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L731) (L731)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.eqAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L732) (L732)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.recursor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L733) (L733)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.arrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L734) (L734)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.proofLam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L735) (L735)
+- `def` [DaoliUCIC.VerifiedEnv.UniverseTransport.motive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L736) (L736)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.motiveTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L737) (L737)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.baseCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L739) (L739)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.a](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L740) (L740)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.reflA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L741) (L741)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.atRefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L742) (L742)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.idAtA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L743) (L743)
+- `abbrev` [DaoliUCIC.VerifiedEnv.UniverseTransport.minor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L744) (L744)
+- `def` [DaoliUCIC.VerifiedEnv.UniverseTransport.castTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L785) (L785)
+- `def` [DaoliUCIC.VerifiedEnv.UniverseTransport.castTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Soundness.lean#L786) (L786)
 
 </details>
 
