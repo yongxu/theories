@@ -528,3 +528,8 @@ roots = ["KRWComposition"]
 name = "QuantumShallowAdvantage"
 srcDir = "quantum-shallow-advantage"
 roots = ["QuantumShallowAdvantage"]
+
+[[lean_lib]]
+name = "RobustInternalModelStability"
+srcDir = "robust-internal-model-stability"
+roots = ["RobustInternalModelStability"]

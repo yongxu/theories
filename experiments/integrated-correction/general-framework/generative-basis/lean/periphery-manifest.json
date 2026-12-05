@@ -1547,6 +1547,19 @@
       "source": "quantum-shallow-advantage/QuantumShallowAdvantage.lean",
       "receipt": "quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
       "checker": "quantum-shallow-advantage/check_quantum_shallow_advantage.py"
+    },
+    {
+      "module": "RobustInternalModelStability",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "discrete-and-continuous-francis-wonham-perturbation-robustness-nonlinear-iss-small-gain-and-oscillator-synthesis",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "robust-internal-model-stability/RobustInternalModelStability.lean",
+      "receipt": "robust-internal-model-stability/robust-internal-model-stability-verification.json",
+      "checker": "robust-internal-model-stability/check_robust_internal_model_stability.py"
     }
   ]
 }

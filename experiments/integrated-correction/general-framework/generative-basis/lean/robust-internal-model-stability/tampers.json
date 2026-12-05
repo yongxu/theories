@@ -1,0 +1,138 @@
+{
+  "target": "RobustInternalModelStability",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "RobustInternalModelStability.DiscreteStability",
+        "RobustInternalModelStability.PerturbationRobustness",
+        "RobustInternalModelStability.NonlinearISSTracking",
+        "RobustInternalModelStability.SynthesisAndWalls",
+        "RobustInternalModelStability"
+      ]
+    },
+    {
+      "name": "reject_sorry_in_discrete_stability",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.DiscreteStability",
+      "source_rel": "RobustInternalModelStability/DiscreteStability.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem injectedSorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_nonempty_root_barrel",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability",
+      "source_rel": "RobustInternalModelStability.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef leakedDef : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "reject_market_word_in_nonlinear_iss",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.NonlinearISSTracking",
+      "source_rel": "RobustInternalModelStability/NonlinearISSTracking.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef trackingBudgetBound : Nat := 0\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "reject_unnamed_instance_in_perturbation",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.PerturbationRobustness",
+      "source_rel": "RobustInternalModelStability/PerturbationRobustness.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ninstance : Inhabited Unit := ⟨()⟩\n"
+      },
+      "expect_error": "Unnamed instance"
+    },
+    {
+      "name": "reject_private_decl_in_synthesis",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.SynthesisAndWalls",
+      "source_rel": "RobustInternalModelStability/SynthesisAndWalls.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate theorem hiddenSynthesisHelper : True := trivial\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "reject_custom_axiom_in_env_audit",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.DiscreteStability",
+      "check": "env_audit",
+      "registry": [
+        {
+          "kind": "theorem",
+          "name": "RobustInternalModelStability.exponential_convergence_to_regulated_course"
+        }
+      ],
+      "mutation": {
+        "op": "inline_source",
+        "source": "ENV_CONST\tRobustInternalModelStability.exponential_convergence_to_regulated_course\t[bogusAxiom]\tfalse\ttrue\tfalse\tfalse\tfalse\nENV_AUDIT_DONE COUNT=1\n"
+      },
+      "expect_error": "Disallowed axiom"
+    },
+    {
+      "name": "positive_root_reexports_all_pillars",
+      "kind": "lean_positive",
+      "body": "import RobustInternalModelStability\n#check @RobustInternalModelStability.exponential_convergence_to_regulated_course\n#check @RobustInternalModelStability.discrete_lyapunov_certifies_viability_kernel\n#check @RobustInternalModelStability.discrete_francis_wonham_perturbation_robustness\n#check @RobustInternalModelStability.continuous_francis_wonham_perturbation_robustness\n#check @RobustInternalModelStability.continuous_step_nonresonant_of_hurwitz\n#check @RobustInternalModelStability.continuous_constant_disturbance_francis_wonham\n#check @RobustInternalModelStability.iss_small_gain_tracking_and_viability\n#check @RobustInternalModelStability.oscillator_stabilizing_synthesis_witness\n#check @RobustInternalModelStability.integrator_and_unstable_loop_wall\n#check @RobustInternalModelStability.small_gain_and_perturbation_escape_wall\n#check @RobustInternalModelStability.missing_internal_model_error_floor_wall\n#check @RobustInternalModelStability.continuous_margin_sharpness_wall\n"
+    },
+    {
+      "name": "positive_oscillator_zero_perturbation",
+      "kind": "lean_positive",
+      "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample (E D : (ℝ × ℝ) →L[ℝ] ℝ) :=\n  oscillator_stabilizing_synthesis_witness 0 0 0\n    (by unfold ContinuousLoop.pertMargin; simp) E D\n"
+    },
+    {
+      "name": "negative_oscillator_margin_at_boundary",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample :=\n  oscillator_stabilizing_synthesis_witness 0 0 0\n    (by unfold ContinuousLoop.pertMargin; simp) 0 0\n",
+      "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample :=\n  oscillator_stabilizing_synthesis_witness ((1 / 24 : ℝ) • ContinuousLinearMap.id ℝ ℝ) 0 0\n    (by unfold ContinuousLoop.pertMargin; simp [norm_smul, ContinuousLinearMap.norm_id]; norm_num) 0 0\n"
+    },
+    {
+      "name": "negative_contracting_metric_requires_pos_c1",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : ContractingMetric scalarHalfLoop.loopStepCLM norm 1 1 (1 / 2) :=\n  small_gain_and_perturbation_escape_wall.2.2.1\n",
+      "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : ContractingMetric scalarHalfLoop.loopStepCLM norm 0 1 (1 / 2) :=\n  { c₁_pos := by norm_num\n    c₂_pos := zero_lt_one\n    subadd := fun z₁ z₂ => norm_add_le z₁ z₂\n    lower := fun z => by simp [norm_nonneg]\n    upper := fun z => by rw [one_mul]\n    rho_nonneg := by norm_num\n    rho_lt_one := by norm_num\n    contract := small_gain_and_perturbation_escape_wall.2.2.1.contract }\n"
+    },
+    {
+      "name": "negative_small_gain_requires_strict_lt_one",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.NonlinearISSTracking\nopen RobustInternalModelStability\nexample : 0 < issDecayRate (1 / 2) 1 1 ∧ issDecayRate (1 / 2) 1 1 ≤ 1 :=\n  issDecayRate_bounds (by norm_num) (by norm_num) (by norm_num) (by norm_num)\n",
+      "body": "import RobustInternalModelStability.NonlinearISSTracking\nopen RobustInternalModelStability\nexample : 0 < issDecayRate 2 1 1 ∧ issDecayRate 2 1 1 ≤ 1 :=\n  issDecayRate_bounds (by norm_num) (by norm_num) (by norm_num) (by norm_num)\n"
+    },
+    {
+      "name": "negative_continuous_margin_boundary_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : InnerLyapunov (scalarContLoop 1).loopStepCLM\n    (ContinuousLinearMap.fst ℝ ℝ (Fin 0 → ℝ)) 1 1 (1 - (1 / 1) * (1 / 2)) :=\n  (continuous_margin_sharpness_wall (α₀ := 1) zero_lt_one).1.perturb_of_le (m := 1 / 2)\n    (by simp) (by norm_num)\n",
+      "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : InnerLyapunov (scalarContLoop 1).loopStepCLM\n    (ContinuousLinearMap.fst ℝ ℝ (Fin 0 → ℝ)) 1 1 (1 - (1 / 1) * 1) :=\n  (continuous_margin_sharpness_wall (α₀ := 1) zero_lt_one).1.perturb_of_le (m := 1)\n    (by simp) (by norm_num)\n"
+    },
+    {
+      "name": "negative_missing_internal_model_not_regulates",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : ¬ Becoming.RobustInternalModel.Regulates noIMLoop.toLoop (1 : Module.End ℝ ℝ) LinearMap.id 0 :=\n  missing_internal_model_error_floor_wall.2.2.1\n",
+      "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : Becoming.RobustInternalModel.Regulates noIMLoop.toLoop (1 : Module.End ℝ ℝ) LinearMap.id 0 :=\n  missing_internal_model_error_floor_wall.2.2.1\n"
+    }
+  ]
+}

@@ -156,7 +156,8 @@
         "KolmogorovCodes",
         "LinearInternalModel",
         "PlaneFixedPoint",
-        "DaoliGrammarHostBridge"
+        "DaoliGrammarHostBridge",
+        "RobustInternalModelStability"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -190,7 +191,8 @@
         "RobustInternalModel",
         "LearnedInternalModel",
         "PlaneFixedPoint",
-        "DaoliGrammarHostBridge"
+        "DaoliGrammarHostBridge",
+        "RobustInternalModelStability"
       ]
     },
     "bridges-legacy": {
