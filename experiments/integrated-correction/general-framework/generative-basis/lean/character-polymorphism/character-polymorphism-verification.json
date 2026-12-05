@@ -1,0 +1,541 @@
+{
+  "schema_version": 3,
+  "package": "CharacterPolymorphism",
+  "bridge_module": "CharacterPolymorphism",
+  "row": "CP1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261205T094827.293065Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "scope": "Stratum-1 Lean 4 formalization of Chinese character polysemy and polymorphism across a 0-axiom Init+Becoming+GenerativeViability core (CharacterPolymorphism.Core) and Mathlib+ProbabilityCore.RelativeEntropyDPI Slepian-Wolf information bounds (CharacterPolymorphism.InformationBounds, CharacterPolymorphism). Proves contextual decoding, confusability clique lower bounds, operator-domain O(k)->O(1) compression, cross-domain transfer, Pareto sweet-spot sandwich, fiber collisions, context under-determination, false isomorphism, and controlled superposition. Limitations and failure walls: empirical correspondence on actual Chinese corpora is not proved here (Rule 2 correspondence wall), finite passing context prefixes never certify eternal premise satisfaction (Firewall 1), and purely lexical regularities never entail Stratum-3 normative commitments (Firewall 2).",
+  "source_paths": {
+    "CharacterPolymorphism.Core": "character-polymorphism/CharacterPolymorphism/Core.lean",
+    "CharacterPolymorphism.InformationBounds": "character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
+    "CharacterPolymorphism": "character-polymorphism/CharacterPolymorphism.lean"
+  },
+  "source_sha256": {
+    "CharacterPolymorphism.Core": "57d227a1c8455593eff1037f8de49bdece087a22145dfb048b8f283d36d7b821",
+    "CharacterPolymorphism.InformationBounds": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
+    "CharacterPolymorphism": "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02"
+  },
+  "modules": [
+    {
+      "module": "CharacterPolymorphism.Core",
+      "file": "character-polymorphism/CharacterPolymorphism/Core.lean",
+      "sha256": "57d227a1c8455593eff1037f8de49bdece087a22145dfb048b8f283d36d7b821",
+      "layer_role": "L1-zero-axiom-core",
+      "allowed_axioms": [],
+      "axioms": [],
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "GenerativeViability.Core",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 740,
+      "total_env_constants": 165,
+      "theorems": 32,
+      "authored_theorem_count": 32,
+      "authored_def_and_type_count": 86,
+      "compiler_helper_count": 47,
+      "authored_theorems": {
+        "CharacterPolymorphism.Core.CharSystem.hInventoryMono": [],
+        "CharacterPolymorphism.Core.CharSystem.hNe": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.coarseCount": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.coarseFails": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.fineCount": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.fineFails": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.starCount": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.starViable": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.strictInterior": [],
+        "CharacterPolymorphism.Core.accidental_homonym_decodable_yet_breaks_transfer": [],
+        "CharacterPolymorphism.Core.collision_loses_utility": [],
+        "CharacterPolymorphism.Core.collision_refutes_closed_cert": [],
+        "CharacterPolymorphism.Core.collision_refutes_deterministic_decoder": [],
+        "CharacterPolymorphism.Core.confusability_coloring_iff_disjoint": [],
+        "CharacterPolymorphism.Core.confusable_clique_inventory_lower_bound": [],
+        "CharacterPolymorphism.Core.context_underdetermination_breaks_decoding": [],
+        "CharacterPolymorphism.Core.context_underdetermination_firewall1_join": [],
+        "CharacterPolymorphism.Core.contextualDecodeExact_implies_fiberContextDisjoint": [],
+        "CharacterPolymorphism.Core.controlled_superposition_vs_accidental_collision_separation": [],
+        "CharacterPolymorphism.Core.decodeList_exact_iff_fiber_disjoint": [],
+        "CharacterPolymorphism.Core.distinctUnder_not_ne_of_distinct": [],
+        "CharacterPolymorphism.Core.exactSummary_implies_fiberContextDisjoint": [],
+        "CharacterPolymorphism.Core.exactSummary_sense_join": [],
+        "CharacterPolymorphism.Core.false_isomorphism_breaks_transfer": [],
+        "CharacterPolymorphism.Core.finite_context_prefix_cannot_certify_disambiguation": [],
+        "CharacterPolymorphism.Core.lexical_law_not_entails_normative_target": [],
+        "CharacterPolymorphism.Core.operator_transfer_sound": [],
+        "CharacterPolymorphism.Core.poly_compression_strict_saving": [],
+        "CharacterPolymorphism.Core.polysemyLexicalWitness_disjoint": [],
+        "CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order": [],
+        "CharacterPolymorphism.Core.polysemy_pareto_sweet_spot_sandwich": [],
+        "CharacterPolymorphism.Core.polysemy_sweet_spot_witness": []
+      },
+      "authored_defs": {
+        "CharacterPolymorphism.Core.CharSystem": [],
+        "CharacterPolymorphism.Core.CharSystem._sizeOf_1": [],
+        "CharacterPolymorphism.Core.CharSystem._sizeOf_inst": [],
+        "CharacterPolymorphism.Core.CharSystem.acts": [],
+        "CharacterPolymorphism.Core.CharSystem.casesOn": [],
+        "CharacterPolymorphism.Core.CharSystem.disambigDebit": [],
+        "CharacterPolymorphism.Core.CharSystem.inventoryDraw": [],
+        "CharacterPolymorphism.Core.CharSystem.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.CharSystem.mk.noConfusion": [],
+        "CharacterPolymorphism.Core.CharSystem.noConfusion": [],
+        "CharacterPolymorphism.Core.CharSystem.recOn": [],
+        "CharacterPolymorphism.Core.CharSystem.xs": [],
+        "CharacterPolymorphism.Core.CollisionLosesUtility": [],
+        "CharacterPolymorphism.Core.ContextualDecodeExact": [],
+        "CharacterPolymorphism.Core.ControlledSuperpositionGain": [],
+        "CharacterPolymorphism.Core.CrossDomainTransfer": [],
+        "CharacterPolymorphism.Core.FactorsThroughOp": [],
+        "CharacterPolymorphism.Core.FiberContextDisjoint": [],
+        "CharacterPolymorphism.Core.HomonymTable": [],
+        "CharacterPolymorphism.Core.HomonymTable._sizeOf_1": [],
+        "CharacterPolymorphism.Core.HomonymTable._sizeOf_inst": [],
+        "CharacterPolymorphism.Core.HomonymTable.casesOn": [],
+        "CharacterPolymorphism.Core.HomonymTable.encode": [],
+        "CharacterPolymorphism.Core.HomonymTable.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.HomonymTable.mk.noConfusion": [],
+        "CharacterPolymorphism.Core.HomonymTable.noConfusion": [],
+        "CharacterPolymorphism.Core.HomonymTable.recOn": [],
+        "CharacterPolymorphism.Core.LexicalDisjointLaw": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics._sizeOf_1": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics._sizeOf_inst": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.casesOn": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.encode": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.mk.noConfusion": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.noConfusion": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.recOn": [],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.valid": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility._sizeOf_1": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility._sizeOf_inst": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.casesOn": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.collisionUtility": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.jointSuperposedUtility": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.mk.noConfusion": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.noConfusion": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.recOn": [],
+        "CharacterPolymorphism.Core.MultiSenseUtility.singleUtility": [],
+        "CharacterPolymorphism.Core.OpDomSense": [],
+        "CharacterPolymorphism.Core.OperatorAction": [],
+        "CharacterPolymorphism.Core.OperatorAction._sizeOf_1": [],
+        "CharacterPolymorphism.Core.OperatorAction._sizeOf_inst": [],
+        "CharacterPolymorphism.Core.OperatorAction.apply": [],
+        "CharacterPolymorphism.Core.OperatorAction.casesOn": [],
+        "CharacterPolymorphism.Core.OperatorAction.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.OperatorAction.mk.noConfusion": [],
+        "CharacterPolymorphism.Core.OperatorAction.noConfusion": [],
+        "CharacterPolymorphism.Core.OperatorAction.recOn": [],
+        "CharacterPolymorphism.Core.PairwiseConfusable": [],
+        "CharacterPolymorphism.Core.PolysemyConf": [],
+        "CharacterPolymorphism.Core.ProperPolysemyColoring": [],
+        "CharacterPolymorphism.Core.RespectsTransfer": [],
+        "CharacterPolymorphism.Core.StreamDisambiguated": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.casesOn": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.mk._flat_ctor": [],
+        "CharacterPolymorphism.Core.SweetSpotWitnessSummary.recOn": [],
+        "CharacterPolymorphism.Core.accidentalHomonymTable": [],
+        "CharacterPolymorphism.Core.accidentalHomonymValid": [],
+        "CharacterPolymorphism.Core.charContextSummary": [],
+        "CharacterPolymorphism.Core.classicalSuperpositionModel": [],
+        "CharacterPolymorphism.Core.decodeList": [],
+        "CharacterPolymorphism.Core.decodePoly": [],
+        "CharacterPolymorphism.Core.distinctUnder_not_ne_of_distinct._f": [],
+        "CharacterPolymorphism.Core.fourSenseCharSystem": [],
+        "CharacterPolymorphism.Core.fourSenseDebit": [],
+        "CharacterPolymorphism.Core.fourSenseInventoryDraw": [],
+        "CharacterPolymorphism.Core.fourSenseList": [],
+        "CharacterPolymorphism.Core.homonymDescLen": [],
+        "CharacterPolymorphism.Core.partCoarse": [],
+        "CharacterPolymorphism.Core.partFine": [],
+        "CharacterPolymorphism.Core.partPolyStar": [],
+        "CharacterPolymorphism.Core.polyDescLen": [],
+        "CharacterPolymorphism.Core.polysemyLexicalWitness": [],
+        "CharacterPolymorphism.Core.senseLive": []
+      },
+      "compiler_helpers_with_axioms": {
+        "CharacterPolymorphism.Core.CharSystem.mk.injEq": [
+          "propext"
+        ],
+        "CharacterPolymorphism.Core.HomonymTable.mk.injEq": [
+          "propext"
+        ],
+        "CharacterPolymorphism.Core.LexicalEncodingDynamics.mk.injEq": [
+          "propext"
+        ],
+        "CharacterPolymorphism.Core.MultiSenseUtility.mk.injEq": [
+          "propext"
+        ],
+        "CharacterPolymorphism.Core.OperatorAction.mk.injEq": [
+          "propext"
+        ]
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "CharacterPolymorphism.InformationBounds",
+      "file": "character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
+      "sha256": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6",
+      "layer_role": "L2-information-bounds",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_imports": [
+        "CharacterPolymorphism.Core",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ProbabilityCore.RelativeEntropyDPI"
+      ],
+      "transitive_import_count": 5586,
+      "total_env_constants": 41,
+      "theorems": 28,
+      "authored_theorem_count": 28,
+      "authored_def_and_type_count": 9,
+      "compiler_helper_count": 4,
+      "authored_theorems": {
+        "CharacterPolymorphism.InformationBounds.binary_collision_pos_entropy_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.charContextPush.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.charContextPush_isSimplexDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.charContextPush_le_marginalC": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.charContextPush_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.collision_implies_pos_condEntropy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropy_given_char_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropy_le_marginal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropy_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropy_raw_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.le_charContextPush": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.le_marginalC": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.le_marginalM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.marginalC_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.marginalM_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.maxFiberCard.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.mem_activeFiber_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.mutualInfo_char_le_sense": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.mutualInfo_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.orthogonal_factorization_entropy_additivity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.push_encodePair_eq_charContextPush": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.shannonEntropy_sub_condEntropy_eq_mutualInfo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.slepian_wolf_fiber_rate_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.slepian_wolf_zero_rate_iff_core_fiber_disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.slepian_wolf_zero_rate_iff_fiber_disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.sum_charContextPush_over_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.sum_marginalC": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.sum_marginalM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "CharacterPolymorphism.InformationBounds.activeFiber": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.charContextPush": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.condEntropyGivenChar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.marginalC": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.marginalM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.maxFiberCard": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.mutualInfo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.shannonEntropy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "compiler_helpers_with_axioms": {
+        "CharacterPolymorphism.InformationBounds.push_encodePair_eq_charContextPush._simp_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.push_encodePair_eq_charContextPush._simp_1_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.push_encodePair_eq_charContextPush._simp_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.InformationBounds.slepian_wolf_zero_rate_iff_core_fiber_disjoint.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernel_checked": true
+    },
+    {
+      "module": "CharacterPolymorphism",
+      "file": "character-polymorphism/CharacterPolymorphism.lean",
+      "sha256": "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02",
+      "layer_role": "L1-L3-constructive-root",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_imports": [
+        "CharacterPolymorphism.Core",
+        "CharacterPolymorphism.InformationBounds",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 5587,
+      "total_env_constants": 13,
+      "theorems": 7,
+      "authored_theorem_count": 7,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "CharacterPolymorphism.MasterSynthesisWitness.binaryCollisionRate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.compressionSaving": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.firewall2NonEntailment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.homonymSeparation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.superpositionGap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.sweetSpot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.character_polymorphism_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "CharacterPolymorphism.MasterSynthesisWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "compiler_helpers_with_axioms": {
+        "CharacterPolymorphism.MasterSynthesisWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CharacterPolymorphism.MasterSynthesisWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernel_checked": true
+    }
+  ],
+  "authored_theorems": 67,
+  "authored_declarations": 166,
+  "core_axioms": [],
+  "info_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

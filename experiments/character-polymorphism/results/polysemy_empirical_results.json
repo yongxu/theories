@@ -1,0 +1,2639 @@
+{
+  "schema": "character-polymorphism-empirical/1",
+  "parameters": {
+    "window": 5,
+    "dim": 32,
+    "seed": 20261205,
+    "min_domain_count": 5,
+    "null_pool_size": 75,
+    "global_svd_top5_singular_values": [
+      2.107514,
+      1.534068,
+      1.176685,
+      1.166182,
+      1.107981
+    ]
+  },
+  "environment": {
+    "python_version": "3.11.2",
+    "python_executable_basename": "python3",
+    "optimize_flag": 1,
+    "stdlib_only_verified": true,
+    "third_party_packages": {
+      "numpy": "absent",
+      "torch": "absent",
+      "transformers": "absent",
+      "sklearn": "absent",
+      "scipy": "absent"
+    }
+  },
+  "corpus_summary": {
+    "total_documents": 685,
+    "total_cjk_chars": 4037074,
+    "min_domain_count": 5,
+    "domains": {
+      "classical_philosophy": {
+        "documents": 302,
+        "cjk_chars": 2876061
+      },
+      "classical_medicine_history": {
+        "documents": 110,
+        "cjk_chars": 545831
+      },
+      "classical_poetry_lit": {
+        "documents": 50,
+        "cjk_chars": 170368
+      },
+      "modern_formal_alignment": {
+        "documents": 76,
+        "cjk_chars": 379126
+      },
+      "vernacular_dialogue": {
+        "documents": 147,
+        "cjk_chars": 65688
+      }
+    },
+    "source_groups": {
+      "bf1_nl_corpus": {
+        "documents": 3,
+        "cjk_chars": 895
+      },
+      "chinese_classical_texts": {
+        "documents": 93,
+        "cjk_chars": 1366374
+      },
+      "civilization_thought_additions": {
+        "documents": 226,
+        "cjk_chars": 1687097
+      },
+      "codex_conversations": {
+        "documents": 144,
+        "cjk_chars": 60032
+      },
+      "daxue": {
+        "documents": 2,
+        "cjk_chars": 3762
+      },
+      "jian_wen_language": {
+        "documents": 28,
+        "cjk_chars": 125858
+      },
+      "papers_zh": {
+        "documents": 7,
+        "cjk_chars": 63604
+      },
+      "theories_becoming_zh": {
+        "documents": 39,
+        "cjk_chars": 189182
+      },
+      "unseen_16_corpus": {
+        "documents": 2,
+        "cjk_chars": 250
+      },
+      "wamotopia": {
+        "documents": 2,
+        "cjk_chars": 5309
+      },
+      "wang_yangming": {
+        "documents": 4,
+        "cjk_chars": 68458
+      },
+      "wenli_shengsheng": {
+        "documents": 1,
+        "cjk_chars": 1977
+      },
+      "zh_wikisource": {
+        "documents": 36,
+        "cjk_chars": 275582
+      },
+      "zhou_texts": {
+        "documents": 19,
+        "cjk_chars": 138033
+      },
+      "zhouyi_yizhuan": {
+        "documents": 79,
+        "cjk_chars": 50661
+      }
+    },
+    "canonical_counts": {
+      "通": {
+        "classical_philosophy": 3018,
+        "classical_medicine_history": 346,
+        "classical_poetry_lit": 124,
+        "modern_formal_alignment": 880,
+        "vernacular_dialogue": 83
+      },
+      "理": {
+        "classical_philosophy": 5061,
+        "classical_medicine_history": 214,
+        "classical_poetry_lit": 332,
+        "modern_formal_alignment": 2422,
+        "vernacular_dialogue": 504
+      },
+      "生": {
+        "classical_philosophy": 22514,
+        "classical_medicine_history": 1230,
+        "classical_poetry_lit": 806,
+        "modern_formal_alignment": 1568,
+        "vernacular_dialogue": 575
+      },
+      "打": {
+        "classical_philosophy": 150,
+        "classical_medicine_history": 0,
+        "classical_poetry_lit": 1,
+        "modern_formal_alignment": 90,
+        "vernacular_dialogue": 10
+      },
+      "开": {
+        "classical_philosophy": 1012,
+        "classical_medicine_history": 108,
+        "classical_poetry_lit": 34,
+        "modern_formal_alignment": 700,
+        "vernacular_dialogue": 186
+      },
+      "合": {
+        "classical_philosophy": 2906,
+        "classical_medicine_history": 418,
+        "classical_poetry_lit": 136,
+        "modern_formal_alignment": 1859,
+        "vernacular_dialogue": 197
+      },
+      "道": {
+        "classical_philosophy": 12560,
+        "classical_medicine_history": 1049,
+        "classical_poetry_lit": 784,
+        "modern_formal_alignment": 1002,
+        "vernacular_dialogue": 167
+      },
+      "花": {
+        "classical_philosophy": 187,
+        "classical_medicine_history": 9,
+        "classical_poetry_lit": 9,
+        "modern_formal_alignment": 16,
+        "vernacular_dialogue": 1
+      },
+      "白": {
+        "classical_philosophy": 3579,
+        "classical_medicine_history": 251,
+        "classical_poetry_lit": 74,
+        "modern_formal_alignment": 65,
+        "vernacular_dialogue": 5
+      },
+      "干": {
+        "classical_philosophy": 1242,
+        "classical_medicine_history": 336,
+        "classical_poetry_lit": 44,
+        "modern_formal_alignment": 140,
+        "vernacular_dialogue": 13
+      },
+      "别": {
+        "classical_philosophy": 4225,
+        "classical_medicine_history": 127,
+        "classical_poetry_lit": 63,
+        "modern_formal_alignment": 319,
+        "vernacular_dialogue": 57
+      },
+      "如": {
+        "classical_philosophy": 29938,
+        "classical_medicine_history": 1602,
+        "classical_poetry_lit": 490,
+        "modern_formal_alignment": 508,
+        "vernacular_dialogue": 201
+      }
+    },
+    "raw_counts": {
+      "通": {
+        "classical_philosophy": 3018,
+        "classical_medicine_history": 346,
+        "classical_poetry_lit": 124,
+        "modern_formal_alignment": 880,
+        "vernacular_dialogue": 83
+      },
+      "理": {
+        "classical_philosophy": 5061,
+        "classical_medicine_history": 214,
+        "classical_poetry_lit": 332,
+        "modern_formal_alignment": 2422,
+        "vernacular_dialogue": 504
+      },
+      "生": {
+        "classical_philosophy": 22514,
+        "classical_medicine_history": 1230,
+        "classical_poetry_lit": 806,
+        "modern_formal_alignment": 1568,
+        "vernacular_dialogue": 575
+      },
+      "打": {
+        "classical_philosophy": 150,
+        "classical_medicine_history": 0,
+        "classical_poetry_lit": 1,
+        "modern_formal_alignment": 90,
+        "vernacular_dialogue": 10
+      },
+      "开": {
+        "classical_philosophy": 81,
+        "classical_medicine_history": 6,
+        "classical_poetry_lit": 5,
+        "modern_formal_alignment": 689,
+        "vernacular_dialogue": 186
+      },
+      "合": {
+        "classical_philosophy": 2906,
+        "classical_medicine_history": 418,
+        "classical_poetry_lit": 136,
+        "modern_formal_alignment": 1859,
+        "vernacular_dialogue": 197
+      },
+      "道": {
+        "classical_philosophy": 12560,
+        "classical_medicine_history": 1049,
+        "classical_poetry_lit": 784,
+        "modern_formal_alignment": 1002,
+        "vernacular_dialogue": 167
+      },
+      "花": {
+        "classical_philosophy": 187,
+        "classical_medicine_history": 9,
+        "classical_poetry_lit": 9,
+        "modern_formal_alignment": 16,
+        "vernacular_dialogue": 1
+      },
+      "白": {
+        "classical_philosophy": 3579,
+        "classical_medicine_history": 251,
+        "classical_poetry_lit": 74,
+        "modern_formal_alignment": 65,
+        "vernacular_dialogue": 5
+      },
+      "干": {
+        "classical_philosophy": 355,
+        "classical_medicine_history": 180,
+        "classical_poetry_lit": 20,
+        "modern_formal_alignment": 130,
+        "vernacular_dialogue": 13
+      },
+      "别": {
+        "classical_philosophy": 205,
+        "classical_medicine_history": 31,
+        "classical_poetry_lit": 16,
+        "modern_formal_alignment": 319,
+        "vernacular_dialogue": 57
+      },
+      "如": {
+        "classical_philosophy": 29938,
+        "classical_medicine_history": 1602,
+        "classical_poetry_lit": 490,
+        "modern_formal_alignment": 508,
+        "vernacular_dialogue": 201
+      },
+      "開": {
+        "classical_philosophy": 931,
+        "classical_medicine_history": 102,
+        "classical_poetry_lit": 29,
+        "modern_formal_alignment": 11,
+        "vernacular_dialogue": 0
+      },
+      "別": {
+        "classical_philosophy": 4020,
+        "classical_medicine_history": 96,
+        "classical_poetry_lit": 47,
+        "modern_formal_alignment": 0,
+        "vernacular_dialogue": 0
+      },
+      "乾": {
+        "classical_philosophy": 729,
+        "classical_medicine_history": 133,
+        "classical_poetry_lit": 18,
+        "modern_formal_alignment": 10,
+        "vernacular_dialogue": 0
+      },
+      "幹": {
+        "classical_philosophy": 158,
+        "classical_medicine_history": 23,
+        "classical_poetry_lit": 6,
+        "modern_formal_alignment": 0,
+        "vernacular_dialogue": 0
+      }
+    },
+    "stratum_status": {
+      "通": {
+        "classical_philosophy": {
+          "canonical_count": 3018,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 346,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 124,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 880,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 83,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "理": {
+        "classical_philosophy": {
+          "canonical_count": 5061,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 214,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 332,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 2422,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 504,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "生": {
+        "classical_philosophy": {
+          "canonical_count": 22514,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 1230,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 806,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 1568,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 575,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "打": {
+        "classical_philosophy": {
+          "canonical_count": 150,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 0,
+          "status": "unmapped_yet",
+          "note": "依然未知 (0 hits in local corpus stratum; Rule 2 prohibits deadwood inference)"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 1,
+          "status": "unmapped_yet",
+          "note": "insufficient_sample / unmapped_yet (count=1 < min_domain_count=5)"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 90,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 10,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "开": {
+        "classical_philosophy": {
+          "canonical_count": 1012,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 108,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 34,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 700,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 186,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "合": {
+        "classical_philosophy": {
+          "canonical_count": 2906,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 418,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 136,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 1859,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 197,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "道": {
+        "classical_philosophy": {
+          "canonical_count": 12560,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 1049,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 784,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 1002,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 167,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "花": {
+        "classical_philosophy": {
+          "canonical_count": 187,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 9,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 9,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 16,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 1,
+          "status": "unmapped_yet",
+          "note": "insufficient_sample / unmapped_yet (count=1 < min_domain_count=5)"
+        }
+      },
+      "白": {
+        "classical_philosophy": {
+          "canonical_count": 3579,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 251,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 74,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 65,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 5,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "干": {
+        "classical_philosophy": {
+          "canonical_count": 1242,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 336,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 44,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 140,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 13,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "别": {
+        "classical_philosophy": {
+          "canonical_count": 4225,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 127,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 63,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 319,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 57,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      },
+      "如": {
+        "classical_philosophy": {
+          "canonical_count": 29938,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_medicine_history": {
+          "canonical_count": 1602,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "classical_poetry_lit": {
+          "canonical_count": 490,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "modern_formal_alignment": {
+          "canonical_count": 508,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        },
+        "vernacular_dialogue": {
+          "canonical_count": 201,
+          "status": "eligible",
+          "note": "meets min_domain_count"
+        }
+      }
+    },
+    "unmapped_yet_strata": [
+      {
+        "char": "打",
+        "domain": "classical_medicine_history",
+        "count": 0,
+        "status": "unmapped_yet",
+        "rule2_note": "依然未知 (0 hits in local corpus stratum; Rule 2 prohibits deadwood inference)"
+      },
+      {
+        "char": "打",
+        "domain": "classical_poetry_lit",
+        "count": 1,
+        "status": "unmapped_yet",
+        "rule2_note": "insufficient_sample / unmapped_yet (count=1 < min_domain_count=5)"
+      },
+      {
+        "char": "花",
+        "domain": "vernacular_dialogue",
+        "count": 1,
+        "status": "unmapped_yet",
+        "rule2_note": "insufficient_sample / unmapped_yet (count=1 < min_domain_count=5)"
+      }
+    ],
+    "gan_variant_counts": {
+      "classical_philosophy": {
+        "raw_干": 355,
+        "raw_乾": 729,
+        "raw_幹": 158,
+        "canonical_干_merged": 1242
+      },
+      "classical_medicine_history": {
+        "raw_干": 180,
+        "raw_乾": 133,
+        "raw_幹": 23,
+        "canonical_干_merged": 336
+      },
+      "classical_poetry_lit": {
+        "raw_干": 20,
+        "raw_乾": 18,
+        "raw_幹": 6,
+        "canonical_干_merged": 44
+      },
+      "modern_formal_alignment": {
+        "raw_干": 130,
+        "raw_乾": 10,
+        "raw_幹": 0,
+        "canonical_干_merged": 140
+      },
+      "vernacular_dialogue": {
+        "raw_干": 13,
+        "raw_乾": 0,
+        "raw_幹": 0,
+        "canonical_干_merged": 13
+      }
+    },
+    "trad_to_simp_mapping": {
+      "開": "开",
+      "別": "别",
+      "乾": "干",
+      "幹": "干"
+    }
+  },
+  "annotation_summary": {
+    "target_characters": 11,
+    "target_instances_total": 265,
+    "probe_如_instances": 24,
+    "failure_boundary_passages": 10
+  },
+  "prediction_1": {
+    "targets": {
+      "通": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.75,
+        "cv5_macro_f1": 0.750376,
+        "loo_accuracy": 0.708333,
+        "loo_macro_f1": 0.711111,
+        "null_cv5_accuracy_mean": 0.340278,
+        "cv5_accuracy_above_null": 0.409722,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.409974,
+        "H_norm_k_matched": 0.889594,
+        "null_H_norm_k_matched": 0.899872,
+        "excess_H_reduction_k_matched_bits": 0.016289,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.43776,
+            "H_norm_ratio": 0.907125,
+            "null_H_cond_bits_mean": 1.512748,
+            "null_H_norm_ratio_mean": 0.954437,
+            "excess_entropy_reduction_bits": 0.074988,
+            "null_empirical_p": 0.235294
+          },
+          "3": {
+            "H_cond_bits": 1.409974,
+            "H_norm_ratio": 0.889594,
+            "null_H_cond_bits_mean": 1.426263,
+            "null_H_norm_ratio_mean": 0.899872,
+            "excess_entropy_reduction_bits": 0.016289,
+            "null_empirical_p": 0.372549
+          },
+          "4": {
+            "H_cond_bits": 1.066394,
+            "H_norm_ratio": 0.67282,
+            "null_H_cond_bits_mean": 1.356416,
+            "null_H_norm_ratio_mean": 0.855803,
+            "excess_entropy_reduction_bits": 0.290021,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 0.952281,
+            "H_norm_ratio": 0.600823,
+            "null_H_cond_bits_mean": 1.245643,
+            "null_H_norm_ratio_mean": 0.785913,
+            "excess_entropy_reduction_bits": 0.293362,
+            "null_empirical_p": 0.039216
+          }
+        }
+      },
+      "理": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.625,
+        "cv5_macro_f1": 0.626634,
+        "loo_accuracy": 0.583333,
+        "loo_macro_f1": 0.583995,
+        "null_cv5_accuracy_mean": 0.340278,
+        "cv5_accuracy_above_null": 0.284722,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.483735,
+        "H_norm_k_matched": 0.936133,
+        "null_H_norm_k_matched": 0.908155,
+        "excess_H_reduction_k_matched_bits": -0.044344,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.574716,
+            "H_norm_ratio": 0.993535,
+            "null_H_cond_bits_mean": 1.524567,
+            "null_H_norm_ratio_mean": 0.961895,
+            "excess_entropy_reduction_bits": -0.050149,
+            "null_empirical_p": 1.0
+          },
+          "3": {
+            "H_cond_bits": 1.483735,
+            "H_norm_ratio": 0.936133,
+            "null_H_cond_bits_mean": 1.439391,
+            "null_H_norm_ratio_mean": 0.908155,
+            "excess_entropy_reduction_bits": -0.044344,
+            "null_empirical_p": 0.607843
+          },
+          "4": {
+            "H_cond_bits": 1.293148,
+            "H_norm_ratio": 0.815886,
+            "null_H_cond_bits_mean": 1.358277,
+            "null_H_norm_ratio_mean": 0.856977,
+            "excess_entropy_reduction_bits": 0.065129,
+            "null_empirical_p": 0.333333
+          },
+          "5": {
+            "H_cond_bits": 0.96747,
+            "H_norm_ratio": 0.610406,
+            "null_H_cond_bits_mean": 1.312188,
+            "null_H_norm_ratio_mean": 0.827898,
+            "excess_entropy_reduction_bits": 0.344718,
+            "null_empirical_p": 0.039216
+          }
+        }
+      },
+      "生": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.75,
+        "cv5_macro_f1": 0.742857,
+        "loo_accuracy": 0.75,
+        "loo_macro_f1": 0.742857,
+        "null_cv5_accuracy_mean": 0.348611,
+        "cv5_accuracy_above_null": 0.401389,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.276998,
+        "H_norm_k_matched": 0.805696,
+        "null_H_norm_k_matched": 0.917599,
+        "excess_H_reduction_k_matched_bits": 0.177363,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.499333,
+            "H_norm_ratio": 0.945974,
+            "null_H_cond_bits_mean": 1.531258,
+            "null_H_norm_ratio_mean": 0.966116,
+            "excess_entropy_reduction_bits": 0.031925,
+            "null_empirical_p": 0.372549
+          },
+          "3": {
+            "H_cond_bits": 1.276998,
+            "H_norm_ratio": 0.805696,
+            "null_H_cond_bits_mean": 1.454361,
+            "null_H_norm_ratio_mean": 0.917599,
+            "excess_entropy_reduction_bits": 0.177363,
+            "null_empirical_p": 0.039216
+          },
+          "4": {
+            "H_cond_bits": 1.306708,
+            "H_norm_ratio": 0.824441,
+            "null_H_cond_bits_mean": 1.385644,
+            "null_H_norm_ratio_mean": 0.874244,
+            "excess_entropy_reduction_bits": 0.078936,
+            "null_empirical_p": 0.196078
+          },
+          "5": {
+            "H_cond_bits": 1.004828,
+            "H_norm_ratio": 0.633976,
+            "null_H_cond_bits_mean": 1.275923,
+            "null_H_norm_ratio_mean": 0.805018,
+            "excess_entropy_reduction_bits": 0.271095,
+            "null_empirical_p": 0.039216
+          }
+        }
+      },
+      "打": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.708333,
+        "cv5_macro_f1": 0.705556,
+        "loo_accuracy": 0.708333,
+        "loo_macro_f1": 0.705556,
+        "null_cv5_accuracy_mean": 0.311111,
+        "cv5_accuracy_above_null": 0.397222,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 0.722951,
+        "H_norm_k_matched": 0.456131,
+        "null_H_norm_k_matched": 0.910828,
+        "excess_H_reduction_k_matched_bits": 0.720676,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.178548,
+            "H_norm_ratio": 0.743581,
+            "null_H_cond_bits_mean": 1.513876,
+            "null_H_norm_ratio_mean": 0.95515,
+            "excess_entropy_reduction_bits": 0.335328,
+            "null_empirical_p": 0.019608
+          },
+          "3": {
+            "H_cond_bits": 0.722951,
+            "H_norm_ratio": 0.456131,
+            "null_H_cond_bits_mean": 1.443628,
+            "null_H_norm_ratio_mean": 0.910828,
+            "excess_entropy_reduction_bits": 0.720676,
+            "null_empirical_p": 0.019608
+          },
+          "4": {
+            "H_cond_bits": 0.743801,
+            "H_norm_ratio": 0.469286,
+            "null_H_cond_bits_mean": 1.348655,
+            "null_H_norm_ratio_mean": 0.850907,
+            "excess_entropy_reduction_bits": 0.604855,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 0.710891,
+            "H_norm_ratio": 0.448523,
+            "null_H_cond_bits_mean": 1.282055,
+            "null_H_norm_ratio_mean": 0.808887,
+            "excess_entropy_reduction_bits": 0.571164,
+            "null_empirical_p": 0.019608
+          }
+        }
+      },
+      "开": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.625,
+        "cv5_macro_f1": 0.593434,
+        "loo_accuracy": 0.625,
+        "loo_macro_f1": 0.593434,
+        "null_cv5_accuracy_mean": 0.302778,
+        "cv5_accuracy_above_null": 0.322222,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.386061,
+        "H_norm_k_matched": 0.874507,
+        "null_H_norm_k_matched": 0.898821,
+        "excess_H_reduction_k_matched_bits": 0.038536,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.475792,
+            "H_norm_ratio": 0.931121,
+            "null_H_cond_bits_mean": 1.511152,
+            "null_H_norm_ratio_mean": 0.953431,
+            "excess_entropy_reduction_bits": 0.03536,
+            "null_empirical_p": 0.490196
+          },
+          "3": {
+            "H_cond_bits": 1.386061,
+            "H_norm_ratio": 0.874507,
+            "null_H_cond_bits_mean": 1.424597,
+            "null_H_norm_ratio_mean": 0.898821,
+            "excess_entropy_reduction_bits": 0.038536,
+            "null_empirical_p": 0.333333
+          },
+          "4": {
+            "H_cond_bits": 0.910353,
+            "H_norm_ratio": 0.574369,
+            "null_H_cond_bits_mean": 1.347416,
+            "null_H_norm_ratio_mean": 0.850125,
+            "excess_entropy_reduction_bits": 0.437063,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 1.137453,
+            "H_norm_ratio": 0.717653,
+            "null_H_cond_bits_mean": 1.325868,
+            "null_H_norm_ratio_mean": 0.836529,
+            "excess_entropy_reduction_bits": 0.188415,
+            "null_empirical_p": 0.098039
+          }
+        }
+      },
+      "合": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.708333,
+        "cv5_macro_f1": 0.705556,
+        "loo_accuracy": 0.708333,
+        "loo_macro_f1": 0.705556,
+        "null_cv5_accuracy_mean": 0.298611,
+        "cv5_accuracy_above_null": 0.409722,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.436016,
+        "H_norm_k_matched": 0.906025,
+        "null_H_norm_k_matched": 0.916779,
+        "excess_H_reduction_k_matched_bits": 0.017044,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.491678,
+            "H_norm_ratio": 0.941144,
+            "null_H_cond_bits_mean": 1.521554,
+            "null_H_norm_ratio_mean": 0.959994,
+            "excess_entropy_reduction_bits": 0.029876,
+            "null_empirical_p": 0.392157
+          },
+          "3": {
+            "H_cond_bits": 1.436016,
+            "H_norm_ratio": 0.906025,
+            "null_H_cond_bits_mean": 1.453061,
+            "null_H_norm_ratio_mean": 0.916779,
+            "excess_entropy_reduction_bits": 0.017044,
+            "null_empirical_p": 0.431373
+          },
+          "4": {
+            "H_cond_bits": 1.204521,
+            "H_norm_ratio": 0.759968,
+            "null_H_cond_bits_mean": 1.312102,
+            "null_H_norm_ratio_mean": 0.827844,
+            "excess_entropy_reduction_bits": 0.107581,
+            "null_empirical_p": 0.235294
+          },
+          "5": {
+            "H_cond_bits": 0.96747,
+            "H_norm_ratio": 0.610406,
+            "null_H_cond_bits_mean": 1.282658,
+            "null_H_norm_ratio_mean": 0.809267,
+            "excess_entropy_reduction_bits": 0.315188,
+            "null_empirical_p": 0.019608
+          }
+        }
+      },
+      "道": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.458333,
+        "cv5_macro_f1": 0.470923,
+        "loo_accuracy": 0.541667,
+        "loo_macro_f1": 0.551821,
+        "null_cv5_accuracy_mean": 0.336111,
+        "cv5_accuracy_above_null": 0.122222,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.421904,
+        "H_norm_k_matched": 0.897122,
+        "null_H_norm_k_matched": 0.908567,
+        "excess_H_reduction_k_matched_bits": 0.018141,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.374925,
+            "H_norm_ratio": 0.867481,
+            "null_H_cond_bits_mean": 1.5274,
+            "null_H_norm_ratio_mean": 0.963682,
+            "excess_entropy_reduction_bits": 0.152474,
+            "null_empirical_p": 0.058824
+          },
+          "3": {
+            "H_cond_bits": 1.421904,
+            "H_norm_ratio": 0.897122,
+            "null_H_cond_bits_mean": 1.440045,
+            "null_H_norm_ratio_mean": 0.908567,
+            "excess_entropy_reduction_bits": 0.018141,
+            "null_empirical_p": 0.372549
+          },
+          "4": {
+            "H_cond_bits": 1.365454,
+            "H_norm_ratio": 0.861506,
+            "null_H_cond_bits_mean": 1.346856,
+            "null_H_norm_ratio_mean": 0.849772,
+            "excess_entropy_reduction_bits": -0.018598,
+            "null_empirical_p": 0.509804
+          },
+          "5": {
+            "H_cond_bits": 0.854427,
+            "H_norm_ratio": 0.539083,
+            "null_H_cond_bits_mean": 1.255465,
+            "null_H_norm_ratio_mean": 0.79211,
+            "excess_entropy_reduction_bits": 0.401038,
+            "null_empirical_p": 0.019608
+          }
+        }
+      },
+      "花": {
+        "n_instances": 25,
+        "n_senses": 4,
+        "H_marginal_bits": 1.986961,
+        "cv5_accuracy": 0.68,
+        "cv5_macro_f1": 0.697511,
+        "loo_accuracy": 0.72,
+        "loo_macro_f1": 0.739177,
+        "null_cv5_accuracy_mean": 0.270667,
+        "cv5_accuracy_above_null": 0.409333,
+        "k_matched": 4,
+        "H_cond_k_matched_bits": 1.251954,
+        "H_norm_k_matched": 0.630085,
+        "null_H_norm_k_matched": 0.852966,
+        "excess_H_reduction_k_matched_bits": 0.442855,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.706201,
+            "H_norm_ratio": 0.858699,
+            "null_H_cond_bits_mean": 1.87119,
+            "null_H_norm_ratio_mean": 0.941735,
+            "excess_entropy_reduction_bits": 0.164989,
+            "null_empirical_p": 0.117647
+          },
+          "3": {
+            "H_cond_bits": 1.28,
+            "H_norm_ratio": 0.6442,
+            "null_H_cond_bits_mean": 1.781976,
+            "null_H_norm_ratio_mean": 0.896835,
+            "excess_entropy_reduction_bits": 0.501976,
+            "null_empirical_p": 0.019608
+          },
+          "4": {
+            "H_cond_bits": 1.251954,
+            "H_norm_ratio": 0.630085,
+            "null_H_cond_bits_mean": 1.69481,
+            "null_H_norm_ratio_mean": 0.852966,
+            "excess_entropy_reduction_bits": 0.442855,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 1.234831,
+            "H_norm_ratio": 0.621467,
+            "null_H_cond_bits_mean": 1.553071,
+            "null_H_norm_ratio_mean": 0.781631,
+            "excess_entropy_reduction_bits": 0.31824,
+            "null_empirical_p": 0.058824
+          }
+        }
+      },
+      "白": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.708333,
+        "cv5_macro_f1": 0.698413,
+        "loo_accuracy": 0.666667,
+        "loo_macro_f1": 0.655123,
+        "null_cv5_accuracy_mean": 0.336111,
+        "cv5_accuracy_above_null": 0.372222,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.020922,
+        "H_norm_k_matched": 0.64413,
+        "null_H_norm_k_matched": 0.888468,
+        "excess_H_reduction_k_matched_bits": 0.387266,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.459148,
+            "H_norm_ratio": 0.92062,
+            "null_H_cond_bits_mean": 1.497888,
+            "null_H_norm_ratio_mean": 0.945062,
+            "excess_entropy_reduction_bits": 0.03874,
+            "null_empirical_p": 0.294118
+          },
+          "3": {
+            "H_cond_bits": 1.020922,
+            "H_norm_ratio": 0.64413,
+            "null_H_cond_bits_mean": 1.408188,
+            "null_H_norm_ratio_mean": 0.888468,
+            "excess_entropy_reduction_bits": 0.387266,
+            "null_empirical_p": 0.039216
+          },
+          "4": {
+            "H_cond_bits": 0.96747,
+            "H_norm_ratio": 0.610406,
+            "null_H_cond_bits_mean": 1.367028,
+            "null_H_norm_ratio_mean": 0.862499,
+            "excess_entropy_reduction_bits": 0.399558,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 0.786691,
+            "H_norm_ratio": 0.496347,
+            "null_H_cond_bits_mean": 1.297212,
+            "null_H_norm_ratio_mean": 0.81845,
+            "excess_entropy_reduction_bits": 0.510521,
+            "null_empirical_p": 0.019608
+          }
+        }
+      },
+      "干": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.625,
+        "cv5_macro_f1": 0.598413,
+        "loo_accuracy": 0.625,
+        "loo_macro_f1": 0.598413,
+        "null_cv5_accuracy_mean": 0.340278,
+        "cv5_accuracy_above_null": 0.284722,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.35792,
+        "H_norm_k_matched": 0.856752,
+        "null_H_norm_k_matched": 0.921095,
+        "excess_H_reduction_k_matched_bits": 0.101981,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.543443,
+            "H_norm_ratio": 0.973804,
+            "null_H_cond_bits_mean": 1.514144,
+            "null_H_norm_ratio_mean": 0.955319,
+            "excess_entropy_reduction_bits": -0.029299,
+            "null_empirical_p": 0.941176
+          },
+          "3": {
+            "H_cond_bits": 1.35792,
+            "H_norm_ratio": 0.856752,
+            "null_H_cond_bits_mean": 1.459901,
+            "null_H_norm_ratio_mean": 0.921095,
+            "excess_entropy_reduction_bits": 0.101981,
+            "null_empirical_p": 0.215686
+          },
+          "4": {
+            "H_cond_bits": 1.358588,
+            "H_norm_ratio": 0.857173,
+            "null_H_cond_bits_mean": 1.349965,
+            "null_H_norm_ratio_mean": 0.851733,
+            "excess_entropy_reduction_bits": -0.008623,
+            "null_empirical_p": 0.470588
+          },
+          "5": {
+            "H_cond_bits": 1.228498,
+            "H_norm_ratio": 0.775096,
+            "null_H_cond_bits_mean": 1.265677,
+            "null_H_norm_ratio_mean": 0.798553,
+            "excess_entropy_reduction_bits": 0.037179,
+            "null_empirical_p": 0.333333
+          }
+        }
+      },
+      "别": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.625,
+        "cv5_macro_f1": 0.625608,
+        "loo_accuracy": 0.708333,
+        "loo_macro_f1": 0.709967,
+        "null_cv5_accuracy_mean": 0.325,
+        "cv5_accuracy_above_null": 0.3,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.487896,
+        "H_norm_k_matched": 0.938758,
+        "null_H_norm_k_matched": 0.894902,
+        "excess_H_reduction_k_matched_bits": -0.06951,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.282006,
+            "H_norm_ratio": 0.808856,
+            "null_H_cond_bits_mean": 1.525241,
+            "null_H_norm_ratio_mean": 0.96232,
+            "excess_entropy_reduction_bits": 0.243235,
+            "null_empirical_p": 0.058824
+          },
+          "3": {
+            "H_cond_bits": 1.487896,
+            "H_norm_ratio": 0.938758,
+            "null_H_cond_bits_mean": 1.418387,
+            "null_H_norm_ratio_mean": 0.894902,
+            "excess_entropy_reduction_bits": -0.06951,
+            "null_empirical_p": 0.72549
+          },
+          "4": {
+            "H_cond_bits": 1.201205,
+            "H_norm_ratio": 0.757876,
+            "null_H_cond_bits_mean": 1.376161,
+            "null_H_norm_ratio_mean": 0.868261,
+            "excess_entropy_reduction_bits": 0.174956,
+            "null_empirical_p": 0.078431
+          },
+          "5": {
+            "H_cond_bits": 1.358588,
+            "H_norm_ratio": 0.857173,
+            "null_H_cond_bits_mean": 1.308183,
+            "null_H_norm_ratio_mean": 0.825372,
+            "excess_entropy_reduction_bits": -0.050405,
+            "null_empirical_p": 0.705882
+          }
+        }
+      }
+    },
+    "boundary_probe_如": {
+      "n_instances": 24,
+      "n_senses": 3,
+      "H_marginal_bits": 1.584963,
+      "cv5_accuracy": 0.833333,
+      "cv5_macro_f1": 0.838095,
+      "loo_accuracy": 0.75,
+      "loo_macro_f1": 0.757143,
+      "null_cv5_accuracy_mean": 0.325,
+      "cv5_accuracy_above_null": 0.508333,
+      "k_matched": 3,
+      "H_cond_k_matched_bits": 1.294225,
+      "H_norm_k_matched": 0.816565,
+      "null_H_norm_k_matched": 0.906602,
+      "excess_H_reduction_k_matched_bits": 0.142706,
+      "kmeans_by_k": {
+        "2": {
+          "H_cond_bits": 1.552433,
+          "H_norm_ratio": 0.979476,
+          "null_H_cond_bits_mean": 1.490193,
+          "null_H_norm_ratio_mean": 0.940207,
+          "excess_entropy_reduction_bits": -0.06224,
+          "null_empirical_p": 0.882353
+        },
+        "3": {
+          "H_cond_bits": 1.294225,
+          "H_norm_ratio": 0.816565,
+          "null_H_cond_bits_mean": 1.436931,
+          "null_H_norm_ratio_mean": 0.906602,
+          "excess_entropy_reduction_bits": 0.142706,
+          "null_empirical_p": 0.117647
+        },
+        "4": {
+          "H_cond_bits": 0.689798,
+          "H_norm_ratio": 0.435214,
+          "null_H_cond_bits_mean": 1.382427,
+          "null_H_norm_ratio_mean": 0.872214,
+          "excess_entropy_reduction_bits": 0.692629,
+          "null_empirical_p": 0.019608
+        },
+        "5": {
+          "H_cond_bits": 0.783197,
+          "H_norm_ratio": 0.494142,
+          "null_H_cond_bits_mean": 1.278747,
+          "null_H_norm_ratio_mean": 0.806799,
+          "excess_entropy_reduction_bits": 0.495549,
+          "null_empirical_p": 0.019608
+        }
+      }
+    },
+    "window_ablation": {
+      "1": {
+        "window": 1,
+        "mean_cv5_accuracy_all11": 0.675606,
+        "mean_cv5_accuracy_poly": 0.666667,
+        "mean_cv5_accuracy_hom": 0.69125,
+        "mean_H_norm_all11": 0.752893,
+        "per_char": {
+          "通": {
+            "cv5_accuracy": 0.75,
+            "cv5_macro_f1": 0.742857,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.735664
+          },
+          "理": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.710517,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.76186
+          },
+          "生": {
+            "cv5_accuracy": 0.75,
+            "cv5_macro_f1": 0.742857,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.775173
+          },
+          "打": {
+            "cv5_accuracy": 0.75,
+            "cv5_macro_f1": 0.750361,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.59124
+          },
+          "开": {
+            "cv5_accuracy": 0.5,
+            "cv5_macro_f1": 0.412698,
+            "loo_accuracy": 0.5,
+            "H_norm_k_matched": 0.869563
+          },
+          "合": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.65404,
+            "loo_accuracy": 0.666667,
+            "H_norm_k_matched": 0.746768
+          },
+          "道": {
+            "cv5_accuracy": 0.541667,
+            "cv5_macro_f1": 0.511111,
+            "loo_accuracy": 0.625,
+            "H_norm_k_matched": 0.777916
+          },
+          "花": {
+            "cv5_accuracy": 0.64,
+            "cv5_macro_f1": 0.656341,
+            "loo_accuracy": 0.64,
+            "H_norm_k_matched": 0.6672
+          },
+          "白": {
+            "cv5_accuracy": 0.833333,
+            "cv5_macro_f1": 0.822222,
+            "loo_accuracy": 0.833333,
+            "H_norm_k_matched": 0.716393
+          },
+          "干": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.551795,
+            "loo_accuracy": 0.583333,
+            "H_norm_k_matched": 0.862125
+          },
+          "别": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.710517,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.777916
+          }
+        }
+      },
+      "2": {
+        "window": 2,
+        "mean_cv5_accuracy_all11": 0.671212,
+        "mean_cv5_accuracy_poly": 0.660714,
+        "mean_cv5_accuracy_hom": 0.689583,
+        "mean_H_norm_all11": 0.732422,
+        "per_char": {
+          "通": {
+            "cv5_accuracy": 0.75,
+            "cv5_macro_f1": 0.742857,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.63093
+          },
+          "理": {
+            "cv5_accuracy": 0.625,
+            "cv5_macro_f1": 0.617374,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.68028
+          },
+          "生": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.659234,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.80155
+          },
+          "打": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.64127,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.456131
+          },
+          "开": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.64127,
+            "loo_accuracy": 0.666667,
+            "H_norm_k_matched": 0.862125
+          },
+          "合": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.705556,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.813912
+          },
+          "道": {
+            "cv5_accuracy": 0.541667,
+            "cv5_macro_f1": 0.547233,
+            "loo_accuracy": 0.541667,
+            "H_norm_k_matched": 0.989389
+          },
+          "花": {
+            "cv5_accuracy": 0.8,
+            "cv5_macro_f1": 0.807317,
+            "loo_accuracy": 0.8,
+            "H_norm_k_matched": 0.608482
+          },
+          "白": {
+            "cv5_accuracy": 0.791667,
+            "cv5_macro_f1": 0.781562,
+            "loo_accuracy": 0.791667,
+            "H_norm_k_matched": 0.583336
+          },
+          "干": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.546032,
+            "loo_accuracy": 0.583333,
+            "H_norm_k_matched": 0.894845
+          },
+          "别": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.586081,
+            "loo_accuracy": 0.666667,
+            "H_norm_k_matched": 0.735664
+          }
+        }
+      },
+      "5": {
+        "window": 5,
+        "mean_cv5_accuracy_all11": 0.641364,
+        "mean_cv5_accuracy_poly": 0.625,
+        "mean_cv5_accuracy_hom": 0.67,
+        "mean_H_norm_all11": 0.819989,
+        "per_char": {
+          "通": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.711111,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.813646
+          },
+          "理": {
+            "cv5_accuracy": 0.541667,
+            "cv5_macro_f1": 0.537618,
+            "loo_accuracy": 0.583333,
+            "H_norm_k_matched": 0.829452
+          },
+          "生": {
+            "cv5_accuracy": 0.75,
+            "cv5_macro_f1": 0.742857,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.869142
+          },
+          "打": {
+            "cv5_accuracy": 0.625,
+            "cv5_macro_f1": 0.6,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.551898
+          },
+          "开": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.556506,
+            "loo_accuracy": 0.625,
+            "H_norm_k_matched": 0.826229
+          },
+          "合": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.668043,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.918488
+          },
+          "道": {
+            "cv5_accuracy": 0.5,
+            "cv5_macro_f1": 0.511243,
+            "loo_accuracy": 0.541667,
+            "H_norm_k_matched": 0.853336
+          },
+          "花": {
+            "cv5_accuracy": 0.68,
+            "cv5_macro_f1": 0.697511,
+            "loo_accuracy": 0.72,
+            "H_norm_k_matched": 0.751919
+          },
+          "白": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.655123,
+            "loo_accuracy": 0.666667,
+            "H_norm_k_matched": 0.80691
+          },
+          "干": {
+            "cv5_accuracy": 0.625,
+            "cv5_macro_f1": 0.598413,
+            "loo_accuracy": 0.625,
+            "H_norm_k_matched": 0.901001
+          },
+          "别": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.709967,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.897855
+          }
+        }
+      },
+      "10": {
+        "window": 10,
+        "mean_cv5_accuracy_all11": 0.622879,
+        "mean_cv5_accuracy_poly": 0.613095,
+        "mean_cv5_accuracy_hom": 0.64,
+        "mean_H_norm_all11": 0.81292,
+        "per_char": {
+          "通": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.707516,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.92172
+          },
+          "理": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.579285,
+            "loo_accuracy": 0.625,
+            "H_norm_k_matched": 0.76612
+          },
+          "生": {
+            "cv5_accuracy": 0.583333,
+            "cv5_macro_f1": 0.579739,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.878118
+          },
+          "打": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.704365,
+            "loo_accuracy": 0.708333,
+            "H_norm_k_matched": 0.758555
+          },
+          "开": {
+            "cv5_accuracy": 0.541667,
+            "cv5_macro_f1": 0.519444,
+            "loo_accuracy": 0.5,
+            "H_norm_k_matched": 0.748972
+          },
+          "合": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.666667,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.851389
+          },
+          "道": {
+            "cv5_accuracy": 0.5,
+            "cv5_macro_f1": 0.511111,
+            "loo_accuracy": 0.583333,
+            "H_norm_k_matched": 0.957078
+          },
+          "花": {
+            "cv5_accuracy": 0.56,
+            "cv5_macro_f1": 0.522917,
+            "loo_accuracy": 0.56,
+            "H_norm_k_matched": 0.644987
+          },
+          "白": {
+            "cv5_accuracy": 0.708333,
+            "cv5_macro_f1": 0.697222,
+            "loo_accuracy": 0.666667,
+            "H_norm_k_matched": 0.776875
+          },
+          "干": {
+            "cv5_accuracy": 0.625,
+            "cv5_macro_f1": 0.592019,
+            "loo_accuracy": 0.625,
+            "H_norm_k_matched": 0.921648
+          },
+          "别": {
+            "cv5_accuracy": 0.666667,
+            "cv5_macro_f1": 0.658312,
+            "loo_accuracy": 0.75,
+            "H_norm_k_matched": 0.716661
+          }
+        }
+      }
+    }
+  },
+  "prediction_2": {
+    "targets": {
+      "通": {
+        "total_corpus_occurrences": 4447,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.234337,
+        "rho_tilde_1": 0.042921,
+        "mean_pairwise_cosine": 0.032902,
+        "lodo_transfer_cosine": 0.063195,
+        "parallel_shift_alignment": 0.099518,
+        "singular_values": [
+          1.082443,
+          1.024234,
+          0.996116,
+          0.973575,
+          0.91606
+        ],
+        "rho_1_svd32": 0.435996,
+        "rho_tilde_1_svd32": 0.294995,
+        "mean_pairwise_cosine_svd32": 0.267463,
+        "null_rho_tilde_1_mean": 0.030793,
+        "null_mean_pairwise_cosine_mean": 0.023114,
+        "null_lodo_transfer_cosine_mean": 0.044948,
+        "excess_rho_tilde_1_over_null": 0.012128,
+        "excess_pairwise_cosine_over_null": 0.009788,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "理": {
+        "total_corpus_occurrences": 8511,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.232501,
+        "rho_tilde_1": 0.040627,
+        "mean_pairwise_cosine": 0.037369,
+        "lodo_transfer_cosine": 0.070997,
+        "parallel_shift_alignment": 0.099408,
+        "singular_values": [
+          1.078196,
+          1.048606,
+          0.986026,
+          0.957019,
+          0.921838
+        ],
+        "rho_1_svd32": 0.422261,
+        "rho_tilde_1_svd32": 0.277826,
+        "mean_pairwise_cosine_svd32": 0.233704,
+        "null_rho_tilde_1_mean": 0.029498,
+        "null_mean_pairwise_cosine_mean": 0.022086,
+        "null_lodo_transfer_cosine_mean": 0.042987,
+        "excess_rho_tilde_1_over_null": 0.011129,
+        "excess_pairwise_cosine_over_null": 0.015283,
+        "null_empirical_p_rho_tilde_1": 0.024691
+      },
+      "生": {
+        "total_corpus_occurrences": 26670,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.244538,
+        "rho_tilde_1": 0.055672,
+        "mean_pairwise_cosine": 0.032644,
+        "lodo_transfer_cosine": 0.063265,
+        "parallel_shift_alignment": 0.126812,
+        "singular_values": [
+          1.105752,
+          1.023108,
+          0.997678,
+          0.977766,
+          0.882708
+        ],
+        "rho_1_svd32": 0.427526,
+        "rho_tilde_1_svd32": 0.284408,
+        "mean_pairwise_cosine_svd32": 0.227495,
+        "null_rho_tilde_1_mean": 0.030181,
+        "null_mean_pairwise_cosine_mean": 0.022504,
+        "null_lodo_transfer_cosine_mean": 0.043796,
+        "excess_rho_tilde_1_over_null": 0.025491,
+        "excess_pairwise_cosine_over_null": 0.01014,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "打": {
+        "total_corpus_occurrences": 251,
+        "eligible_domains": [
+          "classical_philosophy",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [
+          {
+            "domain": "classical_medicine_history",
+            "count": 0,
+            "status": "unmapped_yet",
+            "note": "依然未知 (count=0)"
+          },
+          {
+            "domain": "classical_poetry_lit",
+            "count": 1,
+            "status": "unmapped_yet",
+            "note": "insufficient_sample (< 5)"
+          }
+        ],
+        "m_domains": 3,
+        "status": "evaluated",
+        "rho_1": 0.377623,
+        "rho_tilde_1": 0.066435,
+        "mean_pairwise_cosine": 0.049671,
+        "lodo_transfer_cosine": 0.069733,
+        "parallel_shift_alignment": 0.050701,
+        "singular_values": [
+          1.064363,
+          0.999899,
+          0.931306
+        ],
+        "rho_1_svd32": 0.544278,
+        "rho_tilde_1_svd32": 0.316417,
+        "mean_pairwise_cosine_svd32": 0.239052,
+        "null_rho_tilde_1_mean": 0.054462,
+        "null_mean_pairwise_cosine_mean": 0.041123,
+        "null_lodo_transfer_cosine_mean": 0.057765,
+        "excess_rho_tilde_1_over_null": 0.011973,
+        "excess_pairwise_cosine_over_null": 0.008548,
+        "null_empirical_p_rho_tilde_1": 0.061728
+      },
+      "开": {
+        "total_corpus_occurrences": 2040,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.238304,
+        "rho_tilde_1": 0.04788,
+        "mean_pairwise_cosine": 0.03241,
+        "lodo_transfer_cosine": 0.062542,
+        "parallel_shift_alignment": 0.094946,
+        "singular_values": [
+          1.091568,
+          1.019017,
+          0.995737,
+          0.981645,
+          0.902753
+        ],
+        "rho_1_svd32": 0.388363,
+        "rho_tilde_1_svd32": 0.235454,
+        "mean_pairwise_cosine_svd32": 0.17464,
+        "null_rho_tilde_1_mean": 0.029934,
+        "null_mean_pairwise_cosine_mean": 0.022848,
+        "null_lodo_transfer_cosine_mean": 0.044412,
+        "excess_rho_tilde_1_over_null": 0.017946,
+        "excess_pairwise_cosine_over_null": 0.009562,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "合": {
+        "total_corpus_occurrences": 5508,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.233567,
+        "rho_tilde_1": 0.041959,
+        "mean_pairwise_cosine": 0.034661,
+        "lodo_transfer_cosine": 0.066201,
+        "parallel_shift_alignment": 0.107257,
+        "singular_values": [
+          1.080665,
+          1.038175,
+          0.988506,
+          0.968381,
+          0.916215
+        ],
+        "rho_1_svd32": 0.409682,
+        "rho_tilde_1_svd32": 0.262102,
+        "mean_pairwise_cosine_svd32": 0.236554,
+        "null_rho_tilde_1_mean": 0.031567,
+        "null_mean_pairwise_cosine_mean": 0.023682,
+        "null_lodo_transfer_cosine_mean": 0.046018,
+        "excess_rho_tilde_1_over_null": 0.010392,
+        "excess_pairwise_cosine_over_null": 0.010979,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "道": {
+        "total_corpus_occurrences": 15519,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.233805,
+        "rho_tilde_1": 0.042256,
+        "mean_pairwise_cosine": 0.040292,
+        "lodo_transfer_cosine": 0.076187,
+        "parallel_shift_alignment": 0.108677,
+        "singular_values": [
+          1.081214,
+          1.048732,
+          0.975485,
+          0.963338,
+          0.922793
+        ],
+        "rho_1_svd32": 0.463933,
+        "rho_tilde_1_svd32": 0.329917,
+        "mean_pairwise_cosine_svd32": 0.316653,
+        "null_rho_tilde_1_mean": 0.030843,
+        "null_mean_pairwise_cosine_mean": 0.023352,
+        "null_lodo_transfer_cosine_mean": 0.04538,
+        "excess_rho_tilde_1_over_null": 0.011413,
+        "excess_pairwise_cosine_over_null": 0.01694,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "花": {
+        "total_corpus_occurrences": 222,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment"
+        ],
+        "unmapped_yet_domains": [
+          {
+            "domain": "vernacular_dialogue",
+            "count": 1,
+            "status": "unmapped_yet",
+            "note": "insufficient_sample (< 5)"
+          }
+        ],
+        "m_domains": 4,
+        "status": "evaluated",
+        "rho_1": 0.261961,
+        "rho_tilde_1": 0.015948,
+        "mean_pairwise_cosine": 0.013268,
+        "lodo_transfer_cosine": 0.022749,
+        "parallel_shift_alignment": 0.019032,
+        "singular_values": [
+          1.023643,
+          0.999997,
+          0.997887,
+          0.977949
+        ],
+        "rho_1_svd32": 0.279573,
+        "rho_tilde_1_svd32": 0.039431,
+        "mean_pairwise_cosine_svd32": 0.034542,
+        "null_rho_tilde_1_mean": 0.013486,
+        "null_mean_pairwise_cosine_mean": 0.011404,
+        "null_lodo_transfer_cosine_mean": 0.01955,
+        "excess_rho_tilde_1_over_null": 0.002462,
+        "excess_pairwise_cosine_over_null": 0.001864,
+        "null_empirical_p_rho_tilde_1": 0.222222
+      },
+      "白": {
+        "total_corpus_occurrences": 3974,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.234296,
+        "rho_tilde_1": 0.04287,
+        "mean_pairwise_cosine": 0.04115,
+        "lodo_transfer_cosine": 0.077781,
+        "parallel_shift_alignment": 0.039866,
+        "singular_values": [
+          1.082349,
+          1.038102,
+          0.986045,
+          0.957886,
+          0.92792
+        ],
+        "rho_1_svd32": 0.338427,
+        "rho_tilde_1_svd32": 0.173034,
+        "mean_pairwise_cosine_svd32": 0.167001,
+        "null_rho_tilde_1_mean": 0.031345,
+        "null_mean_pairwise_cosine_mean": 0.023693,
+        "null_lodo_transfer_cosine_mean": 0.046031,
+        "excess_rho_tilde_1_over_null": 0.011525,
+        "excess_pairwise_cosine_over_null": 0.017457,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "干": {
+        "total_corpus_occurrences": 1768,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.235498,
+        "rho_tilde_1": 0.044373,
+        "mean_pairwise_cosine": 0.04107,
+        "lodo_transfer_cosine": 0.077611,
+        "parallel_shift_alignment": 0.054958,
+        "singular_values": [
+          1.085123,
+          1.049051,
+          0.977159,
+          0.963925,
+          0.915429
+        ],
+        "rho_1_svd32": 0.376629,
+        "rho_tilde_1_svd32": 0.220786,
+        "mean_pairwise_cosine_svd32": 0.216268,
+        "null_rho_tilde_1_mean": 0.030919,
+        "null_mean_pairwise_cosine_mean": 0.023373,
+        "null_lodo_transfer_cosine_mean": 0.045421,
+        "excess_rho_tilde_1_over_null": 0.013454,
+        "excess_pairwise_cosine_over_null": 0.017697,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "别": {
+        "total_corpus_occurrences": 4790,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.234644,
+        "rho_tilde_1": 0.043305,
+        "mean_pairwise_cosine": 0.031814,
+        "lodo_transfer_cosine": 0.061348,
+        "parallel_shift_alignment": 0.059411,
+        "singular_values": [
+          1.083152,
+          1.016066,
+          0.999787,
+          0.977668,
+          0.915961
+        ],
+        "rho_1_svd32": 0.390832,
+        "rho_tilde_1_svd32": 0.238541,
+        "mean_pairwise_cosine_svd32": 0.162766,
+        "null_rho_tilde_1_mean": 0.03075,
+        "null_mean_pairwise_cosine_mean": 0.023112,
+        "null_lodo_transfer_cosine_mean": 0.04493,
+        "excess_rho_tilde_1_over_null": 0.012555,
+        "excess_pairwise_cosine_over_null": 0.008702,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      }
+    },
+    "boundary_probe_如": {
+      "total_corpus_occurrences": 32725,
+      "eligible_domains": [
+        "classical_philosophy",
+        "classical_medicine_history",
+        "classical_poetry_lit",
+        "modern_formal_alignment",
+        "vernacular_dialogue"
+      ],
+      "unmapped_yet_domains": [],
+      "m_domains": 5,
+      "status": "evaluated",
+      "rho_1": 0.239812,
+      "rho_tilde_1": 0.049765,
+      "mean_pairwise_cosine": 0.030902,
+      "lodo_transfer_cosine": 0.059878,
+      "parallel_shift_alignment": 0.129673,
+      "singular_values": [
+        1.095015,
+        1.0246,
+        0.998697,
+        0.973951,
+        0.897306
+      ],
+      "rho_1_svd32": 0.401975,
+      "rho_tilde_1_svd32": 0.252468,
+      "mean_pairwise_cosine_svd32": 0.210188,
+      "null_rho_tilde_1_mean": 0.029675,
+      "null_mean_pairwise_cosine_mean": 0.022506,
+      "null_lodo_transfer_cosine_mean": 0.043787,
+      "excess_rho_tilde_1_over_null": 0.02009,
+      "excess_pairwise_cosine_over_null": 0.008396,
+      "null_empirical_p_rho_tilde_1": 0.012346
+    }
+  },
+  "statistical_tests": {
+    "prediction_1_cv5_accuracy": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.660714,
+      "hom_mean": 0.659583,
+      "mean_diff_poly_minus_hom": 0.001131,
+      "perm_p_one_sided": 0.484848,
+      "perm_p_two_sided": 1.0,
+      "mwu_U": 17.0,
+      "mwu_rank_biserial_r": 0.214286,
+      "mwu_p_one_sided": 0.348485,
+      "mwu_p_two_sided": 0.69697
+    },
+    "prediction_1_loo_accuracy": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.660714,
+      "hom_mean": 0.68,
+      "mean_diff_poly_minus_hom": -0.019286,
+      "perm_p_one_sided": 0.712121,
+      "perm_p_two_sided": 0.609091,
+      "mwu_U": 12.0,
+      "mwu_rank_biserial_r": -0.142857,
+      "mwu_p_one_sided": 0.672727,
+      "mwu_p_two_sided": 0.787879
+    },
+    "prediction_1_H_norm_k_matched": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "less",
+      "poly_mean": 0.823601,
+      "hom_mean": 0.767431,
+      "mean_diff_poly_minus_hom": 0.05617,
+      "perm_p_one_sided": 0.721212,
+      "perm_p_two_sided": 0.560606,
+      "mwu_U": 17.0,
+      "mwu_rank_biserial_r": 0.214286,
+      "mwu_p_one_sided": 0.736364,
+      "mwu_p_two_sided": 0.648485
+    },
+    "prediction_2_rho_tilde_1": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.04825,
+      "hom_mean": 0.036624,
+      "mean_diff_poly_minus_hom": 0.011626,
+      "perm_p_one_sided": 0.106061,
+      "perm_p_two_sided": 0.178788,
+      "mwu_U": 17.0,
+      "mwu_rank_biserial_r": 0.214286,
+      "mwu_p_one_sided": 0.324242,
+      "mwu_p_two_sided": 0.648485
+    },
+    "prediction_2_raw_rho_1": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.256382,
+      "hom_mean": 0.2416,
+      "mean_diff_poly_minus_hom": 0.014782,
+      "perm_p_one_sided": 0.487879,
+      "perm_p_two_sided": 0.851515,
+      "mwu_U": 11.0,
+      "mwu_rank_biserial_r": -0.214286,
+      "mwu_p_one_sided": 0.736364,
+      "mwu_p_two_sided": 0.648485
+    },
+    "prediction_2_mean_pairwise_cosine": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.037136,
+      "hom_mean": 0.031825,
+      "mean_diff_poly_minus_hom": 0.00531,
+      "perm_p_one_sided": 0.218182,
+      "perm_p_two_sided": 0.430303,
+      "mwu_U": 16.0,
+      "mwu_rank_biserial_r": 0.142857,
+      "mwu_p_one_sided": 0.393939,
+      "mwu_p_two_sided": 0.787879
+    },
+    "prediction_2_lodo_transfer_cosine": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.067446,
+      "hom_mean": 0.059872,
+      "mean_diff_poly_minus_hom": 0.007573,
+      "perm_p_one_sided": 0.30303,
+      "perm_p_two_sided": 0.563636,
+      "mwu_U": 14.0,
+      "mwu_rank_biserial_r": 0.0,
+      "mwu_p_one_sided": 0.536364,
+      "mwu_p_two_sided": 1.0
+    },
+    "prediction_2_parallel_shift_alignment": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.098188,
+      "hom_mean": 0.043317,
+      "mean_diff_poly_minus_hom": 0.054872,
+      "perm_p_one_sided": 0.009091,
+      "perm_p_two_sided": 0.009091,
+      "mwu_U": 26.0,
+      "mwu_rank_biserial_r": 0.857143,
+      "mwu_p_one_sided": 0.012121,
+      "mwu_p_two_sided": 0.024242
+    },
+    "prediction_2_excess_rho_tilde_1_over_null": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.014353,
+      "hom_mean": 0.009999,
+      "mean_diff_poly_minus_hom": 0.004354,
+      "perm_p_one_sided": 0.160606,
+      "perm_p_two_sided": 0.278788,
+      "mwu_U": 15.0,
+      "mwu_rank_biserial_r": 0.071429,
+      "mwu_p_one_sided": 0.463636,
+      "mwu_p_two_sided": 0.927273
+    },
+    "prediction_2_rho_tilde_1_svd32": {
+      "n_polymorphic": 7,
+      "n_homonym": 4,
+      "exact_splits": 330,
+      "direction": "greater",
+      "poly_mean": 0.285874,
+      "hom_mean": 0.167948,
+      "mean_diff_poly_minus_hom": 0.117926,
+      "perm_p_one_sided": 0.006061,
+      "perm_p_two_sided": 0.006061,
+      "mwu_U": 27.0,
+      "mwu_rank_biserial_r": 0.928571,
+      "mwu_p_one_sided": 0.006061,
+      "mwu_p_two_sided": 0.012121
+    }
+  },
+  "confounder_ablations": {
+    "gan_qian_gan_ablation": {
+      "canonical_merged_干": {
+        "total_corpus_occurrences": 1768,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.235498,
+        "rho_tilde_1": 0.044373,
+        "mean_pairwise_cosine": 0.04107,
+        "lodo_transfer_cosine": 0.077611,
+        "parallel_shift_alignment": 0.054958,
+        "singular_values": [
+          1.085123,
+          1.049051,
+          0.977159,
+          0.963925,
+          0.915429
+        ],
+        "rho_1_svd32": 0.376629,
+        "rho_tilde_1_svd32": 0.220786,
+        "mean_pairwise_cosine_svd32": 0.216268,
+        "null_rho_tilde_1_mean": 0.030919,
+        "null_mean_pairwise_cosine_mean": 0.023373,
+        "null_lodo_transfer_cosine_mean": 0.045421,
+        "excess_rho_tilde_1_over_null": 0.013454,
+        "excess_pairwise_cosine_over_null": 0.017697,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      },
+      "raw_variants": {
+        "干": {
+          "total_corpus_occurrences": 698,
+          "eligible_domains": [
+            "classical_philosophy",
+            "classical_medicine_history",
+            "classical_poetry_lit",
+            "modern_formal_alignment",
+            "vernacular_dialogue"
+          ],
+          "unmapped_yet_domains": [],
+          "m_domains": 5,
+          "status": "evaluated",
+          "rho_1": 0.235535,
+          "rho_tilde_1": 0.044418,
+          "mean_pairwise_cosine": 0.040521,
+          "lodo_transfer_cosine": 0.07665,
+          "parallel_shift_alignment": 0.052062,
+          "singular_values": [
+            1.085206,
+            1.049258,
+            0.983747,
+            0.95808,
+            0.914171
+          ],
+          "rho_1_svd32": 0.365335,
+          "rho_tilde_1_svd32": 0.206669,
+          "mean_pairwise_cosine_svd32": 0.187949,
+          "null_rho_tilde_1_mean": 0.030516,
+          "null_mean_pairwise_cosine_mean": 0.022369,
+          "null_lodo_transfer_cosine_mean": 0.043566,
+          "excess_rho_tilde_1_over_null": 0.013902,
+          "excess_pairwise_cosine_over_null": 0.018152,
+          "null_empirical_p_rho_tilde_1": 0.012346
+        },
+        "乾": {
+          "total_corpus_occurrences": 883,
+          "eligible_domains": [
+            "classical_philosophy",
+            "classical_medicine_history",
+            "classical_poetry_lit",
+            "modern_formal_alignment"
+          ],
+          "unmapped_yet_domains": [
+            {
+              "domain": "vernacular_dialogue",
+              "count": 0,
+              "status": "unmapped_yet",
+              "note": "依然未知 (count=0)"
+            }
+          ],
+          "m_domains": 4,
+          "status": "evaluated",
+          "rho_1": 0.277553,
+          "rho_tilde_1": 0.036737,
+          "mean_pairwise_cosine": 0.034231,
+          "lodo_transfer_cosine": 0.057539,
+          "parallel_shift_alignment": 0.017039,
+          "singular_values": [
+            1.053665,
+            0.996627,
+            0.983925,
+            0.963544
+          ],
+          "rho_1_svd32": 0.372154,
+          "rho_tilde_1_svd32": 0.162872,
+          "mean_pairwise_cosine_svd32": 0.147916,
+          "null_rho_tilde_1_mean": 0.015612,
+          "null_mean_pairwise_cosine_mean": 0.013709,
+          "null_lodo_transfer_cosine_mean": 0.023434,
+          "excess_rho_tilde_1_over_null": 0.021125,
+          "excess_pairwise_cosine_over_null": 0.020522,
+          "null_empirical_p_rho_tilde_1": 0.012346
+        },
+        "幹": {
+          "total_corpus_occurrences": 187,
+          "eligible_domains": [
+            "classical_philosophy",
+            "classical_medicine_history",
+            "classical_poetry_lit"
+          ],
+          "unmapped_yet_domains": [
+            {
+              "domain": "modern_formal_alignment",
+              "count": 0,
+              "status": "unmapped_yet",
+              "note": "依然未知 (count=0)"
+            },
+            {
+              "domain": "vernacular_dialogue",
+              "count": 0,
+              "status": "unmapped_yet",
+              "note": "依然未知 (count=0)"
+            }
+          ],
+          "m_domains": 3,
+          "status": "evaluated",
+          "rho_1": 0.352649,
+          "rho_tilde_1": 0.028973,
+          "mean_pairwise_cosine": 0.027068,
+          "lodo_transfer_cosine": 0.037886,
+          "parallel_shift_alignment": 0.003522,
+          "singular_values": [
+            1.028565,
+            0.998206,
+            0.972439
+          ],
+          "rho_1_svd32": 0.426786,
+          "rho_tilde_1_svd32": 0.140179,
+          "mean_pairwise_cosine_svd32": 0.127722,
+          "null_rho_tilde_1_mean": 0.016456,
+          "null_mean_pairwise_cosine_mean": 0.012909,
+          "null_lodo_transfer_cosine_mean": 0.018189,
+          "excess_rho_tilde_1_over_null": 0.012517,
+          "excess_pairwise_cosine_over_null": 0.014159,
+          "null_empirical_p_rho_tilde_1": 0.012346
+        }
+      },
+      "variant_counts_by_domain": {
+        "classical_philosophy": {
+          "raw_干": 355,
+          "raw_乾": 729,
+          "raw_幹": 158,
+          "canonical_干_merged": 1242
+        },
+        "classical_medicine_history": {
+          "raw_干": 180,
+          "raw_乾": 133,
+          "raw_幹": 23,
+          "canonical_干_merged": 336
+        },
+        "classical_poetry_lit": {
+          "raw_干": 20,
+          "raw_乾": 18,
+          "raw_幹": 6,
+          "canonical_干_merged": 44
+        },
+        "modern_formal_alignment": {
+          "raw_干": 130,
+          "raw_乾": 10,
+          "raw_幹": 0,
+          "canonical_干_merged": 140
+        },
+        "vernacular_dialogue": {
+          "raw_干": 13,
+          "raw_乾": 0,
+          "raw_幹": 0,
+          "canonical_干_merged": 13
+        }
+      }
+    },
+    "da_sparse_stratum_unmapped_yet": {
+      "char": "打",
+      "m_domains": 3,
+      "eligible_domains": [
+        "classical_philosophy",
+        "modern_formal_alignment",
+        "vernacular_dialogue"
+      ],
+      "unmapped_yet_domains": [
+        {
+          "domain": "classical_medicine_history",
+          "count": 0,
+          "status": "unmapped_yet",
+          "note": "依然未知 (count=0)"
+        },
+        {
+          "domain": "classical_poetry_lit",
+          "count": 1,
+          "status": "unmapped_yet",
+          "note": "insufficient_sample (< 5)"
+        }
+      ],
+      "rule2_verdict": "Zero/sparse hits in early Classical prose are tagged 'unmapped_yet' ('依然未知'), never deadwood and never extrapolated to 1-token centroids."
+    },
+    "ru_v250_unmapped_yet_probe": {
+      "char": "如",
+      "dag_version_ref": "theories/becoming/results/data/daoli-glyph-dag.json (v2.5.0 lexical_substrate.unmapped_yet='如')",
+      "prediction_1": {
+        "n_instances": 24,
+        "n_senses": 3,
+        "H_marginal_bits": 1.584963,
+        "cv5_accuracy": 0.833333,
+        "cv5_macro_f1": 0.838095,
+        "loo_accuracy": 0.75,
+        "loo_macro_f1": 0.757143,
+        "null_cv5_accuracy_mean": 0.325,
+        "cv5_accuracy_above_null": 0.508333,
+        "k_matched": 3,
+        "H_cond_k_matched_bits": 1.294225,
+        "H_norm_k_matched": 0.816565,
+        "null_H_norm_k_matched": 0.906602,
+        "excess_H_reduction_k_matched_bits": 0.142706,
+        "kmeans_by_k": {
+          "2": {
+            "H_cond_bits": 1.552433,
+            "H_norm_ratio": 0.979476,
+            "null_H_cond_bits_mean": 1.490193,
+            "null_H_norm_ratio_mean": 0.940207,
+            "excess_entropy_reduction_bits": -0.06224,
+            "null_empirical_p": 0.882353
+          },
+          "3": {
+            "H_cond_bits": 1.294225,
+            "H_norm_ratio": 0.816565,
+            "null_H_cond_bits_mean": 1.436931,
+            "null_H_norm_ratio_mean": 0.906602,
+            "excess_entropy_reduction_bits": 0.142706,
+            "null_empirical_p": 0.117647
+          },
+          "4": {
+            "H_cond_bits": 0.689798,
+            "H_norm_ratio": 0.435214,
+            "null_H_cond_bits_mean": 1.382427,
+            "null_H_norm_ratio_mean": 0.872214,
+            "excess_entropy_reduction_bits": 0.692629,
+            "null_empirical_p": 0.019608
+          },
+          "5": {
+            "H_cond_bits": 0.783197,
+            "H_norm_ratio": 0.494142,
+            "null_H_cond_bits_mean": 1.278747,
+            "null_H_norm_ratio_mean": 0.806799,
+            "excess_entropy_reduction_bits": 0.495549,
+            "null_empirical_p": 0.019608
+          }
+        }
+      },
+      "prediction_2": {
+        "total_corpus_occurrences": 32725,
+        "eligible_domains": [
+          "classical_philosophy",
+          "classical_medicine_history",
+          "classical_poetry_lit",
+          "modern_formal_alignment",
+          "vernacular_dialogue"
+        ],
+        "unmapped_yet_domains": [],
+        "m_domains": 5,
+        "status": "evaluated",
+        "rho_1": 0.239812,
+        "rho_tilde_1": 0.049765,
+        "mean_pairwise_cosine": 0.030902,
+        "lodo_transfer_cosine": 0.059878,
+        "parallel_shift_alignment": 0.129673,
+        "singular_values": [
+          1.095015,
+          1.0246,
+          0.998697,
+          0.973951,
+          0.897306
+        ],
+        "rho_1_svd32": 0.401975,
+        "rho_tilde_1_svd32": 0.252468,
+        "mean_pairwise_cosine_svd32": 0.210188,
+        "null_rho_tilde_1_mean": 0.029675,
+        "null_mean_pairwise_cosine_mean": 0.022506,
+        "null_lodo_transfer_cosine_mean": 0.043787,
+        "excess_rho_tilde_1_over_null": 0.02009,
+        "excess_pairwise_cosine_over_null": 0.008396,
+        "null_empirical_p_rho_tilde_1": 0.012346
+      }
+    }
+  },
+  "failure_boundaries": {
+    "verbatim_passages": [
+      {
+        "id": "FB01_classical_superposition_daokedao",
+        "char": "道",
+        "failure_type": "controlled_high_dim_superposition",
+        "active_senses": [
+          "ontological_way_principle",
+          "speech_articulate_say"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/wenli-shengsheng-v0.4/research/corpus/corpus.json",
+        "text": "道可道，非常道，名可名，非常名；無名，天地之始，有名，萬物之母。故常無",
+        "rule2_note": "Laozi ch.1 intentionally activates both noun-way (道1, 道3) and verb-speak (道2) simultaneously in one 6-char clause; single-sense decoding collapses the philosophical point (Law 1/Failure Boundary 4)."
+      },
+      {
+        "id": "FB02_classical_superposition_heshanggong",
+        "char": "道",
+        "failure_type": "controlled_high_dim_superposition",
+        "active_senses": [
+          "ontological_way_principle",
+          "speech_articulate_say"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/LC-HS-UP.txt",
+        "text": "〈谓经术政教之道也。〉",
+        "rule2_note": "Heshanggong commentary glosses 道可道 as both statecraft doctrine and speakable rule, contrasting it against natural 常道."
+      },
+      {
+        "id": "FB03_poetic_philosophical_flower_mind",
+        "char": "花",
+        "failure_type": "poetic_multi_sense_resonance",
+        "active_senses": [
+          "botanical_blossom",
+          "optical_illusion_blur"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+        "text": "先生曰：「你未看此花時，此花與汝心同歸於寂；你來看此花時，則此花顏色一時明白起來。便知此花不在你的",
+        "rule2_note": "Wang Yangming Nanzhen rock-flower dialogue couples literal botanical blossom with perceptual-phenomenological appearing."
+      },
+      {
+        "id": "FB04_classical_life_boundary_zhuangzi",
+        "char": "生",
+        "failure_type": "controlled_high_dim_superposition",
+        "active_senses": [
+          "living_vitality_existence",
+          "generate_produce_arise"
+        ],
+        "domain": "classical_poetry_lit",
+        "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/DS06.txt",
+        "text": "吾生也有涯，而知也无涯。以有涯随无涯，殆已。已而为知者，殆而已矣。为善无近名，",
+        "rule2_note": "Zhuangzi Yangshengzhu invokes 生 simultaneously as finite biological lifespan and ongoing vital unfolding."
+      },
+      {
+        "id": "FB05_simplified_merger_gan_qian",
+        "char": "干",
+        "failure_type": "script_merger_homonym_collision",
+        "active_senses": [
+          "heaven_qian_dry",
+          "shield_offend_intervene"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/YD-HX01.txt",
+        "text": "大哉干元，萬物資始，乃統天。雲行雨施，品物流形。大明終始，六位時成。時乘六",
+        "rule2_note": "Traditional 乾元 (Qian heaven-origin) collapses into Simplified 干元; without dual-script tracking, 干 merges three unrelated etymons (干/乾/幹)."
+      },
+      {
+        "id": "FB06_simplified_merger_gan_trunk",
+        "char": "干",
+        "failure_type": "script_merger_homonym_collision",
+        "active_senses": [
+          "trunk_manage_do",
+          "heaven_qian_dry"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/chinese-classical-texts/yidao-v1.3/evidence/texts/YD-OW-WY.txt",
+        "text": "之會也。利者，義之和也。貞者，事之干也。」",
+        "rule2_note": "Traditional 事之幹也 (backbone/trunk of affairs) collapses into Simplified 干 in the same Wenyan chapter that opens with 乾文言."
+      },
+      {
+        "id": "FB07_false_isomorphism_white_horse",
+        "char": "白",
+        "failure_type": "false_isomorphism_conceptual_boundary",
+        "active_senses": [
+          "color_white_pale",
+          "speak_report_clear"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/IS21.txt",
+        "text": "“白马非马，可乎？”曰：“可。”〈夫阐微言，明王道，莫不立宾主，致",
+        "rule2_note": "Gongsun Long White Horse Paradox isolates color predicate 白 from form predicate 马; accidental homonym transfer to 白 (speak/in-vain) fails completely."
+      },
+      {
+        "id": "FB08_truncated_context_open_close",
+        "char": "开",
+        "failure_type": "context_underdetermination_w1",
+        "active_senses": [
+          "spatial_unseal_unlock",
+          "temporal_initiate_found"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/wang-yangming/chuanxilu-xia.json",
+        "text": "外之物：如此花樹在深山中自开自落，於我心亦何相關？」",
+        "rule2_note": "At window w=1 (自_自), local character context under-determines botanical blooming vs boundary opening; full clause (花樹在深山中自开自落) resolves it."
+      },
+      {
+        "id": "FB09_unmapped_yet_ru_simile_cond",
+        "char": "如",
+        "failure_type": "v250_unmapped_yet_boundary",
+        "active_senses": [
+          "simile_structural_likeness",
+          "exemplification_citation"
+        ],
+        "domain": "classical_philosophy",
+        "corpus_file": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/BS01.txt",
+        "text": "如是我聞：",
+        "rule2_note": "Aligned with daoli-glyph-dag.json v2.5.0 (unmapped_yet: 如): 如 operates across simile, structural likeness (如同), exemplification (例如), and conditional frames."
+      },
+      {
+        "id": "FB10_unmapped_yet_ru_rutong",
+        "char": "如",
+        "failure_type": "v250_unmapped_yet_boundary",
+        "active_senses": [
+          "simile_structural_likeness",
+          "exemplification_citation"
+        ],
+        "domain": "modern_formal_alignment",
+        "corpus_file": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "text": "经验接触与对齐护轨器）的落地——把如同素数一样本来就在那里的延续、盲区、暗耗",
+        "rule2_note": "Modern formal alignment prose uses 如同 for structural likeness / homomorphism, explicitly noted in Ren 5 Dec Rule 2 anchor against deadwood inference."
+      }
+    ],
+    "empirical_negative_and_boundary_findings": [
+      "Pre-registered Law 1 expectation confirmed (no poly-vs-hom gap on P1): Prediction 1 5-fold CV accuracy does not separate polymorphic vs homonym controls (two-sided exact perm p=1.0000); both groups achieve contextual disambiguation.",
+      "Honest negative/borderline result on Prediction 2 rho_tilde_1: one-sided exact permutation p=0.1061 (>= 0.05 at n=7 vs n=4).",
+      "Honest negative/borderline result on Prediction 2 mean pairwise cosine: one-sided exact permutation p=0.2182 (>= 0.05 at n=7 vs n=4).",
+      "Honest negative/borderline result on Prediction 2 LODO transfer cosine: one-sided exact permutation p=0.3030 (>= 0.05 at n=7 vs n=4).",
+      "Rule 2 sparse-stratum boundary for polymorphic '打': m_domains=3, unmapped_yet strata=['classical_medicine_history', 'classical_poetry_lit'] (never treated as deadwood).",
+      "Rule 2 sparse-stratum boundary for homonym '花': m_domains=4, unmapped_yet strata=['vernacular_dialogue'] (never treated as deadwood).",
+      "Honest window-ablation finding: w=1 mean 5-fold CV accuracy (0.676) is >= w=5 (0.641) on compound-anchored Chinese expressions where immediate adjacent characters (L1/R1) carry most disambiguation signal, while wider windows (w=10: 0.623) introduce background context dilution."
+    ]
+  }
+}

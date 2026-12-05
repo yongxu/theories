@@ -1443,6 +1443,19 @@
       "source": "scope-order-formation/ScopeOrderFormation.lean",
       "receipt": "scope-order-formation/scope-order-formation-verification.json",
       "checker": "scope-order-formation/check_scope_order_formation.py"
+    },
+    {
+      "module": "CharacterPolymorphism",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "character-polysemy-polymorphism-and-entropy-bounds",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "character-polymorphism/CharacterPolymorphism.lean",
+      "receipt": "character-polymorphism/character-polymorphism-verification.json",
+      "checker": "character-polymorphism/check_character_polymorphism.py"
     }
   ]
 }
