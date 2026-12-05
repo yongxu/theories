@@ -533,3 +533,8 @@ roots = ["QuantumShallowAdvantage"]
 name = "RobustInternalModelStability"
 srcDir = "robust-internal-model-stability"
 roots = ["RobustInternalModelStability"]
+
+[[lean_lib]]
+name = "StatisticalLearningBounds"
+srcDir = "statistical-learning-bounds"
+roots = ["StatisticalLearningBounds"]

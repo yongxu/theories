@@ -157,7 +157,8 @@
         "LinearInternalModel",
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
-        "RobustInternalModelStability"
+        "RobustInternalModelStability",
+        "StatisticalLearningBounds"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -192,7 +193,8 @@
         "LearnedInternalModel",
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
-        "RobustInternalModelStability"
+        "RobustInternalModelStability",
+        "StatisticalLearningBounds"
       ]
     },
     "bridges-legacy": {
