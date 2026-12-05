@@ -7707,6 +7707,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
         "tools/daoli.py"
@@ -7799,6 +7800,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "tools/daoli.py"
@@ -12760,6 +12762,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "tools/daoli.py"
       ]
@@ -12820,6 +12823,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "tools/daoli.py"
       ]
@@ -13161,6 +13165,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -13207,6 +13212,7 @@
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -13389,6 +13395,56 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md"
+      ]
+    },
+    "theories/becoming/topics/SCALE-RENORMALIZATION.md": {
+      "title": "Unified Theory of Structural Axes and Cross-Scale Renormalization (`SCALE-RENORMALIZATION` · Row `RG1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md"
+      ]
+    },
+    "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md": {
+      "title": "结构轴与跨尺度重整化统一理论（`SCALE-RENORMALIZATION` · 任务行 `RG1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+        "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
+        "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/SCALE-RENORMALIZATION.md"
       ]
     },
     "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md": {
