@@ -1,5 +1,5 @@
 import QuantumOperatorLayer
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Topology.Order.IntermediateValue
 

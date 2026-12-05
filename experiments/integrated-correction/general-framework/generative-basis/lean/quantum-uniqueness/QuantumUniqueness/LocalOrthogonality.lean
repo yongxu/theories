@@ -1,5 +1,5 @@
 import QuantumOperatorLayer
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import Becoming.Kernel.Modal
 import Mathlib.Tactic
 

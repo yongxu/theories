@@ -1,7 +1,7 @@
 import QuantumOperatorLayer
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # Born Rule Uniqueness & Non-Born Projective Valuation Wall (`QuantumOnticFoundations.BornRuleUniqueness`)

@@ -208,25 +208,25 @@ example :
 /-! ## Module 4: QuantumUniqueness.BlochBallUniqueness -/
 
 example : ∀ (D : ℕ) (v : BallVec D),
-    (ballBaseNormSpace D).baseNorm v = max |v 0| (Real.sqrt (ballRadiusSq D v)) :=
+    (ballBaseNormSpace D).baseSeminorm v = max |v 0| (Real.sqrt (ballRadiusSq D v)) :=
   @QuantumUniqueness.ball_baseNorm_eq
 
 example : ∀ D : ℕ, (ballBaseNormSpace D).IsSeparated :=
   @QuantumUniqueness.ball_isSeparated
 
 example : ∀ (D : ℕ) (w : BallVec D),
-    (∀ v : BallVec D, (ballBaseNormSpace D).Pos v →
+    (∀ v : BallVec D, (ballBaseNormSpace D).cone v →
       0 ≤ w 0 * v 0 + ∑ i : Fin D, w i.succ * v i.succ) ↔
-    (ballBaseNormSpace D).Pos w :=
+    (ballBaseNormSpace D).cone w :=
   @QuantumUniqueness.ballGPT_self_dual
 
 example : ∀ (D : ℕ) (Q : Matrix (Fin D) (Fin D) ℝ) (hQ1 : Qᵀ * Q = 1),
     (ballOrthogonalChannel D Qᵀ (by simpa using mul_eq_one_comm.mp hQ1)).comp
         (ballOrthogonalChannel D Q hQ1) =
-      OperationalChannel.id (ballBaseNormSpace D) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D) ∧
     (ballOrthogonalChannel D Q hQ1).comp
         (ballOrthogonalChannel D Qᵀ (by simpa using mul_eq_one_comm.mp hQ1)) =
-      OperationalChannel.id (ballBaseNormSpace D) :=
+      PositiveUnitMap.id (ballBaseNormSpace D) :=
   @QuantumUniqueness.ballOrthogonalChannel_inv
 
 example : ∀ (D : ℕ) (u v : Fin D → ℝ) (_ : IsUnitVec D u) (_ : IsUnitVec D v),
@@ -236,10 +236,10 @@ example : ∀ (D : ℕ) (u v : Fin D → ℝ) (_ : IsUnitVec D u) (_ : IsUnitVec
 
 example : ∀ {D : ℕ} (_ : 2 ≤ D),
     (∀ θ : ℝ, (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) =
-      OperationalChannel.id (ballBaseNormSpace D)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D)) ∧
     (∀ θ : ℝ, (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) =
-      OperationalChannel.id (ballBaseNormSpace D)) ∧
-    ballGPT_rotChannel D 0 = OperationalChannel.id (ballBaseNormSpace D) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D)) ∧
+    ballGPT_rotChannel D 0 = PositiveUnitMap.id (ballBaseNormSpace D) ∧
     (∀ v : BallVec D, Continuous (fun θ : ℝ => (ballGPT_rotChannel D θ).map v)) ∧
     (∃ x y : State (ballBaseNormSpace D),
       x.val = Fin.cons 1 (fun i => if i.val = 0 then 1 else 0) ∧
@@ -249,12 +249,12 @@ example : ∀ {D : ℕ} (_ : 2 ≤ D),
 
 example :
     (bitToBallOneChannel.comp ballOneToBitChannel =
-      OperationalChannel.id (ballBaseNormSpace 1)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 1)) ∧
     (ballOneToBitChannel.comp bitToBallOneChannel =
-      OperationalChannel.id (classicalBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (classicalBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 1,
-      (classicalBaseNormSpace (Fin 2)).baseNorm (ballOneToBitChannel.map v) =
-        (ballBaseNormSpace 1).baseNorm v) ∧
+      (classicalBaseNormSpace (Fin 2)).baseSeminorm (ballOneToBitChannel.map v) =
+        (ballBaseNormSpace 1).baseSeminorm v) ∧
     (∀ u v : BallVec 1,
       (classicalBaseNormSpace (Fin 2)).baseDist (ballOneToBitChannel.map u)
           (ballOneToBitChannel.map v) =
@@ -263,15 +263,15 @@ example :
 
 example :
     (realRebitToBallTwoChannel.comp ballTwoToRealRebitChannel =
-      OperationalChannel.id (ballBaseNormSpace 2)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 2)) ∧
     (ballTwoToRealRebitChannel.comp realRebitToBallTwoChannel =
-      OperationalChannel.id (realQuantumBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (realQuantumBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 2,
-      (realQuantumBaseNormSpace (Fin 2)).Pos (ballTwoToRealRebitChannel.map v) ↔
-        (ballBaseNormSpace 2).Pos v) ∧
+      (realQuantumBaseNormSpace (Fin 2)).cone (ballTwoToRealRebitChannel.map v) ↔
+        (ballBaseNormSpace 2).cone v) ∧
     (∀ v : BallVec 2,
-      (realQuantumBaseNormSpace (Fin 2)).baseNorm (ballTwoToRealRebitChannel.map v) =
-        (ballBaseNormSpace 2).baseNorm v) ∧
+      (realQuantumBaseNormSpace (Fin 2)).baseSeminorm (ballTwoToRealRebitChannel.map v) =
+        (ballBaseNormSpace 2).baseSeminorm v) ∧
     (∀ u v : BallVec 2,
       (realQuantumBaseNormSpace (Fin 2)).baseDist (ballTwoToRealRebitChannel.map u)
           (ballTwoToRealRebitChannel.map v) =
@@ -280,15 +280,15 @@ example :
 
 example :
     (qubitToBallThreeChannel.comp ballThreeToQubitChannel =
-      OperationalChannel.id (ballBaseNormSpace 3)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 3)) ∧
     (ballThreeToQubitChannel.comp qubitToBallThreeChannel =
-      OperationalChannel.id (quantumBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (quantumBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 3,
-      (quantumBaseNormSpace (Fin 2)).Pos (ballThreeToQubitChannel.map v) ↔
-        (ballBaseNormSpace 3).Pos v) ∧
+      (quantumBaseNormSpace (Fin 2)).cone (ballThreeToQubitChannel.map v) ↔
+        (ballBaseNormSpace 3).cone v) ∧
     (∀ v : BallVec 3,
-      (quantumBaseNormSpace (Fin 2)).baseNorm (ballThreeToQubitChannel.map v) =
-        (ballBaseNormSpace 3).baseNorm v) ∧
+      (quantumBaseNormSpace (Fin 2)).baseSeminorm (ballThreeToQubitChannel.map v) =
+        (ballBaseNormSpace 3).baseSeminorm v) ∧
     (∀ u v : BallVec 3,
       (quantumBaseNormSpace (Fin 2)).baseDist (ballThreeToQubitChannel.map u)
           (ballThreeToQubitChannel.map v) =

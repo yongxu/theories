@@ -1,7 +1,7 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.ClassicalL2
-import OperationalSpace.Models.QuantumL3
+import ObservationalChannels.ClassicalL2
+import QuantumOperatorLayer.QuantumL3
 import CausalSpaceProjection.ComplexNecessity
 import CausalSpaceProjection.SpaceHierarchy
 import InevitableLaws.UncertaintyAndFourier
@@ -62,11 +62,11 @@ theorem operationalChannel_iso_baseNorm {V₁ V₂ : Type*}
     {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂}
     (Φ : OperationalChannel B₁ B₂) (Ψ : OperationalChannel B₂ B₁)
     (hinv : ∀ x : V₁, Ψ.map (Φ.map x) = x) (x : V₁) :
-    B₂.baseNorm (Φ.map x) = B₁.baseNorm x := by
-  apply le_antisymm (Φ.baseNorm_dpi x)
+    B₂.baseSeminorm (Φ.map x) = B₁.baseSeminorm x := by
+  apply le_antisymm (Φ.baseSeminorm_dpi x)
   calc
-    B₁.baseNorm x = B₁.baseNorm (Ψ.map (Φ.map x)) := by rw [hinv x]
-    _ ≤ B₂.baseNorm (Φ.map x) := Ψ.baseNorm_dpi (Φ.map x)
+    B₁.baseSeminorm x = B₁.baseSeminorm (Ψ.map (Φ.map x)) := by rw [hinv x]
+    _ ≤ B₂.baseSeminorm (Φ.map x) := Ψ.baseSeminorm_dpi (Φ.map x)
 
 theorem operationalChannel_iso_baseDist {V₁ V₂ : Type*}
     [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
@@ -249,9 +249,9 @@ theorem ballPosPart_add_ballNegPart_unit (D : ℕ) (v : BallVec D) :
 
 /-- General `D`-dimensional Euclidean Bloch-ball `BaseNormSpace` on `Fin (D + 1) → ℝ`. -/
 noncomputable def ballBaseNormSpace (D : ℕ) : BaseNormSpace (BallVec D) where
-  Pos v := 0 ≤ v 0 ∧ ballRadiusSq D v ≤ (v 0) ^ 2
-  pos_zero := ⟨le_rfl, by simp [ballRadiusSq]⟩
-  pos_add := fun {x y} hx hy => by
+  cone v := 0 ≤ v 0 ∧ ballRadiusSq D v ≤ (v 0) ^ 2
+  cone_zero := ⟨le_rfl, by simp [ballRadiusSq]⟩
+  cone_add := fun {x y} hx hy => by
     refine ⟨add_nonneg hx.1 hy.1, ?_⟩
     rw [ballRadiusSq_add]
     have hle := (abs_le.mp (ball_spatial_inner_abs_le D x y hx.1 hx.2 hy.1 hy.2)).2
@@ -262,7 +262,7 @@ noncomputable def ballBaseNormSpace (D : ℕ) : BaseNormSpace (BallVec D) where
       change (x 0) ^ 2 + 2 * (x 0 * y 0) + (y 0) ^ 2 = (x 0 + y 0) ^ 2
       ring
     exact hquad.trans_eq hrhs
-  pos_smul := fun {c x} hc hx => by
+  cone_smul := fun {c x} hc hx => by
     refine ⟨mul_nonneg hc hx.1, ?_⟩
     rw [ballRadiusSq_smul]
     change c ^ 2 * ballRadiusSq D x ≤ (c * x 0) ^ 2
@@ -272,18 +272,18 @@ noncomputable def ballBaseNormSpace (D : ℕ) : BaseNormSpace (BallVec D) where
   generating v :=
     ⟨ballPosPart D v, ballNegPart D v, ballPosPart_pos D v, ballNegPart_pos D v,
       ballPosPart_sub_ballNegPart D v⟩
-  unit := ballUnit D
-  unit_nonneg := fun hx => hx.1
+  trace := ballUnit D
+  trace_nonneg := fun hx => hx.1
 
 /-- **Exact Bloch-Ball Base-Norm Formula (`ball_baseNorm_eq`):**
 For every `D : ℕ` and `v : BallVec D`, `baseNorm v = max |v 0| (Real.sqrt (ballRadiusSq D v))`. -/
 theorem ball_baseNorm_eq (D : ℕ) (v : BallVec D) :
-    (ballBaseNormSpace D).baseNorm v = max |v 0| (Real.sqrt (ballRadiusSq D v)) := by
+    (ballBaseNormSpace D).baseSeminorm v = max |v 0| (Real.sqrt (ballRadiusSq D v)) := by
   apply le_antisymm
-  · have hle := (ballBaseNormSpace D).baseNorm_le_of_split
+  · have hle := (ballBaseNormSpace D).baseSeminorm_le_of_split
       (ballPosPart_pos D v) (ballNegPart_pos D v) (ballPosPart_sub_ballNegPart D v)
     simpa [ballBaseNormSpace, ballPosPart_add_ballNegPart_unit] using hle
-  · refine (ballBaseNormSpace D).le_baseNorm fun p q hp hq hEq => ?_
+  · refine (ballBaseNormSpace D).le_baseSeminorm fun p q hp hq hEq => ?_
     change max |v 0| (Real.sqrt (ballRadiusSq D v)) ≤ p 0 + q 0
     have hv0 : |v 0| ≤ p 0 + q 0 := by
       have h0 : v 0 = p 0 - q 0 := congrFun hEq 0
@@ -322,13 +322,13 @@ theorem ball_isSeparated (D : ℕ) : (ballBaseNormSpace D).IsSeparated := by
 /-- **Lorentz-Cone Self-Duality (`ballGPT_self_dual`):**
 For every `D : ℕ`, the Lorentz cone `Pos` of `ballBaseNormSpace D` equals its own Euclidean dual cone. -/
 theorem ballGPT_self_dual (D : ℕ) (w : BallVec D) :
-    (∀ v : BallVec D, (ballBaseNormSpace D).Pos v →
+    (∀ v : BallVec D, (ballBaseNormSpace D).cone v →
       0 ≤ w 0 * v 0 + ∑ i : Fin D, w i.succ * v i.succ) ↔
-    (ballBaseNormSpace D).Pos w := by
+    (ballBaseNormSpace D).cone w := by
   constructor
   · intro h
     let v₀ : BallVec D := Fin.cons 1 (fun _ => 0)
-    have hv₀ : (ballBaseNormSpace D).Pos v₀ := by
+    have hv₀ : (ballBaseNormSpace D).cone v₀ := by
       refine ⟨by simp [v₀], ?_⟩
       simp [v₀, ballRadiusSq]
     have hw0 : 0 ≤ w 0 := by
@@ -338,7 +338,7 @@ theorem ballGPT_self_dual (D : ℕ) (w : BallVec D) :
     have hr_nonneg : 0 ≤ r := Real.sqrt_nonneg _
     have hr_sq : r ^ 2 = ballRadiusSq D w := Real.sq_sqrt (ballRadiusSq_nonneg D w)
     let v₁ : BallVec D := Fin.cons r (fun i => -w i.succ)
-    have hv₁ : (ballBaseNormSpace D).Pos v₁ := by
+    have hv₁ : (ballBaseNormSpace D).cone v₁ := by
       refine ⟨hr_nonneg, ?_⟩
       change (∑ i : Fin D, (-w i.succ) ^ 2) ≤ r ^ 2
       rw [hr_sq]
@@ -402,28 +402,28 @@ theorem ballOrthogonalMap_radiusSq (D : ℕ) (Q : Matrix (Fin D) (Fin D) ℝ)
 noncomputable def ballOrthogonalChannel (D : ℕ) (Q : Matrix (Fin D) (Fin D) ℝ)
     (hQ : Qᵀ * Q = 1) : OperationalChannel (ballBaseNormSpace D) (ballBaseNormSpace D) where
   map := ballOrthogonalMap D Q
-  maps_pos := fun {v} hv => by
+  maps_cone := fun {v} hv => by
     refine ⟨?_, ?_⟩
     · simpa [ballOrthogonalMap] using hv.1
     · rw [ballOrthogonalMap_radiusSq D Q hQ v]
       simpa [ballOrthogonalMap] using hv.2
-  preserves_unit := fun v => ballOrthogonalMap_unit D Q v
+  preserves_trace := fun v => ballOrthogonalMap_unit D Q v
 
 theorem ballOrthogonalChannel_inv (D : ℕ) (Q : Matrix (Fin D) (Fin D) ℝ)
     (hQ1 : Qᵀ * Q = 1) :
     (ballOrthogonalChannel D Qᵀ (by simpa using mul_eq_one_comm.mp hQ1)).comp
         (ballOrthogonalChannel D Q hQ1) =
-      OperationalChannel.id (ballBaseNormSpace D) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D) ∧
     (ballOrthogonalChannel D Q hQ1).comp
         (ballOrthogonalChannel D Qᵀ (by simpa using mul_eq_one_comm.mp hQ1)) =
-      OperationalChannel.id (ballBaseNormSpace D) := by
+      PositiveUnitMap.id (ballBaseNormSpace D) := by
   have hQ2 : Q * Qᵀ = 1 := mul_eq_one_comm.mp hQ1
   constructor <;>
   · apply operationalChannel_ext
     refine LinearMap.ext fun v => funext fun k => ?_
-    refine Fin.cases (by simp [OperationalChannel.comp, OperationalChannel.id, ballOrthogonalChannel,
+    refine Fin.cases (by simp [PositiveUnitMap.comp, PositiveUnitMap.id, ballOrthogonalChannel,
       ballOrthogonalMap]) (fun i => ?_) k
-    simp only [OperationalChannel.comp, OperationalChannel.id, ballOrthogonalChannel,
+    simp only [PositiveUnitMap.comp, PositiveUnitMap.id, ballOrthogonalChannel,
       LinearMap.comp_apply, LinearMap.id_apply, ballOrthogonalMap, LinearMap.coe_mk, AddHom.coe_mk,
       Fin.cons_succ]
     rw [Matrix.mulVec_mulVec]
@@ -621,18 +621,18 @@ theorem ballPlanarRot_radiusSq (D : ℕ) (θ : ℝ) (v : BallVec D) :
 noncomputable def ballGPT_rotChannel (D : ℕ) (θ : ℝ) :
     OperationalChannel (ballBaseNormSpace D) (ballBaseNormSpace D) where
   map := ballPlanarRot D θ
-  maps_pos := fun {v} hv => by
+  maps_cone := fun {v} hv => by
     refine ⟨?_, ?_⟩
     · simpa [ballPlanarRot] using hv.1
     · rw [ballPlanarRot_radiusSq D θ v]
       simpa [ballPlanarRot] using hv.2
-  preserves_unit := fun v => ballPlanarRot_unit D θ v
+  preserves_trace := fun v => ballPlanarRot_unit D θ v
 
 theorem ballGPT_rotChannel_zero (D : ℕ) :
-    ballGPT_rotChannel D 0 = OperationalChannel.id (ballBaseNormSpace D) := by
+    ballGPT_rotChannel D 0 = PositiveUnitMap.id (ballBaseNormSpace D) := by
   apply operationalChannel_ext
   refine LinearMap.ext fun v => funext fun k => ?_
-  simp only [OperationalChannel.id, LinearMap.id_apply, ballGPT_rotChannel, ballPlanarRot,
+  simp only [PositiveUnitMap.id, LinearMap.id_apply, ballGPT_rotChannel, ballPlanarRot,
     LinearMap.coe_mk, AddHom.coe_mk]
   split_ifs with hk0 hD hk1 hk2
   · have hk : k = 0 := Fin.ext hk0
@@ -647,13 +647,13 @@ theorem ballGPT_rotChannel_zero (D : ℕ) :
 
 theorem ballGPT_rotChannel_comp_neg (D : ℕ) (θ : ℝ) :
     (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) =
-      OperationalChannel.id (ballBaseNormSpace D) := by
+      PositiveUnitMap.id (ballBaseNormSpace D) := by
   apply operationalChannel_ext
   refine LinearMap.ext fun v => funext fun k => ?_
   by_cases hk0 : k.val = 0
   · have hk : k = 0 := Fin.ext hk0
     subst hk
-    simp [OperationalChannel.comp, OperationalChannel.id, ballGPT_rotChannel, ballPlanarRot]
+    simp [PositiveUnitMap.comp, PositiveUnitMap.id, ballGPT_rotChannel, ballPlanarRot]
   · by_cases hD : 2 ≤ D
     · have hv1 : ballPlanarRot D θ v ⟨1, by omega⟩ =
           Real.cos θ * v ⟨1, by omega⟩ - Real.sin θ * v ⟨2, by omega⟩ := by
@@ -683,16 +683,16 @@ theorem ballGPT_rotChannel_comp_neg (D : ℕ) (θ : ℝ) :
           rw [houter, hv1, hv2, Real.cos_neg, Real.sin_neg]
           have htrig := Real.sin_sq_add_cos_sq θ
           linear_combination v ⟨2, by omega⟩ * htrig
-        · simp only [OperationalChannel.comp, OperationalChannel.id, ballGPT_rotChannel,
+        · simp only [PositiveUnitMap.comp, PositiveUnitMap.id, ballGPT_rotChannel,
             ballPlanarRot, LinearMap.comp_apply, LinearMap.id_apply, LinearMap.coe_mk,
             AddHom.coe_mk, hk0, hD, hk1, hk2, ↓reduceIte, ↓reduceDIte]
-    · simp only [OperationalChannel.comp, OperationalChannel.id, ballGPT_rotChannel,
+    · simp only [PositiveUnitMap.comp, PositiveUnitMap.id, ballGPT_rotChannel,
         ballPlanarRot, LinearMap.comp_apply, LinearMap.id_apply, LinearMap.coe_mk,
         AddHom.coe_mk, hk0, hD, ↓reduceIte, ↓reduceDIte]
 
 theorem ballGPT_rotChannel_neg_comp (D : ℕ) (θ : ℝ) :
     (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) =
-      OperationalChannel.id (ballBaseNormSpace D) := by
+      PositiveUnitMap.id (ballBaseNormSpace D) := by
   simpa using ballGPT_rotChannel_comp_neg D (-θ)
 
 theorem ballGPT_rotChannel_continuous (D : ℕ) (v : BallVec D) :
@@ -709,10 +709,10 @@ subgroup rotating coordinates `(1, 2)` (while leaving `0` and `≥ 3` fixed) and
 transitivity across arbitrary axes is proved in `ballGPT_orthogonal_pure_transitive`. -/
 theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) :
     (∀ θ : ℝ, (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) =
-      OperationalChannel.id (ballBaseNormSpace D)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D)) ∧
     (∀ θ : ℝ, (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) =
-      OperationalChannel.id (ballBaseNormSpace D)) ∧
-    ballGPT_rotChannel D 0 = OperationalChannel.id (ballBaseNormSpace D) ∧
+      PositiveUnitMap.id (ballBaseNormSpace D)) ∧
+    ballGPT_rotChannel D 0 = PositiveUnitMap.id (ballBaseNormSpace D) ∧
     (∀ v : BallVec D, Continuous (fun θ : ℝ => (ballGPT_rotChannel D θ).map v)) ∧
     (∃ x y : State (ballBaseNormSpace D),
       x.val = Fin.cons 1 (fun i => if i.val = 0 then 1 else 0) ∧
@@ -722,7 +722,7 @@ theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) :
     ballGPT_rotChannel_zero D, ballGPT_rotChannel_continuous D, ?_⟩
   let xVec : BallVec D := Fin.cons 1 (fun i => if i.val = 0 then 1 else 0)
   let yVec : BallVec D := Fin.cons 1 (fun i => if i.val = 1 then 1 else 0)
-  have hx_pos : (ballBaseNormSpace D).Pos xVec := by
+  have hx_pos : (ballBaseNormSpace D).cone xVec := by
     refine ⟨by norm_num [xVec], ?_⟩
     change (∑ i : Fin D, (xVec i.succ) ^ 2) ≤ 1 ^ 2
     rw [Finset.sum_eq_single ⟨0, by omega⟩]
@@ -734,7 +734,7 @@ theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) :
       have hne : i.val ≠ 0 := fun h => hi (Fin.ext h)
       simp [xVec, hne]
     · intro hm; exact absurd (Finset.mem_univ _) hm
-  have hy_pos : (ballBaseNormSpace D).Pos yVec := by
+  have hy_pos : (ballBaseNormSpace D).cone yVec := by
     refine ⟨by norm_num [yVec], ?_⟩
     change (∑ i : Fin D, (yVec i.succ) ^ 2) ≤ 1 ^ 2
     rw [Finset.sum_eq_single ⟨1, by omega⟩]
@@ -769,7 +769,7 @@ theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) :
   by_cases hk0 : k.val = 0
   · have hk : k = 0 := Fin.ext hk0
     rw [hk]
-    simp [OperationalChannel.applyState, ballGPT_rotChannel, ballPlanarRot, x, y, xVec, yVec]
+    simp [PositiveUnitMap.applyState, ballGPT_rotChannel, ballPlanarRot, x, y, xVec, yVec]
   · by_cases hk1 : k.val = 1
     · have hk : k = ⟨1, by omega⟩ := Fin.ext hk1
       rw [hk]
@@ -828,7 +828,7 @@ noncomputable def bitToBallOneMap : (Fin 2 → ℝ) →ₗ[ℝ] BallVec 1 where
 noncomputable def ballOneToBitChannel :
     OperationalChannel (ballBaseNormSpace 1) (classicalBaseNormSpace (Fin 2)) where
   map := ballOneToBitMap
-  maps_pos := fun {v} hv => by
+  maps_cone := fun {v} hv => by
     have hv0 : 0 ≤ v 0 := hv.1
     have hv1 : (v 1) ^ 2 ≤ (v 0) ^ 2 := by simpa [ballRadiusSq] using hv.2
     have hle : |v 1| ≤ v 0 := (sq_le_sq.mp hv1).trans_eq (abs_of_nonneg hv0)
@@ -837,7 +837,7 @@ noncomputable def ballOneToBitChannel :
     fin_cases i
     · change 0 ≤ (v 0 + v 1) / 2; linarith
     · change 0 ≤ (v 0 - v 1) / 2; linarith
-  preserves_unit := fun v => by
+  preserves_trace := fun v => by
     simp [classicalBaseNormSpace, classicalUnit, Fin.sum_univ_two, ballOneToBitMap,
       ballBaseNormSpace, ballUnit]
     ring
@@ -845,22 +845,22 @@ noncomputable def ballOneToBitChannel :
 noncomputable def bitToBallOneChannel :
     OperationalChannel (classicalBaseNormSpace (Fin 2)) (ballBaseNormSpace 1) where
   map := bitToBallOneMap
-  maps_pos := fun {p} hp => by
+  maps_cone := fun {p} hp => by
     refine ⟨add_nonneg (hp 0) (hp 1), ?_⟩
     simp [ballRadiusSq, bitToBallOneMap]
     nlinarith [hp 0, hp 1]
-  preserves_unit := fun p => by
+  preserves_trace := fun p => by
     simp [ballBaseNormSpace, ballUnit, classicalBaseNormSpace, classicalUnit,
       Fin.sum_univ_two, bitToBallOneMap]
 
 theorem ballGPT_one_iso_classicalBit :
     (bitToBallOneChannel.comp ballOneToBitChannel =
-      OperationalChannel.id (ballBaseNormSpace 1)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 1)) ∧
     (ballOneToBitChannel.comp bitToBallOneChannel =
-      OperationalChannel.id (classicalBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (classicalBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 1,
-      (classicalBaseNormSpace (Fin 2)).baseNorm (ballOneToBitChannel.map v) =
-        (ballBaseNormSpace 1).baseNorm v) ∧
+      (classicalBaseNormSpace (Fin 2)).baseSeminorm (ballOneToBitChannel.map v) =
+        (ballBaseNormSpace 1).baseSeminorm v) ∧
     (∀ u v : BallVec 1,
       (classicalBaseNormSpace (Fin 2)).baseDist (ballOneToBitChannel.map u)
           (ballOneToBitChannel.map v) =
@@ -905,7 +905,7 @@ def realRebitToBallTwoMap : RealSymMat (Fin 2) →ₗ[ℝ] BallVec 2 where
     fin_cases i <;> simp [smul_eq_mul] <;> ring
 
 theorem realRebit_psd_iff_ballTwo_pos (A : RealSymMat (Fin 2)) :
-    RealIsPosSemidef A.1 ↔ (ballBaseNormSpace 2).Pos (realRebitToBallTwoMap A) := by
+    RealIsPosSemidef A.1 ↔ (ballBaseNormSpace 2).cone (realRebitToBallTwoMap A) := by
   have hsym : A.1 1 0 = A.1 0 1 := congrFun (congrFun A.2 0) 1
   have hdiff : (A.1 0 0 + A.1 1 1) ^ 2 -
       ((2 * A.1 0 1) ^ 2 + (A.1 0 0 - A.1 1 1) ^ 2) =
@@ -989,10 +989,10 @@ theorem ballTwoToRealRebit_realRebitToBallTwo (A : RealSymMat (Fin 2)) :
 noncomputable def ballTwoToRealRebitChannel :
     OperationalChannel (ballBaseNormSpace 2) (realQuantumBaseNormSpace (Fin 2)) where
   map := ballTwoToRealRebitMap
-  maps_pos := fun {v} hv => by
+  maps_cone := fun {v} hv => by
     refine (realRebit_psd_iff_ballTwo_pos (ballTwoToRealRebitMap v)).mpr ?_
     rwa [realRebitToBallTwo_ballTwoToRealRebit v]
-  preserves_unit := fun v => by
+  preserves_trace := fun v => by
     change ((1 / 2 : ℝ) • !![v 0 + v 2, v 1; v 1, v 0 - v 2]).trace = v 0
     simp [Matrix.trace, Fin.sum_univ_two]
     ring
@@ -1000,22 +1000,22 @@ noncomputable def ballTwoToRealRebitChannel :
 noncomputable def realRebitToBallTwoChannel :
     OperationalChannel (realQuantumBaseNormSpace (Fin 2)) (ballBaseNormSpace 2) where
   map := realRebitToBallTwoMap
-  maps_pos := fun {A} hA => (realRebit_psd_iff_ballTwo_pos A).mp hA
-  preserves_unit := fun A => by
+  maps_cone := fun {A} hA => (realRebit_psd_iff_ballTwo_pos A).mp hA
+  preserves_trace := fun A => by
     change A.1 0 0 + A.1 1 1 = A.1.trace
     simp [Matrix.trace, Fin.sum_univ_two]
 
 theorem ballGPT_two_iso_realRebit :
     (realRebitToBallTwoChannel.comp ballTwoToRealRebitChannel =
-      OperationalChannel.id (ballBaseNormSpace 2)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 2)) ∧
     (ballTwoToRealRebitChannel.comp realRebitToBallTwoChannel =
-      OperationalChannel.id (realQuantumBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (realQuantumBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 2,
-      (realQuantumBaseNormSpace (Fin 2)).Pos (ballTwoToRealRebitChannel.map v) ↔
-        (ballBaseNormSpace 2).Pos v) ∧
+      (realQuantumBaseNormSpace (Fin 2)).cone (ballTwoToRealRebitChannel.map v) ↔
+        (ballBaseNormSpace 2).cone v) ∧
     (∀ v : BallVec 2,
-      (realQuantumBaseNormSpace (Fin 2)).baseNorm (ballTwoToRealRebitChannel.map v) =
-        (ballBaseNormSpace 2).baseNorm v) ∧
+      (realQuantumBaseNormSpace (Fin 2)).baseSeminorm (ballTwoToRealRebitChannel.map v) =
+        (ballBaseNormSpace 2).baseSeminorm v) ∧
     (∀ u v : BallVec 2,
       (realQuantumBaseNormSpace (Fin 2)).baseDist (ballTwoToRealRebitChannel.map u)
           (ballTwoToRealRebitChannel.map v) =
@@ -1031,7 +1031,7 @@ theorem ballGPT_two_iso_realRebit :
   · intro h
     simpa [realRebitToBallTwo_ballTwoToRealRebit] using
       (realRebit_psd_iff_ballTwo_pos (ballTwoToRealRebitMap v)).mp h
-  · exact ballTwoToRealRebitChannel.maps_pos
+  · exact ballTwoToRealRebitChannel.maps_cone
 
 /-! ### 3C. `D = 3` vs Complex Qubit (`quantumBaseNormSpace (Fin 2)`) -/
 
@@ -1080,7 +1080,7 @@ theorem ballThreeToQubit_qubitToBallThree (X : HermMat (Fin 2)) :
     ring
 
 theorem qubit_psd_iff_ballThree_pos (X : HermMat (Fin 2)) :
-    IsPosSemidef X.1 ↔ (ballBaseNormSpace 3).Pos (qubitToBallThreeMap X) := by
+    IsPosSemidef X.1 ↔ (ballBaseNormSpace 3).cone (qubitToBallThreeMap X) := by
   have h00 : (X.1 0 0).im = 0 := (herm_isHermitian X).diag_im_zero 0
   have h11 : (X.1 1 1).im = 0 := (herm_isHermitian X).diag_im_zero 1
   have hconj : X.1 0 1 = star (X.1 1 0) := (herm_isHermitian X).apply_conj 1 0
@@ -1174,10 +1174,10 @@ theorem qubit_psd_iff_ballThree_pos (X : HermMat (Fin 2)) :
 noncomputable def ballThreeToQubitChannel :
     OperationalChannel (ballBaseNormSpace 3) (quantumBaseNormSpace (Fin 2)) where
   map := ballThreeToQubitMap
-  maps_pos := fun {v} hv => by
+  maps_cone := fun {v} hv => by
     refine (qubit_psd_iff_ballThree_pos (ballThreeToQubitMap v)).mpr ?_
     rwa [qubitToBallThree_ballThreeToQubit v]
-  preserves_unit := fun v => by
+  preserves_trace := fun v => by
     change (ballThreeToQubitMap v).1.trace.re = v 0
     simp [ballThreeToQubitMap, Matrix.trace, Fin.sum_univ_two]
     ring
@@ -1185,22 +1185,22 @@ noncomputable def ballThreeToQubitChannel :
 noncomputable def qubitToBallThreeChannel :
     OperationalChannel (quantumBaseNormSpace (Fin 2)) (ballBaseNormSpace 3) where
   map := qubitToBallThreeMap
-  maps_pos := fun {X} hX => (qubit_psd_iff_ballThree_pos X).mp hX
-  preserves_unit := fun X => by
+  maps_cone := fun {X} hX => (qubit_psd_iff_ballThree_pos X).mp hX
+  preserves_trace := fun X => by
     change (X.1 0 0).re + (X.1 1 1).re = X.1.trace.re
     simp [Matrix.trace, Fin.sum_univ_two]
 
 theorem ballGPT_three_iso_complexQubit :
     (qubitToBallThreeChannel.comp ballThreeToQubitChannel =
-      OperationalChannel.id (ballBaseNormSpace 3)) ∧
+      PositiveUnitMap.id (ballBaseNormSpace 3)) ∧
     (ballThreeToQubitChannel.comp qubitToBallThreeChannel =
-      OperationalChannel.id (quantumBaseNormSpace (Fin 2))) ∧
+      PositiveUnitMap.id (quantumBaseNormSpace (Fin 2))) ∧
     (∀ v : BallVec 3,
-      (quantumBaseNormSpace (Fin 2)).Pos (ballThreeToQubitChannel.map v) ↔
-        (ballBaseNormSpace 3).Pos v) ∧
+      (quantumBaseNormSpace (Fin 2)).cone (ballThreeToQubitChannel.map v) ↔
+        (ballBaseNormSpace 3).cone v) ∧
     (∀ v : BallVec 3,
-      (quantumBaseNormSpace (Fin 2)).baseNorm (ballThreeToQubitChannel.map v) =
-        (ballBaseNormSpace 3).baseNorm v) ∧
+      (quantumBaseNormSpace (Fin 2)).baseSeminorm (ballThreeToQubitChannel.map v) =
+        (ballBaseNormSpace 3).baseSeminorm v) ∧
     (∀ u v : BallVec 3,
       (quantumBaseNormSpace (Fin 2)).baseDist (ballThreeToQubitChannel.map u)
           (ballThreeToQubitChannel.map v) =
@@ -1216,7 +1216,7 @@ theorem ballGPT_three_iso_complexQubit :
   · intro h
     simpa [qubitToBallThree_ballThreeToQubit] using
       (qubit_psd_iff_ballThree_pos (ballThreeToQubitMap v)).mp h
-  · exact ballThreeToQubitChannel.maps_pos
+  · exact ballThreeToQubitChannel.maps_cone
 
 /-! ## Section 4: The `D = 3` Self-Dual EPR Uniqueness Theorem (Locally Tomographic Ansatz)
 

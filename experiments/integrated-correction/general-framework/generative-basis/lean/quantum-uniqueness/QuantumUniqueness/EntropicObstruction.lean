@@ -2,7 +2,7 @@ import FrontierB.PostQuantumUniversality
 import CausalFlowPhysics.InternalEntropyProduction
 import CausalFlowPhysics.DecoherenceAndClassicality
 import InevitableLaws.UncertaintyAndFourier
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import Mathlib.Tactic
 
 /-!

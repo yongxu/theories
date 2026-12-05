@@ -3,7 +3,7 @@ import Becoming.Gluing
 import Becoming.LinearGluing
 import Becoming.Quantum
 import QuantumOperatorLayer
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import CausalSpaceProjection.SituationalDiscrimination
 
 /-!
