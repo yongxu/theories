@@ -719,6 +719,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_wexec.add_argument("--input-text", default="", help="UTF-8 runtime input bytes for 3-arg entrypoints.")
     p_wexec.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 
+    p_wen = sub.add_parser(
+        "wen",
+        help="Run or project a Unified 文 1.0 multi-section module (Spec + Executable WASM + Dual-Referee Proof).",
+    )
+    p_wen.add_argument("target", help="Path to unified .wen file or inline source string.")
+    p_wen.add_argument("--surface", choices=("wen", "zh", "ascii"), help="Project source to target surface instead of running.")
+    p_wen.add_argument("--compiler", choices=("stage0", "stage2"), default="stage2")
+    p_wen.add_argument("--profile", choices=("mvp", "tail-call"), default="mvp")
+    p_wen.add_argument("--no-lean", action="store_true", help="Skip 0-axiom Lean 4 export on proof section.")
+    p_wen.add_argument("--no-run", action="store_true", help="Compile executable WASM without running.")
+    p_wen.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
     sub.add_parser("audit-trajectory", add_help=False, help="Delegate to guarded_alignment audit-trajectory.")
     sub.add_parser("audit-demo", add_help=False, help="Delegate to guarded_alignment audit-demo.")
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
@@ -756,6 +768,9 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     if args.command == "wasm-exec":
         from .wasm_dispatch import run_wasm_exec_cli
         return run_wasm_exec_cli(args, repo_root)
+    if args.command == "wen":
+        from .unified_wen import run_unified_wen_cli
+        return run_unified_wen_cli(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)
     if args.command == "diagnose":
