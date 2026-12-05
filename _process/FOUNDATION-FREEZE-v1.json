@@ -156,14 +156,14 @@
         "expected_core_receipt_utc": "20261205T111018.802869Z"
       },
       "tier_b": {
-        "expected_entries": 109,
+        "expected_entries": 110,
         "max_stale_entries": 0,
         "expected_mathlib_entries": 97,
-        "expected_non_mathlib_entries": 12,
+        "expected_non_mathlib_entries": 13,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 1,
-          "L1-L3-constructive": 40,
+          "L1-L3-constructive": 41,
           "L2-continuous": 18,
           "L3-operator": 20,
           "bridges-domain": 28,
@@ -225,7 +225,8 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/test_structural_basis_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/test_harmony_aesthetics_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/test_neural_cognitive_dynamics_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/test_scale_renormalization_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/test_scale_renormalization_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/test_open_carrier_emergence_tampers.py"
         ]
       }
     },
