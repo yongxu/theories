@@ -1,6 +1,6 @@
 # Paper 13 / ES1 — Referee audit log
 
-**Final verdict: ACCEPT** (`a1dfd0221dfe88a338b610eaae99b8ccef431dce`, Round 13, 0 Critical, 0 Moderate, 0 Minor — OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, read-only, log `/Users/ren/.cache/cx/runs/20261204-040851-1419`). Coordination belongs to Row `ES1` on the [board](../../../_process/board/now.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+**Final verdict: ACCEPT** (`a1dfd0221dfe88a338b610eaae99b8ccef431dce`, Round 13, 0 Critical, 0 Moderate, 0 Minor — OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, read-only, log `/Users/ren/.cache/cx/runs/20261204-040851-1419`). Coordination belongs to Row `ES1` on the [board](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 

@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 import verify_citations as vc  # noqa: E402
 
 
-class TestPaper11VerifyCitations(unittest.TestCase):
+class TestPaper14VerifyCitations(unittest.TestCase):
     def test_1_live_verification_passes(self) -> None:
         rc = vc.main(["--strict-lines"])
         self.assertEqual(rc, 0)

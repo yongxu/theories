@@ -180,7 +180,7 @@ BENIGN_BACKTICK_TOKENS = frozenset({
     "Commute",
     "DensityState",
     "KrausChannel",
-    "BoundaryCone",
+    "ContractiveSublevel",
     "VSimulation",
     "LaxSim",
     "Process",

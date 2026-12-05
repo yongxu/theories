@@ -1,6 +1,6 @@
 # The Universal Grammar of Multi-Level Codes: Minimal Quotient Optimality, Compositional Sufficiency, Strategic Limits, and Open Refinement
 
-**Paper 6 — Rows `PP3` + `MC4` + `MC5` (Integrating Formal Kernel `MC1` + `MC2` + `MC4` + `MC5` and Pre-Registered Empirical Suites `MC3` + `MC3-R2` + `MC4`)**
+**Paper 6 — Integrating the Multi-Level Codes Formal Kernel (`MultiLevelCodes`) and Pre-Registered Empirical Suites (`MC3`, `MC3-R2`, `MC4`)**
 
 > **Epistemological Scope (3 Strata + 2 Firewalls):**
 > - **Stratum 1 (Machine-Checked Mathematics, `PROVED`):** `140` verified theorems across `200` audited declarations in Lean 4 (`leanprover/lean4:v4.30.0-rc2`), comprising `96` strictly zero-axiom (`[]`) `Init`-only theorems (`137` declarations across `MultiLevelCodes.Core` [`61` theorems / `87` declarations] and `MultiLevelCodes.Learning` [`35` theorems / `50` declarations]) and `44` Mathlib-backed continuous/equilibrium theorems (`63` declarations, standard axioms `[Classical.choice, Quot.sound, propext]`) in `MultiLevelCodes.Dynamics`.

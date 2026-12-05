@@ -1373,7 +1373,7 @@ def main() -> int:
 
     receipt_utcs = {r["id"]: r.get("utc", "") for r in manifest["main_receipts"]}
     ob_utc = receipt_utcs.get("overlapping-boundaries", "")
-    pt_utc = receipt_utcs.get("pass-through", "").split(".")[0]
+    pt_utc = receipt_utcs.get("realdynamics", "").split(".")[0]
     bec_utc = receipt_utcs.get("becoming", "").split(".")[0]
     ob1_report = f"LANDED ON MAIN (33/33 OB1 decls in main 861 decls; overlapping-boundaries-verification.json {ob_utc})"
     fs_report = f"LANDED ON MAIN (FS1/FS2 in main 861 decls & 20 receipts; FS3 freeze + metrics checked; FS4 {fs4_ok}/{len(fs4_files)} artifacts)"

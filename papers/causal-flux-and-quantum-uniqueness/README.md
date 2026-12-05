@@ -10,7 +10,7 @@ The bilingual reader guides provide the short route: [English](../../theories/be
 The [package receipt][receipt] verifies **227 authored theorems, 114 authored definitions, and 7 authored types** across six modules (`QuantumUniqueness` root + 5 submodules), **78 direct headline contracts plus 1 bundle projection contract** (`QuantumUniquenessLaw`) in `HeadlineContracts.lean`, **31/31 passing tamper and definition-mutation controls**, and **0 anti-drift violations** (`scanned_theorems = 227`, `gate2_underscore_premises = 0`, `gate3a_empty_firewall2 = 0`, `gate3b_law_trivial_field_violations = 0`, `gate3b_prop_bundle_violations = 0`, `gate3b_tuple_conjunctions = 0`, `gate4_scope_valid = true`). Paper 17 §6.2 gives **50 reviewed theorem anchors** (`P1.1`–`P6.13`), whose ID-to-module/declaration assignments, `required_claim_terms`, `forbidden_claim_patterns`, and pinned 0-axiom `{}` theorems (`P2.7`, `P6.11`) are enforced independently inside `verify_citations.py`.
 
 **Local Mac standing:** under [AGENTS.md Rule 7](../../AGENTS.md), this work remains local; it is not pushed, submitted, sent out, or licensed for release.
-Project credit is maintained in [COMMONS.md](../../COMMONS.md). Tracking stands on [the becoming workboard](../../_process/board/now.md).
+Project credit is maintained in [COMMONS.md](../../COMMONS.md). Tracking stands on [the becoming workboard](../../_process/BECOMING-WORKBOARD.md).
 
 ## Directory layout
 
