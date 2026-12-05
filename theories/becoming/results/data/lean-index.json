@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2949,
-    "distinct_byte_contents": 2569,
+    "lean_paths": 2953,
+    "distinct_byte_contents": 2573,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1755
+      "working-source": 1759
     },
-    "working_named_theorem_lemma_occurrences": 50938,
-    "working_explicit_named_declaration_occurrences": 78004,
+    "working_named_theorem_lemma_occurrences": 51026,
+    "working_explicit_named_declaration_occurrences": 78141,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 488,
+      "becoming-periphery": 492,
       "becoming-ring": 19,
       "concern": 15,
       "core": 177,
@@ -24890,6 +24890,42 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean",
+      "sha256": "9140572f2b043a5b6fbbe7e7d68f8ff3b2e5ea5e65113c7acf31da3703804629",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean",
+      "sha256": "25d7fb06f87f26034bb318bc19e6edadfb2e5852f84c8f4c37014ab345bc6113",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean",
+      "sha256": "bf04047cb2635980afd5d5b6197b2d3459c69759bc5e781154eb48812b1e1af6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean",
+      "sha256": "12d5aa67b45d9af1dcf3c7b068f620580df784a5503d6fa9045343d5ac50a7e4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -87833,6 +87869,436 @@
       },
       "print_axioms_commands": 0
     },
+    "12d5aa67b45d9af1dcf3c7b068f620580df784a5503d6fa9045343d5ac50a7e4": {
+      "byte_size": 51035,
+      "line_count": 1017,
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "hw",
+          "qualified_name_hint": "QuantumAC0Advantage.hw",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "bv",
+          "qualified_name_hint": "QuantumAC0Advantage.bv",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "zb",
+          "qualified_name_hint": "QuantumAC0Advantage.zb",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "andVec",
+          "qualified_name_hint": "QuantumAC0Advantage.andVec",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "complVec",
+          "qualified_name_hint": "QuantumAC0Advantage.complVec",
+          "line": 67
+        },
+        {
+          "kind": "abbrev",
+          "name": "PHPWins",
+          "qualified_name_hint": "QuantumAC0Advantage.PHPWins",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "hw_eq_sum",
+          "qualified_name_hint": "QuantumAC0Advantage.hw_eq_sum",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "hw_cast_zmod",
+          "qualified_name_hint": "QuantumAC0Advantage.hw_cast_zmod",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "zb_xor",
+          "qualified_name_hint": "QuantumAC0Advantage.zb_xor",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "zb_and",
+          "qualified_name_hint": "QuantumAC0Advantage.zb_and",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod_two_add_self",
+          "qualified_name_hint": "QuantumAC0Advantage.zmod_two_add_self",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "hw_and_add_and_compl",
+          "qualified_name_hint": "QuantumAC0Advantage.hw_and_add_and_compl",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_one_pow_hw",
+          "qualified_name_hint": "QuantumAC0Advantage.neg_one_pow_hw",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "I_pow_hw",
+          "qualified_name_hint": "QuantumAC0Advantage.I_pow_hw",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "pair_phase_cancel",
+          "qualified_name_hint": "QuantumAC0Advantage.pair_phase_cancel",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "stateAmp",
+          "qualified_name_hint": "QuantumAC0Advantage.stateAmp",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "ComplClosed",
+          "qualified_name_hint": "QuantumAC0Advantage.ComplClosed",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "stateAmp_ne_zero_wins",
+          "qualified_name_hint": "QuantumAC0Advantage.stateAmp_ne_zero_wins",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "catSet",
+          "qualified_name_hint": "QuantumAC0Advantage.catSet",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "catSet_complClosed",
+          "qualified_name_hint": "QuantumAC0Advantage.catSet_complClosed",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "hw_and_false",
+          "qualified_name_hint": "QuantumAC0Advantage.hw_and_false",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "andVec_true",
+          "qualified_name_hint": "QuantumAC0Advantage.andVec_true",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "php_cat_exact",
+          "qualified_name_hint": "QuantumAC0Advantage.php_cat_exact",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "php_cat_amp_eq",
+          "qualified_name_hint": "QuantumAC0Advantage.php_cat_amp_eq",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_neg_one_pow_hw",
+          "qualified_name_hint": "QuantumAC0Advantage.sum_neg_one_pow_hw",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_count",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_count",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "php_cat_born_total",
+          "qualified_name_hint": "QuantumAC0Advantage.php_cat_born_total",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "consistentSet",
+          "qualified_name_hint": "QuantumAC0Advantage.consistentSet",
+          "line": 313
+        },
+        {
+          "kind": "abbrev",
+          "name": "RPHPWins",
+          "qualified_name_hint": "QuantumAC0Advantage.RPHPWins",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "consistentSet_complClosed",
+          "qualified_name_hint": "QuantumAC0Advantage.consistentSet_complClosed",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "rphp_quantum_exact",
+          "qualified_name_hint": "QuantumAC0Advantage.rphp_quantum_exact",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "ReadsOnlyOn",
+          "qualified_name_hint": "QuantumAC0Advantage.ReadsOnlyOn",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "Separated",
+          "qualified_name_hint": "QuantumAC0Advantage.Separated",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "slice",
+          "qualified_name_hint": "QuantumAC0Advantage.slice",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_slice",
+          "qualified_name_hint": "QuantumAC0Advantage.mem_slice",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "card_slice",
+          "qualified_name_hint": "QuantumAC0Advantage.card_slice",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "slice_univ",
+          "qualified_name_hint": "QuantumAC0Advantage.slice_univ",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "prod_split_by_owner",
+          "qualified_name_hint": "QuantumAC0Advantage.prod_split_by_owner",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_pm_add_I_pm",
+          "qualified_name_hint": "QuantumAC0Advantage.norm_pm_add_I_pm",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_neg_one_pow",
+          "qualified_name_hint": "QuantumAC0Advantage.norm_neg_one_pow",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_I_pow",
+          "qualified_name_hint": "QuantumAC0Advantage.norm_I_pow",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "subslice_norm",
+          "qualified_name_hint": "QuantumAC0Advantage.subslice_norm",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "slice_signal_norm_le",
+          "qualified_name_hint": "QuantumAC0Advantage.slice_signal_norm_le",
+          "line": 495
+        },
+        {
+          "kind": "def",
+          "name": "winCount",
+          "qualified_name_hint": "QuantumAC0Advantage.winCount",
+          "line": 557
+        },
+        {
+          "kind": "def",
+          "name": "loseCount",
+          "qualified_name_hint": "QuantumAC0Advantage.loseCount",
+          "line": 561
+        },
+        {
+          "kind": "theorem",
+          "name": "php_signal_re",
+          "qualified_name_hint": "QuantumAC0Advantage.php_signal_re",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "slice_php_bias_bound",
+          "qualified_name_hint": "QuantumAC0Advantage.slice_php_bias_bound",
+          "line": 593
+        },
+        {
+          "kind": "theorem",
+          "name": "slice_even_count",
+          "qualified_name_hint": "QuantumAC0Advantage.slice_even_count",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "win_add_lose",
+          "qualified_name_hint": "QuantumAC0Advantage.win_add_lose",
+          "line": 645
+        },
+        {
+          "kind": "theorem",
+          "name": "slice_php_success_le",
+          "qualified_name_hint": "QuantumAC0Advantage.slice_php_success_le",
+          "line": 652
+        },
+        {
+          "kind": "theorem",
+          "name": "greedy_independent",
+          "qualified_name_hint": "QuantumAC0Advantage.greedy_independent",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_separated_large",
+          "qualified_name_hint": "QuantumAC0Advantage.exists_separated_large",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "php_local_success_le",
+          "qualified_name_hint": "QuantumAC0Advantage.php_local_success_le",
+          "line": 824
+        },
+        {
+          "kind": "inductive",
+          "name": "IsWalk",
+          "qualified_name_hint": "QuantumAC0Advantage.IsWalk",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "walk_telescope",
+          "qualified_name_hint": "QuantumAC0Advantage.walk_telescope",
+          "line": 843
+        },
+        {
+          "kind": "structure",
+          "name": "Routing",
+          "qualified_name_hint": "QuantumAC0Advantage.Routing",
+          "line": 862
+        },
+        {
+          "kind": "abbrev",
+          "name": "ExtraIdx",
+          "qualified_name_hint": "QuantumAC0Advantage.ExtraIdx",
+          "line": 868
+        },
+        {
+          "kind": "def",
+          "name": "reductionOutput",
+          "qualified_name_hint": "QuantumAC0Advantage.reductionOutput",
+          "line": 872
+        },
+        {
+          "kind": "theorem",
+          "name": "rphp_reduction_correct",
+          "qualified_name_hint": "QuantumAC0Advantage.rphp_reduction_correct",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "reductionReads",
+          "qualified_name_hint": "QuantumAC0Advantage.reductionReads",
+          "line": 912
+        },
+        {
+          "kind": "theorem",
+          "name": "reduction_readsOnly",
+          "qualified_name_hint": "QuantumAC0Advantage.reduction_readsOnly",
+          "line": 918
+        },
+        {
+          "kind": "theorem",
+          "name": "reduction_locality",
+          "qualified_name_hint": "QuantumAC0Advantage.reduction_locality",
+          "line": 930
+        },
+        {
+          "kind": "theorem",
+          "name": "card_reduction_outputs",
+          "qualified_name_hint": "QuantumAC0Advantage.card_reduction_outputs",
+          "line": 938
+        },
+        {
+          "kind": "def",
+          "name": "rphpWinCount",
+          "qualified_name_hint": "QuantumAC0Advantage.rphpWinCount",
+          "line": 944
+        },
+        {
+          "kind": "theorem",
+          "name": "rphp_local_success_le",
+          "qualified_name_hint": "QuantumAC0Advantage.rphp_local_success_le",
+          "line": 952
+        },
+        {
+          "kind": "def",
+          "name": "pairGates",
+          "qualified_name_hint": "QuantumAC0Advantage.pairGates",
+          "line": 977
+        },
+        {
+          "kind": "theorem",
+          "name": "php_pair_gates_solve",
+          "qualified_name_hint": "QuantumAC0Advantage.php_pair_gates_solve",
+          "line": 983
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 18,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 44
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "12fb0a7ef65ac59da2b7f26fa8d321476071ea3bdc20c94e250f0dffffcc59a2": {
       "byte_size": 29336,
       "line_count": 618,
@@ -149802,6 +150268,209 @@
         "unsafe": []
       },
       "print_axioms_commands": 11
+    },
+    "25d7fb06f87f26034bb318bc19e6edadfb2e5852f84c8f4c37014ab345bc6113": {
+      "byte_size": 17809,
+      "line_count": 407,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "xorParity",
+          "qualified_name_hint": "QuantumAC0Advantage.xorParity",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "flipAt",
+          "qualified_name_hint": "QuantumAC0Advantage.flipAt",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "subcube",
+          "qualified_name_hint": "QuantumAC0Advantage.subcube",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_subcube",
+          "qualified_name_hint": "QuantumAC0Advantage.mem_subcube",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "self_mem_subcube",
+          "qualified_name_hint": "QuantumAC0Advantage.self_mem_subcube",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "flipAt_mem_subcube",
+          "qualified_name_hint": "QuantumAC0Advantage.flipAt_mem_subcube",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "card_true_flipAt",
+          "qualified_name_hint": "QuantumAC0Advantage.card_true_flipAt",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "xorParity_flipAt",
+          "qualified_name_hint": "QuantumAC0Advantage.xorParity_flipAt",
+          "line": 110
+        },
+        {
+          "kind": "inductive",
+          "name": "DTree",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "DTree.eval",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.eval",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "DTree.depth",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.depth",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "DTree.vars",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.vars",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "DTree.neg",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.neg",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.eval_congr",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.eval_congr",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.card_vars_lt",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.card_vars_lt",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.neg_eval",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.neg_eval",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.neg_depth",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.neg_depth",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.depth_ge_of_sensitive",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.depth_ge_of_sensitive",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_dtree_depth_ge",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_dtree_depth_ge",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "CollapsesTo",
+          "qualified_name_hint": "QuantumAC0Advantage.CollapsesTo",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_not_collapses",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_not_collapses",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "termSat",
+          "qualified_name_hint": "QuantumAC0Advantage.termSat",
+          "line": 290
+        },
+        {
+          "kind": "def",
+          "name": "dnfEval",
+          "qualified_name_hint": "QuantumAC0Advantage.dnfEval",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "DTree.toDNF",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.toDNF",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.toDNF_eval",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.toDNF_eval",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.toDNF_width",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.toDNF_width",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.toDNF_neg_eval",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.toDNF_neg_eval",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_dnf_term_covers",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_dnf_term_covers",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_dnf_width_ge",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_dnf_width_ge",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_dnf_wide_term",
+          "qualified_name_hint": "QuantumAC0Advantage.parity_dnf_wide_term",
+          "line": 389
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "inductive": 1,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "25df183309a4e5bdda32dcb45a36cb57f3b6939f5a8f2abd428469e32030f5de": {
       "byte_size": 8337,
@@ -461520,6 +462189,83 @@
       },
       "print_axioms_commands": 0
     },
+    "9140572f2b043a5b6fbbe7e7d68f8ff3b2e5ea5e65113c7acf31da3703804629": {
+      "byte_size": 14404,
+      "line_count": 240,
+      "imports": [
+        "QuantumAC0Advantage.QuantitativeLeakageBGK",
+        "QuantumAC0Advantage.AC0SwitchingWall",
+        "QuantumAC0Advantage.WKSTSeparation"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "subcube_eq_slice",
+          "qualified_name_hint": "QuantumAC0Advantage.subcube_eq_slice",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "dtree_family_readsOnly",
+          "qualified_name_hint": "QuantumAC0Advantage.dtree_family_readsOnly",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "DTree.card_vars_le_pow",
+          "qualified_name_hint": "QuantumAC0Advantage.DTree.card_vars_le_pow",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "ceiling_lt_one_of_large",
+          "qualified_name_hint": "QuantumAC0Advantage.ceiling_lt_one_of_large",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsed_php_success_le",
+          "qualified_name_hint": "QuantumAC0Advantage.collapsed_php_success_le",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsed_php_loses_somewhere",
+          "qualified_name_hint": "QuantumAC0Advantage.collapsed_php_loses_somewhere",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "rphpWinCountOn",
+          "qualified_name_hint": "QuantumAC0Advantage.rphpWinCountOn",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsed_rphp_success_le",
+          "qualified_name_hint": "QuantumAC0Advantage.collapsed_rphp_success_le",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsed_rphp_loses_somewhere",
+          "qualified_name_hint": "QuantumAC0Advantage.collapsed_rphp_loses_somewhere",
+          "line": 201
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9163985feeb9c06e0ee4f95169261860b8e37d2c1307639b815deec6c01aec81": {
       "byte_size": 12684,
       "line_count": 240,
@@ -598885,6 +599631,217 @@
         "unsafe": []
       },
       "print_axioms_commands": 18
+    },
+    "bf04047cb2635980afd5d5b6197b2d3459c69759bc5e781154eb48812b1e1af6": {
+      "byte_size": 27227,
+      "line_count": 516,
+      "imports": [
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "KRWComposition.FrontierBridge",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "uniformLaw",
+          "qualified_name_hint": "QuantumAC0Advantage.uniformLaw",
+          "line": 54
+        },
+        {
+          "kind": "structure",
+          "name": "LeakyStrategy",
+          "qualified_name_hint": "QuantumAC0Advantage.LeakyStrategy",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "leakage",
+          "qualified_name_hint": "QuantumAC0Advantage.leakage",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "wonSet",
+          "qualified_name_hint": "QuantumAC0Advantage.wonSet",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "postWin",
+          "qualified_name_hint": "QuantumAC0Advantage.postWin",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "winProb",
+          "qualified_name_hint": "QuantumAC0Advantage.winProb",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformLaw_isFullSupportPrior",
+          "qualified_name_hint": "QuantumAC0Advantage.uniformLaw_isFullSupportPrior",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "postWin_nonneg",
+          "qualified_name_hint": "QuantumAC0Advantage.postWin_nonneg",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "postWin_le_one",
+          "qualified_name_hint": "QuantumAC0Advantage.postWin_le_one",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "winProb_le_one",
+          "qualified_name_hint": "QuantumAC0Advantage.winProb_le_one",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "posterior_mass_dv_bound",
+          "qualified_name_hint": "QuantumAC0Advantage.posterior_mass_dv_bound",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_dv_win_bound",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_dv_win_bound",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "post_supported_of_win_one",
+          "qualified_name_hint": "QuantumAC0Advantage.post_supported_of_win_one",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_perfect_win_requires_leakage",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_perfect_win_requires_leakage",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_win_lt_one_of_leakage_lt",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_win_lt_one_of_leakage_lt",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_zero_leakage_win_le",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_zero_leakage_win_le",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "ghzTriple",
+          "qualified_name_hint": "QuantumAC0Advantage.ghzTriple",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_card_eq_listFilter",
+          "qualified_name_hint": "QuantumAC0Advantage.ghz_card_eq_listFilter",
+          "line": 336
+        },
+        {
+          "kind": "abbrev",
+          "name": "LocalGHZ",
+          "qualified_name_hint": "QuantumAC0Advantage.LocalGHZ",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "ghzLocalWins",
+          "qualified_name_hint": "QuantumAC0Advantage.ghzLocalWins",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "ghz_local_won_density",
+          "qualified_name_hint": "QuantumAC0Advantage.ghz_local_won_density",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_ghz_win_dv",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_ghz_win_dv",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_ghz_explicit_curve",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_ghz_explicit_curve",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_ghz_win_lt_one",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_ghz_win_lt_one",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_ghz_isolated_three_quarters",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_ghz_isolated_three_quarters",
+          "line": 399
+        },
+        {
+          "kind": "structure",
+          "name": "PauliFramedResponse",
+          "qualified_name_hint": "QuantumAC0Advantage.PauliFramedResponse",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "pauliFramedWins",
+          "qualified_name_hint": "QuantumAC0Advantage.pauliFramedWins",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_pauli_framed_win_lt_one",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_pauli_framed_win_lt_one",
+          "line": 433
+        },
+        {
+          "kind": "def",
+          "name": "thresholdResp",
+          "qualified_name_hint": "QuantumAC0Advantage.thresholdResp",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "thresholdStrategy",
+          "qualified_name_hint": "QuantumAC0Advantage.thresholdStrategy",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "leaky_ghz_threshold_tight",
+          "qualified_name_hint": "QuantumAC0Advantage.leaky_ghz_threshold_tight",
+          "line": 482
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 10,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "bf2a08b54b6559571d26263fd486c603d5ebe1b4ccca37393774f2a278ef3c28": {
       "byte_size": 25695,
