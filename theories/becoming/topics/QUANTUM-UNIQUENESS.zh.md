@@ -1,11 +1,11 @@
 # 四项后量子障碍与条件自对偶布洛赫球唯一性（$D=3$）：围绕「为何是量子力学」的形式边界
 
-[首页](../../README.md) · [English](QUANTUM-UNIQUENESS.md) · [论文 17][paper] · [复数空间与投影](CAUSAL-SPACES-AND-PROJECTIONS.zh.md) · [因果流物理](CAUSAL-FLOW-PHYSICS.zh.md) · [形式内核](KERNEL.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [内在因果链](IMMANENT-CAUSAL-CHAIN.zh.md) · [检验](../../TESTS.md)
+[首页](../../../README.md) · [English](QUANTUM-UNIQUENESS.md) · [论文 17][paper] · [复数空间与投影](CAUSAL-SPACES-AND-PROJECTIONS.zh.md) · [因果流物理](CAUSAL-FLOW-PHYSICS.zh.md) · [形式内核](../KERNEL.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [内在因果链](IMMANENT-CAUSAL-CHAIN.zh.md) · [检验](../../../TESTS.md)
 
 ## 1. 围绕同一问题的三条分离分支
 
 **超越仅仅从内部诠释量子力学——物理关联究竟*为什么*遵守 Tsirelson 上界 $2\sqrt{2}$ 并占据三维复量子比特布洛赫球，而不是达到 $4$ 的 Popescu–Rohrlich（PR）盒？**
-`QuantumUniqueness` 包（[工作行 `CFP5`](../../_process/BECOMING-WORKBOARD.md)）在「见道」与映射道理／智慧的方向下，把**四项后量子障碍**、一项**条件自对偶布洛赫球 $D=3$ 判据**与 **`QuantumL3` 参照见证**清晰地整合在一起。必须如实说明：`QuantumUniqueness` 并不单独从 `NSBox` 表导出欧氏布洛赫球或 $\mathbb{C}^2$；这一重构桥梁属于外部文献（Hardy 2001；CDP 2011；Masanes–Müller 2011；Dakić–Brukner 2011；Müller–Masanes 2013；Masanes、Müller、Augusiak 与 Pérez-García 2014）。
+`QuantumUniqueness` 包（[工作行 `CFP5`](../../../_process/BECOMING-WORKBOARD.md)）在「见道」与映射道理／智慧的方向下，把**四项后量子障碍**、一项**条件自对偶布洛赫球 $D=3$ 判据**与 **`QuantumL3` 参照见证**清晰地整合在一起。必须如实说明：`QuantumUniqueness` 并不单独从 `NSBox` 表导出欧氏布洛赫球或 $\mathbb{C}^2$；这一重构桥梁属于外部文献（Hardy 2001；CDP 2011；Masanes–Müller 2011；Dakić–Brukner 2011；Müller–Masanes 2013；Masanes、Müller、Augusiak 与 Pérez-García 2014）。
 
 | 分支 / 支柱 | Lean 证明了什么 | 诚实边界 |
 |---|---|---|
@@ -59,7 +59,7 @@ flowchart TD
 
 - **机器核验（`QuantumUniqueness`）与外部文献的界线：** Lean 精确核验了四项 `NSBox`/`gbitBip` 障碍、无填充 `QuantumUniquenessLaw`，以及在显式局域层析与自对偶归一化拟设下的 $D=3$ 布洛赫球 EPR 判据。从一般操作公理导出单系统欧氏球与局域层析（Hardy 2001；CDP 2011；Masanes & Müller 2011；Dakić & Brukner 2011；Müller & Masanes 2013；Masanes、Müller、Augusiak 与 Pérez-García 2014）、闭合 $\tilde{Q} \setminus Q$ 间隙（Navascués 等 2015）、操作 IC→去极化 IC 与非各向同性界（Pawłowski 等 2009；Uffink 2002；Allcock 等 2009）、10 事件 `LO₂` 团 $E=3/4$（Fritz 等 2013）以及完整 `SLOC ⋊ S₂` 分类（Gross 等 2010），均明确归入外部文献；$d_A, d_B \ge 2$ 实复维数分离见 `CausalSpaceProjection`。
 - **防火墙一（规则二经验对应）：** `EmpiricalPrefixMonitor` 检查时步 $T$（即 $T + 1$ 之前）之前有限长度的精确 `NSBox` CHSH 表（`|chshScore b| > 2√2`），而非有限样本统计误差棒、`LO₂` 或层析重构，且永不返回 `some true`（道可道，非常道）。
-- **防火墙二（`ParamIndep` 评价独立）：** 即便物理态空间条件收窄至 `D = 3` 与 `|CHSH| ≤ 2√2`，动力学与几何仍不决定规范目标；[生生](../../THEWAY.md) 仍是在数学之外公开提出的第三层级规范方向。
+- **防火墙二（`ParamIndep` 评价独立）：** 即便物理态空间条件收窄至 `D = 3` 与 `|CHSH| ≤ 2√2`，动力学与几何仍不决定规范目标；[生生](../../../THEWAY.md) 仍是在数学之外公开提出的第三层级规范方向。
 
 ## 5. 阅读与核验
 
@@ -72,12 +72,12 @@ python3 -B -O papers/causal-flux-and-quantum-uniqueness/verify_citations.py --st
 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/check_quantum_uniqueness.py --check-only
 ```
 
-[paper]: ../../papers/causal-flux-and-quantum-uniqueness/paper-en.md
-[verifier]: ../../papers/causal-flux-and-quantum-uniqueness/verify_citations.py
-[ic]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean
-[lo]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean
-[bw]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean
-[ent]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean
-[ball]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean
-[root]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json
+[paper]: ../../../papers/causal-flux-and-quantum-uniqueness/paper-en.md
+[verifier]: ../../../papers/causal-flux-and-quantum-uniqueness/verify_citations.py
+[ic]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean
+[lo]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean
+[bw]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean
+[ent]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean
+[ball]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean
+[root]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean
+[receipt]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json

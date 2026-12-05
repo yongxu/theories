@@ -866,7 +866,7 @@ def render_colearning_guide_zh(
         "",
         "# 反异化人–AI 共学与态势感知：5 分钟动态前门指南（`HumanAICoLearning` × `tools/daoli.py`）",
         "",
-        f"> **动态系统说明（`ED2`）：** 本指南并非静态科普文案，而是直接由可执行审计引擎 `guarded_alignment/colearning_audit.py` + `tools/daoli.py colearning` 实时生成的「活前门」，复现 `DL2` 30 根字核（`{GLYPH_ORDER_LABEL}`）与 [HumanAICoLearning/Core.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean)（`L1` 零公理 `[]`）的全部机制。",
+        f"> **动态系统说明（`ED2`）：** 本指南并非静态科普文案，而是直接由可执行审计引擎 `guarded_alignment/colearning_audit.py` + `tools/daoli.py colearning` 实时生成的「活前门」，复现 `DL2` 30 根字核（`{GLYPH_ORDER_LABEL}`）与 [HumanAICoLearning/Core.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean)（`L1` 零公理 `[]`）的全部机制。",
         "> 你可以把课堂、作业、团队或研发流水线写成一份 JSON，直接运行实时诊断与定制化纠偏。",
         "",
         "---",
@@ -967,7 +967,7 @@ def render_colearning_guide_zh(
     if lab_summary is not None:
         v_list = lab_summary.get("verdicts") or []
         lines.append(
-            f"- **预注册 Rule 2 实验底板（[`experiments/human-ai-colearning-lab/`](../../experiments/human-ai-colearning-lab/RESULTS.md)）：**"
+            f"- **预注册 Rule 2 实验底板（[`experiments/human-ai-colearning-lab/`](../../../experiments/human-ai-colearning-lab/RESULTS.md)）：**"
             f"`freeze_sha256={str(lab_summary.get('freeze_sha256', ''))[:12]}...`，"
             f"`seeds={lab_summary.get('seed_count')}`，`horizon={lab_summary.get('horizon')}`，"
             f"冻结阈值判定 **`{lab_summary.get('passed')}/{lab_summary.get('total')} PASS`**（保留 2 项诚实 `FAIL`，未事后改阈值）："

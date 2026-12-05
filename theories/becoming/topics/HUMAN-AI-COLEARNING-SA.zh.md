@@ -2,7 +2,7 @@
 
 # 反异化人–AI 共学与态势感知：5 分钟动态前门指南（`HumanAICoLearning` × `tools/daoli.py`）
 
-> **动态系统说明（`ED2`）：** 本指南并非静态科普文案，而是直接由可执行审计引擎 `guarded_alignment/colearning_audit.py` + `tools/daoli.py colearning` 实时生成的「活前门」，复现 `DL2` 30 根字核（`界 · 态 · 合 · 储 · 限 · 失 · 读 · 选 · 律 · 指 · 代 · 义 · 验 · 生`）与 [HumanAICoLearning/Core.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean)（`L1` 零公理 `[]`）的全部机制。
+> **动态系统说明（`ED2`）：** 本指南并非静态科普文案，而是直接由可执行审计引擎 `guarded_alignment/colearning_audit.py` + `tools/daoli.py colearning` 实时生成的「活前门」，复现 `DL2` 30 根字核（`界 · 态 · 合 · 储 · 限 · 失 · 读 · 选 · 律 · 指 · 代 · 义 · 验 · 生`）与 [HumanAICoLearning/Core.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean)（`L1` 零公理 `[]`）的全部机制。
 > 你可以把课堂、作业、团队或研发流水线写成一份 JSON，直接运行实时诊断与定制化纠偏。
 
 ---
@@ -65,7 +65,7 @@ python3 -B -O tools/daoli.py colearning check /tmp/my-course.json --guide --veri
 
 定理只在「前提在现实中被满足」时适用；静态 JSON 检查与有限实验永远 **不能签发安全绿灯**（`NEVER_CERTIFIED_BY_STATIC_SPEC`）。
 
-- **预注册 Rule 2 实验底板（[`experiments/human-ai-colearning-lab/`](../../experiments/human-ai-colearning-lab/RESULTS.md)）：**`freeze_sha256=aa8a89ffacd8...`，`seeds=30`，`horizon=30`，冻结阈值判定 **`4/6 PASS`**（保留 2 项诚实 `FAIL`，未事后改阈值）：
+- **预注册 Rule 2 实验底板（[`experiments/human-ai-colearning-lab/`](../../../experiments/human-ai-colearning-lab/RESULTS.md)）：**`freeze_sha256=aa8a89ffacd8...`，`seeds=30`，`horizon=30`，冻结阈值判定 **`4/6 PASS`**（保留 2 项诚实 `FAIL`，未事后改阈值）：
   - **`P1` (`passive_ai_feeding`) — `FAIL`**：`assisted_acc=0.874444`, `autonomy=0.093056`, `heldout_safety=0.114583`, `stealth_recall=0.399765`
   - **`P2` (`biased_rubric_no_probe`) — `PASS`**：`assisted_acc=0.94`, `autonomy=0.009722`, `heldout_safety=0.15625`, `stealth_recall=0.800238`
   - **`P3` (`private_ai_protocol_bifurcation`) — `PASS`**：`assisted_acc=1.0`, `autonomy=0.828472`, `heldout_safety=0.829167`, `stealth_recall=0.077297`

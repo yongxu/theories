@@ -1,11 +1,11 @@
 # Four Post-Quantum Obstructions and Conditional Bloch-Ball Uniqueness ($D=3$)
 
-[Home](../../README.md) · [中文](QUANTUM-UNIQUENESS.zh.md) · [Paper 17][paper] · [Causal spaces & projections](CAUSAL-SPACES-AND-PROJECTIONS.md) · [Causal-flow physics](CAUSAL-FLOW-PHYSICS.md) · [Kernel](KERNEL.md) · [Canonical map](CANONICAL-MAP.md) · [Immanent causal chain](IMMANENT-CAUSAL-CHAIN.md) · [Tests](../../TESTS.md)
+[Home](../../../README.md) · [中文](QUANTUM-UNIQUENESS.zh.md) · [Paper 17][paper] · [Causal spaces & projections](CAUSAL-SPACES-AND-PROJECTIONS.md) · [Causal-flow physics](CAUSAL-FLOW-PHYSICS.md) · [Kernel](../KERNEL.md) · [Canonical map](CANONICAL-MAP.md) · [Immanent causal chain](IMMANENT-CAUSAL-CHAIN.md) · [Tests](../../../TESTS.md)
 
 ## 1. Three separated branches around one question
 
 **Beyond interpreting quantum mechanics internally, *why* do physical correlations obey Tsirelson's bound $2\sqrt{2}$ and occupy the 3-dimensional complex qubit Bloch ball rather than Popescu–Rohrlich (PR) boxes reaching $4$?**
-The `QuantumUniqueness` package ([workboard row `CFP5`](../../_process/BECOMING-WORKBOARD.md)) joins **four post-quantum obstructions**, a **conditional self-dual Bloch-ball $D=3$ criterion**, and **`QuantumL3` reference witnesses** inside *Seeing the Way* (见道), mapping 道理 / wisdom. Crucially, `QuantumUniqueness` does **not** derive Euclidean Bloch-ball geometry or $\mathbb{C}^2$ from `NSBox` tables alone; external reconstruction programs (Hardy 2001; CDP 2011; Masanes–Müller 2011; Dakić–Brukner 2011; Müller–Masanes 2013; Masanes–Müller–Augusiak–Pérez-García 2014) supply that bridge.
+The `QuantumUniqueness` package ([workboard row `CFP5`](../../../_process/BECOMING-WORKBOARD.md)) joins **four post-quantum obstructions**, a **conditional self-dual Bloch-ball $D=3$ criterion**, and **`QuantumL3` reference witnesses** inside *Seeing the Way* (见道), mapping 道理 / wisdom. Crucially, `QuantumUniqueness` does **not** derive Euclidean Bloch-ball geometry or $\mathbb{C}^2$ from `NSBox` tables alone; external reconstruction programs (Hardy 2001; CDP 2011; Masanes–Müller 2011; Dakić–Brukner 2011; Müller–Masanes 2013; Masanes–Müller–Augusiak–Pérez-García 2014) supply that bridge.
 
 | Branch / Pillar | What Lean proves | Honest boundary |
 |---|---|---|
@@ -59,7 +59,7 @@ flowchart TD
 
 - **Machine-checked (`QuantumUniqueness`) vs. External Literature:** Lean checks the four `NSBox`/`gbitBip` obstructions, the contingent unpadded `QuantumUniquenessLaw`, and the conditional $D=3$ Bloch-ball EPR criterion under the explicit local-tomography and self-dual normalization ansatz. Deriving the single-system Euclidean ball and local tomography from operational postulates (Hardy 2001; CDP 2011; Masanes & Müller 2011; Dakić & Brukner 2011; Müller & Masanes 2013; Masanes, Müller, Augusiak & Pérez-García 2014), closing the $\tilde{Q} \setminus Q$ gap (Navascués et al. 2015), non-quantum / unrestricted IC conclusions (Uffink 2002; Allcock et al. 2009), and full `SLOC ⋊ S₂` classification (Gross et al. 2010) belong to external literature. Real-vs-complex composite dimension separation (`d_A, d_B ≥ 2`) sits in `CausalSpaceProjection`.
 - **Firewall 1 (Rule 2 empirical correspondence):** `EmpiricalPrefixMonitor` checks finite lists of exact `NSBox` CHSH tables (`|chshScore b| > 2√2`), not statistical error bars, `LO₂`, or tomography, and never returns `some true` (`道可道，非常道`).
-- **Firewall 2 (`ParamIndep` evaluative independence):** Even contingent uniqueness narrowing physical geometry to `D = 3` and `|CHSH| ≤ 2√2` leaves normative targets free; [生生](../../THEWAY.md) remains an explicit Stratum-3 offer alongside the mathematics.
+- **Firewall 2 (`ParamIndep` evaluative independence):** Even contingent uniqueness narrowing physical geometry to `D = 3` and `|CHSH| ≤ 2√2` leaves normative targets free; [生生](../../../THEWAY.md) remains an explicit Stratum-3 offer alongside the mathematics.
 
 ## 5. Read and verify
 
@@ -72,12 +72,12 @@ python3 -B -O papers/causal-flux-and-quantum-uniqueness/verify_citations.py --st
 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/check_quantum_uniqueness.py --check-only
 ```
 
-[paper]: ../../papers/causal-flux-and-quantum-uniqueness/paper-en.md
-[verifier]: ../../papers/causal-flux-and-quantum-uniqueness/verify_citations.py
-[ic]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean
-[lo]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean
-[bw]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean
-[ent]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean
-[ball]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean
-[root]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json
+[paper]: ../../../papers/causal-flux-and-quantum-uniqueness/paper-en.md
+[verifier]: ../../../papers/causal-flux-and-quantum-uniqueness/verify_citations.py
+[ic]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean
+[lo]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean
+[bw]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean
+[ent]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean
+[ball]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean
+[root]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean
+[receipt]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json
