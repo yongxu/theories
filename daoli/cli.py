@@ -80,6 +80,7 @@ def add_prc_commands(sub: argparse._SubParsersAction, *, builtin_run: bool = Fal
         cmd.add_argument("--manifest", type=Path, help="Optional open-identifier import manifest JSON.")
         cmd.add_argument("--format", choices=("ast", "wen", "ascii", "lean", "bundle"), default="ast", help="Rendered output format for parse.")
         cmd.add_argument("--steps", type=int, help="Maximum number of process steps.")
+        cmd.add_argument("--backend", choices=("python", "wasm", "both"), default="python", help="Execution backend: Stage -1 Python oracle, daoli-core WASM, or differential both.")
         cmd.add_argument("--trace-out", type=Path, help="Write the JSON trace report.")
         cmd.add_argument("--trace", nargs="?", const=True, type=Path, help="Show the trace or read a JSON trajectory.")
         cmd.add_argument("--json", action="store_true", help="Emit the full JSON report.")
@@ -292,8 +293,22 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
         if args.command in {"parse", "roundtrip", "compile"}:
             grammar_request = prc_surface.zh_grammar_request(raw_text, args.grammar, args.scope)
         if grammar_request is not None:
-            report = prc_surface.run_zh_grammar(args.command, grammar_request)
-            compiler_exit = report["exit_code"]
+            backend_mode = getattr(args, "backend", "python")
+            if backend_mode == "wasm":
+                from .wasm_dispatch import run_prc_via_wasm
+                report = run_prc_via_wasm(args.command, None, grammar_request, repo_root=repo_root)
+                compiler_exit = report["exit_code"]
+            else:
+                report = prc_surface.run_zh_grammar(args.command, grammar_request)
+                compiler_exit = report["exit_code"]
+                if backend_mode == "both":
+                    from .wasm_dispatch import check_wasm_parity, run_prc_via_wasm
+                    wasm_rep = run_prc_via_wasm(args.command, None, grammar_request, repo_root=repo_root)
+                    parity = check_wasm_parity(report, wasm_rep)
+                    report = {**report, "wasm_parity": parity}
+                    if not parity["matched"]:
+                        report["verdict"] = "COMPILE_ERROR:WASM_DIFFERENTIAL_MISMATCH"
+                        compiler_exit = 4
         elif args.command in {"parse", "roundtrip"}:
             manifest = _load_surface_manifest(args)
             if not is_surface and hasattr(prc_surface, "bundle_to_ast"):
@@ -483,33 +498,50 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
                     monitors[0]["trajectory"] = rows
                     raw = {**raw, "declarations": declarations, "query": query}
                 bundle = prc_ir.parse_prc_bundle(raw)
-                if args.command == "run":
-                    report = execute_run_step_semantics(bundle, steps=args.steps)
-                elif args.command == "monitor":
-                    report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
-                elif args.command == "compile":
-                    from .target_a import compile_target_a
+                backend_mode = getattr(args, "backend", "python")
+                if backend_mode == "wasm":
+                    from .wasm_dispatch import run_prc_via_wasm
 
-                    opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
-                    if args.manifest is not None:
-                        opts["manifest"] = manifest
-                    report = compile_target_a(
-                        bundle,
-                        verify_lean=args.verify_lean,
-                        allow_refutation_fallback=getattr(args, "refutation_fallback", True),
-                        smt_mode=args.smt,
-                        use_dsl=getattr(args, "use_dsl", False),
-                        emit_lean_path=getattr(args, "emit_lean", None),
-                        repo_root=repo_root,
-                        **opts,
-                    )
+                    report = run_prc_via_wasm(args.command, raw, repo_root=repo_root)
                     compiler_exit = report["exit_code"]
                 else:
-                    from .target_b import evaluate_target_b
+                    if args.command == "run":
+                        report = execute_run_step_semantics(bundle, steps=args.steps)
+                    elif args.command == "monitor":
+                        report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
+                    elif args.command == "compile":
+                        from .target_a import compile_target_a
 
-                    opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
-                    report = evaluate_target_b(bundle, smt_mode=args.smt, verify_lean=args.verify_lean,
-                                               repo_root=repo_root, **opts)
+                        opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
+                        if args.manifest is not None:
+                            opts["manifest"] = manifest
+                        report = compile_target_a(
+                            bundle,
+                            verify_lean=args.verify_lean,
+                            allow_refutation_fallback=getattr(args, "refutation_fallback", True),
+                            smt_mode=args.smt,
+                            use_dsl=getattr(args, "use_dsl", False),
+                            emit_lean_path=getattr(args, "emit_lean", None),
+                            repo_root=repo_root,
+                            **opts,
+                        )
+                        compiler_exit = report["exit_code"]
+                    else:
+                        from .target_b import evaluate_target_b
+
+                        opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
+                        report = evaluate_target_b(bundle, smt_mode=args.smt, verify_lean=args.verify_lean,
+                                                   repo_root=repo_root, **opts)
+                    if backend_mode == "both":
+                        from .wasm_dispatch import check_wasm_parity, run_prc_via_wasm
+
+                        py_rc = compiler_exit if compiler_exit is not None else prc_ir.verdict_exit_code(report["verdict"])
+                        wasm_rep = run_prc_via_wasm(args.command, raw, repo_root=repo_root)
+                        parity = check_wasm_parity({**report, "exit_code": py_rc}, wasm_rep)
+                        report = {**report, "wasm_parity": parity}
+                        if not parity["matched"]:
+                            report["verdict"] = "COMPILE_ERROR:WASM_DIFFERENTIAL_MISMATCH"
+                            compiler_exit = 4
     except prc_ir.PrcCompileError as exc:
         diag_fields = _surface_diag_fields(exc, raw_text)
         report = {"verdict": exc.code, "reason": exc.detail, **exc.to_dict(), **diag_fields}

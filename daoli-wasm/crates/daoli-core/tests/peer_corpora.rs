@@ -176,3 +176,65 @@ fn arch_enforced_requires_observable_rule_fields() {
         assert_eq!(result.str("verdict"), Some("REJECTED_TAMPER:HIDDEN_STATE_PEEK"));
     }
 }
+
+#[test]
+fn prc1_m4_p0_expr_refs_and_s3_reading_parity() {
+    let check = |case: &str| prc1::execute(&json::parse(case).unwrap());
+
+    let offer_expr = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[
+            {"id":"offer-1","kind":"offer","stratum":"S3","statement":"Keep future open"},
+            {"id":"c1","kind":"claim","stratum":"S2","imports":[],"V_set":[],
+             "expr":{"op":"and","args":["offer-1",true]}}
+        ],
+        "query":{"kind":"static_check","target":"c1"}
+    }"#;
+    let r1 = check(offer_expr);
+    assert_eq!(r1.str("verdict"), Some("COMPILE_ERROR:TAINT_ERASURE"));
+    assert_eq!(r1.at("exit_code").and_then(|v| v.usize()), Ok(4));
+
+    let read_expr = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[
+            {"id":"read-1","kind":"reading","stratum":"U","src_span":"L1","delta_premise":["d1"],"reading_role":"orthodox"},
+            {"id":"c1","kind":"claim","stratum":"S1/0ax","imports":[],"V_set":[],
+             "expr":{"op":"not","arg":"read-1"}}
+        ],
+        "query":{"kind":"static_check","target":"c1"}
+    }"#;
+    let r2 = check(read_expr);
+    assert_eq!(r2.str("verdict"), Some("COMPILE_ERROR:READ_IMPORT"));
+    assert_eq!(r2.at("exit_code").and_then(|v| v.usize()), Ok(4));
+
+    let empty_s3 = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[{"id":"offer-1","kind":"offer","stratum":"S3","lean_anchors":[]}],
+        "query":{"kind":"static_check","target":"offer-1"}
+    }"#;
+    assert_eq!(
+        check(empty_s3).str("verdict"),
+        Some("REJECTED_TAMPER:STRATUM3_LEAN_ANCHOR_FORBIDDEN")
+    );
+
+    let missing_delta = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[{"id":"read-1","kind":"reading","stratum":"U","src_span":"L1","reading_role":"orthodox"}],
+        "query":{"kind":"static_check","target":"read-1"}
+    }"#;
+    assert_eq!(
+        check(missing_delta).str("verdict"),
+        Some("REJECTED_TAMPER:MISSING_DELTA_PREMISE")
+    );
+
+    let bound_ok = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[
+            {"id":"offer-1","kind":"offer","stratum":"S3","statement":"Keep future open"},
+            {"id":"c1","kind":"claim","stratum":"S1/0ax","imports":[],"V_set":[],
+             "expr":{"op":"forall","var":"offer-1","body":{"op":"eq","left":"offer-1","right":"offer-1"}}}
+        ],
+        "query":{"kind":"static_check","target":"c1"}
+    }"#;
+    assert_eq!(check(bound_ok).str("verdict"), Some("PASSED_TYPECHECK"));
+}

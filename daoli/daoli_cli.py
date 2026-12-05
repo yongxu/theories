@@ -687,6 +687,38 @@ def build_parser() -> argparse.ArgumentParser:
     p_col_guide.add_argument("--out", help="Write generated Markdown to file path instead of stdout.")
 
     add_prc_commands(sub)
+
+    p_prove = sub.add_parser(
+        "prove",
+        help="Elaborate a 文/ASCII proof via daoli-elab WASM and independently verify DCERT in daoli-kernel WASM.",
+    )
+    p_prove.add_argument("target", help="Path to .wen proof file or inline source string.")
+    p_prove.add_argument("--no-lean", action="store_true", help="Skip 0-axiom Lean 4 export from daoli-kernel.")
+    p_prove.add_argument("--emit-lean", type=Path, help="Write exported 0-axiom Lean 4 proof to path.")
+    p_prove.add_argument("--emit-dcert", type=Path, help="Write verified DCERT v1 binary bundle to path.")
+    p_prove.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_smt = sub.add_parser(
+        "smt",
+        help="Run daoli-smt WASM (QF_LRA+Bool+EUF / unbounded PRC3) or CN/EN frontdoor hidden-premise exposer.",
+    )
+    p_smt.add_argument("target", help="Path to JSON query or inline CN/EN claim.")
+    p_smt.add_argument("--mode", choices=("auto", "solve", "audit", "frontdoor"), default="auto")
+    p_smt.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_wexec = sub.add_parser(
+        "wasm-exec",
+        help="Compile executable 文 via stage0 (Rust) or stage2 (self-hosted 文) to 0-import WASM and execute.",
+    )
+    p_wexec.add_argument("target", help="Path to executable .wen file or inline source string.")
+    p_wexec.add_argument("--compiler", choices=("stage0", "stage2"), default="stage0")
+    p_wexec.add_argument("--profile", choices=("mvp", "tail-call"), default="mvp")
+    p_wexec.add_argument("--emit-wasm", type=Path, help="Write compiled 0-import .wasm binary to path.")
+    p_wexec.add_argument("--no-run", action="store_true", help="Compile & validate 0 imports without executing.")
+    p_wexec.add_argument("--op", type=int, default=0, help="Entry op code for 3-arg WASM entrypoints.")
+    p_wexec.add_argument("--input-text", default="", help="UTF-8 runtime input bytes for 3-arg entrypoints.")
+    p_wexec.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
     sub.add_parser("audit-trajectory", add_help=False, help="Delegate to guarded_alignment audit-trajectory.")
     sub.add_parser("audit-demo", add_help=False, help="Delegate to guarded_alignment audit-demo.")
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
@@ -715,6 +747,15 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
 
     if args.command in {"refute", "run", "monitor", "compile", "parse", "roundtrip"}:
         return run_prc_command(args, repo_root)
+    if args.command == "prove":
+        from .wasm_dispatch import run_prove_cli
+        return run_prove_cli(args, repo_root)
+    if args.command == "smt":
+        from .wasm_dispatch import run_smt_cli
+        return run_smt_cli(args, repo_root)
+    if args.command == "wasm-exec":
+        from .wasm_dispatch import run_wasm_exec_cli
+        return run_wasm_exec_cli(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)
     if args.command == "diagnose":
