@@ -1,0 +1,89 @@
+{
+  "track": "HA2-T5 aesthetic-cognitive-learning bridge",
+  "frozen_on": "2026-12-06",
+  "lean_module": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/AestheticCognitiveLearningBridge.lean",
+  "network": "1 input -> H tanh hidden -> 1 linear output, per-sample SGD on MSE (mini-batch with update-norm cap in H-T5-4); pure Python stdlib",
+  "seeds": {
+    "heldout_first": 75501,
+    "heldout_last": 75580,
+    "calibration_first": 1001,
+    "calibration_last": 1020,
+    "note": "Parameters and thresholds below were set on calibration seeds 1001-1020 only; held-out seeds 75501-75580 were run once after this file was frozen."
+  },
+  "experiments": {
+    "H-T5-1": {
+      "claim": "Compression progress separates real concept acquisition from a flat easy plateau where the final training MSE does not.",
+      "lean_anchor": "memoryless_loss_confuses_flat_start_and_compression_progress",
+      "params": {"n": 16, "hidden": 8, "noise": 0.3, "epochs": 150, "lr": 0.05},
+      "arms": {"flat": "target 0 + noise (already at its plateau)", "concept": "target sin(2x) + noise"},
+      "predictions": {
+        "final_loss_auc_sym_max": 0.75,
+        "progress_auc_min": 0.95,
+        "progress_median_ratio_min": 5.0
+      }
+    },
+    "H-T5-2": {
+      "claim": "Two-sided plasticity slack sandwich on a task shift: zero plasticity is rigid, excessive gain runs away and forgets, calibrated anchored plasticity keeps the old task and learns the new one.",
+      "lean_anchor": "plasticity_slack_sandwich_vs_collapse_and_forgetting / plasticity_gain_sharp_sandwich",
+      "params": {"n": 16, "hidden": 8, "pre_epochs": 200, "pre_lr": 0.05, "shift_epochs": 100,
+                 "cal_lr": 0.05, "cal_lam": 0.05, "exc_lr": 1.5},
+      "arms": {"frozen": "lr 0 (no slack)", "calibrated": "lr 0.05 with elastic anchor lam 0.05 to task-A weights",
+               "unanchored": "lr 0.05, no anchor (diagnostic, classic forgetting)", "excessive": "lr 1.5, no anchor"},
+      "predictions": {
+        "real_shift_pre_b_loss_min": 0.2,
+        "frozen_b_equals_pre_b": true,
+        "calibrated_beats_frozen_and_excessive_total_on_real_shift_frac_min": 0.8,
+        "excessive_runaway_or_forgets_frac_min": 0.9,
+        "excessive_forget_factor": 5.0,
+        "calibrated_retains_better_than_unanchored_frac_min": 0.8,
+        "calibrated_learns_better_than_frozen_on_real_shift_frac_min": 0.9
+      }
+    },
+    "H-T5-3": {
+      "claim": "Closed synthetic-data recursion drifts away from the true function while its own synthetic validation loss stays flat; an open port (fresh real data) does not drift.",
+      "lean_anchor": "closed_synthetic_recursion_drifts_into_huan_illusion / synthetic_prefix_monitor_passes_closed_echo",
+      "params": {"n": 16, "hidden": 6, "real_noise": 0.3, "synth_noise": 0.3, "gen0_epochs": 200,
+                 "gen_epochs": 15, "generations": 8, "lr": 0.05},
+      "arms": {"closed": "each generation trains on its predecessor's outputs plus sampling noise 0.3", "open": "each generation trains on fresh real data with label noise 0.3 (same noise level)"},
+      "predictions": {
+        "closed_worse_than_open_at_last_gen_frac_min": 0.8,
+        "closed_true_error_growth_median_min": 2.0,
+        "closed_internal_ratio_median_range": [0.5, 2.0],
+        "internal_monitor_threshold": 0.45,
+        "internal_monitor_passes_closed_frac_min": 0.9,
+        "internal_monitor_passes_open_frac_min": 0.9,
+        "internal_mean_auc_sym_max": 0.8,
+        "true_error_auc_min": 0.8
+      }
+    },
+    "H-T5-4": {
+      "claim": "Under a per-step update-norm cap of 0.1, interleaved capped consolidation (new task + replay) learns the new task and keeps the old; a single capped step misses, a single uncapped step diverges, and blocked capped steps forget.",
+      "lean_anchor": "rhythmic_interleaved_consolidation_beats_single_shot_update",
+      "params": {"n": 16, "hidden": 8, "pre_epochs": 200, "pre_lr": 0.05, "cap": 0.1, "single_lr": 6.0,
+                 "lr": 0.5, "batch": 4, "steps": 1200},
+      "arms": {"single_capped": "one full-batch step on B, norm <= cap", "single_uncapped": "one full-batch step on B, lr 6, no cap",
+               "blocked_capped": "1200 capped steps on B only", "interleaved_capped": "1200 capped steps, half B and half A replay"},
+      "predictions": {
+        "success_threshold": 0.1,
+        "interleaved_success_frac_min": 0.8,
+        "blocked_success_frac_max": 0.2,
+        "single_success_frac_max": 0.05,
+        "interleaved_retains_better_than_blocked_frac_min": 0.9
+      }
+    },
+    "WALL-T5": {
+      "claim": "Honest wall: under correlated abrupt drift larger than the tracking tube, the calibrated learner loses tracking, and a clean finite prefix of online errors did not certify the future.",
+      "lean_anchor": "Limitations (5) of the bridge module; dualTimescale_moving_target_tracking_tube premise |drift| <= Delta fails; synthetic_prefix_monitor_passes_closed_echo",
+      "params": {"n": 16, "hidden": 6, "pre_epochs": 150, "lr": 0.05, "stages": 10, "gentle_step": 0.05,
+                 "jump_stages": [5, 6, 7], "jump": 0.8, "stage_epochs": 3},
+      "arms": {"gentle": "offset drifts 0.05 per stage (inside the tube)", "abrupt": "same, plus +0.8 at stages 5, 6, 7"},
+      "predictions": {
+        "tube_radius": 0.25,
+        "gentle_inside_tube_frac_min": 0.9,
+        "abrupt_breaks_tube_frac_min": 0.9,
+        "abrupt_clean_prefix_frac_min": 0.9,
+        "prefix_stages": 5
+      }
+    }
+  }
+}
