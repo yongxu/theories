@@ -538,3 +538,8 @@ roots = ["RobustInternalModelStability"]
 name = "StatisticalLearningBounds"
 srcDir = "statistical-learning-bounds"
 roots = ["StatisticalLearningBounds"]
+
+[[lean_lib]]
+name = "InfiniteDimOperational"
+srcDir = "infinite-dim-operational"
+roots = ["InfiniteDimOperational"]

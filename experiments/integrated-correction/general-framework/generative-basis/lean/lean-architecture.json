@@ -158,7 +158,8 @@
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
-        "StatisticalLearningBounds"
+        "StatisticalLearningBounds",
+        "InfiniteDimOperational"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -194,7 +195,8 @@
         "PlaneFixedPoint",
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
-        "StatisticalLearningBounds"
+        "StatisticalLearningBounds",
+        "InfiniteDimOperational"
       ]
     },
     "bridges-legacy": {
