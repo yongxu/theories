@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 5542,
+  "laws": 5546,
   "no_declarations": 10,
-  "outside": 669,
+  "outside": 673,
   "grammar": 1375,
   "balance, represented": 683,
   "anchor, not reached": 115,
@@ -29650,6 +29650,106 @@
     ],
     "grammar": false,
     "dependence": "anchor, not reached"
+   }
+  ],
+  "harmony-aesthetics-and-six-word-boundaries": [
+   {
+    "law": 1,
+    "declarations": [
+     "HarmonyAesthetics.pow_three_ne_pow_two",
+     "HarmonyAesthetics.pythagorean_comma_no_closure",
+     "HarmonyAesthetics.comma_gluing_obstruction_int",
+     "HarmonyAesthetics.xie_vs_he_separation",
+     "HarmonyAesthetics.luan_he_tong_three_way_separation",
+     "HarmonyAesthetics.negative_space_slack_and_co_creation_port"
+    ],
+    "outside": [
+     "HarmonyAesthetics.pow_three_ne_pow_two",
+     "HarmonyAesthetics.pythagorean_comma_no_closure",
+     "HarmonyAesthetics.comma_gluing_obstruction_int",
+     "HarmonyAesthetics.xie_vs_he_separation",
+     "HarmonyAesthetics.luan_he_tong_three_way_separation",
+     "HarmonyAesthetics.negative_space_slack_and_co_creation_port"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+     "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability",
+     "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start",
+     "HarmonyAesthetics.history_sensitive_observer_separates_cadence",
+     "HarmonyAesthetics.irreversible_finite_window_vs_free_replay",
+     "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong",
+     "HarmonyAesthetics.no_universal_static_beauty_oracle",
+     "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing",
+     "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation",
+     "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation",
+     "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe"
+    ],
+    "outside": [
+     "HarmonyAesthetics.closed_illusion_meets_internal_four_yet_fails_truth",
+     "HarmonyAesthetics.zhen_requires_open_port_and_finite_refutability",
+     "HarmonyAesthetics.memoryless_quotient_confuses_resolved_cadence_and_flat_start",
+     "HarmonyAesthetics.history_sensitive_observer_separates_cadence",
+     "HarmonyAesthetics.irreversible_finite_window_vs_free_replay",
+     "HarmonyAesthetics.frozen_aesthetic_scorer_collapses_he_to_tong",
+     "HarmonyAesthetics.no_universal_static_beauty_oracle",
+     "HarmonyAesthetics.diagonal_rule_break_reopens_future_via_lifted_gluing",
+     "HarmonyAesthetics.sublime_awe_vs_overwhelmed_vs_truncated_three_way_separation",
+     "HarmonyAesthetics.quantized_dead_grid_vs_live_micro_deviation_separation",
+     "HarmonyAesthetics.zero_cost_mimic_cannot_pass_unannounced_coupling_probe"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "HarmonyAesthetics.cut1_xie_not_entails_he",
+     "HarmonyAesthetics.cut2_internal_four_not_entails_zhen",
+     "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+     "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+     "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation",
+     "HarmonyAesthetics.six_word_confluence_nonempty_witness",
+     "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+     "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+     "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem"
+    ],
+    "outside": [
+     "HarmonyAesthetics.cut1_xie_not_entails_he",
+     "HarmonyAesthetics.cut2_internal_four_not_entails_zhen",
+     "HarmonyAesthetics.cut3_mechanics_not_entails_hao_mei_shan",
+     "HarmonyAesthetics.cut4_pairwise_value_and_boundary_separations",
+     "HarmonyAesthetics.possessive_hao_vs_nonpossessive_mei_separation",
+     "HarmonyAesthetics.six_word_confluence_nonempty_witness",
+     "HarmonyAesthetics.no_monotone_scalar_covers_six_word_confluence",
+     "HarmonyAesthetics.six_word_daoli_no_smuggling_witness",
+     "HarmonyAesthetics.harmony_aesthetics_l1_master_theorem"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "HarmonyAestheticsDynamics.real_pythagorean_comma_pos",
+     "HarmonyAestheticsDynamics.temperament_minimax_lower_bound",
+     "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+     "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff",
+     "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+     "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock",
+     "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction",
+     "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
+     "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+    ],
+    "outside": [
+     "HarmonyAestheticsDynamics.real_pythagorean_comma_pos",
+     "HarmonyAestheticsDynamics.temperament_minimax_lower_bound",
+     "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+     "HarmonyAestheticsDynamics.wolf_fifth_concentration_tradeoff",
+     "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+     "HarmonyAestheticsDynamics.bounded_observer_aesthetic_tube_vs_proxy_lock",
+     "HarmonyAestheticsDynamics.discrete_kuramoto_entrainment_contraction",
+     "HarmonyAestheticsDynamics.rhythmic_entrainment_escapes_bistable_trust_with_lower_peak_cost",
+     "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem"
+    ]
    }
   ],
   "hexagram-arrangements-and-laws": [
