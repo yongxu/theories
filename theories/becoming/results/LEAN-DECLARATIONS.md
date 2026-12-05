@@ -12,9 +12,9 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 593 | 27,160 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 593 | 27,175 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 419 | 9,140 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 419 | 9,149 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -1443,7 +1443,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ScaleIrreducibility.lean](lean-declarations/becoming-periphery-part-5.md#module-62a5c75c31b5) | Becoming active periphery |
 | [ScaleRevision.lean](lean-declarations/learning.md#module-dea38234acec) | Learning, prediction and dynamics |
 | [ScaleTypes.lean](lean-declarations/becoming-core-part-8.md#module-6cad4f47668c) | Becoming pure core |
-| [SchemeFamily.lean](lean-declarations/becoming-core-part-8.md#module-bd35e711928c) | Becoming pure core |
+| [SchemeFamily.lean](lean-declarations/becoming-core-part-9.md#module-bd35e711928c) | Becoming pure core |
 | [SchemeUniversal.lean](lean-declarations/becoming-core-part-9.md#module-00fb9ed89a45) | Becoming pure core |
 | [ScientificCompatibility.lean](lean-declarations/inquiry.md#module-6fa299ebe0e7) | Attainable inquiry, contact and process laws |
 | [ScientificInquiryNecessity.lean](lean-declarations/inquiry.md#module-a906d342f4df) | Attainable inquiry, contact and process laws |

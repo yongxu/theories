@@ -969,7 +969,7 @@ theorem RegulatedCourse.blanket_course_eq {L : Loop 𝕜₀ P₀ U₀ Y₀ V₀}
     have hInter := LinearMap.congr_fun h.intertwines ((S ^ t) w)
     have hErr := LinearMap.congr_fun h.error (S ((S ^ t) w))
     simp only [Becoming.Blanket.Blanketed.step, Loop.toBlanketed, map_zero, add_zero, hStepW]
-    simp only [LinearMap.comp_apply, LinearMap.add_apply] at hPlant hInter hErr
+    simp only [LinearMap.comp_apply, LinearMap.add_apply, LinearMap.zero_apply] at hPlant hInter hErr
     rw [← hInter, ← hPlant, hErr]
 
 /-- **Formal Bridge to Core `Becoming.InternalModel.runs_frozen_of_sensed`:**

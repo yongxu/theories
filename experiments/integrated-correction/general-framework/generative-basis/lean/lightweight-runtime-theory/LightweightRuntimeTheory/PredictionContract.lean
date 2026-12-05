@@ -152,7 +152,7 @@ theorem lightweight_runtime_firewall1_never_certifies
       (Agree := fun t₁ t₂ : Tr => prefixOf T t₁ = prefixOf T t₂)
       (PropU := EternalViable) hAgree hSafe hCollapse
       (fun t => mon (prefixOf T t) = true)
-      (fun _ hm _ hEq => hEq ▸ hm)).2.2 ⟨hComp, hSound⟩
+      (fun _ hm _ hEq => by dsimp only at hm hEq ⊢; rw [← hEq]; exact hm)).2.2 ⟨hComp, hSound⟩
   · intro refutes hSound
     exact hAgree ▸ (hSound tSafe hSafe)
 
@@ -185,7 +185,7 @@ def optimalMachiavellianRuntime : RuntimeMetrics := ⟨1, 50, true, true⟩
 /-- `RuntimeOptimal` is parameter-independent of `RuntimeOrientation` (`Becoming.Kernel.Modal.ParamIndep`). -/
 theorem runtimeOptimal_paramIndep :
     Becoming.Kernel.Modal.ParamIndep RuntimeOptimal :=
-  Becoming.Kernel.Modal.paramIndep_of_dynamics (fun m =>
+  Becoming.Kernel.Modal.paramIndep_of_dynamics (fun (m : RuntimeMetrics) =>
     m.fastPathMs < m.alwaysSlowMs ∧ m.ownReserveSafe = true ∧ m.villeBoundHolds = true)
 
 /-- **Runtime Firewall 2 (`lightweight_runtime_firewall2_machiavellian_wall`):**

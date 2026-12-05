@@ -76,6 +76,7 @@ REQUIRED_HEADLINE_THEOREMS = (
     "LightweightRuntimeTheory.discrete_ville_anytime_bound",
     "LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag",
     "LightweightRuntimeTheory.late_detection_breaches_floor_wall",
+    "LightweightRuntimeTheory.rollback_first_breach_cut",
     "LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise",
     "LightweightRuntimeTheory.defeat_isolates_boundaryComplete",
     "LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap",

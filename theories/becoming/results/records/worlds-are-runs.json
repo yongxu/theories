@@ -347,7 +347,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Runs.lean",
       "role": "proof",
-      "sha256": "70d1e8e7d36387dc6dcfb4a0f8e49ea321d71c9ace49ef69fd779d1c5d39a8ef",
+      "sha256": "d583fb6b4acf5a8d5a79ea0046311edd2a14e5398145238a9c70e092836a40b0",
       "declarations": [
         "Becoming.WebAt.dependence",
         "Becoming.World.webAt",
@@ -543,7 +543,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
+      "sha256": "a5d23af653f1a2f16dfbc291512dda239de88effcbeee664f1bc7288ebad51dd",
       "declarations": []
     }
   ],

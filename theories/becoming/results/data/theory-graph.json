@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3794,
   "formal_reuse_edges": 1903,
-  "total_edges": 9331,
+  "total_edges": 9332,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1370,
    "confirmed_reverse_only": 69,
@@ -13052,7 +13052,7 @@
    "type": "module",
    "name": "Becoming.Runs",
    "level": "L1",
-   "theorems": 17,
+   "theorems": 22,
    "region": "root",
    "base": "old-base",
    "on_grammar": false,
@@ -15351,7 +15351,7 @@
    "type": "module",
    "name": "Becoming.DeadlineCore",
    "level": "",
-   "theorems": 14,
+   "theorems": 24,
    "region": "map",
    "base": "frame",
    "on_grammar": false,
@@ -43876,6 +43876,11 @@
   {
    "from": "module:Becoming.Runs",
    "to": "module:Becoming.Branching",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.Runs",
+   "to": "module:Becoming.Kernel.DissipativeOpen",
    "type": "imports"
   },
   {

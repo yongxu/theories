@@ -2,7 +2,6 @@ import Becoming.CausalAbstraction
 import Becoming.OplaxHistory
 import Becoming.DownstreamFirewall
 import Becoming.CoreHelpers
-import Becoming.Kernel.FiniteCounting
 
 /-!
 # Universal Causal-Cone Downstream Impossibility & Structural Return Mechanisms
@@ -75,9 +74,17 @@ open Generative Assurance
 
 /-! ## Part 0: Pure-Prelude Helper Arithmetic -/
 
-theorem one_le_succ_sub_iff (h m : Nat) : 1 ≤ (h + 1) - m ↔ m ≤ h :=
-  Kernel.FiniteCounting.reserve_margin_viable_iff (Nat.succ_pos 0)
-    (Nat.succ_le_succ (Nat.zero_le h))
+theorem one_le_succ_sub_iff (h m : Nat) : 1 ≤ (h + 1) - m ↔ m ≤ h := by
+  constructor
+  · intro hle
+    cases Nat.lt_or_ge m (h + 1) with
+    | inl lt => exact Nat.le_of_lt_succ lt
+    | inr gt =>
+      have hz : (h + 1) - m = 0 := sub_eq_zero_of_le gt
+      rw [hz] at hle
+      exact absurd hle (Nat.not_succ_le_zero 0)
+  · intro hm
+    exact Naturals.le_sub_of_add_le (Nat.succ_le_succ hm)
 
 theorem lt_or_gt_of_sum_gt_double {a b h : Nat} (hsum : 2 * h + 1 ≤ a + b) :
     h + 1 ≤ a ∨ h + 1 ≤ b := by

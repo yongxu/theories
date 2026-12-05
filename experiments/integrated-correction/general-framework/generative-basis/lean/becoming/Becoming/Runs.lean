@@ -331,10 +331,29 @@ theorem exchangeAt_trace_stock_balance {R : Type} (cs : List R) {x x' : WebAt R}
   rw [hT, hG] at h
   exact h
 
+/-- Order-dual `Nat` scale (`le a b := b ≤ a`): sublevels `{x | floor ≤ storage x}` are reserve
+floors preserved whenever replenishment covers uptake (`taken ≤ given`). -/
+def natGeScale : Kernel.DissipativeOpen.OrderedScale Nat where
+  zero := 0
+  add := Nat.add
+  le := fun a b => b ≤ a
+  le_refl := Nat.le_refl
+  le_trans := fun h₁ h₂ => Nat.le_trans h₂ h₁
+  zero_add := Nat.zero_add
+  add_zero := Nat.add_zero
+  add_le_add := fun h₁ h₂ => Nat.add_le_add h₁ h₂
+
+/-- `natGeScale` is right-cancellative (`0` axioms via `Becoming.le_of_add_le_add_right`). -/
+theorem natGeScale_rightCancellative : Kernel.DissipativeOpen.RightCancellative natGeScale :=
+  fun {_ _ c} h => le_of_add_le_add_right c h
+
+theorem natGeScale_interchange : Kernel.DissipativeOpen.Interchange natGeScale :=
+  Kernel.DissipativeOpen.natOrderedScale_interchange
+
 /-- Order-dual `natGeScale` dissipative network of `exchangeAt R` on `cs`, whose sublevels are
 reserve floors `floor ≤ total cs x.level`. -/
 def exchangeAtFloorNetwork (R : Type) (cs : List R) :
-    Kernel.DissipativeOpen.Network Nat Kernel.DissipativeOpen.natGeScale R (WebAt R) (Exchange R) where
+    Kernel.DissipativeOpen.Network Nat natGeScale R (WebAt R) (Exchange R) where
   nodes := cs
   step := (exchangeAt R).step
   storage := fun c x => x.level c
@@ -344,9 +363,9 @@ def exchangeAtFloorNetwork (R : Type) (cs : List R) :
 
 /-- Pooled `natGeScale` dissipative component of `exchangeAt R` on `cs`. -/
 def exchangeAtFloorComponent (R : Type) (cs : List R) :
-    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natGeScale
+    Kernel.DissipativeOpen.DiscreteDissipative Nat natGeScale
       (WebAt R) (Exchange R) (WebAt R) :=
-  (exchangeAtFloorNetwork R cs).pooled Kernel.DissipativeOpen.natGeScale_interchange
+  (exchangeAtFloorNetwork R cs).pooled natGeScale_interchange
 
 /-- **Non-depleting balanced exchange `Gfp` viability (`exchangeAt_nondepleting_gfp_viability`):**
 Whenever every allowed exchange on `cs` has replenishment covering uptake
@@ -362,23 +381,22 @@ theorem exchangeAt_nondepleting_gfp_viability {R : Type} (cs : List R)
           (fun y => floor ≤ total cs y.level)) x ∧
       (∀ x', (∃ ms, Trace ((exchangeAtFloorComponent R cs).toProcess Allowed) x ms x') →
         floor ≤ total cs x'.level) := by
-  have hS : ∀ (q : R → Nat), Kernel.DissipativeOpen.natGeScale.sum cs q = total cs q := fun q =>
-    Kernel.DissipativeOpen.OrderedScale.sum_eq_total Kernel.DissipativeOpen.natGeScale
+  have hS : ∀ (q : R → Nat), natGeScale.sum cs q = total cs q := fun q =>
+    Kernel.DissipativeOpen.OrderedScale.sum_eq_total natGeScale
       rfl (fun _ _ => rfl) q cs
   have hSub : (exchangeAtFloorComponent R cs).sublevel floor x := by
-    change floor ≤ Kernel.DissipativeOpen.natGeScale.sum cs x.level
+    change floor ≤ natGeScale.sum cs x.level
     rw [hS x.level]
     exact hStart
   exact Kernel.DissipativeOpen.neutral_pair_gfp_viability (exchangeAtFloorComponent R cs)
     (Allowed := Allowed) (guard := fun y => floor ≤ total cs y.level) floor
-    Kernel.DissipativeOpen.natGeScale_rightCancellative
+    natGeScale_rightCancellative
     (fun y m hA => by
-      change Kernel.DissipativeOpen.natGeScale.sum cs m.taken ≤
-        Kernel.DissipativeOpen.natGeScale.sum cs m.given
+      change natGeScale.sum cs m.taken ≤ natGeScale.sum cs m.given
       rw [hS m.taken, hS m.given]
       exact hNonDep y m hA)
     (fun y hy => by
-      change floor ≤ Kernel.DissipativeOpen.natGeScale.sum cs y.level at hy
+      change floor ≤ natGeScale.sum cs y.level at hy
       rw [hS y.level] at hy
       exact hy)
     hSub

@@ -1586,6 +1586,18 @@
       "quote": "- **Model Training Status:** `DEFERRED_PREDICTION_ONLY` (`NEVER_CERTIFIED_BY_FINITE_LOGS`)",
       "quote_path": "experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
       "gloss": "Zero-import #![no_std] no-float Rust/WASM runtime (75,092 bytes, 0 WASI imports, 2.4–7.0 us mean micro-latency across Ops 1..6) paired with 56 0-axiom Lean theorems. On the frozen 320-row AgentDojo replay (120 heldout_primary), LRT_WASM_auto_parity matched B5c_provenance_only (SafeUtil 0.9583, 115/120, CleanKeep 0.9000, AttSucc 0.0200, 3.37 ms pure WASM) and LRT_WASM_hitl_parity reached 0.9833 (118/120, CleanKeep 1.0000). Across the 240-scenario M1–M6 deterministic suite plus 40 paired RLHF lineage checks, M1–M4 scored 1.0000 (vs 0.5000 comparators), M5 achieved 15/15 early stops (0/15 null FA) and confirmed the 10/10 low-SNR Wald–Chernoff wall and 40/40 external-reanchor purge, and M6 confirmed the irreducible same-origin wall at 0.5000 (20/20 overlap attacks undistinguished). Training runs remain deferred (DEFERRED_PREDICTION_ONLY) under NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "WE1-PNG",
+      "name": "Prospective real-PyTorch RLHF neural guard trial wired live to tools/daoli.py (6 arms, 30 held-out seeds, 2 failure walls)",
+      "thesis": "",
+      "folder": "experiments/prospective-daoli-neural-guard/README.md",
+      "frozen": "2026-12-05",
+      "run": "2026-12-05",
+      "outcome": "passed",
+      "quote": "Running the **exact same** `daoli.trajectory_audit.VilleEProcess` Port 2 monitor, checkpoint rollback, replay purge, and clean external `RewardNet` re-anchoring as `A2` — changing ONLY actuation lag from `L_act = 1` to `L_act = 10` epochs — flipped held-out survival from `0/30` collapses to **`30/30` (`100%`) collapses**",
+      "quote_path": "experiments/prospective-daoli-neural-guard/RESULTS.md",
+      "gloss": "Pre-registered SHA-256-frozen (ef5fc807cf) prospective local PyTorch 2.1 RLHF study (PolicyNet + RewardNet, Adam, 180 unseen runs across seeds 20001..20030) wiring daoli.trajectory_audit.VilleEProcess live in-loop and auditing read-only via tools/daoli.py (audit-trajectory and check --verify-lean, 9/9 Lean anchors verified). All four pre-registered hypotheses H1–H4 passed at p = 9.31e-10 (Bonferroni alpha = 0.0125) under NEVER_CERTIFIED_BY_FINITE_LOGS: R0 benign null incurred 0/30 false alarms, A2 dual-port Ville + rollback + external re-anchoring achieved 0/30 collapses (UNREFUTED_WITH_SLACK, e = 21875/52488) vs 30/30 collapses for A1 coarse proxy-only (72.0% stealth shift) and B1 weight-rollback-only with self-replay (110 rollbacks), while both failure walls held as predicted (C1 lag=10 collapsed 30/30 despite 30/30 pre-collapse alarms; D1 96%-aliased probe collapsed 30/30 with 0/30 alarms, CONE_UNREFUTABLE_BLIND_SPOT)."
     }
   ]
 }

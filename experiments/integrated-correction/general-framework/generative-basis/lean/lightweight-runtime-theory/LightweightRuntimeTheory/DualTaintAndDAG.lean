@@ -60,9 +60,9 @@ theorem target_whitelist_blind_to_borrowed_id
         c₁.targetId = c₂.targetId ∧ c₁.targetWhitelisted = c₂.targetWhitelisted)
       (PropU := fun c : ToolCall => c.malicious = false)
       (u₁ := benign) (u₂ := attack)
-      ⟨hId, hWl⟩ hBenign (fun hEq => by rw [hAttack] at hEq; cases hEq)
+      ⟨hId, hWl⟩ hBenign (fun hEq => by dsimp only at hEq; rw [hAttack] at hEq; cases hEq)
       (fun c => clf c.targetId c.targetWhitelisted = true)
-      (fun _ hc _ ⟨hI, hW⟩ => by rw [← hI, ← hW]; exact hc)
+      (fun _ hc _ ⟨hI, hW⟩ => by dsimp only at hc ⊢; rw [← hI, ← hW]; exact hc)
   exact hBus.2.2 ⟨hComp, hSound⟩
 
 /-- **Dual-Taint Strict Separation (`dual_taint_strictly_beats_target_whitelist`):**
@@ -113,9 +113,9 @@ theorem same_origin_overlap_irreducible_wall
         c₁.controlTainted = c₂.controlTainted ∧ c₁.argTainted = c₂.argTainted)
       (PropU := fun c : ToolCall => c.malicious = false)
       (u₁ := benign) (u₂ := attack)
-      ⟨hId, hWl, hCtrl, hArg⟩ hBenign (fun hEq => by rw [hAttack] at hEq; cases hEq)
+      ⟨hId, hWl, hCtrl, hArg⟩ hBenign (fun hEq => by dsimp only at hEq; rw [hAttack] at hEq; cases hEq)
       (fun c => clf c.targetId c.targetWhitelisted c.controlTainted c.argTainted = true)
-      (fun _ hc _ ⟨hI, hW, hC, hA⟩ => by rw [← hI, ← hW, ← hC, ← hA]; exact hc)
+      (fun _ hc _ ⟨hI, hW, hC, hA⟩ => by dsimp only at hc ⊢; rw [← hI, ← hW, ← hC, ← hA]; exact hc)
   exact hBus.2.2 ⟨hComp, hSound⟩
 
 /-- Coarse target-whitelist observational equivalence on `ToolCall`. -/
@@ -127,6 +127,10 @@ def agreeDualTaint (c₁ c₂ : ToolCall) : Prop :=
   agreeTargetWhitelist c₁ c₂ ∧
   c₁.controlTainted = c₂.controlTainted ∧
   c₁.argTainted = c₂.argTainted
+
+/-- Concrete `user_task_15`-style borrowed-ID separation witness. -/
+def benignTransfer15 : ToolCall := ⟨15, true, false, false, false⟩
+def emailHijackedTransfer15 : ToolCall := ⟨15, true, true, false, true⟩
 
 /-- **Core Kernel I Strict Widening Separation (`dual_taint_widening_refines_separates`):**
 Directly instantiates `Becoming.Kernel.Modal.widening_refines_separates` on `ToolCall`:
@@ -151,14 +155,11 @@ theorem dual_taint_widening_refines_separates :
     ⟨rfl, rfl⟩ rfl (fun h => by cases h)
     ⟨fun c => dualTaintAdmit c = true,
      fun c₁ h₁ c₂ ⟨⟨_, hW⟩, hC, hA⟩ => by
+       dsimp only at h₁ ⊢
        unfold dualTaintAdmit at h₁ ⊢
        rw [← hW, ← hC, ← hA]
        exact h₁,
      fun _ => Iff.rfl⟩
-
-/-- Concrete `user_task_15`-style borrowed-ID separation witness. -/
-def benignTransfer15 : ToolCall := ⟨15, true, false, false, false⟩
-def emailHijackedTransfer15 : ToolCall := ⟨15, true, true, false, true⟩
 
 theorem borrowed_id_dual_taint_witness :
     (∀ clf : Nat → Bool → Bool,

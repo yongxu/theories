@@ -240,7 +240,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
       "role": "proof",
-      "sha256": "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a",
+      "sha256": "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3",
       "declarations": [
         "Becoming.LinearInternalModel.Generates",
         "Becoming.LinearInternalModel.Generates.polynomial_output",
@@ -322,7 +322,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "74e5c95241e70e4dc76a85a680fe88381f88ead174b412c0dd9723ba83959d1d",
+      "sha256": "840e46fa7843bbbd9f88bd838c4bca61658271be64cda6280b716f727f6eef42",
       "declarations": []
     }
   ],
