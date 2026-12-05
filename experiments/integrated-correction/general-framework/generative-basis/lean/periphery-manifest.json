@@ -1599,6 +1599,19 @@
       "source": "overlap-gap-gluing/OverlapGapGluing.lean",
       "receipt": "overlap-gap-gluing/overlap-gap-gluing-verification.json",
       "checker": "overlap-gap-gluing/check_overlap_gap_gluing.py"
+    },
+    {
+      "module": "AestheticCognitionMirror",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "aesthetic-mirror-negative-rupture-taste-communities-cycle-holonomy-dynamic-six-word-and-cognitive-learning-bridge",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
+      "receipt": "aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
+      "checker": "aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py"
     }
   ]
 }

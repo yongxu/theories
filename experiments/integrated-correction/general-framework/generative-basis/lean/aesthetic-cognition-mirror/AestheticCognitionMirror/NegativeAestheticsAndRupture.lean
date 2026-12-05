@@ -18,8 +18,8 @@ The one quantity that runs through all four results is **headroom above a floor*
    agent sees motifs; each exposure without a push raises its satiation counter. With zero
    satiation repulsion the agent stays viable but its motif stream is exactly `HA1`'s
    `IsExhaustedTong` for the frozen predictor and its diversity stays `1` (`同`). Any positive push
-   that fits the headroom escapes into ever-growing diversity and breaks every frozen-predictor
-   exhaustion (`和`). A push larger than the headroom breaches the floor at once and the reserve
+   that fits the headroom escapes into ever-growing diversity and breaks exhaustion against the
+   constant initial-motif predictor (`fun _ => a.motif`) (`和`). A push larger than the headroom breaches the floor at once and the reserve
    never returns above it (`乱`).
 2. **Monotone consonance trap vs. bounded dissonant excursion**
    (`monotone_consonance_trapped_vs_dissonant_excursion`). On a five-site consonance landscape
@@ -39,7 +39,9 @@ The one quantity that runs through all four results is **headroom above a floor*
    and viable reserve absorbs every perturbation up to its slack without drawing reserve and keeps
    room for co-creation; flawless zero-slack perfection admits no co-creation and turns every
    perturbation into a reserve draw (so a draw above headroom breaches the floor); chaotic breakdown
-   is already below the floor and stays there under every perturbation. The three are disjoint.
+   is already below the floor and stays there under every perturbation. Viable wabi-sabi craft is
+   disjoint from both dead perfection and chaotic breakdown (zero-defect, zero-slack craft below the
+   floor satisfies both the latter).
 
 ## Limitations & Failure Walls
 What is not proved: that any actual feeling of boredom, disgust, dissonance, grief, or beauty in a
@@ -61,6 +63,9 @@ open Becoming Generative
 open ConstructiveSynthesis.ReflectiveCapture
 
 /-! ## §0. Constructive `Nat` helpers (no `omega`, no `simp`) -/
+
+private theorem nar_succ_ne_zero (n : Nat) : n + 1 ≠ 0 :=
+  fun h => Nat.noConfusion h
 
 private theorem nar_zero_sub : ∀ k : Nat, 0 - k = 0
   | 0 => rfl
@@ -297,7 +302,7 @@ theorem satiation_repulsion_escapes_tong_vs_luan (a : SatiationAgent) (hFloor : 
         exact Nat.lt_irrefl a.motif (Eq.mp (congrArg (fun x => a.motif < x) hself.symm) hlt)
       have h1 : HarmonyAesthetics.noveltyResidual (fun _ => a.motif)
           (fun t => (satiationIter rep t a).motif) 1 = 1 := if_neg hne
-      exact Nat.succ_ne_zero 0 (h1.symm.trans (hT 1))
+      exact nar_succ_ne_zero 0 (h1.symm.trans (hT 1))
     exact ⟨hRun, hNovel⟩
   have hLuan : ∀ rep, a.res < a.floor + rep → ∀ t,
       (satiationIter rep (t + 1) a).res < a.floor :=
@@ -356,7 +361,7 @@ private theorem nar_mono_step : ∀ p q : Nat, p ≤ 1 → MonoStep p q → q �
     | inl hq =>
       subst hq
       exact Nat.le_refl 1
-    | inr hq => exact absurd hq.symm (Nat.succ_ne_zero q)
+    | inr hq => exact absurd hq.symm (nar_succ_ne_zero q)
   | 1, q, _, hst => by
     rcases hst with ⟨hadj, hc⟩
     cases hadj with
@@ -424,7 +429,7 @@ private theorem nar_exc_pos (floor r : Nat) : ∀ p q : Nat, p ≤ 1 → r < flo
     | inl hq =>
       subst hq
       exact Nat.le_refl 1
-    | inr hq => exact absurd hq.symm (Nat.succ_ne_zero q)
+    | inr hq => exact absurd hq.symm (nar_succ_ne_zero q)
   | 1, q, _, hr, hadj, hd => by
     cases hadj with
     | inl hq =>

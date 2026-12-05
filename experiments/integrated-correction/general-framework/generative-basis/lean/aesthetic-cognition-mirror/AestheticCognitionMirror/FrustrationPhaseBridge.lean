@@ -94,12 +94,8 @@ theorem cycle_holonomy_exists_edge_ge {L : ℕ} (hL : 0 < L) (h : ℝ) (e : Fin 
       exact (hLt i).le
     · exact ⟨⟨0, hL⟩, Finset.mem_univ _, hLt ⟨0, hL⟩⟩
   have hConst : ∑ _i : Fin L, (|h| / (L : ℝ)) = |h| := by
-    first
-      | (rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; exact mul_div_cancel₀ _ hLne)
-      | (simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-         exact mul_div_cancel₀ _ hLne)
-      | (simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-         field_simp)
+    rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
+    exact mul_div_cancel₀ _ hLne
   linarith
 
 /-- **The minimax lower bound.** The worst-edge error of any closing step-error vector is at least
@@ -107,22 +103,15 @@ theorem cycle_holonomy_exists_edge_ge {L : ℕ} (hL : 0 < L) (h : ℝ) (e : Fin 
 theorem cycle_holonomy_minimax_lower_bound {L : ℕ} (hL : 0 < L) (h : ℝ) (e : Fin L → ℝ)
     (hSum : ∑ i : Fin L, e i = h) : |h| / (L : ℝ) ≤ worstEdgeError hL e := by
   obtain ⟨i, hi⟩ := cycle_holonomy_exists_edge_ge hL h e hSum
-  first
-    | exact Finset.le_sup'_of_le (fun j => |e j|) (Finset.mem_univ i) hi
-    | (unfold worstEdgeError
-       exact Finset.le_sup'_of_le (fun j => |e j|) (Finset.mem_univ i) hi)
+  exact Finset.le_sup'_of_le (fun j => |e j|) (Finset.mem_univ i) hi
 
 /-- The equal spread closes onto the holonomy. -/
 theorem equalSpread_closes {L : ℕ} (hL : 0 < L) (h : ℝ) :
     ∑ i : Fin L, equalSpread L h i = h := by
   have hLne : (L : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hL.ne'
   show ∑ _i : Fin L, (h / (L : ℝ)) = h
-  first
-    | (rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; exact mul_div_cancel₀ _ hLne)
-    | (simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-       exact mul_div_cancel₀ _ hLne)
-    | (simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-       field_simp)
+  rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
+  exact mul_div_cancel₀ _ hLne
 
 /-- Every edge of the equal spread has absolute error `|h| / L`. -/
 theorem equalSpread_abs {L : ℕ} (hL : 0 < L) (h : ℝ) (i : Fin L) :
@@ -137,13 +126,8 @@ theorem equalSpread_worstEdgeError {L : ℕ} (hL : 0 < L) (h : ℝ) :
   have hLpos : (0 : ℝ) < (L : ℝ) := Nat.cast_pos.mpr hL
   have hEdge : |h / (L : ℝ)| = |h| / (L : ℝ) := by
     rw [abs_div, abs_of_pos hLpos]
-  have hConst : worstEdgeError hL (equalSpread L h) = |h / (L : ℝ)| := by
-    first
-      | exact Finset.sup'_const (cycleEdges_nonempty hL) (|h / (L : ℝ)|)
-      | (unfold worstEdgeError equalSpread
-         exact Finset.sup'_const (cycleEdges_nonempty hL) (|h / (L : ℝ)|))
-      | (unfold worstEdgeError equalSpread
-         simp)
+  have hConst : worstEdgeError hL (equalSpread L h) = |h / (L : ℝ)| :=
+    Finset.sup'_const (cycleEdges_nonempty hL) (|h / (L : ℝ)|)
   exact hConst.trans hEdge
 
 /-- **The minimax value.** Among all step-error vectors closing onto `h`, the least worst-edge
@@ -177,19 +161,10 @@ theorem wolf_edge_absorbs_holonomy {L : ℕ} (hL : 0 < L) (h : ℝ) (e : Fin L �
     · exact le_of_eq (by rw [hi, hWolf])
     · rw [hPure i hi, abs_zero]
       exact abs_nonneg h
-  have hUpper : worstEdgeError hL e ≤ |h| := by
-    first
-      | exact Finset.sup'_le (cycleEdges_nonempty hL) (fun i => |e i|) (fun i _ => hEdgeLe i)
-      | (unfold worstEdgeError
-         exact Finset.sup'_le _ _ (fun i _ => hEdgeLe i))
-      | (unfold worstEdgeError
-         simp only [Finset.sup'_le_iff]
-         exact fun i _ => hEdgeLe i)
-  have hWolfLe : |e i₀| ≤ worstEdgeError hL e := by
-    first
-      | exact Finset.le_sup' (fun j => |e j|) (Finset.mem_univ i₀)
-      | (unfold worstEdgeError
-         exact Finset.le_sup' (fun j => |e j|) (Finset.mem_univ i₀))
+  have hUpper : worstEdgeError hL e ≤ |h| :=
+    Finset.sup'_le (cycleEdges_nonempty hL) (fun i => |e i|) (fun i _ => hEdgeLe i)
+  have hWolfLe : |e i₀| ≤ worstEdgeError hL e :=
+    Finset.le_sup' (fun j => |e j|) (Finset.mem_univ i₀)
   have hLower : |h| ≤ worstEdgeError hL e := by
     calc |h| = |e i₀| := by rw [hWolf]
       _ ≤ worstEdgeError hL e := hWolfLe
@@ -319,31 +294,23 @@ theorem triangleFrustration_hard_spin_eq_discrete (a b : Bool) :
     triangleFrustration (spinSign a, spinSign b) =
       ((AestheticCognitionMirror.triangleDiscrepancy true true true a b false : ℕ) : ℝ) := by
   cases a <;> cases b
-  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true false false false = 3 := by
-      first
-        | rfl
-        | decide
+  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true false false false = 3 :=
+      rfl
     rw [hD, triangleFrustration_eq]
     show 1 + (1 - (-1 : ℝ)) * (1 - (-1 : ℝ)) / 2 = ((3 : ℕ) : ℝ)
     norm_num
-  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true false true false = 1 := by
-      first
-        | rfl
-        | decide
+  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true false true false = 1 :=
+      rfl
     rw [hD, triangleFrustration_eq]
     show 1 + (1 - (-1 : ℝ)) * (1 - (1 : ℝ)) / 2 = ((1 : ℕ) : ℝ)
     norm_num
-  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true true false false = 1 := by
-      first
-        | rfl
-        | decide
+  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true true false false = 1 :=
+      rfl
     rw [hD, triangleFrustration_eq]
     show 1 + (1 - (1 : ℝ)) * (1 - (-1 : ℝ)) / 2 = ((1 : ℕ) : ℝ)
     norm_num
-  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true true true false = 1 := by
-      first
-        | rfl
-        | decide
+  · have hD : AestheticCognitionMirror.triangleDiscrepancy true true true true true false = 1 :=
+      rfl
     rw [hD, triangleFrustration_eq]
     show 1 + (1 - (1 : ℝ)) * (1 - (1 : ℝ)) / 2 = ((1 : ℕ) : ℝ)
     norm_num
@@ -385,17 +352,13 @@ theorem triangleFrustration_eq_floor_iff (p : ℝ × ℝ) :
 
 /-- The first coordinate of a combination of the two compromises. -/
 theorem compromiseMix_fst (a b : ℝ) : (a • compromiseA + b • compromiseB).1 = a - b := by
-  first
-    | (show a * 1 + b * (-1) = a - b; ring)
-    | (simp [compromiseA, compromiseB]; ring)
-    | simp [compromiseA, compromiseB]
+  show a * 1 + b * (-1) = a - b
+  ring
 
 /-- The second coordinate of a combination of the two compromises. -/
 theorem compromiseMix_snd (a b : ℝ) : (a • compromiseA + b • compromiseB).2 = b - a := by
-  first
-    | (show a * (-1) + b * 1 = b - a; ring)
-    | (simp [compromiseA, compromiseB]; ring)
-    | simp [compromiseA, compromiseB]
+  show a * (-1) + b * 1 = b - a
+  ring
 
 /-- The frustration of any combination of the two compromises. -/
 theorem triangleFrustration_mix (a b : ℝ) :
@@ -472,10 +435,8 @@ two compromises on every bond and strictly better on the second. -/
 theorem interpolation_midpoint_pareto_dominated :
     ParetoDominates ((0 : ℝ), (1 : ℝ))
       ((1 / 2 : ℝ) • compromiseA + (1 / 2 : ℝ) • compromiseB) := by
-  have hMid : (1 / 2 : ℝ) • compromiseA + (1 / 2 : ℝ) • compromiseB = ((0 : ℝ), (0 : ℝ)) := by
-    first
-      | exact Prod.ext (by rw [compromiseMix_fst]; norm_num) (by rw [compromiseMix_snd]; norm_num)
-      | (ext <;> simp [compromiseA, compromiseB] <;> norm_num)
+  have hMid : (1 / 2 : ℝ) • compromiseA + (1 / 2 : ℝ) • compromiseB = ((0 : ℝ), (0 : ℝ)) :=
+    Prod.ext (by rw [compromiseMix_fst]; norm_num) (by rw [compromiseMix_snd]; norm_num)
   rw [hMid]
   refine ⟨?_, ?_, ?_, Or.inr (Or.inl ?_)⟩
   · show (1 + (0 : ℝ) * 1) / 2 ≤ (1 + (0 : ℝ) * 0) / 2
@@ -675,10 +636,7 @@ theorem frustration_mechanics_never_entails_value_selection (L : ℕ) (hL : 2 �
     have hMul : h * (L : ℝ) = h := (eq_div_iff hLne).mp hEq
     have hNat : 1 < L := by omega
     have hOne : (1 : ℝ) < (L : ℝ) := by exact_mod_cast hNat
-    have hFactor : h * ((L : ℝ) - 1) = 0 := by
-      first
-        | linarith
-        | rw [mul_sub, mul_one, hMul, sub_self]
+    have hFactor : h * ((L : ℝ) - 1) = 0 := by linarith
     rcases mul_eq_zero.mp hFactor with hZero | hLone
     · exact hh hZero
     · linarith

@@ -180,8 +180,11 @@ def mismatch (x y : Bool) : Nat := cond (xor x y) 1 0
 
 /-- The number of positions at which two edge lists differ. -/
 def hammingDistance : List Bool → List Bool → Nat
-  | x :: xs, y :: ys => mismatch x y + hammingDistance xs ys
-  | _, _ => 0
+  | [] => fun _ => 0
+  | x :: xs => fun ys =>
+    match ys with
+    | [] => 0
+    | y :: ys' => mismatch x y + hammingDistance xs ys'
 
 private theorem mismatch_self : ∀ a : Bool, mismatch a a = 0
   | false => rfl
