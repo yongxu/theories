@@ -523,3 +523,8 @@ roots = ["OpenCarrierEmergence"]
 name = "KRWComposition"
 srcDir = "krw-composition"
 roots = ["KRWComposition"]
+
+[[lean_lib]]
+name = "QuantumShallowAdvantage"
+srcDir = "quantum-shallow-advantage"
+roots = ["QuantumShallowAdvantage"]
