@@ -392,9 +392,47 @@ def run_tamper_self_check(lean_bin: str, lean_env: dict[str, str]) -> None:
         require(proc.returncode != 0, "Tamper self-check failed: Firewall-2 smuggling compiled")
 
 
+def check_existing_receipt(registries: dict[str, list[dict[str, str]]]) -> None:
+    """Fast read-only audit of existing receipt & source SHA-256s without launching Lean."""
+    receipt_path = HERE / "lightweight-runtime-theory-verification.json"
+    require(receipt_path.is_file(), f"Missing receipt: {receipt_path}")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    require(receipt.get("status") == "passed", "Receipt status != passed")
+    require(receipt.get("bridge_module") == PACKAGE_NAME, "Receipt bridge_module mismatch")
+    require(receipt.get("toolchain") == TOOLCHAIN, "Receipt toolchain mismatch")
+    require(receipt.get("axioms") == [], "Receipt axioms != []")
+    require(receipt.get("init_only") is True and receipt.get("mathlib") is False, "Receipt must be Init-only")
+    require(receipt.get("environment_audit", {}).get("all_constants_zero_axioms") is True, "Zero-axiom flag false")
+    src_paths = receipt.get("source_paths") or {}
+    src_sha = receipt.get("source_sha256") or {}
+    require(set(src_paths.keys()) == set(PACKAGE_MODULES), "Receipt source_paths keys mismatch")
+    require(set(src_sha.keys()) == set(PACKAGE_MODULES), "Receipt source_sha256 keys mismatch")
+    for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
+        rel = str(path.relative_to(LEAN_ROOT))
+        require(src_paths.get(mod) == rel, f"source_paths mismatch for {mod}")
+        require(sha256_file(path) == src_sha.get(mod), f"Stale source SHA-256 for {mod}")
+        decl_names = [d["name"] for d in registries[mod]]
+        mod_audit = (receipt.get("per_module_environment_audit") or {}).get(mod) or {}
+        require(mod_audit.get("axioms") == [], f"Module axioms != [] for {mod}")
+        require(mod_audit.get("declaration_names") == decl_names, f"Declaration registry mismatch for {mod}")
+    print(json.dumps({
+        "status": "passed",
+        "mode": "check-only",
+        "package": PACKAGE_NAME,
+        "bridge_module": PACKAGE_NAME,
+        "toolchain": TOOLCHAIN,
+        "axioms": [],
+        "total_authored_declarations": receipt.get("total_authored_declarations"),
+        "total_theorems": receipt.get("total_theorems"),
+        "total_environment_constants": receipt.get("total_environment_constants"),
+        "receipt_sha256": sha256_file(receipt_path),
+    }, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify LightweightRuntimeTheory in unified root workspace.")
     parser.add_argument("--with-tampers", action="store_true", help="Run tamper checks and mark tampers_checked=true.")
+    parser.add_argument("--check-only", action="store_true", help="Verify source hygiene & existing receipt SHA-256 without invoking Lean.")
     args = parser.parse_args()
 
     tc_path = LEAN_ROOT / "lean-toolchain"
@@ -408,6 +446,10 @@ def main() -> None:
     for mod, path in zip(PACKAGE_MODULES, SOURCE_FILES):
         require(path.is_file(), f"Missing source file: {path}")
         registries[mod] = audit_source_hygiene(path.read_text(encoding="utf-8"), path.name)
+
+    if args.check_only:
+        check_existing_receipt(registries)
+        return
 
     _, lean_bin = resolve_binaries()
     with tempfile.TemporaryDirectory(prefix="lrt-build-") as build_tmp:
@@ -526,6 +568,7 @@ open Lean Elab Command in
     receipt = {
         "status": "passed",
         "package": PACKAGE_NAME,
+        "bridge_module": PACKAGE_NAME,
         "architecture_layer": "L1-L3-constructive",
         "toolchain": TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),

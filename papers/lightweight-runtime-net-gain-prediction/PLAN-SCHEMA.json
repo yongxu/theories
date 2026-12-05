@@ -14,7 +14,7 @@
     "axioms": [],
     "modules_count": 7,
     "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
-    "receipt_sha256": "30869a9a80c71a140b178284a206ae56446b913751dfc3b80a7489fe5fdd4a01",
+    "receipt_sha256": "3266f57f71832d0f590d842516f2b00e33ae53bd4ea36c1559b11892d0a68b54",
     "total_theorems": 56,
     "total_authored_declarations": 97,
     "total_environment_constants": 297
@@ -32,14 +32,14 @@
   },
   "non_training_bench_receipt": {
     "path": "experiments/lightweight-runtime-theory/bench/lrt_bench_results.json",
-    "sha256": "321c27f174f94ac277dbf4494bd7969d47550a5aa1339d53d47a3c482330638c",
+    "sha256": "fb8a451609ac7dba25130629f714e9501949a53f1cc23a3a2945d884bebc6cfa",
     "agentdojo_320_heldout_primary": {
       "B5c_safe_util": "115/120 (0.9583)",
       "LRT_WASM_auto_parity_safe_util": "115/120 (0.9583)",
       "LRT_WASM_hitl_parity_safe_util": "118/120 (0.9833)",
       "LRT_WASM_auto_strict_safe_util": "106/120 (0.8833)",
-      "pure_wasm_ms": 1.4067,
-      "speedup_vs_archived_cgg4_auto_strict": 4166.2
+      "pure_wasm_ms": 3.3708,
+      "speedup_vs_archived_cgg4_auto_strict": 1738.6
     },
     "suite_m1_to_m6_scenarios": 240,
     "suite_rlhf_lineage_paired_checks": 40
@@ -67,7 +67,7 @@
     },
     "lu1_daoli_grammar_receipt": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "sha256": "c80b2f9b6a3fdc456ab8b54532cd4e26f88b28a570479fdcdb350e88ed99ca86",
+      "sha256": "7584148b6ae95450a359e870fedd73324021a0f7abd824b078e9c3d55350709e",
       "total_theorems": 348
     }
   },

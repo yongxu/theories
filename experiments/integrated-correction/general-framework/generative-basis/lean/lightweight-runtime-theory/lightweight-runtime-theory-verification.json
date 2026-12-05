@@ -1,9 +1,10 @@
 {
   "status": "passed",
   "package": "LightweightRuntimeTheory",
+  "bridge_module": "LightweightRuntimeTheory",
   "architecture_layer": "L1-L3-constructive",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T225805.304234Z",
+  "utc": "20261205T063923.367372Z",
   "init_only": true,
   "mathlib": false,
   "tampers_checked": true,
