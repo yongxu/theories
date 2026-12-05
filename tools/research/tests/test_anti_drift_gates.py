@@ -507,6 +507,9 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.firewall2_viable_transition_declinable_witness"),
     ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails"),
     ("transition-escape/TransitionEscape/SynthesisAndFirewalls.lean", "TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility"),
+    # Pre-SK1 authored CP1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-25 (0 new allowed):
+    ("character-polymorphism/CharacterPolymorphism/Core.lean", "CharacterPolymorphism.Core.context_underdetermination_firewall1_join"),
+    ("character-polymorphism/CharacterPolymorphism/Core.lean", "CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order"),
 })
 
 
