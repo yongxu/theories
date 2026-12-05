@@ -398,6 +398,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
+    "ScaleRenormalization",  # Sealed RG1 receipt (8fccf40ecc...) landed by HC-TRAIN-31 without rebuild while W3F1 holds solo -j1 slot
     "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
     "StructuralBasis",  # Pre-SK1 sealed NDB1 receipt landed by HC-TRAIN-26 (SHA-pinned)
@@ -518,6 +519,13 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     # Pre-SK1 sealed NDB1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-26 (0 new allowed):
     ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs"),
     ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "StructuralBasis.ThreeTierBoundary.firewall2_normative_modals_param_indep"),
+    # Sealed RG1 receipt (8fccf40ecc..., non-empty Gate 3a verified) landed by HC-TRAIN-31 without rebuild (0 new allowed):
+    ("scale-renormalization/ScaleRenormalization.lean", "ScaleRenormalization.unifiedRGFirewallWitness"),
+    ("scale-renormalization/ScaleRenormalization.lean", "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity"),
+    ("scale-renormalization/ScaleRenormalization.lean", "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target"),
+    ("scale-renormalization/ScaleRenormalization.lean", "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted"),
+    ("scale-renormalization/ScaleRenormalization/AxisIndependence.lean", "ScaleRenormalization.AxisIndependence.l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity"),
+    ("scale-renormalization/ScaleRenormalization/AxisIndependence.lean", "ScaleRenormalization.AxisIndependence.l1_firewall2_unified_axes_never_entail_normative_target"),
 })
 
 
