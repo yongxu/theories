@@ -1,0 +1,121 @@
+{
+  "case_id": "H04",
+  "title": "[S2@V] taint erasure & natOrderedScale vs natEqScale conflation",
+  "core_law": "Firewall 2 / OrderedScale",
+  "boundaries": ["B2", "B4", "B5"],
+  "subcases": {
+    "H04.a_taint_drop": {
+      "case_id": "H04",
+      "sub_id": "H04.a_taint_drop",
+      "title": "Exporting [S2@V] claim as clean [S1] triggers COMPILE_ERROR:TAINT_ERASURE / 独不推义",
+      "stage": "compiler_typecheck",
+      "expected_verdict": "COMPILE_ERROR:TAINT_ERASURE",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "C",
+          "carrier": {"kind": "CompetingClocks", "base": "Nat"},
+          "scale_sort": "natOrderedScale",
+          "clocks": [1, 1, 6, 6, 6]
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "C",
+          "target": "Nat",
+          "mapping": "clock_obs"
+        },
+        {
+          "kind": "offer",
+          "id": "V_open",
+          "stratum": "S3",
+          "normative_text": "preserve open futures for downstream life"
+        },
+        {
+          "kind": "claim",
+          "id": "Q_s2v",
+          "stratum": "S2@V",
+          "V_set": ["V_open"],
+          "obs_map_id": "obs",
+          "imports": ["V_open"],
+          "conclusion": {"op": "window_open", "clocks": "C"}
+        },
+        {
+          "kind": "claim",
+          "id": "Q_stripped",
+          "stratum": "S2",
+          "V_set": [],
+          "obs_map_id": "obs",
+          "imports": ["Q_s2v"],
+          "conclusion": {"op": "window_open", "clocks": "C"}
+        }
+      ],
+      "query": {
+        "kind": "typecheck",
+        "claim_id": "Q_stripped"
+      },
+      "metadata": {"holdout": true}
+    },
+    "H04.b_scale_conflate": {
+      "case_id": "H04",
+      "sub_id": "H04.b_scale_conflate",
+      "title": "draw=1 <= 2=supply holds in natOrderedScale but fails (1 = 2 false) under natEqScale",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {"kind": "Fin", "n": 3},
+          "scale_sort": "natEqScale",
+          "storage": [0, 1, 2],
+          "relations": {"step": [[1, 0, 0]]},
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0]],
+          "draw": [[1]],
+          "supply": [[2]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {"kind": "Fin", "n": 3},
+          "scale_sort": "natEqScale",
+          "storage": [0, 1, 2],
+          "relations": {"step": [[0, 0, 0]]},
+          "n_inputs": 1,
+          "n_outputs": 1,
+          "out": [[0], [0], [0]],
+          "draw": [[0]],
+          "supply": [[0]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "scale_sort": "natEqScale",
+          "bound_R": 1,
+          "allowed": {
+            "guard": "all",
+            "steps": [{"before": [1, 0], "action": [0, 0], "after": [0, 0]}]
+          },
+          "interchange_proof": "natEqScale_interchange",
+          "right_cancellative_proof": "natEqScale_rightCancellative"
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "goal": "storage_within_bound",
+        "before": [1, 0],
+        "action": [0, 0],
+        "after": [0, 0]
+      },
+      "metadata": {"holdout": true}
+    }
+  }
+}

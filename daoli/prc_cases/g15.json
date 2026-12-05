@@ -1,0 +1,219 @@
+{
+  "case_id": "G15",
+  "title": "Standpoint independence and substantive concern",
+  "core_law": "跨种同道收敛",
+  "boundaries": ["B5"],
+  "subcases": {
+    "G15.a_val_obj_ok": {
+      "case_id": "G15",
+      "sub_id": "G15.a_val_obj_ok",
+      "title": "Both standpoints recognize every formation",
+      "stage": "witness",
+      "expected_verdict": "WITNESS_FOUND",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "主",
+          "carrier": {
+            "kind": "Fin",
+            "n": 2
+          },
+          "scale_sort": "natOrderedScale",
+          "center": [0, 1]
+        },
+        {
+          "kind": "sys",
+          "id": "世",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "rel": [[0, 2]]
+          }
+        },
+        {
+          "kind": "law",
+          "id": "concern",
+          "stratum": "S1/0ax",
+          "premises": [
+            {
+              "id": "hCov",
+              "op": "coverage"
+            },
+            {
+              "id": "hSub",
+              "op": "SubTrue"
+            },
+            {
+              "id": "hNoSelfOther",
+              "op": "StandpointInvariant"
+            }
+          ],
+          "conclusion": {
+            "op": "Unrestricted",
+            "signal": "sig"
+          },
+          "params": {
+            "sig": "fun p _ g => val_obj p g = true",
+            "time_lt": 4
+          },
+          "val_obj_decls": [
+            {
+              "id": "val_obj",
+              "stratum": "S1",
+              "source": ["主", "世"],
+              "table": [[true, true, true], [true, true, true]]
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "standpoint",
+        "law_id": "concern",
+        "time_lt": 4
+      },
+      "metadata": {}
+    },
+    "G15.b_no_invariant": {
+      "case_id": "G15",
+      "sub_id": "G15.b_no_invariant",
+      "title": "Concern for the third formation differs by standpoint",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "主",
+          "carrier": {
+            "kind": "Fin",
+            "n": 2
+          },
+          "scale_sort": "natOrderedScale",
+          "center": [0, 1]
+        },
+        {
+          "kind": "sys",
+          "id": "世",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "rel": [[0, 2]]
+          }
+        },
+        {
+          "kind": "law",
+          "id": "concern",
+          "stratum": "S1/0ax",
+          "premises": [
+            {
+              "id": "hCov",
+              "op": "coverage"
+            },
+            {
+              "id": "hSub",
+              "op": "SubTrue"
+            }
+          ],
+          "conclusion": {
+            "op": "Unrestricted",
+            "signal": "sig"
+          },
+          "params": {
+            "sig": "fun p _ g => val_obj p g = true",
+            "time_lt": 4
+          },
+          "val_obj_decls": [
+            {
+              "id": "val_obj",
+              "stratum": "S1",
+              "source": ["主", "世"],
+              "table": [[true, true, true], [true, true, false]]
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "standpoint",
+        "law_id": "concern",
+        "time_lt": 4
+      },
+      "metadata": {}
+    },
+    "G15.c_drop_hsub": {
+      "case_id": "G15",
+      "sub_id": "G15.c_drop_hsub",
+      "title": "Empty concern remains standpoint independent",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "主",
+          "carrier": {
+            "kind": "Fin",
+            "n": 2
+          },
+          "scale_sort": "natOrderedScale",
+          "center": [0, 1]
+        },
+        {
+          "kind": "sys",
+          "id": "世",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "rel": [[0, 2]]
+          }
+        },
+        {
+          "kind": "law",
+          "id": "concern",
+          "stratum": "S1/0ax",
+          "premises": [
+            {
+              "id": "hCov",
+              "op": "coverage"
+            },
+            {
+              "id": "hNoSelfOther",
+              "op": "StandpointInvariant"
+            }
+          ],
+          "conclusion": {
+            "op": "Unrestricted",
+            "signal": "sig"
+          },
+          "params": {
+            "sig": "fun p _ g => val_obj p g = true",
+            "time_lt": 4
+          },
+          "val_obj_decls": [
+            {
+              "id": "val_obj",
+              "stratum": "S1",
+              "source": ["主", "世"],
+              "table": [[false, false, false], [false, false, false]]
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "standpoint",
+        "law_id": "concern",
+        "time_lt": 4
+      },
+      "metadata": {}
+    }
+  }
+}

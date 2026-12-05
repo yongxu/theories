@@ -121,7 +121,7 @@ class TestTargetAOffline(unittest.TestCase):
         for cid in ("G04.d_norm_smuggle", "G05.a_typecheck"):
             with self.subTest(case=cid):
                 res = target_a.compile_target_a(load_golden_bundle(cid), verify_lean=False)
-                self.assertEqual((res["verdict"], res["exit_code"]), ("COMPILE_ERROR:独不推义", 4))
+                self.assertEqual((res["verdict"], res["exit_code"]), ("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", 4))
 
         pr1 = parse_prc_bundle({
             "stage": "compile",
@@ -175,7 +175,9 @@ class TestTargetAOffline(unittest.TestCase):
         self.assertIn("¬ ((0 ≤[natOrderedScale] 1) ∧ (0 ≤[natEqScale] 1))", pr3_false_res["lean_source"])
 
     def test_axiom_and_assert_hygiene_on_target_a(self):
-        src = (PACKAGE_DIR / "target_a.py").read_text(encoding="utf-8")
+        daoli_target_a = PACKAGE_DIR.parents[2] / "daoli" / "target_a.py"
+        target_a_path = daoli_target_a if daoli_target_a.is_file() else (PACKAGE_DIR / "target_a.py")
+        src = target_a_path.read_text(encoding="utf-8")
         tree = ast.parse(src, filename="target_a.py")
         self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
 

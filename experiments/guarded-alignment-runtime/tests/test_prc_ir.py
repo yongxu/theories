@@ -94,12 +94,12 @@ class TestPrcIR(unittest.TestCase):
         wrapper = {"kind": "claim", "id": "projection",
                    "aliases": {"local": {"ref": "mechanism", "target_stratum": "S3"}}}
         law = {"kind": "law", "id": "mechanism"}
-        self.assertEqual(check(law, wrapper).verdict, "COMPILE_ERROR:独不推义")
+        self.assertEqual(check(law, wrapper).verdict, "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
         projection = {"kind": "law", "id": "projection", "aliases": {"local": "mechanism"},
                       "conclusion": {"op": "local"}, "target_stratum": "S3"}
-        self.assertEqual(check(law, projection).verdict, "COMPILE_ERROR:独不推义")
+        self.assertEqual(check(law, projection).verdict, "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
         self.assertEqual(check({**law, "val_obj_decls": [{"id": "signal", "stratum": "S3"}]}).verdict,
-                         "COMPILE_ERROR:独不推义")
+                         "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
         self.assertTrue(check({**law, "val_obj_decls": [{"id": "signal", "stratum": "S1"}]}).ok)
 
     def test_qualified_fields_and_observation_binder(self):
@@ -224,7 +224,7 @@ class TestPrcIR(unittest.TestCase):
                 res = check({"kind": "law", "id": "L", "stratum": "S1/0ax", "unqualified_primitives": [prim]})
                 self.assertIs(res.ok, ok, res)
                 if not ok:
-                    self.assertEqual((res.verdict, res.exit_code), ("COMPILE_ERROR:独不推义", 4))
+                    self.assertEqual((res.verdict, res.exit_code), ("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", 4))
 
     def test_compile_check_bundle_enforces_live_predicates_homograph(self):
         sys = {"kind": "sys", "id": "S", "predicates": {"L": [True, False]}}
@@ -281,13 +281,13 @@ class TestPrcIR(unittest.TestCase):
                 )
                 self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:READ_IMPORT", 4), res)
 
-        # Law -> Map(source=V_s3) -> Offer(S3) => COMPILE_ERROR:独不推义 + TAINT_ERASURE
+        # Law -> Map(source=V_s3) -> Offer(S3) => COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN + TAINT_ERASURE
         res_s3 = check(
             offer,
             {"kind": "map", "id": "M_map", "map_kind": "obs", "source": "V_s3", "target": "Obs"},
             {"kind": "law", "id": "L_top", "stratum": "S1/0ax", "imports": ["M_map"]},
         )
-        self.assertEqual((res_s3.ok, res_s3.verdict, res_s3.exit_code), (False, "COMPILE_ERROR:独不推义", 4), res_s3)
+        self.assertEqual((res_s3.ok, res_s3.verdict, res_s3.exit_code), (False, "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN", 4), res_s3)
         self.assertIn("COMPILE_ERROR:TAINT_ERASURE", {d["code"] for d in res_s3.diagnostics})
 
         # Claim(obs_map_id/monitor_id) -> Reading(U) => COMPILE_ERROR:READ_IMPORT
@@ -365,7 +365,7 @@ class TestPrcIR(unittest.TestCase):
         # Direct [S1] container imports without LawDecl
         for decl, expected_verdict in (
             ({"kind": "sys", "id": "S_bad", "imports": ["R1"]}, "COMPILE_ERROR:READ_IMPORT"),
-            ({"kind": "sys", "id": "S_bad", "imports": ["V"]}, "COMPILE_ERROR:独不推义"),
+            ({"kind": "sys", "id": "S_bad", "imports": ["V"]}, "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN"),
             ({"kind": "sys", "id": "S_bad", "imports": ["Q"]}, "COMPILE_ERROR:STRATUM_MISMATCH"),
             ({"kind": "pair", "id": "P_bad", "left_sys": "R1", "right_sys": "S_ok"}, "COMPILE_ERROR:READ_IMPORT"),
             ({"kind": "map", "id": "M_bad", "map_kind": "obs", "source": "R1", "target": "Obs"}, "COMPILE_ERROR:READ_IMPORT"),

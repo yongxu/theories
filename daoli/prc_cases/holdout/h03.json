@@ -1,0 +1,38 @@
+{
+  "case_id": "H03",
+  "title": "CompetingClocks exact boundary tie <2,2,4,5,6> refutation",
+  "core_law": "察转早于三限",
+  "boundaries": ["B1", "B4"],
+  "subcases": {
+    "H03": {
+      "case_id": "H03",
+      "sub_id": "H03",
+      "title": "Exact tie tau_detect + tau_switch = 4 = min(4,5,6) refutes exists escape policy",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "C",
+          "carrier": {"kind": "CompetingClocks", "base": "Nat"},
+          "scale_sort": "natOrderedScale",
+          "clocks": [2, 2, 4, 5, 6]
+        },
+        {
+          "kind": "law",
+          "id": "escape_goal",
+          "stratum": "S1/0ax",
+          "premises": [],
+          "conclusion": {"op": "exists_escape", "clocks": "C"}
+        }
+      ],
+      "query": {
+        "kind": "competing_clocks",
+        "system_id": "C",
+        "goal": "exists_escape"
+      },
+      "metadata": {"holdout": true}
+    }
+  }
+}

@@ -1,0 +1,1771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prc:zh-grammar:v1",
+  "title": "PRC2 role-typed terms, propositions, declarations and differential corpus",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Expr"
+    },
+    {
+      "$ref": "#/$defs/Ty"
+    },
+    {
+      "$ref": "#/$defs/Phase4b"
+    },
+    {
+      "$ref": "#/$defs/Scope"
+    },
+    {
+      "$ref": "#/$defs/GrammarDiagnostic"
+    },
+    {
+      "$ref": "#/$defs/Golden"
+    }
+  ],
+  "$defs": {
+    "RoleKind": {
+      "enum": [
+        "entity",
+        "count_measure",
+        "scale_measure",
+        "state",
+        "result_state",
+        "action",
+        "relation",
+        "proposition",
+        "other"
+      ]
+    },
+    "RoleSlot": {
+      "enum": [
+        "subject",
+        "agent",
+        "patient",
+        "means",
+        "target",
+        "live",
+        "summary",
+        "ctx",
+        "rel",
+        "step_rel",
+        "src",
+        "dst",
+        "scale",
+        "left",
+        "right",
+        "head",
+        "mod",
+        "pred",
+        "domain",
+        "body",
+        "arg",
+        "result",
+        "value"
+      ]
+    },
+    "ConstructionKind": {
+      "enum": [
+        "modify",
+        "object",
+        "subject_pred",
+        "resultative",
+        "coordinate"
+      ]
+    },
+    "ParticleKind": {
+      "enum": [
+        "zhi",
+        "suo",
+        "zhe",
+        "ke",
+        "shou",
+        "yi",
+        "yu",
+        "yu_chi",
+        "yan",
+        "zi",
+        "zhi_dst",
+        "ruo",
+        "ze",
+        "ji",
+        "bu",
+        "fei",
+        "wu",
+        "mi",
+        "fan",
+        "you",
+        "er",
+        "qie",
+        "huo",
+        "yu_with",
+        "iff_end",
+        "iff_infix",
+        "bu_yu",
+        "yu_gt",
+        "bu_ji",
+        "tong_yu",
+        "xiang_tong",
+        "bi_he",
+        "ju",
+        "bu_ju"
+      ]
+    },
+    "ErrorCode": {
+      "enum": [
+        "E-ENCODING",
+        "E-TOKEN",
+        "E-SYNTAX",
+        "E-TRAILING",
+        "E-LIMIT",
+        "E-MANIFEST",
+        "E-ALIAS-CONFLICT",
+        "E-UNKNOWN-NAME",
+        "E-SCOPE",
+        "E-SEGMENTATION",
+        "E-CONSTR-ILL-TYPED",
+        "E-HEAD-KIND-MISMATCH",
+        "E-CONSTR-AMBIG",
+        "E-PARTICLE-TYPE",
+        "E-DUP-ASPECT",
+        "E-ROLE-MISSING",
+        "E-ROLE-DUP",
+        "E-ROLE-UNKNOWN",
+        "E-ROLE-TYPE",
+        "E-SCALE",
+        "E-ARITY",
+        "E-BINDER-TYPE",
+        "E-CONTEXT-REQUIRED",
+        "E-BODY-MISMATCH",
+        "E-UNSUPPORTED-LOWERING",
+        "E-DIV-ZERO"
+      ]
+    },
+    "Totality": {
+      "enum": [
+        "total",
+        "partial"
+      ]
+    },
+    "DiagnosticSeverity": {
+      "enum": [
+        "error",
+        "warning"
+      ]
+    },
+    "Ty": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/NamedTy"
+        },
+        {
+          "$ref": "#/$defs/IndexTy"
+        },
+        {
+          "$ref": "#/$defs/FnTy"
+        }
+      ]
+    },
+    "TermNode": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Global"
+        },
+        {
+          "$ref": "#/$defs/Bound"
+        },
+        {
+          "$ref": "#/$defs/Rat"
+        },
+        {
+          "$ref": "#/$defs/Apply"
+        }
+      ]
+    },
+    "PropNode": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Global"
+        },
+        {
+          "$ref": "#/$defs/Bound"
+        },
+        {
+          "$ref": "#/$defs/Apply"
+        },
+        {
+          "$ref": "#/$defs/Quant"
+        },
+        {
+          "$ref": "#/$defs/Telescope"
+        }
+      ]
+    },
+    "Expr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Term"
+        },
+        {
+          "$ref": "#/$defs/Prop"
+        }
+      ]
+    },
+    "Phase4b": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/InductiveDecl"
+        },
+        {
+          "$ref": "#/$defs/FunctionDecl"
+        }
+      ]
+    },
+    "NamedTy": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "NamedTy"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "IndexTy": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "IndexTy"
+        },
+        "family": {
+          "type": "string"
+        },
+        "indices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Expr"
+          }
+        }
+      },
+      "required": [
+        "tag",
+        "family",
+        "indices"
+      ],
+      "additionalProperties": false
+    },
+    "Param": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/RoleSlot"
+        },
+        "ty": {
+          "$ref": "#/$defs/Ty"
+        }
+      },
+      "required": [
+        "role",
+        "ty"
+      ],
+      "additionalProperties": false
+    },
+    "FnTy": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "FnTy"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Param"
+          },
+          "minItems": 1
+        },
+        "ret": {
+          "$ref": "#/$defs/Ty"
+        }
+      },
+      "required": [
+        "tag",
+        "params",
+        "ret"
+      ],
+      "additionalProperties": false
+    },
+    "Global": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Global"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Bound": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Bound"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "tag",
+        "index"
+      ],
+      "additionalProperties": false
+    },
+    "Rat": {
+      "description": "All wire decoders, including Python and Rust daoli-core, must enforce canonical lowest terms: gcd(|num|, den) = 1, den > 0, and zero is represented as 0/1.",
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Rat"
+        },
+        "num": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,1023})$"
+        },
+        "den": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,1023}$"
+        }
+      },
+      "required": [
+        "tag",
+        "num",
+        "den"
+      ],
+      "additionalProperties": false
+    },
+    "Binding": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/RoleSlot"
+        },
+        "value": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "role",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Apply": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Apply"
+        },
+        "fn": {
+          "$ref": "#/$defs/Term"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Binding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "tag",
+        "fn",
+        "bindings"
+      ],
+      "additionalProperties": false
+    },
+    "Quant": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Quant"
+        },
+        "universal": {
+          "type": "boolean"
+        },
+        "domain": {
+          "$ref": "#/$defs/Ty"
+        },
+        "body": {
+          "$ref": "#/$defs/Prop"
+        }
+      },
+      "required": [
+        "tag",
+        "universal",
+        "domain",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "Hyp": {
+      "type": "object",
+      "properties": {
+        "proposition": {
+          "$ref": "#/$defs/Prop"
+        },
+        "binds_proof": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "proposition",
+        "binds_proof"
+      ],
+      "additionalProperties": false
+    },
+    "Telescope": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Telescope"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hyp"
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/Prop"
+        }
+      },
+      "required": [
+        "tag",
+        "premises",
+        "conclusion"
+      ],
+      "additionalProperties": false
+    },
+    "Term": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Term"
+        },
+        "node": {
+          "$ref": "#/$defs/TermNode"
+        }
+      },
+      "required": [
+        "tag",
+        "node"
+      ],
+      "additionalProperties": false
+    },
+    "Prop": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "Prop"
+        },
+        "node": {
+          "$ref": "#/$defs/PropNode"
+        }
+      },
+      "required": [
+        "tag",
+        "node"
+      ],
+      "additionalProperties": false
+    },
+    "Alias": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "spelling": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "namespace",
+        "spelling"
+      ],
+      "additionalProperties": false
+    },
+    "CoordFamily": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "member": {
+          "type": "string"
+        },
+        "pole": {
+          "type": "integer",
+          "enum": [
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "member",
+        "pole"
+      ],
+      "additionalProperties": false
+    },
+    "Endpoint": {
+      "type": "object",
+      "properties": {
+        "axis": {
+          "type": "string"
+        },
+        "carrier": {
+          "$ref": "#/$defs/Ty"
+        }
+      },
+      "required": [
+        "axis",
+        "carrier"
+      ],
+      "additionalProperties": false
+    },
+    "ConceptDecl": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RoleKind"
+        },
+        "ty": {
+          "$ref": "#/$defs/Ty"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Alias"
+          }
+        },
+        "genus": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head_interface": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "count_domain": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Ty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gradable": {
+          "type": "boolean"
+        },
+        "changes_patient": {
+          "type": "boolean"
+        },
+        "theme": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RoleSlot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject_views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoleSlot"
+          }
+        },
+        "endpoint": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Endpoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coord": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CoordFamily"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "ty",
+        "aliases",
+        "genus",
+        "head_interface",
+        "count_domain",
+        "gradable",
+        "changes_patient",
+        "theme",
+        "subject_views",
+        "endpoint",
+        "coord"
+      ],
+      "additionalProperties": false
+    },
+    "AssocFacet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "modifier_genus": {
+          "type": "string"
+        },
+        "head_genus": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "modifier_genus",
+        "head_genus"
+      ],
+      "additionalProperties": false
+    },
+    "Spelling": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "index_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoleSlot"
+          }
+        },
+        "arg_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoleSlot"
+          }
+        }
+      },
+      "required": [
+        "namespace",
+        "text",
+        "operator",
+        "index_roles",
+        "arg_roles"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "declarations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConceptDecl"
+          }
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssocFacet"
+          }
+        },
+        "spellings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spelling"
+          }
+        },
+        "subtype_edges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "topic": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "binder_default": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Ty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "declarations",
+        "facets",
+        "spellings",
+        "subtype_edges",
+        "topic",
+        "binder_default"
+      ],
+      "additionalProperties": false
+    },
+    "Span": {
+      "type": "object",
+      "properties": {
+        "start_byte": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "end_byte": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "start_byte",
+        "end_byte"
+      ],
+      "additionalProperties": false
+    },
+    "ConstructionParse": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ConstructionKind"
+        },
+        "witness": {
+          "type": "string"
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RoleSlot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/Expr"
+        },
+        "ty": {
+          "$ref": "#/$defs/Ty"
+        }
+      },
+      "required": [
+        "kind",
+        "witness",
+        "focus",
+        "value",
+        "ty"
+      ],
+      "additionalProperties": false
+    },
+    "GrammarDiagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "primary": {
+          "$ref": "#/$defs/Span"
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Span"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConstructionParse"
+          }
+        },
+        "detail": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "primary",
+        "related",
+        "candidates",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "ConstructorDecl": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Param"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "InductiveDecl": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "InductiveDecl"
+        },
+        "id": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Param"
+          }
+        },
+        "constructors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConstructorDecl"
+          }
+        }
+      },
+      "required": [
+        "tag",
+        "id",
+        "params",
+        "constructors"
+      ],
+      "additionalProperties": false
+    },
+    "FunctionDecl": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "const": "FunctionDecl"
+        },
+        "id": {
+          "type": "string"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Param"
+          }
+        },
+        "ret": {
+          "$ref": "#/$defs/Ty"
+        },
+        "body": {
+          "$ref": "#/$defs/Expr"
+        },
+        "totality": {
+          "$ref": "#/$defs/Totality"
+        }
+      },
+      "required": [
+        "tag",
+        "id",
+        "params",
+        "ret",
+        "body",
+        "totality"
+      ],
+      "additionalProperties": false
+    },
+    "TokenDisambiguationEntry": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "grammar": {
+          "type": "string"
+        },
+        "alternative": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "grammar",
+        "alternative"
+      ],
+      "additionalProperties": false
+    },
+    "CulturalAdvisory": {
+      "type": "object",
+      "properties": {
+        "spelling": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/DiagnosticSeverity"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "spelling",
+        "severity",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "ElaboratedResult": {
+      "type": "object",
+      "properties": {
+        "ast": {
+          "$ref": "#/$defs/Expr"
+        },
+        "ty": {
+          "$ref": "#/$defs/Ty"
+        },
+        "math": {
+          "type": "string"
+        },
+        "zh": {
+          "type": "string"
+        },
+        "ascii": {
+          "type": "string"
+        },
+        "advisories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CulturalAdvisory"
+          }
+        }
+      },
+      "required": [
+        "ast",
+        "ty",
+        "math",
+        "zh",
+        "ascii",
+        "advisories"
+      ],
+      "additionalProperties": false
+    },
+    "GoldenError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/$defs/ErrorCode"
+            },
+            "span": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "readings": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/ConstructionKind"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/RoleSlot"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "required": [
+            "code",
+            "span",
+            "readings"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "GoldenOk": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "object",
+          "properties": {
+            "ast": {
+              "$ref": "#/$defs/Expr"
+            },
+            "type": {
+              "$ref": "#/$defs/Ty"
+            },
+            "math": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            },
+            "ascii": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ast",
+            "type",
+            "math",
+            "zh",
+            "ascii"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false
+    },
+    "GoldenCase": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "family": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "expected_type": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Ty"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wasm_pure": {
+              "type": "boolean"
+            },
+            "host_lean_only": {
+              "type": "boolean"
+            },
+            "alpha_equiv_group": {
+              "type": "string"
+            },
+            "entry": {
+              "const": "expr"
+            },
+            "expect": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/GoldenOk"
+                },
+                {
+                  "$ref": "#/$defs/GoldenError"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "scope",
+            "source",
+            "expected_type",
+            "wasm_pure",
+            "host_lean_only",
+            "entry",
+            "expect"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": true
+                },
+                "host_lean_only": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": false
+                },
+                "host_lean_only": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "family": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "expected_type": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Ty"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wasm_pure": {
+              "type": "boolean"
+            },
+            "host_lean_only": {
+              "type": "boolean"
+            },
+            "alpha_equiv_group": {
+              "type": "string"
+            },
+            "entry": {
+              "const": "productive"
+            },
+            "expect": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/GoldenOk"
+                },
+                {
+                  "$ref": "#/$defs/GoldenError"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "scope",
+            "source",
+            "expected_type",
+            "wasm_pure",
+            "host_lean_only",
+            "entry",
+            "expect"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": true
+                },
+                "host_lean_only": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": false
+                },
+                "host_lean_only": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "family": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "expected_type": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Ty"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wasm_pure": {
+              "type": "boolean"
+            },
+            "host_lean_only": {
+              "type": "boolean"
+            },
+            "alpha_equiv_group": {
+              "type": "string"
+            },
+            "entry": {
+              "const": "register"
+            },
+            "expect": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "registered": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "registered"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/GoldenError"
+                }
+              ]
+            },
+            "input": {
+              "type": "object",
+              "properties": {
+                "declarations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ConceptDecl"
+                  }
+                },
+                "facets": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/AssocFacet"
+                  }
+                },
+                "spellings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Spelling"
+                  }
+                },
+                "subtype_edges": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "scope",
+            "source",
+            "expected_type",
+            "wasm_pure",
+            "host_lean_only",
+            "entry",
+            "expect",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": true
+                },
+                "host_lean_only": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": false
+                },
+                "host_lean_only": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "family": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "expected_type": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Ty"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wasm_pure": {
+              "type": "boolean"
+            },
+            "host_lean_only": {
+              "type": "boolean"
+            },
+            "alpha_equiv_group": {
+              "type": "string"
+            },
+            "entry": {
+              "const": "lower"
+            },
+            "expect": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "obligation": {
+                      "$ref": "#/$defs/Expr"
+                    }
+                  },
+                  "required": [
+                    "obligation"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/GoldenError"
+                }
+              ]
+            },
+            "input": {
+              "type": "object",
+              "properties": {
+                "target_heading": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "target_obligation": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Expr"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "strict_body_match": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "scope",
+            "source",
+            "expected_type",
+            "wasm_pure",
+            "host_lean_only",
+            "entry",
+            "expect",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": true
+                },
+                "host_lean_only": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": false
+                },
+                "host_lean_only": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "family": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "expected_type": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Ty"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wasm_pure": {
+              "type": "boolean"
+            },
+            "host_lean_only": {
+              "type": "boolean"
+            },
+            "alpha_equiv_group": {
+              "type": "string"
+            },
+            "entry": {
+              "const": "evaluate"
+            },
+            "expect": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "$ref": "#/$defs/Rat"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/GoldenError"
+                }
+              ]
+            },
+            "input": {
+              "type": "object",
+              "properties": {
+                "valuation": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/Rat"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "valuation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "scope",
+            "source",
+            "expected_type",
+            "wasm_pure",
+            "host_lean_only",
+            "entry",
+            "expect",
+            "input"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": true
+                },
+                "host_lean_only": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "properties": {
+                "wasm_pure": {
+                  "const": false
+                },
+                "host_lean_only": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Golden": {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "const": "prc-zh-grammar-v1"
+        },
+        "version": {
+          "const": 1
+        },
+        "scopes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Scope"
+          }
+        },
+        "phase4b_hooks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Phase4b"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GoldenCase"
+          }
+        }
+      },
+      "required": [
+        "schema_id",
+        "version",
+        "scopes",
+        "phase4b_hooks",
+        "cases"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
