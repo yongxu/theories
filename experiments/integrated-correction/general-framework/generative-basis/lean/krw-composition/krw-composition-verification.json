@@ -1,0 +1,3544 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bridge_module": "KRWComposition",
+  "checker_files": {
+    "check_krw_composition.py": "fff666c67b095a1a5d4d330cd5bc4948bd40c86b407a4f5b1dc0f877c049f4ae",
+    "test_krw_composition_tampers.py": "d077768b6b6ec4b00c43df2d774ce1f04347b3e21eb28993cf0cbb5913360e77"
+  },
+  "counts": {
+    "def": 61,
+    "theorem": 109,
+    "type": 3
+  },
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "head": "092c902e9ac15f88827520fd1b294ab26049e721",
+    "main": "6f0f67a6d449dd09e87b129581689c551b0f2e70",
+    "paths": [
+      "becoming/GenerativeCore.lean",
+      "GenerativeCore.lean",
+      "lean-toolchain"
+    ],
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "modules": {
+    "KRWComposition": {
+      "authored": {
+        "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.xor2_maj3_beats_static_dv_ceiling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 2,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+        "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+      ],
+      "file": "KRWComposition.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "KRWComposition.TwoStageUniversal",
+        "KRWComposition.StrongComposition",
+        "KRWComposition.FrontierBridge"
+      ],
+      "other_constants": {
+        "KRWComposition.xor2_maj3_beats_static_dv_ceiling._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KRWComposition.FrontierBridge": {
+      "authored": {
+        "KRWComposition.SpecBound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "KRWComposition.blockCount": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.blockMarg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.cauchy_two_terms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compatBlockFactor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.compatLiftKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.hammingOneKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.kl_support_density_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.maj3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.minEntropyBlockDeficiency": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.monoCoverRect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.monoCoverRect_isMonoRect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.monoCoverRect_subset": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyiBlockDeficiency": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.renyi_heavy_branch_drift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_alice_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_block_lift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_bob_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_directSum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_hammingOne_mono": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_identity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_maj3_hammingOne": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_mono_entries": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_product": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_protocol_leaves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_scale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_submatrix": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_transpose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.static_dv_log_two_n_ceiling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.switchA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.switchA0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.switchA1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.switching_component_kl_jump_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.symInnerKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_and2_exact_eight_leaves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 13,
+      "authored_theorem_count": 26,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "KRWComposition.static_dv_log_two_n_ceiling",
+        "KRWComposition.renyi_heavy_branch_drift",
+        "KRWComposition.min_entropy_heavy_branch_drift",
+        "KRWComposition.switching_component_kl_jump_witness",
+        "KRWComposition.specBound_protocol_leaves",
+        "KRWComposition.specBound_directSum",
+        "KRWComposition.specBound_block_lift",
+        "KRWComposition.specBound_product",
+        "KRWComposition.specBound_fiber_tensor",
+        "KRWComposition.compat_bilinear_compose_leaves_bound",
+        "KRWComposition.xor2_and2_exact_eight_leaves",
+        "KRWComposition.specBound_maj3_hammingOne",
+        "KRWComposition.xor2_maj3_sixteen_leaves",
+        "KRWComposition.kl_support_density_lower_bound",
+        "KRWComposition.relaxed_strong_compose_mi_decay"
+      ],
+      "file": "KRWComposition/FrontierBridge.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "KRWComposition.StrongComposition",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "KRWComposition.SpecBound.bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.SpecBound.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.SpecBound.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "KRWComposition.SpecBound.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.SpecBound.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "KRWComposition.SpecBound.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.blockCount.congr_simp": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.blockMarg.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compatBlockFactor.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compatLiftKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_11": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_13": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_14": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_15": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_16": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_17": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_22": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_23": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound.match_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound.match_1_18": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound.match_1_20": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.compat_bilinear_compose_leaves_bound.match_1_24": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.hammingOneKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.maj3._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_11": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.min_entropy_heavy_branch_drift._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._proof_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._proof_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_11": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_12": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_13": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_14": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_15": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay._simp_1_16": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay.match_1_5": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relaxed_strong_compose_mi_decay.match_1_7": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_12": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.renyi_heavy_branch_drift._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor._simp_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor._simp_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.specBound_fiber_tensor.match_1_8": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.specBound_maj3_hammingOne._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.static_dv_log_two_n_ceiling._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.static_dv_log_two_n_ceiling._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.static_dv_log_two_n_ceiling.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.switchA0._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.switchA0._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.symInnerKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.xor2_and2_exact_eight_leaves._proof_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.xor2_and2_exact_eight_leaves.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_and2_exact_eight_leaves.match_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves._proof_1_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves.match_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves.match_1_6": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.xor2_maj3_sixteen_leaves.match_1_8": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "sha256": "db35afa2aa39d7a971a981a1154c1f11357c864e45fa9ffa488085cd1aa88986",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KRWComposition.StrongComposition": {
+      "authored": {
+        "KRWComposition.BlockWord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run_swapSides": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.StrongComposeKW": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.blockComposeFn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.eq_flipBit_of_hammingOne": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.evalBlocks": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.fiberFinset": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.fiberFinset_card_nonempty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finset_card_filter_bit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finset_sum_sqrt_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.flipBit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.flipBit_injective": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.flipBit_involutive": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose_depth": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose_leaves": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose_solves": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.hammingOnePairs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.hammingOnePairs_leaf_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.hammingOnePairs_sum_leaves": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kappaHalf": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.kappaHalf_eq_swap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kappaHalf_triv_le_k": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.list_sum_sqrt_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.mem_hammingOnePairs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.offFiber": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.offFiber_card_mul_side": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.onesFinset": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_length": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_mapOutput_map": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_spec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_swapSides": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.sideFinset": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.solves_composedKW_of_strong": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.sqrt_add_sqrt_le_sqrt_mul": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.sqrt_khrap_le_kappaHalf": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_formula_upper": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_protocol_upper": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_xor_and_breaks_cb4_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_vs_std_compose_gap_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.trivKWFrom_run_diff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_sqrt_sum_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWProtocol": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.unique_coord_of_hammingOne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.updateBlock": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.zerosFinset": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 18,
+      "authored_theorem_count": 36,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "KRWComposition.solves_composedKW_of_strong",
+        "KRWComposition.strong_compose_formula_upper",
+        "KRWComposition.strong_compose_protocol_upper",
+        "KRWComposition.strong_vs_std_compose_gap_witness",
+        "KRWComposition.sqrt_khrap_le_kappaHalf",
+        "KRWComposition.strong_compose_kappa_lower_bound",
+        "KRWComposition.strong_compose_unconditional_khrap_product",
+        "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+        "KRWComposition.kappaHalf_triv_le_k"
+      ],
+      "file": "KRWComposition/StrongComposition.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "KRWComposition.TwoStageUniversal",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CompositionalDepth.DeMorganFormula.depth.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.depth.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.depth.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.depth.eq_4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.depth.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.leaves.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.leaves.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.leaves.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.leaves.eq_4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.DeMorganFormula.leaves.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.HammingOne.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.swapSides._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.swapSides._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.swapSides.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.swapSides.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.StrongComposeKW.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.blockComposeFn.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber._simp_1_12": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber._simp_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber._simp_1_9": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber.match_1_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.card_inter_fiber_sum_offFiber.match_1_6": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.evalBlocks.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.fiberFinset.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.fiberFinset_card_nonempty._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.fiberFinset_card_nonempty._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.flipBit.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose.eq_4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose_depth._proof_1_11": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.formulaStrongCompose_solves.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose_solves.match_1_11": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose_solves.match_1_13": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.formulaStrongCompose_solves.match_1_9": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.hammingOnePairs.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.hammingOnePairs_sum_leaves.match_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.hammingOnePairs_sum_leaves.match_1_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.kappaHalf.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kappaHalf_triv_le_k._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kappaHalf_triv_le_k.match_1_2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.list_sum_sqrt_le._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.mem_hammingOnePairs._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.mem_hammingOnePairs._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.mem_hammingOnePairs._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.mem_hammingOnePairs._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.offFiber.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.offFiber_card_mul_side._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.offFiber_card_mul_side._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.offFiber_card_mul_side.match_1_6": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.onesFinset.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs._f": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs._sunfold": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs._unsafe_rec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs.eq_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs.eq_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs.eq_def": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs.match_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map._simp_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_10": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_12": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_14": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_16": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_6": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_mapInput_map.match_1_8": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation._simp_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation._simp_1_6": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_11": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_13": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_15": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_17": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_rect_conservation.match_1_9": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafPairs_spec._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.sideFinset.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_formula_upper.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._proof_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._proof_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_17": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_18": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_19": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_20": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_21": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_22": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound._simp_1_23": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound.match_1_13": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.strong_compose_kappa_lower_bound.match_1_8": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_unconditional_khrap_product._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.strong_compose_xor_and_breaks_cb4_gap._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.trivKWFrom._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.trivKWFrom._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.trivKWFrom.congr_simp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom.eq_def": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.trivKWFrom_run_diff._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_run_diff._proof_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_run_diff._proof_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_run_diff._proof_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_sqrt_sum_le._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_sqrt_sum_le._proof_1_10": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_sqrt_sum_le._proof_1_11": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.trivKWFrom_sqrt_sum_le._proof_1_9": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.updateBlock.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.zerosFinset.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.CompositionalDepth.DeMorganFormula.depth.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.CompositionalDepth.DeMorganFormula.depth.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.CompositionalDepth.DeMorganFormula.depth.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.CompositionalDepth.DeMorganFormula.depth.match_1.eq_4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.CompositionalDepth.DeMorganFormula.depth.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.RelProtocol.swapSides.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.RelProtocol.swapSides.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.RelProtocol.swapSides.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.RelProtocol.swapSides.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.formulaStrongCompose.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.formulaStrongCompose.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.formulaStrongCompose.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.formulaStrongCompose.match_1.eq_4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.formulaStrongCompose.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.relLeafPairs.match_1.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.relLeafPairs.match_1.eq_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.relLeafPairs.match_1.eq_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.relLeafPairs.match_1.splitter": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.trivKWFrom.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.trivKWFrom.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.StrongComposition.0.KRWComposition.trivKWFrom.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "sha256": "8cd80001380e8145a1e912e6aea408685b849b41a1bdcc0b5a9d12997cd6a35b",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KRWComposition.TwoStageUniversal": {
+      "authored": {
+        "KRWComposition.ComposedKW": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.ComposedRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.IsRelCombRect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.IsRelMono": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.IsRelMonoRect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.ProdInput": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "KRWComposition.RelProtocol.bind": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth_bind": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth_mapInput": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth_mapOutput": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaves_bind": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves_le_pow_depth": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves_mapInput": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves_mapOutput": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapInput": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapOutput": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run_bind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run_mapInput": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run_mapOutput": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.SearchRel": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "KRWComposition.SolvesRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.TwoStageInput": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.UnivCompose": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.UnivDirectProd": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.UnivRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.card_word_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.composeRelProtocol": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.composed_rel_upper": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.constBlockEmbed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.dv_uniform_min_entropy_depth_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_leaf_univProd_le_four": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_range_add_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_range_rectKernel_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_range_univProdKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_restrict_univProd_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.kwToRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.kwToRel_depth": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel_leaves": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel_run": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.kw_of_composedKW": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.neqInvKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.neqKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.neqKernel_mul_inv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.opOfKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.opOfKernel_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.rectKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects_isCombRect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects_length_eq": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects_mono": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects_run_constant": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relToKW_depth": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW_leaves": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW_run": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.rel_partitionFn_sum_leafRects_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.rel_protocol_dv_leaves_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.rel_protocol_dv_log_depth_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.restrictKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.solves_kwRel_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.solves_univRel_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.univProdInvKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.univProdKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.univProdKernel_comp_inv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_depth_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_leaves_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_nonneg_leaf_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_of_two_stage": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_two_stage_compose_depth_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_two_stage_compose_leaves_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_two_stage_compose_tight_at_one": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_two_stage_compose_upper": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 30,
+      "authored_theorem_count": 45,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "KRWComposition.kw_of_composedKW",
+        "KRWComposition.composed_rel_upper",
+        "KRWComposition.univ_two_stage_compose_upper",
+        "KRWComposition.univ_direct_prod_of_two_stage",
+        "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+        "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+        "KRWComposition.univ_two_stage_compose_tight_at_one",
+        "KRWComposition.rel_protocol_dv_leaves_lower_bound",
+        "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+        "KRWComposition.dv_uniform_min_entropy_depth_bound",
+        "KRWComposition.univ_direct_prod_nonneg_leaf_wall"
+      ],
+      "file": "KRWComposition/TwoStageUniversal.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CompositionalDepth.KarchmerWigderson",
+        "CompositionalDepth.KRWPotentialAndTilting",
+        "ProbabilityCore.DonskerVaradhan",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CompositionalDepth.KWProtocol.depth.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.KWProtocol.depth.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.KWProtocol.depth.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CompositionalDepth.KWProtocol.depth.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.ComposedRel.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.alice": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "KRWComposition.RelProtocol.alice.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.alice.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.alice.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.alice.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.alice.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.below": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bind._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bind._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bind._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bind.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bind.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bind.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bind.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bob": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "KRWComposition.RelProtocol.bob.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bob.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bob.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.bob.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.bob.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.brecOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.brecOn.eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.brecOn.go": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.depth.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.depth_bind._proof_1_9": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaf": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "KRWComposition.RelProtocol.leaf.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaf.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaf.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaf.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaf.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaves._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaves._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.leaves.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.leaves.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapInput._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapInput._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapInput._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapInput.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapInput.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapInput.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapInput.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapOutput._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapOutput._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapOutput._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.mapOutput.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapOutput.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapOutput.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.mapOutput.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "KRWComposition.RelProtocol.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.RelProtocol.run.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.RelProtocol.run.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.accepts": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "KRWComposition.SearchRel.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.SearchRel.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.SearchRel.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.SearchRel.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "KRWComposition.SearchRel.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.SearchRel.valid": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.UnivCompose.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.UnivDirectProd.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.UnivRel.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.composeRelProtocol.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.composed_rel_upper.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.constBlockEmbed.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_leaf_univProd_le_four._proof_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_range_add_le._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_restrict_univProd_le._proof_1_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.finrank_restrict_univProd_le._proof_1_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.kwToRel._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.kwToRel._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.kwToRel.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.kwToRel.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.neqInvKernel._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.neqKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.neqKernel_mul_inv._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.opOfKernel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.opOfKernel._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.opOfKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.rectKernel.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.rectKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects._f": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects._sunfold": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects._unsafe_rec": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects.eq_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects.eq_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects.eq_def": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relLeafRects.match_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "KRWComposition.relLeafRects_run_constant._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relToKW._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relToKW._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.relToKW.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW.eq_def": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "KRWComposition.relToKW.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.restrictKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.solves_kwRel_iff.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.univProdInvKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univProdKernel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univProdKernel_comp_inv._simp_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_nonneg_leaf_wall._proof_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_direct_prod_of_two_stage.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "KRWComposition.univ_two_stage_compose_tight_at_one._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "KRWComposition.univ_two_stage_compose_tight_at_one.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.CompositionalDepth.KWProtocol.depth.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.CompositionalDepth.KWProtocol.depth.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.CompositionalDepth.KWProtocol.depth.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.CompositionalDepth.KWProtocol.depth.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.depth.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.depth.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.depth.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.depth.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.run.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.run.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.run.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.RelProtocol.run.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.kwToRel.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.kwToRel.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.kwToRel.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.kwToRel.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relLeafRects.match_1.eq_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relLeafRects.match_1.eq_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relLeafRects.match_1.eq_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relLeafRects.match_1.splitter": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relToKW.match_1.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relToKW.match_1.eq_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relToKW.match_1.eq_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "_private.KRWComposition.TwoStageUniversal.0.KRWComposition.relToKW.match_1.splitter": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "sha256": "3c27cebb80728c17a7f2a05c65dee61d6afe1dd6fac060c93efd141318be4b4b",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "KRWComposition",
+  "python_optimize": true,
+  "row": "KRW1",
+  "scope": "KRWComposition (KRW1, L1-L3-constructive): genuine two-stage composed search relations and EIRS/Hastad-Wigderson additive depth for U_m ⋄ U_k (2^(m+k) <= 4 * leaves, m + k <= depth + 2, tight at m = k = 1) plus 1/16 nonnegative rectangle leaf wall; Or Meir / CKM Strong Composition KW_f ⊛ KW_g gap witness, unconditional fiber-normalized multiplicative lower bound breaking CB4's unbalanced XOR_2 ⋄ AND_2 gap, and sharp quadratic ceiling kappaHalf <= k; static-DV log2(2N) ceiling (O1), Renyi-(1+theta) heavy-branch drift & s=4 Shannon switching-component arbitrage (O3), agreement-compatible alpha=1/2 spectral DV lift on standard KW_{f ⋄ g} proving >= 8 leaves for XOR_2 ⋄ AND_2 and >= 16 leaves / depth >= 4 for XOR_2 ⋄ MAJ_3 (P1), and sharpened e^{-B} KL-DPI decay for bounded-MI relaxed strong composition (SC5). What is not proved here (Rule 2): full non-monotone KRW conjecture, N^(3+gamma-o(1)) super-cubic formula lower bounds, P not subseteq NC^1, or empirical correspondence outside the stated hypotheses.",
+  "source_paths": {
+    "KRWComposition": "krw-composition/KRWComposition.lean",
+    "KRWComposition.FrontierBridge": "krw-composition/KRWComposition/FrontierBridge.lean",
+    "KRWComposition.StrongComposition": "krw-composition/KRWComposition/StrongComposition.lean",
+    "KRWComposition.TwoStageUniversal": "krw-composition/KRWComposition/TwoStageUniversal.lean"
+  },
+  "source_sha256": {
+    "KRWComposition": "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80",
+    "KRWComposition.FrontierBridge": "db35afa2aa39d7a971a981a1154c1f11357c864e45fa9ffa488085cd1aa88986",
+    "KRWComposition.StrongComposition": "8cd80001380e8145a1e912e6aea408685b849b41a1bdcc0b5a9d12997cd6a35b",
+    "KRWComposition.TwoStageUniversal": "3c27cebb80728c17a7f2a05c65dee61d6afe1dd6fac060c93efd141318be4b4b"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "forbidden_imports": "passed",
+    "kappa_quadratic_ceiling_bypass": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "nonneg_leaf_wall_bypass": "passed",
+    "positive_control": "passed",
+    "source_hygiene": "passed",
+    "strong_vs_std_gap_bypass": "passed",
+    "switching_kl_one_bit_bypass": "passed",
+    "univ_slack_drop_wall": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed",
+    "xor2_maj3_static_dv_bypass": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261205T165846.822542Z"
+}
