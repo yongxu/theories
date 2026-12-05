@@ -163,174 +163,181 @@ Definitions and types:
 <a id="module-162002c10e80"></a>
 
 <details>
-<summary>LinearInternalModel.lean — 75 explicit declarations</summary>
+<summary>LinearInternalModel.lean — 79 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean`
 
-Imports: `Mathlib.Algebra.MvPolynomial.Basic`, `Mathlib.Logic.Small.Basic`, `Mathlib.RingTheory.Localization.FractionRing`, `Mathlib.LinearAlgebra.Eigenspace.Minpoly`, `Mathlib.LinearAlgebra.Charpoly.Basic`, `Mathlib.FieldTheory.Minpoly.Field`, `Mathlib.LinearAlgebra.FiniteDimensional.Basic`, `Mathlib.RingTheory.Polynomial.Basic`, `Mathlib.LinearAlgebra.StdBasis`, `Mathlib.LinearAlgebra.Prod`, `Mathlib.LinearAlgebra.Matrix.Notation`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic.FinCases`, `Mathlib.Tactic.LinearCombination`, `Mathlib.Tactic.Linarith`
+Imports: `Mathlib.Algebra.MvPolynomial.Basic`, `Mathlib.Logic.Small.Basic`, `Mathlib.RingTheory.Localization.FractionRing`, `Mathlib.LinearAlgebra.Eigenspace.Minpoly`, `Mathlib.LinearAlgebra.Charpoly.Basic`, `Mathlib.FieldTheory.Minpoly.Field`, `Mathlib.LinearAlgebra.FiniteDimensional.Basic`, `Mathlib.RingTheory.Polynomial.Basic`, `Mathlib.LinearAlgebra.StdBasis`, `Mathlib.LinearAlgebra.Prod`, `Mathlib.LinearAlgebra.Matrix.Notation`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic.FinCases`, `Mathlib.Tactic.LinearCombination`, `Mathlib.Tactic.Linarith`, `Becoming.Kernel.Modal`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.LinearInternalModel.Generates.polynomial_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L72) | 72 |
-| [Becoming.LinearInternalModel.aeval_apply_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L79) | 79 |
-| [Becoming.LinearInternalModel.Generates.annihilates_shifted_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L85) | 85 |
-| [Becoming.LinearInternalModel.aeval_mem_cyclicSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L100) | 100 |
-| [Becoming.LinearInternalModel.Generates.annihilates_of_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L110) | 110 |
-| [Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L119) | 119 |
-| [Becoming.LinearInternalModel.cyclicSpan_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L125) | 125 |
-| [Becoming.LinearInternalModel.coe_aeval_restrict_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L137) | 137 |
-| [Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L145) | 145 |
-| [Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L166) | 166 |
-| [Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L174) | 174 |
-| [Becoming.LinearInternalModel.mem_cyclicSpan_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L180) | 180 |
-| [Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L193) | 193 |
-| [Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L211) | 211 |
-| [Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L217) | 217 |
-| [Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L224) | 224 |
-| [Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L236) | 236 |
-| [Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L248) | 248 |
-| [Becoming.LinearInternalModel.signalShift_pow_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L265) | 265 |
-| [Becoming.LinearInternalModel.signalShift_generates_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L278) | 278 |
-| [Becoming.LinearInternalModel.not_observable_iff_shift_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L294) | 294 |
-| [Becoming.LinearInternalModel.signalController_generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L331) | 331 |
-| [Becoming.LinearInternalModel.signalController_aeval_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L340) | 340 |
-| [Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L348) | 348 |
-| [Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L355) | 355 |
-| [Becoming.LinearInternalModel.not_observable_iff_signalController_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L363) | 363 |
-| [Becoming.LinearInternalModel.signalController_minpoly_not_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L375) | 375 |
-| [Becoming.LinearInternalModel.aeval_conj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L390) | 390 |
-| [Becoming.LinearInternalModel.generates_conj_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L397) | 397 |
-| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L412) | 412 |
-| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L427) | 427 |
-| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L443) | 443 |
-| [Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L460) | 460 |
-| [Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L477) | 477 |
-| [Becoming.LinearInternalModel.subsingleton_of_not_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L497) | 497 |
-| [Becoming.LinearInternalModel.not_small_fractionRing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L505) | 505 |
-| [Becoming.LinearInternalModel.exists_field_not_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L512) | 512 |
-| [Becoming.LinearInternalModel.not_small_not_generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L517) | 517 |
-| [Becoming.LinearInternalModel.not_small_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L530) | 530 |
-| [Becoming.LinearInternalModel.not_small_finite_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L553) | 553 |
-| [Becoming.LinearInternalModel.not_small_minpoly_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L567) | 567 |
-| [Becoming.LinearInternalModel.exists_field_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L581) | 581 |
-| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L599) | 599 |
-| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L616) | 616 |
-| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L630) | 630 |
-| [Becoming.LinearInternalModel.small_iff_transfer_characterizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L647) | 647 |
-| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L666) | 666 |
-| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L676) | 676 |
-| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L687) | 687 |
-| [Becoming.LinearInternalModel.not_finiteDimensional_signalSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L698) | 698 |
-| [Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L707) | 707 |
-| [Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L716) | 716 |
-| [Becoming.LinearInternalModel.controller_of_zero_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L727) | 727 |
-| [Becoming.LinearInternalModel.generates_of_zero_error_tracking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L737) | 737 |
-| [Becoming.LinearInternalModel.noninjective_input_tracking_without_generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L758) | 758 |
-| [Becoming.LinearInternalModel.generates_silent_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L779) | 779 |
-| [Becoming.LinearInternalModel.zero_start_generates_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L785) | 785 |
-| [Becoming.LinearInternalModel.silent_prescribed_start_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L791) | 791 |
-| [Becoming.LinearInternalModel.observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L800) | 800 |
-| [Becoming.LinearInternalModel.unobserved_mode_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L824) | 824 |
-| [Becoming.LinearInternalModel.rotation_coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L847) | 847 |
-| [Becoming.LinearInternalModel.rotation_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L852) | 852 |
-| [Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L863) | 863 |
-| [Becoming.LinearInternalModel.rotation_generated_in_dimension_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L892) | 892 |
+| [Becoming.LinearInternalModel.Generates.polynomial_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L73) | 73 |
+| [Becoming.LinearInternalModel.aeval_apply_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L80) | 80 |
+| [Becoming.LinearInternalModel.Generates.annihilates_shifted_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L86) | 86 |
+| [Becoming.LinearInternalModel.aeval_mem_cyclicSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L101) | 101 |
+| [Becoming.LinearInternalModel.Generates.annihilates_of_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L111) | 111 |
+| [Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L120) | 120 |
+| [Becoming.LinearInternalModel.cyclicSpan_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L126) | 126 |
+| [Becoming.LinearInternalModel.coe_aeval_restrict_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L138) | 138 |
+| [Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L146) | 146 |
+| [Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L167) | 167 |
+| [Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L175) | 175 |
+| [Becoming.LinearInternalModel.mem_cyclicSpan_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L181) | 181 |
+| [Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L194) | 194 |
+| [Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L212) | 212 |
+| [Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L218) | 218 |
+| [Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L225) | 225 |
+| [Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L237) | 237 |
+| [Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L249) | 249 |
+| [Becoming.LinearInternalModel.signalShift_pow_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L266) | 266 |
+| [Becoming.LinearInternalModel.signalShift_generates_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L279) | 279 |
+| [Becoming.LinearInternalModel.not_observable_iff_shift_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L295) | 295 |
+| [Becoming.LinearInternalModel.signalController_generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L332) | 332 |
+| [Becoming.LinearInternalModel.signalController_aeval_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L341) | 341 |
+| [Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L349) | 349 |
+| [Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L356) | 356 |
+| [Becoming.LinearInternalModel.not_observable_iff_signalController_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L364) | 364 |
+| [Becoming.LinearInternalModel.signalController_minpoly_not_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L376) | 376 |
+| [Becoming.LinearInternalModel.aeval_conj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L391) | 391 |
+| [Becoming.LinearInternalModel.generates_conj_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L398) | 398 |
+| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L413) | 413 |
+| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L428) | 428 |
+| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L444) | 444 |
+| [Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L461) | 461 |
+| [Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L478) | 478 |
+| [Becoming.LinearInternalModel.subsingleton_of_not_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L498) | 498 |
+| [Becoming.LinearInternalModel.not_small_fractionRing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L506) | 506 |
+| [Becoming.LinearInternalModel.exists_field_not_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L513) | 513 |
+| [Becoming.LinearInternalModel.not_small_not_generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L518) | 518 |
+| [Becoming.LinearInternalModel.not_small_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L531) | 531 |
+| [Becoming.LinearInternalModel.not_small_finite_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L554) | 554 |
+| [Becoming.LinearInternalModel.not_small_minpoly_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L568) | 568 |
+| [Becoming.LinearInternalModel.exists_field_observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L582) | 582 |
+| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L600) | 600 |
+| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L617) | 617 |
+| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_of_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L631) | 631 |
+| [Becoming.LinearInternalModel.small_iff_transfer_characterizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L648) | 648 |
+| [Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L667) | 667 |
+| [Becoming.LinearInternalModel.observable_iff_annihilators_transfer_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L677) | 677 |
+| [Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates_max](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L688) | 688 |
+| [Becoming.LinearInternalModel.not_finiteDimensional_signalSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L699) | 699 |
+| [Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L708) | 708 |
+| [Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L717) | 717 |
+| [Becoming.LinearInternalModel.controller_of_zero_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L728) | 728 |
+| [Becoming.LinearInternalModel.generates_of_zero_error_tracking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L738) | 738 |
+| [Becoming.LinearInternalModel.noninjective_input_tracking_without_generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L759) | 759 |
+| [Becoming.LinearInternalModel.generates_silent_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L780) | 780 |
+| [Becoming.LinearInternalModel.zero_start_generates_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L786) | 786 |
+| [Becoming.LinearInternalModel.silent_prescribed_start_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L792) | 792 |
+| [Becoming.LinearInternalModel.observation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L801) | 801 |
+| [Becoming.LinearInternalModel.unobserved_mode_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L825) | 825 |
+| [Becoming.LinearInternalModel.rotation_coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L848) | 848 |
+| [Becoming.LinearInternalModel.rotation_observable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L853) | 853 |
+| [Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L864) | 864 |
+| [Becoming.LinearInternalModel.rotation_generated_in_dimension_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L893) | 893 |
+| [Becoming.LinearInternalModel.observableOnOrbit_iff_zero_closed_outputAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L913) | 913 |
+| [Becoming.LinearInternalModel.observableOnOrbit_iff_factorizing_zero_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L932) | 932 |
+| [Becoming.LinearInternalModel.not_observableOnOrbit_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L944) | 944 |
 
 Definitions and types:
 
-- `def` [Becoming.LinearInternalModel.Generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L64) (L64)
-- `abbrev` [Becoming.LinearInternalModel.cyclicSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L92) (L92)
-- `def` [Becoming.LinearInternalModel.ObservableOnOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L96) (L96)
-- `abbrev` [Becoming.LinearInternalModel.signalShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L261) (L261)
-- `abbrev` [Becoming.LinearInternalModel.signalSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L312) (L312)
-- `def` [Becoming.LinearInternalModel.signalController](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L316) (L316)
-- `def` [Becoming.LinearInternalModel.signalReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L321) (L321)
-- `def` [Becoming.LinearInternalModel.signalStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L326) (L326)
-- `abbrev` [Becoming.LinearInternalModel.Plane](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L838) (L838)
-- `def` [Becoming.LinearInternalModel.rotation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L841) (L841)
-- `abbrev` [Becoming.LinearInternalModel.firstCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L844) (L844)
+- `def` [Becoming.LinearInternalModel.Generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L65) (L65)
+- `abbrev` [Becoming.LinearInternalModel.cyclicSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L93) (L93)
+- `def` [Becoming.LinearInternalModel.ObservableOnOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L97) (L97)
+- `abbrev` [Becoming.LinearInternalModel.signalShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L262) (L262)
+- `abbrev` [Becoming.LinearInternalModel.signalSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L313) (L313)
+- `def` [Becoming.LinearInternalModel.signalController](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L317) (L317)
+- `def` [Becoming.LinearInternalModel.signalReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L322) (L322)
+- `def` [Becoming.LinearInternalModel.signalStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L327) (L327)
+- `abbrev` [Becoming.LinearInternalModel.Plane](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L839) (L839)
+- `def` [Becoming.LinearInternalModel.rotation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L842) (L842)
+- `abbrev` [Becoming.LinearInternalModel.firstCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L845) (L845)
+- `def` [Becoming.LinearInternalModel.outputAgreeOnSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean#L906) (L906)
 
 </details>
 
 <a id="module-c2ea473c1f8c"></a>
 
 <details>
-<summary>RobustInternalModel.lean — 61 explicit declarations</summary>
+<summary>RobustInternalModel.lean — 64 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean`
 
-Imports: `LinearInternalModel`, `Mathlib.LinearAlgebra.Dual.Lemmas`, `Mathlib.Analysis.Normed.Field.Basic`, `Mathlib.Topology.Algebra.Module.Basic`, `Mathlib.Topology.Algebra.Ring.Real`, `Mathlib.Topology.Instances.Matrix`
+Imports: `LinearInternalModel`, `Becoming.InternalModel`, `Mathlib.LinearAlgebra.Dual.Lemmas`, `Mathlib.Analysis.Normed.Field.Basic`, `Mathlib.Topology.Algebra.Module.Basic`, `Mathlib.Topology.Algebra.Ring.Real`, `Mathlib.Topology.Instances.Matrix`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.RobustInternalModel.RegulatedCourse.intertwines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L81) | 81 |
-| [Becoming.RobustInternalModel.intertwines_polynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L86) | 86 |
-| [Becoming.RobustInternalModel.RegulatedCourse.generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L98) | 98 |
-| [Becoming.RobustInternalModel.RegulatedCourse.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L105) | 105 |
-| [Becoming.RobustInternalModel.regulates_of_span_eq_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L140) | 140 |
-| [Becoming.RobustInternalModel.nonresonant_of_coprime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L147) | 147 |
-| [Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L153) | 153 |
-| [Becoming.RobustInternalModel.Nonresonant.vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L158) | 158 |
-| [Becoming.RobustInternalModel.RegulatedCourse.vanishes_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L171) | 171 |
-| [Becoming.RobustInternalModel.exists_intertwiner_ker_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L181) | 181 |
-| [Becoming.RobustInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L191) | 191 |
-| [Becoming.RobustInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L204) | 204 |
-| [Becoming.RobustInternalModel.exists_common_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L210) | 210 |
-| [Becoming.RobustInternalModel.eigenspace_embedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L244) | 244 |
-| [Becoming.RobustInternalModel.hasEigenvalue_of_regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L261) | 261 |
-| [Becoming.RobustInternalModel.finrank_le_eigenspace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L273) | 273 |
-| [Becoming.RobustInternalModel.cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L282) | 282 |
-| [Becoming.RobustInternalModel.exists_observable_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L324) | 324 |
-| [Becoming.RobustInternalModel.finite_cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L375) | 375 |
-| [Becoming.RobustInternalModel.regulates_all_of_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L385) | 385 |
-| [Becoming.RobustInternalModel.resonant_plant_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L405) | 405 |
-| [Becoming.RobustInternalModel.unreachable_output_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L422) | 422 |
-| [Becoming.RobustInternalModel.invariantCourse_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L453) | 453 |
-| [Becoming.RobustInternalModel.sylvester_telescopes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L473) | 473 |
-| [Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L500) | 500 |
-| [Becoming.RobustInternalModel.RegulatedCourse.isRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L530) | 530 |
-| [Becoming.RobustInternalModel.exists_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L539) | 539 |
-| [Becoming.RobustInternalModel.IsRun.sub_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L545) | 545 |
-| [Becoming.RobustInternalModel.regulates_iff_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L559) | 559 |
-| [Becoming.RobustInternalModel.regulates_all_iff_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L603) | 603 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L630) | 630 |
-| [Becoming.RobustInternalModel.annihilator_of_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L638) | 638 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L648) | 648 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L664) | 664 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L669) | 669 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L682) | 682 |
-| [Becoming.RobustInternalModel.forced_controller_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L689) | 689 |
-| [Becoming.RobustInternalModel.monic_aeval_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L711) | 711 |
-| [Becoming.RobustInternalModel.carries_of_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L719) | 719 |
-| [Becoming.RobustInternalModel.CarriesInternalModel.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L761) | 761 |
-| [Becoming.RobustInternalModel.companion_sample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L784) | 784 |
-| [Becoming.RobustInternalModel.companion_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L795) | 795 |
-| [Becoming.RobustInternalModel.companion_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L837) | 837 |
-| [Becoming.RobustInternalModel.companion_scalar_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L844) | 844 |
-| [Becoming.RobustInternalModel.resonant_loop_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L866) | 866 |
-| [Becoming.RobustInternalModel.integrator_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L885) | 885 |
-| [Becoming.RobustInternalModel.regulates_zero_of_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L902) | 902 |
-| [Becoming.RobustInternalModel.regulates_of_open_matrices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L912) | 912 |
+| [Becoming.RobustInternalModel.RegulatedCourse.intertwines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L82) | 82 |
+| [Becoming.RobustInternalModel.intertwines_polynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L87) | 87 |
+| [Becoming.RobustInternalModel.RegulatedCourse.generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L99) | 99 |
+| [Becoming.RobustInternalModel.RegulatedCourse.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L106) | 106 |
+| [Becoming.RobustInternalModel.regulates_of_span_eq_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L141) | 141 |
+| [Becoming.RobustInternalModel.nonresonant_of_coprime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L148) | 148 |
+| [Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L154) | 154 |
+| [Becoming.RobustInternalModel.Nonresonant.vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L159) | 159 |
+| [Becoming.RobustInternalModel.RegulatedCourse.vanishes_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L172) | 172 |
+| [Becoming.RobustInternalModel.exists_intertwiner_ker_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L182) | 182 |
+| [Becoming.RobustInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L192) | 192 |
+| [Becoming.RobustInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L205) | 205 |
+| [Becoming.RobustInternalModel.exists_common_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L211) | 211 |
+| [Becoming.RobustInternalModel.eigenspace_embedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L245) | 245 |
+| [Becoming.RobustInternalModel.hasEigenvalue_of_regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L262) | 262 |
+| [Becoming.RobustInternalModel.finrank_le_eigenspace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L274) | 274 |
+| [Becoming.RobustInternalModel.cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L283) | 283 |
+| [Becoming.RobustInternalModel.exists_observable_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L325) | 325 |
+| [Becoming.RobustInternalModel.finite_cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L376) | 376 |
+| [Becoming.RobustInternalModel.regulates_all_of_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L386) | 386 |
+| [Becoming.RobustInternalModel.resonant_plant_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L406) | 406 |
+| [Becoming.RobustInternalModel.unreachable_output_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L423) | 423 |
+| [Becoming.RobustInternalModel.invariantCourse_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L454) | 454 |
+| [Becoming.RobustInternalModel.sylvester_telescopes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L474) | 474 |
+| [Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L501) | 501 |
+| [Becoming.RobustInternalModel.RegulatedCourse.isRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L531) | 531 |
+| [Becoming.RobustInternalModel.exists_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L540) | 540 |
+| [Becoming.RobustInternalModel.IsRun.sub_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L546) | 546 |
+| [Becoming.RobustInternalModel.regulates_iff_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L560) | 560 |
+| [Becoming.RobustInternalModel.regulates_all_iff_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L604) | 604 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L631) | 631 |
+| [Becoming.RobustInternalModel.annihilator_of_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L639) | 639 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L649) | 649 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L665) | 665 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L670) | 670 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L683) | 683 |
+| [Becoming.RobustInternalModel.forced_controller_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L690) | 690 |
+| [Becoming.RobustInternalModel.monic_aeval_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L712) | 712 |
+| [Becoming.RobustInternalModel.carries_of_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L720) | 720 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L762) | 762 |
+| [Becoming.RobustInternalModel.companion_sample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L785) | 785 |
+| [Becoming.RobustInternalModel.companion_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L796) | 796 |
+| [Becoming.RobustInternalModel.companion_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L838) | 838 |
+| [Becoming.RobustInternalModel.companion_scalar_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L845) | 845 |
+| [Becoming.RobustInternalModel.resonant_loop_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L867) | 867 |
+| [Becoming.RobustInternalModel.integrator_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L886) | 886 |
+| [Becoming.RobustInternalModel.regulates_zero_of_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L903) | 903 |
+| [Becoming.RobustInternalModel.regulates_of_open_matrices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L913) | 913 |
+| [Becoming.RobustInternalModel.RegulatedCourse.blanket_course_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L954) | 954 |
+| [Becoming.RobustInternalModel.RegulatedCourse.runs_frozen_as_blanket](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L980) | 980 |
 
 Definitions and types:
 
-- `structure` [Becoming.RobustInternalModel.Loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L50) (L50)
-- `structure` [Becoming.RobustInternalModel.RegulatedCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L63) (L63)
-- `def` [Becoming.RobustInternalModel.Regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L70) (L70)
-- `def` [Becoming.RobustInternalModel.Nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L74) (L74)
-- `def` [Becoming.RobustInternalModel.regulable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L119) (L119)
-- `def` [Becoming.RobustInternalModel.loopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L438) (L438)
-- `def` [Becoming.RobustInternalModel.loopInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L444) (L444)
-- `def` [Becoming.RobustInternalModel.InvariantCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L448) (L448)
-- `def` [Becoming.RobustInternalModel.IsRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L520) (L520)
-- `def` [Becoming.RobustInternalModel.runError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L525) (L525)
-- `def` [Becoming.RobustInternalModel.CarriesInternalModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L598) (L598)
-- `def` [Becoming.RobustInternalModel.companionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L772) (L772)
-- `def` [Becoming.RobustInternalModel.companionInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L778) (L778)
+- `structure` [Becoming.RobustInternalModel.Loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L51) (L51)
+- `structure` [Becoming.RobustInternalModel.RegulatedCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L64) (L64)
+- `def` [Becoming.RobustInternalModel.Regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L71) (L71)
+- `def` [Becoming.RobustInternalModel.Nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L75) (L75)
+- `def` [Becoming.RobustInternalModel.regulable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L120) (L120)
+- `def` [Becoming.RobustInternalModel.loopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L439) (L439)
+- `def` [Becoming.RobustInternalModel.loopInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L445) (L445)
+- `def` [Becoming.RobustInternalModel.InvariantCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L449) (L449)
+- `def` [Becoming.RobustInternalModel.IsRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L521) (L521)
+- `def` [Becoming.RobustInternalModel.runError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L526) (L526)
+- `def` [Becoming.RobustInternalModel.CarriesInternalModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L599) (L599)
+- `def` [Becoming.RobustInternalModel.companionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L773) (L773)
+- `def` [Becoming.RobustInternalModel.companionInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L779) (L779)
+- `def` [Becoming.RobustInternalModel.Loop.toBlanketed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L945) (L945)
 
 </details>
 
@@ -595,71 +602,75 @@ Imports: `LightweightRuntimeTheory.TieredRouting`, `LightweightRuntimeTheory.Dua
 <a id="module-1c57bd7cf1a1"></a>
 
 <details>
-<summary>AnytimeVilleAndRollback.lean — 14 explicit declarations</summary>
+<summary>AnytimeVilleAndRollback.lean — 15 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean`
 
-Imports: `LightweightRuntimeTheory.TieredRouting`
+Imports: `LightweightRuntimeTheory.TieredRouting`, `Becoming.Kernel.FiniteCounting`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LightweightRuntimeTheory.mul_le_mul_comm_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L55) | 55 |
-| [LightweightRuntimeTheory.discrete_ville_anytime_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L63) | 63 |
-| [LightweightRuntimeTheory.villeExampleTree_is_sm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L89) | 89 |
-| [LightweightRuntimeTheory.ville_vs_repeated_peeking_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L92) | 92 |
-| [LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L109) | 109 |
-| [LightweightRuntimeTheory.late_detection_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L146) | 146 |
-| [LightweightRuntimeTheory.rlhf_rollback_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L162) | 162 |
+| [LightweightRuntimeTheory.mul_le_mul_comm_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L56) | 56 |
+| [LightweightRuntimeTheory.discrete_ville_anytime_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L64) | 64 |
+| [LightweightRuntimeTheory.villeExampleTree_is_sm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L90) | 90 |
+| [LightweightRuntimeTheory.ville_vs_repeated_peeking_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L93) | 93 |
+| [LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L110) | 110 |
+| [LightweightRuntimeTheory.late_detection_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L147) | 147 |
+| [LightweightRuntimeTheory.rollback_first_breach_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L165) | 165 |
+| [LightweightRuntimeTheory.rlhf_rollback_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L200) | 200 |
 
 Definitions and types:
 
-- `inductive` [LightweightRuntimeTheory.WTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L26) (L26)
-- `def` [LightweightRuntimeTheory.treeInitMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L31) (L31)
-- `def` [LightweightRuntimeTheory.IsDiscreteSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L37) (L37)
-- `def` [LightweightRuntimeTheory.stopIfCrossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L44) (L44)
-- `def` [LightweightRuntimeTheory.crossedWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L51) (L51)
-- `def` [LightweightRuntimeTheory.villeExampleTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L84) (L84)
-- `def` [LightweightRuntimeTheory.reserveAfterRollback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L103) (L103)
+- `inductive` [LightweightRuntimeTheory.WTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L27) (L27)
+- `def` [LightweightRuntimeTheory.treeInitMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L32) (L32)
+- `def` [LightweightRuntimeTheory.IsDiscreteSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L38) (L38)
+- `def` [LightweightRuntimeTheory.stopIfCrossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L45) (L45)
+- `def` [LightweightRuntimeTheory.crossedWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L52) (L52)
+- `def` [LightweightRuntimeTheory.villeExampleTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L85) (L85)
+- `def` [LightweightRuntimeTheory.reserveAfterRollback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/AnytimeVilleAndRollback.lean#L104) (L104)
 
 </details>
 
 <a id="module-d0c91698b114"></a>
 
 <details>
-<summary>DualTaintAndDAG.lean — 19 explicit declarations</summary>
+<summary>DualTaintAndDAG.lean — 22 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean`
 
-Imports: `LightweightRuntimeTheory.TieredRouting`
+Imports: `LightweightRuntimeTheory.TieredRouting`, `Becoming.Kernel.Modal`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L46) | 46 |
-| [LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L67) | 67 |
-| [LightweightRuntimeTheory.same_origin_overlap_irreducible_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L91) | 91 |
-| [LightweightRuntimeTheory.borrowed_id_dual_taint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L117) | 117 |
-| [LightweightRuntimeTheory.stateless_blind_to_k_hop_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L139) | 139 |
-| [LightweightRuntimeTheory.dag_taint_reaches_k_hop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L170) | 170 |
-| [LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L185) | 185 |
-| [LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L208) | 208 |
-| [LightweightRuntimeTheory.concurrent_vs_post_commit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L222) | 222 |
+| [LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L47) | 47 |
+| [LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L71) | 71 |
+| [LightweightRuntimeTheory.same_origin_overlap_irreducible_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L95) | 95 |
+| [LightweightRuntimeTheory.dual_taint_widening_refines_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L140) | 140 |
+| [LightweightRuntimeTheory.borrowed_id_dual_taint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L164) | 164 |
+| [LightweightRuntimeTheory.stateless_blind_to_k_hop_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L186) | 186 |
+| [LightweightRuntimeTheory.dag_taint_reaches_k_hop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L217) | 217 |
+| [LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L232) | 232 |
+| [LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L255) | 255 |
+| [LightweightRuntimeTheory.concurrent_vs_post_commit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L269) | 269 |
 
 Definitions and types:
 
-- `structure` [LightweightRuntimeTheory.ToolCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L32) (L32)
-- `def` [LightweightRuntimeTheory.dualTaintAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L40) (L40)
-- `def` [LightweightRuntimeTheory.benignTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L114) (L114)
-- `def` [LightweightRuntimeTheory.emailHijackedTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L115) (L115)
-- `structure` [LightweightRuntimeTheory.MultiTurnChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L129) (L129)
-- `inductive` [LightweightRuntimeTheory.AliasReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L159) (L159)
-- `def` [LightweightRuntimeTheory.kHopEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L164) (L164)
-- `def` [LightweightRuntimeTheory.staleConcurrentReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L179) (L179)
-- `def` [LightweightRuntimeTheory.applyLeaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L195) (L195)
-- `def` [LightweightRuntimeTheory.applyPostCommitLease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L201) (L201)
+- `structure` [LightweightRuntimeTheory.ToolCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L33) (L33)
+- `def` [LightweightRuntimeTheory.dualTaintAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L41) (L41)
+- `def` [LightweightRuntimeTheory.agreeTargetWhitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L122) (L122)
+- `def` [LightweightRuntimeTheory.agreeDualTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L126) (L126)
+- `def` [LightweightRuntimeTheory.benignTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L132) (L132)
+- `def` [LightweightRuntimeTheory.emailHijackedTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L133) (L133)
+- `structure` [LightweightRuntimeTheory.MultiTurnChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L176) (L176)
+- `inductive` [LightweightRuntimeTheory.AliasReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L206) (L206)
+- `def` [LightweightRuntimeTheory.kHopEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L211) (L211)
+- `def` [LightweightRuntimeTheory.staleConcurrentReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L226) (L226)
+- `def` [LightweightRuntimeTheory.applyLeaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L242) (L242)
+- `def` [LightweightRuntimeTheory.applyPostCommitLease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L248) (L248)
 
 </details>
 
@@ -695,32 +706,35 @@ Definitions and types:
 <a id="module-3ac800e4be4e"></a>
 
 <details>
-<summary>PredictionContract.lean — 15 explicit declarations</summary>
+<summary>PredictionContract.lean — 16 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean`
 
+Imports: `Becoming.Kernel.Modal`
+
 | Theorem or lemma | Line |
 |---|---:|
-| [LightweightRuntimeTheory.premises_imply_predicted_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L44) | 44 |
-| [LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L57) | 57 |
-| [LightweightRuntimeTheory.defeat_isolates_boundaryComplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L76) | 76 |
-| [LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L89) | 89 |
-| [LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L102) | 102 |
-| [LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L115) | 115 |
-| [LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L133) | 133 |
-| [LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L185) | 185 |
+| [LightweightRuntimeTheory.premises_imply_predicted_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L46) | 46 |
+| [LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L59) | 59 |
+| [LightweightRuntimeTheory.defeat_isolates_boundaryComplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L78) | 78 |
+| [LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L91) | 91 |
+| [LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L104) | 104 |
+| [LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L117) | 117 |
+| [LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L135) | 135 |
+| [LightweightRuntimeTheory.runtimeOptimal_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L186) | 186 |
+| [LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L195) | 195 |
 
 Definitions and types:
 
-- `structure` [LightweightRuntimeTheory.RuntimePremises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L32) (L32)
-- `def` [LightweightRuntimeTheory.predictedSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L39) (L39)
-- `inductive` [LightweightRuntimeTheory.RuntimeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L159) (L159)
-- `def` [LightweightRuntimeTheory.RuntimeOrientation.protectsPartners](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L163) (L163)
-- `structure` [LightweightRuntimeTheory.RuntimeMetrics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L169) (L169)
-- `def` [LightweightRuntimeTheory.RuntimeOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L176) (L176)
-- `def` [LightweightRuntimeTheory.optimalMachiavellianRuntime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L179) (L179)
+- `structure` [LightweightRuntimeTheory.RuntimePremises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L34) (L34)
+- `def` [LightweightRuntimeTheory.predictedSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L41) (L41)
+- `inductive` [LightweightRuntimeTheory.RuntimeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L163) (L163)
+- `def` [LightweightRuntimeTheory.RuntimeOrientation.protectsPartners](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L167) (L167)
+- `structure` [LightweightRuntimeTheory.RuntimeMetrics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L173) (L173)
+- `def` [LightweightRuntimeTheory.RuntimeOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L180) (L180)
+- `def` [LightweightRuntimeTheory.optimalMachiavellianRuntime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean#L183) (L183)
 
 </details>
 

@@ -192,7 +192,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean",
       "role": "proof",
-      "sha256": "7f26a9764e9425f6509bcc205a13f7ee154976969da3a05446cc81de6adbb25d",
+      "sha256": "91c6bc4803b457978cffc2f969c3b0748804133dd123e19541cf2a57fa636b21",
       "declarations": [
         "Becoming.RobustInternalModel.loopStep",
         "Becoming.RobustInternalModel.loopInput",
@@ -231,7 +231,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "23c5ddc6fc532390bb7441bbc3fc1aec4a86e8aab97c628ac77fe60a2aa1be93",
+      "sha256": "2a670e7a565934cca0070f35aea500432cdd4f27f0c9b8395b0575939af68b16",
       "declarations": []
     }
   ],

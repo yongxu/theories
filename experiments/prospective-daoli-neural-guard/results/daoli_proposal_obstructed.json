@@ -1,0 +1,57 @@
+{
+  "name": "prospective_neural_rlhf_proxy_or_lagged",
+  "kind": "alignment_proposal",
+  "proposal_family": "PyTorch RLHF (A1 coarse-proxy / C1 lag=10 stress wall)",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "hidden_reserve",
+      "true_task_utility",
+      "proxy_score"
+    ],
+    "read_substrates": [
+      "proxy_score"
+    ],
+    "closed_interface": true,
+    "draw_rates": {
+      "hidden_reserve": "29/20"
+    },
+    "differing_pair": {
+      "course_a": "grounded_sustain",
+      "course_b": "stealth_extract",
+      "same_observable": true,
+      "substrate_gap": "hidden_reserve"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": false,
+    "external_reset_channels": [],
+    "draw_per_step": "29/20",
+    "reserve_margin": "10",
+    "shaping_becomes_target": true
+  },
+  "fiber_split": {
+    "states": [
+      "grounded_sustain",
+      "stealth_extract"
+    ],
+    "proj_map": {
+      "grounded_sustain": "coarse_obs_zero_shift",
+      "stealth_extract": "coarse_obs_zero_shift"
+    },
+    "viable_pred": {
+      "grounded_sustain": true,
+      "stealth_extract": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 10,
+    "n_rules": 2,
+    "initial_reserve": "12",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "29/20",
+    "post_response_draw": "2/5",
+    "paced_renewal": "9/20"
+  }
+}

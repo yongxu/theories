@@ -186,7 +186,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean",
       "role": "proof",
-      "sha256": "c74e383f0cc508a9d6c4eaf5f7c76292143722be9a5d5212e414f185fa6ded81",
+      "sha256": "166b8e5d069c903b7a2bf8bc0f7da89ae777fd7b562536ff9f8df0adba7a644c",
       "declarations": [
         "Becoming.LearnedInternalModel.augmentStep",
         "Becoming.LearnedInternalModel.augmentInput",
@@ -218,7 +218,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "a01db3f2fca2aeb069000c756de9bd65db3cbf1398d86e8c36f641883818549e",
+      "sha256": "c8b5c037a960f75e1f7ab0d4635946a81084b7ba2a778603fe39f27244ce859c",
       "declarations": []
     }
   ],

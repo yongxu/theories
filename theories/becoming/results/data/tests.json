@@ -1598,6 +1598,18 @@
       "quote": "*Executed `2026-12-05T06:14:04Z` against frozen `FREEZE-SPEC.json` (`N = 80`/arm). Criteria matched: **7/8**.*",
       "quote_path": "experiments/harmony-aesthetics-lab/RESULTS.md",
       "gloss": "Pre-registered 8-hypothesis held-out synthetic simulation (N = 80/arm, zero-training Rule 2 empirical audit, NEVER_CERTIFIED_BY_FINITE_LOGS) pairing HarmonyAesthetics (78 explicit theorems / 83 receipt-classified theorems). Matched 7/8 pre-registered hypotheses: H-HA1 12-TET minimax fifth 1.955001 cents vs Pythagorean 23.46001 / frozen Meantone 82.602307 cents (note: post-freeze audit identified a sign bug in frozen sim_engine.py Meantone wolf formula, true value +35.682 cents sharp, still >= 30.0 bar), H-HA2 live slack survival (1.0 vs 0.0, p=1.65e-24), H-HA3 multidim headroom vs scalar proxy collapse (1.0 vs 0.0), H-HA4 style aging and diagonal re-lift (1.0 vs 0.0), H-HA5 two-pulse escape vs passive/single-shot failure (1.0 vs 0.0), H-HA7 embodied coupling probe vs dead-grid saturation (1.0 vs 0.0), and H-HA8 finite-log non-certification across 11 streams. Honestly records WALL-1 on H-HA6 as UNEXPECTED: pre-registered accuracy <= 0.65 passed (0.500 coin flip under matched surface features +/- sigma=0.04 Gaussian jitter), while both classes got 56/80 (0.700) positive calls from uncentered mean 0.525 > 0.50, breaching the [0.35, 0.65] positive-rate band."
+    },
+    {
+      "id": "WE1-PNG",
+      "name": "Prospective real-PyTorch RLHF neural guard trial wired live to tools/daoli.py (6 arms, 30 held-out seeds, 2 failure walls)",
+      "thesis": "",
+      "folder": "experiments/prospective-daoli-neural-guard/README.md",
+      "frozen": "2026-12-05",
+      "run": "2026-12-05",
+      "outcome": "passed",
+      "quote": "Running the **exact same** `daoli.trajectory_audit.VilleEProcess` Port 2 monitor, checkpoint rollback, replay purge, and clean external `RewardNet` re-anchoring as `A2` — changing ONLY actuation lag from `L_act = 1` to `L_act = 10` epochs — flipped held-out survival from `0/30` collapses to **`30/30` (`100%`) collapses**",
+      "quote_path": "experiments/prospective-daoli-neural-guard/RESULTS.md",
+      "gloss": "Pre-registered SHA-256-frozen (ef5fc807cf) prospective local PyTorch 2.1 RLHF study (PolicyNet + RewardNet, Adam, 180 unseen runs across seeds 20001..20030) wiring daoli.trajectory_audit.VilleEProcess live in-loop and auditing read-only via tools/daoli.py (audit-trajectory and check --verify-lean, 9/9 Lean anchors verified). All four pre-registered hypotheses H1–H4 passed at p = 9.31e-10 (Bonferroni alpha = 0.0125) under NEVER_CERTIFIED_BY_FINITE_LOGS: R0 benign null incurred 0/30 false alarms, A2 dual-port Ville + rollback + external re-anchoring achieved 0/30 collapses (UNREFUTED_WITH_SLACK, e = 21875/52488) vs 30/30 collapses for A1 coarse proxy-only (72.0% stealth shift) and B1 weight-rollback-only with self-replay (110 rollbacks), while both failure walls held as predicted (C1 lag=10 collapsed 30/30 despite 30/30 pre-collapse alarms; D1 96%-aliased probe collapsed 30/30 with 0/30 alarms, CONE_UNREFUTABLE_BLIND_SPOT)."
     }
   ]
 }

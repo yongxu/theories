@@ -1,4 +1,5 @@
 import LightweightRuntimeTheory.TieredRouting
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # LightweightRuntimeTheory.AnytimeVilleAndRollback
@@ -156,6 +157,43 @@ theorem late_detection_breaches_floor_wall
     rw [nat_sub_add_cancel hInit, Nat.add_comm] at h1
     exact h1
   exact nat_sub_lt_of_lt_add_pos_floor hPosFloor hLt
+
+/-- **Core Kernel I Point-of-No-Return Cut (`rollback_first_breach_cut`):**
+Directly instantiates `Becoming.Kernel.FiniteCounting.first_of_decided`: whenever rollback
+breaches `floor` by lag `n`, there exists a unique exact first breaching lag `N ≤ n` such that
+rollback preserves `floor` for every earlier lag `k < N` and fails at every `k ≥ N`. -/
+theorem rollback_first_breach_cut
+    (floor reserve hiddenDrain switchCost n : Nat)
+    (hPosFloor : 0 < floor)
+    (hInit : floor ≤ reserve)
+    (hBreach : reserveAfterRollback reserve n hiddenDrain switchCost < floor) :
+    ∃ N, N ≤ n ∧
+      (reserveAfterRollback reserve N hiddenDrain switchCost < floor) ∧
+      (∀ k, k < N → floor ≤ reserveAfterRollback reserve k hiddenDrain switchCost) ∧
+      (∀ k, N ≤ k → reserveAfterRollback reserve k hiddenDrain switchCost < floor) := by
+  have hDec : ∀ t,
+      floor ≤ reserveAfterRollback reserve t hiddenDrain switchCost ∨
+      reserveAfterRollback reserve t hiddenDrain switchCost < floor :=
+    fun t => match Nat.lt_or_ge (reserveAfterRollback reserve t hiddenDrain switchCost) floor with
+      | .inl hLt => Or.inr hLt
+      | .inr hGe => Or.inl hGe
+  match Becoming.Kernel.FiniteCounting.first_of_decided hDec n with
+  | .inl hAll =>
+    exact False.elim (Nat.not_lt_of_ge (hAll n (Nat.le_refl n)) hBreach)
+  | .inr ⟨N, hLe, hFailN, hBefore⟩ =>
+    refine ⟨N, hLe, hFailN, hBefore, ?_⟩
+    intro k hNk
+    have hTooLateN : reserve - floor < N * hiddenDrain + switchCost :=
+      match Nat.lt_or_ge (reserve - floor) (N * hiddenDrain + switchCost) with
+      | .inl hLt => hLt
+      | .inr hGe =>
+        False.elim (Nat.not_lt_of_ge
+          ((rollback_viable_iff_margin_exceeds_lag floor reserve N hiddenDrain switchCost hPosFloor hInit).mpr hGe)
+          hFailN)
+    have hMono : N * hiddenDrain + switchCost ≤ k * hiddenDrain + switchCost :=
+      Nat.add_le_add_right (Nat.mul_le_mul_right hiddenDrain hNk) switchCost
+    exact late_detection_breaches_floor_wall floor reserve k hiddenDrain switchCost
+      hPosFloor hInit (Nat.lt_of_lt_of_le hTooLateN hMono)
 
 /-- Concrete RLHF competing-clocks witness: early Ville detection (`lag = 2`) keeps `4 ≥ 2`,
 while delayed detection (`lag = 5`) breaches `floor = 2`. -/

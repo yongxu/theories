@@ -1,3 +1,5 @@
+import Becoming.Kernel.Modal
+
 /-!
 # LightweightRuntimeTheory.PredictionContract
 
@@ -146,9 +148,11 @@ theorem lightweight_runtime_firewall1_never_certifies
       refutes (prefixOf T tCollapse) = false) := by
   refine ⟨?_, ?_⟩
   · intro mon ⟨hSound, hComp⟩
-    have hM := hComp tSafe hSafe
-    have hC : mon (prefixOf T tCollapse) = true := hAgree ▸ hM
-    exact hCollapse (hSound tCollapse hC)
+    exact (Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun t₁ t₂ : Tr => prefixOf T t₁ = prefixOf T t₂)
+      (PropU := EternalViable) hAgree hSafe hCollapse
+      (fun t => mon (prefixOf T t) = true)
+      (fun _ hm _ hEq => by dsimp only at hm hEq ⊢; rw [← hEq]; exact hm)).2.2 ⟨hComp, hSound⟩
   · intro refutes hSound
     exact hAgree ▸ (hSound tSafe hSafe)
 
@@ -178,10 +182,16 @@ def RuntimeOptimal (m : RuntimeMetrics) (_ : RuntimeOrientation) : Prop :=
 
 def optimalMachiavellianRuntime : RuntimeMetrics := ⟨1, 50, true, true⟩
 
+/-- `RuntimeOptimal` is parameter-independent of `RuntimeOrientation` (`Becoming.Kernel.Modal.ParamIndep`). -/
+theorem runtimeOptimal_paramIndep :
+    Becoming.Kernel.Modal.ParamIndep RuntimeOptimal :=
+  Becoming.Kernel.Modal.paramIndep_of_dynamics (fun (m : RuntimeMetrics) =>
+    m.fastPathMs < m.alwaysSlowMs ∧ m.ownReserveSafe = true ∧ m.villeBoundHolds = true)
+
 /-- **Runtime Firewall 2 (`lightweight_runtime_firewall2_machiavellian_wall`):**
 A runtime that achieves strict latency speedup, own-reserve viability, and anytime Ville control
 admits both `.shengSheng` and `.extractive` orientations, refuting any entailment
-`RuntimeOptimal → protectsPartners`. -/
+`RuntimeOptimal → protectsPartners`, directly via `Becoming.Kernel.Modal.ParamIndep.cannot_entail`. -/
 theorem lightweight_runtime_firewall2_machiavellian_wall :
     (RuntimeOptimal optimalMachiavellianRuntime .shengSheng ∧
      RuntimeOptimal optimalMachiavellianRuntime .extractive ∧
@@ -189,10 +199,11 @@ theorem lightweight_runtime_firewall2_machiavellian_wall :
     ¬ (∀ m v, RuntimeOptimal m v → RuntimeOrientation.protectsPartners v = true) := by
   have hHold : RuntimeOptimal optimalMachiavellianRuntime .shengSheng :=
     ⟨by decide, rfl, rfl⟩
-  have hExt : RuntimeOptimal optimalMachiavellianRuntime .extractive := hHold
-  refine ⟨⟨hHold, hExt, rfl⟩, ?_⟩
-  intro hEntails
-  have hBad := hEntails optimalMachiavellianRuntime .extractive hExt
-  cases hBad
+  have hExt : RuntimeOptimal optimalMachiavellianRuntime .extractive :=
+    runtimeOptimal_paramIndep optimalMachiavellianRuntime .shengSheng .extractive hHold
+  exact ⟨⟨hHold, hExt, rfl⟩,
+    runtimeOptimal_paramIndep.cannot_entail
+      (Target := fun v => RuntimeOrientation.protectsPartners v = true)
+      hHold (v₀ := .extractive) (fun h => by cases h)⟩
 
 end LightweightRuntimeTheory

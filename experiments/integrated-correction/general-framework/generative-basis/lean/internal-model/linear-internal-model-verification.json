@@ -1,37 +1,42 @@
 {
   "status": "passed",
-  "utc": "20261203T224954.188304Z",
+  "utc": "20261205T111356.032977Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261203T224954.188304Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261205T111356.032977Z",
   "bridge_module": "LinearInternalModel",
   "compile_order": [
+    "GenerativeCore",
+    "Becoming.Kernel.Modal",
     "LinearInternalModel"
   ],
   "source_paths": {
+    "GenerativeCore": "GenerativeCore.lean",
+    "Becoming.Kernel.Modal": "becoming/Becoming/Kernel/Modal.lean",
     "LinearInternalModel": "internal-model/LinearInternalModel.lean"
   },
   "source_sha256": {
-    "LinearInternalModel": "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a"
+    "GenerativeCore": "d5f0bc032e3933d80911fec46fc26c4a38f99d68b0f46cb13f99f05d64ac7046",
+    "Becoming.Kernel.Modal": "56dd9956a6e9474e0b25e81793c519284de668a2d3d8b5020813ae452080de6b",
+    "LinearInternalModel": "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3"
   },
   "checker_sha256": {
-    "check_linear_internal_model.py": "e02c88b13faa2a62cc7d2fd41a139227915b3d21d2140429e975718434cdb5bf",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21"
+    "check_linear_internal_model.py": "c5a3b8b6a3fe98479b77b69869324223732ca4b16eb117c6ed128dda34a345ac",
+    "module_checker.py": "4fd91393f6b2a61e34112513a3a69efc838209acbbbf69156354b1677115b65c",
+    "check_becoming.py": "6adcfc50052e63006d5a10a0c4a5138b4bc8dcf1b95321f6ca6e53fd2ef56da4",
+    "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "9b22fd6cfbc1ee7dd36b18c94ef8b680ea4482dcbae66d5ec77c87bdea67e83c",
+  "runner_sha256": "e2a1dfd9d856367d25bc4062d4a0e9cc848f63d9cd6bacf975cc120b18359cf0",
   "source_commit": {
-    "main": "ac8a86ad1749d3267b38515c1e1c38b03ffb7af5",
+    "main": "5d26453665ab276287a0a04e2058b3a58b691f76",
     "copied": [
-      "audit_support.py",
-      "check_becoming.py",
-      "module_checker.py"
+      "LinearInternalModel.lean",
+      "check_linear_internal_model.py"
     ]
   },
-  "scope": "Over a field let F and S be linear steps, K and Gamma linear output maps, and z and w the respective starts. Generation means K(F^t z) = Gamma(S^t w) at every natural time t including zero. Under generation the outputs agree for every polynomial in the step maps, and p(F)z = 0 implies Gamma(p(S) S^t w) = 0 for all t. Let M be the span of the S^t w. It consists of the p(S)w and is invariant under S. If the only u in M with Gamma(S^t u) = 0 for all t is zero, then under generation each p with p(F)z = 0 kills w under S and is divisible by the minimal polynomial of S restricted to M. Under the same generation and observability premises, the minimal polynomial of a finite-dimensional controller kills w under S and is divisible by that restricted minimal polynomial. The shift on output sequences started at t -> Gamma(S^t w) and read at index j generates the exosystem signal with readout Gamma composed with S^j. Observability on M fails exactly when some polynomial p kills the initial sequence under this shift and leaves p(S)w nonzero. Under generation, if S w = mu * w and Gamma w != 0, every polynomial killing z under F has root mu, and for a finite-dimensional controller mu is an eigenvalue of F. For the update c(t+1) = F(c(t)) + G(e(t)) with linear G and zero error at all times, c(t) = F^t c(0). With v(t) = S^t w, linear plant and error maps, x(t+1) = A(x(t)) + B(K(c(t))) + E(v(t)), e(t) = C(x(t)) + D(v(t)), x(t) = P(v(t)) for a linear P, B injective, and P(S v) = A(P v) + B(Gamma v) + E(v) at each v = v(t), this zero-error controller generates the signal. Witnesses exhibit failed state transfer on a hidden second coordinate, an unobserved scalar mode absent from both the roots of a start annihilator and the controller eigenvalues, and failure of generation under all the other closed-loop premises when B = 0. If Gamma = 0 or w = 0, generation holds exactly when the controller output vanishes at every step. For either silent signal every controller works from zero, while the scalar identity step and readout started at one fail for S = 1 with (Gamma,w) = (0,1) or (1,0). For the real quarter-turn read at its first coordinate, the first two samples detect any state. No one-dimensional real linear controller generates that signal from a nonzero exosystem start, and the rotation on the real plane with that readout generates it from every start. For any linear step T and start v, the span of the T^t v is finite-dimensional exactly when some nonzero polynomial p has p(T)v = 0, and then its dimension is at most the degree of p; the minimal polynomial of T restricted to that span is zero exactly when the span is not finite-dimensional, and otherwise its degree is the span's dimension. The shift restricted to the span of the shifts of the output sequence, read at index zero and started at that sequence, generates the signal for any S, Gamma and w. When observability on M fails, that span is finite-dimensional, some polynomial p kills the restricted shift's start while p(S)w is nonzero, the degree of any such p bounds the span's dimension, and the restricted shift's minimal polynomial does not kill w under S. A linear equivalence e of controller spaces carries (F, K, z) to (e F e^-1, K e^-1, e z), which generates exactly when (F, K, z) does, and p(e F e^-1)(e z) = e(p(F)z). Hence observability on M holds exactly when p(F)z = 0 implies p(S)w = 0 for every generating controller on a space in the universe of the output space, exactly when the same holds for every finite-dimensional such controller, exactly when it holds for every generating controller on coordinates Fin n -> k for every n, k the field, and exactly when the minimal polynomial of every finite-dimensional generating controller kills w under S, for controllers on finite-dimensional spaces in that universe and likewise for controllers on coordinates. The three general-space equivalences hold as well for controllers on spaces in every universe in which the field is small, and so in every universe at least the field's. Over a field that is not small in a universe, every vector space in that universe is a single point, no controller there generates the signal of the unobservable two-coordinate exosystem, and the three transfer tests hold on it; for that exosystem the first equivalence holds in a universe exactly when the field is small there, and a field not small in a universe exists one universe up. For a nontrivial output space the space of all output sequences is not finite-dimensional. Existence of tracking or regulation, stability, regulation under plant perturbations, and internal-model multiplicity per output channel are outside the proof.",
+  "scope": "Over a field let F and S be linear steps, K and Gamma linear output maps, and z and w the respective starts. Generation means K(F^t z) = Gamma(S^t w) at every natural time t including zero. Under generation the outputs agree for every polynomial in the step maps, and p(F)z = 0 implies Gamma(p(S) S^t w) = 0 for all t. Let M be the span of the S^t w. It consists of the p(S)w and is invariant under S. If the only u in M with Gamma(S^t u) = 0 for all t is zero, then under generation each p with p(F)z = 0 kills w under S and is divisible by the minimal polynomial of S restricted to M. Under the same generation and observability premises, the minimal polynomial of a finite-dimensional controller kills w under S and is divisible by that restricted minimal polynomial. The shift on output sequences started at t -> Gamma(S^t w) and read at index j generates the exosystem signal with readout Gamma composed with S^j. Observability on M fails exactly when some polynomial p kills the initial sequence under this shift and leaves p(S)w nonzero. Under generation, if S w = mu * w and Gamma w != 0, every polynomial killing z under F has root mu, and for a finite-dimensional controller mu is an eigenvalue of F. For the update c(t+1) = F(c(t)) + G(e(t)) with linear G and zero error at all times, c(t) = F^t c(0). With v(t) = S^t w, linear plant and error maps, x(t+1) = A(x(t)) + B(K(c(t))) + E(v(t)), e(t) = C(x(t)) + D(v(t)), x(t) = P(v(t)) for a linear P, B injective, and P(S v) = A(P v) + B(Gamma v) + E(v) at each v = v(t), this zero-error controller generates the signal. Witnesses exhibit failed state transfer on a hidden second coordinate, an unobserved scalar mode absent from both the roots of a start annihilator and the controller eigenvalues, and failure of generation under all the other closed-loop premises when B = 0. If Gamma = 0 or w = 0, generation holds exactly when the controller output vanishes at every step. For either silent signal every controller works from zero, while the scalar identity step and readout started at one fail for S = 1 with (Gamma,w) = (0,1) or (1,0). For the real quarter-turn read at its first coordinate, the first two samples detect any state. No one-dimensional real linear controller generates that signal from a nonzero exosystem start, and the rotation on the real plane with that readout generates it from every start. For any linear step T and start v, the span of the T^t v is finite-dimensional exactly when some nonzero polynomial p has p(T)v = 0, and then its dimension is at most the degree of p; the minimal polynomial of T restricted to that span is zero exactly when the span is not finite-dimensional, and otherwise its degree is the span's dimension. The shift restricted to the span of the shifts of the output sequence, read at index zero and started at that sequence, generates the signal for any S, Gamma and w. When observability on M fails, that span is finite-dimensional, some polynomial p kills the restricted shift's start while p(S)w is nonzero, the degree of any such p bounds the span's dimension, and the restricted shift's minimal polynomial does not kill w under S. A linear equivalence e of controller spaces carries (F, K, z) to (e F e^-1, K e^-1, e z), which generates exactly when (F, K, z) does, and p(e F e^-1)(e z) = e(p(F)z). Hence observability on M holds exactly when p(F)z = 0 implies p(S)w = 0 for every generating controller on a space in the universe of the output space, exactly when the same holds for every finite-dimensional such controller, exactly when it holds for every generating controller on coordinates Fin n -> k for every n, k the field, and exactly when the minimal polynomial of every finite-dimensional generating controller kills w under S, for controllers on finite-dimensional spaces in that universe and likewise for controllers on coordinates. The three general-space equivalences hold as well for controllers on spaces in every universe in which the field is small, and so in every universe at least the field's. Over a field that is not small in a universe, every vector space in that universe is a single point, no controller there generates the signal of the unobservable two-coordinate exosystem, and the three transfer tests hold on it; for that exosystem the first equivalence holds in a universe exactly when the field is small there, and a field not small in a universe exists one universe up. For a nontrivial output space the space of all output sequences is not finite-dimensional. Core Kernel I bridge: ObservableOnOrbit S Gamma w is equivalent to Becoming.Kernel.Modal.Closed (outputAgreeOnSpan S Gamma w) (· = 0) and to existence of an exact closed zero-state certificate via factorizing_cert_iff_closed, while non-observability refutes every output-agreement-closed sound-and-complete certificate via agree_refutes_closed_cert. Existence of tracking or regulation, stability, regulation under plant perturbations, and internal-model multiplicity per output channel are outside the proof.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -41,21 +46,146 @@
       "LinearInternalModelAxiomAudit.log",
       "LinearInternalModelSignatures.log"
     ],
-    "reused": {},
+    "reused": {
+      "GenerativeCore.log": {
+        "utc": "20261205T082714.992665Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/sharp-compatibility-checks/20261205T082714.992665Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261205T082714.992665Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/sharp-compatibility-checks/20261205T082714.992665Z"
+      }
+    },
     "keys": {
-      "LinearInternalModel.log": "a988fd865728e8d13b6a71f46f9a78cc7014a78d04561050b004d66e70aa87b2",
-      "LinearInternalModelAxiomAudit.log": "831b6787a33458399dd57dc992f3088f06d42e5253bf45d9540392ac47b95ceb",
-      "LinearInternalModelSignatures.log": "0bc8bef0a7d9c27c01c84bf37648ce0ad50189362c5a5e32585c755b0203b337"
+      "GenerativeCore.log": "8d339df80bcf887d15836fe7c256c4ffcaae9ba6af215d936d0015a09272a0f6",
+      "Becoming.Kernel.Modal.log": "a2231651fb029f8214c99fbf70fbcfe4ae7a45f2f66f4696be0f6a0a5e5470f5",
+      "LinearInternalModel.log": "4cfce1acde5cdbba8b67a2cd6d12e5996ada060cca2b22929fe987550c7c4dfa",
+      "LinearInternalModelAxiomAudit.log": "bdb51da3a673c2f0862bfaac08a0694f898cecffbc8fa4b99f6cdc512d5187da",
+      "LinearInternalModelSignatures.log": "f0237a51c84b761cbb829d00e9ceb6d5cfee7f6c6fbed9cf2361fea4cd576205"
     },
     "seconds": {
-      "version.log": 0.048,
-      "LinearInternalModel.log": 9.122,
-      "LinearInternalModelAxiomAudit.log": 2.099,
-      "LinearInternalModelSignatures.log": 2.191
+      "version.log": 0.066,
+      "LinearInternalModel.log": 25.002,
+      "LinearInternalModelAxiomAudit.log": 2.885,
+      "LinearInternalModelSignatures.log": 3.008
     },
-    "wall_seconds": 13.477
+    "wall_seconds": 30.983
   },
-  "inherited_receipts": {},
+  "inherited_receipts": {
+    "GenerativeCore": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
+      "daoli-grammar/daoli-grammar-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
+    ],
+    "Becoming.Kernel.Modal": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "daoli-grammar-host-bridge/daoli-grammar-host-bridge-verification.json",
+      "daoli-grammar/daoli-grammar-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
+    ]
+  },
   "not_audited_by_name": {
     "private": [],
     "unnamed_instance_lines": []
@@ -68,7 +198,7 @@
     {
       "module": "LinearInternalModel",
       "layer": "bridges-domain",
-      "theorems": 64,
+      "theorems": 67,
       "declarations": [
         {
           "kind": "def",
@@ -369,6 +499,22 @@
         {
           "kind": "theorem",
           "name": "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.LinearInternalModel.outputAgreeOnSpan"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.observableOnOrbit_iff_zero_closed_outputAgree"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.observableOnOrbit_iff_factorizing_zero_cert"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.not_observableOnOrbit_refutes_closed_cert"
         }
       ],
       "axiom_dependencies": {
@@ -732,20 +878,38 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "Becoming.LinearInternalModel.outputAgreeOnSpan": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.observableOnOrbit_iff_zero_closed_outputAgree": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.observableOnOrbit_iff_factorizing_zero_cert": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.not_observableOnOrbit_refutes_closed_cert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
       "kernel_checked": true
     }
   ],
   "artifact_sha256": {
+    "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LinearInternalModel.lean": "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3",
     "LinearInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "LinearInternalModelAxiomAudit.lean": "226b8b44fae5524aca938f2013b79fd05e9ca16728c2634dab7934e8b9f8ba37",
-    "LinearInternalModelAxiomAudit.log": "73f32436f2a822802fbe81e0b340876dfc630e109f49471ae47977ad8935f770",
-    "LinearInternalModelSignatures.lean": "c6f82aefc6dfb6fe418372afc4050bc0c20e7e879c842587edec6393532a516d",
-    "LinearInternalModelSignatures.log": "8411101cf3d9594a447b8f2be20cbe7359898d2c3b09e9fb6151d06a87aa7e3b",
-    "audit_support.py": "b163c3588a19da7ee0d5debe003f99f07b3c1d608e63f3b1a2b5775e0dbd5f21",
-    "check_becoming.py": "ce7e06c1c7065923532a46d37e231724d9a6eb0bf31c257d5f8557e0f157bf52",
-    "module_checker.py": "17f20b6c49325808e9e93810efa94747c7b1e569fe7941be580e2f7f999f301e",
+    "LinearInternalModelAxiomAudit.lean": "fd394a5ffab84d00a90adf9ea4447ddafcdf3353aa3988ffd2ea526d28779566",
+    "LinearInternalModelAxiomAudit.log": "38646483c1aedf43de97d90fce11c7bde7d5276cc9162b7a575795e2ecabd0af",
+    "LinearInternalModelSignatures.lean": "9e2f168791013c035888e174bf6dc179a7da13769691eb3fa55be74b41023e23",
+    "LinearInternalModelSignatures.log": "f5c9a28c1c22e5b63741bb0e145b8a041a2a23da89335098e8442070dca4470a",
+    "check_linear_internal_model.py": "c5a3b8b6a3fe98479b77b69869324223732ca4b16eb117c6ed128dda34a345ac",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
