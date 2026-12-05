@@ -13476,7 +13476,7 @@
       ]
     },
     "theories/becoming/topics/SCALE-RENORMALIZATION.md": {
-      "title": "Unified Theory of Structural Axes and Cross-Scale Renormalization (`SCALE-RENORMALIZATION` · Row `RG1`)",
+      "title": "Unified Theory of Structural Axes and Cross-Scale Renormalization (`SCALE-RENORMALIZATION` · Rows `RG1` + `RG2`)",
       "local_links": [
         "README.md",
         "TERMINOLOGY.md",
@@ -13486,12 +13486,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
         "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "sources/15-codex-theory-conversations/2026-12-06-complete-time-scale-self-similarity-boundary.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
@@ -13501,7 +13505,7 @@
       ]
     },
     "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md": {
-      "title": "结构轴与跨尺度重整化统一理论（`SCALE-RENORMALIZATION` · 任务行 `RG1`）",
+      "title": "结构轴与跨尺度重整化统一理论（`SCALE-RENORMALIZATION` · 任务行 `RG1` + `RG2`）",
       "local_links": [
         "README.zh.md",
         "TERMINOLOGY.md",
@@ -13511,12 +13515,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
         "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "sources/15-codex-theory-conversations/2026-12-06-complete-time-scale-self-similarity-boundary.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",

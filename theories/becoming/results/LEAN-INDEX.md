@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,928 `.lean` paths and 2,548 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,931 `.lean` paths and 2,551 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,928 `.lean` paths and 2,548 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,734 |
+| Working source | 1,737 |
 
-The working-source and audit entries contain **50,514 explicit theorem/lemma occurrences** and 77,342 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **50,595 explicit theorem/lemma occurrences** and 77,444 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 593 |
 | [Becoming instances and applications](#group-becoming-ring) | 19 |
-| [Becoming active periphery](#group-becoming-periphery) | 468 |
+| [Becoming active periphery](#group-becoming-periphery) | 471 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -1119,11 +1119,14 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [CoreWitnesses](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreWitnesses.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-cdf0774bf957) | 3 | 1 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md) · No direct module-documentation link found |
 | [LearnedInterface](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-59d74de9e19a) | 5 | 0 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md) |
 | [OperatorBoundary](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-445ccc1179aa) | 11 | 2 | [Theory](../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md) |
-| [ScaleRenormalization](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-4e5fbae32360) | 5 | 2 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [ScaleRenormalization](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-4e5fbae32360) | 7 | 2 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [AxisIndependence](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-3283198aac92) | 9 | 4 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [AxisRotationAndDuality](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-dad229297938) | 11 | 10 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [BilateralTower](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-9d79aac80aef) | 39 | 8 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [ContinuousTimeScaling](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-893f9957853a) | 16 | 3 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [PhaseTransitionAndRG](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-78c80cd66b3c) | 8 | 4 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [RenormalizationCore](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-672f2606e636) | 17 | 20 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [StrideDivisibilityBoundary](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-c91554279b00) | 24 | 10 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [WaveParticleDecoherenceRG](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-86b1d5aab4a9) | 12 | 4 | [Theory](../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ScopeOrderFormation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-101c9fdffc10) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md) |
 | [CrossTrackPullback](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean) · [Names](lean-declarations/becoming-periphery-part-5.md#module-085d74a279bc) | 6 | 22 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md) |
