@@ -536,6 +536,27 @@ pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diag
                 args: alloc::vec![],
             },
         ),
+        "常@恒" => (
+            Wall3AlgebraCtor::K5Fix,
+            CGGExpr::SenseApp {
+                sense: SenseTag::ChangHeng,
+                args: alloc::vec![],
+            },
+        ),
+        "常@频" => (
+            Wall3AlgebraCtor::K6aFw1,
+            CGGExpr::SenseApp {
+                sense: SenseTag::ChangPin,
+                args: alloc::vec![],
+            },
+        ),
+        "常@纲" => (
+            Wall3AlgebraCtor::K6bFw2,
+            CGGExpr::SenseApp {
+                sense: SenseTag::ChangGang,
+                args: alloc::vec![],
+            },
+        ),
         "否则" => (
             Wall3AlgebraCtor::K1App,
             CGGExpr::Implies(
@@ -568,6 +589,12 @@ pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diag
             return Err(Diagnostic::err(
                 "E-CGG-FW2-DANG-LEAK",
                 format!("Unsplit `{compound}` rejected; split into 即 / 今 / 应"),
+            ));
+        }
+        "常" => {
+            return Err(Diagnostic::err(
+                "E-CGG-FW2-CHANG-LEAK",
+                format!("Unsplit `{compound}` rejected; split into 常@恒 (S1) / 常@频 (S2) / 常@纲 (S3)"),
             ));
         }
         _ => {

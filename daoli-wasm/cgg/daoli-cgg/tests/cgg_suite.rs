@@ -870,3 +870,87 @@ fn w3f1_task_a_defects_and_wall4_quote_stratification() {
     let bad_quote = surface::parse(SurfaceLang::Zh, "称[1](曰[1](道))").unwrap();
     assert_eq!(checker::check(&bad_quote).errors[0].code, "E-CGG-DIAGONAL-SELF");
 }
+
+#[test]
+fn v4_time_support_chang_split_and_fw1_temporal_mix() {
+    // 1. Unsplit `常` rejected with E-CGG-FW2-CHANG-LEAK; 3-way split accepted across surfaces
+    let bad_chang = surface::parse(SurfaceLang::Zh, "常").unwrap();
+    let bad_rep = checker::check(&bad_chang);
+    assert!(!bad_rep.ok);
+    assert_eq!(bad_rep.errors[0].code, "E-CGG-FW2-CHANG-LEAK");
+
+    for (src, exp_stratum, exp_atom) in [
+        ("常@恒(道)", "S1", "dao"),
+        ("常@频(测)", "S2", "ji"),
+        ("常@纲(生)", "S3", "wei"),
+    ] {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "Expected `{src}` ok, got {:?}", rep.errors);
+        assert_eq!(rep.taint.stratum.as_str(), exp_stratum);
+        assert_eq!(rep.time_support.atoms(), vec![exp_atom]);
+        assert!(!rep.time_support.split_required());
+        let rt_zh = surface::parse(SurfaceLang::Zh, &surface::print(SurfaceLang::Zh, &ast)).unwrap();
+        let rt_math = surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &ast)).unwrap();
+        let rt_ascii = surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &ast)).unwrap();
+        assert_eq!(ast, rt_zh);
+        assert_eq!(ast, rt_math);
+        assert_eq!(ast, rt_ascii);
+    }
+
+    // 2. F5 temporal aspect prefixes & canonical 时[atom, marker](inner) roundtrip
+    for (src, exp_atom) in [
+        ("已(稳)", "ji"),
+        ("曾(测)", "ji"),
+        ("既(定)", "ji"),
+        ("今(守)", "jin"),
+        ("将(达)", "wei"),
+        ("未(决)", "wei"),
+        ("暂(停)", "wei"),
+        ("永(律)", "dao"),
+        ("时[已, 曾](流)", "ji"),
+    ] {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "Expected `{src}` ok, got {:?}", rep.errors);
+        assert_eq!(rep.time_support.atoms(), vec![exp_atom]);
+        assert_eq!(rep.time_support.diff_subgroup_str(), "trivial");
+        assert_eq!(rep.time_support.preserved_bits(), 2);
+        let rt_math = surface::parse(SurfaceLang::Math, &surface::print(SurfaceLang::Math, &ast)).unwrap();
+        let rt_ascii = surface::parse(SurfaceLang::Ascii, &surface::print(SurfaceLang::Ascii, &ast)).unwrap();
+        assert_eq!(ast, rt_math);
+        assert_eq!(ast, rt_ascii);
+    }
+
+    // 3. All 5 V4 difference subgroups + annihilator preservation diagnostics
+    let cases = [
+        ("已(稳) 且 永(律)", "dao_ji", 1u8, true),
+        ("已(稳) 且 今(守)", "dao_wei", 1u8, false),
+        ("今(守) 且 永(律)", "dao_jin", 1u8, true),
+        ("已(稳) 且 将(达)", "dao_jin", 1u8, false),
+        ("已(稳) 且 今(守) 且 将(达)", "full_v4", 0u8, false),
+    ];
+    for (src, exp_dg, exp_bits, exp_fw1_mix) in cases {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let rep = checker::check(&ast);
+        assert!(rep.ok, "Expected `{src}` ok, got {:?}", rep.errors);
+        assert_eq!(rep.time_support.diff_subgroup_str(), exp_dg, "{src}");
+        assert_eq!(rep.time_support.preserved_bits(), exp_bits, "{src}");
+        assert_eq!(rep.time_support.fw1_past_to_eternal_mix(), exp_fw1_mix, "{src}");
+        assert!(rep.time_support.split_required(), "{src}");
+        assert!(
+            rep.blindness_obligations.iter().any(|b| b.kind == "temporal_v4_collapse"),
+            "Expected temporal_v4_collapse blindness on `{src}`"
+        );
+    }
+
+    // 4. Polarity-aware Firewall-1 temporal entailment: past -> eternal rejected; meta-denial allowed
+    let bad_fw1 = surface::parse(SurfaceLang::Zh, "若 已(稳) 则 永(稳)").unwrap();
+    let bad_fw1_rep = checker::check(&bad_fw1);
+    assert!(!bad_fw1_rep.ok);
+    assert_eq!(bad_fw1_rep.errors[0].code, "E-CGG-FW1-TEMPORAL-MIX");
+
+    let good_meta = surface::parse(SurfaceLang::Zh, "非(若 已(稳) 则 永(稳))").unwrap();
+    let good_meta_rep = checker::check(&good_meta);
+    assert!(good_meta_rep.ok, "Meta-denial should pass: {:?}", good_meta_rep.errors);
+}

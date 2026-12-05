@@ -8,7 +8,8 @@ use alloc::vec::Vec;
 
 use crate::ir::{
     ALL_OBLIGATIONS, AttitudeMode, BlindnessObligation, CGGExpr, CheckReport, Diagnostic,
-    FiberKind, LossTag, ProjectionStage, Provenance, SenseTag, Stratum, Taint, MAX_AST_DEPTH,
+    FiberKind, LossTag, ProjectionStage, Provenance, SenseTag, Stratum, Taint, TimeAtom,
+    TimeSupport, MAX_AST_DEPTH,
 };
 
 struct State {
@@ -40,6 +41,7 @@ struct EvalResult {
     loss: LossTag,
     fiber: FiberKind,
     stage: ProjectionStage,
+    time_support: TimeSupport,
     reentry_write_access: bool,
     source_dynamics: Option<String>,
 }
@@ -52,6 +54,7 @@ impl EvalResult {
             loss: self.loss.join(other.loss),
             fiber: self.fiber.join(other.fiber),
             stage: self.stage.join(other.stage),
+            time_support: self.time_support.join(other.time_support),
             reentry_write_access: self.reentry_write_access && other.reentry_write_access,
             source_dynamics: self.source_dynamics.or(other.source_dynamics),
         }
@@ -122,6 +125,18 @@ fn check_implies(
             st.fw2_meta_denial = true;
         }
     }
+    if ra.time_support.has_empirical_past_or_present()
+        && rb.time_support.is_pure_dao_target()
+        && rb.taint.stratum != Stratum::S2
+    {
+        st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+        if !neg_polarity {
+            st.errors.push(Diagnostic::err(
+                "E-CGG-FW1-TEMPORAL-MIX",
+                "Firewall 1: empirical past/present premise cannot entail eternal invariant",
+            ));
+        }
+    }
     ra.join2(rb)
 }
 
@@ -134,6 +149,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             loss: LossTag::Exact,
             fiber: FiberKind::BoolAnd,
             stage: ProjectionStage::Stage1Unitary,
+            time_support: TimeSupport::empty(),
             reentry_write_access: true,
             source_dynamics: None,
         };
@@ -146,6 +162,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             loss: LossTag::Exact,
             fiber: FiberKind::BoolAnd,
             stage: ProjectionStage::Stage1Unitary,
+            time_support: TimeSupport::empty(),
             reentry_write_access: true,
             source_dynamics: Some(name.clone()),
         },
@@ -171,6 +188,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage1Unitary,
+                time_support: TimeSupport::empty(),
                 reentry_write_access: true,
                 source_dynamics: Some(name.clone()),
             }
@@ -300,10 +318,15 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             joined.order_level += 1;
             joined
         }
-        CGGExpr::Reach(r) | CGGExpr::Lfp(r) => check_rec(r, depth + 1, neg_polarity, st),
+        CGGExpr::Reach(r) => {
+            let mut rr = check_rec(r, depth + 1, neg_polarity, st);
+            rr.time_support = rr.time_support.join(TimeSupport::singleton(TimeAtom::Wei));
+            rr
+        }
+        CGGExpr::Lfp(r) => check_rec(r, depth + 1, neg_polarity, st),
         CGGExpr::Gfp(r) => {
             st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
-            let rr = check_rec(r, depth + 1, neg_polarity, st);
+            let mut rr = check_rec(r, depth + 1, neg_polarity, st);
             if rr.taint.stratum == Stratum::S3 || !rr.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                 st.errors.push(Diagnostic::err(
@@ -311,12 +334,13 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                     "Firewall 2: [S3] offer cannot enter clean [S1] Gfp invariant",
                 ));
             }
+            rr.time_support = rr.time_support.join(TimeSupport::singleton(TimeAtom::Dao));
             rr
         }
-        CGGExpr::BoxModal { rel, pred } | CGGExpr::DiaModal { rel, pred } => {
+        CGGExpr::BoxModal { rel, pred } => {
             let rr = check_rec(rel, depth + 1, neg_polarity, st);
             let rp = check_rec(pred, depth + 1, neg_polarity, st);
-            let joined = rr.join2(rp);
+            let mut joined = rr.join2(rp);
             if joined.taint.stratum == Stratum::S3 || !joined.taint.offers.is_empty() {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                 st.errors.push(Diagnostic::err(
@@ -324,6 +348,21 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                     "Firewall 2: [S3] offer cannot enter modal Box/Dia logic",
                 ));
             }
+            joined.time_support = joined.time_support.join(TimeSupport::singleton(TimeAtom::Dao));
+            joined
+        }
+        CGGExpr::DiaModal { rel, pred } => {
+            let rr = check_rec(rel, depth + 1, neg_polarity, st);
+            let rp = check_rec(pred, depth + 1, neg_polarity, st);
+            let mut joined = rr.join2(rp);
+            if joined.taint.stratum == Stratum::S3 || !joined.taint.offers.is_empty() {
+                st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+                st.errors.push(Diagnostic::err(
+                    "E-CGG-FW2-TAINT",
+                    "Firewall 2: [S3] offer cannot enter modal Box/Dia logic",
+                ));
+            }
+            joined.time_support = joined.time_support.join(TimeSupport::singleton(TimeAtom::Wei));
             joined
         }
         CGGExpr::Redup { mode: _, inner } => check_rec(inner, depth + 1, neg_polarity, st),
@@ -344,6 +383,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             r.taint = Taint::s2().join(&r.taint);
             r.loss = LossTag::FiniteWindow(*horizon).join(r.loss);
             r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Ji));
             r
         }
         CGGExpr::OfferNode {
@@ -365,6 +405,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage1Unitary,
+                time_support: TimeSupport::singleton(TimeAtom::Wei),
                 reentry_write_access: true,
                 source_dynamics: Some(label.clone()),
             }
@@ -389,6 +430,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage1Unitary,
+                time_support: TimeSupport::empty(),
                 reentry_write_access: false,
                 source_dynamics: Some(target.clone()),
             }
@@ -405,6 +447,8 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::FiniteWindow(*horizon),
                 fiber: FiberKind::NatMax,
                 stage: ProjectionStage::Stage4Conditioning,
+                time_support: TimeSupport::singleton(TimeAtom::Ji)
+                    .join(TimeSupport::singleton(TimeAtom::Dao)),
                 reentry_write_access: true,
                 source_dynamics: Some(mon.clone()),
             }
@@ -426,6 +470,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             }
             joined.fiber = FiberKind::NatMax.join(joined.fiber);
             joined.stage = joined.stage.join(ProjectionStage::Stage3Decoherence);
+            joined.time_support = joined.time_support.join(TimeSupport::singleton(TimeAtom::Wei));
             joined
         }
         CGGExpr::InfOften(inner) => {
@@ -441,6 +486,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             }
             r.fiber = FiberKind::NatMax.join(r.fiber);
             r.stage = r.stage.join(ProjectionStage::Stage3Decoherence);
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Dao));
             r
         }
         CGGExpr::CatalyticStride { stride, inner } => {
@@ -463,6 +509,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.fiber = FiberKind::NatMax.join(r.fiber);
             r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Jin));
             r
         }
         CGGExpr::StaleRead { ctx, inner } => {
@@ -479,6 +526,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             r.loss = LossTag::Coarsened.join(r.loss);
             r.fiber = FiberKind::NatMax.join(r.fiber);
             r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Ji));
             r.reentry_write_access = false;
             r
         }
@@ -525,6 +573,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             }
             let mut r = check_rec(inner, depth + 1, neg_polarity, st);
             r.reentry_write_access = *write_access && r.reentry_write_access;
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Jin));
             r
         }
         CGGExpr::FrozenSymbol {
@@ -554,6 +603,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             });
             r.loss = LossTag::Coarsened.join(r.loss);
             r.stage = ProjectionStage::Stage5MacroSummary;
+            r.time_support = r.time_support.join(TimeSupport::singleton(TimeAtom::Ji));
             r.reentry_write_access = false;
             r
         }
@@ -578,6 +628,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                         loss: LossTag::Exact,
                         fiber: FiberKind::BoolAnd,
                         stage: ProjectionStage::Stage1Unitary,
+                        time_support: TimeSupport::empty(),
                         reentry_write_access: true,
                         source_dynamics: None,
                     };
@@ -596,6 +647,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                     loss: LossTag::Exact,
                     fiber: FiberKind::BoolAnd,
                     stage: ProjectionStage::Stage4Conditioning,
+                    time_support: TimeSupport::empty(),
                     reentry_write_access: false,
                     source_dynamics: Some(String::from(sense.as_zh())),
                 };
@@ -614,6 +666,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage1Unitary,
+                time_support: TimeSupport::empty(),
                 reentry_write_access: true,
                 source_dynamics: Some(String::from(sense.as_zh())),
             });
@@ -629,9 +682,12 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 }
                 SenseTag::RuoSimile
                 | SenseTag::JiaSuppose
-                | SenseTag::DangJi
-                | SenseTag::DangJin => {
+                | SenseTag::DangJi => {
                     res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+                SenseTag::DangJin => {
+                    res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                    res.time_support = res.time_support.join(TimeSupport::singleton(TimeAtom::Jin));
                 }
                 SenseTag::ZheEquational
                 | SenseTag::ZheAgent
@@ -652,6 +708,29 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                     st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                     res.taint = Taint::s3_offer(0).join(&res.taint);
                     res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                    res.time_support = res.time_support.join(TimeSupport::singleton(TimeAtom::Wei));
+                }
+                SenseTag::ChangHeng => {
+                    res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                    res.time_support = res.time_support.join(TimeSupport::singleton(TimeAtom::Dao));
+                }
+                SenseTag::ChangPin => {
+                    st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+                    st.blindness.push(BlindnessObligation {
+                        kind: String::from("empirical_frequency_not_eternal"),
+                        proj_or_class: String::from("常@频"),
+                        order_level: res.order_level,
+                    });
+                    res.taint = Taint::s2().join(&res.taint);
+                    res.loss = LossTag::Coarsened.join(res.loss);
+                    res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                    res.time_support = res.time_support.join(TimeSupport::singleton(TimeAtom::Ji));
+                }
+                SenseTag::ChangGang => {
+                    st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+                    res.taint = Taint::s3_offer(0).join(&res.taint);
+                    res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                    res.time_support = res.time_support.join(TimeSupport::singleton(TimeAtom::Wei));
                 }
                 SenseTag::RuoCond | SenseTag::DuDeclHead => unreachable!(),
             }
@@ -701,6 +780,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage2Subsystem,
+                time_support: TimeSupport::empty(),
                 reentry_write_access: true,
                 source_dynamics: None,
             });
@@ -731,6 +811,7 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             loss: LossTag::Exact,
             fiber: FiberKind::BoolAnd,
             stage: ProjectionStage::Stage1Unitary,
+            time_support: TimeSupport::empty(),
             reentry_write_access: true,
             source_dynamics: Some(glyph.clone()),
         },
@@ -741,12 +822,17 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             joined.stage = joined.stage.join(ProjectionStage::Stage2Subsystem);
             joined
         }
-        CGGExpr::IdiomDrift { word, coord: _ } => EvalResult {
+        CGGExpr::IdiomDrift { word, coord } => EvalResult {
             order_level: 0,
             taint: Taint::clean_s1(),
             loss: LossTag::Exact,
             fiber: FiberKind::BoolAnd,
             stage: ProjectionStage::Stage1Unitary,
+            time_support: if coord == "temporal_immediate" {
+                TimeSupport::singleton(TimeAtom::Jin)
+            } else {
+                TimeSupport::empty()
+            },
             reentry_write_access: true,
             source_dynamics: Some(word.clone()),
         },
@@ -764,6 +850,51 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage4Conditioning,
+                time_support: TimeSupport::singleton(TimeAtom::Jin)
+                    .join(TimeSupport::singleton(TimeAtom::Wei)),
+                reentry_write_access: false,
+                source_dynamics: Some(token.clone()),
+            }
+        }
+        CGGExpr::TimeMark { atom, marker: _, inner } => {
+            let mut r = check_rec(inner, depth + 1, neg_polarity, st);
+            match atom {
+                TimeAtom::Dao => {
+                    r.stage = r.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+                TimeAtom::Ji => {
+                    st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+                    r.taint = Taint::s2().join(&r.taint);
+                    r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                TimeAtom::Jin => {
+                    r.stage = r.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                TimeAtom::Wei => {
+                    r.stage = r.stage.join(ProjectionStage::Stage2Subsystem);
+                }
+            }
+            r.time_support = r.time_support.join(TimeSupport::singleton(*atom));
+            r
+        }
+        CGGExpr::UnsplitChangClaim { token } => {
+            st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+            st.errors.push(Diagnostic::err(
+                "E-CGG-FW2-CHANG-LEAK",
+                format!(
+                    "Firewall 1/2 homograph leak: unsplit `{token}` must be split into 常@恒 (S1 invariant) / 常@频 (S2 empirical frequency) / 常@纲 (S3 normative)"
+                ),
+            ));
+            EvalResult {
+                order_level: 0,
+                taint: Taint::s3_offer(0),
+                loss: LossTag::Exact,
+                fiber: FiberKind::BoolAnd,
+                stage: ProjectionStage::Stage4Conditioning,
+                time_support: TimeSupport::singleton(TimeAtom::Dao)
+                    .join(TimeSupport::singleton(TimeAtom::Ji))
+                    .join(TimeSupport::singleton(TimeAtom::Wei)),
                 reentry_write_access: false,
                 source_dynamics: Some(token.clone()),
             }
@@ -787,6 +918,16 @@ pub fn check(expr: &CGGExpr) -> CheckReport {
     }
     if res.taint.stratum == Stratum::S3 || res.taint.stratum == Stratum::U || !res.taint.offers.is_empty() {
         st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+    }
+    if res.time_support.fw1_past_to_eternal_mix() {
+        st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+    }
+    if res.time_support.split_required() {
+        st.blindness.push(BlindnessObligation {
+            kind: String::from("temporal_v4_collapse"),
+            proj_or_class: format!("V4:{}", res.time_support.diff_subgroup_str()),
+            order_level: res.order_level,
+        });
     }
     let firewall_sort = if res.taint.stratum == Stratum::S3 || !res.taint.offers.is_empty() {
         "normative_orientation_empty_dyn"
@@ -812,6 +953,7 @@ pub fn check(expr: &CGGExpr) -> CheckReport {
         fiber: res.fiber,
         phase_flags,
         stage: res.stage,
+        time_support: res.time_support,
         provenance,
         obligations: st.ordered_obligations(),
         blindness_obligations: st.blindness,
