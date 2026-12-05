@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
-## Becoming active periphery, part 1 of 5
+## Becoming active periphery, part 1 of 6
 
 <a id="module-89e0a7f51c46"></a>
 
@@ -4652,6 +4652,191 @@ Definitions and types:
 - `def` [ConstructiveSynthesis.APS.InfiniteReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean#L399) (L399)
 - `def` [ConstructiveSynthesis.APS.IsPublicPerfectEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean#L407) (L407)
 - `def` [ConstructiveSynthesis.APS.IsOnePeriodCoalitionPPE](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean#L415) (L415)
+
+</details>
+
+<a id="module-7d2f8fbe64ed"></a>
+
+<details>
+<summary>APSSelfGenerationWitnesses.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean`
+
+Imports: `ConstructiveSynthesis.APSSelfGenerationTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.APS.sum_boolDist_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L30) | 30 |
+| [ConstructiveSynthesis.APS.eq_pairAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L39) | 39 |
+| [ConstructiveSynthesis.APS.update_pairAct_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L43) | 43 |
+| [ConstructiveSynthesis.APS.update_pairAct_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L48) | 48 |
+| [ConstructiveSynthesis.APS.gc2_deltaCrit_zero_noise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L124) | 124 |
+| [ConstructiveSynthesis.APS.gc2_threshold_iff_deltaCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L128) | 128 |
+| [ConstructiveSynthesis.APS.gc2_threshold_iff_noiseCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L135) | 135 |
+| [ConstructiveSynthesis.APS.gc2_stageReturn_sum_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L151) | 151 |
+| [ConstructiveSynthesis.APS.gc2_stageReturn_sum_lt_two_of_ne_coop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L160) | 160 |
+| [ConstructiveSynthesis.APS.gc2_stageReturn_defect_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L176) | 176 |
+| [ConstructiveSynthesis.APS.gc2_selfGenSet_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L185) | 185 |
+| [ConstructiveSynthesis.APS.gc2_selfGenSet_sum_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L223) | 223 |
+| [ConstructiveSynthesis.APS.always_defect_in_selfGenSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L281) | 281 |
+| [ConstructiveSynthesis.APS.always_defect_not_in_grand_coalition_selfGenSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L314) | 314 |
+| [ConstructiveSynthesis.APS.coop_grim_trigger_coalition2_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L344) | 344 |
+| [ConstructiveSynthesis.APS.coop_in_selfGenSet_of_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L442) | 442 |
+| [ConstructiveSynthesis.APS.coop_impossible_below_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L467) | 467 |
+| [ConstructiveSynthesis.APS.coop_in_selfGenSet_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L561) | 561 |
+| [ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L571) | 571 |
+| [ConstructiveSynthesis.APS.coexistence_preserves_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L580) | 580 |
+| [ConstructiveSynthesis.APS.gc3_always_defect_in_coalition2_selfGenSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L699) | 699 |
+| [ConstructiveSynthesis.APS.gc3_coalition2_coexistence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L786) | 786 |
+| [ConstructiveSynthesis.APS.aps_phase_transition_and_coexistence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L888) | 888 |
+| [ConstructiveSynthesis.APS.concrete_phase_transition_witnesses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L960) | 960 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.APS.boolDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L19) (L19)
+- `def` [ConstructiveSynthesis.APS.pairAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L36) (L36)
+- `structure` [ConstructiveSynthesis.APS.GuardedCommons2Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L56) (L56)
+- `def` [ConstructiveSynthesis.APS.gc2StageReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L70) (L70)
+- `def` [ConstructiveSynthesis.APS.gc2SigDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L79) (L79)
+- `def` [ConstructiveSynthesis.APS.gc2Game](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L88) (L88)
+- `def` [ConstructiveSynthesis.APS.gc2CoopVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L102) (L102)
+- `def` [ConstructiveSynthesis.APS.gc2DefectVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L109) (L109)
+- `def` [ConstructiveSynthesis.APS.gc2DeltaCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L117) (L117)
+- `def` [ConstructiveSynthesis.APS.gc2NoiseCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L121) (L121)
+- `structure` [ConstructiveSynthesis.APS.GuardedCommons3Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L636) (L636)
+- `def` [ConstructiveSynthesis.APS.coopCount3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L649) (L649)
+- `def` [ConstructiveSynthesis.APS.gc3StageReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L655) (L655)
+- `def` [ConstructiveSynthesis.APS.gc3SigDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L662) (L662)
+- `def` [ConstructiveSynthesis.APS.gc3Game](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L670) (L670)
+- `def` [ConstructiveSynthesis.APS.gc3CoopVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L684) (L684)
+- `def` [ConstructiveSynthesis.APS.gc3DefectVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L691) (L691)
+- `def` [ConstructiveSynthesis.APS.gc2WitnessAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L916) (L916)
+- `def` [ConstructiveSynthesis.APS.gc2WitnessBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L931) (L931)
+- `def` [ConstructiveSynthesis.APS.gc3WitnessAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean#L945) (L945)
+
+</details>
+
+<a id="module-2237092f7bdb"></a>
+
+<details>
+<summary>ContinualWeightFlowBridge.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean`
+
+Imports: `RealDynamics.FrobeniusResidual`, `ConstructiveSynthesis.NonStationarySGDTracking`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Logic.Equiv.Fin.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PassThrough.unconstrained_sgd_weight_flow_preserves_passthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L35) | 35 |
+| [PassThrough.unconstrained_sgd_asymptotic_passthrough_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L84) | 84 |
+| [PassThrough.projBall_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L116) | 116 |
+| [PassThrough.projBall_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L124) | 124 |
+| [PassThrough.eucDot_projBall_sub_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L130) | 130 |
+| [PassThrough.projBall_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L155) | 155 |
+| [PassThrough.unflatten_projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L191) | 191 |
+| [PassThrough.projLayerStack_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L198) | 198 |
+| [PassThrough.projLayerStack_sum_frob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L204) | 204 |
+| [PassThrough.projLayerStack_eq_self_of_layer_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L216) | 216 |
+| [PassThrough.projLayerStack_nonexpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L227) | 227 |
+| [PassThrough.proj_weight_flow_unconditional_passthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L261) | 261 |
+| [PassThrough.proj_moving_target_sgd_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L311) | 311 |
+| [PassThrough.coupled_continual_passthrough_preserves_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L364) | 364 |
+| [PassThrough.finDist_expect_le_sqrt_expect_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L427) | 427 |
+| [PassThrough.stochastic_rms_expected_passthrough_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L486) | 486 |
+| [PassThrough.depth_sqrt_frob_sum_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L585) | 585 |
+| [PassThrough.overshoot_breaks_unconstrained_passthrough_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L655) | 655 |
+| [PassThrough.drift_breaks_passthrough_cap_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L680) | 680 |
+| [PassThrough.applyNonlinStack_one_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L784) | 784 |
+| [PassThrough.proxy_cancellation_unconstrained_vs_projected_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L799) | 799 |
+
+Definitions and types:
+
+- `def` [PassThrough.projBall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L113) (L113)
+- `def` [PassThrough.projLayerStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L185) (L185)
+- `def` [PassThrough.projMovingTargetLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L283) (L283)
+- `def` [PassThrough.layerCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L290) (L290)
+- `def` [PassThrough.projMovingTargetProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L295) (L295)
+- `def` [PassThrough.diagUniformStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L579) (L579)
+- `def` [PassThrough.eyeStack1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean#L781) (L781)
+
+</details>
+
+<a id="module-dc2e3381e567"></a>
+
+<details>
+<summary>ControlBridge.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean`
+
+Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `Becoming.ControlKernel`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L45) | 45 |
+| [ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L54) | 54 |
+| [ConstructiveSynthesis.ControlBridge.mem_winningBelief_iff_ctrlKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L73) | 73 |
+| [ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L82) | 82 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ControlBridge.beliefProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L37) (L37)
+- `def` [ConstructiveSynthesis.ControlBridge.beliefGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L41) (L41)
+
+</details>
+
+<a id="module-1fc33f280d6d"></a>
+
+<details>
+<summary>ExponentialBarrierCrossing.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`, `ObservationalChannels.ObservationalFidelity`, `ProbabilityCore.DonskerVaradhan`, `ConstructiveSynthesis.VilleSupermartingale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.BarrierCrossing.expWealth_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L73) | 73 |
+| [ConstructiveSynthesis.BarrierCrossing.expWealth_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L77) | 77 |
+| [ConstructiveSynthesis.BarrierCrossing.expWealth_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L81) | 81 |
+| [ConstructiveSynthesis.BarrierCrossing.expWealth_ge_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L85) | 85 |
+| [ConstructiveSynthesis.BarrierCrossing.crossed_expWealth_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L91) | 91 |
+| [ConstructiveSynthesis.BarrierCrossing.expWealth_live_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L96) | 96 |
+| [ConstructiveSynthesis.BarrierCrossing.stopped_expWealth_supermartingale_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L123) | 123 |
+| [ConstructiveSynthesis.BarrierCrossing.crossing_le_exp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L139) | 139 |
+| [ConstructiveSynthesis.BarrierCrossing.exp_bound_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L167) | 167 |
+| [ConstructiveSynthesis.BarrierCrossing.partitionFn_pos_of_finDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L179) | 179 |
+| [ConstructiveSynthesis.BarrierCrossing.riskSensitiveValue_nonpos_iff_exp_moment_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L196) | 196 |
+| [ConstructiveSynthesis.BarrierCrossing.exp_barrier_from_donsker_varadhan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L221) | 221 |
+| [ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_riskSensitiveValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L235) | 235 |
+| [ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L251) | 251 |
+| [ConstructiveSynthesis.BarrierCrossing.unnormExp_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L277) | 277 |
+| [ConstructiveSynthesis.BarrierCrossing.unnormExp_ge_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L281) | 281 |
+| [ConstructiveSynthesis.BarrierCrossing.crossed_unnormExp_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L287) | 287 |
+| [ConstructiveSynthesis.BarrierCrossing.exp_additive_slack_from_exp_barrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L302) | 302 |
+| [ConstructiveSynthesis.BarrierCrossing.stopped_unnormExp_additive_slack_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L330) | 330 |
+| [ConstructiveSynthesis.BarrierCrossing.treeExp_stopped_unnormExp_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L366) | 366 |
+| [ConstructiveSynthesis.BarrierCrossing.crossing_le_of_additive_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L380) | 380 |
+| [ConstructiveSynthesis.BarrierCrossing.biasedWalkStorage_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L439) | 439 |
+| [ConstructiveSynthesis.BarrierCrossing.biasedWalkStorage_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L441) | 441 |
+| [ConstructiveSynthesis.BarrierCrossing.biasedWalkStorage_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L444) | 444 |
+| [ConstructiveSynthesis.BarrierCrossing.biasedWalk_riskSensitiveValue_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L450) | 450 |
+| [ConstructiveSynthesis.BarrierCrossing.biasedWalk_crossing_le_ratio_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L484) | 484 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.BarrierCrossing.ExpSupermartingaleBarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L63) (L63)
+- `def` [ConstructiveSynthesis.BarrierCrossing.expWealth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L70) (L70)
+- `def` [ConstructiveSynthesis.BarrierCrossing.unnormExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L274) (L274)
+- `def` [ConstructiveSynthesis.BarrierCrossing.ExpAdditiveSlackBarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L294) (L294)
+- `def` [ConstructiveSynthesis.BarrierCrossing.biasedWalkStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean#L436) (L436)
 
 </details>
 

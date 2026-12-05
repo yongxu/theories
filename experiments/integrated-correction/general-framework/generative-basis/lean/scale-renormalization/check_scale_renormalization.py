@@ -178,6 +178,37 @@ MODULES: list[tuple[str, Path, str, frozenset[str]]] = [
         }),
     ),
     (
+        "ScaleRenormalization.StrideDivisibilityBoundary",
+        HERE / "ScaleRenormalization" / "StrideDivisibilityBoundary.lean",
+        "L1",
+        frozenset({
+            "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_mul_iff",
+            "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting",
+            "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_gfp_viability",
+            "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_open_future",
+            "ScaleRenormalization.StrideDivisibilityBoundary.lax_divisibility_preserves_kernel",
+            "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parity_even_stride_exactLifting",
+            "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parity_odd_stride_no_macro_cert",
+            "ScaleRenormalization.StrideDivisibilityBoundary.stride_monotonicity_complete_boundary",
+        }),
+    ),
+    (
+        "ScaleRenormalization.BilateralTower",
+        HERE / "ScaleRenormalization" / "BilateralTower.lean",
+        "L1",
+        frozenset({
+            "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_strict",
+            "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_cocycle",
+            "ScaleRenormalization.BilateralTower.BilateralTower.balances_coarser_bilateral",
+            "ScaleRenormalization.BilateralTower.BilateralTower.dissipative_coarser_bilateral",
+            "ScaleRenormalization.BilateralTower.BilateralTower.changes_within_relative",
+            "ScaleRenormalization.BilateralTower.BilateralTower.origin_aligned_stock_invariant",
+            "ScaleRenormalization.BilateralTower.BilateralTower.origin_aligned_global_change_ceiling",
+            "ScaleRenormalization.BilateralTower.unaligned_bilateral_no_global_ceiling",
+            "ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary",
+        }),
+    ),
+    (
         "ScaleRenormalization.PhaseTransitionAndRG",
         HERE / "ScaleRenormalization" / "PhaseTransitionAndRG.lean",
         "L2",
@@ -189,6 +220,27 @@ MODULES: list[tuple[str, Path, str, frozenset[str]]] = [
             "ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis",
             "ScaleRenormalization.PhaseTransitionAndRG.l2_fast_residual_decays_to_slow_manifold",
             "ScaleRenormalization.PhaseTransitionAndRG.l2_slow_macro_dynamics",
+        }),
+    ),
+    (
+        "ScaleRenormalization.ContinuousTimeScaling",
+        HERE / "ScaleRenormalization" / "ContinuousTimeScaling.lean",
+        "L2",
+        frozenset({
+            "ScaleRenormalization.ContinuousTimeScaling.dyadic_grid_refinement",
+            "ScaleRenormalization.ContinuousTimeScaling.dyadic_nonneg_dense",
+            "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic",
+            "ScaleRenormalization.ContinuousTimeScaling.continuous_additive_eq_linear",
+            "ScaleRenormalization.ContinuousTimeScaling.continuous_scaling_factor_unique_power_law",
+            "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law",
+            "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_samples_as_rgPerturbFlow",
+            "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism",
+            "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar",
+            "ScaleRenormalization.ContinuousTimeScaling.fbmCov_stationary_increment_variance",
+            "ScaleRenormalization.ContinuousTimeScaling.fbmCov_hurst_half_brownian",
+            "ScaleRenormalization.ContinuousTimeScaling.fbmCov_hurst_regime_sign",
+            "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall",
+            "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall",
         }),
     ),
     (
@@ -216,9 +268,18 @@ MODULES: list[tuple[str, Path, str, frozenset[str]]] = [
             "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity",
             "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted",
             "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target",
+            "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+            "ScaleRenormalization.complete_time_scale_boundary_non_entails",
         }),
     ),
 ]
+
+SCOPE = (
+    "Machine-checks ScaleRenormalization across L1 Init-only zero-axiom core, L2 continuous scaling, "
+    "and L3 quantum decoherence RG; bounded by Rule 2 empirical premise identification, finite-horizon "
+    "cutoff walls (验 ⊭), is-ought non-entailment (独 ⊭), sub-ballistic H<1 smoothness breaking, "
+    "and omission of pathwise stochastic calculus and infinite-dimensional Type II/III algebras."
+)
 
 
 def require(cond: bool, msg: str) -> None:
@@ -568,6 +629,7 @@ def run_tampers() -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--with-tampers", action="store_true", help="Run negative tamper suite (default unless --skip-tampers)")
     ap.add_argument("--skip-tampers", action="store_true", help="Skip tamper execution (marks tampers_checked=false)")
     ap.add_argument(
         "--check-only",
@@ -575,6 +637,8 @@ def main() -> int:
         help="Verify sources, kernel audit, tampers, and existing receipt match without overwriting receipt UTC",
     )
     args = ap.parse_args()
+    if args.with_tampers and args.skip_tampers:
+        raise RuntimeError("Cannot combine --with-tampers and --skip-tampers")
 
     out_path = HERE / "scale-renormalization-verification.json"
     check_frozen_and_single_lakefile()
@@ -603,11 +667,12 @@ def main() -> int:
         committed = json.loads(out_path.read_text(encoding="utf-8"))
         require(committed.get("status") == "passed", "Committed receipt status != passed")
         require(committed.get("tampers_checked") is True, "Committed receipt tampers_checked != True")
+        require(isinstance(committed.get("scope"), str) and len(committed["scope"]) >= 80, "Committed receipt missing valid scope")
         require(committed.get("modules") == modules_audit, "Committed receipt modules differ from live kernel audit")
         print(json.dumps({
             "mode": "check-only",
             "status": "passed",
-            "python_optimize": not __debug__,
+            "python_optimize": bool(sys.flags.optimize),
             "frozen_paths_checked_untouched": True,
             "tampers_checked": tampers_ok,
             "authored_theorems": total_theorems,
@@ -622,9 +687,11 @@ def main() -> int:
     receipt = {
         "schema_version": 1,
         "package": "ScaleRenormalization",
-        "row": "RG1",
+        "bridge_module": "ScaleRenormalization",
+        "row": "RG1+RG2",
         "status": "passed",
-        "python_optimize": not __debug__,
+        "scope": SCOPE,
+        "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "frozen_paths_checked_untouched": True,

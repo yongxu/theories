@@ -621,4 +621,84 @@ for (const c of outsideCases) {
   passedTests++;
 }
 
+// --- 8. M5.2 Independent Goal Decoder G-ATK-1..4 + regression parity ---
+{
+  for (const id of ['poly_id_en', 'poly_id_wen', 'fw2_tainted_s2_en']) {
+    assert.ok(insideCases.some((c) => c.id === id), `missing parity case ${id}`);
+  }
+  const atkCases = [
+    {
+      id: 'G-ATK-1',
+      honest: `prelude;\ntheorem id_goal : forall (P : Prop), P -> P := by { intro P h; exact h; };`,
+      atk: `prelude;\ntheorem id_goal : forall (P : Prop), P -> P -> P := by { intro P h1 h2; exact h1; };`,
+    },
+    {
+      id: 'G-ATK-2',
+      honest: `prelude;\noffer shengsheng (id := 1) : "o1";\noffer shengsheng (id := 2) : "o2";\ndef h2 [S2@2] : DBool := btrue;\ntheorem main [S2@2] : DEq DBool btrue btrue := by { exact (let _ := h2 in DEq.refl btrue); };`,
+      atk: `prelude;\noffer shengsheng (id := 1) : "o1";\noffer shengsheng (id := 2) : "o2";\ndef h2 [S2@1] : DBool := btrue;\ntheorem main [S2@1] : DEq DBool btrue btrue := by { exact (let _ := h2 in DEq.refl btrue); };`,
+    },
+    {
+      id: 'G-ATK-3',
+      honest: `prelude;\ninductive Pair (A B : Type) : Type where | mk (fst : A) (snd : B) : Pair A B;\ntheorem pair_ok : forall (P : Prop), P -> P := by { intro P h; exact h; };`,
+      atk: `prelude;\ninductive Pair (A B : Type) : Type where | mk (snd : B) (fst : A) : Pair A B;\ntheorem pair_ok : forall (P : Prop), P -> P := by { intro P h; exact h; };`,
+    },
+    {
+      id: 'G-ATK-4',
+      honest: `prelude;\ndef box_t : Type 1 := Type 0;\ntheorem univ_ok : forall (P : Prop), P -> P := by { intro P h; exact h; };`,
+      atk: `prelude;\ndef box_t : Type 2 := Type 1;\ntheorem univ_ok : forall (P : Prop), P -> P := by { intro P h; exact h; };`,
+    },
+  ];
+  for (const tc of atkCases) {
+    const honestRes = invokeJson(elabInst, 1, { source: tc.honest });
+    assert.equal(honestRes.ok, true, `${tc.id} honest: ${JSON.stringify(honestRes)}`);
+    const atkRes = invokeJson(elabInst, 1, { source: tc.atk });
+    assert.equal(atkRes.ok, true, `${tc.id} atk: ${JSON.stringify(atkRes)}`);
+    const kMismatch = verifyInKernelWasm(Buffer.from(atkRes.dcert), Buffer.from(honestRes.goal_dcert));
+    assert.equal(kMismatch.ok, false, tc.id);
+    assert.equal(kMismatch.code, 'E-CERT-ROOT-MISMATCH', `${tc.id}: ${JSON.stringify(kMismatch)}`);
+    if (tc.id === 'G-ATK-1') {
+      const eMismatch = invokeJson(elabInst, 1, { source: tc.atk, goal_dcert: honestRes.goal_dcert });
+      assert.equal(eMismatch.ok, false, tc.id);
+      assert.equal(eMismatch.code, 'E-CERT-ROOT-MISMATCH', `${tc.id} op1: ${JSON.stringify(eMismatch)}`);
+    }
+    passedTests++;
+    console.log(`PASS ${tc.id}: rejected with E-CERT-ROOT-MISMATCH`);
+  }
+
+  for (const [id, src] of [
+    [
+      'thm_with_param_s2',
+      `prelude;\noffer shengsheng (id := 1) : "open";\ndef tainted_bool [S2@1] : DBool := btrue;\ntheorem thm_with_param [S2@1] (x : DBool) : DEq DBool x x := by { exact (let _ := tainted_bool in DEq.refl x); };`,
+    ],
+    [
+      'def_with_param_s2',
+      `prelude;\noffer shengsheng (id := 1) : "open";\ndef tainted_bool [S2@1] : DBool := btrue;\ndef def_with_param [S2@1] (x : DBool) : DBool := let _ := tainted_bool in x;`,
+    ],
+  ]) {
+    const res = invokeJson(elabInst, 1, { source: src });
+    assert.equal(res.ok, true, `${id}: ${JSON.stringify(res)}`);
+    const kver = verifyInKernelWasm(Buffer.from(res.dcert), Buffer.from(res.goal_dcert));
+    assert.equal(kver.ok, true, `${id} kernel: ${JSON.stringify(kver)}`);
+    passedTests++;
+    console.log(`PASS challenger parity [${id}]: kernel verified (root=${kver.root_id})`);
+  }
+
+  for (const [id, badSrc] of [
+    [
+      'opus_p1_unclosed_thm_paren',
+      'prelude; theorem Y : DTrue := by { exact (DTrue.intro; }; theorem T : DFalse := by { exact magic; };',
+    ],
+    [
+      'opus_p1_unbalanced_offer_paren',
+      'prelude; offer p ( ( ); theorem T : DTrue := by { exact DTrue.intro; };',
+    ],
+  ]) {
+    const res = invokeJson(elabInst, 1, { source: badSrc });
+    assert.equal(res.ok, false, `${id}: ${JSON.stringify(res)}`);
+    assert.equal(res.code, 'E-ELAB-SYNTAX', `${id}: ${JSON.stringify(res)}`);
+    passedTests++;
+    console.log(`PASS ${id}: rejected with ${res.code}`);
+  }
+}
+
 console.log(`\nALL ${passedTests} WASM ELAB + KERNEL REPLAY CHECKS PASSED.`);

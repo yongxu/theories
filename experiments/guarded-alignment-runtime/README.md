@@ -21,7 +21,7 @@ An executable reference runtime mirroring the verified Lean 4 core (`Becoming.Do
 Run from `experiments/guarded-alignment-runtime/`:
 
 ```bash
-# Run the full unit test and hygiene suite (74 tests; also passes under -O)
+# Run the full unit test and hygiene suite (498 tests; also passes under -O)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s tests -v
 
 # List built-in examples
