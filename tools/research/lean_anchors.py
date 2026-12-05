@@ -217,20 +217,27 @@ def _ingest_receipt(
 
     raw_modules = data.get("modules", [])
     if isinstance(raw_modules, dict):
-        mod_iter = [
-            {
+        mod_iter = []
+        for mk, mv in raw_modules.items():
+            if not isinstance(mv, dict):
+                continue
+            authored = mv.get("authored_theorems")
+            authored_map = authored if isinstance(authored, dict) else {}
+            mv_decls = mv.get("declarations")
+            if isinstance(mv_decls, list):
+                decls_list = mv_decls
+            else:
+                decls_list = [
+                    {"name": d_name, "kind": "theorem", "axioms": d_ax if isinstance(d_ax, list) else []}
+                    for d_name, d_ax in authored_map.items()
+                ]
+            mod_iter.append({
                 "module": mk,
                 "layer": data.get("architecture_layer", data.get("package", "")),
                 "file": mv.get("file", ""),
-                "axiom_dependencies": mv.get("authored_theorems") or {},
-                "declarations": [
-                    {"name": d_name, "kind": "theorem", "axioms": d_ax if isinstance(d_ax, list) else []}
-                    for d_name, d_ax in (mv.get("authored_theorems") or {}).items()
-                ],
-            }
-            for mk, mv in raw_modules.items()
-            if isinstance(mv, dict)
-        ]
+                "axiom_dependencies": authored_map,
+                "declarations": decls_list,
+            })
     elif isinstance(raw_modules, list):
         mod_iter = raw_modules
     else:
@@ -253,7 +260,8 @@ def _ingest_receipt(
                 continue
         src_rel = full_src.relative_to(repo_root).as_posix() if (full_src and full_src.is_file()) else ""
         top_ax_map = data.get("axiom_dependencies") or {}
-        for d in mod_entry.get("declarations", []):
+        raw_decls = mod_entry.get("declarations")
+        for d in (raw_decls if isinstance(raw_decls, list) else []):
             if isinstance(d, dict):
                 d_name = str(d.get("name", ""))
                 d_kind = str(d.get("kind", "declaration"))
