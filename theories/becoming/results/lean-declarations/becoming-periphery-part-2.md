@@ -11,50 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 5
 
-<a id="module-a0481104223c"></a>
-
-<details>
-<summary>HarmAwareCondensationW3.lean — 25 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean`
-
-Imports: `OpenConcern.HarmAwareCondensationTheory`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenConcern.HarmAwareCondensation.w3CareIface_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L26) | 26 |
-| [OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L85) | 85 |
-| [OpenConcern.HarmAwareCondensation.w3MicroConeStage_exhausts_at_reserve_5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L307) | 307 |
-| [OpenConcern.HarmAwareCondensation.w3DynOnlyStage_blind_policy_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L358) | 358 |
-| [OpenConcern.HarmAwareCondensation.w3HarmMacroStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L436) | 436 |
-| [OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L470) | 470 |
-| [OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L549) | 549 |
-
-Definitions and types:
-
-- `def` [OpenConcern.HarmAwareCondensation.w3JointDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L17) (L17)
-- `def` [OpenConcern.HarmAwareCondensation.w3CareIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L22) (L22)
-- `def` [OpenConcern.HarmAwareCondensation.w3OOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L67) (L67)
-- `def` [OpenConcern.HarmAwareCondensation.w3ODynOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L70) (L70)
-- `def` [OpenConcern.HarmAwareCondensation.w3OHarmCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L73) (L73)
-- `def` [OpenConcern.HarmAwareCondensation.w3OMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L76) (L76)
-- `def` [OpenConcern.HarmAwareCondensation.w3BlockFF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L257) (L257)
-- `def` [OpenConcern.HarmAwareCondensation.w3BlockFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L260) (L260)
-- `def` [OpenConcern.HarmAwareCondensation.w3BlockT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L263) (L263)
-- `def` [OpenConcern.HarmAwareCondensation.w3HarmBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L266) (L266)
-- `def` [OpenConcern.HarmAwareCondensation.w3OptAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L270) (L270)
-- `def` [OpenConcern.HarmAwareCondensation.w3PairStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L274) (L274)
-- `def` [OpenConcern.HarmAwareCondensation.w3MicroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L281) (L281)
-- `def` [OpenConcern.HarmAwareCondensation.w3DynOnlyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L332) (L332)
-- `def` [OpenConcern.HarmAwareCondensation.w3HarmMacroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L404) (L404)
-- `def` [OpenConcern.HarmAwareCondensation.w3HarmMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L411) (L411)
-- `def` [OpenConcern.HarmAwareCondensation.w3CondensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L536) (L536)
-- `def` [OpenConcern.HarmAwareCondensation.w3MicroClosedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L540) (L540)
-
-</details>
-
 <a id="module-b58d07fbf781"></a>
 
 <details>
@@ -4137,6 +4093,90 @@ Definitions and types:
 - `def` [DaoliUCIC.advance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean#L865) (L865)
 - `def` [DaoliUCIC.approximation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean#L871) (L871)
 - `def` [DaoliUCIC.constraintsAcyclic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean#L916) (L916)
+
+</details>
+
+<a id="module-1f725ae45f91"></a>
+
+<details>
+<summary>ModelSoundness.lean — 65 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean`
+
+Imports: `DaoliUCIC.AczelModel`, `DaoliUCIC.Soundness`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliUCIC.AczelModelBoundary.member_of_propU_is_proof_irrelevant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L35) | 35 |
+| [DaoliUCIC.AczelModelBoundary.pair_not_equiv_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L40) | 40 |
+| [DaoliUCIC.AczelModelBoundary.graph_with_application_not_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L46) | 46 |
+| [DaoliUCIC.AczelModelBoundary.trueRelation_admissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L53) | 53 |
+| [DaoliUCIC.AczelModelBoundary.inhabited_prop_pi_not_propU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L59) | 59 |
+| [DaoliUCIC.AczelModelBoundary.singleton_equiv_duplicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L72) | 72 |
+| [DaoliUCIC.AczelModelBoundary.singleton_ne_duplicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L76) | 76 |
+| [DaoliUCIC.AczelModelBoundary.piSet_congr_requires_extensional_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L88) | 88 |
+| [DaoliUCIC.AczelModelBoundary.inhabitedPropArrow_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L112) | 112 |
+| [DaoliUCIC.AczelModelBoundary.inhabitedPropArrow_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L115) | 115 |
+| [DaoliUCIC.AczelModelBoundary.no_raw_graph_prop_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L123) | 123 |
+| [DaoliUCIC.AczelModelBoundary.castTerm_identity_obligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L134) | 134 |
+| [DaoliUCIC.AczelModelBoundary.typeU0_mem_typeU1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L147) | 147 |
+| [DaoliUCIC.AczelModelBoundary.propU_mem_typeU0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L149) | 149 |
+| [DaoliUCIC.AczelModelBoundary.no_level2_universal_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L153) | 153 |
+| [DaoliUCIC.AczelModelBoundary.proof_indexed_bound_cannot_see_detour](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L171) | 171 |
+| [DaoliUCIC.hasTypeLe_to_hasType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L363) | 363 |
+| [DaoliUCIC.defEqLe_to_defEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L392) | 392 |
+| [DaoliUCIC.HasTypeLe.levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L421) | 421 |
+| [DaoliUCIC.DefEqLe.levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L425) | 425 |
+| [DaoliUCIC.checkClosedTermBounded_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L551) | 551 |
+| [DaoliUCIC.checkClosedTermBounded_original_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L564) | 564 |
+| [DaoliUCIC.BoundedExamples.propId_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L577) | 577 |
+| [DaoliUCIC.BoundedExamples.top_sort_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L580) | 580 |
+| [DaoliUCIC.BoundedExamples.above_top_sort_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L583) | 583 |
+| [DaoliUCIC.BoundedExamples.dead_high_let_accepted_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L588) | 588 |
+| [DaoliUCIC.BoundedExamples.dead_high_let_rejected_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L591) | 591 |
+| [DaoliUCIC.BoundedUniverseTransport.motiveTyped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L610) | 610 |
+| [DaoliUCIC.BoundedUniverseTransport.atRefl_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L620) | 620 |
+| [DaoliUCIC.BoundedUniverseTransport.castTerm_typed_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L639) | 639 |
+| [DaoliUCIC.AczelBoundedUniverses.sort0_mem_sort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L660) | 660 |
+| [DaoliUCIC.AczelBoundedUniverses.sort1_mem_sort2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L663) | 663 |
+| [DaoliUCIC.AczelBoundedUniverses.sort2_mem_sort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L666) | 666 |
+| [DaoliUCIC.AczelBoundedUniverses.sort_rule_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L673) | 673 |
+| [DaoliUCIC.BoundedExamples.standard_instances_infer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L709) | 709 |
+
+Definitions and types:
+
+- `def` [DaoliUCIC.AczelModelBoundary.trueRelation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L50) (L50)
+- `def` [DaoliUCIC.AczelModelBoundary.duplicateEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L70) (L70)
+- `def` [DaoliUCIC.AczelModelBoundary.presentationFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L84) (L84)
+- `def` [DaoliUCIC.AczelModelBoundary.inhabitedPropArrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L109) (L109)
+- `def` [DaoliUCIC.AczelModelBoundary.typeU0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L144) (L144)
+- `def` [DaoliUCIC.AczelModelBoundary.typeU1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L145) (L145)
+- `def` [DaoliUCIC.AczelModelBoundary.sortProofThrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L158) (L158)
+- `def` [DaoliUCIC.termLevelsLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L180) (L180)
+- `def` [DaoliUCIC.contextLevelsLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L188) (L188)
+- `def` [DaoliUCIC.typingLevelsLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L195) (L195)
+- `def` [DaoliUCIC.conversionLevelsLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L198) (L198)
+- `inductive` [DaoliUCIC.HasTypeLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L202) (L202)
+- `inductive` [DaoliUCIC.DefEqLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L250) (L250)
+- `structure` [DaoliUCIC.BoundedChecker.Inferred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L432) (L432)
+- `def` [DaoliUCIC.BoundedChecker.pack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L437) (L437)
+- `def` [DaoliUCIC.BoundedChecker.ascribe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L444) (L444)
+- `def` [DaoliUCIC.BoundedChecker.checkWF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L466) (L466)
+- `def` [DaoliUCIC.BoundedChecker.certifyOption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L469) (L469)
+- `def` [DaoliUCIC.BoundedChecker.infer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L476) (L476)
+- `def` [DaoliUCIC.checkClosedTermBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L543) (L543)
+- `abbrev` [DaoliUCIC.BoundedExamples.one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L572) (L572)
+- `abbrev` [DaoliUCIC.BoundedExamples.two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L573) (L573)
+- `abbrev` [DaoliUCIC.BoundedExamples.three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L574) (L574)
+- `abbrev` [DaoliUCIC.BoundedExamples.four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L575) (L575)
+- `def` [DaoliUCIC.AczelBoundedUniverses.sort0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L655) (L655)
+- `def` [DaoliUCIC.AczelBoundedUniverses.sort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L656) (L656)
+- `def` [DaoliUCIC.AczelBoundedUniverses.sort2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L657) (L657)
+- `def` [DaoliUCIC.AczelBoundedUniverses.sort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L658) (L658)
+- `def` [DaoliUCIC.AczelBoundedUniverses.SortDenotation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L669) (L669)
+- `def` [DaoliUCIC.BoundedExamples.standardInstances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ModelSoundness.lean#L700) (L700)
 
 </details>
 

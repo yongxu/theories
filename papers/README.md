@@ -7,7 +7,7 @@
 ---
 
 <!-- BEGIN GENERATED PAPER CATALOG -->
-## 一、论文总目录（Papers 1–18）
+## 一、论文总目录（Papers 1–19）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -29,8 +29,9 @@
 | **Paper 16** | *Multi-Observer No-Go Theorems Inside One Causal Flow: Local Friendliness, the Decoherence–Broadcastability Phase Bridge, and Frauchiger–Renner* | EN | 单一因果流内的多内部观察者 No-Go 定理（`MultiObserverNoGo` `105` 条定理、`21/21` 篡改对照）：扩展维格纳朋友局域友好性（`AOE+LA` 严格弱于 Bell）、退相干—Englert 广播度相变桥与 4 量子比特 Frauchiger–Renner 视角模型 | `CFP4` · **`on_main`** | [multi-observer-local-friendliness/paper-en.md](multi-observer-local-friendliness/paper-en.md) | `papers/multi-observer-local-friendliness/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 17** | *Four Post-Quantum Obstructions and Conditional Self-Dual Bloch-Ball Uniqueness (D=3): Formal Boundaries Around Why Quantum Mechanics* | EN | 四重超量子障碍与条件自对偶 Bloch 球（`D=3`）唯一性（`QuantumUniqueness` `227` 条定理、`31/31` 篡改对照）：去极化信息因果性、双拷贝局域正交性 `LO₂`、Boxworld 可逆门平凡性、Short–Wehner 熵障碍与 `D=3` 唯一性边界 | `CFP5` · **`on_main`** | [causal-flux-and-quantum-uniqueness/paper-en.md](causal-flux-and-quantum-uniqueness/paper-en.md) | `papers/causal-flux-and-quantum-uniqueness/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 18** | *Beyond Copenhagen Ontic Foundations: Machine-Checked Proofs of PBR ψ-Onticity, Peres–Mermin Contextuality, Busch Born-Rule Uniqueness, and Falsifiable Collapse Bounds* | EN | 超越哥本哈根的本体基础（`QuantumOnticFoundations` `145` 条定理、`21/21` 篡改对照）：任意角 PBR `ψ`-本体排除、Peres–Mermin 语境性与零公理 `LinearGluing` 桥、Busch POVM Born 律唯一性与可证伪退相干坍缩界 | `CFP6` · **`on_main`** | [beyond-copenhagen-ontic-foundations/paper-en.md](beyond-copenhagen-ontic-foundations/paper-en.md) | `papers/beyond-copenhagen-ontic-foundations/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | EN+ZH | 边界完备的轻量级对齐运行时（`LightweightRuntimeTheory` `56` 条零公理定理、`daoli-lrt` 无浮点 Rust/WASM `75 KB` 引擎、`320` 条 AgentDojo 基准与 `DEFERRED_PREDICTION_ONLY` 延后训练预测边界） | `PP7` · **`on_main`** | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) | `papers/lightweight-runtime-net-gain-prediction/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–18 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 18 篇论文与绑定收据。)*
+*(注：Papers 1–19 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 19 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 ---
 

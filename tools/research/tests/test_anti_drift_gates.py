@@ -131,6 +131,9 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
     ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.hasType_valid_eff"),
     ("daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean", "DaoliUCIC.TaintEffect.substEffVars_monotone"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stateless_blind_to_k_hop_split"),
 })
 
 # Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
@@ -335,6 +338,12 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("daoli-ucic-metatheory/DaoliUCIC/Consistency.lean", "DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound"),
     ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught"),
     ("daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean", "DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned in lrt_bench_results.json / citations.json; 0 new allowed):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory.lean", "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.borrowed_id_dual_taint_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.concurrent_vs_post_commit_witness"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean", "LightweightRuntimeTheory.scoped_taint_separation_witness"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -372,6 +381,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.QuantumCone",
     "LayerJoins.SharpCompatibility",
     "LayerJoins.SureSafety",
+    "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
     "ProbabilisticLearning.UpdatesKeepFree",
     "SocietalAllostasis",
@@ -401,10 +411,10 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("causal-space-projection/CausalSpaceProjection.lean", "CausalSpaceProjection.causal_space_projection_firewall2_not_entails"),
     ("cognitive-attractors/CognitiveAttractorsCore.lean", "CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies"),
     ("cognitive-attractors/CognitiveAttractorsCore.lean", "CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care"),
-    ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean", "ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness"),
+    ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean", "ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness"),
     ("daoli-l2/DaoliNativeKernel.lean", "Daoli.EN.Core.dual_firewall_joint_lock"),
     ("evolutionary-way/EvolutionaryWayCore.lean", "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies"),
-    ("evolutionary-way/EvolutionaryWayCore.lean", "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality"),
+    ("evolutionary-way/EvolutionaryWayCore.lean", "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted"),
     ("frontier-b/FrontierB/ContinuousOntologyDiscovery.lean", "FrontierB.ContinuousOntologyDiscovery.continuous_discovery_respects_firewall2"),
     ("frontier-b/FrontierB/MarkovBasinStability.lean", "FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2"),
     ("frontier-b/FrontierB/MarkovBasinStability.lean", "FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2"),
@@ -420,7 +430,7 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.empirical_scales_firewall"),
     ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.empirical_dimension_and_preparation_firewall"),
     ("inevitable-laws/InevitableLaws.lean", "InevitableLaws.inevitable_laws_firewall_not_entails"),
-    ("interconnected-becoming/InterconnectedBecomingCore.lean", "InterconnectedBecoming.decoupled_machiavellian_firewall_witness"),
+    ("interconnected-becoming/InterconnectedBecomingCore.lean", "InterconnectedBecoming.decoupled_extractive_firewall_witness"),
     ("interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean", "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails"),
     ("open-frontier/OpenFrontier/AsymmetricZhige.lean", "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2"),
     ("open-frontier/OpenFrontier/ConcernMorphogenesis.lean", "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2"),
@@ -448,6 +458,30 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multiObserverFirewallWitness"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall1_macroscopic_wall"),
     ("multi-observer-nogo/MultiObserverNoGo.lean", "MultiObserverNoGo.multi_observer_firewall2_not_entails"),
+    # Pre-SK1 Wave A1/A2/B main modules (DaoliGrammar/HostBridge/UCIC, CFP5, CFP6):
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.real_field_firewall2_witness"),
+    ("daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean", "CognitiveGrammarAlignment.firewall1_concrete_witness"),
+    ("daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean", "FormalChineseContract.hasFirewall2PosNode"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
+    ("daoli-grammar/DaoliGrammar/Metatheory.lean", "CognitiveGrammar.firewall1_finite_prefix_cannot_certify_eternal"),
+    ("daoli-grammar/DaoliGrammar/Metatheory.lean", "CognitiveGrammar.firewall2_param_indep_not_entails"),
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_firewall1_window"),
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_firewall2_not_entails"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.paramIndep_firewall2_bridge"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantumOnticFirewallWitness"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations.lean", "QuantumOnticFoundations.quantum_ontic_firewall2_not_entails"),
+    ("quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean", "QuantumOnticFoundations.collapse_scale_paramIndep_firewall"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantumUniquenessFirewallWitness"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"),
+    ("quantum-uniqueness/QuantumUniqueness.lean", "QuantumUniqueness.quantum_uniqueness_param_indep_firewall"),
+    ("quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean", "QuantumUniqueness.almost_quantum_lo_boundary_firewall"),
+    # Pre-SK1 frozen PP7 v2 standalone package folded into root lakefile.toml by HC-TRAIN-21 (SHA-pinned):
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies"),
+    ("lightweight-runtime-theory/LightweightRuntimeTheory/PredictionContract.lean", "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall"),
 })
 
 
