@@ -1534,6 +1534,19 @@
       "source": "krw-composition/KRWComposition.lean",
       "receipt": "krw-composition/krw-composition-verification.json",
       "checker": "krw-composition/check_krw_composition.py"
+    },
+    {
+      "module": "QuantumShallowAdvantage",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "unconditional-qnc0-vs-nc0-bgk-quantum-advantage-classical-light-cone-isolation-ghz-grid-protocol-and-separation-boundary",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+      "receipt": "quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
+      "checker": "quantum-shallow-advantage/check_quantum_shallow_advantage.py"
     }
   ]
 }
