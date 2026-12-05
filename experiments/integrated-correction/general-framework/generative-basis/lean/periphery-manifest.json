@@ -1495,6 +1495,19 @@
       "source": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
       "receipt": "neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
       "checker": "neural-cognitive-dynamics/check_neural_cognitive_dynamics.py"
+    },
+    {
+      "module": "ScaleRenormalization",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "unified-structural-axes-and-cross-scale-renormalization-l1-l2-l3-trichotomy",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "scale-renormalization/ScaleRenormalization.lean",
+      "receipt": "scale-renormalization/scale-renormalization-verification.json",
+      "checker": "scale-renormalization/check_scale_renormalization.py"
     }
   ]
 }

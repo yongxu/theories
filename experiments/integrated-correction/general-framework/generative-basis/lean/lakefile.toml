@@ -508,3 +508,8 @@ roots = ["HarmonyAesthetics"]
 name = "NeuralCognitiveDynamics"
 srcDir = "neural-cognitive-dynamics"
 roots = ["NeuralCognitiveDynamics"]
+
+[[lean_lib]]
+name = "ScaleRenormalization"
+srcDir = "scale-renormalization"
+roots = ["ScaleRenormalization"]

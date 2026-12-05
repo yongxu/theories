@@ -254,7 +254,8 @@
         "CharacterPolymorphism",
         "StructuralBasis",
         "HarmonyAesthetics",
-        "NeuralCognitiveDynamics"
+        "NeuralCognitiveDynamics",
+        "ScaleRenormalization"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -299,7 +300,8 @@
         "CharacterPolymorphism",
         "StructuralBasis",
         "HarmonyAesthetics",
-        "NeuralCognitiveDynamics"
+        "NeuralCognitiveDynamics",
+        "ScaleRenormalization"
       ]
     }
   }
