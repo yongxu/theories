@@ -1592,7 +1592,7 @@
       "name": "Harmony Aesthetics & Six-Word Boundary (真·谐·和·好·美·善) pre-registered simulation lab",
       "thesis": "",
       "folder": "experiments/harmony-aesthetics-lab/RESULTS.md",
-      "frozen": "experiments/harmony-aesthetics-lab/FREEZE-SPEC.json",
+      "frozen": "2026-12-05",
       "run": "2026-12-05",
       "outcome": "no-prediction",
       "quote": "*Executed `2026-12-05T06:14:04Z` against frozen `FREEZE-SPEC.json` (`N = 80`/arm). Criteria matched: **7/8**.*",
