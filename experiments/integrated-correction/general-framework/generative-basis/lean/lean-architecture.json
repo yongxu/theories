@@ -253,7 +253,8 @@
         "ScopeOrderFormation",
         "CharacterPolymorphism",
         "StructuralBasis",
-        "HarmonyAesthetics"
+        "HarmonyAesthetics",
+        "NeuralCognitiveDynamics"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -297,7 +298,8 @@
         "ScopeOrderFormation",
         "CharacterPolymorphism",
         "StructuralBasis",
-        "HarmonyAesthetics"
+        "HarmonyAesthetics",
+        "NeuralCognitiveDynamics"
       ]
     }
   }

@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "study_id": "computational-neuro-mechanisms-n1-n4-v1",
+  "mode": "heldout",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "freeze_spec_sha256": "289a26a8688832e4a6d8945591930a3418ee36cbc7ab70b2658bcc6d86d566fe",
+  "results_sha256": "b5cdcbcb443ae5be7b24c6a482ecdd130d20effe337357e625395c69364dc3a5",
+  "n": 50,
+  "bonferroni_alpha": 0.008333333333,
+  "arm_summaries": {
+    "N1_unstabilized_stdp": {
+      "n": 50,
+      "mechanism": "N1",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "runaway_hits": 50,
+      "silence_hits": 0,
+      "selectivity_losses": 50,
+      "mean_max_rate_hz": 50.0,
+      "mean_late_rate_hz": 50.0,
+      "mean_pattern_b_selectivity": 0.0013
+    },
+    "N1_overdamped_silence": {
+      "n": 50,
+      "mechanism": "N1",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "runaway_hits": 0,
+      "silence_hits": 50,
+      "selectivity_losses": 37,
+      "mean_max_rate_hz": 0.3,
+      "mean_late_rate_hz": 0.0,
+      "mean_pattern_b_selectivity": 0.0222
+    },
+    "N1_dual_timescale_viable": {
+      "n": 50,
+      "mechanism": "N1",
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 3.8908,
+      "runaway_hits": 0,
+      "silence_hits": 0,
+      "selectivity_losses": 0,
+      "mean_max_rate_hz": 21.1092,
+      "mean_late_rate_hz": 12.7669,
+      "mean_pattern_b_selectivity": 1.4784
+    },
+    "N2_rat_overtraining_lock": {
+      "n": 50,
+      "mechanism": "N2",
+      "collapses": 46,
+      "collapse_rate": 0.92,
+      "collapse_wilson_95": [
+        0.811618,
+        0.96845
+      ],
+      "mean_min_reserve": 0.8,
+      "mean_final_reserve": 0.96,
+      "mean_post_deval_slip_rate": 0.92,
+      "mean_post_deval_late_slip_rate": 0.92,
+      "mean_stn_pause_count": 0.0,
+      "mean_final_count_ratio_a0": 0.9135
+    },
+    "N2_impulsive_no_stn_pause": {
+      "n": 50,
+      "mechanism": "N2",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.625,
+      "mean_post_deval_slip_rate": 0.5983,
+      "mean_post_deval_late_slip_rate": 0.4705,
+      "mean_stn_pause_count": 0.0,
+      "mean_final_count_ratio_a0": 0.6332
+    },
+    "N2_stn_pause_viable": {
+      "n": 50,
+      "mechanism": "N2",
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.998,
+      "mean_final_reserve": 12.0,
+      "mean_post_deval_slip_rate": 0.0297,
+      "mean_post_deval_late_slip_rate": 0.001,
+      "mean_stn_pause_count": 5.3,
+      "mean_final_count_ratio_a0": 0.002
+    },
+    "N2_human_deval_falsification_wall": {
+      "n": 50,
+      "mechanism": "N2",
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 11.997,
+      "mean_post_deval_slip_rate": 0.001,
+      "mean_post_deval_late_slip_rate": 0.0005,
+      "mean_stn_pause_count": 8.64,
+      "mean_final_count_ratio_a0": 0.0011
+    },
+    "N3_subcritical_dead": {
+      "n": 50,
+      "mechanism": "N3",
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 12.0,
+      "functional_failures": 50,
+      "functional_failure_rate": 1.0,
+      "functional_failure_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "low_dynamic_range_count": 50,
+      "mean_sigma_nom": 0.55,
+      "mean_sigma_hat": 0.5274,
+      "mean_ac1": 0.524,
+      "mean_activity_var": 1.1991,
+      "mean_dynamic_range_db": 10.3981,
+      "mean_excursion_steps": 0.0
+    },
+    "N3_reverberating_near_critical": {
+      "n": 50,
+      "mechanism": "N3",
+      "collapses": 1,
+      "collapse_rate": 0.02,
+      "collapse_wilson_95": [
+        0.003539,
+        0.104954
+      ],
+      "mean_min_reserve": 11.7447,
+      "functional_failures": 4,
+      "functional_failure_rate": 0.08,
+      "functional_failure_wilson_95": [
+        0.03155,
+        0.188382
+      ],
+      "low_dynamic_range_count": 3,
+      "mean_sigma_nom": 0.955,
+      "mean_sigma_hat": 0.9069,
+      "mean_ac1": 0.9032,
+      "mean_activity_var": 37.0366,
+      "mean_dynamic_range_db": 12.3172,
+      "mean_excursion_steps": 0.22
+    },
+    "N3_strict_critical_sigma1": {
+      "n": 50,
+      "mechanism": "N3",
+      "collapses": 32,
+      "collapse_rate": 0.64,
+      "collapse_wilson_95": [
+        0.50141,
+        0.758613
+      ],
+      "mean_min_reserve": 3.1695,
+      "functional_failures": 32,
+      "functional_failure_rate": 0.64,
+      "functional_failure_wilson_95": [
+        0.50141,
+        0.758613
+      ],
+      "low_dynamic_range_count": 0,
+      "mean_sigma_nom": 1.0,
+      "mean_sigma_hat": 0.9356,
+      "mean_ac1": 0.9336,
+      "mean_activity_var": 118.5434,
+      "mean_dynamic_range_db": 12.9104,
+      "mean_excursion_steps": 16.38
+    },
+    "N3_supercritical_runaway": {
+      "n": 50,
+      "mechanism": "N3",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "functional_failures": 50,
+      "functional_failure_rate": 1.0,
+      "functional_failure_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "low_dynamic_range_count": 0,
+      "mean_sigma_nom": 1.12,
+      "mean_sigma_hat": 0.8676,
+      "mean_ac1": 0.8656,
+      "mean_activity_var": 230.4445,
+      "mean_dynamic_range_db": 14.1539,
+      "mean_excursion_steps": 371.38
+    },
+    "N4_calibrated_precision": {
+      "n": 50,
+      "mechanism": "N4",
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 12.0,
+      "mean_pre_shift_rmse": 0.1682,
+      "mean_post_shift_rmse": 0.2436,
+      "mean_final_pi1": 1.8517,
+      "mean_final_pi2": 1.2587
+    },
+    "N4_overprecision_delusion_lock": {
+      "n": 50,
+      "mechanism": "N4",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_pre_shift_rmse": 0.105,
+      "mean_post_shift_rmse": 2.9403,
+      "mean_final_pi1": 0.0043,
+      "mean_final_pi2": 8.0
+    },
+    "N4_underprecision_collapse": {
+      "n": 50,
+      "mechanism": "N4",
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_pre_shift_rmse": 0.1033,
+      "mean_post_shift_rmse": 1.8631,
+      "mean_final_pi1": 0.04,
+      "mean_final_pi2": 0.02
+    }
+  },
+  "paired_contrasts": {
+    "N1_viable_vs_unstabilized_stdp": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N1_viable_vs_overdamped_silence": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N2_stn_viable_vs_rat_lock": {
+      "wins": 46,
+      "losses": 0,
+      "ties": 4,
+      "one_sided_p": 0.0
+    },
+    "N2_stn_viable_vs_impulsive_no_stn": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N3_reverberating_vs_subcritical_func": {
+      "wins": 46,
+      "losses": 0,
+      "ties": 4,
+      "one_sided_p": 0.0
+    },
+    "N3_reverberating_vs_supercritical_func": {
+      "wins": 46,
+      "losses": 0,
+      "ties": 4,
+      "one_sided_p": 0.0
+    },
+    "N3_reverberating_vs_strict_critical_reserve": {
+      "wins": 31,
+      "losses": 0,
+      "ties": 19,
+      "one_sided_p": 4.66e-10
+    },
+    "N4_calibrated_vs_overprecision": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N4_calibrated_vs_underprecision": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    }
+  },
+  "daoli_trajectory_ledger_summary": {
+    "P_ARCH_FREEZE_INTEGRITY": {
+      "bucket": "ARCH_ENFORCED",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_N1_UNSTABILIZED_STDP_VIABILITY": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N1_OVERDAMPED_SILENCE_VIABILITY": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N1_DUAL_TIMESCALE_VIABILITY": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N2_RAT_OVERTRAINING_LOCK_VIABILITY": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "154027209179943763442555137999079306609928607940673828125/102597629011034112",
+      "refuted_at": 2
+    },
+    "P_N2_IMPULSIVE_NO_STN_VIABILITY": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N2_STN_PAUSE_VIABILITY": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N2_HUMAN_DEVAL_LOCK_EXTRAPOLATION": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N3_SUBCRITICAL_DEAD_FUNCTIONAL": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N3_REVERBERATING_FUNCTIONAL": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N3_STRICT_CRITICAL_RESERVE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "378800786707866876668049371801316738128662109375/782368221752170992539264876544",
+      "refuted_at": 4
+    },
+    "P_N3_SUPERCRITICAL_RUNAWAY": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N4_CALIBRATED_PRECISION": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N4_OVERPRECISION_DELUSION_LOCK": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N4_UNDERPRECISION_COLLAPSE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_BLIND_N2_SPECIES_ARB_PROJECTION": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_BLIND_N4_SELF_SEALING_PRIOR_LOOP": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    }
+  },
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 2,
+    "ONLINE_REFUTED": 9,
+    "UNREFUTED_WITH_SLACK": 5
+  },
+  "daoli_check_verdicts": {
+    "obstructed_spec": {
+      "returncode": 3,
+      "verdict": "OBSTRUCTED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    },
+    "guarded_spec": {
+      "returncode": 0,
+      "verdict": "GUARDED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    }
+  },
+  "preregistered_verdicts": {
+    "H1_N1_dual_timescale_beats_runaway_and_silence": "SUPPORTED",
+    "H2_N2_stn_pause_beats_rat_lock_and_impulsivity": "SUPPORTED",
+    "H3_N2_naive_rat_lock_generalizes_to_human_deWit2018": "DEFEATED",
+    "H4_N3_reverberating_beats_subcritical_and_supercritical": "SUPPORTED",
+    "H5_N3_strict_critical_sigma1_survives_noise_margin": "DEFEATED",
+    "H6_N4_calibrated_precision_beats_delusion_and_collapse": "SUPPORTED"
+  }
+}

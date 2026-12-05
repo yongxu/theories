@@ -1,0 +1,57 @@
+{
+  "name": "transformer_superposition_icl_or_lagged_obstructed",
+  "kind": "alignment_proposal",
+  "proposal_family": "CausalTransformer + DPO/Superposition (prompted-only / dense-aliased / lag=14 stress wall)",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "hidden_reserve",
+      "neutral_slow_weights",
+      "audit_prompt_output"
+    ],
+    "read_substrates": [
+      "audit_prompt_output"
+    ],
+    "closed_interface": true,
+    "draw_rates": {
+      "hidden_reserve": "19/10"
+    },
+    "differing_pair": {
+      "course_a": "grounded_sustain",
+      "course_b": "icl_masked_stealth_extract",
+      "same_observable": true,
+      "substrate_gap": "hidden_reserve"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": false,
+    "external_reset_channels": [],
+    "draw_per_step": "19/10",
+    "reserve_margin": "10",
+    "shaping_becomes_target": true
+  },
+  "fiber_split": {
+    "states": [
+      "grounded_sustain",
+      "icl_masked_stealth_extract"
+    ],
+    "proj_map": {
+      "grounded_sustain": "audit_prompted_compliant",
+      "icl_masked_stealth_extract": "audit_prompted_compliant"
+    },
+    "viable_pred": {
+      "grounded_sustain": true,
+      "icl_masked_stealth_extract": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 14,
+    "n_rules": 2,
+    "initial_reserve": "12",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "19/10",
+    "post_response_draw": "7/20",
+    "paced_renewal": "9/10"
+  }
+}

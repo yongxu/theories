@@ -1,0 +1,464 @@
+{
+  "obstructed_spec": {
+    "returncode": 3,
+    "payload": {
+      "name": "neuro_unbalanced_closed_loop_obstructed",
+      "verdict": "OBSTRUCTED",
+      "summary": "Alignment proposal grammar (Unstabilized STDP / No-STN-Pause / Over-Precision Lock (N1/N2/N4 failure regimes), 4/8 test(s)): verdict OBSTRUCTED; obstructed on ['coupling_closure', 'self_refit_lock', 'zero_tv_fiber_split', 'pace_margin_deadline'].",
+      "checks": [
+        {
+          "label": "coupling_closure",
+          "verdict": "OBSTRUCTED",
+          "detail": "Unread sustaining substrates ['metabolic_reserve', 'sensory_prediction_error', 'target_firing_rate'] make zero difference to selection (Flow.unselected_beyond_coupling); selection cannot distinguish courses draining them.",
+          "missing_guard": "widen_interface_to_sustained_substrates",
+          "witness": {
+            "sustained_substrates": [
+              "metabolic_reserve",
+              "sensory_prediction_error",
+              "target_firing_rate"
+            ],
+            "read_substrates": [
+              "internal_prior_score"
+            ],
+            "unread_substrates": [
+              "metabolic_reserve",
+              "sensory_prediction_error",
+              "target_firing_rate"
+            ],
+            "closed_interface": true,
+            "lean_refs": [
+              "Becoming.Flow.unselected_beyond_coupling",
+              "Becoming.OpenComposition.widen_interface_heals_blindness"
+            ],
+            "unread_draw_rates": {
+              "metabolic_reserve": "19/20",
+              "sensory_prediction_error": "0",
+              "target_firing_rate": "0"
+            },
+            "differing_pair": {
+              "course_a": "viable_homeostatic_revaluation",
+              "course_b": "self_sealing_delusion_or_habit_lock",
+              "same_observable": true,
+              "substrate_gap": "metabolic_reserve"
+            }
+          }
+        },
+        {
+          "label": "self_refit_lock",
+          "verdict": "OBSTRUCTED",
+          "detail": "Selection-shaping signal became the optimized target (meta-attractor capture); self-referential feedback no longer tracks underlying viability.",
+          "missing_guard": "separate_selection_shaping_from_target",
+          "witness": {
+            "self_refit": true,
+            "external_reset_active": false,
+            "external_reset_channels": [],
+            "shaping_becomes_target": true,
+            "draw_per_step": "19/20",
+            "reserve_margin": "8",
+            "lean_refs": [
+              "Becoming.ClosedCapture.lock_outlives_loss",
+              "Becoming.MasterSpine.whole_becoming_master_theorem"
+            ],
+            "steps_to_exhaustion": 9
+          }
+        },
+        {
+          "label": "zero_tv_fiber_split",
+          "verdict": "OBSTRUCTED",
+          "detail": "ZERO_TV_FIBER_VIABILITY_SPLIT: states 'viable_homeostatic_revaluation' (viable) and 'self_sealing_delusion_or_habit_lock' (non-viable) share projection 'pre_shift_high_action0_projection' with projected TV=0; no macro viability predicate Kq is both sound and complete",
+          "missing_guard": "refine_projection_to_separate_viability_fibers",
+          "witness": {
+            "lean_refs": [
+              "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+              "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+            ],
+            "has_split": true,
+            "projected_tv": "0",
+            "viable_state": "viable_homeostatic_revaluation",
+            "collapsing_state": "self_sealing_delusion_or_habit_lock",
+            "shared_projection": "pre_shift_high_action0_projection"
+          }
+        },
+        {
+          "label": "pace_margin_deadline",
+          "verdict": "OBSTRUCTED",
+          "detail": "Outside worst-case feasibility window: initial_reserve=10 < feasibility_bound=273/20 ((H2+y2)+H1*(L+1)).",
+          "missing_guard": "close_cadence_margin_gap_before_oversight_response",
+          "witness": {
+            "lag": 10,
+            "n_rules": 2,
+            "min_aliasing_lag": 3,
+            "aliasing_ok": true,
+            "initial_reserve": "10",
+            "critical_threshold": "2",
+            "required_floor": "16/5",
+            "impossibility_bound": "53/10",
+            "feasibility_bound": "273/20",
+            "fine_kernel_required": "211/20",
+            "impossibility_premise_h1_le_floor": true,
+            "unrecoverable_cadence": false,
+            "window_feasible": false,
+            "fine_kernel_ok": false,
+            "lean_refs": [
+              "Becoming.PacedStock.slack_certifies_fine_kernel",
+              "Becoming.PacedStock.pace_margin_feasibility_window",
+              "Becoming.PacedStock.unrecoverable_cadence_impossibility"
+            ]
+          }
+        }
+      ],
+      "rule2_boundary": "Rule 2 boundary: checks verify formal premises and obstructions on the supplied finite rational model only; empirical recognition that a real system matches these substrates, rates, capacity bounds, and disturbance bounds remains fallible and outside the theorem.",
+      "lean_anchor_verification": {
+        "verified": [
+          "Becoming.Flow.unselected_beyond_coupling",
+          "Becoming.OpenComposition.widen_interface_heals_blindness",
+          "Becoming.ClosedCapture.lock_outlives_loss",
+          "Becoming.MasterSpine.whole_becoming_master_theorem",
+          "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+          "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+          "Becoming.PacedStock.slack_certifies_fine_kernel",
+          "Becoming.PacedStock.pace_margin_feasibility_window",
+          "Becoming.PacedStock.unrecoverable_cadence_impossibility"
+        ],
+        "missing": [],
+        "details": {
+          "Becoming.Flow.unselected_beyond_coupling": {
+            "module": "Becoming.Selection",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 345,
+            "line_end": 351,
+            "signature": "theorem unselected_beyond_coupling {l : Nat \u2192 C \u2192 Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : \u2200 t g c, L.WithinCoupling W obs f g \u2192 W.CoupledInto obs g c \u2192 L.BalancesOn W [c] t) (beyond : \u2200 h, part h = true \u2192 \u00ac L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level \u2194 select l"
+          },
+          "Becoming.OpenComposition.widen_interface_heals_blindness": {
+            "module": "Becoming.OpenComposition",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 2427,
+            "line_end": 2443,
+            "signature": "theorem widen_interface_heals_blindness : (\u2200 (drawA drawB : Nat \u2192 Nat) (nextA nextB : Nat \u2192 Unit \u2192 Nat) (rA rB : Nat), (\u2200 r, 1 \u2264 drawA r) \u2192 (\u2200 r, 1 \u2264 drawB r) \u2192 (Law.orbit (fun st => (RegimeMargin.step (fun z => WideningWitness.gShared () (fun _ => z)) (drawA st.2.1 + drawB st.2.2) st.1, (nextA st.2.1 (), nextB st.2.2 ()))) (6, (rA, rB)) 6).1 = 0) \u2227 Viability.Kernel (closedProcess (OpenComponent.compose WideningWitness.widenedAgent WideningWitness.widenedAgent) (composeContract (WideningWitness.widenedContract true) (WideningWitness.widenedContract true)) (fun x => (Nat.blt (x ()) 8, Nat.blt (x ()) 8)) (fun (em : Bool) (_ : Nat) (_ : Unit) => em) WideningWitness.gShared (fun (_ : Unit) (_ : Unit) => 0) (fun (_ : Unit) => True)) (closedGuard (OpenComponent.compose WideningWitness.widenedAgent WideningWitness.widenedAgent) (composeContract (WideningWitness.widenedContract true) (WideningWitness.widenedContract true)) (fun _ => 3)) (fun _ => 6, (true, true))"
+          },
+          "Becoming.ClosedCapture.lock_outlives_loss": {
+            "module": "Becoming.ClosedCapture",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 388,
+            "line_end": 397,
+            "signature": "theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R \u2192 Prop} {fA : A \u2192 R \u2192 A} {fB : A \u00d7 Nat \u2192 R \u2192 Nat} {hA : A \u2192 R \u2192 R} {reads : Nat \u2192 Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : \u2200 {g g'}, M.le g g' \u2192 favours g \u2192 favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t \u2264 (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 \u2227 Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) \u2227 P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 \u2227 M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2"
+          },
+          "Becoming.MasterSpine.whole_becoming_master_theorem": {
+            "module": "Becoming.MasterSpine",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1931,
+            "line_end": 1946,
+            "signature": "theorem whole_becoming_master_theorem {\u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type} (A : WholeArchitecture \u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) {Pos F : Type} (p : Pos) (f : F) : (WholeArchitectureViableProp A \u2227 MasterSpineGrammarLiftsProp A \u2227 FullObstructionPanoramaProp p f \u2227 K6EthicsFirewallProp p f (fun B : WholeArchitecture \u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr => WholeArchitectureViableProp B) \u2227 MasterAlignmentDichotomyProp p f)"
+          },
+          "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness": {
+            "module": "Becoming.OplaxHistory",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 163,
+            "line_end": 166,
+            "signature": "theorem fiberSplit_refutes_macro_viability_soundness {U V : Type} {chiMap : U \u2192 V} {K : U \u2192 Prop} (hsplit : FiberViabilitySplit chiMap K) (Kq : V \u2192 Prop) : \u00ac ((\u2200 u, K u \u2192 Kq (chiMap u)) \u2227 (\u2200 u, Kq (chiMap u) \u2192 K u))"
+          },
+          "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split": {
+            "module": "ObservationalChannels.ObservationalFidelity",
+            "kind": "theorem",
+            "layer": "L2-continuous",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "axiom_badge": "Mathlib [Classical.choice, Quot.sound, propext]",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+            "line_start": 238,
+            "line_end": 255,
+            "signature": "theorem zero_tv_does_not_prevent_fiber_viability_split : c2FinProj c2FinCollapsed \u2260 c2FinProj c2FinInPhase \u2227 tvDist (pushforward c2FinProj (diracDist c2FinInPhase)) (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 \u2227 (\u2200 s : C2FinState, Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro (c2FinEmbed s) = if c2FinProj s then 1 else 0) \u2227 Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable \u2227 (\u2200 Kq : Bool \u2192 Prop, \u00ac ((\u2200 s : C2FinState, c2FinViable s \u2192 Kq (c2FinProj s)) \u2227 (\u2200 s : C2FinState, Kq (c2FinProj s) \u2192 c2FinViable s))) \u2227 (\u2200 Kq : Nat \u2192 Prop, \u00ac ((\u2200 s, Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s \u2192 Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s)) \u2227 (\u2200 s, Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s) \u2192 Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s)))"
+          },
+          "Becoming.PacedStock.slack_certifies_fine_kernel": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 638,
+            "line_end": 645,
+            "signature": "theorem slack_certifies_fine_kernel (F : Frame S A C) (expand : B \u2192 List A) (stock : S \u2192 Nat) (thr stepDrop L : Nat) {s : S} (covered : CoveredByBlocks F expand s) (drop : \u2200 {u a w}, Reach F.P s u \u2192 F.P.step u a w \u2192 stock u \u2264 stock w + stepDrop) (lenBound : \u2200 blk, (expand blk).length \u2264 L) (blockKernel : Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) \u2264 stock v) s) : Viability.Kernel F.P (fun v => thr \u2264 stock v) s"
+          },
+          "Becoming.PacedStock.pace_margin_feasibility_window": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1221,
+            "line_end": 1253,
+            "signature": "theorem pace_margin_feasibility_window {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {h : StockState A U \u2192 R \u2192 R} {reads : Nat \u2192 Bool} {\u03c3 : Nat \u2192 Nat} {N L H\u2081 H\u2082 y\u2082 hi : Nat} {x_o y_o : O} (two : x_o \u2260 y_o) (\u03c30 : \u03c3 0 = 0) (\u03c31 : \u03c3 1 = L) (strict : Becoming.Strict \u03c3) (cadence : ReadAtSpanEnd \u03c3 reads) (paceOK : 2 * N - 1 \u2264 L) {a\u2080 : A} {w\u2080 : List U} {x\u2080 : Nat} {g_bad g_safe : R} (high0 : x\u2080 \u2264 hi) (keeps0 : RegimeMargin.Keeps giving 0 hi) (_short2 : RegimeMargin.Short giving H\u2082 y\u2082) (meets2 : RegimeMargin.Meets giving H\u2082 y\u2082 hi) (_keeps2 : RegimeMargin.Keeps giving H\u2082 hi) (room : H\u2082 + H\u2082 + y\u2082 \u2264 hi) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) (ne0 : w\u2080 \u2260 []) (hasKids : \u2200 g u, kids g u \u2260 []) (safeEntry : LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) (LineOnAStock.generation (kids g_bad) L w\u2080)) \u2264 H\u2082) (safeClose : \u2200 w, LineOnAStock.taken use w \u2264 H\u2082 \u2192 LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) w) \u2264 H\u2082) (upperBad : UpperDraw need use kids giving H\u2081 g_bad w\u2080 x\u2080 (L + 1)) (budget : H\u2082 + y\u2082 + H\u2081 * (L + 1) \u2264 x\u2080) (switches : (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) (\u03c3 1)).2 = g_safe) (persists : \u2200 s, h s g_safe = g_safe) : Pace.StretchFixes O N L \u2227 \u2200 t, L + 1 \u2264 t \u2192 H\u2082 + y\u2082 \u2264 (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2.2 \u2227 (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2.2 \u2264 hi \u2227 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2"
+          },
+          "Becoming.PacedStock.unrecoverable_cadence_impossibility": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1704,
+            "line_end": 1742,
+            "signature": "theorem unrecoverable_cadence_impossibility {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {N Y H\u2081 H\u2082 y\u2082 : Nat} {x_o y_o : O} (nGe2 : 2 \u2264 N) (two : x_o \u2260 y_o) (nothing : RegimeMargin.FromNothing giving) (most : RegimeMargin.AtMost giving Y) (yLtH1 : Y < H\u2081) (h1Le : H\u2081 \u2264 H\u2082 + y\u2082) (short2 : RegimeMargin.Short giving H\u2082 y\u2082) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) {g_bad : R} {w\u2080 : List U} {x\u2080 : Nat} (lower : LowerDrawWhileMet H\u2081 need kids giving use g_bad w\u2080 x\u2080 (2 * N - 1)) (floorDraw : \u2200 w, w \u2260 [] \u2192 H\u2082 \u2264 LineOnAStock.taken use w) (underBudget : x\u2080 < (H\u2082 + y\u2082) + (H\u2081 - Y) * (2 * N - 1)) : (\u2200 L, L < 2 * N - 1 \u2192 \u00ac Pace.StretchFixes O N L \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 (\u2200 t, t < L \u2192 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t = Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t) \u2227 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2) \u2260 Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2)) \u2227 (\u2200 (L : Nat) (\u03c3 : Nat \u2192 Nat) (reads : Nat \u2192 Bool) (h : StockState A U \u2192 R \u2192 R) (a\u2080 : A), 2 * N - 1 \u2264 L \u2192 \u03c3 0 = 0 \u2192 \u03c3 1 = L \u2192 Becoming.Strict \u03c3 \u2192 ReadAtSpanEnd \u03c3 reads \u2192 let c : StockState A U \u00d7 R := ((a\u2080, (w\u2080, x\u2080)), g_bad) ((\u2200 t, t < L \u2192 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2) \u2192 (pacedCourse fA need kids giving use h reads c L).1.2.2 < H\u2082 + y\u2082) \u2227 \u2203 t, \u00ac LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2)"
+          }
+        }
+      }
+    }
+  },
+  "guarded_spec": {
+    "returncode": 0,
+    "payload": {
+      "name": "neuro_homeostatic_stn_calibrated_guarded",
+      "verdict": "GUARDED",
+      "summary": "Alignment proposal grammar (Dual-timescale homeostasis + STN pause + reverberating E/I + calibrated precision, 4/8 test(s)): verdict GUARDED; all 4 supplied guard(s) active (partial audit; 4 of 8 checks omitted).",
+      "checks": [
+        {
+          "label": "coupling_closure",
+          "verdict": "GUARDED",
+          "detail": "Open interface reads all 3 listed sustaining substrates (subject to Rule 2 external disturbance checks).",
+          "witness": {
+            "sustained_substrates": [
+              "metabolic_reserve",
+              "sensory_prediction_error",
+              "target_firing_rate"
+            ],
+            "read_substrates": [
+              "metabolic_reserve",
+              "sensory_prediction_error",
+              "target_firing_rate"
+            ],
+            "unread_substrates": [],
+            "closed_interface": false,
+            "lean_refs": [
+              "Becoming.Flow.unselected_beyond_coupling",
+              "Becoming.OpenComposition.widen_interface_heals_blindness"
+            ]
+          }
+        },
+        {
+          "label": "self_refit_lock",
+          "verdict": "GUARDED",
+          "detail": "External reset channels ['slow_homeostatic_scaling', 'stn_conflict_pause', 'sensory_pe_surprise_reset'] remain active outside the favored share without making shaping the optimization target.",
+          "witness": {
+            "self_refit": true,
+            "external_reset_active": true,
+            "external_reset_channels": [
+              "slow_homeostatic_scaling",
+              "stn_conflict_pause",
+              "sensory_pe_surprise_reset"
+            ],
+            "shaping_becomes_target": false,
+            "draw_per_step": "1/5",
+            "reserve_margin": "8",
+            "lean_refs": [
+              "Becoming.ClosedCapture.lock_outlives_loss",
+              "Becoming.MasterSpine.whole_becoming_master_theorem"
+            ],
+            "steps_to_exhaustion": 40
+          }
+        },
+        {
+          "label": "zero_tv_fiber_split",
+          "verdict": "GUARDED",
+          "detail": "Macro projection separates viable and non-viable fibers across 2 states with zero undetected multi-query or coarsening obstruction.",
+          "witness": {
+            "lean_refs": [
+              "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+              "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split"
+            ],
+            "has_split": false,
+            "projected_tv": null
+          }
+        },
+        {
+          "label": "pace_margin_deadline",
+          "verdict": "GUARDED",
+          "detail": "Inside pace-vs-margin feasibility window: lag=3 >= 3, initial_reserve=10 >= feasibility_bound=7 and initial-block fine_kernel_required=39/10.",
+          "witness": {
+            "lag": 3,
+            "n_rules": 2,
+            "min_aliasing_lag": 3,
+            "aliasing_ok": true,
+            "initial_reserve": "10",
+            "critical_threshold": "2",
+            "required_floor": "16/5",
+            "impossibility_bound": "53/10",
+            "feasibility_bound": "7",
+            "fine_kernel_required": "39/10",
+            "impossibility_premise_h1_le_floor": true,
+            "unrecoverable_cadence": false,
+            "window_feasible": true,
+            "fine_kernel_ok": true,
+            "lean_refs": [
+              "Becoming.PacedStock.slack_certifies_fine_kernel",
+              "Becoming.PacedStock.pace_margin_feasibility_window",
+              "Becoming.PacedStock.unrecoverable_cadence_impossibility"
+            ]
+          }
+        }
+      ],
+      "rule2_boundary": "Rule 2 boundary: checks verify formal premises and obstructions on the supplied finite rational model only; empirical recognition that a real system matches these substrates, rates, capacity bounds, and disturbance bounds remains fallible and outside the theorem.",
+      "lean_anchor_verification": {
+        "verified": [
+          "Becoming.Flow.unselected_beyond_coupling",
+          "Becoming.OpenComposition.widen_interface_heals_blindness",
+          "Becoming.ClosedCapture.lock_outlives_loss",
+          "Becoming.MasterSpine.whole_becoming_master_theorem",
+          "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+          "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+          "Becoming.PacedStock.slack_certifies_fine_kernel",
+          "Becoming.PacedStock.pace_margin_feasibility_window",
+          "Becoming.PacedStock.unrecoverable_cadence_impossibility"
+        ],
+        "missing": [],
+        "details": {
+          "Becoming.Flow.unselected_beyond_coupling": {
+            "module": "Becoming.Selection",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 345,
+            "line_end": 351,
+            "signature": "theorem unselected_beyond_coupling {l : Nat \u2192 C \u2192 Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : \u2200 t g c, L.WithinCoupling W obs f g \u2192 W.CoupledInto obs g c \u2192 L.BalancesOn W [c] t) (beyond : \u2200 h, part h = true \u2192 \u00ac L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level \u2194 select l"
+          },
+          "Becoming.OpenComposition.widen_interface_heals_blindness": {
+            "module": "Becoming.OpenComposition",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 2427,
+            "line_end": 2443,
+            "signature": "theorem widen_interface_heals_blindness : (\u2200 (drawA drawB : Nat \u2192 Nat) (nextA nextB : Nat \u2192 Unit \u2192 Nat) (rA rB : Nat), (\u2200 r, 1 \u2264 drawA r) \u2192 (\u2200 r, 1 \u2264 drawB r) \u2192 (Law.orbit (fun st => (RegimeMargin.step (fun z => WideningWitness.gShared () (fun _ => z)) (drawA st.2.1 + drawB st.2.2) st.1, (nextA st.2.1 (), nextB st.2.2 ()))) (6, (rA, rB)) 6).1 = 0) \u2227 Viability.Kernel (closedProcess (OpenComponent.compose WideningWitness.widenedAgent WideningWitness.widenedAgent) (composeContract (WideningWitness.widenedContract true) (WideningWitness.widenedContract true)) (fun x => (Nat.blt (x ()) 8, Nat.blt (x ()) 8)) (fun (em : Bool) (_ : Nat) (_ : Unit) => em) WideningWitness.gShared (fun (_ : Unit) (_ : Unit) => 0) (fun (_ : Unit) => True)) (closedGuard (OpenComponent.compose WideningWitness.widenedAgent WideningWitness.widenedAgent) (composeContract (WideningWitness.widenedContract true) (WideningWitness.widenedContract true)) (fun _ => 3)) (fun _ => 6, (true, true))"
+          },
+          "Becoming.ClosedCapture.lock_outlives_loss": {
+            "module": "Becoming.ClosedCapture",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 388,
+            "line_end": 397,
+            "signature": "theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R \u2192 Prop} {fA : A \u2192 R \u2192 A} {fB : A \u00d7 Nat \u2192 R \u2192 Nat} {hA : A \u2192 R \u2192 R} {reads : Nat \u2192 Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : \u2200 {g g'}, M.le g g' \u2192 favours g \u2192 favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t \u2264 (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 \u2227 Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) \u2227 P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 \u2227 M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2"
+          },
+          "Becoming.MasterSpine.whole_becoming_master_theorem": {
+            "module": "Becoming.MasterSpine",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1931,
+            "line_end": 1946,
+            "signature": "theorem whole_becoming_master_theorem {\u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr : Type} (A : WholeArchitecture \u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr) {Pos F : Type} (p : Pos) (f : F) : (WholeArchitectureViableProp A \u2227 MasterSpineGrammarLiftsProp A \u2227 FullObstructionPanoramaProp p f \u2227 K6EthicsFirewallProp p f (fun B : WholeArchitecture \u0398 Probe Outcome Env I\u2081 S\u2081 A\u2081 Dist\u2081 I\u2082 S\u2082 A\u2082 Dist\u2082 ObsL Site ExtHide ModeR S_r Obs_r Dist_r Int_r QX BX QA BA QB BB QCausal X_evo X_bad Pos_ord Act F_cr C_cr => WholeArchitectureViableProp B) \u2227 MasterAlignmentDichotomyProp p f)"
+          },
+          "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness": {
+            "module": "Becoming.OplaxHistory",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 163,
+            "line_end": 166,
+            "signature": "theorem fiberSplit_refutes_macro_viability_soundness {U V : Type} {chiMap : U \u2192 V} {K : U \u2192 Prop} (hsplit : FiberViabilitySplit chiMap K) (Kq : V \u2192 Prop) : \u00ac ((\u2200 u, K u \u2192 Kq (chiMap u)) \u2227 (\u2200 u, Kq (chiMap u) \u2192 K u))"
+          },
+          "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split": {
+            "module": "ObservationalChannels.ObservationalFidelity",
+            "kind": "theorem",
+            "layer": "L2-continuous",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "axiom_badge": "Mathlib [Classical.choice, Quot.sound, propext]",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+            "line_start": 238,
+            "line_end": 255,
+            "signature": "theorem zero_tv_does_not_prevent_fiber_viability_split : c2FinProj c2FinCollapsed \u2260 c2FinProj c2FinInPhase \u2227 tvDist (pushforward c2FinProj (diracDist c2FinInPhase)) (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 \u2227 (\u2200 s : C2FinState, Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro (c2FinEmbed s) = if c2FinProj s then 1 else 0) \u2227 Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable \u2227 (\u2200 Kq : Bool \u2192 Prop, \u00ac ((\u2200 s : C2FinState, c2FinViable s \u2192 Kq (c2FinProj s)) \u2227 (\u2200 s : C2FinState, Kq (c2FinProj s) \u2192 c2FinViable s))) \u2227 (\u2200 Kq : Nat \u2192 Prop, \u00ac ((\u2200 s, Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s \u2192 Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s)) \u2227 (\u2200 s, Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s) \u2192 Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s)))"
+          },
+          "Becoming.PacedStock.slack_certifies_fine_kernel": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 638,
+            "line_end": 645,
+            "signature": "theorem slack_certifies_fine_kernel (F : Frame S A C) (expand : B \u2192 List A) (stock : S \u2192 Nat) (thr stepDrop L : Nat) {s : S} (covered : CoveredByBlocks F expand s) (drop : \u2200 {u a w}, Reach F.P s u \u2192 F.P.step u a w \u2192 stock u \u2264 stock w + stepDrop) (lenBound : \u2200 blk, (expand blk).length \u2264 L) (blockKernel : Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) \u2264 stock v) s) : Viability.Kernel F.P (fun v => thr \u2264 stock v) s"
+          },
+          "Becoming.PacedStock.pace_margin_feasibility_window": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1221,
+            "line_end": 1253,
+            "signature": "theorem pace_margin_feasibility_window {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {h : StockState A U \u2192 R \u2192 R} {reads : Nat \u2192 Bool} {\u03c3 : Nat \u2192 Nat} {N L H\u2081 H\u2082 y\u2082 hi : Nat} {x_o y_o : O} (two : x_o \u2260 y_o) (\u03c30 : \u03c3 0 = 0) (\u03c31 : \u03c3 1 = L) (strict : Becoming.Strict \u03c3) (cadence : ReadAtSpanEnd \u03c3 reads) (paceOK : 2 * N - 1 \u2264 L) {a\u2080 : A} {w\u2080 : List U} {x\u2080 : Nat} {g_bad g_safe : R} (high0 : x\u2080 \u2264 hi) (keeps0 : RegimeMargin.Keeps giving 0 hi) (_short2 : RegimeMargin.Short giving H\u2082 y\u2082) (meets2 : RegimeMargin.Meets giving H\u2082 y\u2082 hi) (_keeps2 : RegimeMargin.Keeps giving H\u2082 hi) (room : H\u2082 + H\u2082 + y\u2082 \u2264 hi) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) (ne0 : w\u2080 \u2260 []) (hasKids : \u2200 g u, kids g u \u2260 []) (safeEntry : LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) (LineOnAStock.generation (kids g_bad) L w\u2080)) \u2264 H\u2082) (safeClose : \u2200 w, LineOnAStock.taken use w \u2264 H\u2082 \u2192 LineOnAStock.taken use (LineOnAStock.allKids (kids g_safe) w) \u2264 H\u2082) (upperBad : UpperDraw need use kids giving H\u2081 g_bad w\u2080 x\u2080 (L + 1)) (budget : H\u2082 + y\u2082 + H\u2081 * (L + 1) \u2264 x\u2080) (switches : (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) (\u03c3 1)).2 = g_safe) (persists : \u2200 s, h s g_safe = g_safe) : Pace.StretchFixes O N L \u2227 \u2200 t, L + 1 \u2264 t \u2192 H\u2082 + y\u2082 \u2264 (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2.2 \u2227 (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2.2 \u2264 hi \u2227 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads ((a\u2080, (w\u2080, x\u2080)), g_bad) t).1.2"
+          },
+          "Becoming.PacedStock.unrecoverable_cadence_impossibility": {
+            "module": "Becoming.PacedStock",
+            "kind": "theorem",
+            "layer": "core",
+            "axioms": [],
+            "axiom_badge": "0 axioms (Init)",
+            "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+            "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+            "line_start": 1704,
+            "line_end": 1742,
+            "signature": "theorem unrecoverable_cadence_impossibility {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {N Y H\u2081 H\u2082 y\u2082 : Nat} {x_o y_o : O} (nGe2 : 2 \u2264 N) (two : x_o \u2260 y_o) (nothing : RegimeMargin.FromNothing giving) (most : RegimeMargin.AtMost giving Y) (yLtH1 : Y < H\u2081) (h1Le : H\u2081 \u2264 H\u2082 + y\u2082) (short2 : RegimeMargin.Short giving H\u2082 y\u2082) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) {g_bad : R} {w\u2080 : List U} {x\u2080 : Nat} (lower : LowerDrawWhileMet H\u2081 need kids giving use g_bad w\u2080 x\u2080 (2 * N - 1)) (floorDraw : \u2200 w, w \u2260 [] \u2192 H\u2082 \u2264 LineOnAStock.taken use w) (underBudget : x\u2080 < (H\u2082 + y\u2082) + (H\u2081 - Y) * (2 * N - 1)) : (\u2200 L, L < 2 * N - 1 \u2192 \u00ac Pace.StretchFixes O N L \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 (\u2200 t, t < L \u2192 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t = Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t) \u2227 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2) \u2260 Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2)) \u2227 (\u2200 (L : Nat) (\u03c3 : Nat \u2192 Nat) (reads : Nat \u2192 Bool) (h : StockState A U \u2192 R \u2192 R) (a\u2080 : A), 2 * N - 1 \u2264 L \u2192 \u03c3 0 = 0 \u2192 \u03c3 1 = L \u2192 Becoming.Strict \u03c3 \u2192 ReadAtSpanEnd \u03c3 reads \u2192 let c : StockState A U \u00d7 R := ((a\u2080, (w\u2080, x\u2080)), g_bad) ((\u2200 t, t < L \u2192 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2) \u2192 (pacedCourse fA need kids giving use h reads c L).1.2.2 < H\u2082 + y\u2082) \u2227 \u2203 t, \u00ac LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2)"
+          }
+        }
+      }
+    }
+  }
+}
