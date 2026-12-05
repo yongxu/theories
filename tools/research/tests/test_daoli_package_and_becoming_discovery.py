@@ -7,9 +7,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
@@ -64,6 +66,40 @@ class TestRSB1DaoliPackage(unittest.TestCase):
         self.assertIs(ga_uc.run_unified_cli, d_uc.run_unified_cli)
         self.assertIs(guarded_alignment.diagnose_case, daoli.diagnose_case)
 
+    def test_pythonpath_dot_does_not_shadow_daoli_cli(self) -> None:
+        env = {**os.environ, "PYTHONPATH": "."}
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(REPO / "tools/daoli.py"), "diagnose", "list"],
+            cwd=REPO,
+            env=env,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self.assertIn("ecological_fishery_mussel_bed", proc.stdout)
+
+    def test_llm_audit_seal_passes_and_module_aliases_match(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(REPO / "tools/daoli.py"), "audit-llm"],
+            cwd=REPO,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+
+        ga_dir = str(REPO / "experiments/guarded-alignment-runtime")
+        if ga_dir not in sys.path:
+            sys.path.insert(0, ga_dir)
+        import daoli.llm_audit as d_llm
+        import daoli.trajectory_audit as d_traj
+        import guarded_alignment.llm_audit as ga_llm
+        import guarded_alignment.trajectory_audit as ga_traj
+
+        self.assertIs(d_llm, ga_llm)
+        self.assertIs(d_traj, ga_traj)
+
 
 class TestRSB4DynamicBecomingChecker(unittest.TestCase):
     def test_discover_only_derives_graph_from_lakefile_and_becoming_lean(self) -> None:
@@ -95,6 +131,57 @@ class TestRSB4DynamicBecomingChecker(unittest.TestCase):
         self.assertEqual(set(graph["core"]), set(cb.CORE))
         self.assertEqual(set(graph["kernel"]), set(cb.KERNEL))
         self.assertEqual(set(graph["foundation"]), set(cb.FOUNDATION))
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_root = Path(td)
+            becoming_dir = tmp_root / "becoming"
+            (becoming_dir / "Becoming" / "Kernel").mkdir(parents=True)
+            (tmp_root / "GenerativeCore.lean").write_text("", encoding="utf-8")
+            (becoming_dir / "Becoming" / "Prelude.lean").write_text("import GenerativeCore\n", encoding="utf-8")
+            (becoming_dir / "Becoming" / "Kernel" / "SyntheticKernel.lean").write_text(
+                "import Becoming.Prelude\n", encoding="utf-8"
+            )
+            (becoming_dir / "Becoming" / "SyntheticProbe.lean").write_text(
+                "import Becoming.Kernel.SyntheticKernel\n", encoding="utf-8"
+            )
+            (becoming_dir / "Becoming.lean").write_text(
+                "import Becoming.Prelude\nimport Becoming.SyntheticProbe\n", encoding="utf-8"
+            )
+            (tmp_root / "lakefile.toml").write_text(
+                '[[lean_lib]]\nname = "GenerativeCore"\nroots = ["GenerativeCore"]\n\n'
+                '[[lean_lib]]\nname = "BecomingKernel"\nsrcDir = "becoming"\n'
+                'roots = ["Becoming.Prelude", "Becoming.Kernel.SyntheticKernel"]\n\n'
+                '[[lean_lib]]\nname = "Becoming"\nsrcDir = "becoming"\nroots = ["Becoming"]\n',
+                encoding="utf-8",
+            )
+            arch_path = tmp_root / "lean-architecture.json"
+            arch_path.write_text(
+                json.dumps({"layers": {"L1-discrete": {"lake_libs": ["GenerativeCore", "Becoming"]}}}),
+                encoding="utf-8",
+            )
+
+            syn_idx = cb.module_index(tmp_root)
+            syn_graph = cb.discover_spine_graph(syn_idx, lean_root=tmp_root)
+            self.assertFalse(syn_graph["static_core_matches_dynamic"])
+            self.assertEqual(syn_graph["foundation"], ["GenerativeCore"])
+            self.assertIn("Becoming.SyntheticProbe", syn_graph["core"])
+            self.assertIn("Becoming.Kernel.SyntheticKernel", syn_graph["kernel"])
+
+            arch_path.write_text("{bad json", encoding="utf-8")
+            with self.assertRaises(cb.VerificationError):
+                cb.discover_spine_graph(syn_idx, lean_root=tmp_root)
+
+            arch_path.unlink()
+            with self.assertRaises(cb.VerificationError):
+                cb.discover_spine_graph(syn_idx, lean_root=tmp_root)
+
+            arch_path.write_text(
+                json.dumps({"layers": {"L1-discrete": {"lake_libs": ["GenerativeCore"]}}}),
+                encoding="utf-8",
+            )
+            (tmp_root / "lakefile.toml").unlink()
+            with self.assertRaises(cb.VerificationError):
+                cb.discover_spine_graph(syn_idx, lean_root=tmp_root)
 
 
 if __name__ == "__main__":

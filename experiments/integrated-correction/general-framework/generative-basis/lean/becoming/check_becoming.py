@@ -4320,9 +4320,10 @@ ARCHIVE = re.compile(r"(-checks|-runs|-history|-development|verification.*)$"
                      r"|^(checks|runs|sources|revalidation|retained.*|history|archive.*)$")
 
 
-def module_index():
+def module_index(lean_root=LEAN_ROOT, here=None):
+    here_dir = here if here is not None else (HERE if lean_root == LEAN_ROOT else lean_root / "becoming")
     index = {}
-    for root, dirs, files in os.walk(LEAN_ROOT):
+    for root, dirs, files in os.walk(lean_root):
         root_path = Path(root)
         dirs[:] = sorted(
             d for d in dirs
@@ -4332,11 +4333,11 @@ def module_index():
             if not fname.endswith(".lean"):
                 continue
             path = root_path / fname
-            name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
+            name = ".".join(path.relative_to(here_dir).with_suffix("").parts) if here_dir in path.parents else path.stem
             index.setdefault(name, []).append(path)
-            if HERE not in path.parents:
-                for package in reversed(path.relative_to(LEAN_ROOT).parents):
-                    folder = LEAN_ROOT / package
+            if here_dir not in path.parents:
+                for package in reversed(path.relative_to(lean_root).parents):
+                    folder = lean_root / package
                     if package.name and folder.with_suffix(".lean").is_file():
                         dotted = ".".join(path.relative_to(folder.parent).with_suffix("").parts)
                         index.setdefault(dotted, []).append(path)
@@ -4405,9 +4406,13 @@ def closure(index, roots=CHECKED):
 def parse_lakefile_libs(lakefile_path=LEAN_ROOT / "lakefile.toml"):
     """Parse `[[lean_lib]]` blocks from `lakefile.toml` without third-party TOML libs."""
     if not lakefile_path.is_file():
-        return {}
+        raise VerificationError(f"missing lakefile.toml: {lakefile_path}")
+    try:
+        raw = lakefile_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise VerificationError(f"failed to read lakefile.toml ({lakefile_path}): {exc}") from exc
     libs = {}
-    for block in lakefile_path.read_text(encoding="utf-8").split("[[lean_lib]]")[1:]:
+    for block in raw.split("[[lean_lib]]")[1:]:
         name_m = re.search(r'(?m)^name\s*=\s*"([^"]+)"', block)
         src_m = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', block)
         roots_m = re.search(r'(?s)roots\s*=\s*\[(.*?)\]', block)
@@ -4418,17 +4423,21 @@ def parse_lakefile_libs(lakefile_path=LEAN_ROOT / "lakefile.toml"):
                 "roots": re.findall(r'"([^"]+)"', roots_m.group(1)) if roots_m else [],
                 "globs": re.findall(r'"([^"]+)"', globs_m.group(1)) if globs_m else [],
             }
+    if not libs:
+        raise VerificationError(f"no [[lean_lib]] entries found in {lakefile_path}")
     return libs
 
 
 def load_lean_architecture(arch_path=LEAN_ROOT / "lean-architecture.json"):
     if not arch_path.is_file():
-        return {}
+        raise VerificationError(f"missing lean-architecture.json: {arch_path}")
     try:
         data = json.loads(arch_path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
-        return {}
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        raise VerificationError(f"failed to parse lean-architecture.json ({arch_path}): {exc}") from exc
+    if not isinstance(data, dict):
+        raise VerificationError(f"lean-architecture.json must decode to a JSON object: {arch_path}")
+    return data
 
 
 def discover_tamper_tests(becoming_dir=HERE):
@@ -4441,28 +4450,41 @@ def discover_tamper_tests(becoming_dir=HERE):
 
 def discover_spine_graph(index, lean_root=LEAN_ROOT):
     """Derive foundation, L0 kernel, core, and ring modules dynamically from `lakefile.toml`,
-    `lean-architecture.json`, and `Becoming.lean` imports instead of static lists."""
+    `lean-architecture.json`, and `Becoming.lean` imports without static fallbacks."""
     libs = parse_lakefile_libs(lean_root / "lakefile.toml")
     arch = load_lean_architecture(lean_root / "lean-architecture.json")
 
-    l1_libs = ((arch.get("layers") or {}).get("L1-discrete") or {}).get("lake_libs") or []
+    layers = arch.get("layers")
+    l1_layer = layers.get("L1-discrete") if isinstance(layers, dict) else None
+    l1_libs = l1_layer.get("lake_libs") if isinstance(l1_layer, dict) else None
+    if not isinstance(l1_libs, list) or not l1_libs:
+        raise VerificationError(
+            f"lean-architecture.json missing layers['L1-discrete'].lake_libs in {lean_root}"
+        )
     foundation = [lib for lib in l1_libs if lib not in {"Becoming", "BecomingKernel", "BecomingSpine"}]
     if not foundation:
-        foundation = list(FOUNDATION)
+        raise VerificationError(
+            f"lean-architecture.json layers['L1-discrete'].lake_libs yielded no foundation modules in {lean_root}"
+        )
 
-    kernel_roots = (libs.get("BecomingKernel") or {}).get("roots") or []
-    if kernel_roots and all(r in index for r in kernel_roots):
-        kernel = closure(index, kernel_roots)
-    else:
-        kernel = list(arch.get("kernel_modules") or KERNEL)
+    kernel_entry = libs.get("BecomingKernel")
+    kernel_roots = kernel_entry.get("roots") if isinstance(kernel_entry, dict) else None
+    if not isinstance(kernel_roots, list) or not kernel_roots:
+        raise VerificationError(f"lakefile.toml missing BecomingKernel roots in {lean_root}")
+    missing_kernel = [r for r in kernel_roots if r not in index]
+    if missing_kernel:
+        raise VerificationError(f"BecomingKernel roots missing from module index: {missing_kernel}")
+    kernel = closure(index, kernel_roots)
 
-    becoming_roots = (libs.get("Becoming") or {}).get("roots") or ["Becoming"]
+    becoming_entry = libs.get("Becoming")
+    becoming_roots = becoming_entry.get("roots") if isinstance(becoming_entry, dict) else None
+    if not isinstance(becoming_roots, list) or not becoming_roots:
+        raise VerificationError(f"lakefile.toml missing Becoming roots in {lean_root}")
+    missing_becoming = [r for r in becoming_roots if r not in index]
+    if missing_becoming:
+        raise VerificationError(f"Becoming roots missing from module index: {missing_becoming}")
     full_closure = closure(index, becoming_roots)
-    becoming_imports = (
-        imports_of(index[becoming_roots[0]][0].read_bytes())
-        if becoming_roots and becoming_roots[0] in index
-        else []
-    )
+    becoming_imports = imports_of(index[becoming_roots[0]][0].read_bytes())
 
     foundation_set = set(foundation)
     instances = [m for m in INSTANCES if m in full_closure]
@@ -4474,6 +4496,7 @@ def discover_spine_graph(index, lean_root=LEAN_ROOT):
     spine = core + ring + list(BRIDGE)
     pure = foundation + core + ring
     checked = spine + list(PERIPHERY_JOINS)
+    tamper_dir = HERE if lean_root == LEAN_ROOT else (lean_root / "becoming")
 
     return {
         "lakefile_libs": sorted(libs),
@@ -4490,7 +4513,7 @@ def discover_spine_graph(index, lean_root=LEAN_ROOT):
         "pure": pure,
         "full_closure": full_closure,
         "becoming_imports": becoming_imports,
-        "tamper_tests": discover_tamper_tests(HERE),
+        "tamper_tests": discover_tamper_tests(tamper_dir),
         "static_core_matches_dynamic": set(core) == set(CORE),
     }
 

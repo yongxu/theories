@@ -11,8 +11,17 @@ import sys
 from pathlib import Path
 
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+_TOOLS_DIR: Path = Path(__file__).resolve().parent
+_repo_str: str = str(REPO_ROOT)
+_cwd: Path = Path.cwd().resolve()
+sys.path[:] = [
+    _repo_str,
+    *[
+        p
+        for p in sys.path
+        if p != _repo_str and (Path(p).resolve() if p else _cwd) != _TOOLS_DIR
+    ],
+]
 
 from daoli.daoli_cli import (  # noqa: E402, F401
     AUDIT_SUBCOMMANDS,

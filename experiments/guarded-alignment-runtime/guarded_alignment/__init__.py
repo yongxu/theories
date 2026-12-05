@@ -9,9 +9,14 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 import daoli as _daoli  # noqa: E402
-from daoli import *  # noqa: F401, F403, E402
 
-__all__ = list(getattr(_daoli, "__all__", ()))
+if hasattr(_daoli, "__all__"):
+    from daoli import *  # noqa: F401, F403, E402
+    __all__ = list(_daoli.__all__)
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(getattr(_daoli, "__all__", ())))
 
 
 def __getattr__(name: str):
