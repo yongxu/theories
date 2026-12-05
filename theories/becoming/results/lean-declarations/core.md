@@ -1911,7 +1911,7 @@ Imports: `OperationalSpace.Base`, `QuantumOperatorLayer.PureMarginalFactorizatio
 | [Daoli.NativePeriphery.«正渠不增距»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L179) | 179 |
 | [Daoli.NativePeriphery.«不对易混态不可传»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L187) | 187 |
 | [Daoli.NativePeriphery.«对易即相通»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L200) | 200 |
-| [Daoli.NativePeriphery.«非易实证»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L205) | 205 |
+| [Daoli.NativePeriphery.«非对易实证»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L205) | 205 |
 | [Daoli.NativePeriphery.«无差确可挽»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L209) | 209 |
 | [Daoli.NativePeriphery.«险差即熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L220) | 220 |
 | [Daoli.NativePeriphery.«自由能即相对熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L226) | 226 |
@@ -1923,7 +1923,7 @@ Definitions and types:
 
 - `abbrev` [Daoli.NativePeriphery.«距»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L38) (L38)
 - `abbrev` [Daoli.NativePeriphery.«渠»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L43) (L43)
-- `abbrev` [Daoli.NativePeriphery.«易»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L50) (L50)
+- `abbrev` [Daoli.NativePeriphery.«对易»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L50) (L50)
 - `abbrev` [Daoli.NativePeriphery.«挽»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L54) (L54)
 - `abbrev` [Daoli.NativePeriphery.«熵»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L60) (L60)
 - `abbrev` [Daoli.NativePeriphery.«潜»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean#L64) (L64)
