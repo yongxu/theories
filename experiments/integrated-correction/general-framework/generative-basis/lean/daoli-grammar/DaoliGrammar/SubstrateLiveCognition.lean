@@ -44,16 +44,22 @@ structure PartitionBurden where
 def PartitionBurden.totalBurden (c : PartitionBurden) : Nat :=
   c.blindnessBurden + c.reprBurden
 
-/-- 1. Surprise split on a quotient fiber refutes any static summary classifier. -/
+/-- 1. Surprise split on a quotient fiber refutes any static summary classifier,
+derived directly from `Becoming.Kernel.Modal.merged_refutes_judge`. -/
 theorem surprise_witnesses_blindness {S : Type u} {Q : Type v}
     (ctx : CogCtx S Q) {s₁ s₂ : S}
     (hMerge : ctx.proj s₁ = ctx.proj s₂)
     (hG₁ : ctx.guard s₁) (hNG₂ : ¬ ctx.guard s₂) (C : Q → Prop) :
-    ¬ (∀ s : S, C (ctx.proj s) ↔ ctx.guard s) := by
-  intro hIff
-  have hC₁ : C (ctx.proj s₁) := (hIff s₁).mpr hG₁
-  have hC₂ : C (ctx.proj s₂) := Eq.subst hMerge hC₁
-  exact hNG₂ ((hIff s₂).mp hC₂)
+    ¬ (∀ s : S, C (ctx.proj s) ↔ ctx.guard s) :=
+  fun hClf =>
+    Becoming.Kernel.Modal.merged_refutes_judge
+      (reads := fun (a b : PLift Prop) => a.down ↔ b.down)
+      (same := fun (a b : PLift Prop) => a.down ↔ b.down)
+      (fun _ _ _ ha hb => ha.symm.trans hb)
+      (D := fun _ => True) (q := ctx.proj) (f := fun s => PLift.up (ctx.guard s))
+      (s := s₁) (t := s₂) trivial trivial hMerge
+      (fun hIff => hNG₂ (hIff.mp hG₁))
+      ⟨fun q => PLift.up (C q), fun u _ => hClf u⟩
 
 /-- 2. Surprise-driven refinement splits the blind fiber and separates `s₁` from `s₂`. -/
 theorem refine_splits_blind_fiber {S : Type u} {Q : Type v}
@@ -79,8 +85,8 @@ theorem revocable_expansion_preserves_pullback {Q : Type u} {Q' : Type v}
         VClosed stepQ P →
         VClosed (fun a b => stepQ (E.retract a) (E.retract b)) (fun a => P (E.retract a)) := by
   refine ⟨fun q => by rw [E.retract_embed q], ?_⟩
-  intro stepQ hClosed a b hStep hPa
-  exact hClosed (E.retract a) (E.retract b) hStep hPa
+  intro stepQ hClosed a hPa b hStep
+  exact hClosed (E.retract a) hPa (E.retract b) hStep
 
 /-- 4. Burden-bounded sweet-spot partition outperforms both over-coarse and over-fine extremes. -/
 theorem sweet_spot_dominates_extremes (budget : Nat)

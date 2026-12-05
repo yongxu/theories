@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import DaoliGrammar.Substrate
 import DaoliGrammar.FormalChinese.ExecutableContract
 
 /-!
@@ -191,27 +192,14 @@ theorem xray_dichotomy (c : LoweringCandidate) :
 
 /-! ## 2. Symbol-to-World Boundary: Firewall 1 (Empirical) & Firewall 2 (Normative) -/
 
-/-- Structural `Nat` boolean `≤` helper (`0` axioms). -/
-def natBle : Nat → Nat → Bool
-  | 0, _ => true
-  | _ + 1, 0 => false
-  | m + 1, n + 1 => natBle m n
+/-- Structural `Nat` boolean `≤` helper aliased onto `CognitiveSubstrate.natLe` (`0` axioms). -/
+abbrev natBle : Nat → Nat → Bool := CognitiveSubstrate.natLe
 
-theorem natBle_true_of_le {a b : Nat} (h : a ≤ b) : natBle a b = true := by
-  induction a generalizing b with
-  | zero => rfl
-  | succ m ih =>
-    cases b with
-    | zero => cases Nat.not_succ_le_zero m h
-    | succ n => exact ih (Nat.le_of_succ_le_succ h)
+theorem natBle_true_of_le {a b : Nat} (h : a ≤ b) : natBle a b = true :=
+  (CognitiveSubstrate.natLe_true_iff_le a b).mpr h
 
-theorem le_of_natBle_true {a b : Nat} (h : natBle a b = true) : a ≤ b := by
-  induction a generalizing b with
-  | zero => exact Nat.zero_le b
-  | succ m ih =>
-    cases b with
-    | zero => cases h
-    | succ n => exact Nat.succ_le_succ (ih h)
+theorem le_of_natBle_true {a b : Nat} (h : natBle a b = true) : a ≤ b :=
+  (CognitiveSubstrate.natLe_true_iff_le a b).mp h
 
 /-- Constructive `List Bool` finite sensor prefix over `0..T`. -/
 def takeSensorPrefix : Nat → (Nat → Bool) → List Bool

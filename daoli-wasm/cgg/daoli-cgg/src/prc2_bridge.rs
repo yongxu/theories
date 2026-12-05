@@ -7,8 +7,54 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::checker;
-use crate::ir::{CGGExpr, CheckReport, Diagnostic, RoleSlot, Taint};
+use crate::ir::{CGGExpr, CheckReport, Diagnostic, RedupMode, RoleSlot, SenseTag, Taint, Wall3Generator};
 use crate::json::Value;
+
+/// Converged Wall 3 compositional algebra tag (replacing `C1-C8`, aligned with M2/M3A).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Wall3AlgebraCtor {
+    K1App,
+    K2Refine,
+    K3Sym,
+    K4Quot,
+    K5Fix,
+    K6aFw1,
+    K6bFw2,
+    K6cWall4,
+    IdiomDrift,
+    UnmappedYet,
+}
+
+impl Wall3AlgebraCtor {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::K1App => "K1_App",
+            Self::K2Refine => "K2_Refine",
+            Self::K3Sym => "K3_Sym",
+            Self::K4Quot => "K4_Quot",
+            Self::K5Fix => "K5_Fix",
+            Self::K6aFw1 => "K6a_FW1",
+            Self::K6bFw2 => "K6b_FW2",
+            Self::K6cWall4 => "K6c_Wall4",
+            Self::IdiomDrift => "idiom_drift",
+            Self::UnmappedYet => "unmapped_yet",
+        }
+    }
+
+    pub fn generator(self) -> Option<Wall3Generator> {
+        match self {
+            Self::K1App => Some(Wall3Generator::K1),
+            Self::K2Refine => Some(Wall3Generator::K2),
+            Self::K3Sym => Some(Wall3Generator::K3),
+            Self::K4Quot => Some(Wall3Generator::K4),
+            Self::K5Fix => Some(Wall3Generator::K5),
+            Self::K6aFw1 => Some(Wall3Generator::K6a),
+            Self::K6bFw2 => Some(Wall3Generator::K6b),
+            Self::K6cWall4 => Some(Wall3Generator::K6c),
+            Self::IdiomDrift | Self::UnmappedYet => None,
+        }
+    }
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PRC2Constr {
@@ -38,6 +84,15 @@ impl PRC2Constr {
             Self::SubjectPred => "subject_pred",
             Self::Resultative => "resultative",
             Self::Coordinate => "coordinate",
+        }
+    }
+
+    pub fn wall3_ctor(self) -> Wall3AlgebraCtor {
+        match self {
+            Self::Modify => Wall3AlgebraCtor::K2Refine,
+            Self::Object | Self::SubjectPred => Wall3AlgebraCtor::K1App,
+            Self::Resultative => Wall3AlgebraCtor::K4Quot,
+            Self::Coordinate => Wall3AlgebraCtor::K3Sym,
         }
     }
 }
@@ -300,4 +355,240 @@ pub fn migration_summary_json() -> Value {
         ("schema", Value::from("cgg-prc2-migration-v1")),
         ("upgrades", Value::Array(mappings)),
     ])
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Wall3CompoundEntry {
+    pub compound: String,
+    pub algebra_ctor: Wall3AlgebraCtor,
+    pub expr: CGGExpr,
+    pub check_report: CheckReport,
+}
+
+/// Resolve converged Wall 3 compounds onto `K_1..K_5 + K_6a/b/c`, `unmapped_yet` (`如`),
+/// and `idiom_drift` (`东西`, `马上`), rejecting unsplit `当` (`E-CGG-FW2-DANG-LEAK`).
+pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diagnostic> {
+    let (algebra_ctor, expr) = match compound {
+        "蜂蜜" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::Restrict {
+                domain: Box::new(root("蜂")),
+                body: Box::new(root("蜜")),
+            },
+        ),
+        "蜜蜂" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::Restrict {
+                domain: Box::new(root("蜜")),
+                body: Box::new(root("蜂")),
+            },
+        ),
+        "爱情[S1]" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::Guard {
+                pred: Box::new(root("IsNonPossessiveLove")),
+                base: Box::new(root("情")),
+            },
+        ),
+        "爱情[S3]" => (
+            Wall3AlgebraCtor::K6bFw2,
+            CGGExpr::OfferNode {
+                id: 1,
+                label: String::from("爱情"),
+                has_body: false,
+                has_lean_anchors: false,
+            },
+        ),
+        "友情[S1]" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::Guard {
+                pred: Box::new(root("CoRegulation")),
+                base: Box::new(root("情")),
+            },
+        ),
+        "有情" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::RoleApp {
+                role: RoleSlot::Domain,
+                fn_expr: Box::new(root("有")),
+                arg: Box::new(root("情")),
+            },
+        ),
+        "无情" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::RoleApp {
+                role: RoleSlot::Domain,
+                fn_expr: Box::new(root("无")),
+                arg: Box::new(root("情")),
+            },
+        ),
+        "非闭" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::Not(Box::new(root("闭"))),
+        ),
+        "界盲" => (
+            Wall3AlgebraCtor::K4Quot,
+            CGGExpr::QuotPack {
+                proj: String::from("界盲"),
+                inner: Box::new(root("界")),
+            },
+        ),
+        "假如" => (
+            Wall3AlgebraCtor::UnmappedYet,
+            CGGExpr::UnmappedFrame {
+                left: Box::new(root("假")),
+                right: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+            },
+        ),
+        "如果" => (
+            Wall3AlgebraCtor::UnmappedYet,
+            CGGExpr::UnmappedFrame {
+                left: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+                right: Box::new(root("果")),
+            },
+        ),
+        "如何" => (
+            Wall3AlgebraCtor::UnmappedYet,
+            CGGExpr::UnmappedFrame {
+                left: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+                right: Box::new(root("何")),
+            },
+        ),
+        "如" => (
+            Wall3AlgebraCtor::UnmappedYet,
+            CGGExpr::UnmappedYet {
+                glyph: String::from("如"),
+            },
+        ),
+        "所生" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::CodProj(Box::new(root("生"))),
+        ),
+        "能生" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::DomProj(Box::new(root("生"))),
+        ),
+        "观者" => (
+            Wall3AlgebraCtor::K2Refine,
+            CGGExpr::Bearer(Box::new(root("观"))),
+        ),
+        "相生" => (
+            Wall3AlgebraCtor::K3Sym,
+            CGGExpr::Mutual(Box::new(root("生"))),
+        ),
+        "互补" => (
+            Wall3AlgebraCtor::K3Sym,
+            CGGExpr::Mutual(Box::new(root("补"))),
+        ),
+        "储耗" => (
+            Wall3AlgebraCtor::K3Sym,
+            CGGExpr::Prod(Box::new(root("储")), Box::new(root("耗"))),
+        ),
+        "步步" => (
+            Wall3AlgebraCtor::K5Fix,
+            CGGExpr::Redup {
+                mode: RedupMode::TraceInd,
+                inner: Box::new(root("步")),
+            },
+        ),
+        "生生" | "生生[S3]" => (
+            Wall3AlgebraCtor::K6bFw2,
+            CGGExpr::Redup {
+                mode: RedupMode::GfpRenewal,
+                inner: Box::new(CGGExpr::Root {
+                    name: String::from("生"),
+                    taint: Taint::s3_offer(1),
+                }),
+            },
+        ),
+        "生之" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::RoleApp {
+                role: RoleSlot::Patient,
+                fn_expr: Box::new(root("生")),
+                arg: Box::new(root("之")),
+            },
+        ),
+        "当@即" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::SenseApp {
+                sense: SenseTag::DangJi,
+                args: alloc::vec![],
+            },
+        ),
+        "当@今" => (
+            Wall3AlgebraCtor::K4Quot,
+            CGGExpr::SenseApp {
+                sense: SenseTag::DangJin,
+                args: alloc::vec![],
+            },
+        ),
+        "当@应" => (
+            Wall3AlgebraCtor::K6bFw2,
+            CGGExpr::SenseApp {
+                sense: SenseTag::DangYing,
+                args: alloc::vec![],
+            },
+        ),
+        "否则" => (
+            Wall3AlgebraCtor::K1App,
+            CGGExpr::Implies(
+                Box::new(CGGExpr::Not(Box::new(root("然")))),
+                Box::new(root("则")),
+            ),
+        ),
+        "东西" => (
+            Wall3AlgebraCtor::IdiomDrift,
+            CGGExpr::IdiomDrift {
+                word: String::from("东西"),
+                coord: String::from("domain_entity_carrier"),
+            },
+        ),
+        "马上" => (
+            Wall3AlgebraCtor::IdiomDrift,
+            CGGExpr::IdiomDrift {
+                word: String::from("马上"),
+                coord: String::from("temporal_immediate"),
+            },
+        ),
+        "左右" => (
+            Wall3AlgebraCtor::IdiomDrift,
+            CGGExpr::IdiomDrift {
+                word: String::from("左右"),
+                coord: String::from("approx_neighborhood"),
+            },
+        ),
+        "当" | "当且仅当" => {
+            return Err(Diagnostic::err(
+                "E-CGG-FW2-DANG-LEAK",
+                format!("Unsplit `{compound}` rejected; split into 即 / 今 / 应"),
+            ));
+        }
+        _ => {
+            return Err(Diagnostic::err(
+                "E-CGG-ILL-TYPED",
+                format!("No Wall 3 compositional parse for `{compound}`"),
+            ));
+        }
+    };
+    let check_report = checker::check(&expr);
+    if !check_report.ok {
+        return Err(check_report
+            .errors
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| Diagnostic::err("E-CGG-ILL-TYPED", "Check failed")));
+    }
+    Ok(Wall3CompoundEntry {
+        compound: String::from(compound),
+        algebra_ctor,
+        expr,
+        check_report,
+    })
 }

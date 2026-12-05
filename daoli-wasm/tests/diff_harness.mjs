@@ -46,7 +46,7 @@ for (const file of files(casesDir).sort()) {
 }
 check('Phase 3 and frozen corpus inventory', () => {
   assert.deepEqual(prc1Groups, {main: 50, holdout: 10, phase3_fresh: 7});
-  assert.equal(prc2, 132);
+  assert.equal(prc2, 146);
   assert.equal(prc3, 15);
 });
 // Compare the complete architectural report with the frozen Python evaluator.

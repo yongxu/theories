@@ -557,6 +557,58 @@ impl Parser {
                 Box::new(CGGExpr::CodProj(Box::new(root("生")))),
             )),
             "生化" => Some(CGGExpr::Prod(Box::new(root("生")), Box::new(root("化")))),
+            // W3F1 M2/M3A Rule 2 unmapped_yet, idiom_drift, closed-vocab 否则, and Wall 3 compounds:
+            "如" => Some(CGGExpr::UnmappedYet {
+                glyph: String::from("如"),
+            }),
+            "假如" => Some(CGGExpr::UnmappedFrame {
+                left: Box::new(root("假")),
+                right: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+            }),
+            "如果" => Some(CGGExpr::UnmappedFrame {
+                left: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+                right: Box::new(root("果")),
+            }),
+            "如何" => Some(CGGExpr::UnmappedFrame {
+                left: Box::new(CGGExpr::UnmappedYet {
+                    glyph: String::from("如"),
+                }),
+                right: Box::new(root("何")),
+            }),
+            "东西" => Some(CGGExpr::IdiomDrift {
+                word: String::from("东西"),
+                coord: String::from("domain_entity_carrier"),
+            }),
+            "马上" => Some(CGGExpr::IdiomDrift {
+                word: String::from("马上"),
+                coord: String::from("temporal_immediate"),
+            }),
+            "左右" => Some(CGGExpr::IdiomDrift {
+                word: String::from("左右"),
+                coord: String::from("approx_neighborhood"),
+            }),
+            "否则" => Some(CGGExpr::Implies(
+                Box::new(CGGExpr::Not(Box::new(root("然")))),
+                Box::new(root("则")),
+            )),
+            "当" | "当且仅当" => Some(CGGExpr::UnsplitDangClaim {
+                token: String::from(word),
+            }),
+            "界盲" => Some(CGGExpr::QuotPack {
+                proj: String::from("界盲"),
+                inner: Box::new(root("界")),
+            }),
+            "储耗" => Some(CGGExpr::Prod(Box::new(root("储")), Box::new(root("耗")))),
+            "观者" => Some(CGGExpr::Bearer(Box::new(root("观")))),
+            "生之" => Some(CGGExpr::RoleApp {
+                role: RoleSlot::Patient,
+                fn_expr: Box::new(root("生")),
+                arg: Box::new(root("之")),
+            }),
             _ => {
                 let mut chs = word.chars();
                 let first = chs.next()?;
@@ -1041,14 +1093,111 @@ impl Parser {
                         predicates,
                     })
                 }
-                "止" | "若" | "Zhi" | "zhi" | "Ruo" | "ruo" | "Zhe" | "zhe" | "Neng" | "neng"
+                "止" | "若" | "用" | "读" | "引" | "假" | "当" | "Zhi" | "zhi" | "Ruo"
+                | "ruo" | "Zhe" | "zhe" | "Neng" | "neng" | "Yong" | "yong" | "Du" | "du"
+                | "Yin" | "yin" | "Jia" | "jia" | "Dang" | "dang"
                     if *self.peek() == TokKind::At =>
                 {
                     self.parse_sense_after_at(&kw, depth)
                 }
+                "quote" | "Quote" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let src_level = self.expect_u32()?;
+                    self.expect(&TokKind::Comma)?;
+                    let tgt_level = self.expect_u32()?;
+                    self.expect(&TokKind::RBracket)?;
+                    let body = self.parse_paren1(depth)?;
+                    Ok(CGGExpr::QuoteGate {
+                        src_level,
+                        tgt_level,
+                        body: Box::new(body),
+                    })
+                }
+                "称" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let src_level = self.expect_u32()?;
+                    if *self.peek() == TokKind::Comma {
+                        self.bump();
+                        let tgt_level = self.expect_u32()?;
+                        self.expect(&TokKind::RBracket)?;
+                        let body = self.parse_paren1(depth)?;
+                        Ok(CGGExpr::QuoteGate {
+                            src_level,
+                            tgt_level,
+                            body: Box::new(body),
+                        })
+                    } else {
+                        self.expect(&TokKind::RBracket)?;
+                        self.expect(&TokKind::LParen)?;
+                        match self.expect_ident()?.as_str() {
+                            "曰" => {}
+                            other => {
+                                return Err(Diagnostic::err(
+                                    "E-CGG-SYNTAX",
+                                    format!("Expected `曰`, got `{other}`"),
+                                ))
+                            }
+                        }
+                        self.expect(&TokKind::LBracket)?;
+                        let tgt_level = self.expect_u32()?;
+                        self.expect(&TokKind::RBracket)?;
+                        let body = self.parse_paren1(depth)?;
+                        self.expect(&TokKind::RParen)?;
+                        Ok(CGGExpr::QuoteGate {
+                            src_level,
+                            tgt_level,
+                            body: Box::new(body),
+                        })
+                    }
+                }
+                "unmapped_yet" | "UnmappedYet" | "未映射" => {
+                    self.expect(&TokKind::LParen)?;
+                    let glyph = self.expect_ident()?;
+                    self.expect(&TokKind::RParen)?;
+                    Ok(CGGExpr::UnmappedYet { glyph })
+                }
+                "unmapped_frame" | "UnmappedFrame" | "未映构" => {
+                    let (left, right) = self.parse_paren2(depth)?;
+                    Ok(CGGExpr::UnmappedFrame {
+                        left: Box::new(left),
+                        right: Box::new(right),
+                    })
+                }
+                "idiom_drift" | "IdiomDrift" | "习语" => {
+                    self.expect(&TokKind::LBracket)?;
+                    let coord = self.expect_ident()?;
+                    self.expect(&TokKind::RBracket)?;
+                    self.expect(&TokKind::LParen)?;
+                    let word = self.expect_ident()?;
+                    self.expect(&TokKind::RParen)?;
+                    Ok(CGGExpr::IdiomDrift { word, coord })
+                }
+                "unsplit_dang" | "UnsplitDang" => {
+                    self.expect(&TokKind::LParen)?;
+                    let token = self.expect_ident()?;
+                    self.expect(&TokKind::RParen)?;
+                    Ok(CGGExpr::UnsplitDangClaim { token })
+                }
                 _ => {
                     if *self.peek() == TokKind::At {
                         return self.parse_sense_after_at(&kw, depth);
+                    }
+                    let taint_opt = if *self.peek() == TokKind::LBracket {
+                        Some(self.parse_taint_bracket()?)
+                    } else {
+                        None
+                    };
+                    if let Some(taint) = taint_opt {
+                        if self.lang == SurfaceLang::Zh && kw == "生生" {
+                            return Ok(CGGExpr::Redup {
+                                mode: RedupMode::GfpRenewal,
+                                inner: Box::new(CGGExpr::Root {
+                                    name: String::from("生"),
+                                    taint,
+                                }),
+                            });
+                        }
+                        return Ok(CGGExpr::Root { name: kw, taint });
                     }
                     let base = if self.lang == SurfaceLang::Zh {
                         self.expand_zh_morphology(&kw).unwrap_or_else(|| CGGExpr::Root {
@@ -1501,6 +1650,68 @@ pub fn print(lang: SurfaceLang, expr: &CGGExpr) -> String {
             let subs: Vec<String> = subjects.iter().map(|s| print(lang, s)).collect();
             let preds: Vec<String> = predicates.iter().map(|p| print(lang, p)).collect();
             format!("{kw}([{}], [{}])", subs.join(", "), preds.join(", "))
+        }
+        (
+            SurfaceLang::Zh,
+            CGGExpr::QuoteGate {
+                src_level,
+                tgt_level,
+                body,
+            },
+        ) => {
+            format!("称[{src_level}](曰[{tgt_level}]({}))", print(lang, body))
+        }
+        (
+            SurfaceLang::Math,
+            CGGExpr::QuoteGate {
+                src_level,
+                tgt_level,
+                body,
+            },
+        ) => {
+            format!("Quote[{src_level}, {tgt_level}]({})", print(lang, body))
+        }
+        (
+            SurfaceLang::Ascii,
+            CGGExpr::QuoteGate {
+                src_level,
+                tgt_level,
+                body,
+            },
+        ) => {
+            format!("quote[{src_level}, {tgt_level}]({})", print(lang, body))
+        }
+        (SurfaceLang::Zh, CGGExpr::UnmappedYet { glyph }) => {
+            if glyph == "如" {
+                glyph.clone()
+            } else {
+                format!("未映射({glyph})")
+            }
+        }
+        (SurfaceLang::Math, CGGExpr::UnmappedYet { glyph }) => format!("UnmappedYet({glyph})"),
+        (SurfaceLang::Ascii, CGGExpr::UnmappedYet { glyph }) => format!("unmapped_yet({glyph})"),
+        (_, CGGExpr::UnmappedFrame { left, right }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "unmapped_frame",
+                SurfaceLang::Math => "UnmappedFrame",
+                SurfaceLang::Zh => "未映构",
+            };
+            format!("{kw}({}, {})", print(lang, left), print(lang, right))
+        }
+        (_, CGGExpr::IdiomDrift { word, coord }) => {
+            let kw = match lang {
+                SurfaceLang::Ascii => "idiom_drift",
+                SurfaceLang::Math => "IdiomDrift",
+                SurfaceLang::Zh => "习语",
+            };
+            format!("{kw}[{coord}]({word})")
+        }
+        (SurfaceLang::Zh, CGGExpr::UnsplitDangClaim { token }) => token.clone(),
+        (SurfaceLang::Math, CGGExpr::UnsplitDangClaim { token }) => {
+            format!("UnsplitDang({token})")
+        }
+        (SurfaceLang::Ascii, CGGExpr::UnsplitDangClaim { token }) => {
+            format!("unsplit_dang({token})")
         }
     }
 }

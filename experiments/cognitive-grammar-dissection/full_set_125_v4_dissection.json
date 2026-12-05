@@ -71,7 +71,20 @@
       "wall_or_absorption_note": "Constructs an explicit separation witness between two concrete Run process traces (fromOne vs antichain) at t = 0 on (· = 0) over the sum formsOrContinues. Hits W7_WITNESS_CONSTRUCTION via bespoke concrete trace/inductive construction.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Concrete 2-trace process separation gadget (`fromOne` vs `antichain` at t=0): domain existence witness rather than a missing general grammar primitive."
+      "v4_note": "Concrete 2-trace process separation gadget (`fromOne` vs `antichain` at t=0): domain existence witness rather than a missing general grammar primitive.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#003",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.RangeIncludes",
+          "CognitiveSubstrate.RangeWidens",
+          "CognitiveSubstrate.rangeWidens_coproduct",
+          "CognitiveSubstrate.fromOne_coproduct_widening_witness"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Coproduct range widening (`RangeWidens A r₁ r₂ → RangeIncludes B r₁ r₂ → RangeWidens (Sum.elim A B) r₁ r₂`) paired with the honest 1-node `fromOne` vs `antichain` widening witness (`fromOne_coproduct_widening_witness`)."
+      }
     },
     {
       "global_index": 4,
@@ -124,7 +137,20 @@
       "wall_or_absorption_note": "Constructs a NaturalLabelling bijection (front/back inverse pair) over [∀ a b, Decidable (c.prec a b)] and c.Ordered while separating j < x. Hits W1_DEPENDENT_TELESCOPE and W8_META_CONJUNCTION_OR_BRIDGE due to decidable-order bijection packaging.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Concrete `Causet.NaturalLabelling` ordered bijection separating j < x under finite decidable poset structure."
+      "v4_note": "Concrete `Causet.NaturalLabelling` ordered bijection separating j < x under finite decidable poset structure.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#005",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.countTruePrefix",
+          "CognitiveSubstrate.countFalsePrefix",
+          "CognitiveSubstrate.frontPos",
+          "CognitiveSubstrate.stable_partition_front_extension"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Downward-closed stable-partition linear extension (`frontPos`): whenever `lt ⊆ (<)` is downward-closed under `p`, all `p`-true elements `< n` precede all `p`-false elements and `lt x y → frontPos p n x < frontPos p n y`."
+      }
     },
     {
       "global_index": 6,
@@ -147,7 +173,21 @@
       "wall_or_absorption_note": "Proves Ordered (trans, labelled, within) for the concrete 3-element Causet gadget linkIf p q parameterized by arbitrary p q : Prop via 9-way constructor case split. Hits W7_WITNESS_CONSTRUCTION as an explicit finite countermodel widget.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Concrete 3-element `linkIf p q` causet gadget proved Ordered via 9-way constructor case split."
+      "v4_note": "Concrete 3-element `linkIf p q` causet gadget proved Ordered via 9-way constructor case split.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#006",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.FinDAG",
+          "CognitiveSubstrate.FinDAG.ordered_of_strict_guarded_edges",
+          "CognitiveSubstrate.FinDAG.linkIf",
+          "CognitiveSubstrate.FinDAG.linkIf_ordered_cor",
+          "CognitiveSubstrate.FinDAG.third_ordered_cor"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Transitive strict rank-guarded closure (`Reach`) of conditional edge insertion `FinDAG.linkIf`, yielding full transitivity (`linkIf_ordered_cor.1`), irreflexive cycle-freedom (`linkIf_ordered_cor.2`), and transitive `third_ordered_cor`."
+      }
     },
     {
       "global_index": 7,
@@ -199,7 +239,21 @@
       "wall_or_absorption_note": "Verifies Rearranges Triple.joined 0 3 (pos x) (inv x) (pos y) for the explicit 6-constructor Word lookup table block x y using exhaustive cases x <;> cases y <;> decide. Hits W7_WITNESS_CONSTRUCTION.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Explicit 6-constructor `Word` lookup-table verification (`cases x <;> cases y <;> decide`) for braid/triple rearrangement."
+      "v4_note": "Explicit 6-constructor `Word` lookup-table verification (`cases x <;> cases y <;> decide`) for braid/triple rearrangement.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#008",
+        "resolution_kind": "VERIFIED_IRREDUCIBLE_CONCRETE_WITNESS",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.Fin3Word",
+          "CognitiveSubstrate.applySwaps3",
+          "CognitiveSubstrate.ValidSwaps3",
+          "CognitiveSubstrate.decide_in_swap_block",
+          "CognitiveSubstrate.cayley_block_rearranges_witness"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Preserves the finite 6-permutation Cayley rearrangement witness (`cayley_block_rearranges_witness` over `[1]`, `[0]`, `[1, 0]`) while reusing `memNat` (`decide_in_swap_block`) with zero duplicate helpers."
+      }
     },
     {
       "global_index": 9,
@@ -349,7 +403,20 @@
       "wall_or_absorption_note": "Reduces ParitySystem support over Gluing.Cycle.down n on dependent subtype e : ConflictPair a to endpoint XOR addParity (v e.1) (v e.2) = true. Hits W1_DEPENDENT_TELESCOPE (Fin n / ConflictPair coercion) and W8_META_CONJUNCTION_OR_BRIDGE (non-idempotent GF(2) XOR cancellation).",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Dependent `ConflictPair a` endpoint XOR reduction over cyclic gluing: dependent finite subtype wiring."
+      "v4_note": "Dependent `ConflictPair a` endpoint XOR reduction over cyclic gluing: dependent finite subtype wiring.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#014",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.sparseF2Dot",
+          "CognitiveSubstrate.sparseF2Dot_pair",
+          "CognitiveSubstrate.sparseF2Dot_xor_linear",
+          "CognitiveSubstrate.sparseF2Dot_zero_of_outside"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Sparse GF(2) conflict-parity inner product (`sparseF2Dot`), XOR-linearity (`sparseF2Dot_xor_linear`), disjoint-support vanishing (`sparseF2Dot_zero_of_outside`), and explicit 2-element support link `sparseF2Dot [i, j] v = Bool.xor (v i) (v j)` (`sparseF2Dot_pair`)."
+      }
     },
     {
       "global_index": 15,
@@ -504,7 +571,21 @@
       "wall_or_absorption_note": "Exhibits a revocable downgrade step (.upgrade 0 ...) in UnboundedAscendingEpochsWitness under 4 ≤ x () by assembling a 6-field EpochStep.upgrade certificate bundle (allow, anchor, cert 0, total 0, in_K, headroom). Hits W1_DEPENDENT_TELESCOPE, W6_MULTISTEP_CATALYTIC, and W7_WITNESS_CONSTRUCTION.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Concrete 6-field `EpochStep.upgrade` witness record (`UnboundedAscendingEpochsWitness`) constructed under `4 <= x ()`."
+      "v4_note": "Concrete 6-field `EpochStep.upgrade` witness record (`UnboundedAscendingEpochsWitness`) constructed under `4 <= x ()`.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#020",
+        "resolution_kind": "VERIFIED_IRREDUCIBLE_CONCRETE_WITNESS",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.HeadroomSpec",
+          "CognitiveSubstrate.HeadroomSpec.hasHeadroom",
+          "CognitiveSubstrate.HeadroomSpec.nonmonotone_downgrade",
+          "CognitiveSubstrate.unboundedEpochSpec",
+          "CognitiveSubstrate.openEnded_upgrade_down_witness"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Anchor-headroom non-monotone downgrade (`HeadroomSpec.nonmonotone_downgrade`: target epoch `e'` admits safe downgrade whenever `siteMargin e' ≤ siteMargin e` and `anchorPreserved`) paired with concrete `4 ≤ r` downgrade witness `openEnded_upgrade_down_witness`."
+      }
     },
     {
       "global_index": 21,
@@ -605,7 +686,18 @@
       "wall_or_absorption_note": "Biconditional equating BlanketAlike on 4-part state ⟨true, true, (), e⟩ up to step n + 2 with Web.AlikeThroughUpTo on truncated supply histories e - t up to n. Hits W7_WITNESS_CONSTRUCTION (concrete law/web pair) and W8_META_CONJUNCTION_OR_BRIDGE (n + 2 sensory threshold bridge).",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "4-part `BlanketAlike` vs `Web.AlikeThroughUpTo` truncated history biconditional on concrete supply witness."
+      "v4_note": "4-part `BlanketAlike` vs `Web.AlikeThroughUpTo` truncated history biconditional on concrete supply witness.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#024",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.SensorTrajectoryBridge",
+          "CognitiveSubstrate.SensorTrajectoryBridge.blanket_iff_through"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Horizon `n + 2` sensory trajectory agreement (`sensory (t + 1) = probe (ext t)`) iff pointwise `Becoming.Kernel.Modal.ContextEq` across `0 ≤ t ≤ n` external readouts (`specQ e ↔ probe e = true`)."
+      }
     },
     {
       "global_index": 25,
@@ -873,7 +965,20 @@
       "wall_or_absorption_note": "Concrete ω + 1 ordinal countermodel OmegaPlusOne.prec on Option Nat proving no covering link terminates at none because some (a + 1) always intervenes. Hits W7_WITNESS_CONSTRUCTION as an explicit infinite-order separation witness.",
       "v3_absorption_status": "UNCAPTURED_WALL",
       "v4_absorption_status": "IRREDUCIBLE_BESPOKE_WITNESS",
-      "v4_note": "Explicit `omega + 1` ordinal countermodel `OmegaPlusOne.prec` on `Option Nat`: domain countermodel witness."
+      "v4_note": "Explicit `omega + 1` ordinal countermodel `OmegaPlusOne.prec` on `Option Nat`: domain countermodel witness.",
+      "wall3_resolution": {
+        "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+        "id": "#035",
+        "resolution_kind": "UNIFIED_GENERAL_COMBINATOR",
+        "daoli_grammar_anchors": [
+          "CognitiveSubstrate.IsStrictCover",
+          "CognitiveSubstrate.DenseBelowNoCover",
+          "CognitiveSubstrate.omegaPrec",
+          "CognitiveSubstrate.omegaPlusOne_no_link_into_top"
+        ],
+        "axiom_profile": [],
+        "mechanism": "Local dense-below non-cover at a fixed target `top` (`∀ x, lt x top → ∃ z, lt x z ∧ lt z top` implies `∀ x, ¬ IsStrictCover lt x top`), verified on `Option Nat` (`ω + 1`) at `top = none` (`omegaPlusOne_no_link_into_top`)."
+      }
     },
     {
       "global_index": 36,
@@ -3183,7 +3288,7 @@
       "family": "CGG1_CognitiveGrammar",
       "file_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Metatheory.lean",
       "theorem": "exact_nominalization_iff_fiber_constant",
-      "line_start": 136,
+      "line_start": 72,
       "value_base_fiber": "boolAndBase",
       "phase_flags": {
         "Idempotent": true,
@@ -3210,7 +3315,7 @@
       "family": "CGG1_CognitiveGrammar",
       "file_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Metatheory.lean",
       "theorem": "memNat_true_of_append_right",
-      "line_start": 297,
+      "line_start": 212,
       "value_base_fiber": "boolAndBase",
       "phase_flags": {
         "Idempotent": true,
@@ -3236,7 +3341,7 @@
       "family": "CGG1_CognitiveGrammar",
       "file_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Metatheory.lean",
       "theorem": "taint_join_le_left",
-      "line_start": 397,
+      "line_start": 312,
       "value_base_fiber": "boolAndBase",
       "phase_flags": {
         "Idempotent": true,
@@ -3543,5 +3648,25 @@
       "v4_lean_anchor": "CognitiveSubstrate",
       "v4_note": "Absorbed in 0-axiom CognitiveSubstrate + Spec v1.1 U1..U8 surface combinators."
     }
-  ]
+  ],
+  "wall3_irreducible_8_resolution": {
+    "source": "experiments/wall3-fixed-point/irreducible_8_resolution.json",
+    "lean_target_module": "DaoliGrammar.ComputationFiber",
+    "axiom_profile": [],
+    "summary": {
+      "total_resolved": 8,
+      "unified_general_combinators": 6,
+      "verified_irreducible_concrete_witnesses_with_extracted_helpers": 2,
+      "ids": [
+        "#003",
+        "#005",
+        "#006",
+        "#008",
+        "#014",
+        "#020",
+        "#024",
+        "#035"
+      ]
+    }
+  }
 }

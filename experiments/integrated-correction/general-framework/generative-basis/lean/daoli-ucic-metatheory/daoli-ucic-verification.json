@@ -1,6 +1,6 @@
 {
   "bridge_module": "DaoliUCIC",
-  "build_output": "✔ [2/17] Built DaoliUCIC.LevelAlgebra (1.3s)\n✔ [3/17] Built DaoliUCIC.TaintLattice (1.5s)\n✔ [4/17] Built DaoliUCIC.AczelModel (1.3s)\n✔ [5/17] Built DaoliUCIC.Syntax (1.6s)\n✔ [6/17] Built DaoliUCIC.Typing (2.0s)\n✔ [7/17] Built DaoliUCIC.NonInterference (2.1s)\n✔ [8/17] Built DaoliUCIC.Soundness (62s)\n✔ [9/17] Built DaoliUCIC.Obstructions (7.6s)\n✔ [10/17] Built DaoliUCIC.ModelSoundness (10s)\n✔ [11/17] Built DaoliUCIC.Consistency (2.9s)\n✔ [12/17] Built DaoliUCIC.Plane1Closure (866ms)\n✔ [13/17] Built DaoliUCIC.TaggedSoundness (10s)\n✔ [14/17] Built DaoliUCIC.ClassicalConsistency (1.0s)\n✔ [15/17] Built DaoliUCIC.CarneiroSoundness (113s)\n✔ [16/17] Built DaoliUCIC (987ms)\nBuild completed successfully (17 jobs).\n",
+  "build_output": "Build completed successfully (17 jobs).\n",
   "carneiro_exported_theorems": [
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.cumulative",
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.pi_formation",
@@ -3073,5 +3073,5 @@
   "theorems": 1868,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "unsafe_declarations": 0,
-  "utc": "20261204T181848.493431Z"
+  "utc": "20261205T125123.719929Z"
 }

@@ -1,5 +1,5 @@
 {
-  "checks": 280,
+  "checks": 294,
   "prc1": 67,
   "prc1Groups": {
     "main": 50,
@@ -7,7 +7,7 @@
     "phase3_fresh": 7
   },
   "manifestEntries": 14,
-  "prc2": 132,
+  "prc2": 146,
   "prc3": 15,
   "failures": []
 }

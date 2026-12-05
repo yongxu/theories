@@ -668,6 +668,97 @@ class RoleSlot(IntEnum):
         raise KernelError("E-CERT-INVALID-TAG", f"CertInvalidTag {{ tag: {v} }}")
 
 
+# Read-only Wall 3 consumer metadata (matching M3A `UCICLowering.lean` `ConstId 1..23` & `RoleSlot` 23->11->8).
+# Frozen `DCERT\x01` verification rules above/below remain 100% unchanged.
+WALL3_COMBINATOR_SYMBOLS: Dict[int, Tuple[str, str]] = {
+    1: ("Core.Root", "leaf"),
+    2: ("K1.Pi", "K_1"),
+    3: ("K1.Lam", "K_1"),
+    4: ("K1.App", "K_1"),
+    5: ("K1.Let", "K_1"),
+    6: ("K2.SigmaRefine", "K_2"),
+    7: ("K2.Restrict", "K_2"),
+    8: ("K2.ProjDom", "K_2"),
+    9: ("K2.ProjCod", "K_2"),
+    10: ("K3.Prod", "K_3"),
+    11: ("K3.Meet", "K_3"),
+    12: ("K3.Swap", "K_3"),
+    13: ("K4.ContextEq", "K_4"),
+    14: ("K4.ExactSummary", "K_4"),
+    15: ("K4.FiberPin", "K_4"),
+    16: ("K4.OpSeq", "K_4"),
+    17: ("K5.Lfp", "K_5"),
+    18: ("K5.Gfp", "K_5"),
+    19: ("K5.Box", "K_5"),
+    20: ("K5.Reach", "K_5"),
+    21: ("K6a.MonitorFW1", "K_6a"),
+    22: ("K6b.OfferFW2", "K_6b"),
+    23: ("K6c.QuoteWall4", "K_6c"),
+}
+
+ROLE_SLOT_23_TO_11: Dict[str, str] = {
+    "subject": "subject",
+    "head": "subject",
+    "agent": "agent",
+    "src": "agent",
+    "left": "agent",
+    "patient": "patient",
+    "dst": "patient",
+    "right": "patient",
+    "arg": "patient",
+    "value": "patient",
+    "means": "means",
+    "target": "target",
+    "live": "context",
+    "ctx": "context",
+    "mod": "context",
+    "rel": "rel",
+    "step_rel": "rel",
+    "scale": "scale",
+    "domain": "domain",
+    "summary": "result",
+    "result": "result",
+    "pred": "body",
+    "body": "body",
+}
+
+ROLE_SLOT_11_TO_8: Dict[str, RoleSlot] = {
+    "body": RoleSlot.ANY,
+    "context": RoleSlot.PREMISE,
+    "agent": RoleSlot.WITNESS,
+    "domain": RoleSlot.DOMAIN,
+    "patient": RoleSlot.VALUE,
+    "means": RoleSlot.PROOF,
+    "target": RoleSlot.MOTIVE,
+    "result": RoleSlot.ELIM,
+    "subject": RoleSlot.DOMAIN,
+    "rel": RoleSlot.PREMISE,
+    "scale": RoleSlot.DOMAIN,
+}
+
+ROLE_SLOT_8_TO_11: Dict[RoleSlot, str] = {
+    RoleSlot.ANY: "body",
+    RoleSlot.PREMISE: "context",
+    RoleSlot.WITNESS: "agent",
+    RoleSlot.DOMAIN: "domain",
+    RoleSlot.VALUE: "patient",
+    RoleSlot.PROOF: "means",
+    RoleSlot.MOTIVE: "target",
+    RoleSlot.ELIM: "result",
+}
+
+
+def restore_role_slot_11(kernel_role: RoleSlot, sub_tag: str = "primary") -> str:
+    """Lossless restoration from `(RoleSlot, RoleSubTag)` back to all 11 CGG role slots."""
+    if kernel_role == RoleSlot.DOMAIN and sub_tag == "subjectSub":
+        return "subject"
+    if kernel_role == RoleSlot.PREMISE and sub_tag == "relSub":
+        return "rel"
+    if kernel_role == RoleSlot.DOMAIN and sub_tag == "scaleSub":
+        return "scale"
+    return ROLE_SLOT_8_TO_11[kernel_role]
+
+
 class TermKind(IntEnum):
     SORT = 0
     VAR = 1

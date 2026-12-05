@@ -2,13 +2,13 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 自动生成声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 2.6.0`）自动生成，并通过 **Check 17–19** 实时锁定 `12/12` Rosetta 槽位（`K1–K12` + `F1` + `F2`）、源码与 `#print axioms` 一致性（请勿手改）。
+> **Scope / 自动生成声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.0.0`）自动生成，并通过 **Check 17–19** 实时锁定 `12/12` Rosetta 槽位（`K1–K12` + `F1` + `F2`）、源码与 `#print axioms` 一致性（请勿手改）。
 
 ## 一、融洽而不封：统一符号底座与二维域格（理·用·向〔生〕·公）定位
 
-> **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。
+> **形式边界说明**：`«码换律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。
 
-1. **形式理域（`理`）· 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作算核声明）+ [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`），并由 [`check_daoli_native.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 执行静态禁词预检（`initialize`/`#eval`/`run_cmd`/`sorry`/`axiom`）与**分离编译输入**两进程核验（先以 `-DwarningAsError=true` 独立编译 `.olean`，再由另一 Lean 进程通过标准前端导入该 `.olean` 审计，避免共享 `FileMap`/输入缓冲：`58/58` 汉字原语 `abbrev` 精确集合闭锁与 `rfl` 全钉死 + `17` 条核心/防火墙/反排与旗舰合一裸类型钉死 + `61/61` 镜像 `rfl` 与 `Expr`/`levelParams` 全检 + `Lean.collectAxioms` 内核公理审计 + 候选模块独立传递导入闭集全审），锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `408` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层与内核常量表双锁硬禁规范立向（`向〔生〕`）定向字（`生 / 计 / 愿`）。
+1. **形式理域（`理`）· 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作算核声明）+ [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`），并由 [`check_daoli_native.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 执行静态禁词预检（`initialize`/`#eval`/`run_cmd`/`sorry`/`axiom`）与**分离编译输入**两进程核验（先以 `-DwarningAsError=true` 独立编译 `.olean`，再由另一 Lean 进程通过标准前端导入该 `.olean` 审计，避免共享 `FileMap`/输入缓冲：`58/58` 汉字原语 `abbrev` 精确集合闭锁与 `rfl` 全钉死 + `17` 条核心/防火墙/反排与旗舰合一裸类型钉死 + `61/61` 镜像 `rfl` 与 `Expr`/`levelParams` 全检 + `Lean.collectAxioms` 内核公理审计 + 候选模块独立传递导入闭集全审），锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `431` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层与内核常量表双锁硬禁规范立向（`向〔生〕`）定向字（`生 / 计 / 愿`）。
 2. **零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`6` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。
 3. **公共桥面（`公 ⇄`）· 双轨镜像**：全部 **`61`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。
 
@@ -17,7 +17,7 @@
 | 原生定理 | ASCII 镜像 | 类型 | 公理 | 精确证明内容与前提边界 |
 | :--- | :--- | :---: | :---: | :--- |
 | **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 由同一条 1 行定理 `«闭不推»` 分别实例化：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1 充要否定**（给定 `闭[«窗同» T] M` 与不可分好/坏轨对，排除充要分类，仍允许保守未拒）、**Firewall 2**（给定 `独[«律»]`、成立见证与同动力学反参量，否定蕴涵） |
-| **`«码易律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 沿互逆双射 `互逆[f, g]` 对 `(R, P, G)` 作拉回时，四项指定构造（`闭` / `及` / `核[守步]` / `同`）严格等价 |
+| **`«码换律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 沿互逆双射 `互逆[f, g]` 对 `(R, P, G)` 作拉回时，四项指定构造（`闭` / `及` / `核[守步]` / `同`）严格等价 |
 | **`«无实皆可推»`** | `vacuous_premise_entails_anything` | `native_proof` | `0` | 纯逻辑空前提坍塌（空谓词蕴涵任意谓词）与见证阻爆（存在逻辑见证则不蕴涵 `False`）；经验前提识别属 Rule 2 |
 | **`«通而不封»`** | `coherent_yet_unsealed` | `native_join` | `0` | 三条独立已证定理之合取封装（`«自指无全言»` ∧ `«宽界必分盲»` ∧ `«裕足开界无封»`），不另行宣称跨系统统一融洽定理 |
 | **`«四盾判真伪»`** | `four_gates_against_fake_symbol_systems` | `native_join` | `0` | 四条独立限制性定理之合取封装（`«无实皆可推»` ∧ `«自指无全言»` ∧ `«窗验不证全»` 充要否定 ∧ `«独不推义»`），非充分真理判据 |
@@ -67,7 +67,7 @@
 | 35 | `«谬证无全合»` | `contradicts_noGlobal` | `backend_bridge` | `K12` | `S.Contradicts ws → «无全合» S.support` |
 | 36 | `«及尽即自证»` | `lobAt_iff` | `backend_bridge` | `K12` | `(∀ P, 自证[R, P] x) ↔ (∀ y z, R x y → R y z → R x z) ∧ 尽[R] x` |
 | 37 | `«裕足开界无封»` | `open_ontology_universal_non_sealing` | `backend_bridge` | `K12` | `[Kernel O.proc O.fullGuard s₀ ∧ (∃a, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀)] ⊢ 在指定扩张 O′ 中存在许可交接 h，其 pullback=ext.pullback 且不封[ext]；从 inl s₀ 可达 inr unit，两态均在 O′ 的核内，两态的拉回投影均满足 O.anchorGuard` |
-| 38 | `«码易律不异»` | `symbol_relabeling_preserves_invariants` | `native_proof` | `K1` | `互逆[f, g] 下沿 (R, P, G) 拉回保持四项构造：(闭↔闭') ∧ (及↔及') ∧ (核↔核') ∧ (同↔同')` |
+| 38 | `«码换律不异»` | `symbol_relabeling_preserves_invariants` | `native_proof` | `K1` | `互逆[f, g] 下沿 (R, P, G) 拉回保持四项构造：(闭↔闭') ∧ (及↔及') ∧ (核↔核') ∧ (同↔同')` |
 | 39 | `«无实皆可推»` | `vacuous_premise_entails_anything` | `native_proof` | `F1` | `纯逻辑空前提坍塌 ((∀ x, ¬H x) → ∀ P x, H x → P x) ∧ 逻辑见证阻爆 ((∃ x₀, H x₀) → ¬∀ x, H x → False)` |
 | 40 | `«通而不封»` | `coherent_yet_unsealed` | `native_join` | `K12` | `三条独立定理合取封装：自指无全言 ∧ 宽界必分盲 ∧ 裕足开界无封` |
 | 41 | `«四盾判真伪»` | `four_gates_against_fake_symbol_systems` | `native_join` | `F1` | `四条独立边界定理合取封装：无实皆可推 ∧ 自指无全言 ∧ 窗验充要否定 ∧ 独不推义` |
@@ -78,8 +78,8 @@
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
 | 2 | `«不对易混态不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)` |
-| 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `易[A, B] ↔ A * B = B * A` |
-| 4 | `«非易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬易[pauliX, pauliZ]` |
+| 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `对易[A, B] ↔ A * B = B * A` |
+| 4 | `«非对易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬对易[pauliX, pauliZ]` |
 | 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `[(∀x, 0<q.w x) ∧ (∀y, 0<(Kq).w y) ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p = 挽[q,K](Kp)` |
 | 6 | `«险差即熵»` | `dv_gap_eq_kl` | `backend_bridge` | `K6` | `[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])` |
 | 7 | `«自由能即相对熵»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
@@ -106,5 +106,5 @@
 
 1. **裸字记号 + 书名号标识**：Lean `v4.30.0-rc2` 词法器允许 `scoped notation` 中直接使用裸汉字（如 `闭[R] P`、`同[R] u₁ u₂`、`独[«律»]`、`信核[G]`、`自复[G, 1]`），仅要求汉字声明标识符加 `«...»`；配合 `@[app_unexpander]` 后，InfoView 证明目标与 `#check` 均直接呈现裸字数学表达式。
 2. **不推二（独 ⊭）词法硬锁（Check 17）**：扫描三文件全部原生 `abbrev` 与 `theorem` 声明，凡含规范立向（`向〔生〕`）定向字（`生 / 计 / 愿`）即刻报错，永久阻断同形跨域污染。
-3. **`0 OOV` 闭集与反展开守卫（Check 18）**：所有原生原语与定理名 100% 落于既有 `408` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），并锁死全部 `@[app_unexpander]` 完整性。
+3. **`0 OOV` 闭集与反展开守卫（Check 18）**：所有原生原语与定理名 100% 落于既有 `431` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），并锁死全部 `@[app_unexpander]` 完整性。
 4. **`12/12` Rosetta 槽位完备守卫（Check 19）**：强制要求原生脊梁全覆盖 `K1–K12` + `F1` + `F2`（`14/14`），缺任一槽位即失败。

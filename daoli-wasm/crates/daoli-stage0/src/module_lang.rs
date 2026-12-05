@@ -761,6 +761,23 @@ fn deep() {
         let s=alloc::format!("fn main(){{return {}0{};}}","add(1,".repeat(5000),")".repeat(5000));
         assert!(parse(&s).is_ok());
     }
+
+    #[test]
+    fn wall3_stratum_s1_s2_s3_and_isolated_u_rejected() {
+        let u_wire = r#"{"schema_id":"prc-zh-grammar-v1","version":1,"phase4b_hooks":[
+            {"tag":"FunctionDecl","id":"main","totality":"total","params":[],"ret":"i64",
+             "effect":{"stratum":"U","offers":[],"eff_vars":[]},"body":{"tag":"IntLit","value":0}}
+        ]}"#;
+        assert_eq!(wire_effect(&json::parse(u_wire).unwrap()), Err("E-READ-IMPORT"));
+
+        let s3_wire = r#"{"schema_id":"prc-zh-grammar-v1","version":1,"phase4b_hooks":[
+            {"tag":"FunctionDecl","id":"main","totality":"total","params":[],"ret":"i64",
+             "effect":{"stratum":"S3","offers":[1],"eff_vars":[]},"body":{"tag":"IntLit","value":0}}
+        ]}"#;
+        let eff = wire_effect(&json::parse(s3_wire).unwrap()).unwrap();
+        assert_eq!(eff.stratum, daoli_kernel::Stratum::S3);
+        assert!(eff.offers.contains(&1));
+    }
 }
 
 /// Expected Nat positions elaborate literals exactly, without changing explicit machine arithmetic.

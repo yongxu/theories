@@ -83,13 +83,10 @@ inductive zhigeStep : Posture → Posture → Prop where
   | keep : zhigeStep Posture.peace Posture.peace
 
 theorem grim_reach_stays_escalated :
-    ∀ {p : Posture}, VReach grimStep Posture.escalated p → p = Posture.escalated := by
-  intro p hReach
-  induction hReach with
-  | refl => rfl
-  | tail _ hStep _ =>
-    cases hStep
-    rfl
+    ∀ {p : Posture}, VReach grimStep Posture.escalated p → p = Posture.escalated :=
+  fun hReach =>
+    vclosed_along_reach grimStep (fun p => p = Posture.escalated)
+      (fun _ hx _ hStep => by subst hx; cases hStep; rfl) hReach rfl
 
 theorem grim_escalation_closes_peace_vs_zhige_repair_reopens :
     ¬ VReach grimStep Posture.escalated Posture.peace ∧
@@ -101,8 +98,11 @@ theorem grim_escalation_closes_peace_vs_zhige_repair_reopens :
       (VReach.tail (VReach.refl Posture.escalated) zhigeStep.deescalate)
       zhigeStep.restore
 
-/-- 4. Private unannounced challenge separates a public-mimicking facade from an honest speaker. -/
-def publicReply (_facade : Bool) : Bool := true
+/-- 4. Private unannounced challenge separates a public-mimicking facade from an honest speaker,
+and channel-merged public replies refute any surface honesty judge (`merged_refutes_judge`). -/
+def publicChannel (_facade : Bool) : Unit := ()
+
+def publicReply (b : Bool) : Bool := (fun _ : Unit => true) (publicChannel b)
 
 def privateChallengeAudit (isHonest challengeBit : Bool) : Bool :=
   match isHonest with
@@ -114,6 +114,18 @@ theorem private_challenge_separates_facade :
       (∀ c : Bool, privateChallengeAudit true c = true) ∧
       ∃ c : Bool, privateChallengeAudit false c = false := by
   refine ⟨rfl, fun c => by cases c <;> rfl, true, rfl⟩
+
+theorem public_channel_refutes_honesty_judge :
+    ¬ ∃ judge : Unit → Bool,
+      ∀ isHonest : Bool, judge (publicChannel isHonest) = privateChallengeAudit isHonest true :=
+  fun ⟨judge, h⟩ =>
+    Becoming.Kernel.Modal.merged_refutes_judge
+      (reads := fun a b : Bool => a = b) (same := fun a b : Bool => a = b)
+      (fun _ _ _ ha hb => ha.symm.trans hb)
+      (D := fun _ => True) (q := publicChannel) (f := fun b => privateChallengeAudit b true)
+      (s := true) (t := false) trivial trivial rfl
+      (fun hEq => Bool.noConfusion hEq)
+      ⟨judge, fun b _ => h b⟩
 
 /-- 5. Graded natural-language metric concept over any `VQuasiDist`, stable under `VDPI`. -/
 structure MetricConcept {V : Type u} (M : ValueBase V) (S : Type v) where

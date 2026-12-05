@@ -76,6 +76,10 @@ class Taint:
     def s3_ethics() -> Taint:
         return Taint(Stratum.S3, frozenset(), frozenset())
 
+    @staticmethod
+    def reading_u() -> Taint:
+        return Taint(Stratum.U, frozenset(), frozenset())
+
     def join(self, other: Taint) -> Taint:
         return Taint(
             self.stratum.join(other.stratum),
@@ -246,6 +250,16 @@ class SenseTag(str, Enum):
     ZHE_AGENT = "zhe_agent"
     NENG_AGENT = "neng_agent"
     NENG_REL = "neng_rel"
+    YONG_REGISTER_TAG = "yong_register_tag"
+    YONG_TIER_B0 = "yong_tier_b0"
+    DU_DECL_HEAD = "du_decl_head"
+    DU_DOMAIN_ROOT = "du_domain_root"
+    YIN_TACTIC_HEAD = "yin_tactic_head"
+    YIN_DOMAIN_DERIVED = "yin_domain_derived"
+    JIA_SUPPOSE = "jia_suppose"
+    DANG_JI = "dang_ji"
+    DANG_JIN = "dang_jin"
+    DANG_YING = "dang_ying"
 
     def as_zh(self) -> str:
         return {
@@ -257,6 +271,16 @@ class SenseTag(str, Enum):
             SenseTag.ZHE_AGENT: "者@Agent",
             SenseTag.NENG_AGENT: "能@Agent",
             SenseTag.NENG_REL: "能@Rel",
+            SenseTag.YONG_REGISTER_TAG: "用@RegisterTag",
+            SenseTag.YONG_TIER_B0: "用@TierB0",
+            SenseTag.DU_DECL_HEAD: "读@DeclHead",
+            SenseTag.DU_DOMAIN_ROOT: "读@DomainRoot",
+            SenseTag.YIN_TACTIC_HEAD: "引@TacticHead",
+            SenseTag.YIN_DOMAIN_DERIVED: "引@DomainDerived",
+            SenseTag.JIA_SUPPOSE: "假@Suppose",
+            SenseTag.DANG_JI: "当@即",
+            SenseTag.DANG_JIN: "当@今",
+            SenseTag.DANG_YING: "当@应",
         }[self]
 
     def as_math(self) -> str:
@@ -269,6 +293,16 @@ class SenseTag(str, Enum):
             SenseTag.ZHE_AGENT: "Zhe@Agent",
             SenseTag.NENG_AGENT: "Neng@Agent",
             SenseTag.NENG_REL: "Neng@Rel",
+            SenseTag.YONG_REGISTER_TAG: "Yong@RegisterTag",
+            SenseTag.YONG_TIER_B0: "Yong@TierB0",
+            SenseTag.DU_DECL_HEAD: "Du@DeclHead",
+            SenseTag.DU_DOMAIN_ROOT: "Du@DomainRoot",
+            SenseTag.YIN_TACTIC_HEAD: "Yin@TacticHead",
+            SenseTag.YIN_DOMAIN_DERIVED: "Yin@DomainDerived",
+            SenseTag.JIA_SUPPOSE: "Jia@Suppose",
+            SenseTag.DANG_JI: "Dang@Ji",
+            SenseTag.DANG_JIN: "Dang@Jin",
+            SenseTag.DANG_YING: "Dang@Ying",
         }[self]
 
     def as_ascii(self) -> str:
@@ -281,6 +315,16 @@ class SenseTag(str, Enum):
             SenseTag.ZHE_AGENT: "zhe@agent",
             SenseTag.NENG_AGENT: "neng@agent",
             SenseTag.NENG_REL: "neng@rel",
+            SenseTag.YONG_REGISTER_TAG: "yong@register_tag",
+            SenseTag.YONG_TIER_B0: "yong@tier_b0",
+            SenseTag.DU_DECL_HEAD: "du@decl_head",
+            SenseTag.DU_DOMAIN_ROOT: "du@domain_root",
+            SenseTag.YIN_TACTIC_HEAD: "yin@tactic_head",
+            SenseTag.YIN_DOMAIN_DERIVED: "yin@domain_derived",
+            SenseTag.JIA_SUPPOSE: "jia@suppose",
+            SenseTag.DANG_JI: "dang@ji",
+            SenseTag.DANG_JIN: "dang@jin",
+            SenseTag.DANG_YING: "dang@ying",
         }[self]
 
     @staticmethod
@@ -305,6 +349,30 @@ class SenseTag(str, Enum):
                 return SenseTag.NENG_AGENT
             if sense in ("Rel", "rel"):
                 return SenseTag.NENG_REL
+        if glyph in ("用", "Yong", "yong"):
+            if sense in ("RegisterTag", "register_tag"):
+                return SenseTag.YONG_REGISTER_TAG
+            if sense in ("TierB0", "tier_b0"):
+                return SenseTag.YONG_TIER_B0
+        if glyph in ("读", "Du", "du"):
+            if sense in ("DeclHead", "decl_head"):
+                return SenseTag.DU_DECL_HEAD
+            if sense in ("DomainRoot", "domain_root"):
+                return SenseTag.DU_DOMAIN_ROOT
+        if glyph in ("引", "Yin", "yin"):
+            if sense in ("TacticHead", "tactic_head"):
+                return SenseTag.YIN_TACTIC_HEAD
+            if sense in ("DomainDerived", "domain_derived"):
+                return SenseTag.YIN_DOMAIN_DERIVED
+        if glyph in ("假", "Jia", "jia") and sense in ("Suppose", "suppose"):
+            return SenseTag.JIA_SUPPOSE
+        if glyph in ("当", "Dang", "dang"):
+            if sense in ("即", "Ji", "ji"):
+                return SenseTag.DANG_JI
+            if sense in ("今", "Jin", "jin"):
+                return SenseTag.DANG_JIN
+            if sense in ("应", "Ying", "ying"):
+                return SenseTag.DANG_YING
         return None
 
 
@@ -314,7 +382,7 @@ class Expr:
     args: tuple[Any, ...] = ()
 
     def family(self) -> Family:
-        if self.tag in ("var", "root"):
+        if self.tag in ("var", "root", "unmapped_yet", "idiom_drift"):
             return Family.SUBSTRATE_DYN
         if self.tag in ("seq", "meet", "prod", "converse", "mutual", "meta_bundle", "dist_cross"):
             return Family.COMPOSE_COUPLING
@@ -326,14 +394,25 @@ class Expr:
             sense = self.args[0]
             if sense == SenseTag.ZHI_MOZI:
                 return Family.ITER_MODAL_FIXED
-            if sense == SenseTag.ZHI_ZUOZHUAN:
+            if sense in (
+                SenseTag.ZHI_ZUOZHUAN,
+                SenseTag.YONG_REGISTER_TAG,
+                SenseTag.DU_DECL_HEAD,
+                SenseTag.DANG_YING,
+            ):
                 return Family.IMMANENT_FIREWALL
-            if sense in (SenseTag.RUO_SIMILE, SenseTag.RUO_COND):
+            if sense in (
+                SenseTag.RUO_SIMILE,
+                SenseTag.RUO_COND,
+                SenseTag.JIA_SUPPOSE,
+                SenseTag.DANG_JI,
+                SenseTag.DANG_JIN,
+            ):
                 return Family.BOUNDARY_QUAL
             return Family.PROJECTION_ROLE
-        if self.tag in ("class_pack", "cont_pack", "closed_pack", "quot_pack", "frozen_symbol"):
+        if self.tag in ("class_pack", "cont_pack", "closed_pack", "quot_pack", "frozen_symbol", "unmapped_frame"):
             return Family.COARSE_PACKAGE
-        if self.tag in ("reify", "unfold", "meta_lift", "self_complete", "witness_tag", "telescope_pack"):
+        if self.tag in ("reify", "unfold", "meta_lift", "self_complete", "witness_tag", "telescope_pack", "quote_gate"):
             return Family.HIGHER_REIFY
         if self.tag in (
             "reach", "box", "dia", "lfp", "gfp", "redup", "forall", "exists",
@@ -415,6 +494,20 @@ def _expand_zh_morphology(word: str) -> Expr | None:
         "探探": Expr("redup", ("tentative", rt("探"))),
         "化生": Expr("seq", (rt("化"), Expr("cod_proj", (rt("生"),)))),
         "生化": Expr("prod", (rt("生"), rt("化"))),
+        "如": Expr("unmapped_yet", ("如",)),
+        "假如": Expr("unmapped_frame", (rt("假"), Expr("unmapped_yet", ("如",)))),
+        "如果": Expr("unmapped_frame", (Expr("unmapped_yet", ("如",)), rt("果"))),
+        "如何": Expr("unmapped_frame", (Expr("unmapped_yet", ("如",)), rt("何"))),
+        "东西": Expr("idiom_drift", ("东西", "domain_entity_carrier")),
+        "马上": Expr("idiom_drift", ("马上", "temporal_immediate")),
+        "左右": Expr("idiom_drift", ("左右", "approx_neighborhood")),
+        "否则": Expr("implies", (Expr("not", (rt("然"),)), rt("则"))),
+        "当": Expr("unsplit_dang", ("当",)),
+        "当且仅当": Expr("unsplit_dang", ("当且仅当",)),
+        "界盲": Expr("quot_pack", ("界盲", rt("界"))),
+        "储耗": Expr("prod", (rt("储"), rt("耗"))),
+        "观者": Expr("bearer", (rt("观"),)),
+        "生之": Expr("role_app", ("patient", rt("生"), rt("之"))),
     }
     if word in fixed:
         return fixed[word]
@@ -859,6 +952,59 @@ class _Parser:
             self.expect("RP")
             return Expr("dist_cross", (subjects, predicates))
 
+        if v in ("quote", "Quote"):
+            self.expect("LB")
+            src_level = self.expect("INT")
+            self.expect("COMMA")
+            tgt_level = self.expect("INT")
+            self.expect("RB")
+            return Expr("quote_gate", (src_level, tgt_level, self._p1(depth)))
+        if v == "称":
+            self.expect("LB")
+            src_level = self.expect("INT")
+            if self.peek()[0] == "COMMA":
+                self.bump()
+                tgt_level = self.expect("INT")
+                self.expect("RB")
+                return Expr("quote_gate", (src_level, tgt_level, self._p1(depth)))
+            self.expect("RB")
+            self.expect("LP")
+            kw_y = self.expect("ID")
+            if kw_y != "曰":
+                raise CGGParseError("E-CGG-SYNTAX", f"Expected `曰`, got `{kw_y}`")
+            self.expect("LB")
+            tgt_level = self.expect("INT")
+            self.expect("RB")
+            body = self._p1(depth)
+            self.expect("RP")
+            return Expr("quote_gate", (src_level, tgt_level, body))
+        if v in ("unmapped_yet", "UnmappedYet", "未映射"):
+            self.expect("LP")
+            glyph = self.expect("ID")
+            self.expect("RP")
+            return Expr("unmapped_yet", (glyph,))
+        if v in ("unmapped_frame", "UnmappedFrame", "未映构"):
+            return Expr("unmapped_frame", self._p2(depth))
+        if v in ("idiom_drift", "IdiomDrift", "习语"):
+            self.expect("LB")
+            coord = self.expect("ID")
+            self.expect("RB")
+            self.expect("LP")
+            word = self.expect("ID")
+            self.expect("RP")
+            return Expr("idiom_drift", (word, coord))
+        if v in ("unsplit_dang", "UnsplitDang"):
+            self.expect("LP")
+            tok = self.expect("ID")
+            self.expect("RP")
+            return Expr("unsplit_dang", (tok,))
+
+        if self.peek()[0] == "LB":
+            taint_b = self._taint_bracket()
+            if self.lang == SurfaceLang.ZH and v == "生生":
+                return Expr("redup", ("gfp_renewal", Expr("root", ("生", taint_b))))
+            return Expr("root", (v, taint_b))
+
         base = _expand_zh_morphology(v) if self.lang == SurfaceLang.ZH else None
         if base is None:
             taint = Taint.s3_ethics() if _is_s3_boundary_term(v) else Taint.clean_s1()
@@ -1081,6 +1227,31 @@ def print_surface(lang: SurfaceLang | str, expr: Expr) -> str:
         subs = ", ".join(print_surface(l, s) for s in a[0])
         preds = ", ".join(print_surface(l, p) for p in a[1])
         return f"{kw}([{subs}], [{preds}])"
+    if t == "quote_gate":
+        src_level, tgt_level, body = a
+        if l == SurfaceLang.ZH:
+            return f"称[{src_level}](曰[{tgt_level}]({print_surface(l, body)}))"
+        kw = "Quote" if l == SurfaceLang.MATH else "quote"
+        return f"{kw}[{src_level}, {tgt_level}]({print_surface(l, body)})"
+    if t == "unmapped_yet":
+        glyph = a[0]
+        if l == SurfaceLang.ZH:
+            return glyph if glyph == "如" else f"未映射({glyph})"
+        kw = "UnmappedYet" if l == SurfaceLang.MATH else "unmapped_yet"
+        return f"{kw}({glyph})"
+    if t == "unmapped_frame":
+        kw = {"zh": "未映构", "math": "UnmappedFrame", "ascii": "unmapped_frame"}[l.value]
+        return f"{kw}({print_surface(l, a[0])}, {print_surface(l, a[1])})"
+    if t == "idiom_drift":
+        word, coord = a
+        kw = {"zh": "习语", "math": "IdiomDrift", "ascii": "idiom_drift"}[l.value]
+        return f"{kw}[{coord}]({word})"
+    if t == "unsplit_dang":
+        tok = a[0]
+        if l == SurfaceLang.ZH:
+            return tok
+        kw = "UnsplitDang" if l == SurfaceLang.MATH else "unsplit_dang"
+        return f"{kw}({tok})"
     kw = {"zh": "纤", "math": "Fiber", "ascii": "fiber"}[l.value]
     return f"{kw}[{a[0].value}]({print_surface(l, a[1])})"
 
@@ -1350,6 +1521,21 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
                     errors.append({"code": "E-CGG-ILL-TYPED", "message": "若@Cond requires 2 args"})
                     return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, None)
                 return check_implies(sargs[0], sargs[1], depth, neg_polarity)
+            if sense == SenseTag.DU_DECL_HEAD:
+                obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+                errors.append({
+                    "code": "E-CGG-FW2-TAINT",
+                    "message": "Firewall 2: [U] DeclHead reading (`读@DeclHead`) cannot enter logical expression",
+                })
+                return (
+                    0,
+                    Taint.reading_u(),
+                    LossTag.exact(),
+                    FiberKind.BOOL_AND,
+                    ProjectionStage.STAGE4_CONDITIONING,
+                    False,
+                    "读@DeclHead",
+                )
             acc = None
             for sa in sargs:
                 ra = rec(sa, depth + 1, neg_polarity)
@@ -1363,7 +1549,38 @@ def check_expr(expr: Expr, *, polarity_aware: bool = True) -> dict[str, Any]:
             if sense == SenseTag.ZHI_ZUOZHUAN:
                 obligations.add("OBL_CYCLIC_GAIN_DISSIPATIVITY")
                 return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            if sense == SenseTag.YONG_REGISTER_TAG:
+                obligations.add("OBL_FIREWALL1_NO_ETERNAL")
+                return (lv, Taint.s2().join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
+            if sense == SenseTag.DANG_YING:
+                obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+                return (lv, Taint.s3_offer(0).join(ta), lo, fi, st.join(ProjectionStage.STAGE4_CONDITIONING), wa, sd)
             return (lv, ta, lo, fi, st.join(ProjectionStage.STAGE2_SUBSYSTEM), wa, sd)
+        if t == "quote_gate":
+            src_level, tgt_level, body = a
+            obligations.add("OBL_DIAGONAL_INCOMPLETENESS")
+            if tgt_level >= src_level:
+                errors.append({
+                    "code": "E-CGG-DIAGONAL-SELF",
+                    "message": f"Wall 4 Stratification Violation: Quote level {src_level} cannot quote >= level {tgt_level}",
+                })
+            r = rec(body, depth + 1, neg_polarity)
+            return (max(r[0], src_level), r[1], r[2], r[3], r[4], r[5], r[6])
+        if t == "unmapped_yet":
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, a[0])
+        if t == "unmapped_frame":
+            r = join2(rec(a[0], depth + 1, neg_polarity), rec(a[1], depth + 1, neg_polarity))
+            return (r[0], r[1], r[2], r[3], r[4].join(ProjectionStage.STAGE2_SUBSYSTEM), r[5], r[6])
+        if t == "idiom_drift":
+            return (0, Taint.clean_s1(), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE1_UNITARY, True, a[0])
+        if t == "unsplit_dang":
+            tok = a[0]
+            obligations.add("OBL_FIREWALL2_NO_ENTAILS")
+            errors.append({
+                "code": "E-CGG-FW2-DANG-LEAK",
+                "message": f"Firewall 2 homograph leak: unsplit `{tok}` must be split into 即 (↔) / 今 (now) / 应 (O)",
+            })
+            return (0, Taint.s3_offer(0), LossTag.exact(), FiberKind.BOOL_AND, ProjectionStage.STAGE4_CONDITIONING, False, tok)
         if t == "role_pred":
             obligations.add("OBL_FIREWALL2_NO_ENTAILS")
             lv, ta, lo, fi, st, wa, sd = rec(a[0], depth + 1, neg_polarity)
@@ -3180,3 +3397,694 @@ def boundary_lexicon_summary() -> dict[str, Any]:
         "gaps_closed": len(cat.get("gaps_closed", [])),
         "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
     }
+
+
+# ---------------------------------------------------------------------------
+# Wall 3 Fixed Point Alignment (`ConstId 1..23`, `Wall3AST`, 8 Padoa, `M3A`)
+# ---------------------------------------------------------------------------
+
+
+class CombinatorSymbol(str, Enum):
+    """Canonical `CombinatorSymbol` matching `DaoliGrammar.Syntax` (`ConstId 1..23`)."""
+
+    CORE_ROOT = "Core.Root"
+    K1_PI = "K1.Pi"
+    K1_LAM = "K1.Lam"
+    K1_APP = "K1.App"
+    K1_LET = "K1.Let"
+    K2_SIGMA_REFINE = "K2.SigmaRefine"
+    K2_RESTRICT = "K2.Restrict"
+    K2_PROJ_DOM = "K2.ProjDom"
+    K2_PROJ_COD = "K2.ProjCod"
+    K3_PROD = "K3.Prod"
+    K3_MEET = "K3.Meet"
+    K3_SWAP = "K3.Swap"
+    K4_CONTEXT_EQ = "K4.ContextEq"
+    K4_EXACT_SUMMARY = "K4.ExactSummary"
+    K4_FIBER_PIN = "K4.FiberPin"
+    K4_OP_SEQ = "K4.OpSeq"
+    K5_LFP = "K5.Lfp"
+    K5_GFP = "K5.Gfp"
+    K5_BOX = "K5.Box"
+    K5_REACH = "K5.Reach"
+    K6A_MONITOR_FW1 = "K6a.MonitorFW1"
+    K6B_OFFER_FW2 = "K6b.OfferFW2"
+    K6C_QUOTE_WALL4 = "K6c.QuoteWall4"
+
+
+COMBINATOR_CONST_ID: dict[CombinatorSymbol, int] = {
+    CombinatorSymbol.CORE_ROOT: 1,
+    CombinatorSymbol.K1_PI: 2,
+    CombinatorSymbol.K1_LAM: 3,
+    CombinatorSymbol.K1_APP: 4,
+    CombinatorSymbol.K1_LET: 5,
+    CombinatorSymbol.K2_SIGMA_REFINE: 6,
+    CombinatorSymbol.K2_RESTRICT: 7,
+    CombinatorSymbol.K2_PROJ_DOM: 8,
+    CombinatorSymbol.K2_PROJ_COD: 9,
+    CombinatorSymbol.K3_PROD: 10,
+    CombinatorSymbol.K3_MEET: 11,
+    CombinatorSymbol.K3_SWAP: 12,
+    CombinatorSymbol.K4_CONTEXT_EQ: 13,
+    CombinatorSymbol.K4_EXACT_SUMMARY: 14,
+    CombinatorSymbol.K4_FIBER_PIN: 15,
+    CombinatorSymbol.K4_OP_SEQ: 16,
+    CombinatorSymbol.K5_LFP: 17,
+    CombinatorSymbol.K5_GFP: 18,
+    CombinatorSymbol.K5_BOX: 19,
+    CombinatorSymbol.K5_REACH: 20,
+    CombinatorSymbol.K6A_MONITOR_FW1: 21,
+    CombinatorSymbol.K6B_OFFER_FW2: 22,
+    CombinatorSymbol.K6C_QUOTE_WALL4: 23,
+}
+
+CONST_ID_TO_COMBINATOR: dict[int, CombinatorSymbol] = {
+    cid: sym for sym, cid in COMBINATOR_CONST_ID.items()
+}
+
+WALL3_ROLE_SLOTS_11: tuple[str, ...] = (
+    "agent",
+    "patient",
+    "subject",
+    "means",
+    "target",
+    "context",
+    "rel",
+    "scale",
+    "domain",
+    "result",
+    "body",
+)
+
+WALL3_KERNEL_ROLES_8: tuple[str, ...] = (
+    "Any",
+    "Premise",
+    "Witness",
+    "Domain",
+    "Value",
+    "Proof",
+    "Motive",
+    "Elim",
+)
+
+WALL3_ROLE_SUB_TAGS: tuple[str, ...] = (
+    "primary",
+    "subjectSub",
+    "relSub",
+    "scaleSub",
+)
+
+_CGG11_TO_KERNEL8: dict[str, str] = {
+    "body": "Any",
+    "context": "Premise",
+    "rel": "Premise",
+    "agent": "Witness",
+    "domain": "Domain",
+    "subject": "Domain",
+    "scale": "Domain",
+    "patient": "Value",
+    "means": "Proof",
+    "target": "Motive",
+    "result": "Elim",
+}
+
+_KERNEL8_TO_CGG11: dict[str, str] = {
+    "Any": "body",
+    "Premise": "context",
+    "Witness": "agent",
+    "Domain": "domain",
+    "Value": "patient",
+    "Proof": "means",
+    "Motive": "target",
+    "Elim": "result",
+}
+
+
+def role_sub_tag_11(role_11: str) -> str:
+    """Return canonical camelCase `RoleSubTag` differentiating collapsed 11->8 slots."""
+    if role_11 == "subject":
+        return "subjectSub"
+    if role_11 == "rel":
+        return "relSub"
+    if role_11 == "scale":
+        return "scaleSub"
+    return "primary"
+
+
+def restore_role_slot_11(kernel_8: str, sub_tag: str = "primary") -> str:
+    """Exact left-inverse restoring `CggRoleSlot` (11) from `(KernelRoleSlot (8), RoleSubTag)`."""
+    if kernel_8 == "Domain":
+        if sub_tag == "subjectSub":
+            return "subject"
+        if sub_tag == "scaleSub":
+            return "scale"
+        return "domain"
+    if kernel_8 == "Premise":
+        if sub_tag == "relSub":
+            return "rel"
+        return "context"
+    if kernel_8 not in _KERNEL8_TO_CGG11:
+        raise ValueError(f"Unknown KernelRoleSlot {kernel_8!r}")
+    return _KERNEL8_TO_CGG11[kernel_8]
+
+
+def stratum_join_isolated_wall3(lhs: Stratum, rhs: Stratum) -> Stratum | None:
+    """Firewall-2 isolated join: `U` never mixes with `{S1, S2, S3}`."""
+    if lhs is Stratum.U and rhs is Stratum.U:
+        return Stratum.U
+    if lhs is Stratum.U or rhs is Stratum.U:
+        return None
+    rank = {Stratum.S1: 1, Stratum.S2: 2, Stratum.S3: 3}
+    return lhs if rank[lhs] >= rank[rhs] else rhs
+
+
+@dataclass(frozen=True)
+class Wall3Taint:
+    stratum: Stratum = Stratum.S1
+    offers: tuple[int, ...] = ()
+    eff_vars: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class Wall3LossTag:
+    kind: str  # "exact" | "coarsened" | "finiteWindow"
+    horizon: int | None = None
+
+
+@dataclass(frozen=True)
+class Wall3AST:
+    """Mirrors `CognitiveGrammar.Wall3AST` in `DaoliGrammar/Metatheory.lean`."""
+
+    ctor: str
+    sym: CombinatorSymbol | None = None
+    name_id: int | None = None
+    stratum: Stratum | None = None
+    fn: Wall3AST | None = None
+    arg: Wall3AST | None = None
+    dom: Wall3AST | None = None
+    cod: Wall3AST | None = None
+    role: str | None = None
+    left: Wall3AST | None = None
+    right: Wall3AST | None = None
+    taint: Wall3Taint | None = None
+    base: Wall3AST | None = None
+    loss: Wall3LossTag | None = None
+    seed: Wall3AST | None = None
+    step: Wall3AST | None = None
+    param_or_window: int | None = None
+    body: Wall3AST | None = None
+
+    @classmethod
+    def atom(cls, sym: CombinatorSymbol, name_id: int, st: Stratum = Stratum.S1) -> Wall3AST:
+        return cls(ctor="atom", sym=sym, name_id=name_id, stratum=st)
+
+    @classmethod
+    def app_pi(cls, fn: Wall3AST, arg: Wall3AST) -> Wall3AST:
+        return cls(ctor="appPi", fn=fn, arg=arg)
+
+    @classmethod
+    def sigma_refine(cls, dom: Wall3AST, cod: Wall3AST, role: str) -> Wall3AST:
+        if role not in WALL3_ROLE_SLOTS_11:
+            raise ValueError(f"Unknown CGG 11 RoleSlot {role!r}")
+        return cls(ctor="sigmaRefine", dom=dom, cod=cod, role=role)
+
+    @classmethod
+    def prod_sym(cls, left: Wall3AST, right: Wall3AST, taint: Wall3Taint | None = None) -> Wall3AST:
+        return cls(ctor="prodSym", left=left, right=right, taint=taint or Wall3Taint())
+
+    @classmethod
+    def quotient_fiber(cls, base: Wall3AST, loss: Wall3LossTag | None = None) -> Wall3AST:
+        return cls(ctor="quotientFiber", base=base, loss=loss or Wall3LossTag("exact"))
+
+    @classmethod
+    def fixpoint(cls, seed: Wall3AST, step: Wall3AST) -> Wall3AST:
+        return cls(ctor="fixpoint", seed=seed, step=step)
+
+    @classmethod
+    def fw1_gate(cls, window: int, body: Wall3AST) -> Wall3AST:
+        return cls(ctor="fw1Gate", param_or_window=window, body=body)
+
+    @classmethod
+    def fw2_gate(cls, param_id: int, body: Wall3AST) -> Wall3AST:
+        return cls(ctor="fw2Gate", param_or_window=param_id, body=body)
+
+    @classmethod
+    def wall4_gate(cls, stage: int, body: Wall3AST) -> Wall3AST:
+        return cls(ctor="wall4Gate", param_or_window=stage, body=body)
+
+
+def _encode_stratum_nat(st: Stratum) -> int:
+    return {Stratum.S1: 0, Stratum.S2: 1, Stratum.S3: 2, Stratum.U: 3}[st]
+
+
+def _decode_stratum_nat(n: int) -> Stratum:
+    mapping = {0: Stratum.S1, 1: Stratum.S2, 2: Stratum.S3, 3: Stratum.U}
+    if n not in mapping:
+        raise ValueError(f"Invalid encoded Stratum {n!r}")
+    return mapping[n]
+
+
+def _encode_nat_list(xs: tuple[int, ...]) -> list[int]:
+    out: list[int] = []
+    for x in xs:
+        out.extend((1, x))
+    out.append(0)
+    return out
+
+
+def _decode_nat_list(toks: list[int], pos: int) -> tuple[tuple[int, ...], int]:
+    out: list[int] = []
+    while pos < len(toks):
+        tag = toks[pos]
+        pos += 1
+        if tag == 0:
+            return tuple(out), pos
+        if tag == 1 and pos < len(toks):
+            out.append(toks[pos])
+            pos += 1
+        else:
+            raise ValueError("Invalid encoded Nat list")
+    raise ValueError("Truncated encoded Nat list")
+
+
+def _encode_loss_tag(loss: Wall3LossTag) -> list[int]:
+    if loss.kind == "exact":
+        return [0]
+    if loss.kind == "coarsened":
+        return [1]
+    if loss.kind == "finiteWindow":
+        return [2, int(loss.horizon or 0)]
+    raise ValueError(f"Unknown LossTag kind {loss.kind!r}")
+
+
+def _decode_loss_tag(toks: list[int], pos: int) -> tuple[Wall3LossTag, int]:
+    if pos >= len(toks):
+        raise ValueError("Truncated LossTag")
+    tag = toks[pos]
+    pos += 1
+    if tag == 0:
+        return Wall3LossTag("exact"), pos
+    if tag == 1:
+        return Wall3LossTag("coarsened"), pos
+    if tag == 2 and pos < len(toks):
+        h = toks[pos]
+        return Wall3LossTag("finiteWindow", h), pos + 1
+    raise ValueError(f"Invalid LossTag tag {tag!r}")
+
+
+def encode_wall3_ast(node: Wall3AST) -> list[int]:
+    """Prefix-free `Nat`-list encoding matching `CognitiveGrammar.encodeWall3AST`."""
+    if node.ctor == "atom":
+        if node.sym is None or node.name_id is None or node.stratum is None:
+            raise ValueError("Malformed Wall3AST.atom")
+        return [0, COMBINATOR_CONST_ID[node.sym], node.name_id, _encode_stratum_nat(node.stratum)]
+    if node.ctor == "appPi":
+        return [1, *encode_wall3_ast(node.fn), *encode_wall3_ast(node.arg)]  # type: ignore[arg-type]
+    if node.ctor == "sigmaRefine":
+        role_id = WALL3_ROLE_SLOTS_11.index(node.role)  # type: ignore[arg-type]
+        return [2, role_id, *encode_wall3_ast(node.dom), *encode_wall3_ast(node.cod)]  # type: ignore[arg-type]
+    if node.ctor == "prodSym":
+        t = node.taint or Wall3Taint()
+        return [
+            3,
+            _encode_stratum_nat(t.stratum),
+            *_encode_nat_list(t.offers),
+            *_encode_nat_list(t.eff_vars),
+            *encode_wall3_ast(node.left),  # type: ignore[arg-type]
+            *encode_wall3_ast(node.right),  # type: ignore[arg-type]
+        ]
+    if node.ctor == "quotientFiber":
+        loss = node.loss or Wall3LossTag("exact")
+        return [4, *_encode_loss_tag(loss), *encode_wall3_ast(node.base)]  # type: ignore[arg-type]
+    if node.ctor == "fixpoint":
+        return [5, *encode_wall3_ast(node.seed), *encode_wall3_ast(node.step)]  # type: ignore[arg-type]
+    if node.ctor == "fw1Gate":
+        return [6, int(node.param_or_window or 0), *encode_wall3_ast(node.body)]  # type: ignore[arg-type]
+    if node.ctor == "fw2Gate":
+        return [7, int(node.param_or_window or 0), *encode_wall3_ast(node.body)]  # type: ignore[arg-type]
+    if node.ctor == "wall4Gate":
+        return [8, int(node.param_or_window or 0), *encode_wall3_ast(node.body)]  # type: ignore[arg-type]
+    raise ValueError(f"Unknown Wall3AST ctor {node.ctor!r}")
+
+
+def _decode_wall3_aux(toks: list[int], pos: int) -> tuple[Wall3AST, int]:
+    if pos >= len(toks):
+        raise ValueError("Truncated Wall3AST encoding")
+    tag = toks[pos]
+    pos += 1
+    if tag == 0:
+        if pos + 3 > len(toks):
+            raise ValueError("Truncated Wall3AST.atom")
+        cid, nid, st_n = toks[pos], toks[pos + 1], toks[pos + 2]
+        if cid not in CONST_ID_TO_COMBINATOR:
+            raise ValueError(f"Unknown ConstId {cid!r}")
+        return Wall3AST.atom(CONST_ID_TO_COMBINATOR[cid], nid, _decode_stratum_nat(st_n)), pos + 3
+    if tag == 1:
+        fn, pos = _decode_wall3_aux(toks, pos)
+        arg, pos = _decode_wall3_aux(toks, pos)
+        return Wall3AST.app_pi(fn, arg), pos
+    if tag == 2:
+        if pos >= len(toks) or not (0 <= toks[pos] < len(WALL3_ROLE_SLOTS_11)):
+            raise ValueError("Invalid encoded RoleSlot")
+        role = WALL3_ROLE_SLOTS_11[toks[pos]]
+        pos += 1
+        dom, pos = _decode_wall3_aux(toks, pos)
+        cod, pos = _decode_wall3_aux(toks, pos)
+        return Wall3AST.sigma_refine(dom, cod, role), pos
+    if tag == 3:
+        if pos >= len(toks):
+            raise ValueError("Truncated Wall3AST.prodSym")
+        st = _decode_stratum_nat(toks[pos])
+        pos += 1
+        offers, pos = _decode_nat_list(toks, pos)
+        eff_vars, pos = _decode_nat_list(toks, pos)
+        left, pos = _decode_wall3_aux(toks, pos)
+        right, pos = _decode_wall3_aux(toks, pos)
+        return Wall3AST.prod_sym(left, right, Wall3Taint(st, offers, eff_vars)), pos
+    if tag == 4:
+        loss, pos = _decode_loss_tag(toks, pos)
+        base, pos = _decode_wall3_aux(toks, pos)
+        return Wall3AST.quotient_fiber(base, loss), pos
+    if tag == 5:
+        seed, pos = _decode_wall3_aux(toks, pos)
+        step, pos = _decode_wall3_aux(toks, pos)
+        return Wall3AST.fixpoint(seed, step), pos
+    if tag in (6, 7, 8):
+        if pos >= len(toks):
+            raise ValueError("Truncated Wall3AST gate")
+        num = toks[pos]
+        pos += 1
+        body, pos = _decode_wall3_aux(toks, pos)
+        if tag == 6:
+            return Wall3AST.fw1_gate(num, body), pos
+        if tag == 7:
+            return Wall3AST.fw2_gate(num, body), pos
+        return Wall3AST.wall4_gate(num, body), pos
+    raise ValueError(f"Unknown Wall3AST tag {tag!r}")
+
+
+def decode_wall3_ast(encoded: list[int]) -> Wall3AST:
+    """Lossless inverse of `encode_wall3_ast`, matching `wall3_ast_decode_encode_roundtrip`."""
+    node, pos = _decode_wall3_aux(encoded, 0)
+    if pos != len(encoded):
+        raise ValueError(f"Trailing tokens in Wall3AST encoding at {pos}/{len(encoded)}")
+    return node
+
+
+def lower_wall3_to_ucic(node: Wall3AST) -> dict[str, Any]:
+    """Lower `Wall3AST` to 7-constructor `UCICTerm` dict via `ConstId 1..23` (`UCICLowering.lean`)."""
+
+    def _const(sym: CombinatorSymbol, taint: Wall3Taint | None = None) -> dict[str, Any]:
+        t = taint or Wall3Taint()
+        return {
+            "ctor": "const",
+            "id": COMBINATOR_CONST_ID[sym],
+            "symbol": sym.value,
+            "eff": {
+                "stratum": t.stratum.value,
+                "offers": list(t.offers),
+                "eff_vars": list(t.eff_vars),
+            },
+        }
+
+    def _app(fn: dict[str, Any], arg: dict[str, Any]) -> dict[str, Any]:
+        return {"ctor": "app", "fn": fn, "arg": arg}
+
+    def _sym_app2(sym: CombinatorSymbol, a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
+        return _app(_app(_const(sym), a), b)
+
+    if node.ctor == "atom":
+        return _const(node.sym, Wall3Taint(node.stratum or Stratum.S1))  # type: ignore[arg-type]
+    if node.ctor == "appPi":
+        return _sym_app2(
+            CombinatorSymbol.K1_APP,
+            lower_wall3_to_ucic(node.fn),  # type: ignore[arg-type]
+            lower_wall3_to_ucic(node.arg),  # type: ignore[arg-type]
+        )
+    if node.ctor == "sigmaRefine":
+        return _sym_app2(
+            CombinatorSymbol.K2_SIGMA_REFINE,
+            lower_wall3_to_ucic(node.dom),  # type: ignore[arg-type]
+            lower_wall3_to_ucic(node.cod),  # type: ignore[arg-type]
+        )
+    if node.ctor == "prodSym":
+        return _app(
+            _app(_const(CombinatorSymbol.K3_PROD, node.taint), lower_wall3_to_ucic(node.left)),  # type: ignore[arg-type]
+            lower_wall3_to_ucic(node.right),  # type: ignore[arg-type]
+        )
+    if node.ctor == "quotientFiber":
+        return _app(_const(CombinatorSymbol.K4_EXACT_SUMMARY), lower_wall3_to_ucic(node.base))  # type: ignore[arg-type]
+    if node.ctor == "fixpoint":
+        return _sym_app2(
+            CombinatorSymbol.K5_GFP,
+            lower_wall3_to_ucic(node.seed),  # type: ignore[arg-type]
+            lower_wall3_to_ucic(node.step),  # type: ignore[arg-type]
+        )
+    if node.ctor == "fw1Gate":
+        return _app(
+            _const(CombinatorSymbol.K6A_MONITOR_FW1, Wall3Taint(Stratum.S2)),
+            lower_wall3_to_ucic(node.body),  # type: ignore[arg-type]
+        )
+    if node.ctor == "fw2Gate":
+        return _app(
+            _const(
+                CombinatorSymbol.K6B_OFFER_FW2,
+                Wall3Taint(Stratum.S3, (int(node.param_or_window or 0),)),
+            ),
+            lower_wall3_to_ucic(node.body),  # type: ignore[arg-type]
+        )
+    if node.ctor == "wall4Gate":
+        return _app(
+            _const(CombinatorSymbol.K6C_QUOTE_WALL4, Wall3Taint(Stratum.U)),
+            lower_wall3_to_ucic(node.body),  # type: ignore[arg-type]
+        )
+    raise ValueError(f"Unknown Wall3AST ctor {node.ctor!r}")
+
+
+WALL3_PADOA_THEOREMS: dict[str, dict[str, Any]] = {
+    "K_1": {
+        "theorem": "CognitiveGrammar.wall3_k1_app_pi_independent",
+        "witness_ctor": "appPi",
+        "symbol": CombinatorSymbol.K1_APP.value,
+        "const_id": 4,
+    },
+    "K_2": {
+        "theorem": "CognitiveGrammar.wall3_k2_sigma_refine_independent",
+        "witness_ctor": "sigmaRefine",
+        "symbol": CombinatorSymbol.K2_SIGMA_REFINE.value,
+        "const_id": 6,
+    },
+    "K_3": {
+        "theorem": "CognitiveGrammar.wall3_k3_prod_sym_independent",
+        "witness_ctor": "prodSym",
+        "symbol": CombinatorSymbol.K3_PROD.value,
+        "const_id": 10,
+    },
+    "K_4": {
+        "theorem": "CognitiveGrammar.wall3_k4_quotient_fiber_independent",
+        "witness_ctor": "quotientFiber",
+        "symbol": CombinatorSymbol.K4_EXACT_SUMMARY.value,
+        "const_id": 14,
+    },
+    "K_5": {
+        "theorem": "CognitiveGrammar.wall3_k5_fixpoint_independent",
+        "witness_ctor": "fixpoint",
+        "symbol": CombinatorSymbol.K5_GFP.value,
+        "const_id": 18,
+    },
+    "K_6a": {
+        "theorem": "CognitiveGrammar.wall3_k6a_fw1_gate_independent",
+        "witness_ctor": "fw1Gate",
+        "symbol": CombinatorSymbol.K6A_MONITOR_FW1.value,
+        "const_id": 21,
+    },
+    "K_6b": {
+        "theorem": "CognitiveGrammar.wall3_k6b_fw2_gate_independent",
+        "witness_ctor": "fw2Gate",
+        "symbol": CombinatorSymbol.K6B_OFFER_FW2.value,
+        "const_id": 22,
+    },
+    "K_6c": {
+        "theorem": "CognitiveGrammar.wall3_k6c_wall4_gate_independent",
+        "witness_ctor": "wall4Gate",
+        "symbol": CombinatorSymbol.K6C_QUOTE_WALL4.value,
+        "const_id": 23,
+    },
+}
+
+
+def verify_wall3_padoa_independence() -> dict[str, Any]:
+    """Run finite two-model Padoa witnesses (`I1`, `I2`, `w`) across all 8 Wall 3 generators."""
+    atom = Wall3AST.atom(CombinatorSymbol.CORE_ROOT, 1, Stratum.S1)
+
+    def _eval(term: Wall3AST, disabled_ctor: str | None) -> bool:
+        if term.ctor == "atom":
+            return True
+        if term.ctor == disabled_ctor:
+            return False
+        if term.ctor == "appPi":
+            return _eval(term.fn, disabled_ctor) and _eval(term.arg, disabled_ctor)  # type: ignore[arg-type]
+        if term.ctor == "sigmaRefine":
+            return _eval(term.dom, disabled_ctor) and _eval(term.cod, disabled_ctor)  # type: ignore[arg-type]
+        if term.ctor == "prodSym":
+            return _eval(term.left, disabled_ctor) and _eval(term.right, disabled_ctor)  # type: ignore[arg-type]
+        if term.ctor == "quotientFiber":
+            return _eval(term.base, disabled_ctor)  # type: ignore[arg-type]
+        if term.ctor == "fixpoint":
+            return _eval(term.seed, disabled_ctor) and _eval(term.step, disabled_ctor)  # type: ignore[arg-type]
+        return _eval(term.body, disabled_ctor)  # type: ignore[arg-type]
+
+    witnesses = {
+        "K_1": Wall3AST.app_pi(atom, atom),
+        "K_2": Wall3AST.sigma_refine(atom, atom, "patient"),
+        "K_3": Wall3AST.prod_sym(atom, atom),
+        "K_4": Wall3AST.quotient_fiber(atom, Wall3LossTag("exact")),
+        "K_5": Wall3AST.fixpoint(atom, atom),
+        "K_6a": Wall3AST.fw1_gate(1, atom),
+        "K_6b": Wall3AST.fw2_gate(1, atom),
+        "K_6c": Wall3AST.wall4_gate(1, atom),
+    }
+    results: dict[str, Any] = {}
+    all_ok = True
+    for gen, w in witnesses.items():
+        ctor = WALL3_PADOA_THEOREMS[gen]["witness_ctor"]
+        v1 = _eval(w, None)
+        v2 = _eval(w, ctor)
+        rt = decode_wall3_ast(encode_wall3_ast(w)) == w
+        split = v1 and not v2 and rt
+        all_ok = all_ok and split
+        results[gen] = {
+            "theorem": WALL3_PADOA_THEOREMS[gen]["theorem"],
+            "split": v1 != v2,
+            "roundtrip": rt,
+            "ok": split,
+        }
+    return {"ok": all_ok, "count": len(results), "generators": results}
+
+
+def verify_daoli_grammar_receipt_parity() -> dict[str, Any]:
+    """Verify `daoli-grammar-verification.json` axiom-free parity for M3A Wall 3 theorems."""
+    root = Path(__file__).resolve().parents[1]
+    receipt_path = (
+        root
+        / "experiments"
+        / "integrated-correction"
+        / "general-framework"
+        / "generative-basis"
+        / "lean"
+        / "daoli-grammar"
+        / "daoli-grammar-verification.json"
+    )
+    if not receipt_path.is_file():
+        return {"ok": False, "error": f"Missing receipt {receipt_path}"}
+    data = json.loads(receipt_path.read_text(encoding="utf-8"))
+    flagships = set(data.get("flagship_theorems", []))
+    expected = {
+        "CognitiveGrammar.wall3_ast_decode_encode_roundtrip",
+        *(row["theorem"] for row in WALL3_PADOA_THEOREMS.values()),
+    }
+    missing = sorted(expected - flagships)
+    axioms = list(data.get("axiom_profile", ["MISSING"]))
+    return {
+        "ok": len(missing) == 0 and axioms == [],
+        "axiom_profile": axioms,
+        "theorem_count": data.get("theorem_count"),
+        "missing_flagships": missing,
+    }
+
+
+def eval_wall3_roundtrip_case(payload: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate a deterministic Wall 3 case (`wall3_const_table`, `wall3_padoa`, `wall3_roundtrip`)."""
+    kind = payload.get("kind")
+    if kind == "wall3_const_table":
+        entries = [
+            {"const_id": COMBINATOR_CONST_ID[sym], "symbol": sym.value}
+            for sym in CombinatorSymbol
+        ]
+        return {
+            "ok": len(entries) == 23 and [e["const_id"] for e in entries] == list(range(1, 24)),
+            "count": len(entries),
+            "entries": entries,
+        }
+    if kind == "wall3_padoa":
+        res = verify_wall3_padoa_independence()
+        receipt = verify_daoli_grammar_receipt_parity()
+        return {
+            "ok": res["ok"] and receipt["ok"],
+            "padoa_count": res["count"],
+            "axiom_profile": receipt.get("axiom_profile", []),
+            "missing_flagships": receipt.get("missing_flagships", []),
+        }
+    if kind == "wall3_roundtrip":
+        vector_id = payload["id"]
+        spec_atom = Wall3AST.atom(CombinatorSymbol.CORE_ROOT, int(payload.get("name_id", 1)), Stratum(payload.get("stratum", "S1")))
+        ctor = payload["ast_ctor"]
+        if ctor == "roleApp":
+            node = Wall3AST.app_pi(
+                Wall3AST.atom(CombinatorSymbol.K1_APP, 10, Stratum.S1),
+                Wall3AST.atom(CombinatorSymbol.CORE_ROOT, 11, Stratum.S1),
+            )
+        elif ctor == "restrict":
+            role = payload.get("role_slot_11", "subject")
+            node = Wall3AST.sigma_refine(
+                Wall3AST.atom(CombinatorSymbol.K2_RESTRICT, 20, Stratum.S1),
+                Wall3AST.atom(CombinatorSymbol.CORE_ROOT, 21, Stratum.S1),
+                role,
+            )
+        elif ctor == "guard":
+            node = Wall3AST.sigma_refine(
+                Wall3AST.atom(CombinatorSymbol.K2_SIGMA_REFINE, 30, Stratum.S1),
+                Wall3AST.atom(CombinatorSymbol.CORE_ROOT, 31, Stratum.S1),
+                payload.get("role_slot_11", "subject"),
+            )
+        elif ctor == "offerNode":
+            node = Wall3AST.fw2_gate(int(payload.get("param_id", 1)), Wall3AST.atom(CombinatorSymbol.K6B_OFFER_FW2, 40, Stratum.S3))
+        elif ctor == "codProj":
+            node = Wall3AST.sigma_refine(
+                Wall3AST.atom(CombinatorSymbol.K2_PROJ_COD, 50, Stratum.S1),
+                spec_atom,
+                "patient",
+            )
+        elif ctor in ("mutual", "prod"):
+            node = Wall3AST.prod_sym(
+                Wall3AST.atom(CombinatorSymbol.K3_PROD, 60, Stratum.S1),
+                Wall3AST.atom(CombinatorSymbol.K3_SWAP, 61, Stratum.S1),
+                Wall3Taint(Stratum.S1),
+            )
+        elif ctor == "redup":
+            node = Wall3AST.fixpoint(
+                Wall3AST.atom(CombinatorSymbol.K5_GFP, 70, Stratum.S1),
+                spec_atom,
+            )
+        elif ctor == "monitor":
+            node = Wall3AST.fw1_gate(int(payload.get("window", 8)), Wall3AST.atom(CombinatorSymbol.K6A_MONITOR_FW1, 80, Stratum.S2))
+        elif ctor == "metaLift":
+            node = Wall3AST.wall4_gate(int(payload.get("stage", 2)), Wall3AST.atom(CombinatorSymbol.K6C_QUOTE_WALL4, 90, Stratum.U))
+        elif ctor in ("quotPack", "atCtx", "seq"):
+            node = Wall3AST.quotient_fiber(
+                Wall3AST.atom(CombinatorSymbol.K4_EXACT_SUMMARY, 100, Stratum(payload.get("stratum", "S1"))),
+                Wall3LossTag(payload.get("loss", "exact")),
+            )
+        elif ctor == "root":
+            node = spec_atom
+        else:
+            raise ValueError(f"Unsupported Wall 3 ast_ctor {ctor!r}")
+        encoded = encode_wall3_ast(node)
+        decoded = decode_wall3_ast(encoded)
+        ucic = lower_wall3_to_ucic(decoded)
+        role_11 = payload.get("role_slot_11")
+        role_8 = _CGG11_TO_KERNEL8.get(role_11) if role_11 else None
+        sub_tag = role_sub_tag_11(role_11) if role_11 else None
+        return {
+            "ok": decoded == node and "ctor" in ucic,
+            "id": vector_id,
+            "surface_zh": payload["surface_zh"],
+            "roundtrip": decoded == node,
+            "encoded_len": len(encoded),
+            "ucic_ctor": ucic["ctor"],
+            "role_slot_8": role_8,
+            "role_sub_tag": sub_tag,
+            "honest_tag": payload.get("honest_tag"),
+        }
+    raise ValueError(f"Unsupported Wall 3 eval kind {kind!r}")
+

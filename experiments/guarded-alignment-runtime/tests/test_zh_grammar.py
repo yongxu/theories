@@ -531,6 +531,52 @@ class GrammarConformanceTests(unittest.TestCase):
                     self.assertEqual(decl.totality.value, raw["totality"])
                 self.assertEqual(self.api.phase4b_decl_to_dict(decl), raw)
 
+    def test_wall3_algebra_roles_strata_and_rule2(self):
+        g = self.api
+        self.assertEqual(len(g.WALL3_ALGEBRA_SPEC), 8)
+        for gen in ("K_1", "K_2", "K_3", "K_4", "K_5", "K_6a", "K_6b", "K_6c"):
+            self.assertIn(gen, g.WALL3_ALGEBRA_SPEC)
+
+        # RoleSlot 23 -> 11 -> 8 retraction & lossy 11 -> 8 restoration check
+        self.assertEqual(len(g.CggRoleSlot), 11)
+        self.assertEqual(len(g.KernelRoleSlot), 8)
+        for kr in g.KernelRoleSlot:
+            cgg = g.embed_kernel8_to_cgg11(kr)
+            self.assertEqual(g.project_cgg11_to_kernel8(cgg), kr)
+        for zh_r in g.RoleSlot:
+            c11 = g.project_zh23_to_cgg11(zh_r)
+            k8 = g.project_zh23_to_kernel8(zh_r)
+            self.assertEqual(g.project_cgg11_to_kernel8(c11), k8)
+            sub = g.role_sub_tag(c11)
+            self.assertEqual(g.restore_role_slot_11(k8, sub), c11)
+
+        # Stratum partial order S1 <= S2 <= S3 + strictly isolated U
+        S = g.KernelStratum
+        self.assertTrue(g.stratum_le(S.S1, S.S2))
+        self.assertTrue(g.stratum_le(S.S2, S.S3))
+        self.assertFalse(g.stratum_le(S.S3, S.S1))
+        self.assertTrue(g.stratum_le(S.U, S.U))
+        self.assertFalse(g.stratum_le(S.U, S.S1))
+        self.assertFalse(g.stratum_le(S.S2, S.U))
+        self.assertIsNone(g.stratum_join_isolated(S.U, S.S1))
+        self.assertEqual(g.stratum_join_isolated(S.U, S.U), S.U)
+        self.assertEqual(g.stratum_join_isolated(S.S1, S.S3), S.S3)
+
+        # Rule 2 honest lexicalization: unmapped_yet (如), idiom_drift (T1-T4), 否则, 当 split
+        self.assertEqual(g.classify_surface_token_rule2("如")["rule2_tag"], "unmapped_yet")
+        self.assertEqual(g.classify_surface_token_rule2("假如")["rule2_tag"], "unmapped_yet_frame")
+        self.assertEqual(g.classify_surface_token_rule2("如果")["rule2_tag"], "unmapped_yet_frame")
+        self.assertEqual(g.classify_surface_token_rule2("如何")["rule2_tag"], "unmapped_yet_frame")
+        for idiom, expected_tag in (("东西", "idiom_drift"), ("马上", "idiom_drift"), ("左右", "idiom_drift_when_approx")):
+            info = g.classify_surface_token_rule2(idiom)
+            self.assertEqual(info["rule2_tag"], expected_tag)
+            self.assertIn("T1", info["criteria"])
+        self.assertEqual(g.classify_surface_token_rule2("左右", context_tag="chiral_pair")["rule2_tag"], "compositional")
+        self.assertEqual(g.CLASSICAL_REDUCTIONS_WALL3["否则"], ("不", "然", "则"))
+        self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[↔]"]["glyph"], "即")
+        self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[now]"]["glyph"], "今")
+        self.assertEqual(g.DANG_THREE_WAY_SPLIT["当[O]"]["glyph"], "应")
+
 
 if __name__ == "__main__":
     unittest.main()

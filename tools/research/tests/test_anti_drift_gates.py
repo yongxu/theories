@@ -365,7 +365,6 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "AffectiveAttractors",
     "AlgebraicCancellation",
     "BecomingReals",
-    "BoundaryCalculus",
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",

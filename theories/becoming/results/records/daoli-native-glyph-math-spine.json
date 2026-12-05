@@ -26,7 +26,7 @@
         "Daoli.Native.«独不推义»",
         "Daoli.Native.«四盲合一»",
         "Daoli.Native.«验独并锁»",
-        "Daoli.Native.«码易律不异»",
+        "Daoli.Native.«码换律不异»",
         "Daoli.Native.«无实皆可推»",
         "Daoli.Native.«通而不封»",
         "Daoli.Native.«四盾判真伪»"
@@ -133,7 +133,7 @@
       "path": "theories/becoming/daoli/DAOLI-NATIVE-KERNEL.zh.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "842d9f967c5c2d3d85503eee00bf9eecb526dc02e30074c5a9b7d1ee923f22b1"
+      "sha256": "026c4e9a69809cba028c2723de0b9a96d4bf79fab8f7599875115bec13b0f3e9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
@@ -149,12 +149,12 @@
         "Daoli.Native.«独不推义»",
         "Daoli.Native.«四盲合一»",
         "Daoli.Native.«验独并锁»",
-        "Daoli.Native.«码易律不异»",
+        "Daoli.Native.«码换律不异»",
         "Daoli.Native.«无实皆可推»",
         "Daoli.Native.«通而不封»",
         "Daoli.Native.«四盾判真伪»"
       ],
-      "sha256": "426f0326d7868e63e3620b01008186f5f056c782483b902fb695b9d0cf64687d"
+      "sha256": "73b87bb8b04f2e53e112b5b504c5ee3143f7cd69c703d42179bc38152d862451"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
@@ -170,7 +170,7 @@
         "Daoli.NativePeriphery.«小耦环守核»",
         "Daoli.NativePeriphery.«逾耦环必逸»"
       ],
-      "sha256": "0c5c1b331c79d0743a8df53aa82cb9e5bdaac2967bba665e8bf373590112cca7"
+      "sha256": "766203b600afff5975eb4b5c5e4a485780ab5d4e0879a66be40408e8d8b523ad"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
@@ -192,13 +192,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "109ff312fbbbe98212dae99e8dcb76ad4a70f17ddf3d6f27ca3da3f457e58c28"
+      "sha256": "16cfa89c172a24e054f303098d7e7966f6e471d9a41d443c8c1d107f2a88e3ad"
     },
     {
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "0299e3ca6cdcf89f26bcf6c7c8dec601ad159e2377df3f22bb6f439e1cb09718"
+      "sha256": "e594d79d469795d881aca7fbbefabf1811ebdababf1e5f1d5f85ef09bd8ab4b6"
     }
   ],
   "related": [],
@@ -208,6 +208,9 @@
     },
     {
       "en": "3 December 2026: Updated three native theorem names to match the Lean declarations for mixed-state no-broadcasting, free energy as relative entropy, and the stopping-time lower bound."
+    },
+    {
+      "en": "5 December 2026: Renamed Daoli.Native.«码易律不异» to Daoli.Native.«码换律不异» (W3F1 hijack-free liberation of 易 to its universal Tier B sense, routing code-relabeling invariance to 换) and rebound live reference SHA-256 hashes."
     }
   ],
   "counterexamples": [

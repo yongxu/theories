@@ -5,8 +5,8 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "utc": "20261205T081431.575078Z",
-  "verified_utc": "2026-12-05T08:14:31Z",
+  "utc": "20261205T125156.999817Z",
+  "verified_utc": "2026-12-05T12:51:56Z",
   "scope": "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, moving-target SGD), each with a 1:1 ASCII mirror (61/61), alongside 58 pinned glyph abbreviations and 52 scoped-notation app_unexpander roundtrips (52/52). Not proved: no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative claims), and whether any physical, neural, or social system satisfies these theorem premises is an empirical correspondence, not checked.",
   "source_unchanged_during_check": true,
   "source_paths": {
@@ -16,10 +16,10 @@
     "DaoliL2": "daoli-l2/DaoliNativeKernel.lean"
   },
   "source_sha256": {
-    "DaoliNativeKernel": "426f0326d7868e63e3620b01008186f5f056c782483b902fb695b9d0cf64687d",
-    "DaoliNativePeriphery": "0c5c1b331c79d0743a8df53aa82cb9e5bdaac2967bba665e8bf373590112cca7",
+    "DaoliNativeKernel": "73b87bb8b04f2e53e112b5b504c5ee3143f7cd69c703d42179bc38152d862451",
+    "DaoliNativePeriphery": "766203b600afff5975eb4b5c5e4a485780ab5d4e0879a66be40408e8d8b523ad",
     "DaoliNativeSynthesis": "cb923eb389a2ee2531e4ab2d515704e3caee11b57af9de02d3d8799e23b6783c",
-    "DaoliL2": "426f0326d7868e63e3620b01008186f5f056c782483b902fb695b9d0cf64687d"
+    "DaoliL2": "73b87bb8b04f2e53e112b5b504c5ee3143f7cd69c703d42179bc38152d862451"
   },
   "transitive_import_artifact_paths": {
     "AlignmentReals": "alignment-reals/AlignmentReals.lean",
@@ -724,7 +724,7 @@
           "axioms": []
         },
         {
-          "name": "Daoli.Native.«码易律不异»",
+          "name": "Daoli.Native.«码换律不异»",
           "kind": "theorem",
           "axioms": []
         },
@@ -782,7 +782,7 @@
         "Daoli.Native.«谬证无全合»": [],
         "Daoli.Native.«及尽即自证»": [],
         "Daoli.Native.«裕足开界无封»": [],
-        "Daoli.Native.«码易律不异»": [],
+        "Daoli.Native.«码换律不异»": [],
         "Daoli.Native.«无实皆可推»": [],
         "Daoli.Native.«通而不封»": [],
         "Daoli.Native.«四盾判真伪»": []
@@ -820,7 +820,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«非易实证»",
+          "name": "Daoli.NativePeriphery.«非对易实证»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -899,7 +899,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«非易实证»": [
+        "Daoli.NativePeriphery.«非对易实证»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1274,7 +1274,7 @@
           "axioms": []
         },
         {
-          "name": "Daoli.Native.«码易律不异»",
+          "name": "Daoli.Native.«码换律不异»",
           "kind": "theorem",
           "axioms": []
         },
@@ -1321,7 +1321,7 @@
           ]
         },
         {
-          "name": "Daoli.NativePeriphery.«非易实证»",
+          "name": "Daoli.NativePeriphery.«非对易实证»",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -1512,7 +1512,7 @@
         "Daoli.Native.«谬证无全合»": [],
         "Daoli.Native.«及尽即自证»": [],
         "Daoli.Native.«裕足开界无封»": [],
-        "Daoli.Native.«码易律不异»": [],
+        "Daoli.Native.«码换律不异»": [],
         "Daoli.Native.«无实皆可推»": [],
         "Daoli.Native.«通而不封»": [],
         "Daoli.Native.«四盾判真伪»": [],
@@ -1531,7 +1531,7 @@
           "Quot.sound",
           "propext"
         ],
-        "Daoli.NativePeriphery.«非易实证»": [
+        "Daoli.NativePeriphery.«非对易实证»": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1625,7 +1625,7 @@
   "total_unexpanders_roundtripped": 52,
   "files": {
     "daoli-l2/DaoliNativeKernel.lean": {
-      "sha256": "426f0326d7868e63e3620b01008186f5f056c782483b902fb695b9d0cf64687d",
+      "sha256": "73b87bb8b04f2e53e112b5b504c5ee3143f7cd69c703d42179bc38152d862451",
       "namespace": "Daoli.Native",
       "expected_axiom_profile": "zero",
       "theorem_count": 41,
@@ -1714,14 +1714,14 @@
         "谬证无全合": [],
         "及尽即自证": [],
         "裕足开界无封": [],
-        "码易律不异": [],
+        "码换律不异": [],
         "无实皆可推": [],
         "通而不封": [],
         "四盾判真伪": []
       }
     },
     "daoli-l2/DaoliNativePeriphery.lean": {
-      "sha256": "0c5c1b331c79d0743a8df53aa82cb9e5bdaac2967bba665e8bf373590112cca7",
+      "sha256": "766203b600afff5975eb4b5c5e4a485780ab5d4e0879a66be40408e8d8b523ad",
       "namespace": "Daoli.NativePeriphery",
       "expected_axiom_profile": "standard",
       "theorem_count": 10,
@@ -1730,8 +1730,8 @@
         "交耦",
         "倾",
         "势",
+        "对易",
         "挽",
-        "易",
         "渠",
         "潜",
         "熵",
@@ -1768,7 +1768,7 @@
           "Quot.sound",
           "propext"
         ],
-        "非易实证": [
+        "非对易实证": [
           "Classical.choice",
           "Quot.sound",
           "propext"

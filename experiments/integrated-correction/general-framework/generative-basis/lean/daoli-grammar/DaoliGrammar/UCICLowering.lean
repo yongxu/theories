@@ -29,44 +29,77 @@ def ucicTaint : UCICTerm → Taint
 def isCleanS1UCIC (t : UCICTerm) : Bool :=
   (ucicTaint t).isCleanS1
 
-private def tagApp (tag : Nat) (t : Taint) (arg : UCICTerm) : UCICTerm :=
-  .app (.const tag t) arg
+private def symAppEff (sym : CombinatorSymbol) (t : Taint) (arg : UCICTerm) : UCICTerm :=
+  .app (.const sym.constId t) arg
 
-private def tagApp2 (tag : Nat) (t : Taint) (a b : UCICTerm) : UCICTerm :=
-  .app (.app (.const tag t) a) b
+private def symApp (sym : CombinatorSymbol) (arg : UCICTerm) : UCICTerm :=
+  symAppEff sym Taint.cleanS1 arg
+
+private def symApp2 (sym : CombinatorSymbol) (a b : UCICTerm) : UCICTerm :=
+  .app (.app (.const sym.constId Taint.cleanS1) a) b
 
 def lowerToUCIC : CGGExpr → UCICTerm
   | .var i => .var i
-  | .root _ t => .const 1 t
-  | .seq a b => tagApp2 2 Taint.cleanS1 (lowerToUCIC a) (lowerToUCIC b)
-  | .meet a b => tagApp2 3 Taint.cleanS1 (lowerToUCIC a) (lowerToUCIC b)
-  | .prod a b => tagApp2 4 Taint.cleanS1 (lowerToUCIC a) (lowerToUCIC b)
-  | .converse e => tagApp 5 Taint.cleanS1 (lowerToUCIC e)
-  | .mutual e => tagApp 6 Taint.cleanS1 (lowerToUCIC e)
-  | .guard p b => tagApp2 7 Taint.cleanS1 (lowerToUCIC p) (lowerToUCIC b)
-  | .restrict d b => tagApp2 8 Taint.cleanS1 (lowerToUCIC d) (lowerToUCIC b)
-  | .domProj r => tagApp 9 Taint.cleanS1 (lowerToUCIC r)
-  | .codProj r => tagApp 10 Taint.cleanS1 (lowerToUCIC r)
-  | .bearer p => tagApp 11 Taint.cleanS1 (lowerToUCIC p)
+  | .root _ t => .const CombinatorSymbol.coreRoot.constId t
+  | .seq a b => symApp2 .k4OpSeq (lowerToUCIC a) (lowerToUCIC b)
+  | .meet a b => symApp2 .k3Meet (lowerToUCIC a) (lowerToUCIC b)
+  | .prod a b => symApp2 .k3Prod (lowerToUCIC a) (lowerToUCIC b)
+  | .converse e => symApp .k3Swap (lowerToUCIC e)
+  | .mutual e => symApp .k3Meet (lowerToUCIC e)
+  | .guard p b => symApp2 .k2Restrict (lowerToUCIC p) (lowerToUCIC b)
+  | .restrict d b => symApp2 .k2Restrict (lowerToUCIC d) (lowerToUCIC b)
+  | .domProj r => symApp .k2ProjDom (lowerToUCIC r)
+  | .codProj r => symApp .k2ProjCod (lowerToUCIC r)
+  | .bearer p => symApp .k2SigmaRefine (lowerToUCIC p)
   | .roleApp _ f a => .app (lowerToUCIC f) (lowerToUCIC a)
-  | .classPack e => tagApp 12 Taint.cleanS1 (lowerToUCIC e)
-  | .contPack r c => tagApp2 13 Taint.cleanS1 (lowerToUCIC r) (lowerToUCIC c)
-  | .closedPack r p => tagApp2 14 Taint.cleanS1 (lowerToUCIC r) (lowerToUCIC p)
-  | .quotPack _ e => tagApp 15 Taint.cleanS1 (lowerToUCIC e)
+  | .classPack e => symApp .k4FiberPin (lowerToUCIC e)
+  | .contPack r c => symApp2 .k4OpSeq (lowerToUCIC r) (lowerToUCIC c)
+  | .closedPack r p => symApp2 .k4ExactSummary (lowerToUCIC r) (lowerToUCIC p)
+  | .quotPack _ e => symApp .k4ExactSummary (lowerToUCIC e)
   | .reify e => .lam Taint.cleanS1 (e.taint) (.sort 1) (lowerToUCIC e)
-  | .unfold e => tagApp 16 Taint.cleanS1 (lowerToUCIC e)
+  | .unfold e => symApp .k1App (lowerToUCIC e)
   | .metaLift f b => .app (lowerToUCIC f) (lowerToUCIC b)
-  | .reach r => tagApp 17 Taint.cleanS1 (lowerToUCIC r)
-  | .box r p => tagApp2 18 Taint.cleanS1 (lowerToUCIC r) (lowerToUCIC p)
-  | .dia r p => tagApp2 19 Taint.cleanS1 (lowerToUCIC r) (lowerToUCIC p)
-  | .lfp f => tagApp 20 Taint.cleanS1 (lowerToUCIC f)
-  | .gfp f => tagApp 21 Taint.cleanS1 (lowerToUCIC f)
-  | .redup _ e => tagApp 22 Taint.cleanS1 (lowerToUCIC e)
-  | .atCtx _ e => tagApp 23 Taint.cleanS1 (lowerToUCIC e)
+  | .reach r => symApp .k5Reach (lowerToUCIC r)
+  | .box r p => symApp2 .k5Box (lowerToUCIC r) (lowerToUCIC p)
+  | .dia r p => symApp2 .k5Box (lowerToUCIC r) (lowerToUCIC p)
+  | .lfp f => symApp .k5Lfp (lowerToUCIC f)
+  | .gfp f => symApp .k5Gfp (lowerToUCIC f)
+  | .redup _ e => symApp .k5Reach (lowerToUCIC e)
+  | .atCtx _ e => symApp .k4ContextEq (lowerToUCIC e)
   | .monitor _ _ e =>
-    tagApp 24 { stratum := .s2, offers := [], effVars := [] } (lowerToUCIC e)
+    symAppEff .k6aMonitorFW1 { stratum := .s2, offers := [], effVars := [] } (lowerToUCIC e)
   | .offerNode id _ =>
-    .const 25 { stratum := .s3, offers := [id], effVars := [] }
+    .const CombinatorSymbol.k6bOfferFW2.constId { stratum := .s3, offers := [id], effVars := [] }
+
+/-- Lowering from canonical Wall 3 AST onto `UCICTerm` via named `CombinatorSymbol` `1..23`. -/
+def lowerWall3ToUCIC : Wall3AST → UCICTerm
+  | .atom sym _ st => .const sym.constId { stratum := st, offers := [], effVars := [] }
+  | .appPi fn arg => symApp2 .k1App (lowerWall3ToUCIC fn) (lowerWall3ToUCIC arg)
+  | .sigmaRefine d c _ => symApp2 .k2SigmaRefine (lowerWall3ToUCIC d) (lowerWall3ToUCIC c)
+  | .prodSym l r t =>
+    .app (.app (.const CombinatorSymbol.k3Prod.constId t) (lowerWall3ToUCIC l)) (lowerWall3ToUCIC r)
+  | .quotientFiber b _ => symApp .k4ExactSummary (lowerWall3ToUCIC b)
+  | .fixpoint s st => symApp2 .k5Gfp (lowerWall3ToUCIC s) (lowerWall3ToUCIC st)
+  | .fw1Gate _ b =>
+    symAppEff .k6aMonitorFW1 { stratum := .s2, offers := [], effVars := [] } (lowerWall3ToUCIC b)
+  | .fw2Gate p b =>
+    symAppEff .k6bOfferFW2 { stratum := .s3, offers := [p], effVars := [] } (lowerWall3ToUCIC b)
+  | .wall4Gate _ b =>
+    symApp .k6cQuoteWall4 (lowerWall3ToUCIC b)
+
+/-- `K_6c` (`wall4Gate`) never conflates Wall-4 quotation with untrusted `Stratum.u` input reading. -/
+theorem lowerWall3_wall4Gate_not_u (s : Nat) (b : Wall3AST)
+    (hb : (ucicTaint (lowerWall3ToUCIC b)).stratum = .s1) :
+    (ucicTaint (lowerWall3ToUCIC (.wall4Gate s b))).stratum ≠ .u := by
+  change (Taint.join Taint.cleanS1 (ucicTaint (lowerWall3ToUCIC b))).stratum ≠ .u
+  cases h : ucicTaint (lowerWall3ToUCIC b) with
+  | mk st offs effs =>
+    have hst : st = .s1 := by
+      have : (ucicTaint (lowerWall3ToUCIC b)).stratum = st := by rw [h]
+      exact this.symm.trans hb
+    subst hst
+    intro hContra
+    cases hContra
 
 private theorem taint_le_join_right {a x y : Taint}
     (h : Taint.le a y = true) : Taint.le a (Taint.join x y) = true :=

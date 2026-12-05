@@ -64,12 +64,44 @@ impl Stratum {
         }
     }
 
+    /// Partial order on `{S1, S2, S3}` with `U` strictly isolated (`S1 <= S2 <= S3`, `U <= U`).
+    pub fn le_isolated(self, other: Self) -> bool {
+        match (self, other) {
+            (Self::U, Self::U) => true,
+            (Self::U, _) | (_, Self::U) => false,
+            (Self::S1, _) => true,
+            (Self::S2, Self::S2 | Self::S3) => true,
+            (Self::S3, Self::S3) => true,
+            _ => false,
+        }
+    }
+
+    /// Join on `{S1, S2, S3}` with `U` strictly isolated: mixing `U` with non-`U` returns `None`.
+    pub fn join_isolated(self, other: Self) -> Option<Self> {
+        match (self, other) {
+            (Self::U, Self::U) => Some(Self::U),
+            (Self::U, _) | (_, Self::U) => None,
+            (Self::S3, _) | (_, Self::S3) => Some(Self::S3),
+            (Self::S2, _) | (_, Self::S2) => Some(Self::S2),
+            (Self::S1, Self::S1) => Some(Self::S1),
+        }
+    }
+
     pub fn to_kernel(self) -> daoli_kernel::Stratum {
         match self {
             Self::S1 => daoli_kernel::Stratum::S1,
             Self::S2 => daoli_kernel::Stratum::S2,
             Self::S3 => daoli_kernel::Stratum::S3,
             Self::U => daoli_kernel::Stratum::U,
+        }
+    }
+
+    pub fn from_kernel(k: daoli_kernel::Stratum) -> Self {
+        match k {
+            daoli_kernel::Stratum::S1 => Self::S1,
+            daoli_kernel::Stratum::S2 => Self::S2,
+            daoli_kernel::Stratum::S3 => Self::S3,
+            daoli_kernel::Stratum::U => Self::U,
         }
     }
 }
@@ -130,6 +162,62 @@ impl Taint {
 
     pub fn is_clean_s1(&self) -> bool {
         self.stratum == Stratum::S1 && self.offers.is_empty() && self.eff_vars.is_empty()
+    }
+
+    /// Reject `[U]` entering any logical `[S1]/[S2]/[S3]` position (`E-READ-IMPORT`).
+    pub fn forbid_reading_u(&self) -> Result<(), Diagnostic> {
+        if self.stratum == Stratum::U {
+            Err(Diagnostic::err(
+                "E-CGG-FW2-TAINT",
+                "forbid_reading_u: Stratum::U reading cannot enter logical position (E-READ-IMPORT)",
+            ))
+        } else {
+            Ok(())
+        }
+    }
+
+    /// Validate `S1` clean-offer and `[U]` isolation invariants.
+    pub fn validate(&self) -> Result<(), Diagnostic> {
+        if self.stratum == Stratum::U {
+            if !self.offers.is_empty() || !self.eff_vars.is_empty() {
+                return Err(Diagnostic::err(
+                    "E-CGG-FW2-TAINT",
+                    "Stratum::U cannot carry offers or eff_vars",
+                ));
+            }
+            return Ok(());
+        }
+        if self.stratum == Stratum::S1 && !self.offers.is_empty() {
+            return Err(Diagnostic::err(
+                "E-CGG-FW2-TAINT",
+                "Clean [S1] taint cannot carry [S3] offers",
+            ));
+        }
+        Ok(())
+    }
+
+    /// Lattice join enforcing strict `[U]` isolation (`S1 <= S2 <= S3`, `U` isolated).
+    pub fn join_checked(&self, other: &Self) -> Result<Self, Diagnostic> {
+        let Some(stratum) = self.stratum.join_isolated(other.stratum) else {
+            return Err(Diagnostic::err(
+                "E-CGG-FW2-TAINT",
+                "Cannot mix isolated Stratum::U with S1/S2/S3 (E-READ-IMPORT)",
+            ));
+        };
+        let mut offers = self.offers.clone();
+        offers.extend(other.offers.iter().copied());
+        let mut eff_vars = self.eff_vars.clone();
+        eff_vars.extend(other.eff_vars.iter().copied());
+        let stratum = if stratum == Stratum::S1 && !offers.is_empty() {
+            Stratum::S2
+        } else {
+            stratum
+        };
+        Ok(Self {
+            stratum,
+            offers,
+            eff_vars,
+        })
     }
 
     pub fn to_kernel(&self) -> daoli_kernel::TaintEffect {
@@ -493,6 +581,405 @@ impl RoleSlot {
             _ => None,
         }
     }
+
+    /// Embed frozen 8-variant `daoli_kernel::RoleSlot` bijectively into 11-variant `RoleSlot`.
+    pub fn from_kernel(k: daoli_kernel::RoleSlot) -> Self {
+        match k {
+            daoli_kernel::RoleSlot::Any => Self::Body,
+            daoli_kernel::RoleSlot::Premise => Self::Context,
+            daoli_kernel::RoleSlot::Witness => Self::Agent,
+            daoli_kernel::RoleSlot::Domain => Self::Domain,
+            daoli_kernel::RoleSlot::Value => Self::Patient,
+            daoli_kernel::RoleSlot::Proof => Self::Means,
+            daoli_kernel::RoleSlot::Motive => Self::Target,
+            daoli_kernel::RoleSlot::Elim => Self::Result,
+        }
+    }
+
+    /// Project 11-variant `RoleSlot` onto frozen 8-variant `daoli_kernel::RoleSlot`
+    /// (`subject, scale -> Domain`; `rel -> Premise`).
+    pub fn to_kernel(self) -> daoli_kernel::RoleSlot {
+        match self {
+            Self::Body => daoli_kernel::RoleSlot::Any,
+            Self::Context => daoli_kernel::RoleSlot::Premise,
+            Self::Agent => daoli_kernel::RoleSlot::Witness,
+            Self::Domain => daoli_kernel::RoleSlot::Domain,
+            Self::Patient => daoli_kernel::RoleSlot::Value,
+            Self::Means => daoli_kernel::RoleSlot::Proof,
+            Self::Target => daoli_kernel::RoleSlot::Motive,
+            Self::Result => daoli_kernel::RoleSlot::Elim,
+            Self::Subject => daoli_kernel::RoleSlot::Domain,
+            Self::Rel => daoli_kernel::RoleSlot::Premise,
+            Self::Scale => daoli_kernel::RoleSlot::Domain,
+        }
+    }
+
+    /// Subrole disambiguation tag preserving `{subject, rel, scale}` across kernel retraction.
+    pub fn sub_tag(self) -> RoleSubTag {
+        match self {
+            Self::Subject => RoleSubTag::SubjectSub,
+            Self::Rel => RoleSubTag::RelSub,
+            Self::Scale => RoleSubTag::ScaleSub,
+            _ => RoleSubTag::Primary,
+        }
+    }
+
+    /// Lossless restoration from `(daoli_kernel::RoleSlot, RoleSubTag)` back to all 11 `RoleSlot`s.
+    pub fn restore_from_kernel(k: daoli_kernel::RoleSlot, tag: RoleSubTag) -> Self {
+        match (k, tag) {
+            (daoli_kernel::RoleSlot::Domain, RoleSubTag::SubjectSub) => Self::Subject,
+            (daoli_kernel::RoleSlot::Domain, RoleSubTag::ScaleSub) => Self::Scale,
+            (daoli_kernel::RoleSlot::Premise, RoleSubTag::RelSub) => Self::Rel,
+            _ => Self::from_kernel(k),
+        }
+    }
+}
+
+/// Subrole tag preserving all 11 `RoleSlot`s across the 8-variant `daoli-kernel` retraction.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RoleSubTag {
+    Primary,
+    SubjectSub,
+    RelSub,
+    ScaleSub,
+}
+
+impl RoleSubTag {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Primary => "primary",
+            Self::SubjectSub => "subjectSub",
+            Self::RelSub => "relSub",
+            Self::ScaleSub => "scaleSub",
+        }
+    }
+}
+
+/// Fine 23-variant surface `RoleSlot` matching `daoli/zh_grammar.py` & `DaoliGrammar.Syntax.ZhRoleSlot`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ZhRoleSlot {
+    Subject,
+    Agent,
+    Patient,
+    Means,
+    Target,
+    Live,
+    Summary,
+    Ctx,
+    Rel,
+    StepRel,
+    Src,
+    Dst,
+    Scale,
+    Left,
+    Right,
+    Head,
+    Mod,
+    Pred,
+    Domain,
+    Body,
+    Arg,
+    Result,
+    Value,
+}
+
+impl ZhRoleSlot {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Subject => "subject",
+            Self::Agent => "agent",
+            Self::Patient => "patient",
+            Self::Means => "means",
+            Self::Target => "target",
+            Self::Live => "live",
+            Self::Summary => "summary",
+            Self::Ctx => "ctx",
+            Self::Rel => "rel",
+            Self::StepRel => "step_rel",
+            Self::Src => "src",
+            Self::Dst => "dst",
+            Self::Scale => "scale",
+            Self::Left => "left",
+            Self::Right => "right",
+            Self::Head => "head",
+            Self::Mod => "mod",
+            Self::Pred => "pred",
+            Self::Domain => "domain",
+            Self::Body => "body",
+            Self::Arg => "arg",
+            Self::Result => "result",
+            Self::Value => "value",
+        }
+    }
+
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "subject" => Some(Self::Subject),
+            "agent" => Some(Self::Agent),
+            "patient" => Some(Self::Patient),
+            "means" => Some(Self::Means),
+            "target" => Some(Self::Target),
+            "live" => Some(Self::Live),
+            "summary" => Some(Self::Summary),
+            "ctx" => Some(Self::Ctx),
+            "rel" => Some(Self::Rel),
+            "step_rel" => Some(Self::StepRel),
+            "src" => Some(Self::Src),
+            "dst" => Some(Self::Dst),
+            "scale" => Some(Self::Scale),
+            "left" => Some(Self::Left),
+            "right" => Some(Self::Right),
+            "head" => Some(Self::Head),
+            "mod" => Some(Self::Mod),
+            "pred" => Some(Self::Pred),
+            "domain" => Some(Self::Domain),
+            "body" => Some(Self::Body),
+            "arg" => Some(Self::Arg),
+            "result" => Some(Self::Result),
+            "value" => Some(Self::Value),
+            _ => None,
+        }
+    }
+
+    /// Project 23-variant `zh_grammar` role onto 11-variant `CGG` `RoleSlot`.
+    pub fn project_to_cgg11(self) -> RoleSlot {
+        match self {
+            Self::Subject | Self::Head => RoleSlot::Subject,
+            Self::Agent | Self::Src | Self::Left => RoleSlot::Agent,
+            Self::Patient | Self::Dst | Self::Right | Self::Arg | Self::Value => RoleSlot::Patient,
+            Self::Means => RoleSlot::Means,
+            Self::Target => RoleSlot::Target,
+            Self::Live | Self::Ctx | Self::Mod => RoleSlot::Context,
+            Self::Rel | Self::StepRel => RoleSlot::Rel,
+            Self::Scale => RoleSlot::Scale,
+            Self::Domain => RoleSlot::Domain,
+            Self::Summary | Self::Result => RoleSlot::Result,
+            Self::Pred | Self::Body => RoleSlot::Body,
+        }
+    }
+
+    /// Retract directly from 23-variant surface role to frozen 8-variant `daoli_kernel::RoleSlot`.
+    pub fn to_kernel(self) -> daoli_kernel::RoleSlot {
+        self.project_to_cgg11().to_kernel()
+    }
+}
+
+/// Converged Wall 3 orthogonal compositional algebra (`K_1..K_5` + separated `K_6a/b/c`, replacing `C1-C8`).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Wall3Generator {
+    Leaf,
+    K1,
+    K2,
+    K3,
+    K4,
+    K5,
+    K6a,
+    K6b,
+    K6c,
+}
+
+impl Wall3Generator {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Leaf => "leaf",
+            Self::K1 => "K_1",
+            Self::K2 => "K_2",
+            Self::K3 => "K_3",
+            Self::K4 => "K_4",
+            Self::K5 => "K_5",
+            Self::K6a => "K_6a",
+            Self::K6b => "K_6b",
+            Self::K6c => "K_6c",
+        }
+    }
+}
+
+/// Canonical `ConstId 1..23` symbol table matching M3A `DaoliGrammar.Syntax.CombinatorSymbol`
+/// and M2 `wall3_glyph_algebra.json#ucic_combinator_symbol_table`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CombinatorSymbol {
+    CoreRoot = 1,
+    K1Pi = 2,
+    K1Lam = 3,
+    K1App = 4,
+    K1Let = 5,
+    K2SigmaRefine = 6,
+    K2Restrict = 7,
+    K2ProjDom = 8,
+    K2ProjCod = 9,
+    K3Prod = 10,
+    K3Meet = 11,
+    K3Swap = 12,
+    K4ContextEq = 13,
+    K4ExactSummary = 14,
+    K4FiberPin = 15,
+    K4OpSeq = 16,
+    K5Lfp = 17,
+    K5Gfp = 18,
+    K5Box = 19,
+    K5Reach = 20,
+    K6aMonitorFW1 = 21,
+    K6bOfferFW2 = 22,
+    K6cQuoteWall4 = 23,
+}
+
+pub const ALL_COMBINATOR_SYMBOLS: [CombinatorSymbol; 23] = [
+    CombinatorSymbol::CoreRoot,
+    CombinatorSymbol::K1Pi,
+    CombinatorSymbol::K1Lam,
+    CombinatorSymbol::K1App,
+    CombinatorSymbol::K1Let,
+    CombinatorSymbol::K2SigmaRefine,
+    CombinatorSymbol::K2Restrict,
+    CombinatorSymbol::K2ProjDom,
+    CombinatorSymbol::K2ProjCod,
+    CombinatorSymbol::K3Prod,
+    CombinatorSymbol::K3Meet,
+    CombinatorSymbol::K3Swap,
+    CombinatorSymbol::K4ContextEq,
+    CombinatorSymbol::K4ExactSummary,
+    CombinatorSymbol::K4FiberPin,
+    CombinatorSymbol::K4OpSeq,
+    CombinatorSymbol::K5Lfp,
+    CombinatorSymbol::K5Gfp,
+    CombinatorSymbol::K5Box,
+    CombinatorSymbol::K5Reach,
+    CombinatorSymbol::K6aMonitorFW1,
+    CombinatorSymbol::K6bOfferFW2,
+    CombinatorSymbol::K6cQuoteWall4,
+];
+
+impl CombinatorSymbol {
+    pub fn const_id(self) -> u32 {
+        self as u32
+    }
+
+    pub fn of_const_id(id: u32) -> Option<Self> {
+        match id {
+            1 => Some(Self::CoreRoot),
+            2 => Some(Self::K1Pi),
+            3 => Some(Self::K1Lam),
+            4 => Some(Self::K1App),
+            5 => Some(Self::K1Let),
+            6 => Some(Self::K2SigmaRefine),
+            7 => Some(Self::K2Restrict),
+            8 => Some(Self::K2ProjDom),
+            9 => Some(Self::K2ProjCod),
+            10 => Some(Self::K3Prod),
+            11 => Some(Self::K3Meet),
+            12 => Some(Self::K3Swap),
+            13 => Some(Self::K4ContextEq),
+            14 => Some(Self::K4ExactSummary),
+            15 => Some(Self::K4FiberPin),
+            16 => Some(Self::K4OpSeq),
+            17 => Some(Self::K5Lfp),
+            18 => Some(Self::K5Gfp),
+            19 => Some(Self::K5Box),
+            20 => Some(Self::K5Reach),
+            21 => Some(Self::K6aMonitorFW1),
+            22 => Some(Self::K6bOfferFW2),
+            23 => Some(Self::K6cQuoteWall4),
+            _ => None,
+        }
+    }
+
+    pub fn algebra_group(self) -> Wall3Generator {
+        match self {
+            Self::CoreRoot => Wall3Generator::Leaf,
+            Self::K1Pi | Self::K1Lam | Self::K1App | Self::K1Let => Wall3Generator::K1,
+            Self::K2SigmaRefine | Self::K2Restrict | Self::K2ProjDom | Self::K2ProjCod => {
+                Wall3Generator::K2
+            }
+            Self::K3Prod | Self::K3Meet | Self::K3Swap => Wall3Generator::K3,
+            Self::K4ContextEq | Self::K4ExactSummary | Self::K4FiberPin | Self::K4OpSeq => {
+                Wall3Generator::K4
+            }
+            Self::K5Lfp | Self::K5Gfp | Self::K5Box | Self::K5Reach => Wall3Generator::K5,
+            Self::K6aMonitorFW1 => Wall3Generator::K6a,
+            Self::K6bOfferFW2 => Wall3Generator::K6b,
+            Self::K6cQuoteWall4 => Wall3Generator::K6c,
+        }
+    }
+
+    pub fn symbol_name(self) -> &'static str {
+        match self {
+            Self::CoreRoot => "Core.Root",
+            Self::K1Pi => "K1.Pi",
+            Self::K1Lam => "K1.Lam",
+            Self::K1App => "K1.App",
+            Self::K1Let => "K1.Let",
+            Self::K2SigmaRefine => "K2.SigmaRefine",
+            Self::K2Restrict => "K2.Restrict",
+            Self::K2ProjDom => "K2.ProjDom",
+            Self::K2ProjCod => "K2.ProjCod",
+            Self::K3Prod => "K3.Prod",
+            Self::K3Meet => "K3.Meet",
+            Self::K3Swap => "K3.Swap",
+            Self::K4ContextEq => "K4.ContextEq",
+            Self::K4ExactSummary => "K4.ExactSummary",
+            Self::K4FiberPin => "K4.FiberPin",
+            Self::K4OpSeq => "K4.OpSeq",
+            Self::K5Lfp => "K5.Lfp",
+            Self::K5Gfp => "K5.Gfp",
+            Self::K5Box => "K5.Box",
+            Self::K5Reach => "K5.Reach",
+            Self::K6aMonitorFW1 => "K6a.MonitorFW1",
+            Self::K6bOfferFW2 => "K6b.OfferFW2",
+            Self::K6cQuoteWall4 => "K6c.QuoteWall4",
+        }
+    }
+
+    pub fn kernel_decl_name(self) -> &'static str {
+        match self {
+            Self::CoreRoot => "Core_Root",
+            Self::K1Pi => "K1_Pi",
+            Self::K1Lam => "K1_Lam",
+            Self::K1App => "K1_App",
+            Self::K1Let => "K1_Let",
+            Self::K2SigmaRefine => "K2_SigmaRefine",
+            Self::K2Restrict => "K2_Restrict",
+            Self::K2ProjDom => "K2_ProjDom",
+            Self::K2ProjCod => "K2_ProjCod",
+            Self::K3Prod => "K3_Prod",
+            Self::K3Meet => "K3_Meet",
+            Self::K3Swap => "K3_Swap",
+            Self::K4ContextEq => "K4_ContextEq",
+            Self::K4ExactSummary => "K4_ExactSummary",
+            Self::K4FiberPin => "K4_FiberPin",
+            Self::K4OpSeq => "K4_OpSeq",
+            Self::K5Lfp => "K5_Lfp",
+            Self::K5Gfp => "K5_Gfp",
+            Self::K5Box => "K5_Box",
+            Self::K5Reach => "K5_Reach",
+            Self::K6aMonitorFW1 => "K6a_MonitorFW1",
+            Self::K6bOfferFW2 => "K6b_OfferFW2",
+            Self::K6cQuoteWall4 => "K6c_QuoteWall4",
+        }
+    }
+
+    pub fn is_binary(self) -> bool {
+        matches!(
+            self,
+            Self::K1Pi
+                | Self::K1Lam
+                | Self::K1App
+                | Self::K1Let
+                | Self::K2SigmaRefine
+                | Self::K2Restrict
+                | Self::K3Prod
+                | Self::K3Meet
+                | Self::K4OpSeq
+                | Self::K5Box
+        )
+    }
+
+    pub fn stratum(self) -> Stratum {
+        match self {
+            Self::K6aMonitorFW1 => Stratum::S2,
+            Self::K6bOfferFW2 => Stratum::S3,
+            _ => Stratum::S1,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -514,6 +1001,17 @@ pub enum SenseTag {
     ZheAgent,
     NengAgent,
     NengRel,
+    // CP1 FiberContextDisjoint & 当 3-way split (W3F1 M2/M3A):
+    YongRegisterTag,
+    YongTierB0,
+    DuDeclHead,
+    DuDomainRoot,
+    YinTacticHead,
+    YinDomainDerived,
+    JiaSuppose,
+    DangJi,
+    DangJin,
+    DangYing,
 }
 
 impl SenseTag {
@@ -527,6 +1025,16 @@ impl SenseTag {
             Self::ZheAgent => "者@Agent",
             Self::NengAgent => "能@Agent",
             Self::NengRel => "能@Rel",
+            Self::YongRegisterTag => "用@RegisterTag",
+            Self::YongTierB0 => "用@TierB0",
+            Self::DuDeclHead => "读@DeclHead",
+            Self::DuDomainRoot => "读@DomainRoot",
+            Self::YinTacticHead => "引@TacticHead",
+            Self::YinDomainDerived => "引@DomainDerived",
+            Self::JiaSuppose => "假@Suppose",
+            Self::DangJi => "当@即",
+            Self::DangJin => "当@今",
+            Self::DangYing => "当@应",
         }
     }
 
@@ -540,6 +1048,16 @@ impl SenseTag {
             Self::ZheAgent => "Zhe@Agent",
             Self::NengAgent => "Neng@Agent",
             Self::NengRel => "Neng@Rel",
+            Self::YongRegisterTag => "Yong@RegisterTag",
+            Self::YongTierB0 => "Yong@TierB0",
+            Self::DuDeclHead => "Du@DeclHead",
+            Self::DuDomainRoot => "Du@DomainRoot",
+            Self::YinTacticHead => "Yin@TacticHead",
+            Self::YinDomainDerived => "Yin@DomainDerived",
+            Self::JiaSuppose => "Jia@Suppose",
+            Self::DangJi => "Dang@Ji",
+            Self::DangJin => "Dang@Jin",
+            Self::DangYing => "Dang@Ying",
         }
     }
 
@@ -553,6 +1071,16 @@ impl SenseTag {
             Self::ZheAgent => "zhe@agent",
             Self::NengAgent => "neng@agent",
             Self::NengRel => "neng@rel",
+            Self::YongRegisterTag => "yong@register_tag",
+            Self::YongTierB0 => "yong@tier_b0",
+            Self::DuDeclHead => "du@decl_head",
+            Self::DuDomainRoot => "du@domain_root",
+            Self::YinTacticHead => "yin@tactic_head",
+            Self::YinDomainDerived => "yin@domain_derived",
+            Self::JiaSuppose => "jia@suppose",
+            Self::DangJi => "dang@ji",
+            Self::DangJin => "dang@jin",
+            Self::DangYing => "dang@ying",
         }
     }
 
@@ -566,6 +1094,18 @@ impl SenseTag {
             ("者" | "Zhe" | "zhe", "Agent" | "agent") => Some(Self::ZheAgent),
             ("能" | "Neng" | "neng", "Agent" | "agent") => Some(Self::NengAgent),
             ("能" | "Neng" | "neng", "Rel" | "rel") => Some(Self::NengRel),
+            ("用" | "Yong" | "yong", "RegisterTag" | "register_tag") => Some(Self::YongRegisterTag),
+            ("用" | "Yong" | "yong", "TierB0" | "tier_b0") => Some(Self::YongTierB0),
+            ("读" | "Du" | "du", "DeclHead" | "decl_head") => Some(Self::DuDeclHead),
+            ("读" | "Du" | "du", "DomainRoot" | "domain_root") => Some(Self::DuDomainRoot),
+            ("引" | "Yin" | "yin", "TacticHead" | "tactic_head") => Some(Self::YinTacticHead),
+            ("引" | "Yin" | "yin", "DomainDerived" | "domain_derived") => {
+                Some(Self::YinDomainDerived)
+            }
+            ("假" | "Jia" | "jia", "Suppose" | "suppose") => Some(Self::JiaSuppose),
+            ("当" | "Dang" | "dang", "即" | "Ji" | "ji") => Some(Self::DangJi),
+            ("当" | "Dang" | "dang", "今" | "Jin" | "jin") => Some(Self::DangJin),
+            ("当" | "Dang" | "dang", "应" | "Ying" | "ying") => Some(Self::DangYing),
             _ => None,
         }
     }
@@ -735,12 +1275,34 @@ pub enum CGGExpr {
         subjects: Vec<CGGExpr>,
         predicates: Vec<CGGExpr>,
     },
+    // W3F1 M2/M3A Wall 3 converged extensions:
+    QuoteGate {
+        src_level: u32,
+        tgt_level: u32,
+        body: alloc::boxed::Box<CGGExpr>,
+    },
+    UnmappedYet {
+        glyph: String,
+    },
+    UnmappedFrame {
+        left: alloc::boxed::Box<CGGExpr>,
+        right: alloc::boxed::Box<CGGExpr>,
+    },
+    IdiomDrift {
+        word: String,
+        coord: String,
+    },
+    UnsplitDangClaim {
+        token: String,
+    },
 }
 
 impl CGGExpr {
     pub fn family(&self) -> Family {
         match self {
-            Self::Var(_) | Self::Root { .. } => Family::SubstrateDyn,
+            Self::Var(_) | Self::Root { .. } | Self::UnmappedYet { .. } | Self::IdiomDrift { .. } => {
+                Family::SubstrateDyn
+            }
             Self::Seq(..)
             | Self::Meet(..)
             | Self::Prod(..)
@@ -761,24 +1323,37 @@ impl CGGExpr {
             | Self::ValenceAct { .. } => Family::ProjectionRole,
             Self::SenseApp { sense, .. } => match sense {
                 SenseTag::ZhiMozi => Family::IterModalFixed,
-                SenseTag::ZhiZuoZhuan => Family::ImmanentFirewall,
-                SenseTag::RuoSimile | SenseTag::RuoCond => Family::BoundaryQual,
+                SenseTag::ZhiZuoZhuan
+                | SenseTag::YongRegisterTag
+                | SenseTag::DuDeclHead
+                | SenseTag::DangYing => Family::ImmanentFirewall,
+                SenseTag::RuoSimile
+                | SenseTag::RuoCond
+                | SenseTag::JiaSuppose
+                | SenseTag::DangJi
+                | SenseTag::DangJin => Family::BoundaryQual,
                 SenseTag::ZheEquational
                 | SenseTag::ZheAgent
                 | SenseTag::NengAgent
-                | SenseTag::NengRel => Family::ProjectionRole,
+                | SenseTag::NengRel
+                | SenseTag::YongTierB0
+                | SenseTag::DuDomainRoot
+                | SenseTag::YinTacticHead
+                | SenseTag::YinDomainDerived => Family::ProjectionRole,
             },
             Self::ClassPack(..)
             | Self::ContPack { .. }
             | Self::ClosedPack { .. }
             | Self::QuotPack { .. }
-            | Self::FrozenSymbol { .. } => Family::CoarsePackage,
+            | Self::FrozenSymbol { .. }
+            | Self::UnmappedFrame { .. } => Family::CoarsePackage,
             Self::Reify(..)
             | Self::Unfold(..)
             | Self::MetaLift { .. }
             | Self::SelfCompleteClaim { .. }
             | Self::WitnessTag { .. }
-            | Self::TelescopePack { .. } => Family::HigherReify,
+            | Self::TelescopePack { .. }
+            | Self::QuoteGate { .. } => Family::HigherReify,
             Self::Reach(..)
             | Self::BoxModal { .. }
             | Self::DiaModal { .. }
@@ -796,7 +1371,82 @@ impl CGGExpr {
             | Self::EternalCertClaim { .. }
             | Self::FreshRead { .. }
             | Self::StaleRead { .. }
-            | Self::LiveHandle { .. } => Family::ImmanentFirewall,
+            | Self::LiveHandle { .. }
+            | Self::UnsplitDangClaim { .. } => Family::ImmanentFirewall,
+        }
+    }
+
+    /// Map any CGG expression onto M2's 8 orthogonal Wall 3 generators (`K_1..K_5 + K_6a/b/c`).
+    pub fn wall3_generator(&self) -> Wall3Generator {
+        self.combinator_symbol().algebra_group()
+    }
+
+    /// Canonical `ConstId 1..23` lowering symbol for this expression head (M3A `UCICLowering.lean`).
+    pub fn combinator_symbol(&self) -> CombinatorSymbol {
+        match self {
+            Self::Var(_)
+            | Self::Root { .. }
+            | Self::UnmappedYet { .. }
+            | Self::IdiomDrift { .. } => CombinatorSymbol::CoreRoot,
+            Self::Forall { .. } | Self::Exists { .. } => CombinatorSymbol::K1Pi,
+            Self::Reify(..) | Self::TelescopePack { .. } => CombinatorSymbol::K1Lam,
+            Self::RoleApp { .. }
+            | Self::Unfold(..)
+            | Self::Implies(..)
+            | Self::Not(..)
+            | Self::RolePred { .. }
+            | Self::ValenceAct { .. } => CombinatorSymbol::K1App,
+            Self::Guard { .. }
+            | Self::Restrict { .. }
+            | Self::FiberCast { .. } => CombinatorSymbol::K2Restrict,
+            Self::Bearer(..) => CombinatorSymbol::K2SigmaRefine,
+            Self::DomProj(..) => CombinatorSymbol::K2ProjDom,
+            Self::CodProj(..) => CombinatorSymbol::K2ProjCod,
+            Self::Prod(..) | Self::MetaBundle { .. } | Self::DistCross { .. } => {
+                CombinatorSymbol::K3Prod
+            }
+            Self::Meet(..) | Self::Mutual(..) => CombinatorSymbol::K3Meet,
+            Self::Converse(..) => CombinatorSymbol::K3Swap,
+            Self::AtCtx { .. } | Self::FreshRead { .. } | Self::StaleRead { .. } => {
+                CombinatorSymbol::K4ContextEq
+            }
+            Self::ClassPack(..)
+            | Self::ClosedPack { .. }
+            | Self::QuotPack { .. }
+            | Self::FrozenSymbol { .. }
+            | Self::WitnessTag { .. } => CombinatorSymbol::K4ExactSummary,
+            Self::UnmappedFrame { .. } => CombinatorSymbol::K4FiberPin,
+            Self::Seq(..) | Self::ContPack { .. } | Self::LiveHandle { .. } => {
+                CombinatorSymbol::K4OpSeq
+            }
+            Self::Lfp(..) | Self::CatalyticStride { .. } => CombinatorSymbol::K5Lfp,
+            Self::Gfp(..) | Self::Redup { .. } | Self::InfOften(..) => CombinatorSymbol::K5Gfp,
+            Self::BoxModal { .. } | Self::DiaModal { .. } | Self::ClockGate { .. } => {
+                CombinatorSymbol::K5Box
+            }
+            Self::Reach(..) => CombinatorSymbol::K5Reach,
+            Self::Monitor { .. } | Self::EternalCertClaim { .. } => CombinatorSymbol::K6aMonitorFW1,
+            Self::OfferNode { .. } | Self::UnsplitDangClaim { .. } => {
+                CombinatorSymbol::K6bOfferFW2
+            }
+            Self::MetaLift { .. }
+            | Self::SelfCompleteClaim { .. }
+            | Self::QuoteGate { .. } => CombinatorSymbol::K6cQuoteWall4,
+            Self::SenseApp { sense, .. } => match sense {
+                SenseTag::ZhiMozi => CombinatorSymbol::K5Reach,
+                SenseTag::ZhiZuoZhuan => CombinatorSymbol::K4ContextEq,
+                SenseTag::RuoSimile | SenseTag::JiaSuppose => CombinatorSymbol::K2Restrict,
+                SenseTag::RuoCond | SenseTag::DangJi => CombinatorSymbol::K1App,
+                SenseTag::ZheEquational | SenseTag::ZheAgent => CombinatorSymbol::K2SigmaRefine,
+                SenseTag::NengAgent | SenseTag::YongTierB0 => CombinatorSymbol::K2ProjDom,
+                SenseTag::NengRel => CombinatorSymbol::K3Meet,
+                SenseTag::YongRegisterTag => CombinatorSymbol::K6aMonitorFW1,
+                SenseTag::DuDeclHead | SenseTag::DangYing => CombinatorSymbol::K6bOfferFW2,
+                SenseTag::DuDomainRoot
+                | SenseTag::YinTacticHead
+                | SenseTag::YinDomainDerived
+                | SenseTag::DangJin => CombinatorSymbol::K4FiberPin,
+            },
         }
     }
 }
@@ -844,6 +1494,7 @@ impl Diagnostic {
 pub struct CheckReport {
     pub ok: bool,
     pub family: Family,
+    pub wall3_generator: Wall3Generator,
     pub order_level: u32,
     pub taint: Taint,
     pub loss: LossTag,
@@ -862,6 +1513,7 @@ impl CheckReport {
         Value::object(&[
             ("ok", Value::Bool(self.ok)),
             ("family", Value::from(self.family.as_str())),
+            ("wall3_generator", Value::from(self.wall3_generator.as_str())),
             ("order_level", Value::number(self.order_level as usize)),
             ("taint", self.taint.to_json()),
             ("loss", self.loss.to_json()),

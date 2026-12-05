@@ -128,6 +128,11 @@ pub fn validate_nodes(root: &Value) -> Result<()> {
             }
         }
         if let Some(effect) = v.get("effect") {
+            if let Some(s) = effect.str("stratum") {
+                if !matches!(s, "S1" | "S2" | "S3" | "U") {
+                    return Err("E-SCHEMA:STRATUM");
+                }
+            }
             if effect.get("offers").is_some() {
                 effect.at("offers")?.array()?;
             }
@@ -170,6 +175,17 @@ mod tests {
     #[test]
     fn type_zero() {
         assert_eq!(inductive_universe(&Value::Null).at("level").unwrap().str("tag"),Some("Succ"));
+    }
+    #[test]
+    fn effect_stratum_s1_s2_s3_u_isolated() {
+        for ok_stratum in ["S1", "S2", "S3", "U"] {
+            let v = json::parse(&alloc::format!(
+                "{{\"declarations\":[{{\"id\":\"x\",\"kind\":\"law\",\"stratum\":\"S1/Std3\"}}],\"effect\":{{\"stratum\":\"{ok_stratum}\",\"offers\":[],\"eff_vars\":[]}}}}"
+            )).unwrap();
+            assert!(roundtrip(&v).is_ok(), "stratum {ok_stratum} must validate");
+        }
+        let bad = json::parse("{\"declarations\":[{\"id\":\"x\",\"kind\":\"law\",\"stratum\":\"S1/Std3\"}],\"effect\":{\"stratum\":\"S4\",\"offers\":[]}}").unwrap();
+        assert_eq!(roundtrip(&bad), Err("E-SCHEMA:STRATUM"));
     }
 }
 

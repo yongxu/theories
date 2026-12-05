@@ -584,6 +584,22 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 }
                 return check_implies(&args[0], &args[1], depth, neg_polarity, st);
             }
+            if *sense == SenseTag::DuDeclHead {
+                st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+                st.errors.push(Diagnostic::err(
+                    "E-CGG-FW2-TAINT",
+                    "Firewall 2: [U] DeclHead reading (`读@DeclHead`) cannot enter logical expression",
+                ));
+                return EvalResult {
+                    order_level: 0,
+                    taint: Taint::reading_u(),
+                    loss: LossTag::Exact,
+                    fiber: FiberKind::BoolAnd,
+                    stage: ProjectionStage::Stage4Conditioning,
+                    reentry_write_access: false,
+                    source_dynamics: Some(String::from(sense.as_zh())),
+                };
+            }
             let mut acc: Option<EvalResult> = None;
             for arg in args {
                 let ra = check_rec(arg, depth + 1, neg_polarity, st);
@@ -611,13 +627,33 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                     st.add_obl("OBL_CYCLIC_GAIN_DISSIPATIVITY");
                     res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
                 }
-                SenseTag::RuoSimile => {
+                SenseTag::RuoSimile
+                | SenseTag::JiaSuppose
+                | SenseTag::DangJi
+                | SenseTag::DangJin => {
                     res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
                 }
-                SenseTag::ZheEquational | SenseTag::ZheAgent | SenseTag::NengAgent | SenseTag::NengRel => {
+                SenseTag::ZheEquational
+                | SenseTag::ZheAgent
+                | SenseTag::NengAgent
+                | SenseTag::NengRel
+                | SenseTag::YongTierB0
+                | SenseTag::DuDomainRoot
+                | SenseTag::YinTacticHead
+                | SenseTag::YinDomainDerived => {
                     res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
                 }
-                SenseTag::RuoCond => unreachable!(),
+                SenseTag::YongRegisterTag => {
+                    st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
+                    res.taint = Taint::s2().join(&res.taint);
+                    res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                SenseTag::DangYing => {
+                    st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+                    res.taint = Taint::s3_offer(0).join(&res.taint);
+                    res.stage = res.stage.join(ProjectionStage::Stage4Conditioning);
+                }
+                SenseTag::RuoCond | SenseTag::DuDeclHead => unreachable!(),
             }
             res
         }
@@ -671,6 +707,67 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
             res
         }
+        CGGExpr::QuoteGate {
+            src_level,
+            tgt_level,
+            body,
+        } => {
+            st.add_obl("OBL_DIAGONAL_INCOMPLETENESS");
+            if *tgt_level >= *src_level {
+                st.errors.push(Diagnostic::err(
+                    "E-CGG-DIAGONAL-SELF",
+                    format!(
+                        "Wall 4 Stratification Violation: Quote level {src_level} cannot quote >= level {tgt_level}"
+                    ),
+                ));
+            }
+            let mut r = check_rec(body, depth + 1, neg_polarity, st);
+            r.order_level = r.order_level.max(*src_level);
+            r
+        }
+        CGGExpr::UnmappedYet { glyph } => EvalResult {
+            order_level: 0,
+            taint: Taint::clean_s1(),
+            loss: LossTag::Exact,
+            fiber: FiberKind::BoolAnd,
+            stage: ProjectionStage::Stage1Unitary,
+            reentry_write_access: true,
+            source_dynamics: Some(glyph.clone()),
+        },
+        CGGExpr::UnmappedFrame { left, right } => {
+            let rl = check_rec(left, depth + 1, neg_polarity, st);
+            let rr = check_rec(right, depth + 1, neg_polarity, st);
+            let mut joined = rl.join2(rr);
+            joined.stage = joined.stage.join(ProjectionStage::Stage2Subsystem);
+            joined
+        }
+        CGGExpr::IdiomDrift { word, coord: _ } => EvalResult {
+            order_level: 0,
+            taint: Taint::clean_s1(),
+            loss: LossTag::Exact,
+            fiber: FiberKind::BoolAnd,
+            stage: ProjectionStage::Stage1Unitary,
+            reentry_write_access: true,
+            source_dynamics: Some(word.clone()),
+        },
+        CGGExpr::UnsplitDangClaim { token } => {
+            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+            st.errors.push(Diagnostic::err(
+                "E-CGG-FW2-DANG-LEAK",
+                format!(
+                    "Firewall 2 homograph leak: unsplit `{token}` must be split into 即 (↔) / 今 (now) / 应 (O)"
+                ),
+            ));
+            EvalResult {
+                order_level: 0,
+                taint: Taint::s3_offer(0),
+                loss: LossTag::Exact,
+                fiber: FiberKind::BoolAnd,
+                stage: ProjectionStage::Stage4Conditioning,
+                reentry_write_access: false,
+                source_dynamics: Some(token.clone()),
+            }
+        }
     }
 }
 
@@ -708,6 +805,7 @@ pub fn check(expr: &CGGExpr) -> CheckReport {
     CheckReport {
         ok: st.errors.is_empty(),
         family: expr.family(),
+        wall3_generator: expr.wall3_generator(),
         order_level: res.order_level,
         taint: res.taint,
         loss: res.loss,

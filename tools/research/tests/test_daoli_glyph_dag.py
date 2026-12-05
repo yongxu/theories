@@ -64,9 +64,9 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errors, metrics, _ = dgd.verify_data(data, dgd.ROOT)
         self.assertEqual(errors, [], f"verify_data failed: {errors}")
         self.assertEqual(metrics["roots"], 30)
-        self.assertEqual(metrics["derived"], 223)
-        self.assertEqual(metrics["total_formal"], 253)
-        self.assertEqual(metrics["pure_grammar"], 16)
+        self.assertEqual(metrics["derived"], 247)
+        self.assertEqual(metrics["total_formal"], 277)
+        self.assertEqual(metrics["pure_grammar"], 15)
         self.assertEqual(metrics["logic_combinators"], 27)
         self.assertEqual(metrics["order_polarity"], 4)
         self.assertEqual(metrics["finite_numerals"], 6)
@@ -79,10 +79,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["formal_science_operators"], 31)
         self.assertEqual(metrics["unmapped_yet"], 1)
         self.assertIn("如", metrics["substrate_unobserved"])
-        self.assertEqual(metrics["substrate_v25_total"], 54)
+        self.assertEqual(metrics["substrate_v25_total"], 53)
         self.assertEqual(metrics["substrate_v26_expansion"], 101)
-        self.assertEqual(metrics["substrate_total"], 155)
-        self.assertEqual(metrics["closed_vocab"], 408)
+        self.assertEqual(metrics["substrate_total"], 154)
+        self.assertEqual(metrics["closed_vocab"], 431)
         self.assertEqual(metrics["fw2_dual_guard_count"], 17)
         self.assertEqual(metrics["tier_c_roots_count"], 20)
         self.assertEqual(metrics["hijack_registry_count"], 9)
@@ -94,8 +94,13 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_clauses"], 40)
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
-        self.assertEqual(metrics["role_counts"], {"map": 153, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.6.0")
+        self.assertEqual(metrics["role_counts"], {"invariant": 184, "projection": 49, "construction": 41, "orientation": 3})
+        self.assertEqual(data.get("schema_version"), "3.0.0")
+        self.assertNotIn("当", data["lexical_substrate"]["pure_grammar"])
+        self.assertEqual(len(data["cp1_fiber_table"]), 4)
+        self.assertEqual(len(data["syntactic_fibers"]["heads"]), 18)
+        self.assertEqual(data["slot_matrix_189"]["slot_accounting"]["total_189_slots"], 189)
+        self.assertEqual(len(data["compounds"]["idiom_drift"]["canonical_examples"]), 3)
 
         # Programmatically verify pairwise disjointness across substrate sub-buckets and 0 collisions with formal/banned
         sub = data["lexical_substrate"]
@@ -139,9 +144,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["l2_core_thms"], 12)
         self.assertEqual(metrics["l2_periph_thms"], 8)
         self.assertEqual(metrics["wisdom_total"], 198)
-        self.assertEqual(metrics["wisdom_new"], 186)
+        self.assertEqual(metrics["wisdom_new"], 176)
         self.assertEqual(metrics["wisdom_core_direct"], 2)
-        self.assertEqual(metrics["wisdom_homograph_split"], 10)
+        self.assertEqual(metrics["wisdom_homograph_split"], 11)
+        self.assertEqual(metrics["wisdom_tier_b_promoted"], 9)
         self.assertEqual(metrics["wisdom_mech"], 169)
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
@@ -365,7 +371,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
 
         # 3. pure_grammar exceeding 20 chars
         over = copy.deepcopy(data)
-        over["lexical_substrate"]["pure_grammar"] += "乎哉矣焉耳"
+        over["lexical_substrate"]["pure_grammar"] += "甲乙丙丁戊己"
         errs_over, _, _ = dgd.verify_data(over, dgd.ROOT, decl_map)
         self.assertTrue(any("lexical_substrate.pure_grammar length" in e and "> 20" in e for e in errs_over), errs_over)
 
@@ -445,6 +451,19 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_cred_b["classical_reductions"]["b_grade_disputed"][0]["counterexample_watch"] = ""
         errs_cb, _, _ = dgd.verify_data(bad_cred_b, dgd.ROOT, decl_map)
         self.assertTrue(any("Invalid B-grade classical_reductions row" in e for e in errs_cb), errs_cb)
+
+        # 5. Check 21 v3.0.0: Tier B -> Tier C upward leak & overloaded '更' in derived[].def_expr rejected
+        bad_leak = copy.deepcopy(data)
+        for d in bad_leak["derived"]:
+            if d["char"] == "开":
+                d["def_expr"] = "外有补流且不出限而无尽闭"
+        errs_lk, _, _ = dgd.verify_data(bad_leak, dgd.ROOT, decl_map)
+        self.assertTrue(any("Tier B -> Tier C upward leak" in e for e in errs_lk), errs_lk)
+
+        bad_geng = copy.deepcopy(data)
+        bad_geng["derived"][0]["def_expr"] += "更"
+        errs_gg, _, _ = dgd.verify_data(bad_geng, dgd.ROOT, decl_map)
+        self.assertTrue(any("Overloaded '更'" in e for e in errs_gg), errs_gg)
 
     def test_rejects_lean_source_mutations_for_checks_17_to_19(self):
         """Real source-file mutation tamper tests (private Stratum-3 decl, axiom, string-masked sorry,

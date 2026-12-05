@@ -366,6 +366,20 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
         }
 
         // Identifiers & keywords (including dotted qualified names like `DNat.succ` or `DEq.refl`)
+        if is_han(ch) {
+            if src[i..].starts_with("当且仅当") {
+                return Err(ElabError::Syntax {
+                    pos,
+                    msg: String::from("unsplit `当且仅当` forbidden (FW2-DANG-LEAK); use `即且仅即` / `↔`"),
+                });
+            }
+            if ch == '当' {
+                return Err(ElabError::Syntax {
+                    pos,
+                    msg: String::from("unsplit `当` forbidden (FW2-DANG-LEAK); split into `即` (→/↔), `今` (now), or `应` ([S3])"),
+                });
+            }
+        }
         if is_ident_start(ch) {
             let start = i;
             if is_han(ch) {
@@ -705,16 +719,26 @@ impl Parser {
     }
 
     fn parse_eff_inner(&mut self) -> Result<SEff, ElabError> {
-        let head = self.expect_ident()?;
-        let mut stratum = match head.as_str() {
-            "S1" | "理" => Stratum::S1,
-            "S2" | "用" => Stratum::S2,
-            "S3" | "愿" => Stratum::S3,
-            "U" | "读" => Stratum::U,
-            _ => {
+        let mut stratum = match self.bump() {
+            TokKind::Ident(head) => match head.as_str() {
+                "S1" | "理" => Stratum::S1,
+                "S2" | "用" => Stratum::S2,
+                "S3" | "愿" | "应" => Stratum::S3,
+                "U" | "读" => Stratum::U,
+                _ => {
+                    return Err(ElabError::Syntax {
+                        pos: self.cur_pos(),
+                        msg: format!("expected stratum S1/S2/S3/U, found {}", head),
+                    })
+                }
+            },
+            TokKind::Kw(Kw::Apply) => Stratum::S2,   // `[用]`
+            TokKind::Kw(Kw::Offer) => Stratum::S3,   // `[愿]`
+            TokKind::Kw(Kw::Reading) => Stratum::U,  // `[读]`
+            other => {
                 return Err(ElabError::Syntax {
                     pos: self.cur_pos(),
-                    msg: format!("expected stratum S1/S2/S3/U, found {}", head),
+                    msg: format!("expected stratum S1/S2/S3/U, found {:?}", other),
                 })
             }
         };

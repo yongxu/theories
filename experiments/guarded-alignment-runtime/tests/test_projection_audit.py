@@ -474,6 +474,14 @@ class ProjectionAuditTests(unittest.TestCase):
                 with self.subTest(theorem=theorem):
                     self.assertEqual(compile_file('Witness.lean'), f"'{theorem}' does not depend on any axioms")
 
+    def test_wall3_stratum_isolation_and_role_projection(self):
+        self.assertIs(pa.stratum_join_isolated(pa.Stratum.U, pa.Stratum.U), pa.Stratum.U)
+        self.assertIsNone(pa.stratum_join_isolated(pa.Stratum.U, pa.Stratum.S1_0AX))
+        self.assertIs(pa.stratum_join_isolated(pa.Stratum.S1_0AX, pa.Stratum.S3), pa.Stratum.S3)
+        kernel8 = {'Any', 'Premise', 'Witness', 'Domain', 'Value', 'Proof', 'Motive', 'Elim'}
+        for role in pa.RoleSlot:
+            self.assertIn(pa.project_audit_role_to_kernel8(role), kernel8)
+
 
 if __name__ == "__main__":
     unittest.main()

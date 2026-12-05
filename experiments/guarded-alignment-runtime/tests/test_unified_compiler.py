@@ -241,7 +241,7 @@ class UnifiedCompilerTests(unittest.TestCase):
         info = inspect_unified_stack(WORKTREE)
         bc_rec = info["lean_receipts"]["boundary_calculus"]
         self.assertTrue(bc_rec["present"])
-        self.assertEqual(bc_rec["theorem_count"], 47)
+        self.assertEqual(bc_rec["theorem_count"], 48)
         self.assertTrue(bc_rec["zero_axioms"])
         self.assertTrue(info["subsystems"]["boundary_audit"])
         self.assertEqual(info["boundary_lexicon"]["layers"], 6)

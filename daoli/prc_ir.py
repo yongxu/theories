@@ -336,6 +336,60 @@ def validate_scale_sort(scale_sort: str, field_name: str = "scale_sort") -> str:
     return scale_sort
 
 
+WALL3_STRATUM_ORDER: dict[str, int] = {"S1": 1, "S2": 2, "S3": 3}
+WALL3_ROLE_SLOTS_11: tuple[str, ...] = (
+    "agent",
+    "patient",
+    "subject",
+    "means",
+    "target",
+    "context",
+    "rel",
+    "scale",
+    "domain",
+    "result",
+    "body",
+)
+WALL3_KERNEL_ROLES_8: tuple[str, ...] = (
+    "Any",
+    "Premise",
+    "Witness",
+    "Domain",
+    "Value",
+    "Proof",
+    "Motive",
+    "Elim",
+)
+WALL3_UNMAPPED_YET: frozenset[str] = frozenset({"如"})
+WALL3_IDIOM_DRIFT: dict[str, tuple[str, ...]] = {
+    "东西": ("T1", "T2", "T3", "T4"),
+    "马上": ("T1", "T2", "T3", "T4"),
+    "左右": ("T1", "T2", "T4"),
+}
+WALL3_DANG_SPLIT: dict[str, str] = {"iff": "即", "now": "今", "should": "应"}
+WALL3_FOUZE_REDUCTION: tuple[str, ...] = ("不", "然", "则")
+
+
+def wall3_stratum_le(lhs: str, rhs: str) -> bool:
+    """Firewall-2 partial order: S1 <= S2 <= S3, with `U` strictly isolated."""
+    if lhs == "U" or rhs == "U":
+        return lhs == rhs
+    if lhs not in WALL3_STRATUM_ORDER or rhs not in WALL3_STRATUM_ORDER:
+        return False
+    return WALL3_STRATUM_ORDER[lhs] <= WALL3_STRATUM_ORDER[rhs]
+
+
+def wall3_stratum_join_isolated(lhs: str, rhs: str) -> str | None:
+    """Firewall-2 isolated join: `U` joined with any non-`U` returns `None`."""
+    if lhs == "U" and rhs == "U":
+        return "U"
+    if lhs == "U" or rhs == "U":
+        return None
+    if lhs not in WALL3_STRATUM_ORDER or rhs not in WALL3_STRATUM_ORDER:
+        return None
+    return lhs if WALL3_STRATUM_ORDER[lhs] >= WALL3_STRATUM_ORDER[rhs] else rhs
+
+
 # ---------------------------------------------------------------------------
 # Surface Proposition Parser & Canonical Disambiguation (PR1 - PR5)
 # ---------------------------------------------------------------------------

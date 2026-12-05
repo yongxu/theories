@@ -310,7 +310,7 @@ theorem zhan_iff_zhi_yan {α β : Type u} (R : α → β → Prop) (obj : α) (l
     R obj loc ↔ zhiYu R obj loc :=
   Iff.rfl
 
-/-- Classical compound `否则 := 否 + 则` ("if not, then"). -/
+/-- Classical compound `否则 := 不 + 然 + 则` ("if not so, then"). -/
 theorem fouze_iff_not_then (P Q : Prop) : ((¬ P) → Q) ↔ (genNot P → Q) := Iff.rfl
 
 /-- Classical compound `不然 := 不 + 然` ("not so"). -/

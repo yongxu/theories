@@ -1,5 +1,6 @@
 import Becoming.Kernel.Modal
 import Becoming.Grammar
+import Becoming.CoreHelpers
 
 /-!
 # Three-Tier Boundary Law (`TierA`, `TierB`, `TierC`), Anti-Leakage, Anti-Hijack & Dual Firewalls (`StructuralBasis.ThreeTierBoundary`)
@@ -236,25 +237,15 @@ def PrefixAgree (T : Nat) {α : Type u} (tr₁ tr₂ : Nat → α) : Prop :=
 def EternalTrueTrace (tr : Nat → Bool) : Prop :=
   ∀ t, tr t = true
 
-/-- Constructive boolean `<` on `Nat` (`a < b`) without `propext`. -/
-def natLtBool : Nat → Nat → Bool
-  | _, 0 => false
-  | 0, _ + 1 => true
-  | a + 1, b + 1 => natLtBool a b
+/-- Constructive boolean `<` on `Nat` (`a < b`) collapsed onto `Init`'s `Nat.blt` (`0` axioms). -/
+abbrev natLtBool : Nat → Nat → Bool := Nat.blt
 
-theorem natLtBool_true_iff : ∀ a b : Nat, natLtBool a b = true ↔ a < b
-  | 0, 0 => ⟨fun h => Bool.noConfusion h, fun h => False.elim (Nat.not_lt_zero _ h)⟩
-  | _ + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => False.elim (Nat.not_lt_zero _ h)⟩
-  | 0, _ + 1 => ⟨fun _ => Nat.zero_lt_succ _, fun _ => rfl⟩
-  | a + 1, b + 1 =>
-    ⟨fun h => Nat.succ_lt_succ ((natLtBool_true_iff a b).mp h),
-     fun h => (natLtBool_true_iff a b).mpr (Nat.lt_of_succ_lt_succ h)⟩
+theorem natLtBool_true_iff (a b : Nat) : natLtBool a b = true ↔ a < b :=
+  Becoming.CoreHelpers.natBlt_true_iff
 
 theorem natLtBool_false_iff (a b : Nat) : natLtBool a b = false ↔ ¬ (a < b) :=
-  ⟨fun hf hlt => Bool.noConfusion (hf.symm.trans ((natLtBool_true_iff a b).mpr hlt)),
-   fun hnot => match hb : natLtBool a b with
-     | false => rfl
-     | true => False.elim (hnot ((natLtBool_true_iff a b).mp hb))⟩
+  Becoming.CoreHelpers.natBlt_false_iff.trans
+    ⟨Nat.not_lt_of_ge, fun hnot => (Nat.lt_or_ge a b).elim (fun hlt => absurd hlt hnot) id⟩
 
 /-- **Firewall 1 Theorem (`firewall1_never_certified_by_finite_logs`):**
 For ANY finite log horizon `T : Nat`, there exist two traces `trGood, trBad : Nat → Bool` agreeing

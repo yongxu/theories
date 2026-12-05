@@ -3,6 +3,10 @@ Cognitive-Generative Grammar (CGG v1.0) — Relational & Stratified Semantics.
 Init-only (0 axioms).
 -/
 import DaoliGrammar.Syntax
+import Becoming.Kernel.Modal
+import Becoming.Kernel.FiniteCounting
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Kernel.Diagonal -- strictly K_6c Wall-4 diagonalization boundary marker
 
 set_option genInjectivity false
 
@@ -20,65 +24,92 @@ structure ClassRel (α : Type u) where
   symm : ∀ {x y}, rel x y → rel y x
   trans : ∀ {x y z}, rel x y → rel y z → rel x z
 
-def seqRel {α : Type u} (R S : Rel α) : Rel α :=
+abbrev seqRel {α : Type u} (R S : Rel α) : Rel α :=
   fun x z => ∃ y, R x y ∧ S y z
 
-def meetRel {α : Type u} (R S : Rel α) : Rel α :=
+abbrev meetRel {α : Type u} (R S : Rel α) : Rel α :=
   fun x y => R x y ∧ S x y
 
-def converseRel {α : Type u} (R : Rel α) : Rel α :=
+abbrev converseRel {α : Type u} (R : Rel α) : Rel α :=
   fun x y => R y x
 
-def mutualRel {α : Type u} (R : Rel α) : Rel α :=
+abbrev mutualRel {α : Type u} (R : Rel α) : Rel α :=
   fun x y => R x y ∧ R y x
 
 /-- 能<R>: domain projection (agentive / enabling pole of a relation). -/
-def domProjSem {α : Type u} (R : Rel α) : α → Prop :=
+abbrev domProjSem {α : Type u} (R : Rel α) : α → Prop :=
   fun x => ∃ y, R x y
 
 /-- 所<R>: codomain projection (patient / generated pole of a relation). -/
-def codProjSem {α : Type u} (R : Rel α) : α → Prop :=
+abbrev codProjSem {α : Type u} (R : Rel α) : α → Prop :=
   fun y => ∃ x, R x y
 
 /-- 续[R, E]: continuation relative to a class E. -/
-def contRel {α : Type u} (R : Rel α) (E : ClassRel α) : Rel α :=
+abbrev contRel {α : Type u} (R : Rel α) (E : ClassRel α) : Rel α :=
   meetRel R E.rel
 
-def boxOp {α : Type u} (R : Rel α) (P : α → Prop) : α → Prop :=
-  fun x => ∀ y, R x y → P y
+/-- Grounded directly onto `Becoming.Kernel.Modal.Box` (`rfl` identity). -/
+abbrev boxOp {α : Type u} (R : Rel α) (P : α → Prop) : α → Prop :=
+  Becoming.Kernel.Modal.Box R P
 
-def diaOp {α : Type u} (R : Rel α) (P : α → Prop) : α → Prop :=
-  fun x => ∃ y, R x y ∧ P y
+/-- Grounded directly onto `Becoming.Kernel.Modal.Diamond` (`rfl` identity). -/
+abbrev diaOp {α : Type u} (R : Rel α) (P : α → Prop) : α → Prop :=
+  Becoming.Kernel.Modal.Diamond R P
 
-def closedPred {α : Type u} (R : Rel α) (P : α → Prop) : Prop :=
-  ∀ x, P x → boxOp R P x
+/-- Grounded directly onto `Becoming.Kernel.Modal.Closed` (`rfl` identity). -/
+abbrev closedPred {α : Type u} (R : Rel α) (P : α → Prop) : Prop :=
+  Becoming.Kernel.Modal.Closed R P
 
-inductive Reach {α : Type u} (R : Rel α) : α → α → Prop where
-  | refl (x : α) : Reach R x x
-  | step {x y z : α} : R x y → Reach R y z → Reach R x z
+/-- Reflexive-transitive reachability grounded onto `Becoming.Kernel.FiniteCounting.Reach`. -/
+abbrev Reach {α : Type u} (R : Rel α) (x y : α) : Prop :=
+  x = y ∨ Becoming.Kernel.FiniteCounting.Reach R x y
 
-def MonotoneOp {α : Type u} (F : (α → Prop) → (α → Prop)) : Prop :=
-  ∀ (P Q : α → Prop), (∀ x, P x → Q x) → (∀ x, F P x → F Q x)
+theorem Reach.refl {α : Type u} {R : Rel α} (x : α) : Reach R x x :=
+  Or.inl rfl
 
-def PostFixed {α : Type u} (F : (α → Prop) → (α → Prop)) (K : α → Prop) : Prop :=
-  ∀ x, K x → F K x
+theorem Reach.step {α : Type u} {R : Rel α} {x y z : α}
+    (hxy : R x y) (hyz : Reach R y z) : Reach R x z :=
+  match hyz with
+  | .inl hEq => Or.inr (.one (hEq ▸ hxy))
+  | .inr hMore => Or.inr (.more hxy hMore)
 
-/-- 核 / 生生: impredicative Knaster-Tarski greatest fixed point. -/
-def Gfp {α : Type u} (F : (α → Prop) → (α → Prop)) : α → Prop :=
-  fun x => ∃ K, PostFixed F K ∧ K x
+theorem Reach.recOn {α : Type u} {R : Rel α} {motive : α → α → Prop}
+    {x y : α} (h : Reach R x y)
+    (hrefl : ∀ z, motive z z)
+    (hstep : ∀ {a b c : α}, R a b → Reach R b c → motive b c → motive a c) :
+    motive x y := by
+  cases h with
+  | inl hEq => exact hEq ▸ hrefl x
+  | inr hr =>
+    induction hr with
+    | one rab => exact hstep rab (Reach.refl _) (hrefl _)
+    | more rab rbc ih => exact hstep rab (Or.inr rbc) ih
 
-def guardBoxOp {α : Type u} (R : Rel α) (G : α → Prop) : (α → Prop) → (α → Prop) :=
-  fun Q x => G x ∧ boxOp R Q x
+/-- Grounded directly onto `Becoming.Kernel.Modal.MonotoneOp` (`rfl` identity). -/
+abbrev MonotoneOp {α : Type u} (F : (α → Prop) → (α → Prop)) : Prop :=
+  Becoming.Kernel.Modal.MonotoneOp F
+
+/-- Grounded directly onto `Becoming.Kernel.Modal.PostFixed` (`rfl` identity). -/
+abbrev PostFixed {α : Type u} (F : (α → Prop) → (α → Prop)) (K : α → Prop) : Prop :=
+  Becoming.Kernel.Modal.PostFixed F K
+
+/-- 核 / 生生: grounded directly onto `Becoming.Kernel.Modal.Gfp` (`rfl` identity). -/
+abbrev Gfp {α : Type u} (F : (α → Prop) → (α → Prop)) : α → Prop :=
+  Becoming.Kernel.Modal.Gfp F
+
+/-- Grounded directly onto `Becoming.Kernel.Modal.guardBoxOp` (`rfl` identity). -/
+abbrev guardBoxOp {α : Type u} (R : Rel α) (G : α → Prop) : (α → Prop) → (α → Prop) :=
+  Becoming.Kernel.Modal.guardBoxOp R G
 
 /-! ## Abstraction I: Coarse-Graining / Quotient Nominalization -/
 
-def FiberEq {X : Type u} {S : Type v} (π : X → S) : Rel X :=
+abbrev FiberEq {X : Type u} {S : Type v} (π : X → S) : Rel X :=
   fun x y => π x = π y
 
-def FactorsThrough {X : Type u} {S : Type v} (π : X → S) (P : X → Prop) : Prop :=
+abbrev FactorsThrough {X : Type u} {S : Type v} (π : X → S) (P : X → Prop) : Prop :=
   ∃ Q : S → Prop, ∀ x, P x ↔ Q (π x)
 
-def HasSection {X : Type u} {S : Type v} (π : X → S) (sec : S → X) : Prop :=
+abbrev HasSection {X : Type u} {S : Type v} (π : X → S) (sec : S → X) : Prop :=
   ∀ x, π (sec (π x)) = π x
 
 /-! ## Abstraction II: Higher-Order Reification (No-Loss Lifting) -/
@@ -154,13 +185,15 @@ def buildShengTower {α : Type u} (step : α → α) : ShengTowerWitness α :=
 
 /-! ## Firewall Predicates -/
 
-def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  ∀ d v v', law d v → law d v'
+/-- Grounded directly onto `Becoming.Kernel.Modal.ParamIndep` (`rfl` identity). -/
+abbrev ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  Becoming.Kernel.Modal.ParamIndep law
 
-def WindowEq {A : Type u} (T : Nat) (tr1 tr2 : Nat → A) : Prop :=
+abbrev WindowEq {A : Type u} (T : Nat) (tr1 tr2 : Nat → A) : Prop :=
   ∀ t, t ≤ T → tr1 t = tr2 t
 
-def WindowClosed {A : Type u} (T : Nat) (M : (Nat → A) → Prop) : Prop :=
-  ∀ tr1 tr2, WindowEq T tr1 tr2 → M tr1 → M tr2
+/-- Grounded directly onto `Becoming.Kernel.Modal.Closed (WindowEq T)` (`rfl` identity). -/
+abbrev WindowClosed {A : Type u} (T : Nat) (M : (Nat → A) → Prop) : Prop :=
+  Becoming.Kernel.Modal.Closed (WindowEq T) M
 
 end CognitiveGrammar

@@ -1089,7 +1089,12 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
 
         dag_data = loads_exact_json(dag_json.read_text(encoding="utf-8"))
         self.assertEqual(len(dag_data.get("roots", [])), 30)
-        expected_formal = 253 if "lexical_substrate" in dag_data else 233
+        if str(dag_data.get("schema_version", "")) >= "3.0.0":
+            expected_formal = 277
+        elif "lexical_substrate" in dag_data:
+            expected_formal = 253
+        else:
+            expected_formal = 233
         self.assertEqual(len(dag_data.get("roots", [])) + len(dag_data.get("derived", [])), expected_formal)
 
         dag_proc = subprocess.run(

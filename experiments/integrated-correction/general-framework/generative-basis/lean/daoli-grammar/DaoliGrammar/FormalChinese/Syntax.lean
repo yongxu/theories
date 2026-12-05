@@ -1,3 +1,5 @@
+import DaoliGrammar.Substrate
+
 /-!
 # FormalChineseContract.Syntax
 
@@ -37,33 +39,19 @@ def nthElem {α : Type} : Nat → List α → Option α
   | 0, x :: _ => some x
   | n + 1, _ :: xs => nthElem n xs
 
-theorem natZeroAdd (n : Nat) : 0 + n = n := by
-  induction n with
-  | zero => rfl
-  | succ k ih => exact congrArg Nat.succ ih
+abbrev natZeroAdd (n : Nat) : 0 + n = n :=
+  CognitiveSubstrate.nat_zero_add n
 
-theorem natSuccAdd (a b : Nat) : (a + 1) + b = (a + b) + 1 := by
-  induction b with
-  | zero => rfl
-  | succ k ih => exact congrArg Nat.succ ih
+abbrev natSuccAdd (a b : Nat) : (a + 1) + b = (a + b) + 1 :=
+  CognitiveSubstrate.nat_add_succ_left a b
 
-theorem listLengthAppend {α : Type} (xs ys : List α) :
-    (xs ++ ys).length = xs.length + ys.length := by
-  induction xs with
-  | nil =>
-    change ys.length = 0 + ys.length
-    rw [natZeroAdd]
-  | cons _ xs ih =>
-    change (xs ++ ys).length + 1 = (xs.length + 1) + ys.length
-    rw [ih, natSuccAdd]
+abbrev listLengthAppend {α : Type} (xs ys : List α) :
+    (xs ++ ys).length = xs.length + ys.length :=
+  CognitiveSubstrate.listLengthAppend xs ys
 
-theorem listAppendAssoc {α : Type} (xs ys zs : List α) :
-    (xs ++ ys) ++ zs = xs ++ (ys ++ zs) := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-    change x :: ((xs ++ ys) ++ zs) = x :: (xs ++ (ys ++ zs))
-    rw [ih]
+abbrev listAppendAssoc {α : Type} (xs ys zs : List α) :
+    (xs ++ ys) ++ zs = xs ++ (ys ++ zs) :=
+  CognitiveSubstrate.listAppendAssoc xs ys zs
 
 /-! ## 2. FormalTerm AST (Core + BF1 Class-1 + Firewall/Contract) -/
 
