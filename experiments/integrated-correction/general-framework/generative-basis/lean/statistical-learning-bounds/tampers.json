@@ -1,0 +1,116 @@
+{
+  "target": "StatisticalLearningBounds",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "StatisticalLearningBounds.VCRademacher",
+        "StatisticalLearningBounds.PACBayes",
+        "StatisticalLearningBounds.BanditBlindness",
+        "StatisticalLearningBounds.ImplicitBias",
+        "StatisticalLearningBounds"
+      ]
+    },
+    {
+      "name": "reject_sorry_in_vc_rademacher",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.VCRademacher",
+      "source_rel": "StatisticalLearningBounds/VCRademacher.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bad_sorry_probe : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_market_word_in_pac_bayes",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.PACBayes",
+      "source_rel": "StatisticalLearningBounds/PACBayes.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef budgetProbe : Nat := 0\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "reject_private_in_bandit_blindness",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.BanditBlindness",
+      "source_rel": "StatisticalLearningBounds/BanditBlindness.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate def hiddenProbe : Nat := 0\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "reject_unnamed_instance_in_implicit_bias",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.ImplicitBias",
+      "source_rel": "StatisticalLearningBounds/ImplicitBias.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ninstance : Inhabited Bool := ⟨true⟩\n"
+      },
+      "expect_error": "Unnamed"
+    },
+    {
+      "name": "reject_nonempty_root_barrel",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds",
+      "source_rel": "StatisticalLearningBounds.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef extraRootDecl : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "positive_all_flagship_signatures",
+      "kind": "lean_positive",
+      "body": "import StatisticalLearningBounds\nopen StatisticalLearningBounds.VCRademacher StatisticalLearningBounds.PACBayes StatisticalLearningBounds.BanditBlindness StatisticalLearningBounds.ImplicitBias\n#check @sauer_shelah_trace_card_le\n#check @massart_finite_bound\n#check @vc_expected_uniform_generalization\n#check @vc_uniform_error_le\n#check @univ_not_finite_vcDim\n#check @traceFamily_shatters_univ_to_freeMass_shattering_wall\n#check @infinite_vcDim_univ_hits_shattering_wall\n#check @pac_bayes_catoni_high_prob\n#check @pac_bayes_gibbs_minimizes_bound\n#check @dv_fails_without_full_support\n#check @kl_blows_up_as_prior_vanishes\n#check @bandit_blindness_modal_refutation\n#check @binary_pinsker\n#check @finite_pinsker\n#check @detBandit_event_wald_binary_kl_dpi\n#check @transcript_kl_chain_rule\n#check @bandit_minimax_regret_lower_bound\n#check @etc_expected_regret_le\n#check @active_probe_widening_separation\n#check @locked_arm0_policy_blind_and_linear_regret\n#check @min_norm_interpolant_iff_in_span\n#check @least_squares_gram_cocoercive_on_span\n#check @witness_2_1_gram_cocoercive\n#check @gd_least_squares_converges_to_min_norm\n#check @two_layer_variational_l2_equals_l1_norm\n#check @linear_l2_vs_twolayer_l1_strict_separation\n#check @off_span_init_defeats_min_norm\n"
+    },
+    {
+      "name": "neg_vc_drop_m_ge_one_in_massart",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.VCRademacher\nopen StatisticalLearningBounds.VCRademacher\nexample : empRademacher 1 ({fun _ : Fin 1 => (0 : ℝ)} : Finset (Fin 1 → ℝ)) (Finset.singleton_nonempty _) ≤ (0 : ℝ) * Real.sqrt (2 * Real.log (({fun _ : Fin 1 => (0 : ℝ)} : Finset (Fin 1 → ℝ)).card)) / ((1 : ℕ) : ℝ) :=\n  massart_finite_bound (m := 1) (by omega) ({fun _ : Fin 1 => (0 : ℝ)}) (Finset.singleton_nonempty _) (R := 0) le_rfl (by simp)\n",
+      "body": "import StatisticalLearningBounds.VCRademacher\nopen StatisticalLearningBounds.VCRademacher\nexample : empRademacher 0 ({fun _ : Fin 0 => (0 : ℝ)} : Finset (Fin 0 → ℝ)) (Finset.singleton_nonempty _) ≤ (0 : ℝ) * Real.sqrt (2 * Real.log (({fun _ : Fin 0 => (0 : ℝ)} : Finset (Fin 0 → ℝ)).card)) / ((0 : ℕ) : ℝ) :=\n  massart_finite_bound (m := 0) (by omega) ({fun _ : Fin 0 => (0 : ℝ)}) (Finset.singleton_nonempty _) (R := 0) le_rfl (by simp)\n"
+    },
+    {
+      "name": "neg_pac_bayes_dv_without_full_support",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.PACBayes\nopen StatisticalLearningBounds.PACBayes ProbabilityCore.DonskerVaradhan\nexample :\n    let S : Finset Bool := Finset.univ\n    let π : Bool → ℝ := fun b => if b then 0 else 1\n    let q : Bool → ℝ := fun b => if b then 1 else 0\n    let ℓ : Bool → ℝ := fun b => if b then 2 else 0\n    riskSensitiveValue S π ℓ 1 < dvObjective S π ℓ 1 q :=\n  dv_fails_without_full_support.2.2.2.2.2.2\n",
+      "body": "import StatisticalLearningBounds.PACBayes\nopen StatisticalLearningBounds.PACBayes ProbabilityCore.DonskerVaradhan\nexample :\n    let S : Finset Bool := Finset.univ\n    let π : Bool → ℝ := fun b => if b then 0 else 1\n    let q : Bool → ℝ := fun b => if b then 1 else 0\n    let ℓ : Bool → ℝ := fun b => if b then 2 else 0\n    dvObjective S π ℓ 1 q ≤ riskSensitiveValue S π ℓ 1 := by\n  have h := dv_fails_without_full_support.2.2.2.2.2.2\n  linarith\n"
+    },
+    {
+      "name": "neg_bandit_locked_arm0_sublinear_regret",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.BanditBlindness\nopen StatisticalLearningBounds.BanditBlindness\nexample : expectedRegret lockedArm0Policy envHalfOne 10 = 5 := by\n  have h := (locked_arm0_policy_blind_and_linear_regret 10).2.2\n  norm_num at h\n  linarith\n",
+      "body": "import StatisticalLearningBounds.BanditBlindness\nopen StatisticalLearningBounds.BanditBlindness\nexample : expectedRegret lockedArm0Policy envHalfOne 10 < 5 := by\n  have h := (locked_arm0_policy_blind_and_linear_regret 10).2.2\n  norm_num at h\n  linarith\n"
+    },
+    {
+      "name": "neg_implicit_bias_drop_interpolates_premise",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wStar : Fin 2 → ℝ := ![4 / 5, 2 / 5]\n    ∀ w : Fin 2 → ℝ, Interpolates x y w → PassThrough.eucNorm wStar ≤ PassThrough.eucNorm w :=\n  (min_norm_interpolant_iff_in_span _ _ _ witness_2_1_gram_cocoercive.1).mpr witness_2_1_gram_cocoercive.2.1\n",
+      "body": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wZero : Fin 2 → ℝ := ![0, 0]\n    Interpolates x y wZero := by\n  intro x y wZero i\n  fin_cases i\n  norm_num [x, y, wZero, PassThrough.eucDot, Fin.sum_univ_two]\n"
+    },
+    {
+      "name": "neg_implicit_bias_off_span_init_converges",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wStar : Fin 2 → ℝ := ![4 / 5, 2 / 5]\n    let wPerp : Fin 2 → ℝ := ![1, -2]\n    let w0 : Fin 2 → ℝ := wStar + wPerp\n    ¬ Filter.Tendsto (fun t : ℕ => PassThrough.eucNorm (gdIter x y (1 / 5) w0 t - wStar)) Filter.atTop (nhds 0) := by\n  intro x y wStar wPerp w0\n  exact (off_span_init_defeats_min_norm x y (1 / 5) (w₀ := w0) (w_par := wStar) (w_perp := wPerp) (wStar := wStar)\n    rfl witness_2_1_gram_cocoercive.2.1\n    (by rintro _ ⟨i, rfl⟩; fin_cases i; norm_num [x, wPerp, PassThrough.eucDot, Fin.sum_univ_two])\n    (by intro h; have h0 := congrFun h 0; norm_num [wPerp] at h0)\n    witness_2_1_gram_cocoercive.2.1).2.2.2\n",
+      "body": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wStar : Fin 2 → ℝ := ![4 / 5, 2 / 5]\n    let wPerp : Fin 2 → ℝ := ![1, -2]\n    let w0 : Fin 2 → ℝ := wStar + wPerp\n    Filter.Tendsto (fun t : ℕ => PassThrough.eucNorm (gdIter x y (1 / 5) w0 t - wStar)) Filter.atTop (nhds 0) := by\n  have h := (off_span_init_defeats_min_norm (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) (fun _ => (2 : ℝ)) (1 / 5)\n    (w₀ := (![4 / 5, 2 / 5] : Fin 2 → ℝ) + ![1, -2]) (w_par := ![4 / 5, 2 / 5]) (w_perp := ![1, -2]) (wStar := ![4 / 5, 2 / 5])\n    rfl witness_2_1_gram_cocoercive.2.1\n    (by rintro _ ⟨i, rfl⟩; fin_cases i; norm_num [PassThrough.eucDot, Fin.sum_univ_two])\n    (by intro h; have h0 := congrFun h 0; norm_num at h0)\n    witness_2_1_gram_cocoercive.2.1).2.2.2\n  exact False.elim (h (by assumption))\n"
+    }
+  ]
+}

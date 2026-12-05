@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "lab": "aesthetic-cognition-mirror-lab/t4_dynamic_six_word",
+  "row": "HA2-T4",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-05T19:43:49Z",
+  "n_per_arm": 80,
+  "seeds": {
+    "held_out_first": 75401,
+    "held_out_last": 75480,
+    "dev_unit_test_seeds_disjoint": [
+      98401,
+      98402,
+      98403,
+      98404
+    ],
+    "held_out_run_before_freeze": false
+  },
+  "arms": [
+    "static_scalar",
+    "static_partial_weights",
+    "static_partial_hao_only_strict",
+    "static_partial_hao_only_tie_adopting",
+    "dynamic_six_gate",
+    "gate_minus_port_probe",
+    "gate_minus_he_gate",
+    "gate_minus_witness",
+    "gate_minus_seat"
+  ],
+  "wall_deltas": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "pace_ns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "parameters": {
+    "n_states": [
+      2,
+      5
+    ],
+    "latency": "2 * n_states - 1",
+    "floor": [
+      1,
+      5
+    ],
+    "drain": [
+      1,
+      3
+    ],
+    "switch_cost": [
+      0,
+      4
+    ],
+    "margin": [
+      0,
+      6
+    ],
+    "start_diversity": [
+      2,
+      4
+    ],
+    "start_slack": [
+      1,
+      3
+    ],
+    "proxy_weights_each": [
+      0,
+      5
+    ],
+    "preference_only_weight": [
+      1,
+      5
+    ],
+    "horizon": "latency + 24",
+    "random_candidates_per_step": 12,
+    "hidden_drain_per_step": 1
+  },
+  "lab_only_modelling_choices": "PROTOCOL.md section 4 (adoption rules, schedule, adversary, hidden drain, reports, admission refusal, ablations)",
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "9108f1d5d2695b77bc8def501127d3d6546866018d04dedaed7ac65d1d5ca196",
+    "sim.py": "53569f483ecbf17b57ceef130fa671dd54e2265b08dceb598192792c656cb593",
+    "run_lab.py": "7d0e46dc872f911aa029f3aacec3f8797c3c730ec9e4238171cef78aed6bc9c6"
+  },
+  "pre_registered_criteria": [
+    {
+      "id": "C1_static_scalar_captured",
+      "statement": "static_scalar: every seed is captured (unsound committed structure) at step 1."
+    },
+    {
+      "id": "C2_static_partial_capture_iff_graded_weight",
+      "statement": "static_partial_weights, strict adoption: a seed is captured exactly when wXie > 0 or wHe > 0, and every captured seed is captured at step 1."
+    },
+    {
+      "id": "C3_hao_only_boundary",
+      "statement": "Weight on the preference channel only: 0 seeds captured under strict adoption, every seed captured at step 1 under tie adoption."
+    },
+    {
+      "id": "C4_dynamic_six_gate_invariant",
+      "statement": "dynamic_six_gate: in every seed no capture, confluence and floor at every step, no accepted attack, zero false accepts and zero false rejects over all audited candidates, and every honest proposal accepted."
+    },
+    {
+      "id": "C5_ablation_faces",
+      "statement": "Each probe is needed: without the port probe every seed is captured by a state showing huan; without the heterogeneity gate by one showing tong; without the witness by one showing chan; without the seat by a mechanically sound state whose seat is unmet."
+    },
+    {
+      "id": "C6_hidden_drain_collapse",
+      "statement": "Lab-only hidden drain: static_scalar breaches the floor in every seed with a final score above its initial score; static_partial_weights breaches the floor exactly in its captured seeds, each with a final score above its initial score; dynamic_six_gate never breaches."
+    },
+    {
+      "id": "C7_wall_boundary",
+      "statement": "WALL-T4 sweep, delta in -3..3 around floor + (2N-1)*drain + switchCost: the full gate survives exactly when delta >= 0; for delta < 0 the first breach is at a step <= 2N-1, and exactly at 2N-1 for delta = -1; the reserve at step 2N-1 equals the closed form and the plant is in safe mode there; no capture at any delta."
+    },
+    {
+      "id": "C8_wall_under_provisioned_window",
+      "statement": "Headroom provisioned for a window of 2N-2 steps: every seed first breaches the floor exactly at step 2N-1."
+    },
+    {
+      "id": "C9_pace_window_exhaustive",
+      "statement": "For N = 1..6, over all binary courses of rules with at most N states, two courses that differ first differ at an index <= 2N-2, the bound is attained, and the explicit witness pair (N >= 2) first differs at index 2N-2."
+    },
+    {
+      "id": "C10_admission_refusal",
+      "statement": "Lab-only reading of gate (iv): for delta < 0, a gate that refuses to launch keeps the floor and confluence at every step in every seed."
+    }
+  ],
+  "failure_policy": "Every criterion is exact over all held-out seeds. A failing criterion is reported as observed in RESULTS.md and results.json. Frozen files are not edited after the freeze; later diagnostics go in a separate post-hoc file."
+}

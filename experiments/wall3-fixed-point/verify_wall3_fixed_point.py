@@ -1245,7 +1245,7 @@ def verify_census(census_path: Path) -> dict[str, Any]:
     t = live["totals"]
     require(t["censused_lean_modules"] == 97, f"Expected 97 censused Lean modules (8+24+1+28+5+1+4+15+7+3+1), got {t['censused_lean_modules']}")
     require(t["duplicate_clusters"] == 5, f"Expected 5 duplicate clusters, got {t['duplicate_clusters']}")
-    require(t["daoli_wasm_crates"] == 12, f"Expected 12 daoli-wasm workspace crates, got {t['daoli_wasm_crates']}")
+    require(t["daoli_wasm_crates"] == 13, f"Expected 13 daoli-wasm workspace crates, got {t['daoli_wasm_crates']}")
     require(live["becoming_dir_total_lean_files"] == 610, f"Expected 610 becoming/*.lean files, got {live['becoming_dir_total_lean_files']}")
 
     return {

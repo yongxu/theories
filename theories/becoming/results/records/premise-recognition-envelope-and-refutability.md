@@ -62,7 +62,7 @@ Reading: turns Rule 2 empirical premise recognition into a formal classification
 - **formal-reuse**: [polynomial-dynamic-interfaces-and-coupled-laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md). Reuses PolyComposition.distNat_add_le and distNat_sub_le in misspecification Lipschitz proofs.
 - **formal-reuse**: [oplax-history-comparison-and-relational-loss](oplax-history-comparison-and-relational-loss.md). Instantiates OplaxHistory.FiberViabilitySplit and fiberSplit_refutes_macro_viability_soundness in cone_plant_fiber_split.
 
-**Used by:** [affective-attractors-and-moral-alignment](affective-attractors-and-moral-alignment.md) · [daoli-native-glyph-math-spine](daoli-native-glyph-math-spine.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [harmony-aesthetics-and-six-word-boundaries](harmony-aesthetics-and-six-word-boundaries.md) · [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
+**Used by:** [aesthetic-mirror-frustration-and-cognitive-learning](aesthetic-mirror-frustration-and-cognitive-learning.md) · [affective-attractors-and-moral-alignment](affective-attractors-and-moral-alignment.md) · [daoli-native-glyph-math-spine](daoli-native-glyph-math-spine.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [harmony-aesthetics-and-six-word-boundaries](harmony-aesthetics-and-six-word-boundaries.md) · [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md) · [six-seam-alignment-loop](six-seam-alignment-loop.md)
 
 <a id="sources--来源"></a>
 ### Sources

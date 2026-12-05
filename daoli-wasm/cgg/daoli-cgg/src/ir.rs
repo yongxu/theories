@@ -476,6 +476,217 @@ impl ProjectionStage {
     }
 }
 
+/// V₄ Klein-four temporal atoms `(YinBit, GuoBit) ∈ Bool²`:
+/// `Dao=(0,0)`, `Ji=(1,0)`, `Jin=(1,1)`, `Wei=(0,1)`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum TimeAtom {
+    Dao,
+    Ji,
+    Jin,
+    Wei,
+}
+
+impl TimeAtom {
+    pub fn bit(self) -> u8 {
+        match self {
+            Self::Dao => 1,
+            Self::Ji => 2,
+            Self::Jin => 4,
+            Self::Wei => 8,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Dao => "dao",
+            Self::Ji => "ji",
+            Self::Jin => "jin",
+            Self::Wei => "wei",
+        }
+    }
+
+    pub fn as_math(self) -> &'static str {
+        match self {
+            Self::Dao => "Dao",
+            Self::Ji => "Ji",
+            Self::Jin => "Jin",
+            Self::Wei => "Wei",
+        }
+    }
+
+    pub fn as_zh(self) -> &'static str {
+        match self {
+            Self::Dao => "道",
+            Self::Ji => "已",
+            Self::Jin => "今",
+            Self::Wei => "未",
+        }
+    }
+
+    pub fn from_str(s: &str) -> Option<Self> {
+        match s {
+            "dao" | "Dao" | "道" => Some(Self::Dao),
+            "ji" | "Ji" | "已" => Some(Self::Ji),
+            "jin" | "Jin" | "今" => Some(Self::Jin),
+            "wei" | "Wei" | "未" => Some(Self::Wei),
+            _ => None,
+        }
+    }
+}
+
+/// Monotone join-semilattice over subsets of `{Dao, Ji, Jin, Wei}`, paired with
+/// V₄ difference-subgroup annihilator diagnostics (`SignedFirewall.lean`).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct TimeSupport(pub u8);
+
+impl TimeSupport {
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+
+    pub fn singleton(atom: TimeAtom) -> Self {
+        Self(atom.bit())
+    }
+
+    pub const fn join(self, other: Self) -> Self {
+        Self(self.0 | other.0)
+    }
+
+    pub const fn contains(self, atom: TimeAtom) -> bool {
+        let bit = match atom {
+            TimeAtom::Dao => 1,
+            TimeAtom::Ji => 2,
+            TimeAtom::Jin => 4,
+            TimeAtom::Wei => 8,
+        };
+        (self.0 & bit) != 0
+    }
+
+    pub const fn has_dao(self) -> bool {
+        (self.0 & 1) != 0
+    }
+
+    pub const fn has_ji(self) -> bool {
+        (self.0 & 2) != 0
+    }
+
+    pub const fn has_jin(self) -> bool {
+        (self.0 & 4) != 0
+    }
+
+    pub const fn has_wei(self) -> bool {
+        (self.0 & 8) != 0
+    }
+
+    pub const fn has_empirical_past_or_present(self) -> bool {
+        (self.has_ji() || self.has_jin()) && !self.has_dao()
+    }
+
+    pub const fn is_pure_dao_target(self) -> bool {
+        self.has_dao() && !self.has_ji()
+    }
+
+    pub const fn fw1_past_to_eternal_mix(self) -> bool {
+        self.has_dao() && (self.has_ji() || self.has_jin())
+    }
+
+    pub const fn split_required(self) -> bool {
+        self.0.count_ones() >= 2
+    }
+
+    pub fn atoms(self) -> Vec<&'static str> {
+        let mut out = Vec::new();
+        for atom in [TimeAtom::Dao, TimeAtom::Ji, TimeAtom::Jin, TimeAtom::Wei] {
+            if self.contains(atom) {
+                out.push(atom.as_str());
+            }
+        }
+        out
+    }
+
+    pub const fn diff_subgroup_str(self) -> &'static str {
+        if self.0.count_ones() <= 1 {
+            "trivial"
+        } else if self.0 == 0b0011 || self.0 == 0b1100 {
+            "dao_ji"
+        } else if self.0 == 0b1001 || self.0 == 0b0110 {
+            "dao_wei"
+        } else if self.0 == 0b0101 || self.0 == 0b1010 {
+            "dao_jin"
+        } else {
+            "full_v4"
+        }
+    }
+
+    pub const fn status_str(self) -> &'static str {
+        if self.0 == 0 {
+            "unmarked"
+        } else if self.0.count_ones() == 1 {
+            "pure"
+        } else {
+            match self.0 {
+                0b0011 | 0b1100 => "mixed_past_collapsed",
+                0b1001 | 0b0110 => "mixed_future_collapsed",
+                0b0101 | 0b1010 => "mixed_parity_only",
+                _ => "mixed_full_v4_collapse",
+            }
+        }
+    }
+
+    pub const fn preserved_bits(self) -> u8 {
+        match self.diff_subgroup_str().as_bytes()[0] {
+            b't' => 2,
+            b'f' => 0,
+            _ => 1,
+        }
+    }
+
+    pub fn derivable_queries(self) -> Vec<&'static str> {
+        match self.diff_subgroup_str() {
+            "trivial" => alloc::vec!["yin_past", "guo_future", "parity_yin_xor_guo"],
+            "dao_ji" => alloc::vec!["guo_future"],
+            "dao_wei" => alloc::vec!["yin_past"],
+            "dao_jin" => alloc::vec!["parity_yin_xor_guo"],
+            _ => alloc::vec![],
+        }
+    }
+
+    pub fn lost_queries(self) -> Vec<&'static str> {
+        match self.diff_subgroup_str() {
+            "trivial" => alloc::vec![],
+            "dao_ji" => alloc::vec!["yin_past", "parity_yin_xor_guo"],
+            "dao_wei" => alloc::vec!["guo_future", "parity_yin_xor_guo"],
+            "dao_jin" => alloc::vec!["yin_past", "guo_future"],
+            _ => alloc::vec!["yin_past", "guo_future", "parity_yin_xor_guo"],
+        }
+    }
+
+    pub fn to_json(self) -> Value {
+        Value::object(&[
+            (
+                "atoms",
+                Value::Array(self.atoms().into_iter().map(Value::from).collect()),
+            ),
+            ("diff_subgroup", Value::from(self.diff_subgroup_str())),
+            ("status", Value::from(self.status_str())),
+            ("preserved_bits", Value::number(self.preserved_bits() as usize)),
+            (
+                "derivable_queries",
+                Value::Array(self.derivable_queries().into_iter().map(Value::from).collect()),
+            ),
+            (
+                "lost_queries",
+                Value::Array(self.lost_queries().into_iter().map(Value::from).collect()),
+            ),
+            (
+                "fw1_past_to_eternal_mix",
+                Value::Bool(self.fw1_past_to_eternal_mix()),
+            ),
+            ("split_required", Value::Bool(self.split_required())),
+        ])
+    }
+}
+
 /// Four-tuple provenance record (`source_dynamics`, `stage`, `reentry_write_access`, `firewall_sort`).
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Provenance {
@@ -1012,6 +1223,9 @@ pub enum SenseTag {
     DangJi,
     DangJin,
     DangYing,
+    ChangHeng,
+    ChangPin,
+    ChangGang,
 }
 
 impl SenseTag {
@@ -1035,6 +1249,9 @@ impl SenseTag {
             Self::DangJi => "当@即",
             Self::DangJin => "当@今",
             Self::DangYing => "当@应",
+            Self::ChangHeng => "常@恒",
+            Self::ChangPin => "常@频",
+            Self::ChangGang => "常@纲",
         }
     }
 
@@ -1058,6 +1275,9 @@ impl SenseTag {
             Self::DangJi => "Dang@Ji",
             Self::DangJin => "Dang@Jin",
             Self::DangYing => "Dang@Ying",
+            Self::ChangHeng => "Chang@Heng",
+            Self::ChangPin => "Chang@Pin",
+            Self::ChangGang => "Chang@Gang",
         }
     }
 
@@ -1081,6 +1301,9 @@ impl SenseTag {
             Self::DangJi => "dang@ji",
             Self::DangJin => "dang@jin",
             Self::DangYing => "dang@ying",
+            Self::ChangHeng => "chang@heng",
+            Self::ChangPin => "chang@pin",
+            Self::ChangGang => "chang@gang",
         }
     }
 
@@ -1106,6 +1329,9 @@ impl SenseTag {
             ("当" | "Dang" | "dang", "即" | "Ji" | "ji") => Some(Self::DangJi),
             ("当" | "Dang" | "dang", "今" | "Jin" | "jin") => Some(Self::DangJin),
             ("当" | "Dang" | "dang", "应" | "Ying" | "ying") => Some(Self::DangYing),
+            ("常" | "Chang" | "chang", "恒" | "Heng" | "heng") => Some(Self::ChangHeng),
+            ("常" | "Chang" | "chang", "频" | "Pin" | "pin") => Some(Self::ChangPin),
+            ("常" | "Chang" | "chang", "纲" | "Gang" | "gang") => Some(Self::ChangGang),
             _ => None,
         }
     }
@@ -1295,6 +1521,14 @@ pub enum CGGExpr {
     UnsplitDangClaim {
         token: String,
     },
+    TimeMark {
+        atom: TimeAtom,
+        marker: String,
+        inner: alloc::boxed::Box<CGGExpr>,
+    },
+    UnsplitChangClaim {
+        token: String,
+    },
 }
 
 impl CGGExpr {
@@ -1326,12 +1560,15 @@ impl CGGExpr {
                 SenseTag::ZhiZuoZhuan
                 | SenseTag::YongRegisterTag
                 | SenseTag::DuDeclHead
-                | SenseTag::DangYing => Family::ImmanentFirewall,
+                | SenseTag::DangYing
+                | SenseTag::ChangPin
+                | SenseTag::ChangGang => Family::ImmanentFirewall,
                 SenseTag::RuoSimile
                 | SenseTag::RuoCond
                 | SenseTag::JiaSuppose
                 | SenseTag::DangJi
-                | SenseTag::DangJin => Family::BoundaryQual,
+                | SenseTag::DangJin
+                | SenseTag::ChangHeng => Family::BoundaryQual,
                 SenseTag::ZheEquational
                 | SenseTag::ZheAgent
                 | SenseTag::NengAgent
@@ -1364,7 +1601,8 @@ impl CGGExpr {
             | Self::Exists { .. }
             | Self::ClockGate { .. }
             | Self::InfOften(..)
-            | Self::CatalyticStride { .. } => Family::IterModalFixed,
+            | Self::CatalyticStride { .. }
+            | Self::TimeMark { .. } => Family::IterModalFixed,
             Self::AtCtx { .. }
             | Self::Monitor { .. }
             | Self::OfferNode { .. }
@@ -1372,7 +1610,8 @@ impl CGGExpr {
             | Self::FreshRead { .. }
             | Self::StaleRead { .. }
             | Self::LiveHandle { .. }
-            | Self::UnsplitDangClaim { .. } => Family::ImmanentFirewall,
+            | Self::UnsplitDangClaim { .. }
+            | Self::UnsplitChangClaim { .. } => Family::ImmanentFirewall,
         }
     }
 
@@ -1415,7 +1654,7 @@ impl CGGExpr {
             | Self::QuotPack { .. }
             | Self::FrozenSymbol { .. }
             | Self::WitnessTag { .. } => CombinatorSymbol::K4ExactSummary,
-            Self::UnmappedFrame { .. } => CombinatorSymbol::K4FiberPin,
+            Self::UnmappedFrame { .. } | Self::TimeMark { .. } => CombinatorSymbol::K4FiberPin,
             Self::Seq(..) | Self::ContPack { .. } | Self::LiveHandle { .. } => {
                 CombinatorSymbol::K4OpSeq
             }
@@ -1426,9 +1665,9 @@ impl CGGExpr {
             }
             Self::Reach(..) => CombinatorSymbol::K5Reach,
             Self::Monitor { .. } | Self::EternalCertClaim { .. } => CombinatorSymbol::K6aMonitorFW1,
-            Self::OfferNode { .. } | Self::UnsplitDangClaim { .. } => {
-                CombinatorSymbol::K6bOfferFW2
-            }
+            Self::OfferNode { .. }
+            | Self::UnsplitDangClaim { .. }
+            | Self::UnsplitChangClaim { .. } => CombinatorSymbol::K6bOfferFW2,
             Self::MetaLift { .. }
             | Self::SelfCompleteClaim { .. }
             | Self::QuoteGate { .. } => CombinatorSymbol::K6cQuoteWall4,
@@ -1440,8 +1679,11 @@ impl CGGExpr {
                 SenseTag::ZheEquational | SenseTag::ZheAgent => CombinatorSymbol::K2SigmaRefine,
                 SenseTag::NengAgent | SenseTag::YongTierB0 => CombinatorSymbol::K2ProjDom,
                 SenseTag::NengRel => CombinatorSymbol::K3Meet,
-                SenseTag::YongRegisterTag => CombinatorSymbol::K6aMonitorFW1,
-                SenseTag::DuDeclHead | SenseTag::DangYing => CombinatorSymbol::K6bOfferFW2,
+                SenseTag::YongRegisterTag | SenseTag::ChangPin => CombinatorSymbol::K6aMonitorFW1,
+                SenseTag::DuDeclHead | SenseTag::DangYing | SenseTag::ChangGang => {
+                    CombinatorSymbol::K6bOfferFW2
+                }
+                SenseTag::ChangHeng => CombinatorSymbol::K5Gfp,
                 SenseTag::DuDomainRoot
                 | SenseTag::YinTacticHead
                 | SenseTag::YinDomainDerived
@@ -1501,6 +1743,7 @@ pub struct CheckReport {
     pub fiber: FiberKind,
     pub phase_flags: PhaseFlags,
     pub stage: ProjectionStage,
+    pub time_support: TimeSupport,
     pub provenance: Provenance,
     pub obligations: Vec<String>,
     pub blindness_obligations: Vec<BlindnessObligation>,
@@ -1520,6 +1763,7 @@ impl CheckReport {
             ("fiber", Value::from(self.fiber.as_str())),
             ("phase_flags", self.phase_flags.to_json()),
             ("stage", Value::from(self.stage.as_str())),
+            ("time_support", self.time_support.to_json()),
             ("provenance", self.provenance.to_json()),
             (
                 "obligations",

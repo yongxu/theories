@@ -1,0 +1,150 @@
+{
+  "target": "InfiniteDimOperational",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "InfiniteDimOperational.MeasureAndCStarBase",
+        "InfiniteDimOperational.MeasureDonskerVaradhan",
+        "InfiniteDimOperational.InfiniteDimNoBroadcasting",
+        "InfiniteDimOperational.ExergyWillemsBridge",
+        "InfiniteDimOperational"
+      ]
+    },
+    {
+      "name": "scan_rejects_sorry_in_measure_cstar_base",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.MeasureAndCStarBase",
+      "source_rel": "InfiniteDimOperational/MeasureAndCStarBase.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem badSorryInjected : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "scan_rejects_axiom_in_measure_dv",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.MeasureDonskerVaradhan",
+      "source_rel": "InfiniteDimOperational/MeasureDonskerVaradhan.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\naxiom badAxiomInjected : False\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "scan_rejects_market_word_in_no_broadcasting",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.InfiniteDimNoBroadcasting",
+      "source_rel": "InfiniteDimOperational/InfiniteDimNoBroadcasting.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef profitLeak : Nat := 1\n"
+      },
+      "expect_error": "market words"
+    },
+    {
+      "name": "scan_rejects_unnamed_instance_in_exergy_bridge",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.ExergyWillemsBridge",
+      "source_rel": "InfiniteDimOperational/ExergyWillemsBridge.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ninstance : Inhabited Nat := ⟨0⟩\n"
+      },
+      "expect_error": "Unnamed instance"
+    },
+    {
+      "name": "scan_rejects_private_decl_in_measure_cstar_base",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.MeasureAndCStarBase",
+      "source_rel": "InfiniteDimOperational/MeasureAndCStarBase.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate theorem hiddenLeak : True := trivial\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "scan_rejects_nonempty_root_barrel",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational",
+      "source_rel": "InfiniteDimOperational.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef rootExtraDecl : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "isolation_rejects_forbidden_unbuilt_mathlib",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.MeasureAndCStarBase",
+      "source_rel": "InfiniteDimOperational/MeasureAndCStarBase.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap\n"
+      },
+      "expect_error": "Forbidden unbuilt Mathlib import"
+    },
+    {
+      "name": "env_audit_rejects_sorryAx",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.ExergyWillemsBridge",
+      "check": "env_audit",
+      "registry": [
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.dense_halving_no_fixed_quantum_wall"
+        }
+      ],
+      "mutation": {
+        "op": "inline_source",
+        "source": "ENV_CONST\tInfiniteDimOperational.dense_halving_no_fixed_quantum_wall\t[sorryAx]\tfalse\ttrue\tfalse\tfalse\tfalse\nENV_AUDIT_DONE COUNT=1\n"
+      },
+      "expect_error": "Disallowed axiom"
+    },
+    {
+      "name": "positive_all_four_pillars_and_walls",
+      "kind": "lean_positive",
+      "body": "import InfiniteDimOperational\n#check @InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation\n#check @InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi\n#check @InfiniteDimOperational.signedMeasure_finite_simplex_recovery\n#check @InfiniteDimOperational.positive_functional_norm_eq_apply_one\n#check @InfiniteDimOperational.cstar_norm_le_baseSeminorm\n#check @InfiniteDimOperational.cstar_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.cstar_effect_diff_le_baseDist\n#check @InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.measure_dv_gap_eq_kl\n#check @InfiniteDimOperational.measure_dv_gibbs_attained\n#check @InfiniteDimOperational.measure_riskSensitive_mono_theta\n#check @InfiniteDimOperational.measure_klDiv_eq_iSup_bounded\n#check @InfiniteDimOperational.measure_klDiv_markovKernel_dpi\n#check @InfiniteDimOperational.measure_dv_recovers_finite\n#check @InfiniteDimOperational.pureState_baseDist_eq\n#check @InfiniteDimOperational.pure_marginal_factorization\n#check @InfiniteDimOperational.infinite_dim_no_broadcasting\n#check @InfiniteDimOperational.orthogonal_broadcasting_of_product_states\n#check @InfiniteDimOperational.l2Nat_infinite_dim\n#check @InfiniteDimOperational.l2Nat_no_broadcasting_witness\n#check @InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness\n#check @InfiniteDimOperational.exergyStoresToCyclicNetwork\n#check @InfiniteDimOperational.klExergy_willems_dissipative\n#check @InfiniteDimOperational.ift_tilted_kl_and_tail\n#check @InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall\n#check @InfiniteDimOperational.singular_measure_kl_top_wall\n#check @InfiniteDimOperational.landauer_reversible_erasure_wall\n#check @InfiniteDimOperational.dense_halving_no_fixed_quantum_wall\n"
+    },
+    {
+      "name": "neg_nonpositive_map_not_bounded_by_two",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : ∃ (T : MeasureTheory.SignedMeasure ℕ →ₗ[ℝ] MeasureTheory.SignedMeasure ℕ) (ρ : OperationalSpace.State (signedMeasureBaseNormSpace ℕ)), (signedMeasureBaseNormSpace ℕ).baseSeminorm (T ρ.val) = 3 := by\n  obtain ⟨T, ρ, _, _, _, h3⟩ := nonpositive_trace_preserving_expansion_wall\n  exact ⟨T, ρ, h3⟩\n",
+      "body": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : False := by\n  obtain ⟨T, ρ, _, _, _, h3⟩ := nonpositive_trace_preserving_expansion_wall\n  have hbad : (signedMeasureBaseNormSpace ℕ).baseSeminorm (T ρ.val) ≤ 2 := by linarith\n  linarith\n"
+    },
+    {
+      "name": "neg_singular_measures_kl_not_zero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : InformationTheory.klDiv (MeasureTheory.Measure.dirac (0 : ℕ)) (MeasureTheory.Measure.dirac (1 : ℕ)) = ⊤ :=\n  singular_measure_kl_top_wall.2.2.1\n",
+      "body": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : InformationTheory.klDiv (MeasureTheory.Measure.dirac (0 : ℕ)) (MeasureTheory.Measure.dirac (1 : ℕ)) = 0 := by\n  rw [singular_measure_kl_top_wall.2.2.1]\n  rfl\n"
+    },
+    {
+      "name": "neg_l2_orthogonal_overlap_not_positive",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.InfiniteDimNoBroadcasting\nopen InfiniteDimOperational\nexample : inner ℂ (l2BasisVec 0) (l2BasisVec 1) = 0 := by\n  rw [l2BasisVec_inner]\n  simp\n",
+      "body": "import InfiniteDimOperational.InfiniteDimNoBroadcasting\nopen InfiniteDimOperational\nexample : 0 < ‖inner ℂ (l2BasisVec 0) (l2BasisVec 1)‖ := by\n  rw [l2BasisVec_inner]\n  norm_num\n"
+    },
+    {
+      "name": "neg_dense_halving_no_positive_floor",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : ∀ t : Nat, 0 < (1 / 2 : ℝ) ^ t - (1 / 2 : ℝ) ^ (t + 1) :=\n  dense_halving_no_fixed_quantum_wall.2.2.1\n",
+      "body": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : ∃ s : ℝ, 0 < s ∧ ∀ t : Nat, s ≤ (1 / 2 : ℝ) ^ t - (1 / 2 : ℝ) ^ (t + 1) :=\n  ⟨1 / 100, by norm_num, fun t => by\n    have h := dense_halving_no_fixed_quantum_wall.2.1 t\n    linarith⟩\n"
+    }
+  ]
+}

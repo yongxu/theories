@@ -57,6 +57,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Anytime-Valid Ville Audits & Active Private Probes (鞅审计与主动私探)](ir-k9-anytime-ville-and-probes.md) | `in-part` | 1 | 0 | 0 | 0 |
 | [Guardian-Free Open Common Ground (无守门人之开放共地)](ir-s3-open-common-ground.md) | `normative` | 0 | 0 | 0 | 0 |
 | [Ethics of Shengsheng (Counting One-Way Losses) (生生之约（计及单向之损）)](ir-s3-shengsheng-one-way-care.md) | `normative` | 0 | 0 | 0 | 0 |
+| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning (美之镜像、受挫全纯、滞后门控与审美—学习共构机制)](w-aesthetic-mirror-and-learning.md) | `in-part` | 1 | 0 | 0 | 0 |
 | [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt) (防火墙 2 自动双分与古典智慧机制索引（待接 `DaoliL2` 根回执）)](w-firewall-2-bifurcation.md) | `translation` | 0 | 0 | 0 | 0 |
 | [Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies (致中和与六字边界：四道不对称切口与多维交集)](w-harmony-six-word-boundaries.md) | `in-part` | 1 | 0 | 0 | 0 |
 

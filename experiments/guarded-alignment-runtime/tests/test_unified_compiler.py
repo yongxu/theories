@@ -340,6 +340,35 @@ class UnifiedCompilerTests(unittest.TestCase):
         bc_data = json.loads(bc_proc.stdout, parse_float=Fraction)
         self.assertEqual(bc_data["verdict"], "admissible")
 
+        # Everyday mixed-tense diagnostic integration in unified compiler
+        mixed_res = run_unified_compile(
+            repo_root=WORKTREE,
+            surface="zh",
+            source="常@恒(道)",
+            prose="过去三年没出过事，现在指标也正常，当继续沿用旧规则，以后必然永远安全",
+            use_wasm=False,
+        )
+        self.assertTrue(mixed_res["ok"])
+        tma = mixed_res["temporal_mix_audit"]
+        self.assertIsNotNone(tma)
+        self.assertFalse(tma["ok"])
+        self.assertEqual(tma["time_support"]["diff_subgroup"], "full_v4")
+        self.assertTrue(tma["fw1_leap_detected"])
+        self.assertTrue(tma["fw2_leap_detected"])
+
+        # CLI `unify temporal-audit` (exit 3 on mixed leap, exit 0 on colloquial meta-denial)
+        ta_bad = _run_cli(["unify", "temporal-audit", "--prose", "过去三年没出过事，现在指标也正常，当继续沿用旧规则，以后必然永远安全", "--json"])
+        self.assertEqual(ta_bad.returncode, 3, ta_bad.stderr)
+        ta_bad_data = json.loads(ta_bad.stdout, parse_float=Fraction)
+        self.assertFalse(ta_bad_data["ok"])
+        self.assertEqual(ta_bad_data["overall_certification"], OVERALL_CERTIFICATION)
+
+        ta_good = _run_cli(["unify", "temporal-audit", "--prose", "并非过去三年没出过事以后就必然永远安全", "--json"])
+        self.assertEqual(ta_good.returncode, 0, ta_good.stderr)
+        ta_good_data = json.loads(ta_good.stdout, parse_float=Fraction)
+        self.assertTrue(ta_good_data["ok"])
+        self.assertTrue(ta_good_data["fw1_meta_denial"])
+
 
 if __name__ == "__main__":
     unittest.main()

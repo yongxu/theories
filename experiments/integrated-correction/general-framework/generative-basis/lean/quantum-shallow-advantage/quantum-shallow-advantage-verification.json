@@ -1,0 +1,4946 @@
+{
+  "schema_version": 3,
+  "package": "QuantumShallowAdvantage",
+  "bridge_module": "QuantumShallowAdvantage",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "2026-12-05T17:16:06Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "scope": "Formal Lean 4 verification of Bravyi-Gosset-Konig (Science 2018) unconditional QNC^0 vs. randomized NC^0 quantum advantage (Row BGK1) across one zero-axiom Init+Becoming L1 core (QuantumShallowAdvantage.ClassicalLightCone) and four standard-Mathlib L2/root modules (GHZQuantumPrimitives, QNC0GridProtocol, RandomizedSeparation, QuantumShallowAdvantage): exact depth-5 2D-local quantum protocol winning with Born probability 1, maximally mixed single-qubit marginal blindness, deterministic/randomized NC^0 upper bound 3/4 + O(K^d/L), and Omega(log L) classical depth lower bound. Limitations and failure walls: finite-horizon hardware benchmarks never certify eternal fidelity (Rule 2 boundary wall), descriptive circuit complexity never entails normative orientation, and shallow QNC^0 != NC^0 does not entail P != BQP, P != NP, or AC^0 separation.",
+  "source_paths": {
+    "QuantumShallowAdvantage.ClassicalLightCone": "quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
+    "QuantumShallowAdvantage.GHZQuantumPrimitives": "quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean",
+    "QuantumShallowAdvantage.QNC0GridProtocol": "quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean",
+    "QuantumShallowAdvantage.RandomizedSeparation": "quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean",
+    "QuantumShallowAdvantage": "quantum-shallow-advantage/QuantumShallowAdvantage.lean"
+  },
+  "source_sha256": {
+    "QuantumShallowAdvantage.ClassicalLightCone": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
+    "QuantumShallowAdvantage.GHZQuantumPrimitives": "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa",
+    "QuantumShallowAdvantage.QNC0GridProtocol": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
+    "QuantumShallowAdvantage.RandomizedSeparation": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
+    "QuantumShallowAdvantage": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007"
+  },
+  "modules": {
+    "QuantumShallowAdvantage.ClassicalLightCone": {
+      "sha256": "d43a3f08060df3738afed44aac98a0768575aca83cf3148e5f7e59dc3aae7907",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "ProjectionAudit.Core"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.ClassicalCircuit.base.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.west.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mk_cons_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.verticalBetween": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.lightCone_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzPromiseTriples": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natMulAssoc1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isolated_site_constant": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.opposite_involutive": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_allValidTuples": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.IsIsolated": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pauliGHZWin": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.exists_failing_of_sum_lt": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.brecOn.eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidTuples_valid": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.toCtorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.eval": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.winCountSpec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badHub_filter_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isIsolatedBool": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natMulLeftComm": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sortByColumn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.south": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_append_of_disjoint": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBeq_eq_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2082h": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.west": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le_on": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.base": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_allValidSpecs": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.below": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.nil.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.brecOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isIsolatedBool_eq_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapIntro": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.hubPort1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.brecOn.go": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isolated_spec_wins_at_most_three": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_remove_banned_list_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badColCond": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridCircuit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.east.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.iteFalse": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.north.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_finList": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_horizontalBetween": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.opposite": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteInBits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.leg2": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2081\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidTuples": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.hubRow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.guardFalse": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghz_local_strategy_fails_one": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.layer.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzAllFourBits_eq_false": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.toCtorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.leg3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_flatMap_of_inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finBeq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finBeq_eq_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.evalGrid": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.east": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.p\u2081": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.north": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.iteTrue": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p2": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_or_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_and_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2081\u2082": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p1": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_verticalBetween": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.totalWinCount": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.lightCone": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.tupleToValidSpec?": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.cons.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p3.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_filter": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridSite": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.p\u2082": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.cornerSite": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natBeqRefl": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.guardFalse_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.layer.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_finList": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.eval_closed_under_lightCone": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_allValidTuples_of_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2081": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.boolAnd_left": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_p\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapIntro": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzAllFourBits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeFromOrdered": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBackwardCone": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBeq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natNotLeOfGt": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.strictBetweenBool": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.portBeq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natSuccSubSucc": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendL": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.hub": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2083h": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finBeq_false_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xorList": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_map_of_inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GHZPromise": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Tuple7": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBeq_false_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.layer": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natEqSubOfAddEq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.totalWinCount_le_sum": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.brecOn.go": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterIntro": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMapCongr": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.cons.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthAppend": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.portBeq_eq_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.below": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.hubPort3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badHubCond": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.brecOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2082": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.slotBeq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.south.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter_true": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badCol_filter_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzPromiseTriples_sound": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzWins": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKRelation": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_player": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.horizontalBetween": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2082\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.nil": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.sortByColumn_ordered": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.boolAnd_right": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.base.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_allValidSpecs": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghz_pauli_framed_local_bound": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBackwardCone_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.inputs": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidSpecs_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendR": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_true_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_agree_outside_endpoints": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.specToTuple7": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mk_pair_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badHubCond_false_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.collisionCandidates": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_leg_geom": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter4_len": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081h": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_paths_disjoint": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilterCongr": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_const_on": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzTarget": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.strictBetweenBool_true_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natMulAssoc": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_of_map_distinct": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.nonIsolated_specs_count_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthMap": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p1.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p2.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_hub_ports_distinct": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.badColCond_false_iff": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081\u2082": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_p\u2082": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidSpecs_map_specToTuple7": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filterMap_map_all_some": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueIntro": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidSpecs": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natAddMul": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueIntro": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterElim": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.brecOn.eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.leg1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.p3": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2082\u2083": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_collisionCandidates": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr.mk_cons_boolVec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.cons": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.p\u2083": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.truth": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzPromiseTriples_length": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.evalGrid_eq_of_agree_on_cone": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.hubPort2": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.specToTuple7_inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.collisionCandidates_length_le": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter_false": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_classical_win_count_le": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      },
+      "other_constants": {
+        "QuantumShallowAdvantage.totalWinCount_le_sum._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_remove_banned_list_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapIntro.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_true_eq.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_agree_outside_endpoints.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendR.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapIntro._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapElim.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.totalWinCount_le_sum.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.guardFalse.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_remove_banned_list_length._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapIntro._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.siteBeq_false_iff.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendElim.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finBeq_false_iff.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_map_of_inj.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_finList._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.eval._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_append_of_disjoint._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzPromiseTriples_sound.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueIntro._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueIntro._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length.match_1_5": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_or_length_le.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xorList.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_allValidTuples_of_spec.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natBeqRefl.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilterCongr._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_const_on._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_filter.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_of_map_distinct._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.lightCone._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.lightCone_length_le.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidSpecs_length.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xorList._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendL._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natSuccSubSucc._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_of_map_distinct.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.lightCone._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_filter._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_const_on.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_leg_geom.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilterCongr.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natBeqRefl._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_flatMap_of_inj.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.eval.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_paths_disjoint.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueIntro.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_or_length_le._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter.match_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filterMap_map_all_some.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.tupleToValidSpec?._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueIntro.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterIntro.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMapCongr.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2082.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length.match_1_7": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le_on._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthAppend.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.lightCone.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2083.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.exists_failing_of_sum_lt._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.eval._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendR._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.eval._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemMapElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2081.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_true_eq._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapIntro.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ValidGridSpec._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.exists_failing_of_sum_lt.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapElim.match_1_5": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFilterIntro._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMapCongr._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_ne_single_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.encodeGridInput.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthAppend._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.flatMap_length_le_on.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit.lightCone._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.evalGrid._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listFilter._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthMap.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ClassicalCircuit._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_flatMap_of_inj._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.Port._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueElim._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GateSpec._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xorList._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList_length._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_length_le.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemFlatMapElim.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listMemAppendL.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList._sunfold": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.natSuccSubSucc.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.allValidSpecs_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.lightCone_length_le._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.tupleToValidSpec?.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList_length.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filter_length_le._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.portBeq.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_flatMap_of_inj.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.slotBeq.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.RoutedGrid.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAllTrueElim.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listLengthMap._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_append_of_disjoint.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_finList.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.evalGrid._proof_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finList.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.xorList._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_map_of_inj._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BoolVec.ofFn._unsafe_rec": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.evalGrid._proof_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PlayerSlot._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.listAnyTrueElim.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.mk_cons_eq",
+        "QuantumShallowAdvantage.lightCone_length_le",
+        "QuantumShallowAdvantage.natMulAssoc1",
+        "QuantumShallowAdvantage.listMemAppendElim",
+        "QuantumShallowAdvantage.isolated_site_constant",
+        "QuantumShallowAdvantage.Port.opposite_involutive",
+        "QuantumShallowAdvantage.distinct_allValidTuples",
+        "QuantumShallowAdvantage.exists_failing_of_sum_lt",
+        "QuantumShallowAdvantage.BoolVec.brecOn.eq",
+        "QuantumShallowAdvantage.allValidTuples_valid",
+        "QuantumShallowAdvantage.badHub_filter_length_le",
+        "QuantumShallowAdvantage.natMulLeftComm",
+        "QuantumShallowAdvantage.distinct_append_of_disjoint",
+        "QuantumShallowAdvantage.siteBeq_eq_true_iff",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2082h",
+        "QuantumShallowAdvantage.flatMap_length_le_on",
+        "QuantumShallowAdvantage.filter_ne_single_length",
+        "QuantumShallowAdvantage.mem_allValidSpecs",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081\u2083",
+        "QuantumShallowAdvantage.isIsolatedBool_eq_true_iff",
+        "QuantumShallowAdvantage.listMemMapIntro",
+        "QuantumShallowAdvantage.isolated_spec_wins_at_most_three",
+        "QuantumShallowAdvantage.filter_remove_banned_list_length",
+        "QuantumShallowAdvantage.iteFalse",
+        "QuantumShallowAdvantage.mem_finList",
+        "QuantumShallowAdvantage.mem_horizontalBetween",
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2081\u2083",
+        "QuantumShallowAdvantage.ghz_local_strategy_fails_one",
+        "QuantumShallowAdvantage.ghzAllFourBits_eq_false",
+        "QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three",
+        "QuantumShallowAdvantage.distinct_flatMap_of_inj",
+        "QuantumShallowAdvantage.listAllTrueElim",
+        "QuantumShallowAdvantage.finBeq_eq_true_iff",
+        "QuantumShallowAdvantage.finList_length",
+        "QuantumShallowAdvantage.iteTrue",
+        "QuantumShallowAdvantage.filter_or_length_le",
+        "QuantumShallowAdvantage.filter_and_eq",
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2081\u2082",
+        "QuantumShallowAdvantage.mem_verticalBetween",
+        "QuantumShallowAdvantage.listMemFlatMapElim",
+        "QuantumShallowAdvantage.flatMap_length_le",
+        "QuantumShallowAdvantage.distinct_filter",
+        "QuantumShallowAdvantage.natBeqRefl",
+        "QuantumShallowAdvantage.guardFalse_eq",
+        "QuantumShallowAdvantage.distinct_finList",
+        "QuantumShallowAdvantage.eval_closed_under_lightCone",
+        "QuantumShallowAdvantage.mem_allValidTuples_of_spec",
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2081",
+        "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility",
+        "QuantumShallowAdvantage.boolAnd_left",
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_p\u2083",
+        "QuantumShallowAdvantage.listMemFlatMapIntro",
+        "QuantumShallowAdvantage.natNotLeOfGt",
+        "QuantumShallowAdvantage.listMemMapElim",
+        "QuantumShallowAdvantage.natSuccSubSucc",
+        "QuantumShallowAdvantage.listMemAppendL",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2083h",
+        "QuantumShallowAdvantage.finBeq_false_iff",
+        "QuantumShallowAdvantage.distinct_map_of_inj",
+        "QuantumShallowAdvantage.siteBeq_false_iff",
+        "QuantumShallowAdvantage.natEqSubOfAddEq",
+        "QuantumShallowAdvantage.totalWinCount_le_sum",
+        "QuantumShallowAdvantage.listMemFilterIntro",
+        "QuantumShallowAdvantage.listMapCongr",
+        "QuantumShallowAdvantage.listLengthAppend",
+        "QuantumShallowAdvantage.portBeq_eq_true_iff",
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2082",
+        "QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone",
+        "QuantumShallowAdvantage.listFilter_true",
+        "QuantumShallowAdvantage.badCol_filter_length_le",
+        "QuantumShallowAdvantage.ghzPromiseTriples_sound",
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_player",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2082\u2083",
+        "QuantumShallowAdvantage.listAnyTrueElim",
+        "QuantumShallowAdvantage.sortByColumn_ordered",
+        "QuantumShallowAdvantage.boolAnd_right",
+        "QuantumShallowAdvantage.distinct_allValidSpecs",
+        "QuantumShallowAdvantage.encodeGridInput_at_p\u2083",
+        "QuantumShallowAdvantage.ghz_pauli_framed_local_bound",
+        "QuantumShallowAdvantage.siteBackwardCone_length_le",
+        "QuantumShallowAdvantage.allValidSpecs_length",
+        "QuantumShallowAdvantage.listMemAppendR",
+        "QuantumShallowAdvantage.filter_true_eq",
+        "QuantumShallowAdvantage.encodeGridInput_agree_outside_endpoints",
+        "QuantumShallowAdvantage.mk_pair_eq",
+        "QuantumShallowAdvantage.badHubCond_false_iff",
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr",
+        "QuantumShallowAdvantage.routeGridSpec_leg_geom",
+        "QuantumShallowAdvantage.filter4_len",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081h",
+        "QuantumShallowAdvantage.routeGridSpec_paths_disjoint",
+        "QuantumShallowAdvantage.listFilterCongr",
+        "QuantumShallowAdvantage.flatMap_length_const_on",
+        "QuantumShallowAdvantage.strictBetweenBool_true_iff",
+        "QuantumShallowAdvantage.natMulAssoc",
+        "QuantumShallowAdvantage.distinct_of_map_distinct",
+        "QuantumShallowAdvantage.nonIsolated_specs_count_le",
+        "QuantumShallowAdvantage.listLengthMap",
+        "QuantumShallowAdvantage.routeGridSpec_hub_ports_distinct",
+        "QuantumShallowAdvantage.badColCond_false_iff",
+        "QuantumShallowAdvantage.ValidGridSpec.row\u2081\u2082",
+        "QuantumShallowAdvantage.isolated_site_depends_only_on_p\u2082",
+        "QuantumShallowAdvantage.allValidSpecs_map_specToTuple7",
+        "QuantumShallowAdvantage.filterMap_map_all_some",
+        "QuantumShallowAdvantage.listAnyTrueIntro",
+        "QuantumShallowAdvantage.natAddMul",
+        "QuantumShallowAdvantage.listAllTrueIntro",
+        "QuantumShallowAdvantage.listMemFilterElim",
+        "QuantumShallowAdvantage.ClassicalCircuit.brecOn.eq",
+        "QuantumShallowAdvantage.filter_length_le",
+        "QuantumShallowAdvantage.ValidGridSpec.col\u2082\u2083",
+        "QuantumShallowAdvantage.mem_collisionCandidates",
+        "QuantumShallowAdvantage.BoolVec.ofFn_congr.mk_cons_boolVec",
+        "QuantumShallowAdvantage.ghzPromiseTriples_length",
+        "QuantumShallowAdvantage.evalGrid_eq_of_agree_on_cone",
+        "QuantumShallowAdvantage.specToTuple7_inj",
+        "QuantumShallowAdvantage.collisionCandidates_length_le",
+        "QuantumShallowAdvantage.listFilter_false",
+        "QuantumShallowAdvantage.bgk_classical_win_count_le"
+      ]
+    },
+    "QuantumShallowAdvantage.GHZQuantumPrimitives": {
+      "sha256": "1d1362e1315e5cc5c46e442d910bb07919e4aa88f03a90f98a4c6ab718ee15fa",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumMultiBody.MultiQubitPauli",
+        "Mathlib.Tactic"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.xorList.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.negIC_normSq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.signC": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.path_swapping_exact_frame": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.endpointMeasOp_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sDagMat_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.framedBellRightVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.normSq_invSqrt2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2_sq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bellPhiPlusVec_outer_eq_bellPhiPlusMat": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.framedBellRightVec_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.boolOfFin": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.finOfBool.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bellSwapPostVec_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat.eq_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.signC_and_not": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.finOfBool": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.signC.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cnotMat.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.xorList_append": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hubGHZFusionPostVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzOutcomeAmp": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hadamardMat.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sDagMat": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bellPhiPlusVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.endpointMeasOp.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzTarget.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hubGHZFusionPostVec_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.signC_xor": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.framedBellLeftVec_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2_conj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bell_swap_four_qubit_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat.eq_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.finOfBool_boolOfFin": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.framedBellLeftVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.signC_normSq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.sDagMat.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bellPhiPlusVec.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliGHZWin.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.swapStepVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzOutcomeAmp_closed_form": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFramedGHZVec_apply": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.endpointMeasOp_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.xorList.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pauliFrameMat.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensity.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cnotMat_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2R.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.xorList.eq_def": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.negIC.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2_star": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.boolOfFin_finOfBool": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.negIC": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.finOfBool.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.negIC_promise_prod": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2R": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFramedGHZVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensityMat": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghz_prepared_in_depth_three": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.endpointMeasOp": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hadamardMat": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzVec.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensity": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hadamardMat_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensityMat.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pauliFrameMat_zero_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.invSqrt2.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bellSwapPostVec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cnotMat": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GHZPromise.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.negIC_not_ratio": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.finOfBool.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.bellPhiPlusVec.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.finOfBool.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.path_swapping_exact_frame._simp_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.finOfBool._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.ghzVec.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.xorList.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.xorList.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pauliFrameMat.match_1.eq_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.invSqrt2R._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.finOfBool.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pauliFrameMat.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzVec.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pathSwapState.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pathSwapState._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pauliFrameMat.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pathSwapState.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pauliFrameMat.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pathSwapState.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.finOfBool.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pathSwapProb._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.pauliFrameMat.match_1.eq_4": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pauliFrameMat.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.xorList.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.ghzVec.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.boolOfFin.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bellPhiPlusVec.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.GHZQuantumPrimitives.0.QuantumShallowAdvantage.bellPhiPlusVec.match_1.splitter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ghzDensity._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ghzDensity._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pathSwapState.match_1": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.xorList.eq_1",
+        "QuantumShallowAdvantage.negIC_normSq",
+        "QuantumShallowAdvantage.path_swapping_exact_frame",
+        "QuantumShallowAdvantage.pauliFrameMat.eq_2",
+        "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact",
+        "QuantumShallowAdvantage.endpointMeasOp_apply",
+        "QuantumShallowAdvantage.sDagMat_unitary",
+        "QuantumShallowAdvantage.normSq_invSqrt2",
+        "QuantumShallowAdvantage.invSqrt2_sq",
+        "QuantumShallowAdvantage.pauliFrameMat_apply",
+        "QuantumShallowAdvantage.bellPhiPlusVec_outer_eq_bellPhiPlusMat",
+        "QuantumShallowAdvantage.framedBellRightVec_apply",
+        "QuantumShallowAdvantage.finOfBool.eq_1",
+        "QuantumShallowAdvantage.bellSwapPostVec_apply",
+        "QuantumShallowAdvantage.pauliFrameMat.eq_4",
+        "QuantumShallowAdvantage.signC_and_not",
+        "QuantumShallowAdvantage.signC.eq_1",
+        "QuantumShallowAdvantage.pauliFrameMat_unitary",
+        "QuantumShallowAdvantage.cnotMat.eq_1",
+        "QuantumShallowAdvantage.xorList_append",
+        "QuantumShallowAdvantage.pathSwapState.eq_2",
+        "QuantumShallowAdvantage.hadamardMat.eq_1",
+        "QuantumShallowAdvantage.endpointMeasOp.eq_1",
+        "QuantumShallowAdvantage.ghzTarget.eq_1",
+        "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one",
+        "QuantumShallowAdvantage.hubGHZFusionPostVec_apply",
+        "QuantumShallowAdvantage.signC_xor",
+        "QuantumShallowAdvantage.framedBellLeftVec_apply",
+        "QuantumShallowAdvantage.invSqrt2_conj",
+        "QuantumShallowAdvantage.bell_swap_four_qubit_exact",
+        "QuantumShallowAdvantage.pauliFrameMat.eq_3",
+        "QuantumShallowAdvantage.finOfBool_boolOfFin",
+        "QuantumShallowAdvantage.signC_normSq",
+        "QuantumShallowAdvantage.sDagMat.eq_1",
+        "QuantumShallowAdvantage.bellPhiPlusVec.eq_1",
+        "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed",
+        "QuantumShallowAdvantage.pauliGHZWin.eq_1",
+        "QuantumShallowAdvantage.ghzOutcomeAmp_closed_form",
+        "QuantumShallowAdvantage.pauliFramedGHZVec_apply",
+        "QuantumShallowAdvantage.endpointMeasOp_unitary",
+        "QuantumShallowAdvantage.xorList.eq_2",
+        "QuantumShallowAdvantage.pauliFrameMat.eq_1",
+        "QuantumShallowAdvantage.ghzDensity.eq_1",
+        "QuantumShallowAdvantage.cnotMat_unitary",
+        "QuantumShallowAdvantage.invSqrt2R.eq_1",
+        "QuantumShallowAdvantage.xorList.eq_def",
+        "QuantumShallowAdvantage.negIC.eq_1",
+        "QuantumShallowAdvantage.invSqrt2_star",
+        "QuantumShallowAdvantage.boolOfFin_finOfBool",
+        "QuantumShallowAdvantage.pathSwapState.eq_1",
+        "QuantumShallowAdvantage.finOfBool.eq_2",
+        "QuantumShallowAdvantage.negIC_promise_prod",
+        "QuantumShallowAdvantage.ghz_prepared_in_depth_three",
+        "QuantumShallowAdvantage.ghzVec.eq_1",
+        "QuantumShallowAdvantage.hadamardMat_unitary",
+        "QuantumShallowAdvantage.ghzDensityMat.eq_1",
+        "QuantumShallowAdvantage.pauliFrameMat_zero_one",
+        "QuantumShallowAdvantage.pathSwapState.eq_def",
+        "QuantumShallowAdvantage.invSqrt2.eq_1",
+        "QuantumShallowAdvantage.GHZPromise.eq_1",
+        "QuantumShallowAdvantage.negIC_not_ratio"
+      ]
+    },
+    "QuantumShallowAdvantage.QNC0GridProtocol": {
+      "sha256": "9e489a539925ce199ce6eee0eee5c1cfb2bdf7b73e27783201818209bf3faf85",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumShallowAdvantage.GHZQuantumPrimitives",
+        "Mathlib.Tactic"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.QLayer.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.depth": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_horizEdges": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.ctorElimType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer3Gates": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.ctorElim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.legSwapPorts": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.congr_simp": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_verticalBetween": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.mk": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.gates": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.mk.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.activeSiteEntries": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.qgateSupport": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hubWinFactor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.AllGatesAtSite": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.IsGridLocalEdge": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.gridLocal": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer4Gates.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.ctorElim": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.ctorElimType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer4": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.vertEdges": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.pairwiseDisjoint_append": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_def": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.one_two_unitary": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.qlayerOfSiteEntries": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.routeGridSpec_hub_fst": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.elim": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.vertCNOTGate": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.layer3Gates.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer5Gates": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.endpointActivePort": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.filterMap_horiz_map_eq": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.IsAdjacentGridSite": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkLayer5": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.activeSiteEntries_distinct": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.GateIsGridLocal": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkGridWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer4Gates": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_legL": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.hubSite.congr_simp": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer3": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer5Gates.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.mk.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.elim": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mem_horizRow_fst": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_legR": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer2": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.elim": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_grid_local": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_vertEdges": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.horizCNOTGate": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.layers": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.congr_simp": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.hubWinFactor_eq_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.congr_simp": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.horizEdges": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.routeGridSpec_legs_distinct": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer.disjoint": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.oneQ": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQubit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_horizontalBetween": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GatesDisjoint": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pairwiseDisjoint_map": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        }
+      },
+      "other_constants": {
+        "QuantumShallowAdvantage.ActiveRole.hubSite.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_legL.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "_private.QuantumShallowAdvantage.QNC0GridProtocol.0.QuantumShallowAdvantage.PairwiseDisjoint.match_1.eq_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint._sunfold": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_vertEdges.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.layer3Gates.match_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint._unsafe_rec": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pairwiseDisjoint_map.match_1_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.vertCNOTGate._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.legSwapPorts._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.legSwapPorts._proof_4": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one._simp_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.legSwapPorts._proof_5": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate.oneQ.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.horizCNOTGate._proof_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer1._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer3Gates._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.QNC0GridProtocol.0.QuantumShallowAdvantage.PairwiseDisjoint.match_1.splitter": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer5._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.mem_horizRow_fst._f": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.qlayerOfSiteEntries._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QLayer._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.distinct_legR.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer3._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.filterMap_horiz_map_eq._f": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_horizRow_fst.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkLayer3._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer3._proof_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.qgateSupport.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.layer3Gates._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ActiveRole.swapSite.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint.match_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.QGate.twoQ.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer1._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one._simp_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_legL.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QLayer.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pairwiseDisjoint_map._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "_private.QuantumShallowAdvantage.QNC0GridProtocol.0.QuantumShallowAdvantage.PairwiseDisjoint.match_1.eq_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.pairwiseDisjoint_map.match_1_3": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.legSwapPorts._proof_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.legSwapPorts._proof_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.vertCNOTGate._proof_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkLayer3._simp_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer4._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer2._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.PairwiseDisjoint._f": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.qlayerOfSiteEntries._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer5._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer5._proof_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.filterMap_horiz_map_eq.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.mem_horizRow_fst.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.distinct_legR.match_1_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.activeSiteEntries._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.activeSiteEntries._proof_4": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.QGate._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.activeSiteEntries._proof_3": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.activeSiteEntries._proof_2": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.horizCNOTGate._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.GridQuantumCircuit._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer2._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer4._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkLayer4._proof_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.QLayer.mk.injEq",
+        "QuantumShallowAdvantage.distinct_horizEdges",
+        "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one",
+        "QuantumShallowAdvantage.ActiveRole.swapSite.congr_simp",
+        "QuantumShallowAdvantage.distinct_verticalBetween",
+        "QuantumShallowAdvantage.QLayer.mk.inj",
+        "QuantumShallowAdvantage.QGate.oneQ.inj",
+        "QuantumShallowAdvantage.QLayer.gridLocal",
+        "QuantumShallowAdvantage.layer4Gates.eq_1",
+        "QuantumShallowAdvantage.pairwiseDisjoint_append",
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_def",
+        "QuantumShallowAdvantage.one_two_unitary",
+        "QuantumShallowAdvantage.ActiveRole.hubSite.inj",
+        "QuantumShallowAdvantage.routeGridSpec_hub_fst",
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.injEq",
+        "QuantumShallowAdvantage.QGate.oneQ.injEq",
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.injEq",
+        "QuantumShallowAdvantage.layer3Gates.eq_1",
+        "QuantumShallowAdvantage.filterMap_horiz_map_eq",
+        "QuantumShallowAdvantage.GridQuantumCircuit.mk.inj",
+        "QuantumShallowAdvantage.ActiveRole.hubSite.injEq",
+        "QuantumShallowAdvantage.ActiveRole.swapSite.inj",
+        "QuantumShallowAdvantage.activeSiteEntries_distinct",
+        "QuantumShallowAdvantage.ActiveRole.endpointSite.inj",
+        "QuantumShallowAdvantage.distinct_legL",
+        "QuantumShallowAdvantage.ActiveRole.hubSite.congr_simp",
+        "QuantumShallowAdvantage.QGate.twoQ.injEq",
+        "QuantumShallowAdvantage.layer5Gates.eq_1",
+        "QuantumShallowAdvantage.mem_horizRow_fst",
+        "QuantumShallowAdvantage.distinct_legR",
+        "QuantumShallowAdvantage.ActiveRole.swapSite.injEq",
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_1",
+        "QuantumShallowAdvantage.bgkGridCircuit_grid_local",
+        "QuantumShallowAdvantage.distinct_vertEdges",
+        "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five",
+        "QuantumShallowAdvantage.QGate.oneQ.congr_simp",
+        "QuantumShallowAdvantage.PairwiseDisjoint.eq_2",
+        "QuantumShallowAdvantage.hubWinFactor_eq_one",
+        "QuantumShallowAdvantage.QGate.twoQ.congr_simp",
+        "QuantumShallowAdvantage.QGate.twoQ.inj",
+        "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint",
+        "QuantumShallowAdvantage.routeGridSpec_legs_distinct",
+        "QuantumShallowAdvantage.QLayer.disjoint",
+        "QuantumShallowAdvantage.distinct_horizontalBetween",
+        "QuantumShallowAdvantage.pairwiseDisjoint_map"
+      ]
+    },
+    "QuantumShallowAdvantage.RandomizedSeparation": {
+      "sha256": "1332713dc0bb78dc0b1df3c109ea2edcdc77664db4916906969983a7fc67cd50",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.QNC0GridProtocol",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.RandomizedGridCircuit.noConfusionType": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk": {
+          "kind": "ctor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.casesOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.sum_one": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.avgClassicalWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.ctorIdx": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.inj": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_real_formula": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.recOn": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.rec": {
+          "kind": "recursor",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_pos": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit": {
+          "kind": "inductive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.weights": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cubic_grid_denom_ge": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.noConfusion": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.detAvgWinProb": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.circuits": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.nonneg": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_10": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_6": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_7": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.detAvgWinProb._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_5": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit._sizeOf_inst": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_pos._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cubic_grid_denom_ge._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cubic_grid_denom_ge._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_pos._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_pos._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.cubic_grid_denom_ge._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_8": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_9": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_pos._proof_1_4": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit._sizeOf_1": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le._simp_1_11": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_real_formula._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_real_formula._proof_1_3": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.validSpecs_real_formula._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation",
+        "QuantumShallowAdvantage.bgk_deterministic_avg_win_le",
+        "QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit",
+        "QuantumShallowAdvantage.RandomizedGridCircuit.sum_one",
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.injEq",
+        "QuantumShallowAdvantage.RandomizedGridCircuit.mk.inj",
+        "QuantumShallowAdvantage.validSpecs_real_formula",
+        "QuantumShallowAdvantage.bgk_error_term_le_inv_L",
+        "QuantumShallowAdvantage.validSpecs_pos",
+        "QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound",
+        "QuantumShallowAdvantage.cubic_grid_denom_ge",
+        "QuantumShallowAdvantage.bgk_randomized_linear_tail_bound",
+        "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound",
+        "QuantumShallowAdvantage.RandomizedGridCircuit.nonneg",
+        "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound"
+      ]
+    },
+    "QuantumShallowAdvantage": {
+      "sha256": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "QuantumShallowAdvantage.GHZQuantumPrimitives",
+        "QuantumShallowAdvantage.QNC0GridProtocol",
+        "QuantumShallowAdvantage.RandomizedSeparation",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "authored": {
+        "QuantumShallowAdvantage.bgk_headline_separation": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkEvaluativeWitness": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_ghz_marginal_blindness": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.AlwaysFidelitous": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem": {
+          "kind": "inductive",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.d": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkWitnessSystem": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_cannot_entail_target": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk.inj": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKLaw": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.recOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_evaluative_non_entails": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.idealHardware": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk.injEq": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk.noConfusion": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.ctorIdx": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.collapseAfterHardware_fails": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.K": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.casesOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk": {
+          "kind": "ctor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.collapseAfterHardware": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.ideal_collapse_prefix_agree": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.idealHardware_alwaysFidelitous": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.rec": {
+          "kind": "recursor",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem.noConfusionType": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.prefixTrace": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.bgkWitnessSystem_holds": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "other_constants": {
+        "QuantumShallowAdvantage.bgk_headline_separation._proof_1_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.bgk_headline_separation._proof_1_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "QuantumShallowAdvantage.BGKSystem._sizeOf_1": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem._sizeOf_inst": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk._flat_ctor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKSystem.mk.sizeOf_spec": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKLaw._proof_1": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "QuantumShallowAdvantage.bgkEvaluativeWitness._proof_1": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "QuantumShallowAdvantage.BGKLaw._proof_2": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      },
+      "expected_theorems": [
+        "QuantumShallowAdvantage.bgk_headline_separation",
+        "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
+        "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
+        "QuantumShallowAdvantage.bgk_cannot_entail_target",
+        "QuantumShallowAdvantage.BGKSystem.mk.inj",
+        "QuantumShallowAdvantage.bgk_evaluative_non_entails",
+        "QuantumShallowAdvantage.BGKSystem.mk.injEq",
+        "QuantumShallowAdvantage.collapseAfterHardware_fails",
+        "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp",
+        "QuantumShallowAdvantage.ideal_collapse_prefix_agree",
+        "QuantumShallowAdvantage.idealHardware_alwaysFidelitous",
+        "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
+        "QuantumShallowAdvantage.bgkWitnessSystem_holds"
+      ]
+    }
+  },
+  "headline_contracts": [
+    "QuantumShallowAdvantage.allValidSpecs_length",
+    "QuantumShallowAdvantage.routeGridSpec_leg_geom",
+    "QuantumShallowAdvantage.routeGridSpec_paths_disjoint",
+    "QuantumShallowAdvantage.isolated_spec_wins_at_most_three",
+    "QuantumShallowAdvantage.bgk_classical_win_count_le",
+    "QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility",
+    "QuantumShallowAdvantage.bellPhiPlusVec_outer_eq_bellPhiPlusMat",
+    "QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed",
+    "QuantumShallowAdvantage.ghz_prepared_in_depth_three",
+    "QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one",
+    "QuantumShallowAdvantage.bell_swap_four_qubit_exact",
+    "QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact",
+    "QuantumShallowAdvantage.path_swapping_exact_frame",
+    "QuantumShallowAdvantage.distinct_horizEdges",
+    "QuantumShallowAdvantage.distinct_vertEdges",
+    "QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five",
+    "QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint",
+    "QuantumShallowAdvantage.bgkGridCircuit_grid_local",
+    "QuantumShallowAdvantage.bgkGridCircuit_win_prob_one",
+    "QuantumShallowAdvantage.bgk_deterministic_avg_win_le",
+    "QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound",
+    "QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit",
+    "QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation",
+    "QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound",
+    "QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound",
+    "QuantumShallowAdvantage.bgk_headline_separation",
+    "QuantumShallowAdvantage.bgk_ghz_marginal_blindness",
+    "QuantumShallowAdvantage.bgk_finite_grid_prefix_wall",
+    "QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse",
+    "QuantumShallowAdvantage.bgk_evaluative_non_entails",
+    "QuantumShallowAdvantage.bgk_cannot_entail_target",
+    "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
+  ],
+  "counts": {
+    "modules": 5,
+    "authored_theorems": 253,
+    "authored_defs": 240,
+    "headline_contracts": 32,
+    "l1_axioms": []
+  },
+  "frozen": {
+    "paths": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/GenerativeCore.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
+      "papers/CATALOG.json",
+      "results/FOUNDATION-FREEZE-v1.json"
+    ],
+    "main": "6f0f67a6d449dd09e87b129581689c551b0f2e70",
+    "head": "a87564dab4978819f9c58a76987a2597a883fb9b",
+    "diff_merge_base": [],
+    "diff_main_tip": [],
+    "status": []
+  },
+  "tamper_results": {
+    "ghz_local_3_of_4_wall": "passed",
+    "nonisolated_depth1_cheat": "passed",
+    "finite_grid_prefix_wall": "passed",
+    "evaluative_independence": "passed",
+    "qnc0_not_entails_p_ne_bqp": "passed",
+    "lexical_injection": "passed",
+    "forbidden_imports": "passed",
+    "source_hygiene": "passed",
+    "unused_variable_warning": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "l1_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "char_literal_positive_control": "passed",
+    "headline_type_drift": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "positive_control": "passed"
+  }
+}

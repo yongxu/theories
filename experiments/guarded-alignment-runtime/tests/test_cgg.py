@@ -235,6 +235,7 @@ class CGGDifferentialTests(unittest.TestCase):
                 self.assertEqual(py_rep["fiber"], wrep["fiber"], cid)
                 self.assertEqual(py_rep["phase_flags"], wrep["phase_flags"], cid)
                 self.assertEqual(py_rep["stage"], wrep["stage"], cid)
+                self.assertEqual(py_rep["time_support"], wrep["time_support"], cid)
                 self.assertEqual(py_rep["provenance"], wrep["provenance"], cid)
                 self.assertEqual(py_rep["obligations"], wrep["obligations"], cid)
                 self.assertEqual(
@@ -434,6 +435,22 @@ class CGGDifferentialTests(unittest.TestCase):
             ("东西", True, None, "S1"),
             ("马上", True, None, "S1"),
             ("左右", True, None, "S1"),
+            ("常", False, "E-CGG-FW2-CHANG-LEAK", "S3"),
+            ("常@恒(道)", True, None, "S1"),
+            ("常@频(测)", True, None, "S2"),
+            ("常@纲(生)", True, None, "S3"),
+            ("已(稳)", True, None, "S2"),
+            ("曾(测)", True, None, "S2"),
+            ("今(守)", True, None, "S1"),
+            ("将(达)", True, None, "S1"),
+            ("永(律)", True, None, "S1"),
+            ("时[已, 曾](流)", True, None, "S2"),
+            ("已(稳) 且 永(律)", True, None, "S2"),
+            ("已(稳) 且 今(守)", True, None, "S2"),
+            ("今(守) 且 永(律)", True, None, "S1"),
+            ("已(稳) 且 今(守) 且 将(达)", True, None, "S2"),
+            ("若 已(稳) 则 永(稳)", False, "E-CGG-FW1-TEMPORAL-MIX", "S2"),
+            ("非(若 已(稳) 则 永(稳))", True, None, "S2"),
         )
         requests = [
             {"id": f"w3_probe_{i}", "op": 1, "payload": {"surface": "zh", "source": src}}
@@ -471,6 +488,7 @@ class CGGDifferentialTests(unittest.TestCase):
                     "fiber",
                     "phase_flags",
                     "stage",
+                    "time_support",
                     "provenance",
                     "obligations",
                     "fw2_meta_denial",
@@ -484,6 +502,25 @@ class CGGDifferentialTests(unittest.TestCase):
                     printed = print_surface(lang, ast)
                     self.assertEqual(printed, wres["surfaces"][lang.value], f"{src} {lang}")
                     self.assertEqual(parse_surface(lang, printed), ast, f"{src} rt {lang}")
+
+    def test_v4_time_support_subgroups_and_blindness_parity(self) -> None:
+        expected = (
+            ("已(稳)", "trivial", 2, False, False),
+            ("已(稳) 且 永(律)", "dao_ji", 1, True, True),
+            ("已(稳) 且 今(守)", "dao_wei", 1, False, True),
+            ("今(守) 且 永(律)", "dao_jin", 1, True, True),
+            ("已(稳) 且 将(达)", "dao_jin", 1, False, True),
+            ("已(稳) 且 今(守) 且 将(达)", "full_v4", 0, False, True),
+        )
+        for src, dg, bits, fw1_mix, split_req in expected:
+            rep = check_expr(parse_surface(SurfaceLang.ZH, src))
+            ts = rep["time_support"]
+            self.assertEqual(ts["diff_subgroup"], dg, src)
+            self.assertEqual(ts["preserved_bits"], bits, src)
+            self.assertEqual(ts["fw1_past_to_eternal_mix"], fw1_mix, src)
+            self.assertEqual(ts["split_required"], split_req, src)
+            has_v4_blind = any(b["kind"] == "temporal_v4_collapse" for b in rep["blindness_obligations"])
+            self.assertEqual(has_v4_blind, split_req, src)
 
 
 if __name__ == "__main__":

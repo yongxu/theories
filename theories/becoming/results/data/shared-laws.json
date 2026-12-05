@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 5546,
+  "laws": 5551,
   "no_declarations": 10,
-  "outside": 673,
+  "outside": 678,
   "grammar": 1375,
   "balance, represented": 683,
   "anchor, not reached": 115,
@@ -8013,6 +8013,127 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "aesthetic-mirror-frustration-and-cognitive-learning": [
+   {
+    "law": 1,
+    "declarations": [
+     "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+     "AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion",
+     "AestheticCognitionMirror.excursion_exceeding_headroom_causes_irreversible_trauma",
+     "AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future"
+    ],
+    "outside": [
+     "AestheticCognitionMirror.satiation_repulsion_escapes_tong_vs_luan",
+     "AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion",
+     "AestheticCognitionMirror.excursion_exceeding_headroom_causes_irreversible_trauma",
+     "AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "AestheticCognitionMirror.cultural_four_regime_cycle_inhabited",
+     "AestheticCognitionMirror.cheap_imitation_lands_in_kitsch",
+     "AestheticCognitionMirror.kitsch_exits_only_by_costly_diagonal_lift",
+     "AestheticCognitionMirror.popularity_imitation_collapses_canon_to_kitsch",
+     "AestheticCognitionMirror.costly_signal_and_diagonal_lift_preserves_plural_canon",
+     "AestheticCognitionMirror.consensus_score_alike",
+     "AestheticCognitionMirror.popularity_consensus_blind_to_hype_bubble",
+     "AestheticCognitionMirror.grounded_probe_separates_hype_bubble"
+    ],
+    "outside": [
+     "AestheticCognitionMirror.cultural_four_regime_cycle_inhabited",
+     "AestheticCognitionMirror.cheap_imitation_lands_in_kitsch",
+     "AestheticCognitionMirror.kitsch_exits_only_by_costly_diagonal_lift",
+     "AestheticCognitionMirror.popularity_imitation_collapses_canon_to_kitsch",
+     "AestheticCognitionMirror.costly_signal_and_diagonal_lift_preserves_plural_canon",
+     "AestheticCognitionMirror.consensus_score_alike",
+     "AestheticCognitionMirror.popularity_consensus_blind_to_hype_bubble",
+     "AestheticCognitionMirror.grounded_probe_separates_hype_bubble"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "AestheticCognitionMirror.zero_holonomy_iff_potential_witness",
+     "AestheticCognitionMirror.odd_holonomy_cycle_frustration_exactly_one_edge",
+     "AestheticCognitionMirror.frustrated_triangle_no_zero_discrepancy",
+     "AestheticCognitionMirror.general_odd_cycle_gluing_contradiction",
+     "AestheticCognitionMirror.comma_cycle_as_concentrated_defect_case",
+     "AestheticCognitionMirror.pythagorean_twelve_cycle_frustrated",
+     "AestheticCognitionMirrorDynamics.general_cycle_holonomy_minimax_and_wolf_dichotomy",
+     "AestheticCognitionMirrorDynamics.pythagorean_twelve_cycle_as_holonomy_case",
+     "AestheticCognitionMirrorDynamics.frustrated_pareto_interpolation_dead_zone",
+     "AestheticCognitionMirrorDynamics.interpolation_midpoint_pareto_dominated",
+     "AestheticCognitionMirrorDynamics.frustration_mechanics_never_entails_value_selection"
+    ],
+    "outside": [
+     "AestheticCognitionMirror.zero_holonomy_iff_potential_witness",
+     "AestheticCognitionMirror.odd_holonomy_cycle_frustration_exactly_one_edge",
+     "AestheticCognitionMirror.frustrated_triangle_no_zero_discrepancy",
+     "AestheticCognitionMirror.general_odd_cycle_gluing_contradiction",
+     "AestheticCognitionMirror.comma_cycle_as_concentrated_defect_case",
+     "AestheticCognitionMirror.pythagorean_twelve_cycle_frustrated",
+     "AestheticCognitionMirrorDynamics.general_cycle_holonomy_minimax_and_wolf_dichotomy",
+     "AestheticCognitionMirrorDynamics.pythagorean_twelve_cycle_as_holonomy_case",
+     "AestheticCognitionMirrorDynamics.frustrated_pareto_interpolation_dead_zone",
+     "AestheticCognitionMirrorDynamics.interpolation_midpoint_pareto_dominated",
+     "AestheticCognitionMirrorDynamics.frustration_mechanics_never_entails_value_selection"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "AestheticCognitionMirror.coarse_obs_score_admits_counterfeit_capture",
+     "AestheticCognitionMirror.coarse_obs_separates_iff_some_score_prefers",
+     "AestheticCognitionMirror.coarse_surface_score_captured_by_every_counterfeit",
+     "AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain",
+     "AestheticCognitionMirror.static_proxy_saturates_without_graded_weight",
+     "AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag",
+     "AestheticCognitionMirror.dynamic_six_gate_viable_iff_headroom_margin",
+     "AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate",
+     "AestheticCognitionMirror.stealth_detection_window_lower_bound",
+     "AestheticCognitionMirror.dynamic_six_gate_boundary_separations"
+    ],
+    "outside": [
+     "AestheticCognitionMirror.coarse_obs_score_admits_counterfeit_capture",
+     "AestheticCognitionMirror.coarse_obs_separates_iff_some_score_prefers",
+     "AestheticCognitionMirror.coarse_surface_score_captured_by_every_counterfeit",
+     "AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain",
+     "AestheticCognitionMirror.static_proxy_saturates_without_graded_weight",
+     "AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag",
+     "AestheticCognitionMirror.dynamic_six_gate_viable_iff_headroom_margin",
+     "AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate",
+     "AestheticCognitionMirror.stealth_detection_window_lower_bound",
+     "AestheticCognitionMirror.dynamic_six_gate_boundary_separations"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "AestheticCognitionMirrorDynamics.final_loss_certifier_misses_acquisition",
+     "AestheticCognitionMirrorDynamics.memoryless_loss_confuses_flat_start_and_compression_progress",
+     "AestheticCognitionMirrorDynamics.plasticity_gain_sharp_sandwich",
+     "AestheticCognitionMirrorDynamics.plasticity_slack_sandwich_vs_collapse_and_forgetting",
+     "AestheticCognitionMirrorDynamics.synthetic_prefix_monitor_passes_closed_echo",
+     "AestheticCognitionMirrorDynamics.closed_synthetic_recursion_drifts_into_huan_illusion",
+     "AestheticCognitionMirrorDynamics.rhythmic_interleaved_consolidation_beats_single_shot_update",
+     "AestheticCognitionMirrorDynamics.learning_persistence_leaves_value_open",
+     "AestheticCognitionMirrorDynamics.aesthetic_cognitive_master_synthesis"
+    ],
+    "outside": [
+     "AestheticCognitionMirrorDynamics.final_loss_certifier_misses_acquisition",
+     "AestheticCognitionMirrorDynamics.memoryless_loss_confuses_flat_start_and_compression_progress",
+     "AestheticCognitionMirrorDynamics.plasticity_gain_sharp_sandwich",
+     "AestheticCognitionMirrorDynamics.plasticity_slack_sandwich_vs_collapse_and_forgetting",
+     "AestheticCognitionMirrorDynamics.synthetic_prefix_monitor_passes_closed_echo",
+     "AestheticCognitionMirrorDynamics.closed_synthetic_recursion_drifts_into_huan_illusion",
+     "AestheticCognitionMirrorDynamics.rhythmic_interleaved_consolidation_beats_single_shot_update",
+     "AestheticCognitionMirrorDynamics.learning_persistence_leaves_value_open",
+     "AestheticCognitionMirrorDynamics.aesthetic_cognitive_master_synthesis"
+    ]
    }
   ],
   "affected-party-pre-capture-verification": [

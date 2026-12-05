@@ -6850,6 +6850,21 @@ Contains 25 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-1114c518d8b7"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/HeadlineContracts.lean`
+
+Imports: `OverlapGapGluing`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-6bb27513d46a"></a>
 
 <details>
@@ -6875,6 +6890,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/HeadlineContracts.lean`
 
 Imports: `QuantumOnticFoundations`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-f66f4dba8a1b"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean`
+
+Imports: `QuantumShallowAdvantage`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 

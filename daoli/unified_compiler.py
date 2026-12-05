@@ -47,6 +47,7 @@ from daoli.cgg_reference import (
     resolve_classical_sense,
     revise_context,
 )
+from daoli.zh_grammar import audit_everyday_temporal_mix
 
 OVERALL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 _PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
@@ -617,6 +618,7 @@ def run_unified_compile(
         "boundary_contract": boundary_res,
         "tri_surface": tri_surface,
         "cgg_report": py_report,
+        "temporal_mix_audit": audit_everyday_temporal_mix(prose) if prose else None,
         "ab_compound": ab_result,
         "field_smt": field_res,
         "wasm_field_smt": wasm_field_res,
@@ -1095,6 +1097,10 @@ def _build_unify_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--ir-json", default=None)
     p_aud.add_argument("--json", action="store_true", dest="as_json")
 
+    p_ta = sub.add_parser("temporal-audit", help="Audit mixed past/present/future/eternal Chinese prose via V4 TimeSupport.")
+    p_ta.add_argument("--prose", required=True)
+    p_ta.add_argument("--json", action="store_true", dest="as_json")
+
     p_fsmt = sub.add_parser("field-smt", help="Run exact-rational field/semiring constraint solver.")
     p_fsmt.add_argument("--spec-json", required=True)
     p_fsmt.add_argument("--json", action="store_true", dest="as_json")
@@ -1138,6 +1144,12 @@ def run_unified_cli(argv: Sequence[str], *, repo_root: Path) -> int:
         ir_obj = _read_json_arg(args.ir_json if args.ir_json and args.ir_json.startswith("{") else None,
                                 args.ir_json if args.ir_json and not args.ir_json.startswith("{") else None) if args.ir_json else {}
         res = audit_semantic_bindings(args.prose, ir_obj, repo_root=repo_root)
+        print(json.dumps(res, indent=2, ensure_ascii=False, default=_json_default))
+        return 0 if res.get("ok") else 3
+
+    if args.unify_cmd == "temporal-audit":
+        res = dict(audit_everyday_temporal_mix(args.prose))
+        res["overall_certification"] = OVERALL_CERTIFICATION
         print(json.dumps(res, indent=2, ensure_ascii=False, default=_json_default))
         return 0 if res.get("ok") else 3
 

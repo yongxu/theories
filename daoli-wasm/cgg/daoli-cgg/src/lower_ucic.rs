@@ -3,8 +3,18 @@
 //! Seeds a checked 0-axiom CGG prelude in `daoli_kernel::Env`, lowers checked
 //! CGG theorems/expressions into `"DCERT\x01"` binary certificates verified by
 //! `daoli_kernel::verify_dcert_against_goal_bundle`, and exports checked Lean 4 code.
+//!
+//! Subtlety vs. `UCICLowering.lean`:
+//! - `UCICLowering.lean` (`v1`) maps `ClassPack -> k4FiberPin`, `Reify -> raw Lam`,
+//!   and `Redup -> k5Reach` over a flat `ucicTaint` helper without `DomEff` checking.
+//! - `daoli-cgg` aligns with Wall 3 M2/M3A (`CombinatorSymbol::combinator_symbol()` in
+//!   `ir.rs`: `ClassPack -> K4ExactSummary`, `Reify -> K1Lam`, `Redup -> K5Gfp`,
+//!   `MetaLift -> K6cQuoteWall4`) and lowers all 23 `ConstId 1..=23` combinators to
+//!   pairwise-distinct, effect-polymorphic `daoli-kernel` μCIC definitions whose
+//!   `DomEff` and `CaptureEff` invariants are verified by `daoli_kernel`.
 
 use alloc::boxed::Box;
+use alloc::collections::BTreeSet;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec;
@@ -18,8 +28,8 @@ use daoli_kernel::{
 
 use crate::checker;
 use crate::ir::{
-    CGGExpr, CheckReport, CombinatorSymbol, Diagnostic, RoleSlot, RoleSubTag, Stratum, Taint,
-    ALL_COMBINATOR_SYMBOLS,
+    CGGExpr, CheckReport, CombinatorSymbol, Diagnostic, RoleSlot, RoleSubTag, SenseTag, Taint,
+    TimeAtom, ALL_COMBINATOR_SYMBOLS,
 };
 use crate::json::Value;
 
@@ -41,41 +51,77 @@ fn s1() -> TaintEffect {
     TaintEffect::clean_s1()
 }
 
-fn sym_taint(sym: CombinatorSymbol) -> TaintEffect {
-    match sym.stratum() {
-        Stratum::S1 => TaintEffect::clean_s1(),
-        Stratum::S2 => TaintEffect::s2(alloc::collections::BTreeSet::new()),
-        Stratum::S3 => TaintEffect::s3(alloc::collections::BTreeSet::new()),
-        Stratum::U => TaintEffect::reading_u(),
+fn s2_clean() -> TaintEffect {
+    TaintEffect::s2(BTreeSet::new())
+}
+
+fn eff_param(stratum: KStratum, vars: &[u32]) -> TaintEffect {
+    let mut eff_vars = BTreeSet::new();
+    for &v in vars {
+        eff_vars.insert(v);
     }
+    TaintEffect {
+        stratum,
+        offers: BTreeSet::new(),
+        eff_vars,
+    }
+}
+
+fn join_eff(a: &TaintEffect, b: &TaintEffect) -> TaintEffect {
+    if a.stratum == KStratum::U || b.stratum == KStratum::U {
+        return TaintEffect::reading_u();
+    }
+    a.join(b).unwrap_or_else(|_| TaintEffect::reading_u())
 }
 
 pub fn combinator_const_id(sym: CombinatorSymbol) -> u32 {
     sym.const_id()
 }
 
-fn pi(role: KRole, dom: Term, cod: Term) -> Term {
+fn pi_e(role: KRole, dom_eff: TaintEffect, latent_eff: TaintEffect, dom: Term, cod: Term) -> Term {
     Term::Pi {
         role,
-        dom_eff: s1(),
-        latent_eff: s1(),
+        dom_eff,
+        latent_eff,
         dom: Box::new(dom),
         cod: Box::new(cod),
     }
 }
 
-fn lam(role: KRole, dom: Term, body: Term) -> Term {
+fn lam_e(
+    role: KRole,
+    dom_eff: TaintEffect,
+    capture_eff: TaintEffect,
+    dom: Term,
+    body: Term,
+) -> Term {
     Term::Lam {
         role,
-        dom_eff: s1(),
-        capture_eff: s1(),
+        dom_eff,
+        capture_eff,
         dom: Box::new(dom),
         body: Box::new(body),
     }
 }
 
+fn pi(role: KRole, dom: Term, cod: Term) -> Term {
+    pi_e(role, s1(), s1(), dom, cod)
+}
+
+fn lam(role: KRole, dom: Term, body: Term) -> Term {
+    lam_e(role, s1(), s1(), dom, body)
+}
+
 fn app(f: Term, a: Term) -> Term {
     Term::App(Box::new(f), Box::new(a))
+}
+
+fn let_in(dom: Term, val: Term, body: Term) -> Term {
+    Term::Let {
+        dom: Box::new(dom),
+        val: Box::new(val),
+        body: Box::new(body),
+    }
 }
 
 fn arrow(dom: Term, cod: Term) -> Term {
@@ -86,6 +132,10 @@ fn c(id: u32, lvls: Vec<Level>) -> Term {
     Term::Const(id, lvls.into_boxed_slice(), Vec::new().into_boxed_slice())
 }
 
+fn c_eff(id: u32, effs: Vec<TaintEffect>) -> Term {
+    Term::Const(id, Vec::new().into_boxed_slice(), effs.into_boxed_slice())
+}
+
 fn type0() -> Term {
     Term::Sort(Level::one())
 }
@@ -94,52 +144,1409 @@ fn prop() -> Term {
     Term::Sort(Level::Zero)
 }
 
+/// Church-encoded `Prop`-level pair `∀ (Q : Prop), (A -> A -> Q) -> Q` where `A` is `Var(a_idx)`.
+fn church_pair_ty(a_idx: u32, eff: &TaintEffect) -> Term {
+    let k_fn_ty = pi_e(
+        KRole::Witness,
+        eff.clone(),
+        eff.clone(),
+        Term::Var(a_idx + 1),
+        pi_e(
+            KRole::Value,
+            eff.clone(),
+            eff.clone(),
+            Term::Var(a_idx + 2),
+            Term::Var(2),
+        ),
+    );
+    pi_e(
+        KRole::Motive,
+        s1(),
+        eff.clone(),
+        prop(),
+        pi_e(KRole::Elim, eff.clone(), eff.clone(), k_fn_ty, Term::Var(1)),
+    )
+}
+
+fn combinator_decl_spec(sym: CombinatorSymbol) -> (u32, TaintEffect, Term, Term) {
+    let e0 = eff_param(KStratum::S1, &[0]);
+    let e1 = eff_param(KStratum::S1, &[1]);
+    let e01 = eff_param(KStratum::S1, &[0, 1]);
+    let s2_e0 = eff_param(KStratum::S2, &[0]);
+    let s3_e0 = eff_param(KStratum::S3, &[0]);
+
+    match sym {
+        // 1. Core.Root: (A : Prop) -> (x : A) -> A := fun A x => x
+        CombinatorSymbol::CoreRoot => (
+            1,
+            e0.clone(),
+            pi_e(
+                KRole::Domain,
+                s1(),
+                e0.clone(),
+                prop(),
+                pi_e(KRole::Witness, e0.clone(), e0.clone(), Term::Var(0), Term::Var(1)),
+            ),
+            lam_e(
+                KRole::Domain,
+                s1(),
+                e0.clone(),
+                prop(),
+                lam_e(KRole::Witness, e0.clone(), e0, Term::Var(0), Term::Var(0)),
+            ),
+        ),
+
+        // 2. K1.Pi: (A : Prop) -> (d : A) -> (b : A -> A) -> A := fun A d b => b d
+        CombinatorSymbol::K1Pi => {
+            let b_ty = pi_e(
+                KRole::Value,
+                e0.clone(),
+                e01.clone(),
+                Term::Var(1),
+                Term::Var(2),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Domain,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(KRole::Motive, e01.clone(), e01.clone(), b_ty.clone(), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Domain,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Motive,
+                            e01.clone(),
+                            e01,
+                            b_ty,
+                            app(Term::Var(0), Term::Var(1)),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 3. K1.Lam: (A : Prop) -> (x : A) -> (r : (A -> A) -> A) -> A := fun A x r => r (fun _ => x)
+        CombinatorSymbol::K1Lam => {
+            let inner_arr = pi_e(KRole::Value, s1(), e0.clone(), Term::Var(1), Term::Var(2));
+            let r_ty = pi_e(
+                KRole::Value,
+                e0.clone(),
+                e01.clone(),
+                inner_arr,
+                Term::Var(2),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Value,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(KRole::Motive, e01.clone(), e01.clone(), r_ty.clone(), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Value,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Motive,
+                            e01.clone(),
+                            e01,
+                            r_ty,
+                            app(
+                                Term::Var(0),
+                                lam_e(KRole::Value, s1(), e0, Term::Var(2), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 4. K1.App: (A : Prop) -> (f : A -> A) -> (x : A) -> A := fun A f x => f x
+        CombinatorSymbol::K1App => {
+            let f_ty = pi_e(
+                KRole::Value,
+                e1.clone(),
+                e01.clone(),
+                Term::Var(0),
+                Term::Var(1),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Proof,
+                        e01.clone(),
+                        e01.clone(),
+                        f_ty.clone(),
+                        pi_e(KRole::Value, e1.clone(), e01.clone(), Term::Var(1), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Proof,
+                        e01.clone(),
+                        e01.clone(),
+                        f_ty,
+                        lam_e(
+                            KRole::Value,
+                            e1,
+                            e01,
+                            Term::Var(1),
+                            app(Term::Var(1), Term::Var(0)),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 5. K1.Let: (A : Prop) -> (v : A) -> (f : A -> A -> A) -> A := fun A v f => let z := v in f z z
+        CombinatorSymbol::K1Let => {
+            let f_ty = pi_e(
+                KRole::Value,
+                e0.clone(),
+                e01.clone(),
+                Term::Var(1),
+                pi_e(KRole::Value, e0.clone(), e01.clone(), Term::Var(2), Term::Var(3)),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Value,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(KRole::Elim, e1.clone(), e01.clone(), f_ty.clone(), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Value,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Elim,
+                            e1,
+                            e01,
+                            f_ty,
+                            let_in(
+                                Term::Var(2),
+                                Term::Var(1),
+                                app(app(Term::Var(1), Term::Var(0)), Term::Var(0)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 6. K2.SigmaRefine: (A : Prop) -> (S : A -> Prop) -> (w : A) -> (pf : S w) -> A
+        CombinatorSymbol::K2SigmaRefine => {
+            let s_ty = pi_e(KRole::Domain, e0.clone(), s1(), Term::Var(0), prop());
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e01.clone(),
+                        s_ty.clone(),
+                        pi_e(
+                            KRole::Witness,
+                            e0.clone(),
+                            e01.clone(),
+                            Term::Var(1),
+                            pi_e(
+                                KRole::Proof,
+                                e1.clone(),
+                                e01.clone(),
+                                app(Term::Var(1), Term::Var(0)),
+                                Term::Var(3),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e01.clone(),
+                        s_ty,
+                        lam_e(
+                            KRole::Witness,
+                            e0,
+                            e01.clone(),
+                            Term::Var(1),
+                            lam_e(
+                                KRole::Proof,
+                                e1,
+                                e01,
+                                app(Term::Var(1), Term::Var(0)),
+                                let_in(app(Term::Var(2), Term::Var(1)), Term::Var(0), Term::Var(2)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 7. K2.Restrict: (A : Prop) -> (R : A -> Prop) -> (d : A) -> (b : A) -> (r_pf : R d) -> A
+        CombinatorSymbol::K2Restrict => {
+            let r_ty = pi_e(KRole::Domain, e0.clone(), s1(), Term::Var(0), prop());
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Premise,
+                        e0.clone(),
+                        e01.clone(),
+                        r_ty.clone(),
+                        pi_e(
+                            KRole::Domain,
+                            e0.clone(),
+                            e01.clone(),
+                            Term::Var(1),
+                            pi_e(
+                                KRole::Witness,
+                                e1.clone(),
+                                e01.clone(),
+                                Term::Var(2),
+                                pi_e(
+                                    KRole::Proof,
+                                    e0.clone(),
+                                    e01.clone(),
+                                    app(Term::Var(2), Term::Var(1)),
+                                    Term::Var(4),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Premise,
+                        e0.clone(),
+                        e01.clone(),
+                        r_ty,
+                        lam_e(
+                            KRole::Domain,
+                            e0.clone(),
+                            e01.clone(),
+                            Term::Var(1),
+                            lam_e(
+                                KRole::Witness,
+                                e1,
+                                e01.clone(),
+                                Term::Var(2),
+                                lam_e(
+                                    KRole::Proof,
+                                    e0,
+                                    e01,
+                                    app(Term::Var(2), Term::Var(1)),
+                                    let_in(
+                                        app(Term::Var(3), Term::Var(2)),
+                                        Term::Var(0),
+                                        Term::Var(2),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 8. K2.ProjDom: (A : Prop) -> (pair : Pair A) -> A := fun A pair => pair A (fun d c => d)
+        CombinatorSymbol::K2ProjDom => {
+            let p_ty = church_pair_ty(0, &e0);
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(KRole::Value, e0.clone(), e0.clone(), p_ty.clone(), Term::Var(1)),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Value,
+                        e0.clone(),
+                        e0.clone(),
+                        p_ty,
+                        app(
+                            app(Term::Var(0), Term::Var(1)),
+                            lam_e(
+                                KRole::Witness,
+                                e0.clone(),
+                                e0.clone(),
+                                Term::Var(1),
+                                lam_e(KRole::Value, e0.clone(), e0, Term::Var(2), Term::Var(1)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 9. K2.ProjCod: (A : Prop) -> (pair : Pair A) -> (post : A -> A) -> A := fun A pair post => post (pair A (fun d c => c))
+        CombinatorSymbol::K2ProjCod => {
+            let p_ty = church_pair_ty(0, &e0);
+            let post_ty = pi_e(KRole::Value, e0.clone(), e0.clone(), Term::Var(1), Term::Var(2));
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Elim,
+                        e0.clone(),
+                        e0.clone(),
+                        p_ty.clone(),
+                        pi_e(KRole::Value, e0.clone(), e0.clone(), post_ty.clone(), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Elim,
+                        e0.clone(),
+                        e0.clone(),
+                        p_ty,
+                        lam_e(
+                            KRole::Value,
+                            e0.clone(),
+                            e0.clone(),
+                            post_ty,
+                            app(
+                                Term::Var(0),
+                                app(
+                                    app(Term::Var(1), Term::Var(2)),
+                                    lam_e(
+                                        KRole::Witness,
+                                        e0.clone(),
+                                        e0.clone(),
+                                        Term::Var(2),
+                                        lam_e(
+                                            KRole::Value,
+                                            e0.clone(),
+                                            e0,
+                                            Term::Var(3),
+                                            Term::Var(0),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 10. K3.Prod: (A : Prop) -> (l : A) -> (r : A) -> Pair A := fun A l r Q k => k l r
+        CombinatorSymbol::K3Prod => {
+            let ret_pair_ty = church_pair_ty(2, &e01);
+            let k_fn_ty = pi_e(
+                KRole::Witness,
+                e01.clone(),
+                e01.clone(),
+                Term::Var(3),
+                pi_e(
+                    KRole::Value,
+                    e01.clone(),
+                    e01.clone(),
+                    Term::Var(4),
+                    Term::Var(2),
+                ),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Witness,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(KRole::Value, e1.clone(), e01.clone(), Term::Var(1), ret_pair_ty),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Witness,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Value,
+                            e1,
+                            e01.clone(),
+                            Term::Var(1),
+                            lam_e(
+                                KRole::Motive,
+                                s1(),
+                                e01.clone(),
+                                prop(),
+                                lam_e(
+                                    KRole::Elim,
+                                    e01.clone(),
+                                    e01,
+                                    k_fn_ty,
+                                    app(app(Term::Var(0), Term::Var(3)), Term::Var(2)),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 11. K3.Meet: (A : Prop) -> (l : A) -> (r : A) -> (k : A -> A -> A) -> A := fun A l r k => k l r
+        CombinatorSymbol::K3Meet => {
+            let k_ty = pi_e(
+                KRole::Witness,
+                e0.clone(),
+                e01.clone(),
+                Term::Var(2),
+                pi_e(KRole::Proof, e1.clone(), e01.clone(), Term::Var(3), Term::Var(4)),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Witness,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(
+                            KRole::Proof,
+                            e1.clone(),
+                            e01.clone(),
+                            Term::Var(1),
+                            pi_e(KRole::Elim, e01.clone(), e01.clone(), k_ty.clone(), Term::Var(3)),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Witness,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Proof,
+                            e1,
+                            e01.clone(),
+                            Term::Var(1),
+                            lam_e(
+                                KRole::Elim,
+                                e01.clone(),
+                                e01,
+                                k_ty,
+                                app(app(Term::Var(0), Term::Var(2)), Term::Var(1)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 12. K3.Swap: (A : Prop) -> (pair : Pair A) -> Pair A := fun A pair Q k => pair Q (fun x y => k y x)
+        CombinatorSymbol::K3Swap => {
+            let in_pair_ty = church_pair_ty(0, &e0);
+            let out_pair_ty = church_pair_ty(1, &e0);
+            let k_fn_ty = pi_e(
+                KRole::Witness,
+                e0.clone(),
+                e0.clone(),
+                Term::Var(2),
+                pi_e(KRole::Value, e0.clone(), e0.clone(), Term::Var(3), Term::Var(2)),
+            );
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(KRole::Value, e0.clone(), e0.clone(), in_pair_ty.clone(), out_pair_ty),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Value,
+                        e0.clone(),
+                        e0.clone(),
+                        in_pair_ty,
+                        lam_e(
+                            KRole::Motive,
+                            s1(),
+                            e0.clone(),
+                            prop(),
+                            lam_e(
+                                KRole::Elim,
+                                e0.clone(),
+                                e0.clone(),
+                                k_fn_ty,
+                                app(
+                                    app(Term::Var(2), Term::Var(1)),
+                                    lam_e(
+                                        KRole::Witness,
+                                        e0.clone(),
+                                        e0.clone(),
+                                        Term::Var(3),
+                                        lam_e(
+                                            KRole::Value,
+                                            e0.clone(),
+                                            e0,
+                                            Term::Var(4),
+                                            app(app(Term::Var(2), Term::Var(0)), Term::Var(1)),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 13. K4.ContextEq: (A : Prop) -> (Ctx : Prop) -> (ctx_w : Ctx) -> (obs : Ctx -> A) -> A
+        CombinatorSymbol::K4ContextEq => {
+            let obs_ty = pi_e(
+                KRole::Premise,
+                s1(),
+                e0.clone(),
+                Term::Var(1),
+                Term::Var(3),
+            );
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Premise,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Proof,
+                            s1(),
+                            e0.clone(),
+                            Term::Var(0),
+                            pi_e(KRole::Value, e0.clone(), e0.clone(), obs_ty.clone(), Term::Var(3)),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Premise,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Proof,
+                            s1(),
+                            e0.clone(),
+                            Term::Var(0),
+                            lam_e(
+                                KRole::Value,
+                                e0.clone(),
+                                e0,
+                                obs_ty,
+                                app(Term::Var(0), Term::Var(1)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 14. K4.ExactSummary: (A Macro : Prop) -> (proj : A -> Macro) -> (lift : Macro -> A) -> (x : A) -> A
+        CombinatorSymbol::K4ExactSummary => {
+            let proj_ty = pi_e(KRole::Value, e0.clone(), e0.clone(), Term::Var(1), Term::Var(1));
+            let lift_ty = pi_e(KRole::Value, e0.clone(), e0.clone(), Term::Var(1), Term::Var(3));
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Motive,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Value,
+                            e0.clone(),
+                            e0.clone(),
+                            proj_ty.clone(),
+                            pi_e(
+                                KRole::Elim,
+                                e0.clone(),
+                                e0.clone(),
+                                lift_ty.clone(),
+                                pi_e(
+                                    KRole::Witness,
+                                    e0.clone(),
+                                    e0.clone(),
+                                    Term::Var(3),
+                                    Term::Var(4),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Motive,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Value,
+                            e0.clone(),
+                            e0.clone(),
+                            proj_ty,
+                            lam_e(
+                                KRole::Elim,
+                                e0.clone(),
+                                e0.clone(),
+                                lift_ty,
+                                lam_e(
+                                    KRole::Witness,
+                                    e0.clone(),
+                                    e0,
+                                    Term::Var(3),
+                                    app(Term::Var(1), app(Term::Var(2), Term::Var(0))),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 15. K4.FiberPin: (A B : Prop) -> (F : Prop -> A -> Prop) -> (x : A) -> (pin : F B x) -> A
+        CombinatorSymbol::K4FiberPin => {
+            let f_ty = arrow(prop(), pi_e(KRole::Witness, e0.clone(), s1(), Term::Var(2), prop()));
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Domain,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Motive,
+                            e0.clone(),
+                            e0.clone(),
+                            f_ty.clone(),
+                            pi_e(
+                                KRole::Witness,
+                                e0.clone(),
+                                e0.clone(),
+                                Term::Var(2),
+                                pi_e(
+                                    KRole::Proof,
+                                    e0.clone(),
+                                    e0.clone(),
+                                    app(app(Term::Var(1), Term::Var(2)), Term::Var(0)),
+                                    Term::Var(4),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Domain,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Motive,
+                            e0.clone(),
+                            e0.clone(),
+                            f_ty,
+                            lam_e(
+                                KRole::Witness,
+                                e0.clone(),
+                                e0.clone(),
+                                Term::Var(2),
+                                lam_e(
+                                    KRole::Proof,
+                                    e0.clone(),
+                                    e0,
+                                    app(app(Term::Var(1), Term::Var(2)), Term::Var(0)),
+                                    let_in(
+                                        app(app(Term::Var(2), Term::Var(3)), Term::Var(1)),
+                                        Term::Var(0),
+                                        Term::Var(2),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 16. K4.OpSeq: (A : Prop) -> (x : A) -> (f : A -> A) -> (g : A -> A) -> A := fun A x f g => g (f x)
+        CombinatorSymbol::K4OpSeq => {
+            let f_ty = pi_e(KRole::Value, e0.clone(), e01.clone(), Term::Var(1), Term::Var(2));
+            let g_ty = pi_e(
+                KRole::Value,
+                e01.clone(),
+                e01.clone(),
+                Term::Var(2),
+                Term::Var(3),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Witness,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(
+                            KRole::Value,
+                            e01.clone(),
+                            e01.clone(),
+                            f_ty.clone(),
+                            pi_e(KRole::Elim, e1.clone(), e01.clone(), g_ty.clone(), Term::Var(3)),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Witness,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Value,
+                            e01.clone(),
+                            e01.clone(),
+                            f_ty,
+                            lam_e(
+                                KRole::Elim,
+                                e1,
+                                e01,
+                                g_ty,
+                                app(Term::Var(0), app(Term::Var(1), Term::Var(2))),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 17. K5.Lfp: (A : Prop) -> (step : (A -> A) -> A -> A) -> (base : A) -> A
+        CombinatorSymbol::K5Lfp => {
+            let id_ty = pi_e(KRole::Value, s1(), s1(), Term::Var(0), Term::Var(1));
+            let step_cod = pi_e(
+                KRole::Witness,
+                e0.clone(),
+                e0.clone(),
+                Term::Var(1),
+                Term::Var(2),
+            );
+            let step_ty = pi_e(KRole::Motive, s1(), e0.clone(), id_ty, step_cod);
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e0.clone(),
+                        step_ty.clone(),
+                        pi_e(
+                            KRole::Witness,
+                            e0.clone(),
+                            e0.clone(),
+                            Term::Var(1),
+                            Term::Var(2),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e0.clone(),
+                        step_ty,
+                        lam_e(
+                            KRole::Witness,
+                            e0.clone(),
+                            e0.clone(),
+                            Term::Var(1),
+                            app(
+                                app(Term::Var(1), lam(KRole::Value, Term::Var(2), Term::Var(0))),
+                                Term::Var(0),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 18. K5.Gfp: (A : Prop) -> (seed : A) -> (coalg : A -> (A -> A) -> A) -> A
+        CombinatorSymbol::K5Gfp => {
+            let obs_ty = pi_e(KRole::Value, s1(), s1(), Term::Var(2), Term::Var(3));
+            let coalg_ty = pi_e(
+                KRole::Witness,
+                e0.clone(),
+                e0.clone(),
+                Term::Var(1),
+                pi_e(KRole::Value, s1(), e0.clone(), obs_ty, Term::Var(3)),
+            );
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Witness,
+                        e0.clone(),
+                        e0.clone(),
+                        Term::Var(0),
+                        pi_e(KRole::Motive, e0.clone(), e0.clone(), coalg_ty.clone(), Term::Var(2)),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Witness,
+                        e0.clone(),
+                        e0.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Motive,
+                            e0.clone(),
+                            e0.clone(),
+                            coalg_ty,
+                            app(
+                                app(Term::Var(0), Term::Var(1)),
+                                lam(KRole::Value, Term::Var(2), Term::Var(0)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 19. K5.Box: (A : Prop) -> (rel_w : A) -> (pred_fn : A -> A -> A) -> (w : A) -> A
+        CombinatorSymbol::K5Box => {
+            let pred_ty = pi_e(
+                KRole::Premise,
+                e0.clone(),
+                e01.clone(),
+                Term::Var(1),
+                pi_e(KRole::Witness, e1.clone(), e01.clone(), Term::Var(2), Term::Var(3)),
+            );
+            (
+                2,
+                e01.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Premise,
+                        e0.clone(),
+                        e01.clone(),
+                        Term::Var(0),
+                        pi_e(
+                            KRole::Motive,
+                            e01.clone(),
+                            e01.clone(),
+                            pred_ty.clone(),
+                            pi_e(KRole::Witness, e1.clone(), e01.clone(), Term::Var(2), Term::Var(3)),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e01.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Premise,
+                        e0,
+                        e01.clone(),
+                        Term::Var(0),
+                        lam_e(
+                            KRole::Motive,
+                            e01.clone(),
+                            e01.clone(),
+                            pred_ty,
+                            lam_e(
+                                KRole::Witness,
+                                e1,
+                                e01,
+                                Term::Var(2),
+                                app(app(Term::Var(1), Term::Var(2)), Term::Var(0)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 20. K5.Reach: (A : Prop) -> (Inv : A -> Prop) -> (s : A) -> (step : ∀ x, Inv x -> A) -> (h0 : Inv s) -> A
+        CombinatorSymbol::K5Reach => {
+            let inv_ty = pi_e(KRole::Domain, e0.clone(), s1(), Term::Var(0), prop());
+            let step_ty = pi_e(
+                KRole::Witness,
+                e0.clone(),
+                e0.clone(),
+                Term::Var(2),
+                pi_e(
+                    KRole::Proof,
+                    e0.clone(),
+                    e0.clone(),
+                    app(Term::Var(2), Term::Var(0)),
+                    Term::Var(4),
+                ),
+            );
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e0.clone(),
+                        inv_ty.clone(),
+                        pi_e(
+                            KRole::Witness,
+                            e0.clone(),
+                            e0.clone(),
+                            Term::Var(1),
+                            pi_e(
+                                KRole::Premise,
+                                e0.clone(),
+                                e0.clone(),
+                                step_ty.clone(),
+                                pi_e(
+                                    KRole::Proof,
+                                    e0.clone(),
+                                    e0.clone(),
+                                    app(Term::Var(2), Term::Var(1)),
+                                    Term::Var(4),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Motive,
+                        e0.clone(),
+                        e0.clone(),
+                        inv_ty,
+                        lam_e(
+                            KRole::Witness,
+                            e0.clone(),
+                            e0.clone(),
+                            Term::Var(1),
+                            lam_e(
+                                KRole::Premise,
+                                e0.clone(),
+                                e0.clone(),
+                                step_ty,
+                                lam_e(
+                                    KRole::Proof,
+                                    e0.clone(),
+                                    e0.clone(),
+                                    app(Term::Var(2), Term::Var(1)),
+                                    app(app(Term::Var(1), Term::Var(2)), Term::Var(0)),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 21. K6a.MonitorFW1 (Stratum S2): (A Obs : Prop) -> (prefix_ev : Obs) -> (check_fn : Obs -> A -> A) -> (x : A) -> A
+        CombinatorSymbol::K6aMonitorFW1 => {
+            let check_ty = pi_e(
+                KRole::Premise,
+                s1(),
+                s2_e0.clone(),
+                Term::Var(1),
+                pi_e(KRole::Witness, e0.clone(), s2_e0.clone(), Term::Var(3), Term::Var(4)),
+            );
+            (
+                1,
+                s2_e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    s2_e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Premise,
+                        s1(),
+                        s2_e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Proof,
+                            s1(),
+                            s2_e0.clone(),
+                            Term::Var(0),
+                            pi_e(
+                                KRole::Elim,
+                                s2_e0.clone(),
+                                s2_e0.clone(),
+                                check_ty.clone(),
+                                pi_e(
+                                    KRole::Witness,
+                                    e0.clone(),
+                                    s2_e0.clone(),
+                                    Term::Var(3),
+                                    Term::Var(4),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    s2_e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Premise,
+                        s1(),
+                        s2_e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Proof,
+                            s1(),
+                            s2_e0.clone(),
+                            Term::Var(0),
+                            lam_e(
+                                KRole::Elim,
+                                s2_e0.clone(),
+                                s2_e0.clone(),
+                                check_ty,
+                                lam_e(
+                                    KRole::Witness,
+                                    e0,
+                                    s2_e0,
+                                    Term::Var(3),
+                                    app(app(Term::Var(1), Term::Var(2)), Term::Var(0)),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 22. K6b.OfferFW2 (Stratum S3): (A V : Prop) -> (orientation : V) -> (body : V -> A) -> A
+        CombinatorSymbol::K6bOfferFW2 => {
+            let body_ty = pi_e(
+                KRole::Any,
+                e0.clone(),
+                s3_e0.clone(),
+                Term::Var(1),
+                Term::Var(3),
+            );
+            (
+                1,
+                s3_e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    s3_e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Motive,
+                        s1(),
+                        s3_e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Any,
+                            e0.clone(),
+                            s3_e0.clone(),
+                            Term::Var(0),
+                            pi_e(
+                                KRole::Elim,
+                                s3_e0.clone(),
+                                s3_e0.clone(),
+                                body_ty.clone(),
+                                Term::Var(3),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    s3_e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Motive,
+                        s1(),
+                        s3_e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Any,
+                            e0,
+                            s3_e0.clone(),
+                            Term::Var(0),
+                            lam_e(
+                                KRole::Elim,
+                                s3_e0.clone(),
+                                s3_e0,
+                                body_ty,
+                                app(Term::Var(0), Term::Var(1)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+
+        // 23. K6c.QuoteWall4 (Stratum S1, isolated from U): (A Quoted : Prop) -> (quote_lift : (Quoted -> Quoted) -> A) -> (inner : Quoted -> Quoted) -> A
+        CombinatorSymbol::K6cQuoteWall4 => {
+            let q_arr_2 = pi(KRole::Value, Term::Var(0), Term::Var(1));
+            let q_arr_3 = pi(KRole::Value, Term::Var(1), Term::Var(2));
+            let lift_ty = pi_e(KRole::Elim, e0.clone(), e0.clone(), q_arr_2, Term::Var(2));
+            (
+                1,
+                e0.clone(),
+                pi_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    pi_e(
+                        KRole::Any,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        pi_e(
+                            KRole::Elim,
+                            e0.clone(),
+                            e0.clone(),
+                            lift_ty.clone(),
+                            pi_e(
+                                KRole::Value,
+                                e0.clone(),
+                                e0.clone(),
+                                q_arr_3.clone(),
+                                Term::Var(3),
+                            ),
+                        ),
+                    ),
+                ),
+                lam_e(
+                    KRole::Domain,
+                    s1(),
+                    e0.clone(),
+                    prop(),
+                    lam_e(
+                        KRole::Any,
+                        s1(),
+                        e0.clone(),
+                        prop(),
+                        lam_e(
+                            KRole::Elim,
+                            e0.clone(),
+                            e0.clone(),
+                            lift_ty,
+                            lam_e(
+                                KRole::Value,
+                                e0.clone(),
+                                e0,
+                                q_arr_3,
+                                app(Term::Var(1), Term::Var(0)),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        }
+    }
+}
+
 pub fn cgg_prelude_decls() -> Vec<DeclInput> {
     let mut decls = Vec::with_capacity(ALL_COMBINATOR_SYMBOLS.len() + 7);
     for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
         let cid = sym.const_id();
-        let eff = sym_taint(sym);
-        let (ty, val) = if sym.is_binary() {
-            (
-                pi(
-                    KRole::Domain,
-                    prop(),
-                    pi(
-                        KRole::Witness,
-                        Term::Var(0),
-                        pi(KRole::Premise, Term::Var(1), Term::Var(2)),
-                    ),
-                ),
-                lam(
-                    KRole::Domain,
-                    prop(),
-                    lam(
-                        KRole::Witness,
-                        Term::Var(0),
-                        lam(KRole::Premise, Term::Var(1), Term::Var(1)),
-                    ),
-                ),
-            )
-        } else {
-            (
-                pi(
-                    KRole::Domain,
-                    prop(),
-                    pi(KRole::Witness, Term::Var(0), Term::Var(1)),
-                ),
-                lam(
-                    KRole::Domain,
-                    prop(),
-                    lam(KRole::Witness, Term::Var(0), Term::Var(0)),
-                ),
-            )
-        };
+        let (eff_params, declared_eff, ty, val) = combinator_decl_spec(sym);
         decls.push(DeclInput::Def {
             id: cid,
             name: String::from(sym.kernel_decl_name()),
             level_params: 0,
-            eff_params: 0,
-            declared_eff: eff,
+            eff_params,
+            declared_eff,
             totality: Totality::Total,
             ty,
             val,
@@ -416,8 +1823,16 @@ pub fn build_cgg_kernel_env() -> Result<Env, Diagnostic> {
     let mut env = Env::new();
     let mut budget = KernelBudget::default();
     for decl in cgg_prelude_decls() {
+        let label = match &decl {
+            DeclInput::Def { id, name, .. }
+            | DeclInput::Thm { id, name, .. } => format!("{id}:{name}"),
+            DeclInput::Inductive(ind) => format!("{}:{}", ind.id, ind.name),
+            DeclInput::Offer { id, name, .. } | DeclInput::Reading { id, name, .. } => {
+                format!("{id}:{name}")
+            }
+        };
         env.add_decl(decl, &mut budget).map_err(|e| {
-            Diagnostic::err("E-CGG-KERNEL", format!("daoli-kernel prelude error: {e:?}"))
+            Diagnostic::err("E-CGG-KERNEL", format!("daoli-kernel prelude error on {label}: {e:?}"))
         })?;
     }
     Ok(env)
@@ -480,7 +1895,8 @@ fn child_pair(expr: &CGGExpr) -> (Option<&CGGExpr>, Option<&CGGExpr>) {
         | CGGExpr::WitnessTag { inner, .. }
         | CGGExpr::LiveHandle { inner, .. }
         | CGGExpr::FrozenSymbol { inner, .. }
-        | CGGExpr::FiberCast { inner, .. } => (Some(inner), None),
+        | CGGExpr::FiberCast { inner, .. }
+        | CGGExpr::TimeMark { inner, .. } => (Some(inner), None),
         CGGExpr::MetaLift { body, .. } | CGGExpr::QuoteGate { body, .. } => (Some(body), None),
         CGGExpr::RolePred { role } => (Some(role), None),
         CGGExpr::Var(_)
@@ -490,47 +1906,675 @@ fn child_pair(expr: &CGGExpr) -> (Option<&CGGExpr>, Option<&CGGExpr>) {
         | CGGExpr::EternalCertClaim { .. }
         | CGGExpr::UnmappedYet { .. }
         | CGGExpr::IdiomDrift { .. }
-        | CGGExpr::UnsplitDangClaim { .. } => (None, None),
+        | CGGExpr::UnsplitDangClaim { .. }
+        | CGGExpr::UnsplitChangClaim { .. } => (None, None),
     }
 }
 
-fn lower_expr_proof(expr: &CGGExpr, depth: u32, k_eff: &TaintEffect) -> Term {
+fn id_fn(dom: Term, eff: &TaintEffect) -> Term {
+    lam_e(KRole::Value, eff.clone(), eff.clone(), dom, Term::Var(0))
+}
+
+fn mk_church_pair(p: Term, l: Term, e_l: &TaintEffect, r: Term, e_r: &TaintEffect) -> Term {
+    app(
+        app(
+            app(
+                c_eff(CombinatorSymbol::K3Prod.const_id(), vec![e_l.clone(), e_r.clone()]),
+                p,
+            ),
+            l,
+        ),
+        r,
+    )
+}
+
+fn lower_expr_proof(expr: &CGGExpr, depth: u32) -> (Term, TaintEffect) {
     if depth >= 64 {
-        return h_ref(depth);
+        return (h_ref(depth), s1());
     }
     let sym = expr.combinator_symbol();
     let cid = sym.const_id();
-    if let CGGExpr::RoleApp { role, fn_expr, arg } = expr {
-        let a_proof = lower_expr_proof(arg, depth, k_eff);
-        let f_proof = lower_expr_proof(fn_expr, depth + 1, k_eff);
-        let body = app(
-            app(app(c(cid, vec![]), p_ref(depth + 1)), f_proof),
-            Term::Var(0),
-        );
-        return app(
-            Term::Lam {
-                role: role.to_kernel(),
-                dom_eff: s1(),
-                capture_eff: k_eff.clone(),
-                dom: Box::new(p_ref(depth)),
-                body: Box::new(body),
-            },
-            a_proof,
-        );
-    }
-    let (c1, c2) = child_pair(expr);
-    let p1 = match c1 {
-        Some(e) => lower_expr_proof(e, depth, k_eff),
-        None => h_ref(depth),
-    };
-    if sym.is_binary() {
-        let p2 = match c2 {
-            Some(e) => lower_expr_proof(e, depth, k_eff),
-            None => h_ref(depth),
-        };
-        app(app(app(c(cid, vec![]), p_ref(depth)), p1), p2)
-    } else {
-        app(app(c(cid, vec![]), p_ref(depth)), p1)
+    let p_cur = p_ref(depth);
+    let h_cur = h_ref(depth);
+
+    match sym {
+        CombinatorSymbol::CoreRoot => {
+            let eff = match expr {
+                CGGExpr::Root { taint, .. } => taint.to_kernel(),
+                _ => s1(),
+            };
+            let term = app(app(c_eff(cid, vec![eff.clone()]), p_cur), h_cur);
+            (term, eff)
+        }
+
+        CombinatorSymbol::K1Pi => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth + 1),
+                None => (h_ref(depth + 1), s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let b_lam = lam_e(KRole::Domain, e1.clone(), e_tot.clone(), p_cur.clone(), p2);
+            let term = app(app(app(c_eff(cid, vec![e1, e2]), p_cur), p1), b_lam);
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K1Lam => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth + 1),
+                None => (h_ref(depth + 1), s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let inner_arr = pi_e(KRole::Value, s1(), e1.clone(), p_cur.clone(), p_ref(depth + 1));
+            let r_body = if c2.is_some() {
+                let_in(
+                    p_ref(depth + 1),
+                    p2,
+                    app(Term::Var(1), h_ref(depth + 2)),
+                )
+            } else {
+                app(Term::Var(0), h_ref(depth + 1))
+            };
+            let r_lam = lam_e(KRole::Value, e1.clone(), e_tot.clone(), inner_arr, r_body);
+            let term = app(app(app(c_eff(cid, vec![e1, e2]), p_cur), p1), r_lam);
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K1App => match expr {
+            CGGExpr::RoleApp { role, fn_expr, arg } => {
+                let (a_proof, e_a) = lower_expr_proof(arg, depth);
+                let (f_proof, e_f) = lower_expr_proof(fn_expr, depth + 1);
+                let e_tot = join_eff(&e_f, &e_a);
+                let f_lam = lam_e(
+                    role.to_kernel(),
+                    e_a.clone(),
+                    e_tot.clone(),
+                    p_cur.clone(),
+                    f_proof,
+                );
+                let term = app(app(app(c_eff(cid, vec![e_f, e_a]), p_cur), f_lam), a_proof);
+                (term, e_tot)
+            }
+            CGGExpr::Implies(a, b) | CGGExpr::ValenceAct { verb: a, target: b, .. } => {
+                let (p_a, e_a) = lower_expr_proof(a, depth);
+                let (p_b, e_b) = lower_expr_proof(b, depth + 1);
+                let e_tot = join_eff(&e_b, &e_a);
+                let f_lam = lam_e(KRole::Premise, e_a.clone(), e_tot.clone(), p_cur.clone(), p_b);
+                let term = app(app(app(c_eff(cid, vec![e_b, e_a]), p_cur), f_lam), p_a);
+                (term, e_tot)
+            }
+            CGGExpr::SenseApp { args, .. } if args.len() >= 2 => {
+                let (p_a, e_a) = lower_expr_proof(&args[0], depth);
+                let (p_b, e_b) = lower_expr_proof(&args[1], depth + 1);
+                let e_tot = join_eff(&e_b, &e_a);
+                let f_lam = lam_e(KRole::Premise, e_a.clone(), e_tot.clone(), p_cur.clone(), p_b);
+                let term = app(app(app(c_eff(cid, vec![e_b, e_a]), p_cur), f_lam), p_a);
+                (term, e_tot)
+            }
+            CGGExpr::RolePred { role } => {
+                let (p1, e1) = lower_expr_proof(role, depth);
+                let e_s3 = join_eff(&Taint::s3_offer(0).to_kernel(), &e1);
+                let f_lam = id_fn(p_cur.clone(), &e_s3);
+                let term = app(
+                    app(app(c_eff(cid, vec![s1(), e_s3.clone()]), p_cur), f_lam),
+                    p1,
+                );
+                (term, e_s3)
+            }
+            _ => {
+                let (c1, _) = child_pair(expr);
+                let (p1, e1) = match c1 {
+                    Some(e) => lower_expr_proof(e, depth),
+                    None => (h_cur, s1()),
+                };
+                let f_lam = id_fn(p_cur.clone(), &e1);
+                let term = app(
+                    app(app(c_eff(cid, vec![s1(), e1.clone()]), p_cur), f_lam),
+                    p1,
+                );
+                (term, e1)
+            }
+        },
+
+        CombinatorSymbol::K1Let => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth + 2),
+                None => (Term::Var(0), s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let f_lam = lam_e(
+                KRole::Value,
+                e1.clone(),
+                e_tot.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Value,
+                    e1.clone(),
+                    e_tot.clone(),
+                    p_ref(depth + 1),
+                    if c2.is_some() { p2 } else { Term::Var(0) },
+                ),
+            );
+            let term = app(app(app(c_eff(cid, vec![e1, e2]), p_cur), p1), f_lam);
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K2SigmaRefine => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let s_pred = lam_e(KRole::Domain, e1.clone(), s1(), p_cur.clone(), p_ref(depth + 1));
+            let term = app(
+                app(
+                    app(
+                        app(c_eff(cid, vec![e1.clone(), e1.clone()]), p_cur),
+                        s_pred,
+                    ),
+                    p1.clone(),
+                ),
+                p1,
+            );
+            (term, e1)
+        }
+
+        CombinatorSymbol::K2Restrict => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let r_pred = lam_e(KRole::Domain, e1.clone(), s1(), p_cur.clone(), p_ref(depth + 1));
+            let term = app(
+                app(
+                    app(
+                        app(app(c_eff(cid, vec![e1.clone(), e2]), p_cur), r_pred),
+                        p1.clone(),
+                    ),
+                    p2,
+                ),
+                p1,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K2ProjDom => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let pair = mk_church_pair(p_cur.clone(), p1, &e1, h_cur, &s1());
+            let term = app(app(c_eff(cid, vec![e1.clone()]), p_cur), pair);
+            (term, e1)
+        }
+
+        CombinatorSymbol::K2ProjCod => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let pair = mk_church_pair(p_cur.clone(), h_cur, &s1(), p1, &e1);
+            let post = id_fn(p_cur.clone(), &e1);
+            let term = app(app(app(c_eff(cid, vec![e1.clone()]), p_cur), pair), post);
+            (term, e1)
+        }
+
+        CombinatorSymbol::K3Prod => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let pair = mk_church_pair(p_cur.clone(), p1, &e1, p2, &e2);
+            let term = app(
+                app(
+                    c_eff(CombinatorSymbol::K2ProjDom.const_id(), vec![e_tot.clone()]),
+                    p_cur,
+                ),
+                pair,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K3Meet => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = match c2 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let k_fn = lam_e(
+                KRole::Witness,
+                e1.clone(),
+                e_tot.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Proof,
+                    e2.clone(),
+                    e_tot.clone(),
+                    p_ref(depth + 1),
+                    Term::Var(0),
+                ),
+            );
+            let term = app(
+                app(app(app(c_eff(cid, vec![e1, e2]), p_cur), p1), p2),
+                k_fn,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K3Swap => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let pair = mk_church_pair(p_cur.clone(), p1, &e1, h_cur, &s1());
+            let swapped = app(app(c_eff(cid, vec![e1.clone()]), p_cur.clone()), pair);
+            let post = id_fn(p_cur.clone(), &e1);
+            let term = app(
+                app(
+                    app(
+                        c_eff(CombinatorSymbol::K2ProjCod.const_id(), vec![e1.clone()]),
+                        p_cur,
+                    ),
+                    swapped,
+                ),
+                post,
+            );
+            (term, e1)
+        }
+
+        CombinatorSymbol::K4ContextEq => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth + 1),
+                None => (h_ref(depth + 1), s1()),
+            };
+            let eff = match expr {
+                CGGExpr::StaleRead { .. } => join_eff(&s2_clean(), &e1),
+                _ => e1,
+            };
+            let obs = lam_e(KRole::Premise, s1(), eff.clone(), p_cur.clone(), p1);
+            let term = app(
+                app(
+                    app(app(c_eff(cid, vec![eff.clone()]), p_cur.clone()), p_cur),
+                    h_cur,
+                ),
+                obs,
+            );
+            (term, eff)
+        }
+
+        CombinatorSymbol::K4ExactSummary => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let (p2_opt, e2) = match c2 {
+                Some(e) => {
+                    let (p2, e2) = lower_expr_proof(e, depth + 1);
+                    (Some(p2), e2)
+                }
+                None => (None, s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let proj = id_fn(p_cur.clone(), &e_tot);
+            let lift_body = match p2_opt {
+                Some(p2) => let_in(p_ref(depth + 1), p2, Term::Var(1)),
+                None => Term::Var(0),
+            };
+            let lift = lam_e(
+                KRole::Value,
+                e_tot.clone(),
+                e_tot.clone(),
+                p_cur.clone(),
+                lift_body,
+            );
+            let term = app(
+                app(
+                    app(
+                        app(
+                            app(c_eff(cid, vec![e_tot.clone()]), p_cur.clone()),
+                            p_cur,
+                        ),
+                        proj,
+                    ),
+                    lift,
+                ),
+                p1,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K4FiberPin => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2_opt, e2) = match c2 {
+                Some(e) => {
+                    let (p2, e2) = lower_expr_proof(e, depth);
+                    (Some(p2), e2)
+                }
+                None => (None, s1()),
+            };
+            let base_eff = match expr {
+                CGGExpr::TimeMark {
+                    atom: TimeAtom::Ji,
+                    ..
+                } => s2_clean(),
+                _ => s1(),
+            };
+            let e_tot = join_eff(&base_eff, &join_eff(&e1, &e2));
+            let f_pred = lam(
+                KRole::Domain,
+                prop(),
+                lam_e(KRole::Witness, e_tot.clone(), s1(), p_ref(depth + 1), p_ref(depth + 2)),
+            );
+            let pin = p2_opt.unwrap_or_else(|| p1.clone());
+            let term = app(
+                app(
+                    app(
+                        app(
+                            app(c_eff(cid, vec![e_tot.clone()]), p_cur.clone()),
+                            p_cur,
+                        ),
+                        f_pred,
+                    ),
+                    p1,
+                ),
+                pin,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K4OpSeq => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let (p2_opt, e2) = match c2 {
+                Some(e) => {
+                    let (p2, e2) = lower_expr_proof(e, depth + 1);
+                    (Some(p2), e2)
+                }
+                None => (None, s1()),
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let f_lam = id_fn(p_cur.clone(), &e1);
+            let g_body = p2_opt.unwrap_or(Term::Var(0));
+            let g_lam = lam_e(KRole::Value, e_tot.clone(), e_tot.clone(), p_cur.clone(), g_body);
+            let term = app(
+                app(
+                    app(app(c_eff(cid, vec![e1, e2]), p_cur), p1),
+                    f_lam,
+                ),
+                g_lam,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K5Lfp => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let id_ty = pi(KRole::Value, p_cur.clone(), p_ref(depth + 1));
+            let step = lam_e(
+                KRole::Motive,
+                s1(),
+                e1.clone(),
+                id_ty,
+                lam_e(
+                    KRole::Witness,
+                    e1.clone(),
+                    e1.clone(),
+                    p_ref(depth + 1),
+                    let_in(
+                        p_ref(depth + 2),
+                        app(Term::Var(1), h_ref(depth + 2)),
+                        Term::Var(1),
+                    ),
+                ),
+            );
+            let term = app(app(app(c_eff(cid, vec![e1.clone()]), p_cur), step), p1);
+            (term, e1)
+        }
+
+        CombinatorSymbol::K5Gfp => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let obs_ty = pi(KRole::Value, p_ref(depth + 1), p_ref(depth + 2));
+            let coalg = lam_e(
+                KRole::Witness,
+                e1.clone(),
+                e1.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Value,
+                    s1(),
+                    e1.clone(),
+                    obs_ty,
+                    let_in(
+                        p_ref(depth + 2),
+                        app(Term::Var(0), h_ref(depth + 2)),
+                        Term::Var(2),
+                    ),
+                ),
+            );
+            let term = app(app(app(c_eff(cid, vec![e1.clone()]), p_cur), p1), coalg);
+            (term, e1)
+        }
+
+        CombinatorSymbol::K5Box => {
+            let (c1, c2) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let (p2, e2) = if let CGGExpr::ClockGate { fail, .. } = expr {
+                let (p_fail, e_fail) = lower_expr_proof(fail, depth);
+                let (p2_inner, e2_inner) = lower_expr_proof(c2.unwrap_or(fail), depth + 1);
+                (let_in(p_cur.clone(), p_fail, p2_inner), join_eff(&e2_inner, &e_fail))
+            } else {
+                match c2 {
+                    Some(e) => lower_expr_proof(e, depth),
+                    None => (h_cur, s1()),
+                }
+            };
+            let e_tot = join_eff(&e1, &e2);
+            let pred_fn = lam_e(
+                KRole::Premise,
+                e1.clone(),
+                e_tot.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Witness,
+                    e2.clone(),
+                    e_tot.clone(),
+                    p_ref(depth + 1),
+                    Term::Var(0),
+                ),
+            );
+            let term = app(
+                app(app(app(c_eff(cid, vec![e1, e2]), p_cur), p1), pred_fn),
+                p2,
+            );
+            (term, e_tot)
+        }
+
+        CombinatorSymbol::K5Reach => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let inv = lam_e(KRole::Motive, e1.clone(), s1(), p_cur.clone(), p_ref(depth + 1));
+            let step = lam_e(
+                KRole::Witness,
+                e1.clone(),
+                e1.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Proof,
+                    e1.clone(),
+                    e1.clone(),
+                    p_ref(depth + 1),
+                    Term::Var(1),
+                ),
+            );
+            let term = app(
+                app(
+                    app(
+                        app(app(c_eff(cid, vec![e1.clone()]), p_cur), inv),
+                        p1.clone(),
+                    ),
+                    step,
+                ),
+                p1,
+            );
+            (term, e1)
+        }
+
+        CombinatorSymbol::K6aMonitorFW1 => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur.clone(), s1()),
+            };
+            let s2_tot = join_eff(&s2_clean(), &e1);
+            let check_fn = lam_e(
+                KRole::Premise,
+                s1(),
+                s2_tot.clone(),
+                p_cur.clone(),
+                lam_e(
+                    KRole::Witness,
+                    e1.clone(),
+                    s2_tot.clone(),
+                    p_ref(depth + 1),
+                    Term::Var(0),
+                ),
+            );
+            let term = app(
+                app(
+                    app(
+                        app(app(c_eff(cid, vec![e1]), p_cur.clone()), p_cur),
+                        h_cur,
+                    ),
+                    check_fn,
+                ),
+                p1,
+            );
+            (term, s2_tot)
+        }
+
+        CombinatorSymbol::K6bOfferFW2 => {
+            if let CGGExpr::SenseApp {
+                sense: SenseTag::DuDeclHead,
+                ..
+            } = expr
+            {
+                return (
+                    app(app(c_eff(cid, vec![TaintEffect::reading_u()]), p_cur), h_cur),
+                    TaintEffect::reading_u(),
+                );
+            }
+            let offer_id = match expr {
+                CGGExpr::OfferNode { id, .. } => *id,
+                _ => 0,
+            };
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth),
+                None => (h_cur, s1()),
+            };
+            let s3_tot = join_eff(&Taint::s3_offer(offer_id).to_kernel(), &e1);
+            let body_fn = lam_e(
+                KRole::Any,
+                s3_tot.clone(),
+                s3_tot.clone(),
+                p_cur.clone(),
+                Term::Var(0),
+            );
+            let term = app(
+                app(
+                    app(
+                        app(c_eff(cid, vec![s3_tot.clone()]), p_cur.clone()),
+                        p_cur,
+                    ),
+                    p1,
+                ),
+                body_fn,
+            );
+            (term, s3_tot)
+        }
+
+        CombinatorSymbol::K6cQuoteWall4 => {
+            let (c1, _) = child_pair(expr);
+            let (p1, e1) = match c1 {
+                Some(e) => lower_expr_proof(e, depth + 1),
+                None => (h_ref(depth + 1), s1()),
+            };
+            let q_arr = pi(KRole::Value, p_cur.clone(), p_ref(depth + 1));
+            let lift_body = let_in(
+                p_ref(depth + 1),
+                p1,
+                app(Term::Var(1), h_ref(depth + 2)),
+            );
+            let quote_lift = lam_e(KRole::Elim, s1(), e1.clone(), q_arr, lift_body);
+            let inner = id_fn(p_cur.clone(), &s1());
+            let term = app(
+                app(
+                    app(
+                        app(c_eff(cid, vec![e1.clone()]), p_cur.clone()),
+                        p_cur,
+                    ),
+                    quote_lift,
+                ),
+                inner,
+            );
+            (term, e1)
+        }
     }
 }
 
@@ -558,8 +2602,8 @@ pub fn collect_role_retraction_trace(expr: &CGGExpr) -> Vec<(RoleSlot, KRole, Ro
 /// `fun (P : Prop) (h : P) => <const_id_proof>` with `capture_eff = report.taint`.
 pub fn expr_to_ucic_term(expr: &CGGExpr) -> Term {
     let report = checker::check(expr);
-    let k_eff = report.taint.to_kernel();
-    let proof_body = lower_expr_proof(expr, 0, &k_eff);
+    let (proof_body, lowered_eff) = lower_expr_proof(expr, 0);
+    let k_eff = join_eff(&report.taint.to_kernel(), &lowered_eff);
     Term::Lam {
         role: KRole::Domain,
         dom_eff: s1(),
