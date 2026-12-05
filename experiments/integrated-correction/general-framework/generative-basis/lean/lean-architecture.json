@@ -264,7 +264,8 @@
         "ScaleRenormalization",
         "OpenCarrierEmergence",
         "KRWComposition",
-        "QuantumShallowAdvantage"
+        "QuantumShallowAdvantage",
+        "OverlapGapGluing"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -313,7 +314,8 @@
         "ScaleRenormalization",
         "OpenCarrierEmergence",
         "KRWComposition",
-        "QuantumShallowAdvantage"
+        "QuantumShallowAdvantage",
+        "OverlapGapGluing"
       ]
     }
   }

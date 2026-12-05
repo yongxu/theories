@@ -156,14 +156,14 @@
         "expected_core_receipt_utc": "20261205T111018.802869Z"
       },
       "tier_b": {
-        "expected_entries": 115,
+        "expected_entries": 116,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 102,
+        "expected_mathlib_entries": 103,
         "expected_non_mathlib_entries": 13,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 1,
-          "L1-L3-constructive": 43,
+          "L1-L3-constructive": 44,
           "L2-continuous": 18,
           "L3-operator": 20,
           "bridges-domain": 31,
@@ -231,7 +231,8 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/test_robust_internal_model_stability_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/test_statistical_learning_bounds_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/test_infinite_dim_operational_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/test_infinite_dim_operational_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/test_overlap_gap_gluing_tampers.py"
         ]
       }
     },

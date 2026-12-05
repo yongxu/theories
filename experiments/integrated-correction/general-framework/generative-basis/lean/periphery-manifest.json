@@ -1586,6 +1586,19 @@
       "source": "infinite-dim-operational/InfiniteDimOperational.lean",
       "receipt": "infinite-dim-operational/infinite-dim-operational-verification.json",
       "checker": "infinite-dim-operational/check_infinite_dim_operational.py"
+    },
+    {
+      "module": "OverlapGapGluing",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "local-to-global-gluing-physical-2d-lightcone-overlap-gap-obstructions-xorsat-jump-wall-and-quantum-local-stability",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "overlap-gap-gluing/OverlapGapGluing.lean",
+      "receipt": "overlap-gap-gluing/overlap-gap-gluing-verification.json",
+      "checker": "overlap-gap-gluing/check_overlap_gap_gluing.py"
     }
   ]
 }
