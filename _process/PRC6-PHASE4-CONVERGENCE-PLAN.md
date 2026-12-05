@@ -1,6 +1,6 @@
 # Phase 4 Convergence Plan (`PRC6`): Unified `文` 1.0, Single-Track WASM CLI & Offline Browser IDE
 
-> **Board Row:** [`PRC6`](board/rows/PRC6.md) (`order: 171`, branched post-`HC-TRAIN-22` `main @ 948864b323`).  
+> **Board Row:** [`PRC6`](BECOMING-WORKBOARD.md) (`order: 171`, branched post-`HC-TRAIN-22` `main @ 948864b323`).  
 > **Verbatim Authorization:** [`2026-12-05-phase4-unified-wen-convergence.md`](../sources/15-codex-theory-conversations/2026-12-05-phase4-unified-wen-convergence.md).  
 > **Anti-Duplication Principle (`AGENTS.md` Rule 4):** Build **zero** new parallel engine islands. Converge what already landed (`PRC1–5`, `daoli-wasm` 12 crates, `wen-compiler`, `CGG5`, `SK1`, `CP1`) into **one coherent language, one CLI track, and one offline browser IDE**.
 
