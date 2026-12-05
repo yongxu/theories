@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""StatisticalLearningBounds verifier (calls `module_checker.run_package_check`, supports `--with-tampers`).
+
+Machine-checks Frontier F1 (`VCRademacher`, `PACBayes`, `BanditBlindness`, `ImplicitBias`,
+and import-only root `StatisticalLearningBounds`) under Lean 4.30.0-rc2 + Mathlib, with strict
+environment constant reconciliation, zero `private`/metaprogramming escapes, zero market words,
+and optional `--with-tampers` execution of sibling `tampers.json`.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+LEAN_ROOT = HERE.parent
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+
+import module_checker as mc  # noqa: E402
+
+SCOPE = (
+    "StatisticalLearningBounds (Frontier F1, Row WF0, L2-statistical-learning over Mathlib): "
+    "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
+    "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
+    "joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound "
+    "via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior "
+    "optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); "
+    "BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness "
+    "refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, "
+    "Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe "
+    "widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked "
+    "linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram "
+    "cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer "
+    "variational l2-to-l1 identity & strict separation, Wall D off-span init via "
+    "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal); and import-only root "
+    "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
+    "uncountable unmeasurable suprema, nonlinear GD trajectory convergence, and normative claims."
+)
+
+SUBMODULES = [
+    "StatisticalLearningBounds.VCRademacher",
+    "StatisticalLearningBounds.PACBayes",
+    "StatisticalLearningBounds.BanditBlindness",
+    "StatisticalLearningBounds.ImplicitBias",
+]
+
+ISOLATION_RULES = {
+    "ban_metaprogramming": True,
+    "allow_private": False,
+}
+
+REQUIRED_DECLARATIONS = {
+    "StatisticalLearningBounds.VCRademacher": [
+        "StatisticalLearningBounds.VCRademacher.traceFamily",
+        "StatisticalLearningBounds.VCRademacher.HasVCDimAtMost",
+        "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+        "StatisticalLearningBounds.VCRademacher.empRademacher",
+        "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+        "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+        "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+        "StatisticalLearningBounds.VCRademacher.univ_not_finite_vcDim",
+        "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+        "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall",
+    ],
+    "StatisticalLearningBounds.PACBayes": [
+        "StatisticalLearningBounds.PACBayes.pacBayesUpperBound",
+        "StatisticalLearningBounds.PACBayes.gibbsPosterior",
+        "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+        "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+        "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+        "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes",
+    ],
+    "StatisticalLearningBounds.BanditBlindness": [
+        "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+        "StatisticalLearningBounds.BanditBlindness.binary_pinsker",
+        "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+        "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+        "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+        "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+        "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+        "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+        "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret",
+    ],
+    "StatisticalLearningBounds.ImplicitBias": [
+        "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+        "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+        "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+        "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+        "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+        "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+        "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm",
+    ],
+}
+
+
+def main(argv: list[str] | None = None) -> None:
+    mc.run_package_check(
+        target="StatisticalLearningBounds",
+        submodules=SUBMODULES,
+        here=HERE,
+        scope=SCOPE,
+        caller_file=Path(__file__),
+        mathlib=True,
+        isolation_rules=ISOLATION_RULES,
+        required_declarations=REQUIRED_DECLARATIONS,
+        strict_env_audit=True,
+        expect_empty_root_barrel=True,
+        layer="bridges-domain",
+        package="StatisticalLearningBounds",
+        argv=argv,
+    )
+
+
+if __name__ == "__main__":
+    main()

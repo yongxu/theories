@@ -1560,6 +1560,19 @@
       "source": "robust-internal-model-stability/RobustInternalModelStability.lean",
       "receipt": "robust-internal-model-stability/robust-internal-model-stability-verification.json",
       "checker": "robust-internal-model-stability/check_robust_internal_model_stability.py"
+    },
+    {
+      "module": "StatisticalLearningBounds",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "vc-sauer-shelah-rademacher-pac-bayes-bandit-minimax-etc-and-implicit-bias-generalization-bounds",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "statistical-learning-bounds/StatisticalLearningBounds.lean",
+      "receipt": "statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "checker": "statistical-learning-bounds/check_statistical_learning_bounds.py"
     }
   ]
 }
