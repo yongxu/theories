@@ -89,7 +89,7 @@ Definitions and types:
 <details>
 <summary>AlgebraicCancellation.lean — 7 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean) · [Theory](../../topics/ALGEBRAIC-CANCELLATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean`
 
@@ -672,7 +672,7 @@ Definitions and types:
 <details>
 <summary>CausalFlowPhysics.lean — 17 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean`
 
@@ -907,7 +907,7 @@ Definitions and types:
 <details>
 <summary>CausalSpaceProjection.lean — 8 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean`
 

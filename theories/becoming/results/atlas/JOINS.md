@@ -20,11 +20,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 121 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
 | Dynamics read for the premises their laws take | 262 of 262 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 101 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 17 of 101 |
-| Tests joined to records only through a folder other tests share | 31 of 101 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 101 |
-| Tests the index joins to no record and no dynamic by any route | 24 of 101 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 130 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 18 of 130 |
+| Tests joined to records only through a folder other tests share | 35 of 130 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 130 |
+| Tests the index joins to no record and no dynamic by any route | 42 of 130 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,234 of 3,806 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
@@ -558,13 +558,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 101 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 130 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 11 folders hold 51 rows. By the records, 17 tests join exactly, 31 only through a shared folder, 6 by mention alone, and 47 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 41 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 18 tests join exactly, 35 only through a shared folder, 12 by mention alone, and 65 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 70 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -669,6 +669,35 @@ Where a folder holds several tests, a join through it cannot tell which: 11 fold
 | AD3 | mixed | [compositional-causal-oversight](../../../../experiments/compositional-causal-oversight/RESULTS.md) | 0 | 0 | 0 |
 | EA1 | mixed | [affective-attractors-lab](../../../../experiments/affective-attractors-lab/RESULTS.md) | 0 | 3 | 1 |
 | EA2 | passed | [cognitive-attractors-lab](../../../../experiments/cognitive-attractors-lab/RESULTS.md) | 0 | 3 | 0 |
+| MPGO | mixed | [multiparty-geometric-oversight](../../../../experiments/multiparty-geometric-oversight/README.md) | 0 | 0 | 0 |
+| PT2 | mixed | [passthrough-cancellation-lab](../../../../experiments/passthrough-cancellation-lab/README.md) | 0 | 0 | 0 |
+| MC3 | mixed | [multi-level-codes-lab](../../../../experiments/multi-level-codes-lab/RESULTS.md) (shared) | 0 | 0 | 0 |
+| MC3-R2 | mixed | [multi-level-codes-lab](../../../../experiments/multi-level-codes-lab/RESULTS-R2.md) (shared) | 0 | 0 | 0 |
+| MC4 | mixed | [multi-level-codes-lab](../../../../experiments/multi-level-codes-lab/MC4-RESULTS.md) (shared) | 0 | 0 | 0 |
+| ED1 | mixed | [human-ai-colearning-lab](../../../../experiments/human-ai-colearning-lab/RESULTS.md) | 0 | 0 | 1 |
+| EL1 | mixed | [evolutionary-liangzhi-lab](../../../../experiments/evolutionary-liangzhi-lab/README.md) | 0 | 0 | 1 |
+| JD2 | mixed | [immanent-causal-chain-lab](../../../../experiments/immanent-causal-chain-lab/README.md) | 0 | 0 | 1 |
+| SF2 (v1.0.0) | mixed | [symbolic-flow-lab](../../../../experiments/symbolic-flow-lab/RESULTS.md) (shared) | 1 | 0 | 1 |
+| SF2 (v2.0.0) | mixed | [symbolic-flow-lab](../../../../experiments/symbolic-flow-lab/RESULTS.md) (shared) | 1 | 0 | 1 |
+| SF2 (v3.0.0) | mixed | [symbolic-flow-lab](../../../../experiments/symbolic-flow-lab/RESULTS.md) (shared) | 1 | 0 | 1 |
+| SF2 (v4.0.0) | passed | [symbolic-flow-lab](../../../../experiments/symbolic-flow-lab/RESULTS.md) (shared) | 1 | 0 | 1 |
+| SA1 | passed | [societal-allostasis-lab](../../../../experiments/societal-allostasis-lab/RESULTS.md) | 0 | 0 | 13 |
+| FB3 | no-prediction | [continuous-ontology-lab](../../../../experiments/continuous-ontology-lab/README.md) | 0 | 0 | 0 |
+| OF3 (RLHF drift lab) | no-prediction | [rlhf-nonmarkov-drift-lab](../../../../experiments/rlhf-nonmarkov-drift-lab/README.md) | 1 | 0 | 0 |
+| FB4 (RLHF trust lab) | no-prediction | [rlhf-trust-write-separation-lab](../../../../experiments/rlhf-trust-write-separation-lab/README.md) | 0 | 0 | 0 |
+| B1 (battery v2) | not-run | [hard-transfer-battery-v2](../../../../experiments/hard-transfer-battery-v2/README.md) | 0 | 0 | 4 |
+| audit-llm | not-rejected | [guarded-alignment-runtime](../../../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md) (shared) | 0 | 0 | 0 |
+| audit-real | no-prediction | [guarded-alignment-runtime](../../../../experiments/guarded-alignment-runtime/REAL-TRAJECTORY-AUDIT.md) (shared) | 0 | 0 | 1 |
+| SHE | no-prediction | [shared-encounter](../../../../experiments/shared-encounter/README.md) | 0 | 0 | 0 |
+| CGG4 | failed | [cgg-empirical-falsification](../../../../experiments/cgg-empirical-falsification/README.md) | 0 | 0 | 0 |
+| CGG3 | no-prediction | [cognitive-grammar-alignment](../../../../experiments/cognitive-grammar-alignment/README.md) | 0 | 0 | 0 |
+| CGG2 | no-prediction | [cognitive-grammar-dissection](../../../../experiments/cognitive-grammar-dissection/README.md) | 0 | 0 | 0 |
+| CB4 | no-prediction | [compositional-depth-lab](../../../../experiments/compositional-depth-lab/README.md) | 0 | 0 | 0 |
+| CB2 | passed | [computational-arrow-lab](../../../../experiments/computational-arrow-lab/RESULTS.md) | 0 | 0 | 0 |
+| PRC5 | no-prediction | [daoli-kernel-verification](../../../../experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md) | 0 | 0 | 0 |
+| CGG6-7 | no-prediction | [formal-chinese-contract](../../../../experiments/formal-chinese-contract/README.md) | 0 | 0 | 0 |
+| hard-unknowns | no-prediction | [lean-rule2-recognition](../../../../experiments/hard-unknowns/lean-rule2-recognition/README.md) | 0 | 0 | 0 |
+| PRC1-P3 | no-prediction | [prc-phase3-eval](../../../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md) | 0 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
 
@@ -704,7 +733,7 @@ The core run lists 39,767 declarations. The atlas's dynamics name 4,310, of whic
 
 ## Ambiguous joins
 
-- **Test folders holding several tests** (11): `experiments/break-warnings` (EW2; EW3; EW4); `experiments/commons-outrun-own` (CG3 (round 1); CG3 (round 2); CG3b; CG3c); `experiments/direction-installation` (IN1 (round 1); IN1 (round 2)); `experiments/drain-beyond-the-reward` (LA4 (Stage A); LA4 (Stage B)); `experiments/empirical-closed-loop` (ECL-B1; ECL-B2; ECL-B3; ECL-LA1; ECL-B4; ECL-LA2; ECL-LA3); `experiments/formations-that-read` (TR2A; TR1A; TR7A; TR1; TR1 (informing variant); SCL; TR2 (Stage B); TR3; TR4, TR5; TR6; TR7; TR8, TR-RR; TR9); `experiments/margin-measured` (MQ3; MQ7; MQ1 (simulation); MQ1 (yeast); MQ2; MQ4; MQ5; MQ6); `experiments/neural-alignment-stress-lab` (NASL-B1; NASL-B2; NASL-B3; NASL-B4; NASL-B5); `experiments/state-named-in-advance` (UE31b; UE31); `experiments/valuer-agreement` (VD1; VD2); `experiments/wenli-reading-transfer` (FC1; WL (H2); ZE).
+- **Test folders holding several tests** (14): `experiments/break-warnings` (EW2; EW3; EW4); `experiments/commons-outrun-own` (CG3 (round 1); CG3 (round 2); CG3b; CG3c); `experiments/direction-installation` (IN1 (round 1); IN1 (round 2)); `experiments/drain-beyond-the-reward` (LA4 (Stage A); LA4 (Stage B)); `experiments/empirical-closed-loop` (ECL-B1; ECL-B2; ECL-B3; ECL-LA1; ECL-B4; ECL-LA2; ECL-LA3); `experiments/formations-that-read` (TR2A; TR1A; TR7A; TR1; TR1 (informing variant); SCL; TR2 (Stage B); TR3; TR4, TR5; TR6; TR7; TR8, TR-RR; TR9); `experiments/guarded-alignment-runtime` (audit-llm; audit-real); `experiments/margin-measured` (MQ3; MQ7; MQ1 (simulation); MQ1 (yeast); MQ2; MQ4; MQ5; MQ6); `experiments/multi-level-codes-lab` (MC3; MC3-R2; MC4); `experiments/neural-alignment-stress-lab` (NASL-B1; NASL-B2; NASL-B3; NASL-B4; NASL-B5); `experiments/state-named-in-advance` (UE31b; UE31); `experiments/symbolic-flow-lab` (SF2 (v1.0.0); SF2 (v2.0.0); SF2 (v3.0.0); SF2 (v4.0.0)); `experiments/valuer-agreement` (VD1; VD2); `experiments/wenli-reading-transfer` (FC1; WL (H2); ZE).
 - **Records with more than one home section** (0).
 - **Crosswalk targets naming one record at another record's home anchor** (0).
 - **Declarations a dynamic names that more than one record lists**: 421.
