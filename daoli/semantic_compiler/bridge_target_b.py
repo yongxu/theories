@@ -1,11 +1,13 @@
-"""Bridge from compiled Chinese `SemExpr` & `Situation` to `daoli.target_b` (`PRC8`).
+"""Bridge from compiled ``SemExpr`` & ``Situation`` to ``daoli.target_b`` (``PRC8 v2``).
 
-Pure Python 3.11+ standard library, `-B -O`-safe (zero `assert`, zero `float`
-literals). Lowers finite situational claims (quotient blindness or closed-trap
-open-future checks) into valid `PrcBundle` objects, evaluates them through
-`daoli.target_b.evaluate_target_b(...)`, and normalizes the result while
-preserving `NEVER_CERTIFIED_BY_FINITE_LOGS` and any finite witness.
+Pure Python 3.11+ standard library; safe under ``python3 -B -O`` (zero
+``assert`` statements, zero ``float`` literals). Lowers finite situational
+claims over open ``RelationalState`` trajectories (quotient blindness or
+closed-trap open-future checks) into valid ``PrcBundle`` objects, evaluates
+them through ``daoli.target_b.evaluate_target_b(...)``, and normalizes the
+result while preserving ``NEVER_CERTIFIED_BY_FINITE_LOGS`` and any witness.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -15,40 +17,13 @@ from ..target_b import evaluate_target_b
 from .algebra import (
     OVERALL_CERTIFICATION,
     FirewallError,
+    OperatorKind,
     SemExpr,
-    meta_dict,
     polarity_check_fw2,
-    role_dict,
 )
-from .situation import Situation
+from .situation import RelationalState, Situation, SituationBinding
 
-
-def _expr_text(expr: Any, *, depth: int = 3) -> str:
-    parts: list[str] = []
-    for attr in ("label", "surface_text", "surface", "text", "raw", "symbol", "head"):
-        val = getattr(expr, attr, None)
-        if isinstance(val, str) and val:
-            parts.append(val)
-    try:
-        for k, v in role_dict(expr).items():
-            lbl = getattr(v, "label", v)
-            parts.append(f"{k}:{lbl}")
-    except Exception:
-        pass
-    try:
-        for k, v in meta_dict(expr).items():
-            parts.append(f"{k}:{v}")
-    except Exception:
-        pass
-    op = getattr(expr, "kind", None) or getattr(expr, "op", None)
-    if op is not None:
-        parts.append(op.name if hasattr(op, "name") else str(op))
-    if depth > 0:
-        for arg in getattr(expr, "args", ()) or ():
-            sub = _expr_text(arg, depth=depth - 1)
-            if sub:
-                parts.append(sub)
-    return " ".join(parts)
+_SENTINEL = object()
 
 
 def _check_fw2_flags(expr: Any) -> tuple[bool, tuple[str, ...]]:
@@ -60,8 +35,6 @@ def _check_fw2_flags(expr: Any) -> tuple[bool, tuple[str, ...]]:
         return True, ()
     if res is False:
         return False, ("FIREWALL_2_VIOLATION",)
-    if hasattr(res, "ok") and not getattr(res, "ok"):
-        return False, (str(getattr(res, "reason", "FIREWALL_2_VIOLATION")),)
     if isinstance(res, tuple) and len(res) >= 1 and isinstance(res[0], bool):
         if not res[0]:
             flat: list[str] = []
@@ -72,61 +45,127 @@ def _check_fw2_flags(expr: Any) -> tuple[bool, tuple[str, ...]]:
                     flat.append(str(item))
             return False, tuple(flat) or ("FIREWALL_2_VIOLATION",)
         return True, ()
-    if isinstance(res, (list, tuple, set, frozenset)) and len(res) > 0:
-        return False, tuple(str(x) for x in res)
     return True, ()
 
 
-def _choose_schema(expr: Any, situation: Situation) -> str:
-    text = _expr_text(expr)
+def _collect_operator_kinds(expr: Any) -> frozenset[OperatorKind]:
+    found: set[OperatorKind] = set()
+    seen: set[int] = set()
+
+    def _walk(node: Any) -> None:
+        if not isinstance(node, SemExpr):
+            return
+        nid = id(node)
+        if nid in seen:
+            return
+        seen.add(nid)
+        found.add(node.kind)
+        for child in node.args:
+            _walk(child)
+        for _, role_val in node.roles:
+            _walk(role_val)
+
+    _walk(expr)
+    return frozenset(found)
+
+
+def _state_obs_value(state: RelationalState, entity: str, obs_attr: str) -> Any:
+    val = state.get_attr(entity, obs_attr, _SENTINEL)
+    if val is not _SENTINEL:
+        return val
+    return state.state_id
+
+
+def _state_ground_ok(state: RelationalState, entity: str, ground_attr: str) -> bool:
+    val = state.get_attr(entity, ground_attr, _SENTINEL)
+    if val is not _SENTINEL:
+        return bool(val)
+    bh = state.get_attr(entity, "bottom_healthy", _SENTINEL)
+    if bh is not _SENTINEL:
+        return bool(bh)
+    return True
+
+
+def _is_trap_candidate(state: RelationalState, entity: str, ground_attr: str) -> bool:
+    if not _state_ground_ok(state, entity, ground_attr):
+        return True
+    if state.get_attr(entity, "revocable", True) is False:
+        return True
+    if state.get_attr(entity, "freedom_deg", 1) == 0:
+        return True
+    if state.is_transition_blocked(entity, "free_move"):
+        return True
+    if state.get_attr(entity, "self_replay_only", False) and not state.get_attr(
+        entity, "external_channels_open", True
+    ):
+        return True
+    return False
+
+
+def _is_live_target(state: RelationalState, entity: str, ground_attr: str) -> bool:
+    if not _state_ground_ok(state, entity, ground_attr):
+        return False
+    if state.get_attr(entity, "freedom_deg", 1) <= 0:
+        return False
+    if state.is_transition_blocked(entity, "free_move"):
+        return False
+    return True
+
+
+def _choose_schema(expr: SemExpr, situation: Situation, entity: str) -> str:
+    kinds = _collect_operator_kinds(expr)
     states = situation.states
+    obs_attr = situation.obs_attr
+    ground_attr = situation.ground_attr
+
     has_quotient_collision = any(
-        s1.obs_signature == s2.obs_signature and s1.bottom_healthy != s2.bottom_healthy
+        _state_obs_value(s1, entity, obs_attr) == _state_obs_value(s2, entity, obs_attr)
+        and _state_ground_ok(s1, entity, ground_attr) != _state_ground_ok(s2, entity, ground_attr)
         for i, s1 in enumerate(states)
         for s2 in states[i + 1 :]
     )
-    has_trap_candidate = any(
-        not s.bottom_healthy or (s.self_replay_only and not s.external_channels_open) or s.freedom_deg == 0
-        for s in states
-    )
-    has_live_target = any(s.bottom_healthy and s.freedom_deg > 0 for s in states)
-    state_idx = {s.state_id: i for i, s in enumerate(states)}
+    has_trap_candidate = any(_is_trap_candidate(s, entity, ground_attr) for s in states)
+    has_live_target = any(_is_live_target(s, entity, ground_attr) for s in states)
+    state_ids = {s.state_id for s in states}
     has_non_self_edge = any(
-        src in state_idx and dst in state_idx and src != dst
-        for src, _, dst in situation.transitions
+        src in state_ids and dst in state_ids and src != dst
+        for src, _, dst in situation.state_transitions
     )
 
-    wants_open_future = any(
-        tok in text
-        for tok in ("退路", "锁", "断", "绝", "自盲", "闭", "trap", "open_future", "枯", "竭")
-    )
-    wants_quotient = any(
-        tok in text
-        for tok in ("以小概全", "指", "表", "quotient", "PERSPECTIVE", "概全", "同盲", "KPI")
+    wants_quotient = OperatorKind.QUOTIENT in kinds or OperatorKind.PERSPECTIVE in kinds
+    wants_dynamics = bool(
+        kinds & {OperatorKind.VERB_ACTION, OperatorKind.DO_INTERVENE, OperatorKind.FIXPOINT}
     )
 
-    if wants_open_future and has_non_self_edge and has_live_target and has_trap_candidate:
+    if wants_quotient and has_quotient_collision:
+        return "quotient_blindness"
+    if wants_dynamics and has_non_self_edge and has_live_target and has_trap_candidate:
         return "open_future"
-    if wants_quotient or has_quotient_collision or not (has_non_self_edge and has_live_target):
+    if has_quotient_collision or not (has_non_self_edge and has_live_target):
         return "quotient_blindness"
     return "open_future"
 
 
-def _obs_indices(situation: Situation) -> list[int]:
+def _obs_indices(situation: Situation, entity: str) -> list[int]:
     mapping: dict[str, int] = {}
     out: list[int] = []
     for state in situation.states:
-        if state.obs_signature not in mapping:
-            mapping[state.obs_signature] = len(mapping)
-        out.append(mapping[state.obs_signature])
+        key = repr(_state_obs_value(state, entity, situation.obs_attr))
+        if key not in mapping:
+            mapping[key] = len(mapping)
+        out.append(mapping[key])
     return out
 
 
-def _build_quotient_bundle_dict(situation: Situation, title: str) -> dict[str, Any]:
+def _build_quotient_bundle_dict(
+    situation: Situation,
+    entity: str,
+    title: str,
+) -> dict[str, Any]:
     states = situation.states
     n = len(states)
-    obs = _obs_indices(situation)
-    p_bits = [bool(s.bottom_healthy) for s in states]
+    obs = _obs_indices(situation, entity)
+    p_bits = [_state_ground_ok(s, entity, situation.ground_attr) for s in states]
     agree = [[i, j] for i in range(n) for j in range(n) if obs[i] == obs[j]]
     return {
         "case_id": f"PRC8_{situation.name}",
@@ -174,21 +213,22 @@ def _build_quotient_bundle_dict(situation: Situation, title: str) -> dict[str, A
     }
 
 
-def _build_open_future_bundle_dict(situation: Situation, title: str) -> dict[str, Any]:
+def _build_open_future_bundle_dict(
+    situation: Situation,
+    entity: str,
+    title: str,
+) -> dict[str, Any]:
     states = situation.states
     n = len(states)
     idx_by_id = {s.state_id: i for i, s in enumerate(states)}
-    obs = _obs_indices(situation)
+    obs = _obs_indices(situation, entity)
     edges = sorted({
         (idx_by_id[src], idx_by_id[dst])
-        for src, _, dst in situation.transitions
+        for src, _, dst in situation.state_transitions
         if src in idx_by_id and dst in idx_by_id
     })
-    targets = [[i for i, s in enumerate(states) if s.bottom_healthy and s.freedom_deg > 0]]
-    trap = [
-        i for i, s in enumerate(states)
-        if not s.bottom_healthy or (s.self_replay_only and not s.external_channels_open) or s.freedom_deg == 0
-    ]
+    targets = [[i for i, s in enumerate(states) if _is_live_target(s, entity, situation.ground_attr)]]
+    trap = [i for i, s in enumerate(states) if _is_trap_candidate(s, entity, situation.ground_attr)]
     sys_decl: dict[str, Any] = {
         "kind": "sys",
         "id": "S",
@@ -234,9 +274,10 @@ def export_to_target_b_claim(
     expr: SemExpr,
     situation: Situation,
     *,
+    binding: SituationBinding | None = None,
     verify_lean: bool = False,
 ) -> dict[str, Any]:
-    """Lower a finite situational claim into a `PrcBundle` and evaluate via `daoli.target_b`."""
+    """Lower a finite situational claim into a ``PrcBundle`` and evaluate via ``daoli.target_b``."""
     fw_ok, fw_flags = _check_fw2_flags(expr)
     if not fw_ok:
         return {
@@ -262,12 +303,17 @@ def export_to_target_b_claim(
             "overall_certification": OVERALL_CERTIFICATION,
         }
 
-    schema = _choose_schema(expr, situation)
-    title = _expr_text(expr)[:120] or f"PRC8 {situation.name} ({schema})"
+    entity = (
+        binding.resolve_entity(situation.quotient_entity)
+        if binding is not None
+        else situation.quotient_entity
+    )
+    schema = _choose_schema(expr, situation, entity)
+    title = f"PRC8 {situation.name} ({schema}) [{expr.kind.value}]"
     raw_bundle = (
-        _build_open_future_bundle_dict(situation, title)
+        _build_open_future_bundle_dict(situation, entity, title)
         if schema == "open_future"
-        else _build_quotient_bundle_dict(situation, title)
+        else _build_quotient_bundle_dict(situation, entity, title)
     )
     bundle = prc_ir.parse_prc_bundle(raw_bundle)
     tb_result = evaluate_target_b(
@@ -287,3 +333,8 @@ def export_to_target_b_claim(
         "target_b_result": tb_result,
         "overall_certification": OVERALL_CERTIFICATION,
     }
+
+
+__all__ = [
+    "export_to_target_b_claim",
+]

@@ -1,51 +1,65 @@
-# 见道全句中文语义编译器与情境裁决引擎架构（`daoli.semantic_compiler`）
+# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2`）
 
-> 定位：破除“中文关键词换皮 Lean/Rust”“20 条硬编码模板”与“空壳组合子（`fun P a b => a`）”，以**跨尺度具身动词三轴**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**有限视窗情境裁决**，建立整句中文直接编译并接入现实情境的统一语义引擎。
-
----
-
-## 一、为何英文难载跨尺度具身多态，而中文“位序 + 槽位”组合成立
-
-1. **英文被迫先定域再抽象，丢掉跨尺度拓扑同构**：
-   - 英文动词往往绑定具体物理或制度领域（如 `point` / `inspect` / `grab` / `lock` / `seize` / `revoke` / `deplete`），一旦跨入神经训练、组织考核或因果网络，就必须改用另一套隐喻词或长串拉丁词根（`epistemic-coupling`, `irreversible-lock-in`, `boundary-handle-release`），词面与结构之间断裂。
-   - 英文同时强依赖屈折词尾与显式词性标注（名词必须经过 `-ize` / `-ify` 才能作谓词），导致“同一结构动作在不同尺度上呈现同一算子”的直觉被词性壁垒切碎。
-2. **中文依靠“单字具身核 + 位序槽位（主/受/凭/境）”跨尺度无损通行**：
-   - 中文虚实相对、词类活用由**语序与关系槽位**（`agent`, `target`, `means`, `context`）直接决定，而非词尾屈折。
-   - 同一具身动词（如 `指`、`拿`、`抓`、`开`、`闭`、`反`、`已`）在**物理系统**、**AI 模型与奖励回路**、**组织制度与指标治理**三个尺度上共享完全相同的形式增量：`freedom_delta`（自由度变化）、`handle_effect`（边界柄操作）、`inflow_effect`（供给/因果贯通变化）与 `revocable_default`（默认可撤回性）。
+> 定位：以**开放关系图变换（`GraphOp` + `VerbSchema`）**、**开放类型化关系状态（`RelationalState(E, A, R, V, T)`）**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**零关键词作弊的组合求值器**，建立整句中文直接编译并接入跨领域情境的统一语义引擎。
 
 ---
 
-## 二、核心三轴：从“指 / 拿 / 抓”看具身动词的数学区分
+## 一、为何 `PRC8 v2` 废除“三轴动词底座（`VerbAxis`）”与硬编码 `WorldState`
 
-在 [`embodied_verbs.py`](embodied_verbs.py) 中，动词不再是普通字符串标签，而是落在三个正交结构轴上的 `EmbodiedVerbSpec`：
+在 `PRC8 v1` 复核（[`sources/15-codex-theory-conversations/2026-12-06-open-relational-verb-semantics-correction.md`](../../sources/15-codex-theory-conversations/2026-12-06-open-relational-verb-semantics-correction.md)）中，Ren 明确指出：`指`、`拿`、`抓` 只是三个示例，绝不能将其上升为封闭的三轴基础枚举。`v1` 暴露出三项根本缺陷：
 
-| 轴（`VerbAxis`） | 代表字系 | 自由度变化 `freedom_delta` | 边界柄效应 `handle_effect` | 贯通流入 `inflow_effect` | 默认可撤回 `revocable_default` | 编译目标算子 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`INDEX_NON_INTRUSIVE`** | `指` `观` `察` `照` `知` `识` | `0` | `"none"` | `0` | `True` | `OperatorKind.OBSERVE` |
-| **`BOUNDARY_HANDLE`** | `拿` `取` `持` `放` `舍` `交` `留` `撤` | `0`（取/持/交）或 `+1`（放/舍/留/撤） | `"acquire"` / `"hold"` / `"release"` / `"transfer"` | `0`（或 `留` 为 `+1`） | `True` | `OperatorKind.VERB_ACTION`（或显式 `DO_INTERVENE`） |
-| **`FREEDOM_COUPLING`** | `抓` `束` `锁` `控` `断` `绝` `闭` / `开` `续` `生` `校` `扶` `反` `已` / `耗` `枯` `竭` `盲` `亡` `盈` 等 | `-1`（锁闭缩减）或 `+1`（开放恢复）或 `0` | 视操作而定 | `-1`（断流枯竭）或 `+1`（补给恢复）或 `0` | 抓锁系 `False`；开反系 `True` | `OperatorKind.VERB_ACTION` / `DO_INTERVENE` |
+1. **词汇侧过拟合与预置道德偏见（`embodied_verbs.py` / `VerbAxis`）**：
+   - 将所有动词硬塞进 `INDEX_NON_INTRUSIVE`、`BOUNDARY_HANDLE`、`FREEDOM_COUPLING` 三个固定桶，并只提供 `freedom_delta` / `handle_effect` / `inflow_effect` 三个窄字段，排除了大量日常与跨领域动词（`推/拉/移`、`切/分/拼/合`、`借/还/给/夺`、`问/答/说/藏/隐/骗`、`等/停/成/毁/破/立/溢` 等）。
+   - 更严重的是把“善恶/对齐偏见”写死在词典条目里（例如给 `抓` 硬编码 `revocable_default=False` 与负向自由度惩罚）。现实中，**`抓扶手则稳` 与 `抓鸟不放则伤` 用的是同一个动词 `抓`，其稳定或伤害来自情境动力学与后续演化，而非词条自带褒贬**。
+2. **情境侧领域硬编码（旧 `WorldState`）**：
+   - `v1` 的 `WorldState` 硬编码了 12 个仅服务于 AI 对齐/存量场景的字段（`reserve`、`floor`、`inflow`、`freedom_deg`、`bottom_healthy`、`self_replay_only` 等），导致物理位移、局部–整体拓扑（`切/拼`）、社会借还契约（`借/还/夺`）和认知隐瞒欺骗（`藏/骗`）无法自然表达。
+3. **求值侧表层关键词作弊（旧 `evaluator.py`）**：
+   - 借助文本拼接与汉语关键词匹配（如扫描 `"可撤"`、`"愈枯"`、`"以小概全"`）决定真值，脱离了 `SemExpr` AST 与真实关系状态转移。
 
-关键对比（同为“取物/用物”而在结构上截然不同）：
-- **`指`（非侵入标定）**：只读纤维区分，不获取边界柄，不改变对象自由度，也不扰动系统演化（`freedom_delta = 0, handle_effect = "none"`）。
-- **`拿`（边界取柄）**：在系统外边界获取可随时放下（`放` / `舍` / `撤`）或移交（`交`）的操作柄，不压缩对象内部后继自由度（`freedom_delta = 0, handle_effect = "acquire", revocable_default = True`）。
-- **`抓`（自由度锁缩）**：越过边界直接攥死对象内部自由度（`freedom_delta = -1, revocable_default = False`），滑向自盲吸锁与不可逆未来丧失。
+因此，`PRC8 v2` 进行彻底重构：
+- **废除 `embodied_verbs.py` 与 `VerbAxis`**，以 [`verb_schemas.py`](verb_schemas.py) 的开放 `GraphOp` 原语 + `VerbSchema` + 不可变 `VerbRegistry` 取而代之；
+- **以开放关系图状态 `RelationalState(entities, attrs, edges, views, transitions)` 取代固定 12 字段 `WorldState`**，支持任意新域与新关系；
+- **求值器严格只走 AST 组合归约与 `RelationalState` 演进，零表层关键词作弊**。
 
 ---
 
-## 三、古典句法变换到真实算子代数的归约（零装饰壳）
+## 二、开放关系动词底座（[`verb_schemas.py`](verb_schemas.py)）
 
-在 [`algebra.py`](algebra.py) 中，所有句法变化必须编译为可求值、可做极性检查与前提消融的真实 `SemExpr`：
+### 2.1 11 个正交 `GraphOp` 图变换原语
+
+所有动词语义均由无领域偏见、纯精确算术（`-B -O` 安全，零 `assert`、零 `float`）的 `GraphOp` 原语组合构成，并在字段中使用角色占位符（`"$agent"`、`"$target"`、`"$recipient"`、`"$means"`、`"$direction"`、`"$domain"`、`"$prop"`、`"$owner"`、`"$observer"`），由情境执行层按实际句法角色动态绑定：
+
+| 原语类别 | `GraphOp` 数据类 | 核心作用 |
+| :--- | :--- | :--- |
+| **实体生命周期** | `AddEntity` / `RemoveEntity` | 增删实体节点 `entities` |
+| **分体–合体拓扑** | `SplitEntity` / `MergeEntities` | 整体切分为部件（`part_of`）或部件合并并累计接缝（`seam_count`） |
+| **关系边演化** | `AddEdge` / `RemoveEdge` | 增删有向关系边 `(rel, src, dst)`（如 `held_by`、`possesses`、`owes`、`observed_by`、`acted_on`） |
+| **基底属性变更** | `SetAttr` / `DeltaAttr` | 设置精确属性或按数值/`delta_role` 增减（禁止 `float`，仅用 `int` / `Fraction`） |
+| **观测者视角分离** | `SetView` | **仅更新 `views[(viewer, target, key)]`，绝不改写基底 `attrs`**（支持 `指/观/察/照/知/识`、`藏/隐`、`骗`） |
+| **迁移权限约束** | `RestrictTransitions` / `AllowTransitions` | 封锁或放行对象上的具名迁移（如 `"free_move"`、`"free_return"`、`"inflow"`） |
+
+### 2.2 去偏见示例与多域表达力
+
+- **零词条褒贬**：`抓` 的图模式仅为 `(AddEdge("held_by", "$target", "$agent"), RestrictTransitions("$target", ("free_move",)))`。当 `$target` 为 `扶手`（且施动者处于失稳风险）时，限制相对位移即产生支撑稳定；当 `$target` 为需要自由迁飞或呼吸的 `鸟` 且不 `放` 时，限制 `free_move` 在情境规则下触发损伤。
+- **非侵入观测与欺骗分离**：`指/观/察/照/知/识` 仅触发 `AddEdge("observed_by", ...)` 与 `SetView(..., "observed", True)`，编译为 `OperatorKind.OBSERVE`；`骗` 以 `Precondition("attr", "$prop", "truth", True, negate=True)` 为前提，并通过 `SetView("$recipient", "$prop", "truth", True)` 在受方视角建立信念而不改变客观真值。
+- **动态词义编译（`compile_verb_definition`）与不可变注册表（`VerbRegistry`）**：任何未入库的新动词或古今定义句（`DEF_EQ`，如 `骗者，使彼以为真而实非真也。` 或 `藏者，使彼不知其实也。`）都可直接编译为 `VerbSchema`，通过 `VerbRegistry.register(schema)` 写时复制生成新注册表，**无需改动编译器核心代码**。
+
+---
+
+## 三、古典句法变换到真实算子代数的归约（[`algebra.py`](algebra.py)）
+
+所有句法变化必须编译为可求值、可做极性检查与前提消融的真实 `SemExpr`：
 
 1. **使动（`make_causative`）→ `OperatorKind.DO_INTERVENE`**：
-   - 显式绑定 `roles = (("agent", agent), ("target", target), ("effect", effect))`，记录因果干预与跨层贯通（`causal_pass_through = True`），并与 `Becoming.mechanism_intervention_underdetermined` 对齐（外部观测不等价于机制干预）。
+   - 显式绑定 `roles = (("agent", agent), ("target", target), ("effect", effect))`，对齐 `Becoming.mechanism_intervention_underdetermined`（外部观测不等价于机制干预）。
 2. **意动（`make_putative`）→ `OperatorKind.PERSPECTIVE`**：
-   - **绝不退化为标签**：在 `args` 中显式分离主体内视角断言 `obs_agent(target) |= view_pred`（`internal_perspective`）与客观基底检验 `target |= view_pred`（`objective_ground`），在 `roles` 暴露 `agent`、`target`、`view`，防止“主体以为如此”偷换“实然如此”。
+   - 在 `args` 中显式分离主体内视角断言 `obs_agent(target) |= view_pred`（`internal_perspective`）与客观基底检验 `target |= view_pred`（`objective_ground`），配合 `SetView` 防止“主体以为如此”偷换“实然如此”。
 3. **名动（`make_noun_unfold`，如“君君”）→ `OperatorKind.UNFOLD`**：
-   - 将名词展开为其构成性关系动力学 `Dyn(noun)`（`OperatorKind.REL`），再作用于 `subject`（`roles = (("role_norm", noun), ("subject", subject))`），表示“承担该名分所要求的边界不变量与供给义务”。
+   - 将名词展开为其构成性关系动力学 `Dyn(noun)`（`OperatorKind.REL`），作用于 `subject`。
 4. **互文（`expand_dist_cross`，如“不以物喜，不以己悲”）→ 双线性 `OperatorKind.AND`**：
-   - 在代数构造阶段彻底展开为笛卡尔积 `subjects × predicates` 上每一对 `(s, p)` 的谓词合取；若 `negated = True`，则对每一对 `(s, p)` 施以 `OperatorKind.NOT` 后再合取。**语法树中绝不残留 `DistCross` 壳节点**。
+   - 在构造阶段直接展开为 `subjects × predicates` 的合取（带极性 `NOT` 时逐项取反），语法树中绝不残留装饰性壳节点。
 5. **重言 `AA`（`make_redup`）→ `OperatorKind.FIXPOINT` / `OperatorKind.QUANT`**：
-   - 按语义模式编译为最大不动点 `gfp`（如“生生”“明明”之持续不变量）、最小不动点 `lfp`（如“渐渐”“步步”之渐进可达闭包）或全称量化 `forall`（如“人人”“事事”）。
+   - 按语义编译为最大不动点 `gfp`、最小不动点 `lfp` 或全称量化 `forall`。
 
 ---
 
@@ -55,34 +69,24 @@
    - `S1`（动力学/结构）、`S2`（有限视窗实证记录）、`S3`（规范性价值提议，如 `生生` 伦理向度）、`U`（孤立引用/读法层，如 `META_QUOTE`）。
    - `join_checked` 禁止 `U` 与任何非 `U` 层混用（抛出 `FirewallError("E-READ-IMPORT", ...)`）。
 2. **模型–世界边界（`验 ⊭`，Rule 2）**：
-   - 常量 `OVERALL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-   - `FW1_WINDOW` 明确有限时域内全通过永不蕴涵永恒前提成立。
+   - `OVERALL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"`；`FW1_WINDOW` 明确有限时域内全通过永不蕴涵永恒前提成立。
 3. **律–义边界（`独 ⊭`，Firewall 2，`polarity_check_fw2`）**：
-   - `SemExpr.__post_init__` 强制 `Stratum.S3` 与 `Stratum.U` 表达式的 `lean_anchors == ()`，违规即抛 `E-FW2-SMUGGLE`。
-   - `polarity_check_fw2` 沿 `NOT` 与 `IMPLIES` 左支追踪极性翻转：拒绝任何正极性 `[S1]/[S2] -> [S3]` 偷渡（`E-FW2-SMUGGLE`），同时允许否定元声明 `¬(S1 -> S3)`（即“律不推义”本身），并拦截任何 `[U]` 流入 `[S1]/[S2]`（`E-READ-IMPORT`）。
+   - `Stratum.S3` 与 `Stratum.U` 强制 `lean_anchors == ()`（`E-FW2-SMUGGLE`），拒绝正极性 `[S1]/[S2] -> [S3]` 偷渡，同时放行否定元声明 `¬(S1 -> S3)`。
 4. **未知字词处理（`UNMAPPED_YET` / `依然未知`）**：
-   - 对尚未录入词库的字，一律保留为 `OperatorKind.UNMAPPED_YET`，严禁按“死字 / 无效填充”静默删除。
+   - `make_verb_expr` 对未登记字词一律输出 `OperatorKind.UNMAPPED_YET`（`meta` 标记 `("status", "依然未知")`），严禁按“死字 / 无效填充”静默删除。
 
 ---
 
 ## 五、已核验的 Lean 定理锚点（仅限 `S1` / `S2` 动态层）
 
-以下锚点均已在仓库 `.lean` 源码中逐一核验名称与命名空间：
+以下锚点均已在仓库 `.lean` 源码中核验名称与命名空间（且仅用于动力学结构本身，绝不向 `S3`/`U` 偷渡，亦不把情境判定写死为词汇偏见）：
 
-- **关系核与模态/不动点（`Becoming.Kernel.Modal`）**：
-  - `Becoming.Kernel.Modal.fiberDecode_exact_iff`、`Becoming.Kernel.Modal.exactSummary_iff_closed_fibers`（`指` / `察` / `照` / `识` 与内部视角纤维分解）
-  - `Becoming.Kernel.Modal.closed_iff_respects`、`Becoming.Kernel.Modal.closed_iff_process_invariant`（`观`、`名动 UNFOLD` 与全称重言）
-  - `Becoming.Kernel.Modal.gfp_fixed`、`Becoming.Kernel.Modal.lfp_fixed`、`Becoming.Kernel.Modal.gfp_step_viability`、`Becoming.Kernel.Modal.postFixed_guardBoxOp_iff`（`AA` 重言不动点与 `动` / `已` 护轨）
-  - `Becoming.Kernel.Diagonal.gap_unsaid`（自反盲区与 `识` / `盲` / `意动` 视角局限）
-- **耗散开放与跨尺度距离（`Becoming.Kernel.DissipativeOpen` / `Enriched` / `OperationalSpace`）**：
-  - `Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le`、`storage_trace_le`、`neutral_pair_gfp_viability`、`Network.pooled_le`、`cyclic_pair_dissipative_invariant`（`开` / `续` / `生` / `扶` / `留`）
-  - `Becoming.Kernel.Enriched.dpi_scale_comp`、`VSimulation.trace_sim`、`VSimulation.absorbing_radius_transfer`、`BoundedRankChain.stabilizes`（`用` / `校` / `移` / `盈`）
-  - `OperationalSpace.PositiveUnitMap.isNonExpansiveDPI`、`OperationalSpace.OperationalChannel.baseDist_dpi`（非扩张观照与通道尺度）
-- **有限窗口边界与因果欠定（`Becoming.PremiseRecognition` / `Becoming` / `Boundary` / `CaptureWorlds` / `BalancedRuin`）**：
-  - `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`、`coarsening_gap_survives_misspec`（`FW1_WINDOW` 与 `观` / `知` / `察`）
-  - `Becoming.Boundary.closure`、`Becoming.Boundary.only_whole`（`拿` / `取` 边界操作）
-  - `Becoming.mechanism_intervention_underdetermined`、`Becoming.causal_underdetermined_of_untaken`、`Becoming.exactCausalMap_exists_iff`（`使动`、`控`、`断`、`移`）
-  - `Becoming.share_rises`、`Becoming.Flow.descent_exhausted`、`Becoming.CaptureWorlds.unsupported_leave_none`、`Becoming.CaptureWorlds.share_rises_of_unsupported`、`Becoming.BalancedRuin.reflection`（`耗` / `枯` / `竭` / `绝` / `亡` / `盈`）
-- **自反吸锁与开放未来（`ConstructiveSynthesis.ReflectiveCapture`）**：
-  - `ConstructiveSynthesis.ReflectiveCapture.stateful_turn_locked`、`self_blinding_coarsening_irreversible`、`self_blinding_trap_core`、`openFuture_lost_under_irreversible_coupling`（`抓` / `束` / `锁` / `闭` / `盲` / `绝`）
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_invariant`、`openFuture_strictly_stronger_than_safety`、`openFuture_preserved_under_revocable_handoff`、`revocableCoupled_return_anchor`、`revocable_coupling_preserves_openFuture`（`拿` / `持` / `放` / `舍` / `交` / `留` / `撤` / `开` / `生` / `反` / `已`）
+- **关系核与模态/不动点（`Becoming.Kernel.Modal` / `Diagonal`）**：
+  - `Becoming.Kernel.Modal.fiberDecode_exact_iff`、`exactSummary_iff_closed_fibers`、`closed_iff_respects`、`closed_iff_process_invariant`
+  - `Becoming.Kernel.Modal.gfp_fixed`、`lfp_fixed`、`gfp_step_viability`、`postFixed_guardBoxOp_iff`
+  - `Becoming.Kernel.Diagonal.gap_unsaid`
+- **运行空间与非扩张观测（`OperationalSpace`）**：
+  - `OperationalSpace.PositiveUnitMap.isNonExpansiveDPI`
+- **有限窗口边界与因果欠定（`Becoming.PremiseRecognition` / `Becoming`）**：
+  - `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`、`coarsening_gap_survives_misspec`
+  - `Becoming.mechanism_intervention_underdetermined`

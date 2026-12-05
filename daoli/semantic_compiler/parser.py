@@ -43,7 +43,13 @@ from .algebra import (
     polarity_check_fw2,
     role_dict,
 )
-from .embodied_verbs import get_verb_spec, make_verb_expr
+from .verb_schemas import (
+    BUILTIN_VERB_SCHEMAS,
+    VerbRegistry,
+    default_verb_registry,
+    get_verb_schema,
+    make_verb_expr,
+)
 from .lexicon import (
     CAUSATIVE_CHANGE_VERBS,
     GRADABLE_PUTATIVE_ADJS,
@@ -134,6 +140,9 @@ _SCOPE_FROM_GLYPH: dict[str, str] = {
 }
 
 _POSSESSIVE_PRONOUNS = frozenset({"吾", "其", "己", "我", "他", "此", "彼", "厥"})
+_DIRECTION_GLYPHS = frozenset({"向外", "向内"})
+_ASPECT_ADVERBS = frozenset({"复", "渐", "仍"})
+_RECIPIENT_CANDIDATES = frozenset({"甲", "乙", "人", "民", "彼", "他", "我", "己", "君", "臣", "父", "子"})
 
 
 def _join_taint(a: Taint, b: Taint) -> Taint:
@@ -224,6 +233,23 @@ def _expr_contains_stratum(expr: SemExpr, target: Stratum) -> bool:
 # Stage 1: Segmentation & Lexicon Resolution
 # ---------------------------------------------------------------------------
 
+def _registry_verb_entry(token: str, registry: VerbRegistry | None) -> LexEntry | None:
+    """Synthesize a LexEntry for a verb registered in ``registry`` but absent from LEXICON."""
+    if registry is None:
+        return None
+    schema = get_verb_schema(token, registry=registry)
+    if schema is None:
+        return None
+    return LexEntry(
+        glyph=token,
+        category="VERB_ACTION",
+        fiber="EmbodiedVerb",
+        erlangen="G3_DYN",
+        stratum=Stratum.S1,
+        senses=({"sense": "registered_verb", "gloss": schema.summary_zh or token},),
+    )
+
+
 def _segment_clause(
     clause_text: str,
     base_offset: int,
@@ -231,14 +257,18 @@ def _segment_clause(
     full_text: str,
     context_school: str | None,
     custom_lexicon: dict[str, LexEntry] | None,
+    registry: VerbRegistry | None,
     ambiguities: list[dict[str, Any]],
     seen_amb_keys: set[tuple[str, str]],
     unmapped_glyphs: list[str],
     diagnostics: list[ParseDiagnostic],
 ) -> list[_Tok]:
-    custom_multi: tuple[str, ...] = ()
+    extra_multi: list[str] = []
     if custom_lexicon:
-        custom_multi = tuple(sorted((k for k in custom_lexicon if len(k) > 1), key=len, reverse=True))
+        extra_multi.extend(k for k in custom_lexicon if len(k) > 1)
+    if registry is not None:
+        extra_multi.extend(k for k in registry.names() if len(k) > 1 and k not in extra_multi)
+    custom_multi = tuple(sorted(extra_multi, key=len, reverse=True))
     multi_candidates = custom_multi + MULTI_WORD_LEXEMES
 
     tokens: list[_Tok] = []
@@ -286,6 +316,10 @@ def _segment_clause(
                 context_school=context_school,
                 custom_lexicon=custom_lexicon,
             )
+            if entry.category == "UNMAPPED_YET":
+                reg_entry = _registry_verb_entry(matched_multi, registry)
+                if reg_entry is not None:
+                    entry = reg_entry
             entry, amb = disambiguate_with_context(
                 entry, context_text=full_text, context_school=context_school
             )
@@ -308,6 +342,10 @@ def _segment_clause(
             context_school=context_school,
             custom_lexicon=custom_lexicon,
         )
+        if entry.category == "UNMAPPED_YET":
+            reg_entry = _registry_verb_entry(ch, registry)
+            if reg_entry is not None:
+                entry = reg_entry
         span = (base_offset + i, base_offset + i + 1)
 
         # Bare `当` FW2 dual-position check
@@ -422,16 +460,21 @@ def _build_verb_node(
     *,
     agent: SemExpr | None = None,
     target: SemExpr | None = None,
+    recipient: SemExpr | None = None,
     means: SemExpr | None = None,
+    direction: SemExpr | None = None,
     domain: SemExpr | None = None,
     restrict_only: bool = False,
     strong_force: bool = False,
     modal_tag: str | None = None,
+    adverb_tag: str | None = None,
+    aspect_tag: str | None = None,
     explicit_scope: str | None = None,
+    registry: VerbRegistry | None = None,
 ) -> SemExpr:
     glyph = verb_tok.entry.glyph
     taint = _taint_for_entry(verb_tok.entry)
-    for item in (agent, target, means, domain):
+    for item in (agent, target, recipient, means, direction, domain):
         if item is not None:
             taint = _join_taint(taint, item.taint)
 
@@ -440,6 +483,7 @@ def _build_verb_node(
         or _infer_scope_from_expr(target)
         or _infer_scope_from_expr(means)
         or _infer_scope_from_expr(agent)
+        or _infer_scope_from_expr(direction)
         or _SCOPE_FROM_GLYPH.get(glyph)
     )
 
@@ -450,22 +494,32 @@ def _build_verb_node(
         extra_meta.append(("school", verb_tok.entry.senses[0]["school"]))
     if scope is not None:
         extra_meta.append(("scope", scope))
+    if direction is not None:
+        extra_meta.append(("direction", direction.label))
     if restrict_only:
         extra_meta.append(("restrict_only", True))
     if strong_force:
         extra_meta.append(("strong_force", True))
     if modal_tag is not None:
         extra_meta.append(("modal", modal_tag))
+    if adverb_tag is not None:
+        extra_meta.append(("adverb", adverb_tag))
+    if aspect_tag is not None:
+        extra_meta.append(("aspect", aspect_tag))
 
-    # Delegate to embodied_verbs when glyph is registered there
-    spec = get_verb_spec(glyph)
-    if spec is not None:
+    # Delegate to verb_schemas when glyph is registered there
+    schema = get_verb_schema(glyph, registry=registry)
+    if schema is not None and not (verb_tok.entry.category == "CARRIER" and glyph == "止"):
         base = make_verb_expr(
             glyph,
             agent=agent,
             target=target,
+            recipient=recipient,
             means=means,
-            context=domain,
+            direction=direction,
+            domain=domain,
+            registry=registry,
+            extra_meta=tuple(extra_meta),
         )
         if base.kind == OperatorKind.DO_INTERVENE and glyph in _VERB_EFFECT_KINDS:
             extra_meta.append(("effect_kind", _VERB_EFFECT_KINDS[glyph]))
@@ -512,9 +566,15 @@ def _build_verb_node(
     if target is not None:
         roles.append(("target", target))
         args.append(target)
+    if recipient is not None:
+        roles.append(("recipient", recipient))
+        args.append(recipient)
     if means is not None:
         roles.append(("means", means))
         args.append(means)
+    if direction is not None:
+        roles.append(("direction", direction))
+        args.append(direction)
     if domain is not None:
         roles.append(("domain", domain))
         args.append(domain)
@@ -529,7 +589,7 @@ def _build_verb_node(
     )
 
 
-def _parse_np(toks: list[_Tok]) -> SemExpr:
+def _parse_np(toks: list[_Tok], *, registry: VerbRegistry | None = None) -> SemExpr:
     """Parse a nominal / modifier / genitive / nominalized phrase."""
     if not toks:
         return SemExpr(OperatorKind.CARRIER, "空", taint=Taint.clean_s1())
@@ -552,7 +612,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
 
     # `所 + VP` (codomain / patient nominalization)
     if toks[0].entry.glyph in ("所", "攸") and len(toks) >= 2:
-        inner = _parse_clause_tokens(toks[1:])
+        inner = _parse_clause_tokens(toks[1:], registry=registry)
         return SemExpr(
             kind=OperatorKind.REIFY,
             label="所" + inner.label,
@@ -564,7 +624,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
 
     # `VP + 者` (agentive nominalization, when not clause-level topic marker)
     if toks[-1].entry.glyph == "者" and len(toks) >= 2:
-        inner = _parse_clause_tokens(toks[:-1])
+        inner = _parse_clause_tokens(toks[:-1], registry=registry)
         return SemExpr(
             kind=OperatorKind.REIFY,
             label=inner.label + "者",
@@ -577,8 +637,8 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
     # `A 之 B` (genitive / relational modification, split at rightmost `之`)
     for idx in range(len(toks) - 1, 0, -1):
         if toks[idx].entry.glyph == "之" and idx + 1 < len(toks):
-            left = _parse_np(toks[:idx])
-            right = _parse_np(toks[idx + 1:])
+            left = _parse_np(toks[:idx], registry=registry)
+            right = _parse_np(toks[idx + 1:], registry=registry)
             taint = _join_taint(left.taint, right.taint)
             scope = _infer_scope_from_expr(right) or _infer_scope_from_expr(left)
             meta: tuple[tuple[str, Any], ...] = (("particle", "之"),)
@@ -596,7 +656,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
     # `其/吾 + X` (possessive pronoun + head)
     if toks[0].entry.glyph in _POSSESSIVE_PRONOUNS and len(toks) >= 2:
         owner = _atom_from_tok(toks[0])
-        head = _parse_np(toks[1:])
+        head = _parse_np(toks[1:], registry=registry)
         taint = _join_taint(owner.taint, head.taint)
         scope = _infer_scope_from_expr(head) or _infer_scope_from_expr(owner)
         meta = (("particle", toks[0].entry.glyph),)
@@ -616,7 +676,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
         neg_glyph = toks[0].entry.glyph
         if toks[0].raw == "非常" or (neg_glyph == "非" and len(toks) >= 2 and toks[1].entry.glyph == "常"):
             rest_toks = toks[1:] if toks[0].raw == "非常" else toks[2:]
-            target = _parse_np(rest_toks) if rest_toks else SemExpr(OperatorKind.CARRIER, "道", taint=Taint.clean_s1())
+            target = _parse_np(rest_toks, registry=registry) if rest_toks else SemExpr(OperatorKind.CARRIER, "道", taint=Taint.clean_s1())
             pred = SemExpr(OperatorKind.PRED, "常", args=(target,), roles=(("target", target),), taint=target.taint)
             return SemExpr(
                 kind=OperatorKind.NOT,
@@ -625,7 +685,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
                 taint=pred.taint,
                 meta=(("neg_kind", "not_eternal"),),
             )
-        inner = _parse_np(toks[1:])
+        inner = _parse_np(toks[1:], registry=registry)
         return SemExpr(
             kind=OperatorKind.NOT,
             label=neg_glyph,
@@ -634,7 +694,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
         )
 
     if toks[0].raw == "非常":
-        target = _parse_np(toks[1:])
+        target = _parse_np(toks[1:], registry=registry)
         pred = SemExpr(OperatorKind.PRED, "常", args=(target,), roles=(("target", target),), taint=target.taint)
         return SemExpr(
             kind=OperatorKind.NOT,
@@ -656,7 +716,7 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
         )
 
     mod = _atom_from_tok(toks[0])
-    head = _parse_np(toks[1:])
+    head = _parse_np(toks[1:], registry=registry)
     taint = _join_taint(mod.taint, head.taint)
     scope = _infer_scope_from_expr(head) or _infer_scope_from_expr(mod)
     meta = (("modifier", mod.label),)
@@ -672,8 +732,8 @@ def _parse_np(toks: list[_Tok]) -> SemExpr:
     )
 
 
-def _is_verb_like(tok: _Tok) -> bool:
-    return tok.entry.category in (
+def _is_verb_like(tok: _Tok, registry: VerbRegistry | None = None) -> bool:
+    if tok.entry.category in (
         "VERB_ACTION",
         "OBSERVE",
         "DO_INTERVENE",
@@ -681,7 +741,11 @@ def _is_verb_like(tok: _Tok) -> bool:
         "VERB_PUTATIVE",
         "VERB_COPULA",
         "VERB_SMUGGLE",
-    )
+    ):
+        return True
+    if tok.entry.category == "CARRIER" and tok.entry.glyph == "止":
+        return False
+    return get_verb_schema(tok.entry.glyph, registry=registry) is not None
 
 
 def _split_top_level_token(toks: list[_Tok], glyph_set: frozenset[str]) -> int | None:
@@ -689,6 +753,52 @@ def _split_top_level_token(toks: list[_Tok], glyph_set: frozenset[str]) -> int |
         if idx > 0 and idx + 1 < len(toks) and t.entry.glyph in glyph_set:
             return idx
     return None
+
+
+def _find_clause_conj_split(toks: list[_Tok]) -> int | None:
+    """Find top-level `而`/`且`/`以及` split index, skipping directional `V 而 向外/向内`."""
+    n = len(toks)
+    for idx, t in enumerate(toks):
+        if idx <= 0 or idx + 1 >= n:
+            continue
+        if t.entry.glyph not in ("而", "且", "以及"):
+            continue
+        if (
+            t.entry.glyph == "而"
+            and toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+            and (idx + 2 == n or toks[idx + 2].entry.glyph == "于")
+        ):
+            continue
+        return idx
+    return None
+
+
+def _is_inferential_tui(
+    toks: list[_Tok],
+    tui_idx: int,
+    *,
+    context_school: str | None = None,
+) -> bool:
+    """Distinguish FW2 inferential `推` (`律推义`) from physical `推` (`推而向外`, `甲推乙`)."""
+    if tui_idx + 1 >= len(toks):
+        return False
+    if context_school in ("entails", "fw2", "logic"):
+        return True
+    negated = tui_idx > 0 and toks[tui_idx - 1].entry.glyph in ("不", "非", "未")
+    subj_end = tui_idx - 1 if negated else tui_idx
+    subj_toks = toks[:subj_end]
+    obj_toks = toks[tui_idx + 1:]
+    if subj_toks and subj_toks[0].entry.glyph in ("从", "由"):
+        return True
+    if any(
+        t.entry.stratum is Stratum.S3
+        or t.entry.category in ("VALUATION", "ORIENTATION", "MODAL_DEONTIC")
+        for t in obj_toks
+    ):
+        return True
+    if any(t.entry.glyph == "律" for t in subj_toks):
+        return True
+    return False
 
 
 def _try_reduplication_or_noun_unfold(toks: list[_Tok]) -> SemExpr | None:
@@ -744,7 +854,12 @@ def _try_reduplication_or_noun_unfold(toks: list[_Tok]) -> SemExpr | None:
     return None
 
 
-def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
+def _parse_clause_tokens(
+    toks: list[_Tok],
+    *,
+    registry: VerbRegistry | None = None,
+    context_school: str | None = None,
+) -> SemExpr:
     """Compositional parser for a single clause (no commas)."""
     if not toks:
         return SemExpr(OperatorKind.CARRIER, "空", taint=Taint.clean_s1())
@@ -762,17 +877,25 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     if trailing_particle in ("也", "矣"):
         zhe_idx = _split_top_level_token(toks, frozenset({"者"}))
         if zhe_idx is not None:
-            lhs = _parse_clause_tokens(toks[:zhe_idx])
+            lhs_toks = toks[:zhe_idx]
+            if len(lhs_toks) == 1 and not lhs_toks[0].is_unmapped:
+                lhs = SemExpr(
+                    kind=OperatorKind.CARRIER,
+                    label=lhs_toks[0].entry.glyph,
+                    taint=_taint_for_entry(lhs_toks[0].entry),
+                )
+            else:
+                lhs = _parse_clause_tokens(lhs_toks, registry=registry, context_school=context_school)
             rhs_toks = toks[zhe_idx + 1:]
             if rhs_toks and rhs_toks[0].entry.glyph == "非" and len(rhs_toks) > 1:
-                rhs = _parse_clause_tokens(rhs_toks[1:])
+                rhs = _parse_clause_tokens(rhs_toks[1:], registry=registry, context_school=context_school)
                 return SemExpr(
                     kind=OperatorKind.NOT,
                     label="非",
                     args=(SemExpr(OperatorKind.DEF_EQ, "者也", args=(lhs, rhs), taint=_join_taint(lhs.taint, rhs.taint)),),
                     taint=_join_taint(lhs.taint, rhs.taint),
                 )
-            rhs = _parse_clause_tokens(rhs_toks)
+            rhs = _parse_clause_tokens(rhs_toks, registry=registry, context_school=context_school)
             return SemExpr(
                 kind=OperatorKind.DEF_EQ,
                 label="者也",
@@ -784,8 +907,8 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     # 3. Single-clause `当且仅当` / `当@iff` (IFF)
     iff_idx = _split_top_level_token(toks, frozenset({"当且仅当", "当@即", "当@iff"}))
     if iff_idx is not None:
-        lhs = _parse_clause_tokens(toks[:iff_idx])
-        rhs = _parse_clause_tokens(toks[iff_idx + 1:])
+        lhs = _parse_clause_tokens(toks[:iff_idx], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(toks[iff_idx + 1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.IFF,
             label="当且仅当",
@@ -797,8 +920,8 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     if toks[0].entry.glyph == "非" and len(toks) >= 4 and toks[1].entry.glyph == "若":
         then_idx = _split_top_level_token(toks[2:], frozenset({"则", "即"}))
         if then_idx is not None:
-            ante = _parse_clause_tokens(toks[2:2 + then_idx])
-            cons = _parse_clause_tokens(toks[2 + then_idx + 1:])
+            ante = _parse_clause_tokens(toks[2:2 + then_idx], registry=registry, context_school=context_school)
+            cons = _parse_clause_tokens(toks[2 + then_idx + 1:], registry=registry, context_school=context_school)
             imp = SemExpr(
                 kind=OperatorKind.IMPLIES,
                 label="若则",
@@ -813,18 +936,32 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
                 meta=(("fw2_meta_denial", True),),
             )
 
+    # 4b. Single-clause `非 A 即 B` ("either A or B" disjunction, distinct from `X 即 Y`)
+    if toks[0].entry.glyph == "非" and toks[0].raw != "非常":
+        ji_idx = _split_top_level_token(toks[1:], frozenset({"即"}))
+        if ji_idx is not None:
+            lhs = _parse_clause_tokens(toks[1:1 + ji_idx], registry=registry, context_school=context_school)
+            rhs = _parse_clause_tokens(toks[1 + ji_idx + 1:], registry=registry, context_school=context_school)
+            return SemExpr(
+                kind=OperatorKind.OR,
+                label="非…即…",
+                args=(lhs, rhs),
+                taint=_join_taint(lhs.taint, rhs.taint),
+                meta=(("connective", "非即"),),
+            )
+
     # 5. Single-clause `若 X 则 Y` / `X 则 Y` / `X 即 Y` / `无 X 即 Y`
     has_ruo = toks[0].entry.glyph == "若" and toks[0].entry.category == "PARTICLE_COND"
     cond_toks = toks[1:] if has_ruo else toks
     cond_idx = _split_top_level_token(cond_toks, frozenset({"则", "即"}))
     if cond_idx is not None:
-        ante = _parse_clause_tokens(cond_toks[:cond_idx])
+        ante = _parse_clause_tokens(cond_toks[:cond_idx], registry=registry, context_school=context_school)
         cons_toks = cond_toks[cond_idx + 1:]
         modal_nec = False
         if cons_toks and cons_toks[0].entry.glyph == "必" and len(cons_toks) > 1:
             modal_nec = True
             cons_toks = cons_toks[1:]
-        cons = _parse_clause_tokens(cons_toks)
+        cons = _parse_clause_tokens(cons_toks, registry=registry, context_school=context_school)
         conn = cond_toks[cond_idx].entry.glyph
         kind = OperatorKind.IFF if conn == "当@即" else OperatorKind.IMPLIES
         meta_imp: tuple[tuple[str, Any], ...] = (("connective", conn),)
@@ -841,8 +978,8 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     # 6. Single-clause `X 不如 Y`
     comp_idx = _split_top_level_token(toks, frozenset({"不如"}))
     if comp_idx is not None:
-        lhs = _parse_clause_tokens(toks[:comp_idx])
-        rhs = _parse_clause_tokens(toks[comp_idx + 1:])
+        lhs = _parse_clause_tokens(toks[:comp_idx], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(toks[comp_idx + 1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.COMPARE,
             label="不如",
@@ -857,11 +994,11 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     if len(esc_positions) >= 2:
         p1, p2 = esc_positions[0], esc_positions[1]
         if p1 + 1 < p2 and p2 + 1 < len(toks):
-            a_expr = _parse_clause_tokens(toks[p1 + 1:p2])
-            b_expr = _parse_clause_tokens(toks[p2 + 1:])
+            a_expr = _parse_clause_tokens(toks[p1 + 1:p2], registry=registry, context_school=context_school)
+            b_expr = _parse_clause_tokens(toks[p2 + 1:], registry=registry, context_school=context_school)
             taint = _join_taint(a_expr.taint, b_expr.taint)
             if p1 > 0:
-                subj = _parse_np(toks[:p1])
+                subj = _parse_np(toks[:p1], registry=registry)
                 taint = _join_taint(subj.taint, taint)
             return SemExpr(
                 kind=OperatorKind.FIXPOINT,
@@ -871,11 +1008,11 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
                 meta=(("escalation", True), ("frame", "愈A愈B")),
             )
 
-    # 8. Single-clause `或` / `而` / `且` coordination
+    # 8. Single-clause `或` / `而` / `且` coordination (skipping `V 而 向外/向内`)
     or_idx = _split_top_level_token(toks, frozenset({"或"}))
     if or_idx is not None:
-        lhs = _parse_clause_tokens(toks[:or_idx])
-        rhs = _parse_clause_tokens(toks[or_idx + 1:])
+        lhs = _parse_clause_tokens(toks[:or_idx], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(toks[or_idx + 1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.OR,
             label="或",
@@ -883,10 +1020,10 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             taint=_join_taint(lhs.taint, rhs.taint),
         )
 
-    conj_idx = _split_top_level_token(toks, frozenset({"而", "且", "以及"}))
+    conj_idx = _find_clause_conj_split(toks)
     if conj_idx is not None:
-        lhs = _parse_clause_tokens(toks[:conj_idx])
-        rhs = _parse_clause_tokens(toks[conj_idx + 1:])
+        lhs = _parse_clause_tokens(toks[:conj_idx], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(toks[conj_idx + 1:], registry=registry, context_school=context_school)
         conn_g = toks[conj_idx].entry.glyph
         return SemExpr(
             kind=OperatorKind.AND,
@@ -905,7 +1042,7 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     if len(toks) >= 3 and toks[0].entry.glyph == toks[1].entry.glyph:
         head_redup = _try_reduplication_or_noun_unfold(toks[:2])
         if head_redup is not None:
-            tail = _parse_clause_tokens(toks[2:])
+            tail = _parse_clause_tokens(toks[2:], registry=registry, context_school=context_school)
             return SemExpr(
                 kind=OperatorKind.AND,
                 label=f"{head_redup.label}·{tail.label}",
@@ -916,14 +1053,14 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
 
     # 10. `推` inferential smuggling / meta-denial (`律推义`, `律不推义`, `从律推愿`)
     tui_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "推"), None)
-    if tui_idx is not None and tui_idx + 1 < len(toks):
+    if tui_idx is not None and _is_inferential_tui(toks, tui_idx, context_school=context_school):
         negated_tui = tui_idx > 0 and toks[tui_idx - 1].entry.glyph in ("不", "非", "未")
         subj_end = tui_idx - 1 if negated_tui else tui_idx
         subj_toks = toks[:subj_end]
         if subj_toks and subj_toks[0].entry.glyph in ("从", "由"):
             subj_toks = subj_toks[1:]
-        subj_expr = _parse_np(subj_toks) if subj_toks else SemExpr(OperatorKind.CARRIER, "律", taint=Taint.clean_s1())
-        obj_expr = _parse_np(toks[tui_idx + 1:])
+        subj_expr = _parse_np(subj_toks, registry=registry) if subj_toks else SemExpr(OperatorKind.CARRIER, "律", taint=Taint.clean_s1())
+        obj_expr = _parse_np(toks[tui_idx + 1:], registry=registry)
         imp = SemExpr(
             kind=OperatorKind.IMPLIES,
             label="推",
@@ -945,7 +1082,7 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     # 11. Deontic FW2 modals (`勿`, `应`, `宜`, `欲`, `敢`, `当@应`) & temporal `当@今`
     if toks[0].entry.category == "MODAL_DEONTIC":
         m_tok = toks[0]
-        body = _parse_clause_tokens(toks[1:]) if len(toks) > 1 else SemExpr(OperatorKind.CARRIER, "行", taint=Taint.clean_s1())
+        body = _parse_clause_tokens(toks[1:], registry=registry, context_school=context_school) if len(toks) > 1 else SemExpr(OperatorKind.CARRIER, "行", taint=Taint.clean_s1())
         if m_tok.entry.glyph == "勿":
             body = SemExpr(OperatorKind.NOT, "勿", args=(body,), taint=body.taint)
         return SemExpr(
@@ -959,8 +1096,8 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     # Pre-verbal `当@应` after subject (e.g. `律当@应守之`)
     dang_deontic_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph in ("当@应", "当@deontic")), None)
     if dang_deontic_idx is not None and dang_deontic_idx > 0 and dang_deontic_idx + 1 < len(toks):
-        subj_expr = _parse_np(toks[:dang_deontic_idx])
-        body_expr = _parse_clause_tokens(toks[dang_deontic_idx + 1:])
+        subj_expr = _parse_np(toks[:dang_deontic_idx], registry=registry)
+        body_expr = _parse_clause_tokens(toks[dang_deontic_idx + 1:], registry=registry, context_school=context_school)
         offer = SemExpr(
             kind=OperatorKind.FW2_OFFER,
             label="当@应",
@@ -980,7 +1117,7 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
     dang_now_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph in ("当@今", "当@now")), None)
     if dang_now_idx is not None:
         cleaned = toks[:dang_now_idx] + toks[dang_now_idx + 1:]
-        inner_now = _parse_clause_tokens(cleaned)
+        inner_now = _parse_clause_tokens(cleaned, registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.RESTRICT,
             label=f"今·{inner_now.label}",
@@ -990,9 +1127,9 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             meta=(("temporal", "now"),),
         )
 
-    # 12. Leading existential / copular negation (`无 X`, `非 X`)
+    # 12. Leading existential / copular negation (`无 X`, `非 X`) & infix `Subj 非 Pred` (`实非真`)
     if toks[0].entry.glyph in ("无", "靡", "罔", "蔑") and len(toks) >= 2:
-        inner = _parse_clause_tokens(toks[1:])
+        inner = _parse_clause_tokens(toks[1:], registry=registry, context_school=context_school)
         exists_expr = SemExpr(
             OperatorKind.QUANT,
             "exists",
@@ -1009,13 +1146,58 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         )
 
     if toks[0].entry.glyph in ("非", "匪") and toks[0].raw != "非常" and len(toks) >= 2:
-        inner = _parse_clause_tokens(toks[1:])
+        inner = _parse_clause_tokens(toks[1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.NOT,
             label="非",
             args=(inner,),
             taint=inner.taint,
         )
+
+    if len(toks) >= 3:
+        fei_idx = next(
+            (
+                j
+                for j in range(1, len(toks) - 1)
+                if toks[j].entry.glyph in ("非", "匪") and toks[j].raw != "非常"
+            ),
+            None,
+        )
+        if fei_idx is not None and not any(_is_verb_like(t, registry=registry) for t in toks[:fei_idx]):
+            subj_expr = _parse_np(toks[:fei_idx], registry=registry)
+            pred_toks = toks[fei_idx + 1:]
+            if len(pred_toks) == 1 and pred_toks[0].entry.category in ("PROPERTY", "PRED"):
+                pred_expr = SemExpr(
+                    kind=OperatorKind.PRED,
+                    label=pred_toks[0].entry.glyph,
+                    args=(subj_expr,),
+                    roles=(("target", subj_expr),),
+                    taint=subj_expr.taint,
+                )
+            else:
+                rhs_expr = _parse_clause_tokens(pred_toks, registry=registry, context_school=context_school)
+                if rhs_expr.kind is OperatorKind.PRED and not rhs_expr.args:
+                    pred_expr = SemExpr(
+                        kind=OperatorKind.PRED,
+                        label=rhs_expr.label,
+                        args=(subj_expr,),
+                        roles=(("target", subj_expr),),
+                        taint=_join_taint(subj_expr.taint, rhs_expr.taint),
+                    )
+                else:
+                    pred_expr = SemExpr(
+                        kind=OperatorKind.DEF_EQ,
+                        label="是",
+                        args=(subj_expr, rhs_expr),
+                        taint=_join_taint(subj_expr.taint, rhs_expr.taint),
+                    )
+            return SemExpr(
+                kind=OperatorKind.NOT,
+                label="非",
+                args=(pred_expr,),
+                roles=(("inner", pred_expr),),
+                taint=pred_expr.taint,
+            )
 
     # 13. `N 可 N` / `N 可 V` (expressibility modal, e.g. `道可道`, `名可名`, `亦可撤`)
     ke_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "可"), None)
@@ -1026,15 +1208,16 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         if subj_toks and subj_toks[0].entry.glyph in ("亦", "仍", "乃", "皆"):
             adverb_tag = subj_toks[0].entry.glyph
             subj_toks = subj_toks[1:]
-        subj_expr = _parse_np(subj_toks) if subj_toks else None
+        subj_expr = _parse_np(subj_toks, registry=registry) if subj_toks else None
         act_tok = toks[ke_idx + 1]
         obj_toks = toks[ke_idx + 2:]
-        obj_expr = _parse_np(obj_toks) if obj_toks else subj_expr
+        obj_expr = _parse_np(obj_toks, registry=registry) if obj_toks else subj_expr
         act_expr = _build_verb_node(
             act_tok,
             agent=None,
             target=obj_expr,
             modal_tag="可",
+            registry=registry,
         )
         if adverb_tag is not None:
             act_expr = replace(act_expr, meta=_merge_meta(act_expr.meta, (("adverb", adverb_tag),)))
@@ -1052,20 +1235,61 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             return SemExpr(OperatorKind.NOT, "不可", args=(act_expr,), taint=act_expr.taint)
         return act_expr
 
-    # 14. `意动` (Putative: `以 A 为 B`, `以为 B`, `老吾老`, `小天下`)
-    # 14a: `[Agent?] 以 A 为 B`
+    # 14. `使动` (Explicit `使/令`: `[Agent?] 使/令 Target Effect`)
+    # Placed before `意动` (`以为` / `以…为…`) so `使彼以为真` compiles to `DO_INTERVENE(..., effect=PERSPECTIVE(...))`.
+    caus_idx = next((idx for idx, t in enumerate(toks) if t.entry.category == "VERB_CAUS"), None)
+    if caus_idx is not None and caus_idx + 1 < len(toks):
+        neg_caus = caus_idx > 0 and toks[caus_idx - 1].entry.glyph in ("不", "非", "未")
+        agent_toks = toks[:caus_idx - 1] if neg_caus else toks[:caus_idx]
+        agent_expr = _parse_np(agent_toks, registry=registry) if agent_toks else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
+        rest = toks[caus_idx + 1:]
+        # Split target vs effect at first verb-like token after target
+        split_at = None
+        for j in range(1, len(rest)):
+            if _is_verb_like(rest[j], registry=registry) or rest[j].entry.category in ("PROPERTY", "NEG"):
+                split_at = j
+                break
+        if split_at is not None:
+            target_expr = _parse_np(rest[:split_at], registry=registry)
+            if rest[split_at].entry.glyph == "以为" and split_at + 1 < len(rest):
+                view_expr = _parse_np(rest[split_at + 1:], registry=registry)
+                effect_expr = make_putative(
+                    target_expr,
+                    SemExpr(OperatorKind.CARRIER, "此", taint=Taint.clean_s1()),
+                    view_expr,
+                    verb="以为",
+                )
+            else:
+                effect_expr = _parse_clause_tokens(rest[split_at:], registry=registry, context_school=context_school)
+        else:
+            target_expr = _parse_np(rest, registry=registry)
+            effect_expr = SemExpr(OperatorKind.VERB_ACTION, "动", taint=Taint.clean_s1())
+        caus_expr = make_causative(agent_expr, target_expr, effect_expr, verb=toks[caus_idx].entry.glyph)
+        if neg_caus:
+            return SemExpr(OperatorKind.NOT, "不", args=(caus_expr,), taint=caus_expr.taint)
+        return caus_expr
+
+    # 15. `意动` (Putative: `以 A 为 B`, `以为 B`, `老吾老`, `小天下`)
+    # 15a: `[Agent?] 以 A 为 B`
     yi_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "以"), None)
     wei_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "为"), None)
     if yi_idx is not None and wei_idx is not None and yi_idx + 1 < wei_idx and wei_idx + 1 < len(toks):
-        agent_expr = _parse_np(toks[:yi_idx]) if yi_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
-        target_expr = _parse_np(toks[yi_idx + 1:wei_idx])
-        view_expr = _parse_np(toks[wei_idx + 1:])
+        agent_expr = _parse_np(toks[:yi_idx], registry=registry) if yi_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
+        target_expr = _parse_np(toks[yi_idx + 1:wei_idx], registry=registry)
+        view_expr = _parse_np(toks[wei_idx + 1:], registry=registry)
         return make_putative(agent_expr, target_expr, view_expr, verb="以为")
 
-    # 14a-bis: Equational / definitional copula `LHS 为 RHS` (e.g. `止戈为武`, `蛙为鹑`)
+    # 15a-bis: Equational / definitional copula `LHS 为 RHS` (e.g. `止戈为武`, `蛙为鹑`; strip leading `仍`/`亦`/`已` aspect marker)
     if wei_idx is not None and yi_idx is None and 0 < wei_idx < len(toks) - 1:
-        lhs_expr = _parse_clause_tokens(toks[:wei_idx])
-        rhs_expr = _parse_clause_tokens(toks[wei_idx + 1:])
+        lhs_toks_w = toks[:wei_idx]
+        if lhs_toks_w and lhs_toks_w[0].entry.glyph in ("仍", "亦", "已", "渐"):
+            aspect_w = lhs_toks_w[0].entry.glyph
+            lhs_toks_w = lhs_toks_w[1:]
+            if not lhs_toks_w:
+                rhs_only = _parse_clause_tokens(toks[wei_idx + 1:], registry=registry, context_school=context_school)
+                return replace(rhs_only, meta=_merge_meta(rhs_only.meta, (("aspect", aspect_w),)))
+        lhs_expr = _parse_clause_tokens(lhs_toks_w, registry=registry, context_school=context_school)
+        rhs_expr = _parse_clause_tokens(toks[wei_idx + 1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.DEF_EQ,
             label="为",
@@ -1074,14 +1298,14 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             meta=(("copula", "为"),),
         )
 
-    # 14b: `[Agent?] 以为 B`
+    # 15b: `[Agent?] 以为 B`
     yiwei_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "以为"), None)
     if yiwei_idx is not None and yiwei_idx + 1 < len(toks):
-        agent_expr = _parse_np(toks[:yiwei_idx]) if yiwei_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
-        view_expr = _parse_np(toks[yiwei_idx + 1:])
+        agent_expr = _parse_np(toks[:yiwei_idx], registry=registry) if yiwei_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
+        view_expr = _parse_np(toks[yiwei_idx + 1:], registry=registry)
         return make_putative(agent_expr, SemExpr(OperatorKind.CARRIER, "此", taint=Taint.clean_s1()), view_expr, verb="以为")
 
-    # 14c: `Adj + Possessive + Noun` or `Adj + Carrier` (e.g. `老吾老`, `幼吾幼`, `小天下`, `重其本`)
+    # 15c: `Adj + Possessive + Noun` or `Adj + Carrier` (e.g. `老吾老`, `幼吾幼`, `小天下`, `重其本`)
     if (
         len(toks) >= 2
         and toks[0].entry.glyph in GRADABLE_PUTATIVE_ADJS
@@ -1090,46 +1314,25 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         adj_tok = toks[0]
         if toks[1].entry.glyph in _POSSESSIVE_PRONOUNS and len(toks) >= 3:
             agent_expr = _atom_from_tok(toks[1])
-            target_expr = _parse_np(toks[1:])
+            target_expr = _parse_np(toks[1:], registry=registry)
         else:
             agent_expr = SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
-            target_expr = _parse_np(toks[1:])
+            target_expr = _parse_np(toks[1:], registry=registry)
         view_expr = _atom_from_tok(adj_tok)
         return make_putative(agent_expr, target_expr, view_expr, verb=adj_tok.entry.glyph)
 
-    # 15. `使动` (Explicit `使/令`: `[Agent?] 使/令 Target Effect`)
-    caus_idx = next((idx for idx, t in enumerate(toks) if t.entry.category == "VERB_CAUS"), None)
-    if caus_idx is not None and caus_idx + 1 < len(toks):
-        neg_caus = caus_idx > 0 and toks[caus_idx - 1].entry.glyph in ("不", "非", "未")
-        agent_toks = toks[:caus_idx - 1] if neg_caus else toks[:caus_idx]
-        agent_expr = _parse_np(agent_toks) if agent_toks else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
-        rest = toks[caus_idx + 1:]
-        # Split target vs effect at first verb-like token after target
-        split_at = None
-        for j in range(1, len(rest)):
-            if _is_verb_like(rest[j]) or rest[j].entry.category in ("PROPERTY", "NEG"):
-                split_at = j
-                break
-        if split_at is not None:
-            target_expr = _parse_np(rest[:split_at])
-            effect_expr = _parse_clause_tokens(rest[split_at:])
-        else:
-            target_expr = _parse_np(rest)
-            effect_expr = SemExpr(OperatorKind.VERB_ACTION, "动", taint=Taint.clean_s1())
-        caus_expr = make_causative(agent_expr, target_expr, effect_expr, verb=toks[caus_idx].entry.glyph)
-        if neg_caus:
-            return SemExpr(OperatorKind.NOT, "不", args=(caus_expr,), taint=caus_expr.taint)
-        return caus_expr
-
-    # 16. Prefix modifiers & Adjuncts: `[Subj?] [仅/唯] [强] [不/未] [以 M] [自] V [O] [于 L]`
+    # 16. Prefix modifiers & Adjuncts: `[Subj?] [仅/唯] [强] [复/渐/仍] [不/未] [向外/向内] [以 M] [自] V [O] [而 向外/向内] [于 L]`
     idx = 0
     n = len(toks)
     restrict_only = False
     strong_force = False
     neg_glyph: str | None = None
     modal_tag: str | None = None
+    adverb_tag = None
+    aspect_tag: str | None = None
+    direction_expr: SemExpr | None = None
 
-    # Optional pre-verbal subject before `仅`/`强`/`不`/`以`/`自` or before a verb
+    # Optional pre-verbal subject before modifiers or before a verb
     subj_toks: list[_Tok] = []
     while idx < n:
         t = toks[idx]
@@ -1138,8 +1341,28 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             restrict_only = True
             idx += 1
             break
-        if g == "强" and idx + 1 < n and (_is_verb_like(toks[idx + 1]) or toks[idx + 1].entry.glyph in ("以", "自", "令", "使")):
+        if g == "强" and idx + 1 < n and (_is_verb_like(toks[idx + 1], registry=registry) or toks[idx + 1].entry.glyph in ("以", "自", "令", "使")):
             strong_force = True
+            idx += 1
+            break
+        if g in _ASPECT_ADVERBS and idx + 1 < n and (
+            _is_verb_like(toks[idx + 1], registry=registry)
+            or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
+            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+        ):
+            aspect_tag = g
+            idx += 1
+            break
+        if g == "亦" and idx + 1 < n and (
+            _is_verb_like(toks[idx + 1], registry=registry)
+            or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
+            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+        ):
+            adverb_tag = g
+            idx += 1
+            break
+        if g in _DIRECTION_GLYPHS and idx + 1 < n:
+            direction_expr = _atom_from_tok(t)
             idx += 1
             break
         if g in ("不", "未", "莫"):
@@ -1148,12 +1371,20 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             break
         if g in ("以", "自", "于", "从", "由", "能", "必"):
             break
-        if _is_verb_like(t) or t.entry.category == "OBSERVE":
+        if t.entry.category == "ADV_DEGREE" and idx + 1 < n and (
+            _is_verb_like(toks[idx + 1], registry=registry)
+            or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
+            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+        ):
+            adverb_tag = g
+            idx += 1
+            break
+        if _is_verb_like(t, registry=registry) or t.entry.category == "OBSERVE":
             break
         subj_toks.append(t)
         idx += 1
 
-    # Continue consuming prefix flags (`仅`/`强`/`不`/`能`/`必`) after optional subject
+    # Continue consuming prefix flags (`仅`/`强`/`复`/`亦`/`不`/`能`/`必`/direction) after optional subject
     while idx < n:
         g = toks[idx].entry.glyph
         if g in ("仅", "唯", "独"):
@@ -1161,6 +1392,15 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
             idx += 1
         elif g == "强" and idx + 1 < n:
             strong_force = True
+            idx += 1
+        elif g in _ASPECT_ADVERBS and aspect_tag is None and idx + 1 < n:
+            aspect_tag = g
+            idx += 1
+        elif g == "亦" and adverb_tag is None and idx + 1 < n:
+            adverb_tag = g
+            idx += 1
+        elif g in _DIRECTION_GLYPHS and direction_expr is None and idx + 1 < n:
+            direction_expr = _atom_from_tok(toks[idx])
             idx += 1
         elif g in ("不", "未", "莫") and neg_glyph is None:
             neg_glyph = g
@@ -1171,9 +1411,37 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         else:
             break
 
-    # If the entire clause was consumed into `subj_toks` (pure NP or unmapped tokens), return NP
+    # If the entire clause was consumed into `subj_toks` (pure NP, binary pred like `杯近桌边`, or unmapped tokens)
     if idx >= n:
-        base_np = _parse_np(subj_toks)
+        prop_positions = [
+            j
+            for j, t in enumerate(subj_toks)
+            if t.entry.category in ("PROPERTY", "PRED")
+        ]
+        if (
+            len(prop_positions) == 1
+            and 0 < prop_positions[0] < len(subj_toks) - 1
+            and all(
+                t.entry.category in ("CARRIER", "NOUN", "PRONOUN")
+                for j, t in enumerate(subj_toks)
+                if j != prop_positions[0]
+            )
+            and not restrict_only
+            and neg_glyph is None
+        ):
+            p_idx = prop_positions[0]
+            subj_e = _parse_np(subj_toks[:p_idx], registry=registry)
+            obj_e = _parse_np(subj_toks[p_idx + 1:], registry=registry)
+            p_glyph = subj_toks[p_idx].entry.glyph
+            return SemExpr(
+                kind=OperatorKind.PRED,
+                label=p_glyph,
+                args=(subj_e, obj_e),
+                roles=(("subject", subj_e), ("target", obj_e)),
+                taint=_join_taint(subj_e.taint, obj_e.taint),
+                meta=(("predicate", p_glyph),),
+            )
+        base_np = _parse_np(subj_toks, registry=registry)
         if restrict_only:
             base_np = SemExpr(
                 OperatorKind.RESTRICT,
@@ -1193,28 +1461,28 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         means_toks: list[_Tok] = []
         while idx < n:
             t = toks[idx]
-            if t.entry.glyph in ("自", "于") or _is_verb_like(t):
+            if t.entry.glyph in ("自", "于") or _is_verb_like(t, registry=registry):
                 break
             means_toks.append(t)
             idx += 1
         if means_toks:
-            means_expr = _parse_np(means_toks)
+            means_expr = _parse_np(means_toks, registry=registry)
 
     # Pre-verbal `从/由 S` (or `自 S 至 T`)
     source_expr: SemExpr | None = None
     if idx < n and toks[idx].entry.glyph in ("从", "由"):
         idx += 1
         src_toks: list[_Tok] = []
-        while idx < n and not _is_verb_like(toks[idx]) and toks[idx].entry.glyph != "至":
+        while idx < n and not _is_verb_like(toks[idx], registry=registry) and toks[idx].entry.glyph != "至":
             src_toks.append(toks[idx])
             idx += 1
         if src_toks:
-            source_expr = _parse_np(src_toks)
+            source_expr = _parse_np(src_toks, registry=registry)
 
     if idx < n and toks[idx].entry.glyph == "自" and any(t.entry.glyph == "至" for t in toks[idx + 1:]):
         zhi_pos = next(j for j in range(idx + 1, n) if toks[j].entry.glyph == "至")
-        src_expr = _parse_np(toks[idx + 1:zhi_pos])
-        dst_expr = _parse_np(toks[zhi_pos + 1:])
+        src_expr = _parse_np(toks[idx + 1:zhi_pos], registry=registry)
+        dst_expr = _parse_np(toks[zhi_pos + 1:], registry=registry)
         return SemExpr(
             kind=OperatorKind.REL,
             label="自至",
@@ -1242,25 +1510,107 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
                 taint=means_expr.taint,
                 meta=_merge_meta(means_expr.meta, (("particle", "以"),)),
             )
-        return _parse_np(toks)
+        return _parse_np(toks, registry=registry)
 
     verb_tok = toks[idx]
     idx += 1
 
-    # Post-verbal object & `于 L` locative/domain
+    # Post-verbal remainder
     rem = toks[idx:]
+
+    # Serial negated verb without `而`: `V1 [O1] 不/未/莫 V2 [O2]` (e.g. `抓鸟不放`)
+    serial_neg_pos = next(
+        (
+            j
+            for j in range(len(rem) - 1)
+            if rem[j].entry.glyph in ("不", "未", "莫")
+            and _is_verb_like(rem[j + 1], registry=registry)
+            and (j > 0 or verb_tok.entry.glyph not in ("外察", "校", "察", "观"))
+        ),
+        None,
+    )
+    if serial_neg_pos is not None:
+        v1_agent = _parse_np(subj_toks, registry=registry) if subj_toks else None
+        v1_obj = rem[:serial_neg_pos]
+        v1_target = _parse_np(v1_obj, registry=registry) if v1_obj else None
+        v1_expr = _build_verb_node(
+            verb_tok,
+            agent=v1_agent,
+            target=v1_target,
+            means=means_expr or source_expr,
+            direction=direction_expr,
+            restrict_only=restrict_only,
+            strong_force=strong_force,
+            modal_tag=modal_tag,
+            adverb_tag=adverb_tag,
+            aspect_tag=aspect_tag,
+            registry=registry,
+        )
+        if neg_glyph is not None:
+            v1_expr = SemExpr(OperatorKind.NOT, neg_glyph, args=(v1_expr,), taint=v1_expr.taint)
+        v2_expr = _parse_clause_tokens(rem[serial_neg_pos:], registry=registry, context_school=context_school)
+        return SemExpr(
+            kind=OperatorKind.AND,
+            label="不",
+            args=(v1_expr, v2_expr),
+            taint=_join_taint(v1_expr.taint, v2_expr.taint),
+            meta=(("serial_neg", True),),
+        )
+
+    # Extract post-verbal directional modifier (`推而向外`, `推而向内`, `推向外`, `推杯而向外`)
+    if direction_expr is None:
+        dir_idx = next(
+            (
+                j
+                for j, t in enumerate(rem)
+                if t.entry.glyph in _DIRECTION_GLYPHS
+                and (j + 1 == len(rem) or rem[j + 1].entry.glyph == "于")
+            ),
+            None,
+        )
+        if dir_idx is not None:
+            direction_expr = _atom_from_tok(rem[dir_idx])
+            if dir_idx > 0 and rem[dir_idx - 1].entry.glyph == "而":
+                rem = rem[:dir_idx - 1] + rem[dir_idx + 1:]
+            else:
+                rem = rem[:dir_idx] + rem[dir_idx + 1:]
+
+    # Post-verbal object & `于 L` locative/domain
     domain_expr: SemExpr | None = None
     yu_idx = next((j for j, t in enumerate(rem) if t.entry.glyph == "于"), None)
     if yu_idx is not None:
         obj_toks = rem[:yu_idx]
         dom_toks = rem[yu_idx + 1:]
         if dom_toks:
-            domain_expr = _parse_np(dom_toks)
+            domain_expr = _parse_np(dom_toks, registry=registry)
     else:
         obj_toks = rem
 
-    agent_expr: SemExpr | None = _parse_np(subj_toks) if subj_toks else None
-    target_expr: SemExpr | None = _parse_np(obj_toks) if obj_toks else None
+    agent_expr: SemExpr | None = _parse_np(subj_toks, registry=registry) if subj_toks else None
+    recipient_expr: SemExpr | None = None
+    target_expr: SemExpr | None = None
+
+    schema = get_verb_schema(verb_tok.entry.glyph, registry=registry)
+    if schema is not None and "recipient" in schema.roles:
+        if "target" not in schema.roles:
+            if obj_toks:
+                recipient_expr = _parse_np(obj_toks, registry=registry)
+        else:
+            if len(obj_toks) >= 2 and obj_toks[0].entry.glyph in _RECIPIENT_CANDIDATES:
+                recipient_expr = _atom_from_tok(obj_toks[0])
+                target_expr = _parse_np(obj_toks[1:], registry=registry)
+            elif obj_toks:
+                target_expr = _parse_np(obj_toks, registry=registry)
+            if (
+                recipient_expr is None
+                and domain_expr is not None
+                and "domain" not in schema.roles
+                and domain_expr.label in _RECIPIENT_CANDIDATES
+            ):
+                recipient_expr = domain_expr
+                domain_expr = None
+    elif obj_toks:
+        target_expr = _parse_np(obj_toks, registry=registry)
 
     explicit_scope: str | None = None
     if reflexive_self:
@@ -1287,12 +1637,17 @@ def _parse_clause_tokens(toks: list[_Tok]) -> SemExpr:
         verb_tok,
         agent=agent_expr,
         target=target_expr,
+        recipient=recipient_expr,
         means=means_expr,
+        direction=direction_expr,
         domain=domain_expr,
         restrict_only=restrict_only,
         strong_force=strong_force,
         modal_tag=modal_tag,
+        adverb_tag=adverb_tag,
+        aspect_tag=aspect_tag,
         explicit_scope=explicit_scope,
+        registry=registry,
     )
 
     if is_transitive_causative and target_expr is not None:
@@ -1401,21 +1756,26 @@ def _combine_clause_exprs(exprs: list[SemExpr]) -> SemExpr:
     return acc
 
 
-def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
+def _parse_sentence_clauses(
+    clause_toks_list: list[list[_Tok]],
+    *,
+    registry: VerbRegistry | None = None,
+    context_school: str | None = None,
+) -> SemExpr:
     """Parse comma-separated clauses within a single sentence compositionally."""
     clauses = [c for c in clause_toks_list if c]
     if not clauses:
         return SemExpr(OperatorKind.CARRIER, "空", taint=Taint.clean_s1())
 
     if len(clauses) == 1:
-        return _parse_clause_tokens(clauses[0])
+        return _parse_clause_tokens(clauses[0], registry=registry, context_school=context_school)
 
     # Frame 1: `凡 X [者]，[必/则/即] Y` (Universal quantifier wrapping IMPLIES)
     if clauses[0][0].entry.glyph == "凡":
         ante_toks = clauses[0][1:]
         if ante_toks and ante_toks[-1].entry.glyph == "者":
             ante_toks = ante_toks[:-1]
-        ante_expr = _parse_clause_tokens(ante_toks)
+        ante_expr = _parse_clause_tokens(ante_toks, registry=registry, context_school=context_school)
 
         rest_clauses = clauses[1:]
         modal_nec = False
@@ -1432,7 +1792,7 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
                 modal_nec = True
                 rest_clauses = [rest_clauses[0][1:]] + rest_clauses[1:]
 
-        cons_expr = _parse_sentence_clauses(rest_clauses)
+        cons_expr = _parse_sentence_clauses(rest_clauses, registry=registry, context_school=context_school)
         meta_imp: tuple[tuple[str, Any], ...] = (("connective", conn),)
         if modal_nec:
             meta_imp = meta_imp + (("modal", "必"),)
@@ -1459,8 +1819,8 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
             or (len(clauses[1]) >= 2 and clauses[1][0].entry.glyph == "非" and clauses[1][1].entry.glyph == "常")
         )
         if has_ke and is_feichang:
-            e0 = _parse_clause_tokens(clauses[0])
-            e1 = _parse_clause_tokens(clauses[1])
+            e0 = _parse_clause_tokens(clauses[0], registry=registry, context_school=context_school)
+            e1 = _parse_clause_tokens(clauses[1], registry=registry, context_school=context_school)
             return SemExpr(
                 kind=OperatorKind.FW1_WINDOW,
                 label="有限可道⊭常道",
@@ -1475,8 +1835,8 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
 
     # Frame 3: `X，不如 Y` -> COMPARE(Y > X)
     if clauses[-1] and clauses[-1][0].entry.glyph == "不如":
-        lhs = _parse_sentence_clauses(clauses[:-1])
-        rhs = _parse_clause_tokens(clauses[-1][1:])
+        lhs = _parse_sentence_clauses(clauses[:-1], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(clauses[-1][1:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.COMPARE,
             label="不如",
@@ -1490,12 +1850,24 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
     if clauses[-1] and clauses[-1][-1].entry.glyph in ("也", "矣"):
         end_g = clauses[-1][-1].entry.glyph
         lhs_clauses = [list(c) for c in clauses[:-1]]
-        if len(lhs_clauses) == 1 and lhs_clauses[0] and lhs_clauses[0][-1].entry.glyph == "者":
+        had_zhe = (
+            len(lhs_clauses) == 1
+            and bool(lhs_clauses[0])
+            and lhs_clauses[0][-1].entry.glyph == "者"
+        )
+        if had_zhe:
             lhs_clauses[0] = lhs_clauses[0][:-1]
-        lhs = _parse_sentence_clauses(lhs_clauses)
+        if had_zhe and len(lhs_clauses[0]) == 1 and not lhs_clauses[0][0].is_unmapped:
+            lhs = SemExpr(
+                kind=OperatorKind.CARRIER,
+                label=lhs_clauses[0][0].entry.glyph,
+                taint=_taint_for_entry(lhs_clauses[0][0].entry),
+            )
+        else:
+            lhs = _parse_sentence_clauses(lhs_clauses, registry=registry, context_school=context_school)
         rhs_toks = clauses[-1][:-1]
         if rhs_toks and rhs_toks[0].entry.glyph == "非" and rhs_toks[0].raw != "非常" and len(rhs_toks) > 1:
-            rhs = _parse_clause_tokens(rhs_toks[1:])
+            rhs = _parse_clause_tokens(rhs_toks[1:], registry=registry, context_school=context_school)
             eq = SemExpr(
                 kind=OperatorKind.DEF_EQ,
                 label="者也",
@@ -1504,7 +1876,7 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
                 meta=(("particle_end", end_g),),
             )
             return SemExpr(OperatorKind.NOT, "非", args=(eq,), taint=eq.taint)
-        rhs = _parse_clause_tokens(rhs_toks)
+        rhs = _parse_clause_tokens(rhs_toks, registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.DEF_EQ,
             label="者也",
@@ -1521,8 +1893,8 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
     ):
         a_toks = [t for t in clauses[0] if t.entry.glyph not in ("愈", "越")]
         b_toks = [t for t in clauses[1] if t.entry.glyph not in ("愈", "越")]
-        a_expr = _parse_clause_tokens(a_toks)
-        b_expr = _parse_clause_tokens(b_toks)
+        a_expr = _parse_clause_tokens(a_toks, registry=registry, context_school=context_school)
+        b_expr = _parse_clause_tokens(b_toks, registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.FIXPOINT,
             label="愈…愈…",
@@ -1532,13 +1904,34 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
         )
 
     if len(clauses) >= 2 and clauses[1] and clauses[1][0].entry.glyph in ("当@即", "当@iff"):
-        lhs = _parse_clause_tokens(clauses[0])
-        rhs = _parse_sentence_clauses([clauses[1][1:]] + clauses[2:])
+        lhs = _parse_clause_tokens(clauses[0], registry=registry, context_school=context_school)
+        rhs = _parse_sentence_clauses([clauses[1][1:]] + clauses[2:], registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.IFF,
             label="当且仅当",
             args=(lhs, rhs),
             taint=_join_taint(lhs.taint, rhs.taint),
+        )
+
+    # Frame 5b: Comma-split `非 A，即 B` -> OR(A, B)
+    if (
+        len(clauses) == 2
+        and clauses[0]
+        and clauses[0][0].entry.glyph == "非"
+        and clauses[0][0].raw != "非常"
+        and len(clauses[0]) > 1
+        and clauses[1]
+        and clauses[1][0].entry.glyph == "即"
+        and len(clauses[1]) > 1
+    ):
+        lhs = _parse_clause_tokens(clauses[0][1:], registry=registry, context_school=context_school)
+        rhs = _parse_clause_tokens(clauses[1][1:], registry=registry, context_school=context_school)
+        return SemExpr(
+            kind=OperatorKind.OR,
+            label="非…即…",
+            args=(lhs, rhs),
+            taint=_join_taint(lhs.taint, rhs.taint),
+            meta=(("connective", "非即"),),
         )
 
     # Frame 6: `若 X，[则/即] Y`, `X，则/即/乃/故 Y`, or implicit causal/consequence `X，(必|愈|越|不足|不可) Y`
@@ -1555,11 +1948,33 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
         len(clauses) == 2
         and clauses[1]
         and (
-            clauses[1][0].entry.glyph in ("必", "愈", "越")
+            clauses[1][0].entry.glyph in ("必", "愈", "越", "不足为据")
             or (
                 len(clauses[1]) >= 2
                 and clauses[1][0].entry.glyph == "不"
                 and clauses[1][1].entry.glyph in ("足", "可")
+            )
+            or any(t.entry.glyph == "必" for t in clauses[1])
+            or (
+                clauses[1][0].entry.glyph == "非"
+                and any(t.entry.glyph == "即" for t in clauses[1][1:])
+            )
+            or (
+                any(t.entry.glyph == "而" for t in clauses[0])
+                and any(_is_verb_like(t, registry=registry) for t in clauses[0])
+                and clauses[0][-1].entry.glyph != "者"
+                and not any(t.entry.glyph in ("以及", "吾") for t in clauses[1])
+                and not (clauses[0][0].entry.glyph in ("不", "非") and len(clauses[0]) >= 3)
+            )
+            or (
+                any(
+                    _is_verb_like(t, registry=registry)
+                    and get_verb_schema(t.entry.glyph, registry=registry) is not None
+                    for t in clauses[0]
+                )
+                and clauses[1][0].entry.glyph in ("不", "未")
+                and len(clauses[1]) == 2
+                and clauses[1][1].entry.category in ("PROPERTY", "PRED")
             )
         )
         and not any(t.entry.glyph in ("愈", "越") for t in clauses[0])
@@ -1568,14 +1983,14 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
         ante_toks = clauses[0][1:] if starts_with_ruo else clauses[0]
         if ante_toks and ante_toks[0].entry.glyph == "则":
             ante_toks = ante_toks[1:]
-        ante_expr = _parse_clause_tokens(ante_toks)
+        ante_expr = _parse_clause_tokens(ante_toks, registry=registry, context_school=context_school)
 
         cons_clauses = [list(c) for c in clauses[1:]]
         conn = "则"
         if cons_clauses[0] and cons_clauses[0][0].entry.glyph in ("则", "即", "乃", "故"):
             conn = cons_clauses[0][0].entry.glyph
             cons_clauses[0] = cons_clauses[0][1:]
-        cons_expr = _parse_sentence_clauses(cons_clauses)
+        cons_expr = _parse_sentence_clauses(cons_clauses, registry=registry, context_school=context_school)
         return SemExpr(
             kind=OperatorKind.IMPLIES,
             label="若则" if starts_with_ruo else conn,
@@ -1590,11 +2005,29 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
         if dist is not None:
             return dist
 
+    # Frame 7b: Multi-clause precondition + conditional branches (`杯近桌边，推而向外则坠，推而向内则安`)
+    if len(clauses) >= 3 and not any(t.entry.glyph in ("则", "即") for t in clauses[0]):
+        branches = [
+            _parse_clause_tokens(cl, registry=registry, context_school=context_school)
+            for cl in clauses[1:]
+        ]
+        if all(b.kind == OperatorKind.IMPLIES for b in branches):
+            precond = _parse_clause_tokens(clauses[0], registry=registry, context_school=context_school)
+            branch_conj = _combine_clause_exprs(branches)
+            return SemExpr(
+                kind=OperatorKind.IMPLIES,
+                label="境则",
+                args=(precond, branch_conj),
+                roles=(("antecedent", precond), ("consequent", branch_conj)),
+                taint=_join_taint(precond.taint, branch_conj.taint),
+                meta=(("frame", "precondition_branches"), ("connective", "则")),
+            )
+
     # Frame 8: General multi-clause coordination (`AND` / `OR`)
     parsed: list[SemExpr] = []
     for cl in clauses:
         if cl and cl[0].entry.glyph in ("或",) and parsed:
-            rhs = _parse_clause_tokens(cl[1:])
+            rhs = _parse_clause_tokens(cl[1:], registry=registry, context_school=context_school)
             prev = parsed.pop()
             parsed.append(
                 SemExpr(
@@ -1607,7 +2040,7 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
             continue
         if cl and cl[0].entry.glyph in ("而", "且", "以及") and len(cl) > 1:
             conn_g = cl[0].entry.glyph
-            rhs = _parse_clause_tokens(cl[1:])
+            rhs = _parse_clause_tokens(cl[1:], registry=registry, context_school=context_school)
             if parsed and conn_g == "以及":
                 prev = parsed.pop()
                 parsed.append(
@@ -1622,7 +2055,7 @@ def _parse_sentence_clauses(clause_toks_list: list[list[_Tok]]) -> SemExpr:
             else:
                 parsed.append(rhs)
             continue
-        parsed.append(_parse_clause_tokens(cl))
+        parsed.append(_parse_clause_tokens(cl, registry=registry, context_school=context_school))
     return _combine_clause_exprs(parsed)
 
 
@@ -1717,6 +2150,8 @@ def render_natural_zh(expr: SemExpr) -> str:
             pred = rd.get("predicate")
             if subj is not None and pred is not None:
                 return f"以{render_natural_zh(subj)}{render_natural_zh(pred)}"
+        if "subject" in rd and "target" in rd:
+            return f"{render_natural_zh(rd['subject'])}{expr.label}{render_natural_zh(rd['target'])}"
         if expr.args and expr.label == "常":
             return f"常{render_natural_zh(expr.args[0])}"
         return expr.label
@@ -1779,7 +2214,9 @@ def render_natural_zh(expr: SemExpr) -> str:
             parts.append("强")
         agent = rd.get("agent")
         means = rd.get("means")
+        recipient = rd.get("recipient")
         target = rd.get("target")
+        direction = rd.get("direction")
         domain = rd.get("domain") or rd.get("context")
         if agent is not None and agent.label != "自":
             parts.append(render_natural_zh(agent))
@@ -1790,11 +2227,17 @@ def render_natural_zh(expr: SemExpr) -> str:
         verb = str(md.get("verb", expr.label))
         if md.get("adverb"):
             parts.append(str(md["adverb"]))
+        if md.get("aspect"):
+            parts.append(str(md["aspect"]))
         if md.get("modal"):
             parts.append(str(md["modal"]))
         parts.append(verb)
+        if recipient is not None:
+            parts.append(render_natural_zh(recipient))
         if target is not None and not (agent is not None and agent.label == "自" and target.label == "自"):
             parts.append(render_natural_zh(target))
+        if direction is not None:
+            parts.append(f"而{render_natural_zh(direction)}")
         if domain is not None:
             parts.append(f"于{render_natural_zh(domain)}")
         return "".join(parts)
@@ -1852,6 +2295,9 @@ def render_natural_zh(expr: SemExpr) -> str:
             if expr.label in ("无", "靡", "罔", "蔑"):
                 return f"无{inner_zh}"
             if expr.label == "非":
+                inner_node = expr.args[0]
+                if inner_node.kind == OperatorKind.PRED and inner_node.args:
+                    return f"{render_natural_zh(inner_node.args[0])}非{inner_node.label}"
                 return f"非{inner_zh}"
             return f"不{inner_zh}"
         return expr.label
@@ -1859,6 +2305,8 @@ def render_natural_zh(expr: SemExpr) -> str:
     if k == OperatorKind.IMPLIES and len(expr.args) >= 2:
         lhs = render_natural_zh(expr.args[0])
         rhs = render_natural_zh(expr.args[1])
+        if md.get("frame") == "precondition_branches":
+            return f"{lhs}，{rhs}"
         if expr.label == "推":
             return f"{lhs}推{rhs}"
         if expr.label == "若则":
@@ -1898,11 +2346,15 @@ def render_natural_zh(expr: SemExpr) -> str:
         return f"{expr.label}{inner}"
 
     if k == OperatorKind.AND:
+        if md.get("serial_neg"):
+            return "".join(render_natural_zh(a) for a in expr.args)
         if md.get("connective") == "以及" and len(expr.args) == 2:
             return f"{render_natural_zh(expr.args[0])}，以及{render_natural_zh(expr.args[1])}"
         return "，".join(render_natural_zh(a) for a in expr.args)
 
     if k == OperatorKind.OR:
+        if md.get("connective") == "非即" and len(expr.args) == 2:
+            return f"非{render_natural_zh(expr.args[0])}即{render_natural_zh(expr.args[1])}"
         return "或".join(render_natural_zh(a) for a in expr.args)
 
     if k == OperatorKind.PRODUCT:
@@ -1922,6 +2374,7 @@ def compile_chinese_sentence(
     *,
     context_school: str | None = None,
     custom_lexicon: dict[str, LexEntry] | None = None,
+    registry: VerbRegistry | None = None,
 ) -> ParseResult:
     """Compile a full Chinese sentence into a compositional SemExpr AST.
 
@@ -1943,6 +2396,7 @@ def compile_chinese_sentence(
             clause_structure="EMPTY",
         )
 
+    eff_registry = registry if registry is not None else default_verb_registry()
     ambiguities: list[dict[str, Any]] = []
     seen_amb_keys: set[tuple[str, str]] = set()
     unmapped_glyphs: list[str] = []
@@ -1964,6 +2418,7 @@ def compile_chinese_sentence(
                         full_text=text,
                         context_school=context_school,
                         custom_lexicon=custom_lexicon,
+                        registry=eff_registry,
                         ambiguities=ambiguities,
                         seen_amb_keys=seen_amb_keys,
                         unmapped_glyphs=unmapped_glyphs,
@@ -1971,7 +2426,13 @@ def compile_chinese_sentence(
                     )
                     for cl_str, cl_off in comma_clauses
                 ]
-                sentence_exprs.append(_parse_sentence_clauses(tok_clauses))
+                sentence_exprs.append(
+                    _parse_sentence_clauses(
+                        tok_clauses,
+                        registry=eff_registry,
+                        context_school=context_school,
+                    )
+                )
             sent_start = m.end()
 
         tail_raw = text[sent_start:].strip()
@@ -1985,6 +2446,7 @@ def compile_chinese_sentence(
                     full_text=text,
                     context_school=context_school,
                     custom_lexicon=custom_lexicon,
+                    registry=eff_registry,
                     ambiguities=ambiguities,
                     seen_amb_keys=seen_amb_keys,
                     unmapped_glyphs=unmapped_glyphs,
@@ -1992,7 +2454,13 @@ def compile_chinese_sentence(
                 )
                 for cl_str, cl_off in comma_clauses
             ]
-            sentence_exprs.append(_parse_sentence_clauses(tok_clauses))
+            sentence_exprs.append(
+                _parse_sentence_clauses(
+                    tok_clauses,
+                    registry=eff_registry,
+                    context_school=context_school,
+                )
+            )
 
         root_expr = _combine_clause_exprs(sentence_exprs)
 

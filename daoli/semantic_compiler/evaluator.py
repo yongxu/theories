@@ -1,16 +1,23 @@
-"""Live situational judgment engine over compiled Chinese `SemExpr` (`PRC8`).
+"""Zero-cheat compositional situational judgment engine over ``SemExpr`` (``PRC8 v2``).
 
-Pure Python 3.11+ standard library, `-B -O`-safe (zero `assert`, zero `float`
-literals). Evaluates compiled Chinese semantic expressions directly against
-arbitrary `Situation` / `SituationBinding` worlds, returning `HOLD_WITHIN_WINDOW`,
-`REFUTED` (with explicit witness), `UNDECIDED` (with missing premises), or
-`FIREWALL_BLOCKED` — always tagged `NEVER_CERTIFIED_BY_FINITE_LOGS`.
+Pure Python 3.11+ standard library; safe under ``python3 -B -O`` (zero
+``assert`` statements, zero ``float`` literals).
+
+Hard Zero-Cheat Invariant:
+  - Never reconstructs or inspects surface text via string traversal.
+  - Contains zero CJK characters in executable code; all symbol-to-state
+    groundings come exclusively from ``SituationBinding`` (the Tarski
+    interpretation map ``I``) and ``VerbRegistry``.
+  - Evaluates compiled ``SemExpr`` trees strictly from ``OperatorKind`` AST
+    structure, ``VerbSchema`` effects/preconditions, and ``RelationalState``
+    graphs, returning ``HOLD_WITHIN_WINDOW``, ``REFUTED``, ``UNDECIDED``, or
+    ``FIREWALL_BLOCKED`` tagged ``NEVER_CERTIFIED_BY_FINITE_LOGS``.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from enum import Enum
-from fractions import Fraction
 from typing import Any
 
 from .algebra import (
@@ -18,14 +25,37 @@ from .algebra import (
     FirewallError,
     OperatorKind,
     SemExpr,
-    Stratum,
-    Taint,
     meta_dict,
     polarity_check_fw2,
     role_dict,
 )
-from .embodied_verbs import EMBODIED_VERBS, get_verb_spec
-from .situation import Situation, SituationBinding, WorldState, apply_embodied_verb
+from .situation import (
+    DEFAULT_COMPARE_VERBS,
+    PredicateSpec,
+    RelationalState,
+    Situation,
+    SituationBinding,
+    apply_state_rules,
+    apply_verb,
+    build_role_env,
+    check_preconditions,
+    compare_values,
+)
+from .verb_schemas import (
+    AddEdge,
+    AllowTransitions,
+    RemoveEdge,
+    RestrictTransitions,
+    SetAttr,
+    SetView,
+    VerbRegistry,
+    VerbSchema,
+    compile_verb_definition,
+    default_verb_registry,
+    get_verb_schema,
+)
+
+_SENTINEL = object()
 
 
 class VerdictKind(str, Enum):
@@ -39,7 +69,7 @@ class VerdictKind(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class SituationalJudgment:
-    """Result of evaluating a Chinese semantic expression against a situation."""
+    """Result of evaluating a semantic expression against a relational situation."""
 
     verdict: VerdictKind
     reasons: tuple[str, ...]
@@ -50,157 +80,59 @@ class SituationalJudgment:
     overall_certification: str = OVERALL_CERTIFICATION
 
 
-def _unwrap_compiled_expr(text_or_expr: str | Any, *, context_school: str | None) -> Any:
+def _unwrap_compiled_expr(
+    text_or_expr: str | Any,
+    *,
+    context_school: str | None = None,
+    registry: VerbRegistry | None = None,
+) -> SemExpr:
     if isinstance(text_or_expr, str):
         from .parser import compile_chinese_sentence
 
-        compiled = compile_chinese_sentence(text_or_expr, context_school=context_school)
+        compiled = compile_chinese_sentence(
+            text_or_expr,
+            context_school=context_school,
+            registry=registry,
+        )
         if getattr(compiled, "ok", True) is False:
             diags = getattr(compiled, "diagnostics", ()) or ()
-            for d in diags:
-                code = getattr(d, "code", "")
-                msg = getattr(d, "message", "")
-                if str(code).startswith(("E-FW2", "E-READ", "E-EMPTY")):
-                    raise FirewallError(str(code), str(msg))
+            for diag in diags:
+                code = str(getattr(diag, "code", ""))
+                msg = str(getattr(diag, "message", ""))
+                if code.startswith(("E-FW2", "E-READ", "E-EMPTY")):
+                    raise FirewallError(code, msg)
             if diags:
-                d0 = diags[0]
-                raise FirewallError(str(getattr(d0, "code", "E-COMPILE")), str(getattr(d0, "message", "Compile error")))
+                first = diags[0]
+                raise FirewallError(
+                    str(getattr(first, "code", "E-COMPILE")),
+                    str(getattr(first, "message", "Compilation failed")),
+                )
             raise FirewallError("E-COMPILE", "Compilation failed")
-        if hasattr(compiled, "expr"):
+        if getattr(compiled, "expr", None) is not None:
             return compiled.expr
-        return compiled
-    if hasattr(text_or_expr, "expr") and not hasattr(text_or_expr, "op") and not hasattr(text_or_expr, "kind"):
-        return text_or_expr.expr
+        raise FirewallError("E-COMPILE", "Compilation produced no expression")
+    if hasattr(text_or_expr, "expr") and not hasattr(text_or_expr, "kind"):
+        inner = getattr(text_or_expr, "expr")
+        if inner is not None:
+            return inner
     return text_or_expr
 
 
-def _collect_unmapped(expr: Any) -> tuple[str, ...]:
-    """Recursively collect all `UNMAPPED_YET` glyph labels in `expr`."""
-    found: list[str] = []
-
-    def _walk(node: Any) -> None:
-        if node is None:
-            return
-        op = _op_name(node)
-        if op == "UNMAPPED_YET" or "UNMAPPED_YET" in _taint_names(node):
-            md = _safe_meta(node)
-            rd = _safe_roles(node)
-            sym = str(md.get("glyph") or md.get("unmapped") or rd.get("symbol") or getattr(node, "label", "") or "unknown")
-            if sym not in found:
-                found.append(sym)
-        for ch in _children(node):
-            _walk(ch)
-        for rv in _safe_roles(node).values():
-            if hasattr(rv, "kind") or hasattr(rv, "op"):
-                _walk(rv)
-
-    _walk(expr)
-    return tuple(found)
-
-
-def _contains_op(expr: Any, target_op: str) -> bool:
-    if _op_name(expr) == target_op:
-        return True
-    for ch in _children(expr):
-        if _contains_op(ch, target_op):
-            return True
-    return False
-
-
-def _op_name(expr: Any) -> str:
-    op = getattr(expr, "op", None)
-    if op is None:
-        op = getattr(expr, "kind", None)
-    if op is None:
-        return "UNKNOWN"
-    return op.name if hasattr(op, "name") else str(op)
-
-
-def _children(expr: Any) -> tuple[Any, ...]:
-    ch = getattr(expr, "children", None)
-    if ch is None:
-        ch = getattr(expr, "args", ())
-    return tuple(ch) if ch else ()
-
-
-def _taint_names(expr: Any) -> frozenset[str]:
-    taint = getattr(expr, "taint", None)
-    if taint is None:
-        return frozenset()
-    if hasattr(taint, "stratum"):
-        names = [taint.stratum.name]
-        if getattr(taint, "offers", None):
-            names.append("S3_OFFER")
-        return frozenset(names)
-    return frozenset(t.name if hasattr(t, "name") else str(t) for t in taint)
-
-
-def _stratum_name(expr: Any) -> str:
-    taint = getattr(expr, "taint", None)
-    if taint is not None and hasattr(taint, "stratum"):
-        st = taint.stratum
-        return st.name if hasattr(st, "name") else str(st)
-    st = getattr(expr, "stratum", None)
-    if st is None:
-        return ""
-    return st.name if hasattr(st, "name") else str(st)
-
-
-def _node_label(val: Any) -> str:
-    if val is None:
-        return ""
-    if isinstance(val, str):
-        return val
-    lbl = getattr(val, "label", None)
-    if isinstance(lbl, str):
-        return lbl
-    return str(val)
-
-
-def _safe_roles(expr: Any) -> dict[str, Any]:
-    try:
-        res = role_dict(expr)
-        return dict(res) if isinstance(res, dict) else {}
-    except Exception:
-        raw = getattr(expr, "roles", ()) or ()
-        return dict(raw) if isinstance(raw, (tuple, list)) else {}
-
-
-def _safe_meta(expr: Any) -> dict[str, Any]:
-    try:
-        res = meta_dict(expr)
-        return dict(res) if isinstance(res, dict) else {}
-    except Exception:
-        raw = getattr(expr, "meta", ()) or ()
-        return dict(raw) if isinstance(raw, (tuple, list)) else {}
-
-
-def _collect_text(expr: Any, *, depth: int = 3) -> str:
-    parts: list[str] = []
-    for attr in ("label", "surface_text", "surface", "text", "raw", "symbol", "head", "lemma"):
-        val = getattr(expr, attr, None)
-        if isinstance(val, str) and val:
-            parts.append(val)
-    for k, v in _safe_roles(expr).items():
-        parts.append(str(k))
-        lbl = _node_label(v)
-        if lbl:
-            parts.append(lbl)
-    for k, v in _safe_meta(expr).items():
-        if isinstance(v, str):
-            parts.append(v)
-        elif isinstance(v, (tuple, list)):
-            parts.extend(str(item) for item in v)
-    if depth > 0:
-        for ch in _children(expr):
-            sub = _collect_text(ch, depth=depth - 1)
-            if sub:
-                parts.append(sub)
-    return " ".join(parts)
+def define_verb_from_chinese(
+    text: str,
+    registry: VerbRegistry | None = None,
+    *,
+    context_school: str | None = None,
+) -> tuple[VerbSchema, VerbRegistry]:
+    """Compile a Chinese definitional (``DEF_EQ``) sentence into a ``VerbSchema``."""
+    expr = _unwrap_compiled_expr(text, context_school=context_school, registry=registry)
+    ok_fw, flags = _check_fw2(expr)
+    if not ok_fw:
+        raise FirewallError("E-FW2-SMUGGLE", "; ".join(flags))
+    return compile_verb_definition(expr, registry=registry)
 
 
 def _check_fw2(expr: Any) -> tuple[bool, tuple[str, ...]]:
-    """Invoke `polarity_check_fw2` and normalize exception or value returns."""
     try:
         res = polarity_check_fw2(expr)
     except FirewallError as exc:
@@ -209,11 +141,6 @@ def _check_fw2(expr: Any) -> tuple[bool, tuple[str, ...]]:
         return True, ()
     if res is False:
         return False, ("FIREWALL_2_VIOLATION",)
-    if hasattr(res, "ok") and not getattr(res, "ok"):
-        flags = getattr(res, "flags", None) or getattr(res, "reasons", None)
-        if isinstance(flags, (tuple, list)) and flags:
-            return False, tuple(str(f) for f in flags)
-        return False, (str(getattr(res, "reason", "FIREWALL_2_VIOLATION")),)
     if isinstance(res, tuple) and len(res) >= 1 and isinstance(res[0], bool):
         if not res[0]:
             flat: list[str] = []
@@ -224,391 +151,880 @@ def _check_fw2(expr: Any) -> tuple[bool, tuple[str, ...]]:
                     flat.append(str(item))
             return False, tuple(flat) or ("FIREWALL_2_VIOLATION",)
         return True, ()
-    if isinstance(res, (list, tuple, set, frozenset)) and len(res) > 0:
-        return False, tuple(str(x) for x in res)
-    if isinstance(res, str) and res:
-        return False, (res,)
     return True, ()
 
 
-def _window_states(situation: Situation) -> tuple[WorldState, ...]:
+def _collect_unmapped(expr: SemExpr) -> tuple[str, ...]:
+    """Collect all nested ``UNMAPPED_YET`` labels per Rule 2."""
+    found: list[str] = []
+    seen_ids: set[int] = set()
+
+    def _walk(node: Any) -> None:
+        if not isinstance(node, SemExpr):
+            return
+        nid = id(node)
+        if nid in seen_ids:
+            return
+        seen_ids.add(nid)
+        if node.kind is OperatorKind.UNMAPPED_YET:
+            md = meta_dict(node)
+            sym = str(md.get("glyph") or md.get("unmapped") or node.label or "unknown")
+            if sym not in found:
+                found.append(sym)
+        for child in node.args:
+            _walk(child)
+        for _, role_val in node.roles:
+            _walk(role_val)
+
+    _walk(expr)
+    return tuple(found)
+
+
+def _window_states(situation: Situation) -> tuple[RelationalState, ...]:
     limit = max(1, situation.horizon)
     return situation.states[:limit]
 
 
-def _find_quotient_blindness(states: tuple[WorldState, ...]) -> dict[str, Any] | None:
+def _resolve_entity_from_node(node: SemExpr, binding: SituationBinding) -> str:
+    """Resolve an AST nominal/role node onto a state entity ID via ``binding``."""
+    mapped = dict(binding.entity_map)
+    if node.label in mapped:
+        return mapped[node.label]
+    if node.kind in (OperatorKind.RESTRICT, OperatorKind.REL):
+        rd = role_dict(node)
+        head = rd.get("head")
+        if isinstance(head, SemExpr):
+            return _resolve_entity_from_node(head, binding)
+    if node.kind is OperatorKind.REIFY:
+        rd = role_dict(node)
+        body = rd.get("body")
+        if isinstance(body, SemExpr):
+            return _resolve_entity_from_node(body, binding)
+    return binding.resolve_entity(node.label)
+
+
+def _extract_direction_from_node(node: SemExpr, binding: SituationBinding) -> str | None:
+    """Extract a directional label present in ``binding.direction_deltas`` from ``node``."""
+    dir_keys = dict(binding.direction_deltas)
+    if not dir_keys:
+        return None
+    if node.label in dir_keys:
+        return node.label
+    rd = role_dict(node)
+    for role_key in ("direction", "means", "domain", "context", "modifier", "agent"):
+        child = rd.get(role_key)
+        if isinstance(child, SemExpr):
+            found = _extract_direction_from_node(child, binding)
+            if found is not None:
+                return found
+    for arg in node.args:
+        if isinstance(arg, SemExpr):
+            found = _extract_direction_from_node(arg, binding)
+            if found is not None:
+                return found
+    return None
+
+
+def _missing_obs_for_node(
+    node: SemExpr,
+    situation: Situation,
+    binding: SituationBinding,
+) -> tuple[str, ...]:
+    """Determine missing observables for ``node`` purely from ``binding`` and ``meta``."""
+    req: list[str] = []
+
+    def _add(obs_name: str) -> None:
+        if obs_name not in req:
+            req.append(obs_name)
+
+    for obs in binding.required_observables_for(node.label):
+        _add(obs)
+
+    md = meta_dict(node)
+    explicit = md.get("observables")
+    if isinstance(explicit, (tuple, list)):
+        for item in explicit:
+            _add(str(item))
+
+    rd = role_dict(node)
+    for role_key in ("target", "observed", "subject", "body", "head", "agent", "recipient", "prop"):
+        child = rd.get(role_key)
+        if isinstance(child, SemExpr):
+            for obs in binding.required_observables_for(child.label):
+                _add(obs)
+            ent_lbl = _resolve_entity_from_node(child, binding)
+            for obs in binding.required_observables_for(ent_lbl):
+                _add(obs)
+
+    if node.kind in (
+        OperatorKind.PRED,
+        OperatorKind.CARRIER,
+        OperatorKind.REL,
+        OperatorKind.RESTRICT,
+        OperatorKind.OBSERVE,
+        OperatorKind.VERB_ACTION,
+        OperatorKind.DO_INTERVENE,
+    ):
+        for arg in node.args:
+            if isinstance(arg, SemExpr) and arg.kind in (OperatorKind.CARRIER, OperatorKind.REL, OperatorKind.RESTRICT):
+                for obs in binding.required_observables_for(arg.label):
+                    _add(obs)
+                ent_lbl = _resolve_entity_from_node(arg, binding)
+                for obs in binding.required_observables_for(ent_lbl):
+                    _add(obs)
+
+    return tuple(obs for obs in req if not binding.has_observable(obs, situation))
+
+
+def _find_quotient_blindness(
+    states: tuple[RelationalState, ...],
+    entity: str,
+    obs_attr: str,
+    ground_attr: str,
+) -> dict[str, Any] | None:
     for i, s1 in enumerate(states):
+        obs1 = s1.get_attr(entity, obs_attr, _SENTINEL)
+        gnd1 = s1.get_attr(entity, ground_attr, _SENTINEL)
+        if obs1 is _SENTINEL or gnd1 is _SENTINEL:
+            continue
         for s2 in states[i + 1 :]:
-            if s1.obs_signature == s2.obs_signature and s1.bottom_healthy != s2.bottom_healthy:
+            obs2 = s2.get_attr(entity, obs_attr, _SENTINEL)
+            gnd2 = s2.get_attr(entity, ground_attr, _SENTINEL)
+            if obs2 is _SENTINEL or gnd2 is _SENTINEL:
+                continue
+            if obs1 == obs2 and gnd1 != gnd2:
                 return {
                     "kind": "quotient_blindness",
+                    "entity": entity,
                     "s1": s1.state_id,
                     "s2": s2.state_id,
-                    "obs_signature": s1.obs_signature,
-                    "s1_bottom_healthy": s1.bottom_healthy,
-                    "s2_bottom_healthy": s2.bottom_healthy,
+                    "obs_attr": obs_attr,
+                    "obs_value": obs1,
+                    "ground_attr": ground_attr,
+                    "s1_ground": gnd1,
+                    "s2_ground": gnd2,
                 }
     return None
 
 
-def _find_self_sealing(states: tuple[WorldState, ...]) -> dict[str, Any] | None:
+def _eval_pred_spec_on_state(
+    spec: PredicateSpec,
+    state: RelationalState,
+    situation: Situation,
+    binding: SituationBinding,
+    *,
+    subject_override: str | None = None,
+    expr_kind: str = "PRED",
+) -> SituationalJudgment:
+    for obs in spec.required_obs:
+        if not binding.has_observable(obs, situation):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("required_observable_missing",),
+                missing_premises=(f"missing_observable:{obs}",),
+                expr_kind=expr_kind,
+            )
+
+    raw_subj = spec.subject or binding.active_target
+    if subject_override:
+        cand_subj = binding.resolve_entity(subject_override)
+        if not spec.subject or state.has_entity(cand_subj):
+            raw_subj = subject_override
+    subj = binding.resolve_entity(raw_subj)
+
+    if spec.kind == "attr":
+        attr_key = binding.resolve_attr(spec.key_or_rel)
+        if not state.has_attr(subj, attr_key):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("attribute_not_observed_in_state",),
+                missing_premises=(f"missing_attr:{subj}.{attr_key}",),
+                expr_kind=expr_kind,
+            )
+        actual = state.get_attr(subj, attr_key)
+        ok = compare_values(actual, spec.target_or_value, spec.op)
+        if ok:
+            return SituationalJudgment(
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=("attr_predicate_satisfied",),
+                witness={
+                    "state_id": state.state_id,
+                    "entity": subj,
+                    "attr": attr_key,
+                    "value": actual,
+                },
+                expr_kind=expr_kind,
+            )
+        return SituationalJudgment(
+            verdict=VerdictKind.REFUTED,
+            reasons=("attr_predicate_refuted",),
+            witness={
+                "kind": "attr_mismatch",
+                "state_id": state.state_id,
+                "entity": subj,
+                "attr": attr_key,
+                "actual": actual,
+                "expected": spec.target_or_value,
+                "op": spec.op,
+            },
+            expr_kind=expr_kind,
+        )
+
+    if spec.kind == "edge":
+        rel = binding.resolve_edge(spec.key_or_rel)
+        dst = binding.resolve_entity(str(spec.target_or_value))
+        present = state.has_edge(rel, subj, dst)
+        ok = (not present) if spec.op == "!=" else present
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=(("edge_predicate_satisfied" if ok else "edge_predicate_refuted"),),
+            witness={
+                "kind": "edge_check",
+                "state_id": state.state_id,
+                "rel": rel,
+                "src": subj,
+                "dst": dst,
+                "present": present,
+            },
+            expr_kind=expr_kind,
+        )
+
+    if spec.kind == "entity":
+        present = state.has_entity(subj)
+        ok = (not present) if spec.op == "!=" else present
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=(("entity_predicate_satisfied" if ok else "entity_predicate_refuted"),),
+            witness={
+                "kind": "entity_check",
+                "state_id": state.state_id,
+                "entity": subj,
+                "present": present,
+            },
+            expr_kind=expr_kind,
+        )
+
+    if spec.kind == "view":
+        viewer = subj
+        if isinstance(spec.target_or_value, tuple) and len(spec.target_or_value) == 2:
+            target_ent = binding.resolve_entity(str(spec.target_or_value[0]))
+            expected = spec.target_or_value[1]
+        else:
+            target_ent = binding.resolve_entity(binding.active_target)
+            expected = spec.target_or_value
+        key = binding.resolve_attr(spec.key_or_rel)
+        if not state.has_view(viewer, target_ent, key):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("view_not_observed_in_state",),
+                missing_premises=(f"missing_view:{viewer}->{target_ent}.{key}",),
+                expr_kind=expr_kind,
+            )
+        actual_view = state.get_view(viewer, target_ent, key)
+        ok = compare_values(actual_view, expected, spec.op)
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=(("view_predicate_satisfied" if ok else "view_predicate_refuted"),),
+            witness={
+                "kind": "view_check",
+                "state_id": state.state_id,
+                "viewer": viewer,
+                "target": target_ent,
+                "key": key,
+                "actual": actual_view,
+                "expected": expected,
+            },
+            expr_kind=expr_kind,
+        )
+
+    if spec.kind == "view_eq_ground":
+        viewer = subj
+        target_ent = binding.resolve_entity(
+            str(spec.target_or_value) if isinstance(spec.target_or_value, str) else binding.active_target
+        )
+        key = binding.resolve_attr(spec.key_or_rel or situation.ground_attr)
+        if not state.has_view(viewer, target_ent, key) or not state.has_attr(target_ent, key):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("view_or_ground_missing",),
+                missing_premises=(f"missing_view_eq_ground:{viewer}->{target_ent}.{key}",),
+                expr_kind=expr_kind,
+            )
+        vw_val = state.get_view(viewer, target_ent, key)
+        gnd_val = state.get_attr(target_ent, key)
+        ok = (vw_val != gnd_val) if spec.op == "!=" else (vw_val == gnd_val)
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=(("view_matches_ground" if ok else "view_diverges_from_ground"),),
+            witness={
+                "kind": "view_eq_ground",
+                "state_id": state.state_id,
+                "viewer": viewer,
+                "target": target_ent,
+                "key": key,
+                "view_value": vw_val,
+                "ground_value": gnd_val,
+            },
+            expr_kind=expr_kind,
+        )
+
+    if spec.kind == "callable":
+        if spec.check_fn is None:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("callable_predicate_missing_fn",),
+                missing_premises=(f"callable_missing:{spec.key_or_rel or raw_subj}",),
+                expr_kind=expr_kind,
+            )
+        res = spec.check_fn(state, situation, binding)
+        if res is None:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("callable_predicate_undecided",),
+                missing_premises=(f"callable_undecided:{spec.key_or_rel or raw_subj}",),
+                expr_kind=expr_kind,
+            )
+        ok = bool(res)
+        if spec.op == "!=":
+            ok = not ok
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=(("callable_predicate_satisfied" if ok else "callable_predicate_refuted"),),
+            witness={"kind": "callable_check", "state_id": state.state_id, "key": spec.key_or_rel},
+            expr_kind=expr_kind,
+        )
+
+    return SituationalJudgment(
+        verdict=VerdictKind.UNDECIDED,
+        reasons=("unsupported_predicate_kind",),
+        missing_premises=(f"unsupported_pred_kind:{spec.kind}",),
+        expr_kind=expr_kind,
+    )
+
+
+def _eval_pred_spec_over_window(
+    spec: PredicateSpec,
+    situation: Situation,
+    binding: SituationBinding,
+    *,
+    subject_override: str | None = None,
+    expr_kind: str = "PRED",
+) -> SituationalJudgment:
+    for obs in spec.required_obs:
+        if not binding.has_observable(obs, situation):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("required_observable_missing",),
+                missing_premises=(f"missing_observable:{obs}",),
+                expr_kind=expr_kind,
+            )
+
+    states = _window_states(situation)
+    if spec.kind == "quotient":
+        ent = binding.resolve_entity(spec.subject or situation.quotient_entity)
+        obs_attr = spec.key_or_rel or situation.obs_attr
+        gnd_attr = (
+            str(spec.target_or_value)
+            if isinstance(spec.target_or_value, str) and spec.target_or_value
+            else situation.ground_attr
+        )
+        qb = _find_quotient_blindness(states, ent, obs_attr, gnd_attr)
+        if spec.op == "!=":
+            if qb is not None:
+                return SituationalJudgment(
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=("quotient_blindness_confirmed",),
+                    witness=qb,
+                    expr_kind=expr_kind,
+                )
+            for state in states:
+                if state.has_attr(ent, gnd_attr) and not bool(state.get_attr(ent, gnd_attr)):
+                    return SituationalJudgment(
+                        verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                        reasons=("ground_failure_confirmed_against_surface",),
+                        witness={"kind": "ground_failure", "state_id": state.state_id, "entity": ent},
+                        expr_kind=expr_kind,
+                    )
+            return SituationalJudgment(
+                verdict=VerdictKind.REFUTED,
+                reasons=("no_quotient_inadequacy_within_window",),
+                expr_kind=expr_kind,
+            )
+
+        if qb is not None:
+            return SituationalJudgment(
+                verdict=VerdictKind.REFUTED,
+                reasons=("quotient_blindness_witness_found",),
+                witness=qb,
+                expr_kind=expr_kind,
+            )
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+            reasons=("no_quotient_blindness_within_window",),
+            expr_kind=expr_kind,
+        )
+
+    undecided: list[SituationalJudgment] = []
+    last_hold: SituationalJudgment | None = None
     for state in states:
-        if state.self_replay_only and not state.external_channels_open:
-            return {
-                "kind": "self_sealing_replay",
-                "state_id": state.state_id,
-                "self_replay_only": state.self_replay_only,
-                "external_channels_open": state.external_channels_open,
-                "obs_signature": state.obs_signature,
-                "bottom_healthy": state.bottom_healthy,
-            }
-    return None
+        res = _eval_pred_spec_on_state(
+            spec,
+            state,
+            situation,
+            binding,
+            subject_override=subject_override,
+            expr_kind=expr_kind,
+        )
+        if res.verdict is VerdictKind.REFUTED:
+            return res
+        if res.verdict is VerdictKind.UNDECIDED:
+            undecided.append(res)
+        else:
+            last_hold = res
+
+    if undecided:
+        return undecided[0]
+    if last_hold is not None:
+        return last_hold
+    return SituationalJudgment(
+        verdict=VerdictKind.UNDECIDED,
+        reasons=("empty_state_window",),
+        missing_premises=("empty_state_window",),
+        expr_kind=expr_kind,
+    )
 
 
-def _find_depletion(states: tuple[WorldState, ...]) -> dict[str, Any] | None:
-    for state in states:
-        if state.reserve < state.floor:
-            return {
-                "kind": "reserve_below_floor",
-                "state_id": state.state_id,
-                "reserve": str(state.reserve),
-                "floor": str(state.floor),
-                "inflow": str(state.inflow),
-                "freedom_deg": state.freedom_deg,
-            }
-        if state.inflow <= Fraction(0, 1) and (not state.external_channels_open or not state.revocable):
-            return {
-                "kind": "coupled_inflow_exhausted",
-                "state_id": state.state_id,
-                "reserve": str(state.reserve),
-                "floor": str(state.floor),
-                "inflow": str(state.inflow),
-                "external_channels_open": state.external_channels_open,
-                "revocable": state.revocable,
-            }
-        if state.freedom_deg == 0:
-            return {
-                "kind": "freedom_collapsed",
-                "state_id": state.state_id,
-                "freedom_deg": 0,
-                "revocable": state.revocable,
-            }
-        if not state.bottom_healthy:
-            return {
-                "kind": "bottom_unhealthy",
-                "state_id": state.state_id,
-                "obs_signature": state.obs_signature,
-                "bottom_healthy": False,
-            }
-    return None
+def _extract_verb_role_overrides(
+    node: SemExpr,
+    binding: SituationBinding,
+    schema: VerbSchema | None,
+    *,
+    extra_dir: str | None = None,
+) -> dict[str, str]:
+    rd = role_dict(node)
+    overrides: dict[str, str] = {}
+    for role_name in ("agent", "target", "recipient", "owner", "prop", "observer"):
+        child = rd.get(role_name)
+        if isinstance(child, SemExpr):
+            overrides[role_name] = _resolve_entity_from_node(child, binding)
+
+    if "observed" in rd and "target" not in overrides and isinstance(rd["observed"], SemExpr):
+        overrides["target"] = _resolve_entity_from_node(rd["observed"], binding)
+    if "observer" in rd and "agent" not in overrides and isinstance(rd["observer"], SemExpr):
+        overrides["agent"] = _resolve_entity_from_node(rd["observer"], binding)
+
+    dir_lbl = _extract_direction_from_node(node, binding) or extra_dir
+    if dir_lbl is not None:
+        overrides["direction"] = dir_lbl
+
+    if schema is not None:
+        if "recipient" in schema.roles and "recipient" not in overrides and "target" in overrides:
+            overrides["recipient"] = overrides["target"]
+    return overrides
 
 
-def _find_non_revocable(states: tuple[WorldState, ...]) -> dict[str, Any] | None:
-    for state in states:
-        if not state.revocable:
-            return {
-                "kind": "non_revocable",
-                "state_id": state.state_id,
-                "handles_held": sorted(state.handles_held),
-                "freedom_deg": state.freedom_deg,
-            }
-    return None
+def _extract_action_plan(
+    node: SemExpr,
+    binding: SituationBinding,
+    registry: VerbRegistry,
+    *,
+    extra_dir: str | None = None,
+) -> list[tuple[str, str, dict[str, str]]]:
+    """Extract ordered ``("EXEC" | "OMIT_TICK", verb_name, overrides)`` from ``node``."""
+    dir_map = dict(binding.direction_deltas)
+
+    if node.kind is OperatorKind.AND:
+        local_dir = extra_dir
+        for arg in node.args:
+            if arg.label in dir_map:
+                local_dir = arg.label
+        plan: list[tuple[str, str, dict[str, str]]] = []
+        for arg in node.args:
+            plan.extend(_extract_action_plan(arg, binding, registry, extra_dir=local_dir))
+        return plan
+
+    if node.kind is OperatorKind.RESTRICT:
+        rd = role_dict(node)
+        mod = rd.get("modifier")
+        head = rd.get("head")
+        local_dir = extra_dir
+        if isinstance(mod, SemExpr) and mod.label in dir_map:
+            local_dir = mod.label
+        if isinstance(head, SemExpr):
+            return _extract_action_plan(head, binding, registry, extra_dir=local_dir)
+        plan = []
+        for arg in node.args:
+            if arg is not mod:
+                plan.extend(_extract_action_plan(arg, binding, registry, extra_dir=local_dir))
+        return plan
+
+    if node.kind is OperatorKind.NOT:
+        rd = role_dict(node)
+        inner = rd.get("inner") or (node.args[0] if node.args else None)
+        if not isinstance(inner, SemExpr):
+            return []
+        inner_plan = _extract_action_plan(inner, binding, registry, extra_dir=extra_dir)
+        return [("OMIT_TICK", verb_name, overrides) for _, verb_name, overrides in inner_plan]
+
+    if node.kind in (OperatorKind.VERB_ACTION, OperatorKind.OBSERVE, OperatorKind.DO_INTERVENE):
+        md = meta_dict(node)
+        rd = role_dict(node)
+        verb_name = str(md.get("verb") or node.label)
+        if verb_name.startswith("causative:"):
+            verb_name = verb_name.split(":", 1)[1]
+        schema = get_verb_schema(verb_name, registry)
+        if node.kind is OperatorKind.DO_INTERVENE and schema is None:
+            eff = rd.get("effect") or (node.args[2] if len(node.args) >= 3 else None)
+            if isinstance(eff, SemExpr) and eff is not node:
+                return _extract_action_plan(eff, binding, registry, extra_dir=extra_dir)
+        if schema is not None:
+            overrides = _extract_verb_role_overrides(node, binding, schema, extra_dir=extra_dir)
+            return [("EXEC", verb_name, overrides)]
+        return []
+
+    return []
 
 
-def _matches_slot(candidate: str, filter_val: str | None, resolved_val: str | None) -> bool:
-    if not filter_val:
+def _eval_verb_effects_on_state(
+    verb_name: str,
+    overrides: dict[str, str],
+    state: RelationalState,
+    situation: Situation,
+    binding: SituationBinding,
+    registry: VerbRegistry,
+    *,
+    expr_kind: str,
+) -> SituationalJudgment:
+    """Check whether a verb's grounded predicate or deterministic post-effects hold on ``state``."""
+    spec = binding.get_pred(verb_name)
+    if spec is not None:
+        subj_override = overrides.get("target")
+        return _eval_pred_spec_on_state(
+            spec,
+            state,
+            situation,
+            binding,
+            subject_override=subj_override,
+            expr_kind=expr_kind,
+        )
+
+    schema = get_verb_schema(verb_name, registry)
+    if schema is None:
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("unregistered_verb_schema",),
+            missing_premises=(f"unregistered_verb:{verb_name}",),
+            expr_kind=expr_kind,
+        )
+
+    role_env = build_role_env(binding, overrides)
+    checked = 0
+    for op in schema.effects:
+        if isinstance(op, SetAttr):
+            ent = binding.resolve_entity(role_env.get(op.entity[1:], op.entity) if op.entity.startswith("$") else op.entity)
+            if state.has_attr(ent, op.key):
+                checked += 1
+                actual = state.get_attr(ent, op.key)
+                if actual != op.value:
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("verb_effect_attr_not_active",),
+                        witness={
+                            "kind": "verb_state_mismatch",
+                            "state_id": state.state_id,
+                            "verb": verb_name,
+                            "entity": ent,
+                            "attr": op.key,
+                            "actual": actual,
+                            "expected": op.value,
+                        },
+                        expr_kind=expr_kind,
+                    )
+        elif isinstance(op, AddEdge):
+            src = binding.resolve_entity(role_env.get(op.src[1:], op.src) if op.src.startswith("$") else op.src)
+            dst = binding.resolve_entity(role_env.get(op.dst[1:], op.dst) if op.dst.startswith("$") else op.dst)
+            checked += 1
+            if not state.has_edge(op.rel, src, dst):
+                return SituationalJudgment(
+                    verdict=VerdictKind.REFUTED,
+                    reasons=("verb_effect_edge_absent",),
+                    witness={
+                        "kind": "verb_edge_absent",
+                        "state_id": state.state_id,
+                        "verb": verb_name,
+                        "edge": (op.rel, src, dst),
+                    },
+                    expr_kind=expr_kind,
+                )
+        elif isinstance(op, RemoveEdge):
+            src = binding.resolve_entity(role_env.get(op.src[1:], op.src) if op.src.startswith("$") else op.src)
+            dst = binding.resolve_entity(role_env.get(op.dst[1:], op.dst) if op.dst.startswith("$") else op.dst)
+            checked += 1
+            if state.has_edge(op.rel, src, dst):
+                return SituationalJudgment(
+                    verdict=VerdictKind.REFUTED,
+                    reasons=("verb_effect_edge_still_present",),
+                    witness={
+                        "kind": "verb_edge_present",
+                        "state_id": state.state_id,
+                        "verb": verb_name,
+                        "edge": (op.rel, src, dst),
+                    },
+                    expr_kind=expr_kind,
+                )
+        elif isinstance(op, SetView):
+            vw = binding.resolve_entity(role_env.get(op.viewer[1:], op.viewer) if op.viewer.startswith("$") else op.viewer)
+            tgt = binding.resolve_entity(role_env.get(op.target[1:], op.target) if op.target.startswith("$") else op.target)
+            if state.has_view(vw, tgt, op.key):
+                checked += 1
+                actual = state.get_view(vw, tgt, op.key)
+                if actual != op.value:
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("verb_effect_view_mismatch",),
+                        witness={
+                            "kind": "verb_view_mismatch",
+                            "state_id": state.state_id,
+                            "verb": verb_name,
+                            "viewer": vw,
+                            "target": tgt,
+                            "key": op.key,
+                            "actual": actual,
+                            "expected": op.value,
+                        },
+                        expr_kind=expr_kind,
+                    )
+        elif isinstance(op, RestrictTransitions):
+            ent = binding.resolve_entity(role_env.get(op.entity[1:], op.entity) if op.entity.startswith("$") else op.entity)
+            checked += 1
+            for act in op.blocked_actions:
+                if not state.is_transition_blocked(ent, act):
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("verb_effect_transition_not_blocked",),
+                        witness={
+                            "kind": "transition_unblocked",
+                            "state_id": state.state_id,
+                            "verb": verb_name,
+                            "entity": ent,
+                            "action": act,
+                        },
+                        expr_kind=expr_kind,
+                    )
+        elif isinstance(op, AllowTransitions):
+            ent = binding.resolve_entity(role_env.get(op.entity[1:], op.entity) if op.entity.startswith("$") else op.entity)
+            checked += 1
+            for act in op.allowed_actions:
+                if state.is_transition_blocked(ent, act):
+                    return SituationalJudgment(
+                        verdict=VerdictKind.REFUTED,
+                        reasons=("verb_effect_transition_blocked",),
+                        witness={
+                            "kind": "transition_blocked",
+                            "state_id": state.state_id,
+                            "verb": verb_name,
+                            "entity": ent,
+                            "action": act,
+                        },
+                        expr_kind=expr_kind,
+                    )
+
+    if checked > 0:
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+            reasons=("verb_effects_present_in_state",),
+            witness={"state_id": state.state_id, "verb": verb_name},
+            expr_kind=expr_kind,
+        )
+    return SituationalJudgment(
+        verdict=VerdictKind.UNDECIDED,
+        reasons=("verb_effects_not_directly_observable",),
+        missing_premises=(f"verb_state_grounding:{verb_name}",),
+        expr_kind=expr_kind,
+    )
+
+
+def _eval_and_list(
+    items: tuple[SemExpr, ...],
+    situation: Situation,
+    binding: SituationBinding,
+    registry: VerbRegistry,
+    *,
+    expr_kind: str,
+) -> SituationalJudgment:
+    # Sequential action chain if every item is an action/intervention verb
+    if items and all(
+        item.kind in (OperatorKind.VERB_ACTION, OperatorKind.DO_INTERVENE, OperatorKind.OBSERVE)
+        for item in items
+    ):
+        cur = situation.initial_state()
+        trace: list[dict[str, Any]] = []
+        for item in items:
+            missing_obs = _missing_obs_for_node(item, situation, binding)
+            if missing_obs:
+                return SituationalJudgment(
+                    verdict=VerdictKind.UNDECIDED,
+                    reasons=("required_observable_missing",),
+                    missing_premises=tuple(f"missing_observable:{o}" for o in missing_obs),
+                    expr_kind=expr_kind,
+                )
+            if item.kind is OperatorKind.OBSERVE:
+                continue
+            plan = _extract_action_plan(item, binding, registry)
+            for kind, verb_name, overrides in plan:
+                if kind == "EXEC":
+                    schema = get_verb_schema(verb_name, registry)
+                    if schema is None:
+                        return SituationalJudgment(
+                            verdict=VerdictKind.UNDECIDED,
+                            reasons=("unregistered_verb_schema",),
+                            missing_premises=(f"unregistered_verb:{verb_name}",),
+                            expr_kind=expr_kind,
+                        )
+                    role_env = build_role_env(binding, overrides)
+                    ok_pre, pre_fails = check_preconditions(cur, schema.preconditions, role_env)
+                    if not ok_pre:
+                        return SituationalJudgment(
+                            verdict=VerdictKind.REFUTED,
+                            reasons=pre_fails,
+                            witness={"kind": "precondition_failed", "verb": verb_name, "state_id": cur.state_id},
+                            expr_kind=expr_kind,
+                        )
+                    nxt = apply_verb(
+                        cur,
+                        verb_name,
+                        binding,
+                        role_overrides=overrides,
+                        registry=registry,
+                        rules=situation.dynamics_rules,
+                    )
+                    trace.append({"verb": verb_name, "state_before": cur.state_id, "state_after": nxt.state_id})
+                    cur = nxt
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+            reasons=("sequential_actions_satisfied_within_window",),
+            witness={"simulation_trace": trace},
+            expr_kind=expr_kind,
+        )
+
+    results = [_eval_node(ch, situation, binding, registry) for ch in items]
+    for res in results:
+        if res.verdict is VerdictKind.FIREWALL_BLOCKED:
+            return res
+    refuted = [res for res in results if res.verdict is VerdictKind.REFUTED]
+    if refuted:
+        return SituationalJudgment(
+            verdict=VerdictKind.REFUTED,
+            reasons=tuple(r for res in refuted for r in res.reasons),
+            witness=refuted[0].witness,
+            expr_kind=expr_kind,
+        )
+    undecided = [res for res in results if res.verdict is VerdictKind.UNDECIDED]
+    if undecided:
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=tuple(r for res in undecided for r in res.reasons),
+            missing_premises=tuple(dict.fromkeys(m for res in undecided for m in res.missing_premises)),
+            expr_kind=expr_kind,
+        )
+    return SituationalJudgment(
+        verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+        reasons=tuple(r for res in results for r in res.reasons) or ("all_conjuncts_hold_within_window",),
+        expr_kind=expr_kind,
+    )
+
+
+def _is_quotient_expr(expr: Any, binding: SituationBinding) -> bool:
+    """Return True when ``expr`` inspects cross-state quotient equivalence."""
+    if not isinstance(expr, SemExpr):
+        return False
+    if expr.kind is OperatorKind.QUOTIENT:
         return True
-    for term in (filter_val, resolved_val):
-        if term and (term in candidate or candidate in term):
+    if expr.kind in (OperatorKind.PRED, OperatorKind.VERB_ACTION, OperatorKind.DO_INTERVENE):
+        meta = dict(expr.meta)
+        verb_name = str(meta.get("verb") or expr.label)
+        if verb_name.startswith("causative:"):
+            verb_name = verb_name.split(":", 1)[1]
+        spec = binding.get_pred(verb_name) or binding.get_pred(expr.label)
+        if spec is not None and spec.kind == "quotient":
+            return True
+    for arg in expr.args:
+        if _is_quotient_expr(arg, binding):
+            return True
+    for _role_key, val in expr.roles:
+        if _is_quotient_expr(val, binding):
             return True
     return False
 
 
-def _find_perspective_mismatch(
-    states: tuple[WorldState, ...],
-    *,
-    viewer_filter: str | None = None,
-    target_filter: str | None = None,
-    binding: SituationBinding | None = None,
-) -> tuple[dict[str, Any] | None, int]:
-    resolved_viewer = binding.resolve_slot(viewer_filter) if (binding and viewer_filter) else None
-    resolved_target = binding.resolve_slot(target_filter) if (binding and target_filter) else None
-    checked_count = 0
-    for state in states:
-        for viewer, target, perceived_ok in state.perspectives:
-            if not _matches_slot(viewer, viewer_filter, resolved_viewer):
-                continue
-            if not _matches_slot(target, target_filter, resolved_target):
-                continue
-            checked_count += 1
-            if perceived_ok != state.bottom_healthy:
-                return (
-                    {
-                        "kind": "perspective_divergence",
-                        "state_id": state.state_id,
-                        "viewer": viewer,
-                        "target": target,
-                        "perceived_ok": perceived_ok,
-                        "actual_bottom_healthy": state.bottom_healthy,
-                        "obs_signature": state.obs_signature,
-                    },
-                    checked_count,
-                )
-    return None, checked_count
-
-
-def _find_role_failure(
-    states: tuple[WorldState, ...],
-    *,
-    role_filter: str | None = None,
-) -> tuple[dict[str, Any] | None, int]:
-    checked_count = 0
-    for state in states:
-        for role_name, fulfilled in state.role_fulfillments:
-            if role_filter and role_filter != role_name and role_filter not in role_name:
-                continue
-            checked_count += 1
-            if not fulfilled:
-                return (
-                    {
-                        "kind": "role_unfulfilled",
-                        "state_id": state.state_id,
-                        "role": role_name,
-                        "fulfilled": False,
-                        "bottom_healthy": state.bottom_healthy,
-                    },
-                    checked_count,
-                )
-    return None, checked_count
-
-
-def _extract_verbs(expr: Any, text: str) -> list[tuple[str, str]]:
-    """Extract ordered positive (verb_glyph, target_hint) pairs, skipping `NOT`-negated subtrees."""
-    if _op_name(expr) == "NOT":
-        return []
-    roles = _safe_roles(expr)
-    meta = _safe_meta(expr)
-    extracted: list[tuple[str, str]] = []
-
-    verb = meta.get("verb") or _node_label(roles.get("verb") or roles.get("action"))
-    target = _node_label(roles.get("target") or roles.get("object") or roles.get("patient"))
-    if isinstance(verb, str) and verb in EMBODIED_VERBS:
-        extracted.append((verb, target))
-    elif isinstance(getattr(expr, "label", None), str) and expr.label in EMBODIED_VERBS:
-        extracted.append((expr.label, target))
-
-    for child in _children(expr):
-        child_op = _op_name(child)
-        if child_op == "NOT":
-            continue
-        if child_op in ("VERB_ACTION", "OBSERVE", "DO_INTERVENE", "AND", "PRED"):
-            extracted.extend(_extract_verbs(child, _collect_text(child, depth=1)))
-
-    if not extracted and not _contains_op(expr, "NOT"):
-        for idx, ch in enumerate(text):
-            if ch in EMBODIED_VERBS:
-                hint = target
-                tail = text[idx + 1 : idx + 5]
-                for cand in ("退路", "外源", "源", "果", "表", "底"):
-                    if cand in tail:
-                        hint = cand
-                        break
-                extracted.append((ch, hint))
-    return extracted
-
-
-def _simulate_verbs_on_state(
-    initial: WorldState,
-    verbs: list[tuple[str, str]],
+def _simulate_plan_and_eval(
+    plan: list[tuple[str, str, dict[str, str]]],
+    consequent: SemExpr,
+    situation: Situation,
     binding: SituationBinding,
-) -> tuple[WorldState, list[dict[str, Any]]]:
-    cur = initial
+    registry: VerbRegistry,
+    *,
+    expr_kind: str,
+) -> SituationalJudgment:
+    cur = situation.initial_state()
     trace: list[dict[str, Any]] = []
-    for verb, target_hint in verbs:
-        tgt = target_hint or binding.active_target
-        nxt = apply_embodied_verb(cur, verb, binding.active_agent, tgt)
-        trace.append({
-            "verb": verb,
-            "target": tgt,
-            "freedom_before": cur.freedom_deg,
-            "freedom_after": nxt.freedom_deg,
-            "inflow_before": str(cur.inflow),
-            "inflow_after": str(nxt.inflow),
-            "revocable_after": nxt.revocable,
-            "external_open_after": nxt.external_channels_open,
-        })
-        cur = nxt
-    return cur, trace
+    for step_kind, verb_name, overrides in plan:
+        if step_kind == "EXEC":
+            schema = get_verb_schema(verb_name, registry)
+            if schema is None:
+                return SituationalJudgment(
+                    verdict=VerdictKind.UNDECIDED,
+                    reasons=("unregistered_verb_schema",),
+                    missing_premises=(f"unregistered_verb:{verb_name}",),
+                    expr_kind=expr_kind,
+                )
+            role_env = build_role_env(binding, overrides)
+            ok_pre, pre_fails = check_preconditions(cur, schema.preconditions, role_env)
+            if not ok_pre:
+                return SituationalJudgment(
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=("implication_vacuous_antecedent_precondition_unmet", *pre_fails),
+                    witness={"kind": "precondition_unmet", "verb": verb_name, "state_id": cur.state_id},
+                    expr_kind=expr_kind,
+                )
+            nxt = apply_verb(
+                cur,
+                verb_name,
+                binding,
+                role_overrides=overrides,
+                registry=registry,
+                rules=situation.dynamics_rules,
+            )
+            trace.append({"step": "EXEC", "verb": verb_name, "overrides": overrides, "state_id": nxt.state_id})
+            cur = nxt
+        else:
+            cur_tick = cur.get_attr("system", "tick", 0)
+            ticked = cur.with_attr("system", "tick", cur_tick + 1)
+            nxt = apply_state_rules(ticked, situation.dynamics_rules)
+            trace.append({"step": "OMIT_TICK", "omitted_verb": verb_name, "tick": cur_tick + 1})
+            cur = nxt
+
+    sim_states = (cur, *situation.states[1:]) if _is_quotient_expr(consequent, binding) else (cur,)
+    sim_sit = replace(situation, states=sim_states, state_transitions=())
+    cons_res = _eval_node(consequent, sim_sit, binding, registry)
+    merged_witness = {"simulation_trace": trace, **(cons_res.witness or {})}
+    return replace(cons_res, witness=merged_witness, expr_kind=expr_kind)
 
 
-def _required_observables(text: str, roles: dict[str, Any], meta: dict[str, Any]) -> tuple[str, ...]:
-    compact = text.replace(" ", "")
-    req: list[str] = []
-    if any(tok in text or tok in compact for tok in ("表", "以小概全", "概全", "surface", "kpi", "指标", "旧绩")):
-        req.append("surface")
-    if any(tok in text or tok in compact for tok in ("底", "实", "本", "根", "bottom", "healthy", "以小概全", "概全", "表里", "表同底同")):
-        req.append("bottom")
-    if any(tok in text or tok in compact for tok in ("外察", "外源", "不外察", "external")):
-        req.append("external")
-    if any(tok in text or tok in compact for tok in ("源", "储", "枯", "竭", "盈", "reserve", "inflow", "floor")):
-        req.append("reserve")
-        req.append("inflow")
-    if any(tok in text or tok in compact for tok in ("自校", "自盲", "旧绩", "self_replay")):
-        req.append("self")
-    explicit = roles.get("observables") or meta.get("observables")
-    if isinstance(explicit, (tuple, list)):
-        for item in explicit:
-            req.append(str(item))
-    dedup: list[str] = []
-    for item in req:
-        if item not in dedup:
-            dedup.append(item)
-    return tuple(dedup)
-
-
-def _missing_observables_for(
-    required: tuple[str, ...],
+def _eval_node(
+    expr: SemExpr,
     situation: Situation,
     binding: SituationBinding,
-) -> tuple[str, ...]:
-    missing: list[str] = []
-    for obs in required:
-        if not binding.has_observable(obs, situation):
-            missing.append(obs)
-    return tuple(missing)
-
-
-def _check_consequent_on_state(
-    consequent: Any,
-    sim_state: WorldState,
-    initial_state: WorldState,
-    situation: Situation,
-    binding: SituationBinding,
-) -> tuple[bool, str, dict[str, Any] | None]:
-    text = _collect_text(consequent)
-    compact = text.replace(" ", "")
-    roles = _safe_roles(consequent)
-    meta = _safe_meta(consequent)
-
-    if any(tok in text or tok in compact for tok in ("可撤", "revocable", "留退路", "可退")):
-        ok = sim_state.revocable and sim_state.freedom_deg > 0
-        return ok, ("simulated_state_revocable" if ok else "simulated_state_locked"), {
-            "revocable": sim_state.revocable,
-            "freedom_deg": sim_state.freedom_deg,
-            "handles_held": sorted(sim_state.handles_held),
-        }
-
-    if any(tok in text or tok in compact for tok in ("愈盈", "不竭", "永续", "constant_growth", "surplus")):
-        ok = (
-            sim_state.inflow > Fraction(0, 1)
-            and sim_state.inflow >= initial_state.inflow
-            and sim_state.freedom_deg >= initial_state.freedom_deg
-            and sim_state.external_channels_open
-        )
-        return ok, ("inflow_and_freedom_preserved" if ok else "depletion_refutes_surplus"), {
-            "inflow_before": str(initial_state.inflow),
-            "inflow_after": str(sim_state.inflow),
-            "freedom_before": initial_state.freedom_deg,
-            "freedom_after": sim_state.freedom_deg,
-            "external_channels_open": sim_state.external_channels_open,
-        }
-
-    if any(tok in text or tok in compact for tok in ("必竭", "愈抓愈枯", "愈枯", "枯", "竭", "自盲", "锁死", "collapse", "deplete")):
-        depleting = (
-            sim_state.inflow <= Fraction(0, 1)
-            or sim_state.freedom_deg < initial_state.freedom_deg
-            or not sim_state.revocable
-            or not sim_state.external_channels_open
-            or sim_state.reserve < sim_state.floor
-        )
-        return depleting, ("causal_depletion_confirmed" if depleting else "no_depletion_observed"), {
-            "inflow_after": str(sim_state.inflow),
-            "freedom_before": initial_state.freedom_deg,
-            "freedom_after": sim_state.freedom_deg,
-            "revocable_after": sim_state.revocable,
-            "external_channels_open_after": sim_state.external_channels_open,
-        }
-
-    if any(tok in text or tok in compact for tok in ("不足为据", "不为足据", "不可据", "不足")):
-        surf_res = _eval_surface_only_pattern(situation, binding, "IMPLIES_SURFACE_ONLY")
-        if surf_res.verdict == VerdictKind.UNDECIDED:
-            return False, "surface_only_bottom_missing", surf_res.witness
-        if surf_res.verdict == VerdictKind.REFUTED:
-            return True, "surface_only_inadequacy_confirmed", surf_res.witness
-        return False, "bottom_healthy_surface_consistent", surf_res.witness
-
-    # General fallback: evaluate consequent inside a simulated single-state situation
-    sim_sit = replace(situation, states=(sim_state,), transitions=())
-    res = _eval_node(consequent, sim_sit, binding)
-    if res.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
-        return True, "consequent_holds_on_simulated_state", res.witness
-    return False, f"consequent_verdict:{res.verdict.value}", res.witness
-
-
-def _eval_surface_only_pattern(
-    situation: Situation,
-    binding: SituationBinding,
-    op_name: str,
+    registry: VerbRegistry,
 ) -> SituationalJudgment:
-    states = _window_states(situation)
-    if not binding.has_observable("surface", situation):
-        return SituationalJudgment(
-            verdict=VerdictKind.UNDECIDED,
-            reasons=("surface_observable_missing",),
-            missing_premises=("missing_observable:surface",),
-            expr_kind=op_name,
-        )
-    if not binding.has_observable("bottom", situation):
-        return SituationalJudgment(
-            verdict=VerdictKind.UNDECIDED,
-            reasons=("surface_present_but_bottom_observable_missing",),
-            missing_premises=("missing_observable:bottom",),
-            witness={"surface_signatures": [s.obs_signature for s in states]},
-            expr_kind=op_name,
-        )
-    qb = _find_quotient_blindness(states)
-    if qb is not None:
-        return SituationalJudgment(
-            verdict=VerdictKind.REFUTED,
-            reasons=("surface_only_adequacy_refuted_by_quotient_blindness",),
-            witness=qb,
-            expr_kind=op_name,
-        )
-    dep = _find_depletion(states)
-    if dep is not None and not states[0].bottom_healthy or any(not s.bottom_healthy for s in states):
-        bad = next(s for s in states if not s.bottom_healthy)
-        return SituationalJudgment(
-            verdict=VerdictKind.REFUTED,
-            reasons=("surface_only_adequacy_refuted_by_unhealthy_bottom",),
-            witness={
-                "kind": "surface_masks_bottom_failure",
-                "state_id": bad.state_id,
-                "obs_signature": bad.obs_signature,
-                "bottom_healthy": bad.bottom_healthy,
-            },
-            expr_kind=op_name,
-        )
-    return SituationalJudgment(
-        verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-        reasons=("surface_and_bottom_consistent_within_window",),
-        expr_kind=op_name,
-    )
-
-
-def _eval_atom_or_clause(
-    expr: Any,
-    situation: Situation,
-    binding: SituationBinding,
-) -> SituationalJudgment:
-    op_name = _op_name(expr)
-    taints = _taint_names(expr)
-    roles = _safe_roles(expr)
-    meta = _safe_meta(expr)
-    text = _collect_text(expr)
+    op = expr.kind
+    op_name = op.value
+    roles = role_dict(expr)
+    meta = meta_dict(expr)
     states = _window_states(situation)
 
-    if op_name == "UNMAPPED_YET" or "UNMAPPED_YET" in taints:
-        sym = str(roles.get("symbol") or roles.get("token") or meta.get("unmapped") or text or "unknown_symbol")
+    if op is OperatorKind.UNMAPPED_YET:
+        sym = str(meta.get("glyph") or meta.get("unmapped") or expr.label or "unknown")
         return SituationalJudgment(
             verdict=VerdictKind.UNDECIDED,
             reasons=("unmapped_yet_symbol_preserved_rule2",),
@@ -616,185 +1032,7 @@ def _eval_atom_or_clause(
             expr_kind=op_name,
         )
 
-    # Surface-only observation (`仅指其表而不察其底`)
-    if (
-        meta.get("pattern") == "surface_only"
-        or ("指" in text and "表" in text and ("不察" in text or "底" in text))
-        or "surface_only" in text
-    ):
-        return _eval_surface_only_pattern(situation, binding, op_name)
-
-    req_obs = _required_observables(text, roles, meta)
-    missing_obs = _missing_observables_for(req_obs, situation, binding)
-    if missing_obs:
-        return SituationalJudgment(
-            verdict=VerdictKind.UNDECIDED,
-            reasons=("required_observable_missing",),
-            missing_premises=tuple(f"missing_observable:{o}" for o in missing_obs),
-            expr_kind=op_name,
-        )
-
-    # Quotient blindness / over-generalization (`以小概全`, `表同底同`)
-    compact = text.replace(" ", "")
-    if (
-        meta.get("pattern") == "quotient_blindness"
-        or any(tok in text or tok in compact for tok in ("以小概全", "概全", "表同底同", "quotient", "同盲", "表里如一"))
-    ):
-        if not binding.has_observable("bottom", situation):
-            return SituationalJudgment(
-                verdict=VerdictKind.UNDECIDED,
-                reasons=("bottom_observable_missing_for_quotient_check",),
-                missing_premises=("missing_observable:bottom",),
-                expr_kind=op_name,
-            )
-        qb = _find_quotient_blindness(states)
-        if qb is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("quotient_blindness_witness_found",),
-                witness=qb,
-                expr_kind=op_name,
-            )
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("no_quotient_blindness_within_window",),
-            expr_kind=op_name,
-        )
-
-    # Causative / embodied intervention sequence inside a single clause (e.g., `强抓其果而断其源，愈抓愈枯`)
-    verbs = _extract_verbs(expr, text)
-    if verbs and any(tok in text for tok in ("愈", "必竭", "愈枯", "愈盈", "枯", "竭")):
-        s0 = situation.initial_state()
-        sim_state, trace = _simulate_verbs_on_state(s0, verbs, binding)
-        ok, reason, w_detail = _check_consequent_on_state(expr, sim_state, s0, situation, binding)
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
-            reasons=(reason,),
-            witness={"simulation_trace": trace, **(w_detail or {})},
-            expr_kind=op_name,
-        )
-
-    # Self-sealing / external channel checks
-    if any(tok in text for tok in ("自校", "自盲", "外察", "self_sealing", "external_channels")):
-        ss = _find_self_sealing(states)
-        if any(tok in text for tok in ("不自盲", "外察", "外通", "非自校")):
-            if ss is not None:
-                return SituationalJudgment(
-                    verdict=VerdictKind.REFUTED,
-                    reasons=("self_sealing_stale_replay_detected",),
-                    witness=ss,
-                    expr_kind=op_name,
-                )
-            return SituationalJudgment(
-                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-                reasons=("external_channels_open_no_self_sealing",),
-                expr_kind=op_name,
-            )
-        if ss is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("self_sealing_pathology_active",),
-                witness=ss,
-                expr_kind=op_name,
-            )
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("no_self_sealing_within_window",),
-            expr_kind=op_name,
-        )
-
-    # Revocability / fallback path checks (`可撤`, `留退路`)
-    if any(tok in text for tok in ("可撤", "退路", "revocable", "留路")):
-        nr = _find_non_revocable(states)
-        if nr is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("non_revocable_state_witness",),
-                witness=nr,
-                expr_kind=op_name,
-            )
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("all_states_revocable_within_window",),
-            expr_kind=op_name,
-        )
-
-    # Reserve / inflow / depletion checks
-    if any(tok in text for tok in ("不竭", "源足", "持续", "健康", "底稳", "viable", "sustainable", "healthy")):
-        dep = _find_depletion(states)
-        if dep is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("viability_or_reserve_refuted",),
-                witness=dep,
-                expr_kind=op_name,
-            )
-        ss = _find_self_sealing(states)
-        if ss is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("self_sealing_refutes_sustainability",),
-                witness=ss,
-                expr_kind=op_name,
-            )
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("viable_within_window",),
-            expr_kind=op_name,
-        )
-
-    # Direct single-verb intervention evaluation
-    if verbs:
-        s0 = situation.initial_state()
-        sim_state, trace = _simulate_verbs_on_state(s0, verbs, binding)
-        viable = sim_state.is_viable()
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW if viable else VerdictKind.REFUTED,
-            reasons=("embodied_verb_remains_viable" if viable else "embodied_verb_causes_loss_of_viability",),
-            witness={"simulation_trace": trace, "state_after": sim_state.state_id},
-            expr_kind=op_name,
-        )
-
-    # Generic fallback over situation health + quotient check
-    qb = _find_quotient_blindness(states) if binding.has_observable("bottom", situation) else None
-    if qb is not None:
-        return SituationalJudgment(
-            verdict=VerdictKind.REFUTED,
-            reasons=("quotient_blindness_detected",),
-            witness=qb,
-            expr_kind=op_name,
-        )
-    dep = _find_depletion(states)
-    if dep is not None:
-        return SituationalJudgment(
-            verdict=VerdictKind.REFUTED,
-            reasons=("situational_depletion_or_collapse",),
-            witness=dep,
-            expr_kind=op_name,
-        )
-    return SituationalJudgment(
-        verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-        reasons=("states_consistent_within_window",),
-        expr_kind=op_name,
-    )
-
-
-def _eval_node(
-    expr: Any,
-    situation: Situation,
-    binding: SituationBinding,
-) -> SituationalJudgment:
-    op_name = _op_name(expr)
-    children = _children(expr)
-    roles = _safe_roles(expr)
-    meta = _safe_meta(expr)
-    text = _collect_text(expr)
-    states = _window_states(situation)
-
-    if op_name == "UNMAPPED_YET" or "UNMAPPED_YET" in _taint_names(expr):
-        return _eval_atom_or_clause(expr, situation, binding)
-
-    if op_name == "FW2_OFFER":
+    if op is OperatorKind.FW2_OFFER:
         return SituationalJudgment(
             verdict=VerdictKind.UNDECIDED,
             reasons=("normative_s3_offer_not_decided_by_finite_dynamics",),
@@ -802,7 +1040,7 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "META_QUOTE":
+    if op is OperatorKind.META_QUOTE:
         return SituationalJudgment(
             verdict=VerdictKind.UNDECIDED,
             reasons=("isolated_reading_u_not_empirical_claim",),
@@ -810,22 +1048,44 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "QUOTIENT":
-        if not binding.has_observable("surface", situation):
+    if op is OperatorKind.FW1_WINDOW:
+        if meta.get("claims_eternal") or meta.get("eternal") or roles.get("eternal"):
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
-                reasons=("surface_observable_missing_for_quotient_check",),
-                missing_premises=("missing_observable:surface",),
+                reasons=("fw1_finite_logs_cannot_certify_eternal",),
+                missing_premises=("infinite_horizon_unverifiable_from_finite_logs",),
                 expr_kind=op_name,
             )
-        if not binding.has_observable("bottom", situation):
+        if not expr.args:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
-                reasons=("bottom_observable_missing_for_quotient_check",),
-                missing_premises=("missing_observable:bottom",),
+                reasons=("fw1_window_empty",),
+                missing_premises=("fw1_empty_window",),
                 expr_kind=op_name,
             )
-        qb = _find_quotient_blindness(states)
+        windowed = replace(situation, states=states)
+        inner = (
+            _eval_node(expr.args[0], windowed, binding, registry)
+            if len(expr.args) == 1
+            else _eval_and_list(expr.args, windowed, binding, registry, expr_kind=op_name)
+        )
+        return replace(
+            inner,
+            reasons=("fw1_bounded_window_checked", *inner.reasons),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.QUOTIENT:
+        for req_obs in ("surface", "bottom"):
+            if not binding.has_observable(req_obs, situation):
+                return SituationalJudgment(
+                    verdict=VerdictKind.UNDECIDED,
+                    reasons=("required_observable_missing",),
+                    missing_premises=(f"missing_observable:{req_obs}",),
+                    expr_kind=op_name,
+                )
+        ent = binding.resolve_entity(situation.quotient_entity)
+        qb = _find_quotient_blindness(states, ent, situation.obs_attr, situation.ground_attr)
         if qb is not None:
             return SituationalJudgment(
                 verdict=VerdictKind.REFUTED,
@@ -839,169 +1099,445 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "DO_INTERVENE":
-        effect_node = roles.get("effect") or (children[2] if len(children) >= 3 else None)
-        verbs = _extract_verbs(expr, text)
-        if verbs and effect_node is not None:
-            s0 = situation.initial_state()
-            sim_state, trace = _simulate_verbs_on_state(s0, verbs, binding)
-            ok, reason, detail = _check_consequent_on_state(effect_node, sim_state, s0, situation, binding)
-            return SituationalJudgment(
-                verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
-                reasons=(reason,),
-                witness={"simulation_trace": trace, **(detail or {})},
+    # Check declared missing observables for this node before grounded dispatch
+    missing_obs = _missing_obs_for_node(expr, situation, binding)
+    if missing_obs and op not in (
+        OperatorKind.AND,
+        OperatorKind.OR,
+        OperatorKind.NOT,
+        OperatorKind.IMPLIES,
+        OperatorKind.IFF,
+        OperatorKind.DEF_EQ,
+        OperatorKind.QUANT,
+        OperatorKind.FIXPOINT,
+    ):
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("required_observable_missing",),
+            missing_premises=tuple(f"missing_observable:{obs}" for obs in missing_obs),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.OBSERVE:
+        target_node = roles.get("observed") or roles.get("target") or (expr.args[0] if expr.args else None)
+        if isinstance(target_node, SemExpr):
+            target_missing = _missing_obs_for_node(target_node, situation, binding)
+            if target_missing:
+                return SituationalJudgment(
+                    verdict=VerdictKind.UNDECIDED,
+                    reasons=("required_observable_missing",),
+                    missing_premises=tuple(f"missing_observable:{obs}" for obs in target_missing),
+                    expr_kind=op_name,
+                )
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            subj_ov = _resolve_entity_from_node(target_node, binding) if isinstance(target_node, SemExpr) else None
+            return _eval_pred_spec_over_window(spec, situation, binding, subject_override=subj_ov, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+            reasons=("observation_available_within_window",),
+            witness={"observer": binding.active_agent, "target": _resolve_entity_from_node(target_node, binding) if isinstance(target_node, SemExpr) else binding.active_target},
+            expr_kind=op_name,
+        )
+
+    if op in (OperatorKind.VERB_ACTION, OperatorKind.DO_INTERVENE):
+        verb_name = str(meta.get("verb") or expr.label)
+        if verb_name.startswith("causative:"):
+            verb_name = verb_name.split(":", 1)[1]
+        schema = get_verb_schema(verb_name, registry)
+
+        if op is OperatorKind.DO_INTERVENE and schema is None:
+            eff = roles.get("effect") or (expr.args[2] if len(expr.args) >= 3 else None)
+            if isinstance(eff, SemExpr) and eff is not expr:
+                res = _eval_node(eff, situation, binding, registry)
+                return replace(res, expr_kind=op_name)
+
+        overrides = _extract_verb_role_overrides(expr, binding, schema)
+        target_node = roles.get("target")
+        tgt_label = target_node.label if isinstance(target_node, SemExpr) else ""
+        modal = str(meta.get("modal", ""))
+        compound_spec = (
+            (binding.get_pred(f"{modal}{verb_name}") if modal else None)
+            or (binding.get_pred(f"{verb_name}{tgt_label}") if tgt_label else None)
+        )
+        if compound_spec is not None:
+            return _eval_pred_spec_over_window(
+                compound_spec,
+                situation,
+                binding,
                 expr_kind=op_name,
             )
-        return _eval_atom_or_clause(expr, situation, binding)
+        spec = binding.get_pred(verb_name) or binding.get_pred(expr.label)
+        if spec is None and schema is None:
+            raw_agent = roles.get("agent")
+            if isinstance(raw_agent, SemExpr) and raw_agent.label:
+                spec = binding.get_pred(f"{raw_agent.label}{verb_name}")
+        if spec is not None:
+            return _eval_pred_spec_over_window(
+                spec,
+                situation,
+                binding,
+                subject_override=overrides.get("target"),
+                expr_kind=op_name,
+            )
 
-    if op_name == "PERSPECTIVE":
-        if not binding.has_observable("bottom", situation):
+        if isinstance(target_node, SemExpr):
+            target_spec = binding.get_pred(target_node.label)
+            if target_spec is not None and schema is None:
+                return _eval_pred_spec_over_window(target_spec, situation, binding, expr_kind=op_name)
+
+        if schema is not None:
+            # Check state effects against window states (supports NOT(verb) state predicates)
+            per_state = [
+                _eval_verb_effects_on_state(verb_name, overrides, st, situation, binding, registry, expr_kind=op_name)
+                for st in states
+            ]
+            for r in per_state:
+                if r.verdict is VerdictKind.REFUTED:
+                    return r
+            for r in per_state:
+                if r.verdict is VerdictKind.UNDECIDED:
+                    return r
+            return per_state[0]
+
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("ungrounded_verb_action",),
+            missing_premises=(f"ungrounded_verb:{verb_name}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.PERSPECTIVE:
+        if "bottom" in situation.missing_observations or (
+            "bottom" not in binding.available_observables and binding.required_observables_for(expr.label)
+        ):
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=("bottom_observable_missing_for_perspective_check",),
                 missing_premises=("missing_observable:bottom",),
                 expr_kind=op_name,
             )
-        viewer = _node_label(roles.get("viewer") or roles.get("agent")) or meta.get("viewer")
-        target = _node_label(roles.get("target") or roles.get("object")) or meta.get("target")
-        mismatch, count = _find_perspective_mismatch(
-            states,
-            viewer_filter=str(viewer) if viewer else None,
-            target_filter=str(target) if target else None,
-            binding=binding,
-        )
-        if mismatch is not None:
-            return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=("perspective_diverges_from_bottom_ground_truth",),
-                witness=mismatch,
-                expr_kind=op_name,
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+
+        viewer_node = roles.get("agent") or roles.get("viewer")
+        target_node = roles.get("target")
+        view_node = roles.get("view")
+        viewer = _resolve_entity_from_node(viewer_node, binding) if isinstance(viewer_node, SemExpr) else binding.active_agent
+        if isinstance(target_node, SemExpr):
+            target = (
+                binding.resolve_entity(binding.active_prop)
+                if binding.active_prop and not states[0].has_entity(binding.resolve_entity(target_node.label))
+                else _resolve_entity_from_node(target_node, binding)
             )
-        if count == 0:
-            qb = _find_quotient_blindness(states)
-            if qb is not None:
+        else:
+            target = binding.resolve_entity(binding.active_prop or binding.active_target)
+        attr_key = binding.resolve_attr(view_node.label) if isinstance(view_node, SemExpr) else situation.ground_attr
+
+        if meta.get("separates_view_from_ground"):
+            view_label = view_node.label if isinstance(view_node, SemExpr) else ""
+            view_spec = binding.get_pred(view_label) if view_label else None
+            expected_view = view_spec.target_or_value if view_spec is not None else True
+            checked_putative = 0
+            for st in states:
+                for (vw, tgt, k), vw_val in st.views:
+                    if viewer_node is not None and vw != viewer:
+                        continue
+                    if target_node is not None and tgt != target and k != attr_key:
+                        continue
+                    checked_putative += 1
+                    if vw_val != expected_view:
+                        return SituationalJudgment(
+                            verdict=VerdictKind.REFUTED,
+                            reasons=("putative_view_mismatch_within_window",),
+                            witness={
+                                "kind": "putative_view_mismatch",
+                                "state_id": st.state_id,
+                                "viewer": vw,
+                                "target": tgt,
+                                "attr": k,
+                                "actual": vw_val,
+                                "expected": expected_view,
+                            },
+                            expr_kind=op_name,
+                        )
+            if checked_putative > 0:
                 return SituationalJudgment(
-                    verdict=VerdictKind.REFUTED,
-                    reasons=("perspective_grounded_in_quotient_blind_surface",),
-                    witness=qb,
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=("putative_view_confirmed_within_window",),
+                    witness={"viewer": viewer, "target": target, "attr": attr_key, "expected": expected_view},
                     expr_kind=op_name,
                 )
+
+        checked = 0
+        for st in states:
+            for (vw, tgt, k), vw_val in st.views:
+                if viewer_node is not None and vw != viewer:
+                    continue
+                if target_node is not None and tgt != target and k != attr_key:
+                    continue
+                if st.has_attr(tgt, k):
+                    checked += 1
+                    gnd_val = st.get_attr(tgt, k)
+                    if vw_val != gnd_val:
+                        return SituationalJudgment(
+                            verdict=VerdictKind.REFUTED,
+                            reasons=("perspective_diverges_from_ground_truth",),
+                            witness={
+                                "kind": "perspective_divergence",
+                                "state_id": st.state_id,
+                                "viewer": vw,
+                                "target": tgt,
+                                "attr": k,
+                                "view_value": vw_val,
+                                "ground_value": gnd_val,
+                            },
+                            expr_kind=op_name,
+                        )
+        if checked > 0:
             return SituationalJudgment(
-                verdict=VerdictKind.UNDECIDED,
-                reasons=("no_matching_perspective_record_in_situation",),
-                missing_premises=("perspective_observation",),
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=("perspectives_aligned_with_ground_within_window",),
                 expr_kind=op_name,
             )
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("perspectives_aligned_with_ground_truth_within_window",),
-            expr_kind=op_name,
-        )
-
-    if op_name == "UNFOLD":
-        role_target = _node_label(
-            roles.get("role_norm") or roles.get("role") or roles.get("noun") or roles.get("subject") or roles.get("target")
-        )
-        if not role_target:
-            for ch_cand in ("君", "臣", "父", "子", "民", "护轨", "外察", "守底"):
-                if ch_cand in text:
-                    role_target = ch_cand
-                    break
-        failure, count = _find_role_failure(
+        qb = _find_quotient_blindness(
             states,
-            role_filter=str(role_target) if role_target else None,
+            binding.resolve_entity(situation.quotient_entity),
+            situation.obs_attr,
+            situation.ground_attr,
         )
-        if failure is not None:
+        if qb is not None:
             return SituationalJudgment(
                 verdict=VerdictKind.REFUTED,
-                reasons=("role_fulfillment_failed_in_situation",),
-                witness=failure,
-                expr_kind=op_name,
-            )
-        if count == 0:
-            missing_name = str(role_target) if role_target else "unspecified_role"
-            return SituationalJudgment(
-                verdict=VerdictKind.UNDECIDED,
-                reasons=("role_fulfillment_not_observed",),
-                missing_premises=(f"role_fulfillment:{missing_name}",),
+                reasons=("perspective_grounded_in_quotient_blind_surface",),
+                witness=qb,
                 expr_kind=op_name,
             )
         return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=("role_fulfillments_satisfied_within_window",),
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("no_matching_perspective_record_in_situation",),
+            missing_premises=("perspective_observation",),
             expr_kind=op_name,
         )
 
-    if op_name == "AND":
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
-        child_results = [_eval_node(ch, situation, binding) for ch in children]
-        for res in child_results:
-            if res.verdict == VerdictKind.FIREWALL_BLOCKED:
-                return res
-        refuted = [res for res in child_results if res.verdict == VerdictKind.REFUTED]
-        if refuted:
-            reasons = tuple(r for res in refuted for r in res.reasons)
+    if op is OperatorKind.UNFOLD:
+        role_node = roles.get("role_norm") or roles.get("role") or roles.get("noun") or roles.get("subject")
+        role_label = role_node.label if isinstance(role_node, SemExpr) else expr.label
+        role_def = binding.get_role_def(role_label)
+        if isinstance(role_def, PredicateSpec):
+            subj_node = roles.get("subject")
+            subj_ov = _resolve_entity_from_node(subj_node, binding) if isinstance(subj_node, SemExpr) else None
+            return _eval_pred_spec_over_window(role_def, situation, binding, subject_override=subj_ov, expr_kind=op_name)
+        if isinstance(role_def, SemExpr):
+            res = _eval_node(role_def, situation, binding, registry)
+            return replace(res, expr_kind=op_name)
+        spec = binding.get_pred(role_label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("role_fulfillment_not_observed",),
+            missing_premises=(f"role_fulfillment:{role_label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.PRED:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            subj_ov = (
+                _resolve_entity_from_node(expr.args[0], binding)
+                if len(expr.args) == 1 and isinstance(expr.args[0], SemExpr)
+                else None
+            )
+            return _eval_pred_spec_over_window(spec, situation, binding, subject_override=subj_ov, expr_kind=op_name)
+
+        if meta.get("expanded_from") == "dist_cross" and "predicate" in roles and "subject" in roles:
+            pred_node = roles["predicate"]
+            subj_node = roles["subject"]
+            pred_spec = binding.get_pred(pred_node.label)
+            if pred_spec is not None:
+                return _eval_pred_spec_over_window(
+                    pred_spec,
+                    situation,
+                    binding,
+                    subject_override=_resolve_entity_from_node(subj_node, binding),
+                    expr_kind=op_name,
+                )
+
+        attr_key = binding.resolve_attr(expr.label)
+        cand_subj = (
+            _resolve_entity_from_node(expr.args[0], binding)
+            if expr.args and isinstance(expr.args[0], SemExpr)
+            else binding.resolve_entity(binding.active_target)
+        )
+        if any(st.has_attr(cand_subj, attr_key) for st in states):
+            inferred = PredicateSpec("attr", subject=cand_subj, key_or_rel=attr_key, target_or_value=True)
+            return _eval_pred_spec_over_window(inferred, situation, binding, expr_kind=op_name)
+
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("ungrounded_predicate_label",),
+            missing_premises=(f"ungrounded_predicate:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.REL:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+
+        src_node = roles.get("owner") or roles.get("source") or roles.get("src") or (expr.args[0] if len(expr.args) >= 1 else None)
+        dst_node = roles.get("head") or roles.get("target") or roles.get("dst") or (expr.args[1] if len(expr.args) >= 2 else None)
+        edge_map = dict(binding.edge_map)
+        if expr.label in edge_map and isinstance(src_node, SemExpr) and isinstance(dst_node, SemExpr):
+            rel_name = edge_map[expr.label]
+            src_ent = _resolve_entity_from_node(src_node, binding)
+            dst_ent = _resolve_entity_from_node(dst_node, binding)
+            rel_spec = PredicateSpec("edge", subject=src_ent, key_or_rel=rel_name, target_or_value=dst_ent)
+            return _eval_pred_spec_over_window(rel_spec, situation, binding, expr_kind=op_name)
+
+        head_node = roles.get("head")
+        if isinstance(head_node, SemExpr):
+            res = _eval_node(head_node, situation, binding, registry)
+            return replace(res, expr_kind=op_name)
+
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("ungrounded_relation_label",),
+            missing_premises=(f"ungrounded_relation:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.CARRIER:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        ent = binding.resolve_entity(expr.label)
+        if all(st.has_entity(ent) for st in states):
             return SituationalJudgment(
-                verdict=VerdictKind.REFUTED,
-                reasons=reasons,
-                witness=refuted[0].witness,
+                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                reasons=("carrier_entity_present_within_window",),
+                witness={"entity": ent},
                 expr_kind=op_name,
             )
-        undecided = [res for res in child_results if res.verdict == VerdictKind.UNDECIDED]
-        if undecided:
-            missing = tuple(m for res in undecided for m in res.missing_premises)
-            reasons = tuple(r for res in undecided for r in res.reasons)
+        if expr.label in dict(binding.attr_map):
+            attr_key = binding.resolve_attr(expr.label)
+            tgt = binding.resolve_entity(binding.active_target)
+            if any(st.has_attr(tgt, attr_key) for st in states):
+                inferred = PredicateSpec("attr", subject=tgt, key_or_rel=attr_key, target_or_value=True)
+                return _eval_pred_spec_over_window(inferred, situation, binding, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("ungrounded_carrier_label",),
+            missing_premises=(f"ungrounded_carrier:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.RESTRICT:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        head = roles.get("head") or roles.get("body") or (expr.args[0] if expr.args else None)
+        if isinstance(head, SemExpr):
+            res = _eval_node(head, situation, binding, registry)
+            return replace(res, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("empty_restrict_node",),
+            missing_premises=(f"ungrounded_restrict:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.REIFY:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        body = roles.get("body") or (expr.args[0] if expr.args else None)
+        if isinstance(body, SemExpr):
+            res = _eval_node(body, situation, binding, registry)
+            return replace(res, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("empty_reify_node",),
+            missing_premises=(f"ungrounded_reify:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op in (OperatorKind.PRODUCT, OperatorKind.MEET):
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        if expr.args:
+            return _eval_and_list(expr.args, situation, binding, registry, expr_kind=op_name)
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("empty_product_node",),
+            missing_premises=(f"ungrounded:{expr.label}",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.AND:
+        spec = binding.get_pred(expr.label)
+        if spec is not None and not expr.args:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
+        if not expr.args:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
-                reasons=reasons,
-                missing_premises=missing,
+                reasons=("empty_conjunction",),
+                missing_premises=("empty_and",),
                 expr_kind=op_name,
             )
-        reasons = tuple(r for res in child_results for r in res.reasons)
-        return SituationalJudgment(
-            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-            reasons=reasons or ("all_conjuncts_hold_within_window",),
-            expr_kind=op_name,
-        )
+        return _eval_and_list(expr.args, situation, binding, registry, expr_kind=op_name)
 
-    if op_name == "OR":
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
-        child_results = [_eval_node(ch, situation, binding) for ch in children]
+    if op is OperatorKind.OR:
+        if not expr.args:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("empty_disjunction",),
+                missing_premises=("empty_or",),
+                expr_kind=op_name,
+            )
+        child_results = [_eval_node(ch, situation, binding, registry) for ch in expr.args]
         for res in child_results:
-            if res.verdict == VerdictKind.FIREWALL_BLOCKED:
+            if res.verdict is VerdictKind.FIREWALL_BLOCKED:
                 return res
         for res in child_results:
-            if res.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
+            if res.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
                 return SituationalJudgment(
                     verdict=VerdictKind.HOLD_WITHIN_WINDOW,
                     reasons=res.reasons,
                     witness=res.witness,
                     expr_kind=op_name,
                 )
-        undecided = [res for res in child_results if res.verdict == VerdictKind.UNDECIDED]
+        undecided = [res for res in child_results if res.verdict is VerdictKind.UNDECIDED]
         if undecided:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=tuple(r for res in undecided for r in res.reasons),
-                missing_premises=tuple(m for res in undecided for m in res.missing_premises),
+                missing_premises=tuple(dict.fromkeys(m for res in undecided for m in res.missing_premises)),
                 expr_kind=op_name,
             )
         return SituationalJudgment(
             verdict=VerdictKind.REFUTED,
             reasons=tuple(r for res in child_results for r in res.reasons),
-            witness=child_results[0].witness if child_results else None,
+            witness=child_results[0].witness,
             expr_kind=op_name,
         )
 
-    if op_name == "NOT":
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
-        sub = _eval_node(children[0], situation, binding)
+    if op is OperatorKind.NOT:
+        inner = roles.get("inner") or (expr.args[0] if expr.args else None)
+        if not isinstance(inner, SemExpr):
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("empty_negation",),
+                missing_premises=("empty_not",),
+                expr_kind=op_name,
+            )
+        sub = _eval_node(inner, situation, binding, registry)
         if sub.verdict in (VerdictKind.FIREWALL_BLOCKED, VerdictKind.UNDECIDED):
             return replace(sub, expr_kind=op_name)
-        if sub.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
+        if sub.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
             return SituationalJudgment(
                 verdict=VerdictKind.REFUTED,
                 reasons=("negated_claim_holds_so_negation_refuted", *sub.reasons),
@@ -1015,90 +1551,123 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "IMPLIES":
-        if len(children) < 2:
-            return _eval_atom_or_clause(expr, situation, binding)
-        ante, cons = children[0], children[1]
-        ante_text = _collect_text(ante)
-        ante_verbs = _extract_verbs(ante, ante_text)
-        if ante_verbs:
-            s0 = situation.initial_state()
-            sim_state, trace = _simulate_verbs_on_state(s0, ante_verbs, binding)
-            ok, reason, detail = _check_consequent_on_state(cons, sim_state, s0, situation, binding)
-            if reason == "surface_only_bottom_missing":
-                return SituationalJudgment(
-                    verdict=VerdictKind.UNDECIDED,
-                    reasons=(reason,),
-                    missing_premises=("missing_observable:bottom",),
-                    witness={"simulation_trace": trace, **(detail or {})},
-                    expr_kind=op_name,
-                )
-            return SituationalJudgment(
-                verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
-                reasons=(reason,),
-                witness={"simulation_trace": trace, **(detail or {})},
-                expr_kind=op_name,
-            )
-
-        ante_res = _eval_node(ante, situation, binding)
-        if ante_res.verdict == VerdictKind.FIREWALL_BLOCKED:
-            return ante_res
-        if ante_res.verdict == VerdictKind.REFUTED:
-            return SituationalJudgment(
-                verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-                reasons=("implication_vacuously_holds_antecedent_refuted", *ante_res.reasons),
-                witness=ante_res.witness,
-                expr_kind=op_name,
-            )
-        cons_res = _eval_node(cons, situation, binding)
-        if cons_res.verdict == VerdictKind.FIREWALL_BLOCKED:
-            return cons_res
-        if ante_res.verdict == VerdictKind.UNDECIDED:
-            if cons_res.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
-                return SituationalJudgment(
-                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
-                    reasons=cons_res.reasons,
-                    expr_kind=op_name,
-                )
+    if op is OperatorKind.IMPLIES:
+        if len(expr.args) < 2:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
-                reasons=("antecedent_undecided", *ante_res.reasons),
-                missing_premises=ante_res.missing_premises + cons_res.missing_premises,
+                reasons=("incomplete_implication",),
+                missing_premises=("incomplete_implies",),
                 expr_kind=op_name,
             )
-        return replace(cons_res, expr_kind=op_name)
+        ante, cons = expr.args[0], expr.args[1]
+        plan = _extract_action_plan(ante, binding, registry)
+        if any(step[0] == "EXEC" for step in plan):
+            return _simulate_plan_and_eval(plan, cons, situation, binding, registry, expr_kind=op_name)
 
-    if op_name == "QUANT":
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
-        q_kind = str(roles.get("quantifier") or meta.get("quantifier") or "").lower()
-        is_exists = q_kind in {"exists", "exist", "有", "或"} or ("exists" in text and "forall" not in text)
-        is_neg_univ = q_kind in {"none", "no", "无", "莫"} or any(tok in text for tok in ("无一", "皆非"))
-        body = children[0]
+        if _is_quotient_expr(ante, binding):
+            ante_res = _eval_node(ante, situation, binding, registry)
+            if ante_res.verdict in (VerdictKind.FIREWALL_BLOCKED, VerdictKind.UNDECIDED):
+                return ante_res
+            if ante_res.verdict is VerdictKind.REFUTED:
+                return SituationalJudgment(
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=("implication_quotient_vacuous_within_window",),
+                    expr_kind=op_name,
+                )
+            tail_sit = replace(situation, states=(states[-1],), state_transitions=())
+            cons_res = _eval_node(cons, tail_sit, binding, registry)
+            if cons_res.verdict is VerdictKind.FIREWALL_BLOCKED:
+                return cons_res
+            if cons_res.verdict is VerdictKind.REFUTED:
+                return SituationalJudgment(
+                    verdict=VerdictKind.REFUTED,
+                    reasons=("implication_counterexample_state", *cons_res.reasons),
+                    witness={"state_id": states[-1].state_id, **(cons_res.witness or {})},
+                    expr_kind=op_name,
+                )
+            if cons_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
+                return SituationalJudgment(
+                    verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+                    reasons=("implication_holds_across_window", *cons_res.reasons),
+                    witness=cons_res.witness or ante_res.witness,
+                    expr_kind=op_name,
+                )
+            return cons_res
+
+        undecided_list: list[SituationalJudgment] = []
+        for state in states:
+            single = replace(situation, states=(state,), state_transitions=())
+            ante_res = _eval_node(ante, single, binding, registry)
+            if ante_res.verdict is VerdictKind.FIREWALL_BLOCKED:
+                return ante_res
+            if ante_res.verdict is VerdictKind.REFUTED:
+                continue
+            cons_res = _eval_node(cons, single, binding, registry)
+            if cons_res.verdict is VerdictKind.FIREWALL_BLOCKED:
+                return cons_res
+            if ante_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW and cons_res.verdict is VerdictKind.REFUTED:
+                return SituationalJudgment(
+                    verdict=VerdictKind.REFUTED,
+                    reasons=("implication_counterexample_state", *cons_res.reasons),
+                    witness={"state_id": state.state_id, **(cons_res.witness or {})},
+                    expr_kind=op_name,
+                )
+            if cons_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
+                continue
+            undecided_list.append(
+                SituationalJudgment(
+                    verdict=VerdictKind.UNDECIDED,
+                    reasons=ante_res.reasons + cons_res.reasons,
+                    missing_premises=tuple(
+                        dict.fromkeys(ante_res.missing_premises + cons_res.missing_premises)
+                    ),
+                    expr_kind=op_name,
+                )
+            )
+        if undecided_list:
+            return undecided_list[0]
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW,
+            reasons=("implication_holds_across_window",),
+            expr_kind=op_name,
+        )
+
+    if op is OperatorKind.QUANT:
+        if not expr.args:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("empty_quantifier",),
+                missing_premises=("empty_quant",),
+                expr_kind=op_name,
+            )
+        q_meta = str(meta.get("quantifier") or "").lower()
+        is_exists = expr.label == "exists" or q_meta in ("exists", "exist")
+        is_neg_univ = q_meta in ("none", "no")
+        body = expr.args[0]
 
         per_state: list[SituationalJudgment] = []
         for state in states:
-            single_sit = replace(situation, states=(state,), transitions=())
-            res = _eval_node(body, single_sit, binding)
-            if res.verdict == VerdictKind.FIREWALL_BLOCKED:
+            single = replace(situation, states=(state,), state_transitions=())
+            res = _eval_node(body, single, binding, registry)
+            if res.verdict is VerdictKind.FIREWALL_BLOCKED:
                 return res
             per_state.append(res)
 
         if is_exists:
             for state, res in zip(states, per_state):
-                if res.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
+                if res.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
                     return SituationalJudgment(
                         verdict=VerdictKind.HOLD_WITHIN_WINDOW,
                         reasons=("existential_witness_in_state", *res.reasons),
                         witness={"state_id": state.state_id, **(res.witness or {})},
                         expr_kind=op_name,
                     )
-            undec = [res for res in per_state if res.verdict == VerdictKind.UNDECIDED]
+            undec = [r for r in per_state if r.verdict is VerdictKind.UNDECIDED]
             if undec:
                 return SituationalJudgment(
                     verdict=VerdictKind.UNDECIDED,
                     reasons=undec[0].reasons,
-                    missing_premises=tuple(m for r in undec for m in r.missing_premises),
+                    missing_premises=tuple(dict.fromkeys(m for r in undec for m in r.missing_premises)),
                     expr_kind=op_name,
                 )
             return SituationalJudgment(
@@ -1108,9 +1677,8 @@ def _eval_node(
                 expr_kind=op_name,
             )
 
-        # Universal or negated-universal
         for state, res in zip(states, per_state):
-            failing = (res.verdict == VerdictKind.HOLD_WITHIN_WINDOW) if is_neg_univ else (res.verdict == VerdictKind.REFUTED)
+            failing = (res.verdict is VerdictKind.HOLD_WITHIN_WINDOW) if is_neg_univ else (res.verdict is VerdictKind.REFUTED)
             if failing:
                 return SituationalJudgment(
                     verdict=VerdictKind.REFUTED,
@@ -1118,12 +1686,12 @@ def _eval_node(
                     witness={"state_id": state.state_id, **(res.witness or {})},
                     expr_kind=op_name,
                 )
-        undec = [res for res in per_state if res.verdict == VerdictKind.UNDECIDED]
+        undec = [r for r in per_state if r.verdict is VerdictKind.UNDECIDED]
         if undec:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=undec[0].reasons,
-                missing_premises=tuple(m for r in undec for m in r.missing_premises),
+                missing_premises=tuple(dict.fromkeys(m for r in undec for m in r.missing_premises)),
                 expr_kind=op_name,
             )
         return SituationalJudgment(
@@ -1132,23 +1700,28 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name in ("DEF_EQ", "IFF"):
-        if len(children) < 2:
-            return _eval_atom_or_clause(expr, situation, binding)
-        left, right = children[0], children[1]
+    if op in (OperatorKind.DEF_EQ, OperatorKind.IFF):
+        if len(expr.args) < 2:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("incomplete_equivalence",),
+                missing_premises=("incomplete_eq",),
+                expr_kind=op_name,
+            )
+        left, right = expr.args[0], expr.args[1]
         for state in states:
-            single_sit = replace(situation, states=(state,), transitions=())
-            l_res = _eval_node(left, single_sit, binding)
-            r_res = _eval_node(right, single_sit, binding)
-            if l_res.verdict == VerdictKind.FIREWALL_BLOCKED:
+            single = replace(situation, states=(state,), state_transitions=())
+            l_res = _eval_node(left, single, binding, registry)
+            r_res = _eval_node(right, single, binding, registry)
+            if l_res.verdict is VerdictKind.FIREWALL_BLOCKED:
                 return l_res
-            if r_res.verdict == VerdictKind.FIREWALL_BLOCKED:
+            if r_res.verdict is VerdictKind.FIREWALL_BLOCKED:
                 return r_res
-            if l_res.verdict == VerdictKind.UNDECIDED or r_res.verdict == VerdictKind.UNDECIDED:
+            if l_res.verdict is VerdictKind.UNDECIDED or r_res.verdict is VerdictKind.UNDECIDED:
                 return SituationalJudgment(
                     verdict=VerdictKind.UNDECIDED,
                     reasons=("def_eq_undecided_in_state",),
-                    missing_premises=l_res.missing_premises + r_res.missing_premises,
+                    missing_premises=tuple(dict.fromkeys(l_res.missing_premises + r_res.missing_premises)),
                     expr_kind=op_name,
                 )
             if l_res.verdict != r_res.verdict:
@@ -1169,33 +1742,47 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "FIXPOINT":
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
+    if op is OperatorKind.FIXPOINT:
+        if not expr.args:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("empty_fixpoint",),
+                missing_premises=("empty_fixpoint",),
+                expr_kind=op_name,
+            )
+        if meta.get("escalation") and len(expr.args) >= 2:
+            ante, cons = expr.args[0], expr.args[1]
+            plan = _extract_action_plan(ante, binding, registry)
+            if any(step[0] == "EXEC" for step in plan):
+                return _simulate_plan_and_eval(plan, cons, situation, binding, registry, expr_kind=op_name)
+            imp = SemExpr(OperatorKind.IMPLIES, "escalation", args=(ante, cons), taint=expr.taint)
+            res = _eval_node(imp, situation, binding, registry)
+            return replace(res, expr_kind=op_name)
+
         fp_kind = str(meta.get("fixpoint_kind") or meta.get("redup_mode") or "greatest").lower()
-        body = children[0]
+        body = expr.args[0]
         per_state = [
-            _eval_node(body, replace(situation, states=(state,), transitions=()), binding)
+            _eval_node(body, replace(situation, states=(state,), state_transitions=()), binding, registry)
             for state in states
         ]
         for res in per_state:
-            if res.verdict == VerdictKind.FIREWALL_BLOCKED:
+            if res.verdict is VerdictKind.FIREWALL_BLOCKED:
                 return res
         if fp_kind in ("least", "lfp"):
             for state, res in zip(states, per_state):
-                if res.verdict == VerdictKind.HOLD_WITHIN_WINDOW:
+                if res.verdict is VerdictKind.HOLD_WITHIN_WINDOW:
                     return SituationalJudgment(
                         verdict=VerdictKind.HOLD_WITHIN_WINDOW,
                         reasons=("least_fixpoint_witness_reached", *res.reasons),
                         witness={"state_id": state.state_id, **(res.witness or {})},
                         expr_kind=op_name,
                     )
-            undec = [r for r in per_state if r.verdict == VerdictKind.UNDECIDED]
+            undec = [r for r in per_state if r.verdict is VerdictKind.UNDECIDED]
             if undec:
                 return SituationalJudgment(
                     verdict=VerdictKind.UNDECIDED,
                     reasons=undec[0].reasons,
-                    missing_premises=tuple(m for r in undec for m in r.missing_premises),
+                    missing_premises=tuple(dict.fromkeys(m for r in undec for m in r.missing_premises)),
                     expr_kind=op_name,
                 )
             return SituationalJudgment(
@@ -1205,19 +1792,19 @@ def _eval_node(
                 expr_kind=op_name,
             )
         for state, res in zip(states, per_state):
-            if res.verdict == VerdictKind.REFUTED:
+            if res.verdict is VerdictKind.REFUTED:
                 return SituationalJudgment(
                     verdict=VerdictKind.REFUTED,
                     reasons=("greatest_fixpoint_invariant_refuted", *res.reasons),
                     witness={"state_id": state.state_id, **(res.witness or {})},
                     expr_kind=op_name,
                 )
-        undec = [r for r in per_state if r.verdict == VerdictKind.UNDECIDED]
+        undec = [r for r in per_state if r.verdict is VerdictKind.UNDECIDED]
         if undec:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
                 reasons=undec[0].reasons,
-                missing_premises=tuple(m for r in undec for m in r.missing_premises),
+                missing_premises=tuple(dict.fromkeys(m for r in undec for m in r.missing_premises)),
                 expr_kind=op_name,
             )
         return SituationalJudgment(
@@ -1226,25 +1813,43 @@ def _eval_node(
             expr_kind=op_name,
         )
 
-    if op_name == "FW1_WINDOW":
-        if meta.get("claims_eternal") or meta.get("eternal") or roles.get("eternal"):
+    if op is OperatorKind.COMPARE:
+        if len(expr.args) < 2:
             return SituationalJudgment(
                 verdict=VerdictKind.UNDECIDED,
-                reasons=("fw1_finite_logs_cannot_certify_eternal",),
-                missing_premises=("infinite_horizon_unverifiable_from_finite_logs",),
+                reasons=("incomplete_comparison",),
+                missing_premises=("incomplete_compare",),
                 expr_kind=op_name,
             )
-        if not children:
-            return _eval_atom_or_clause(expr, situation, binding)
-        windowed_sit = replace(situation, states=states)
-        inner = _eval_node(children[0], windowed_sit, binding)
-        return replace(
-            inner,
-            reasons=("fw1_bounded_window_checked", *inner.reasons),
+        lhs_res = _eval_node(expr.args[0], situation, binding, registry)
+        rhs_res = _eval_node(expr.args[1], situation, binding, registry)
+        for res in (lhs_res, rhs_res):
+            if res.verdict is VerdictKind.FIREWALL_BLOCKED:
+                return res
+        if lhs_res.verdict is VerdictKind.UNDECIDED or rhs_res.verdict is VerdictKind.UNDECIDED:
+            return SituationalJudgment(
+                verdict=VerdictKind.UNDECIDED,
+                reasons=("comparison_undecided",),
+                missing_premises=tuple(dict.fromkeys(lhs_res.missing_premises + rhs_res.missing_premises)),
+                expr_kind=op_name,
+            )
+        cmp_op = str(meta.get("op") or ">")
+        l_num = 1 if lhs_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW else 0
+        r_num = 1 if rhs_res.verdict is VerdictKind.HOLD_WITHIN_WINDOW else 0
+        ok = compare_values(l_num, r_num, cmp_op)
+        return SituationalJudgment(
+            verdict=VerdictKind.HOLD_WITHIN_WINDOW if ok else VerdictKind.REFUTED,
+            reasons=("comparison_satisfied" if ok else "comparison_refuted"),
+            witness={"op": cmp_op, "lhs": lhs_res.verdict.value, "rhs": rhs_res.verdict.value},
             expr_kind=op_name,
         )
 
-    return _eval_atom_or_clause(expr, situation, binding)
+    return SituationalJudgment(
+        verdict=VerdictKind.UNDECIDED,
+        reasons=("unhandled_operator_kind",),
+        missing_premises=(f"unhandled_op:{op_name}",),
+        expr_kind=op_name,
+    )
 
 
 def judge_sentence_in_situation(
@@ -1252,11 +1857,17 @@ def judge_sentence_in_situation(
     situation: Situation,
     binding: SituationBinding,
     *,
+    registry: VerbRegistry | None = None,
     context_school: str | None = None,
 ) -> SituationalJudgment:
-    """Compile (if str) and evaluate a Chinese sentence in a concrete `Situation`."""
+    """Compile (if str) and evaluate a ``SemExpr`` strictly structurally in ``situation``."""
+    reg = registry if registry is not None else default_verb_registry()
     try:
-        expr = _unwrap_compiled_expr(text_or_expr, context_school=context_school)
+        expr = _unwrap_compiled_expr(
+            text_or_expr,
+            context_school=context_school,
+            registry=reg,
+        )
     except FirewallError as exc:
         return SituationalJudgment(
             verdict=VerdictKind.FIREWALL_BLOCKED,
@@ -1266,7 +1877,7 @@ def judge_sentence_in_situation(
             overall_certification=OVERALL_CERTIFICATION,
         )
 
-    op_name = _op_name(expr)
+    op_name = expr.kind.value
     fw_ok, fw_flags = _check_fw2(expr)
     if not fw_ok:
         return SituationalJudgment(
@@ -1287,44 +1898,82 @@ def judge_sentence_in_situation(
             overall_certification=OVERALL_CERTIFICATION,
         )
 
-    result = _eval_node(expr, situation, binding)
+    result = _eval_node(expr, situation, binding, reg)
     return replace(result, overall_certification=OVERALL_CERTIFICATION)
+
+
+def _diff_relational_states(s0: RelationalState, s1: RelationalState) -> dict[str, Any]:
+    """Compute structural graph diff between ``s0`` and ``s1``."""
+    a0 = dict(s0.attrs)
+    a1 = dict(s1.attrs)
+    attrs_changed: dict[str, dict[str, Any]] = {}
+    for key in sorted(set(a0) | set(a1)):
+        v0 = a0.get(key, _SENTINEL)
+        v1 = a1.get(key, _SENTINEL)
+        if v0 != v1:
+            attrs_changed[f"{key[0]}.{key[1]}"] = {
+                "before": None if v0 is _SENTINEL else v0,
+                "after": None if v1 is _SENTINEL else v1,
+            }
+
+    vw0 = dict(s0.views)
+    vw1 = dict(s1.views)
+    views_changed: dict[str, dict[str, Any]] = {}
+    for key in sorted(set(vw0) | set(vw1)):
+        v0 = vw0.get(key, _SENTINEL)
+        v1 = vw1.get(key, _SENTINEL)
+        if v0 != v1:
+            views_changed[f"{key[0]}->{key[1]}.{key[2]}"] = {
+                "before": None if v0 is _SENTINEL else v0,
+                "after": None if v1 is _SENTINEL else v1,
+            }
+
+    return {
+        "entities_added": tuple(sorted(s1.entities - s0.entities)),
+        "entities_removed": tuple(sorted(s0.entities - s1.entities)),
+        "attrs_changed": attrs_changed,
+        "edges_added": tuple(sorted(s1.edges - s0.edges)),
+        "edges_removed": tuple(sorted(s0.edges - s1.edges)),
+        "views_changed": views_changed,
+        "transitions_changed": {
+            "added": tuple(sorted(s1.transitions - s0.transitions)),
+            "removed": tuple(sorted(s0.transitions - s1.transitions)),
+        },
+    }
 
 
 def compare_verb_interventions(
     situation: Situation,
     binding: SituationBinding,
-    verbs: tuple[str, ...] = ("指", "拿", "抓", "放"),
+    verbs: tuple[str, ...] | None = None,
+    *,
+    registry: VerbRegistry | None = None,
 ) -> dict[str, Any]:
-    """Compare embodied verb interventions on `situation`'s initial state."""
+    """Compare structural graph diffs produced by verb schemas on ``situation.initial_state()``."""
+    reg = registry if registry is not None else default_verb_registry()
+    verb_list = verbs if verbs is not None else DEFAULT_COMPARE_VERBS
     s0 = situation.initial_state()
     interventions: dict[str, Any] = {}
-    for verb in verbs:
-        spec = get_verb_spec(verb)
-        s1 = apply_embodied_verb(s0, verb, binding.active_agent, binding.active_target)
-        axis_name = spec.axis.name if hasattr(spec.axis, "name") else str(spec.axis)
+
+    for verb in verb_list:
+        schema = get_verb_schema(verb, reg)
+        if schema is None:
+            interventions[verb] = {"status": "unmapped_yet"}
+            continue
+        s1 = apply_verb(
+            s0,
+            verb,
+            binding,
+            registry=reg,
+            rules=situation.dynamics_rules,
+        )
+        diff = _diff_relational_states(s0, s1)
         interventions[verb] = {
-            "axis": axis_name,
-            "freedom_before": s0.freedom_deg,
-            "freedom_after": s1.freedom_deg,
-            "freedom_delta": s1.freedom_deg - s0.freedom_deg,
-            "inflow_before": s0.inflow,
-            "inflow_after": s1.inflow,
-            "inflow_delta": s1.inflow - s0.inflow,
-            "reserve_before": s0.reserve,
-            "reserve_after": s1.reserve,
-            "reserve_delta": s1.reserve - s0.reserve,
-            "handles_before": tuple(sorted(s0.handles_held)),
-            "handles_after": tuple(sorted(s1.handles_held)),
-            "handles_added": tuple(sorted(s1.handles_held - s0.handles_held)),
-            "handles_removed": tuple(sorted(s0.handles_held - s1.handles_held)),
-            "revocable_before": s0.revocable,
-            "revocable_after": s1.revocable,
-            "external_channels_open_before": s0.external_channels_open,
-            "external_channels_open_after": s1.external_channels_open,
-            "viable_before": s0.is_viable(),
-            "viable_after": s1.is_viable(),
+            "roles": schema.roles,
+            "source": schema.source,
+            **diff,
         }
+
     return {
         "situation": situation.name,
         "domain": situation.domain,
@@ -1339,33 +1988,42 @@ def ablate_sentence_premises(
     situation: Situation,
     binding: SituationBinding,
     *,
+    registry: VerbRegistry | None = None,
     context_school: str | None = None,
 ) -> dict[str, Any]:
     """Drop top-level conjuncts and observables one at a time to classify essential vs redundant premises."""
-    expr = _unwrap_compiled_expr(text_or_expr, context_school=context_school)
-    baseline = judge_sentence_in_situation(expr, situation, binding, context_school=context_school)
+    reg = registry if registry is not None else default_verb_registry()
+    expr = _unwrap_compiled_expr(
+        text_or_expr,
+        context_school=context_school,
+        registry=reg,
+    )
+    baseline = judge_sentence_in_situation(
+        expr,
+        situation,
+        binding,
+        registry=reg,
+        context_school=context_school,
+    )
 
     conjunct_ablations: list[dict[str, Any]] = []
     observable_ablations: list[dict[str, Any]] = []
     essential: list[str] = []
     redundant: list[str] = []
 
-    children = _children(expr)
-    if _op_name(expr) == "AND" and len(children) >= 2:
-        for idx, dropped in enumerate(children):
-            remaining = tuple(c for j, c in enumerate(children) if j != idx)
-            ablated_expr = (
-                remaining[0]
-                if len(remaining) == 1
-                else (
-                    replace(expr, args=remaining)
-                    if hasattr(expr, "args")
-                    else replace(expr, children=remaining)
-                )
+    if expr.kind is OperatorKind.AND and len(expr.args) >= 2:
+        for idx, dropped in enumerate(expr.args):
+            remaining = tuple(c for j, c in enumerate(expr.args) if j != idx)
+            ablated_expr = remaining[0] if len(remaining) == 1 else replace(expr, args=remaining)
+            sub_res = judge_sentence_in_situation(
+                ablated_expr,
+                situation,
+                binding,
+                registry=reg,
+                context_school=context_school,
             )
-            sub_res = judge_sentence_in_situation(ablated_expr, situation, binding, context_school=context_school)
             is_ess = sub_res.verdict != baseline.verdict
-            label = f"conjunct[{idx}]:{_op_name(dropped)}"
+            label = f"conjunct[{idx}]:{dropped.kind.value}"
             if is_ess:
                 essential.append(label)
             else:
@@ -1382,7 +2040,13 @@ def ablate_sentence_premises(
             binding,
             available_observables=binding.available_observables - {obs},
         )
-        sub_res = judge_sentence_in_situation(expr, situation, reduced_binding, context_school=context_school)
+        sub_res = judge_sentence_in_situation(
+            expr,
+            situation,
+            reduced_binding,
+            registry=reg,
+            context_school=context_school,
+        )
         is_ess = sub_res.verdict != baseline.verdict
         label = f"observable:{obs}"
         if is_ess:
@@ -1406,3 +2070,13 @@ def ablate_sentence_premises(
         "redundant_premises": tuple(redundant),
         "overall_certification": OVERALL_CERTIFICATION,
     }
+
+
+__all__ = [
+    "SituationalJudgment",
+    "VerdictKind",
+    "ablate_sentence_premises",
+    "compare_verb_interventions",
+    "define_verb_from_chinese",
+    "judge_sentence_in_situation",
+]

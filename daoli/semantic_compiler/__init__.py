@@ -3,8 +3,9 @@
 Package root exporting the unified API across:
 - ``algebra``: Stratified semantic algebra (S1/S2/S3/U), Firewall 2 polarity
   verification, and real compositional reduction combinators.
-- ``embodied_verbs``: Cross-scale embodied verb polymorphism across the three
-  formal axes (``指`` non-intrusive, ``拿`` boundary handle, ``抓`` freedom coupling).
+- ``verb_schemas``: Open domain-neutral relational verb schemas (``GraphOp``
+  primitives, ``VerbSchema``, immutable ``VerbRegistry``, and dynamic
+  ``X者，Y也`` definition compiler).
 - ``lexicon``: Open Chinese semantic lexicon with polysemous context disambiguation.
 - ``parser``: Full-sentence Chinese parser without hardcoded template shells.
 - ``situation``: Multi-domain situational state, causal pass-through, and bindings.
@@ -21,13 +22,13 @@ import importlib.util
 from types import ModuleType
 from typing import Any
 
-from . import algebra, embodied_verbs
+from . import algebra, verb_schemas
 from .algebra import *  # noqa: F401, F403
-from .embodied_verbs import *  # noqa: F401, F403
+from .verb_schemas import *  # noqa: F401, F403
 
 _CORE_SUBMODULES: tuple[str, ...] = (
     "algebra",
-    "embodied_verbs",
+    "verb_schemas",
 )
 _PEER_SUBMODULES: tuple[str, ...] = (
     "lexicon",
@@ -41,7 +42,7 @@ _ALL_SUBMODULES: tuple[str, ...] = _CORE_SUBMODULES + _PEER_SUBMODULES
 _exported_names: list[str] = [
     *_ALL_SUBMODULES,
     *algebra.__all__,
-    *embodied_verbs.__all__,
+    *verb_schemas.__all__,
 ]
 
 
