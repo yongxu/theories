@@ -30,12 +30,31 @@ pub enum ElabError {
     MissingGoalRoot(String),
     UnknownCggHook(String),
     LimitExceeded(&'static str),
+    /// `M5.3`: `引` import graph contains a cycle (`E-MODULE-CYCLE`).
+    ModuleCycle(String),
+    /// `M5.3`: `引` names a module absent from the supplied module map.
+    UnknownModule(String),
+    /// `M5.3`: cached `DCERT\x01` bytes, checksum, or content digest were tampered.
+    CacheCorrupt(String),
+    /// `M5.3`: bounded `类`/`例` instance search exceeded `MAX_INSTANCE_DEPTH`.
+    InstanceDepth(String),
+    /// `M5.3`: more than one `例` instance resolves the same `类` goal.
+    InstanceAmbiguous(String),
+    /// `M5.3`: no `例` instance resolves the `类` goal.
+    InstanceNotFound(String),
+    /// `M5.3`: `算` goal outside the decidable, kernel-reconstructible fragment,
+    /// or refuted by a counter-model (honest stop, never a guess).
+    UndecidableDelegate(String),
 }
 
 impl ElabError {
     pub fn verdict(&self) -> &'static str {
         match self {
-            Self::HigherOrderUnification(_) => "WALL_UNDECIDABLE_DELEGATE",
+            Self::HigherOrderUnification(_) | Self::UndecidableDelegate(_) => {
+                "WALL_UNDECIDABLE_DELEGATE"
+            }
+            Self::InstanceDepth(_) => "WALL_INSTANCE_DEPTH",
+            Self::InstanceAmbiguous(_) => "WALL_INSTANCE_AMBIGUOUS",
             _ => "REJECTED",
         }
     }
@@ -64,6 +83,13 @@ impl ElabError {
             Self::MissingGoalRoot(_) => "E-CERT-ROOT-MISMATCH",
             Self::UnknownCggHook(_) => "E-CGG-HOOK-UNKNOWN",
             Self::LimitExceeded(code) => code,
+            Self::ModuleCycle(_) => "E-MODULE-CYCLE",
+            Self::UnknownModule(_) => "E-MODULE-UNKNOWN",
+            Self::CacheCorrupt(_) => "E-CACHE-CORRUPT",
+            Self::InstanceDepth(_) => "WALL_INSTANCE_DEPTH",
+            Self::InstanceAmbiguous(_) => "WALL_INSTANCE_AMBIGUOUS",
+            Self::InstanceNotFound(_) => "E-ELAB-INSTANCE-NOT-FOUND",
+            Self::UndecidableDelegate(_) => "WALL_UNDECIDABLE_DELEGATE",
         }
     }
 
@@ -96,6 +122,13 @@ impl ElabError {
             Self::MissingGoalRoot(s) => s.clone(),
             Self::UnknownCggHook(s) => s.clone(),
             Self::LimitExceeded(code) => String::from(*code),
+            Self::ModuleCycle(s)
+            | Self::UnknownModule(s)
+            | Self::CacheCorrupt(s)
+            | Self::InstanceDepth(s)
+            | Self::InstanceAmbiguous(s)
+            | Self::InstanceNotFound(s)
+            | Self::UndecidableDelegate(s) => s.clone(),
         }
     }
 }

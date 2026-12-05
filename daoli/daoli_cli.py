@@ -717,9 +717,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_prove = sub.add_parser(
         "prove",
-        help="Elaborate a 文/ASCII proof via daoli-elab WASM and independently verify DCERT in daoli-kernel WASM.",
+        help="Elaborate a 文/ASCII proof or M5.3 module graph via daoli-elab WASM and verify DCERT in daoli-kernel WASM.",
     )
-    p_prove.add_argument("target", help="Path to .wen proof file or inline source string.")
+    p_prove.add_argument("target", help="Path to .wen proof file, module directory, JSON envelope, or inline source.")
+    p_prove.add_argument("--entry", help="Entry module name for multi-module prove.")
+    p_prove.add_argument("--cache-file", type=Path, help="Path to JSON .dcert module cache to load.")
+    p_prove.add_argument("--emit-cache", type=Path, help="Write verified module .dcert cache JSON to path.")
+    p_prove.add_argument("--guitu", action="append", default=[], help="Optional guitu hook module/constraint flag.")
     p_prove.add_argument("--no-lean", action="store_true", help="Skip 0-axiom Lean 4 export from daoli-kernel.")
     p_prove.add_argument("--emit-lean", type=Path, help="Write exported 0-axiom Lean 4 proof to path.")
     p_prove.add_argument("--emit-dcert", type=Path, help="Write verified DCERT v1 binary bundle to path.")

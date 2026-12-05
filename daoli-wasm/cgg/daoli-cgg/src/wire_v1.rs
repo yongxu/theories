@@ -19,6 +19,14 @@
 //! A kernel verification is a check of the lowered term only; it never certifies the
 //! world the sentence talks about (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
 //!
+//! `Op 13` (`execute_verb_schema_wire_op`) reads the `VerbSchema` spec produced by
+//! `bridge_cgg.py::verb_schema_to_cgg_spec` (raw, or wrapped as `{"spec": {...}}`) and
+//! answers in the same order: syntax (11 `GraphOp`s, `Precondition`s, exact `"p/q"`
+//! rationals) -> Firewall 2 (`S3`/`U` with `lean_anchors`) -> Rule 2 (`依然未知` or empty
+//! slots stay open) -> `[U]` isolation -> the schema's obligation/effect signature
+//! lowered onto `CGGExpr`, checked by `checker::check`, and verified in `daoli-kernel`.
+//! The kernel checks the signature's shape and stratum, not the verb's names or values.
+//!
 //! `no_std` is inherited from the crate root (`lib.rs`); zero floats, zero `unsafe`.
 
 #![forbid(unsafe_code)]
@@ -37,7 +45,7 @@ use daoli_kernel::{
 
 use crate::checker;
 use crate::ir::{
-    AttitudeMode, CGGExpr, CombinatorSymbol, Diagnostic, Stratum, Taint, TimeAtom,
+    AttitudeMode, CGGExpr, CombinatorSymbol, Diagnostic, RoleSlot, Stratum, Taint, TimeAtom,
     ALL_COMBINATOR_SYMBOLS,
 };
 use crate::json::Value;
@@ -80,6 +88,20 @@ struct WireNode<'a> {
 
 fn syntax(msg: impl Into<String>) -> Diagnostic {
     Diagnostic::err("E-CGG-SYNTAX", msg)
+}
+
+/// `schema_version` must be exactly `cgg-wall3-v1` (shared by `Op 12` and `Op 13`).
+fn check_schema_version(v: &Value) -> Result<(), Diagnostic> {
+    match v.get("schema_version") {
+        Some(Value::String(s)) if s == WIRE_SCHEMA_VERSION => Ok(()),
+        Some(Value::String(s)) => Err(syntax(format!(
+            "unsupported schema_version `{s}` (expected `{WIRE_SCHEMA_VERSION}`)"
+        ))),
+        Some(_) => Err(syntax("`schema_version` must be a string")),
+        None => Err(syntax(format!(
+            "missing `schema_version` (expected `{WIRE_SCHEMA_VERSION}`)"
+        ))),
+    }
 }
 
 fn parse_stratum(s: &str) -> Option<Stratum> {
@@ -724,6 +746,7 @@ impl Lowering {
                 }
                 let is_not = n.op_kind == "NOT" || n.cgg_kind == "Not";
                 let is_impl = matches!(n.op_kind.as_str(), "IMPLIES" | "IFF") || n.cgg_kind == "Implies";
+                let is_unfold = n.op_kind == "UNFOLD" || n.cgg_kind == "Unfold";
                 if is_not {
                     CGGExpr::Not(self.one(n, cs))
                 } else if is_impl && cs.len() >= 2 {
@@ -736,8 +759,24 @@ impl Lowering {
                         verb,
                         target,
                     }
-                } else {
+                } else if is_unfold {
+                    // An explicit `UNFOLD` keeps `checker.rs`'s order rule: unfolding an
+                    // order-0 ground carrier stays `E-CGG-ILL-TYPED` (a real type error).
                     CGGExpr::Unfold(self.one(n, cs))
+                } else {
+                    // A unary/nullary application (`PRED`, `VERB_ACTION`, `DO_INTERVENE`, ...
+                    // with at most one operand) is the node's own head applied to its operand
+                    // in the `patient` slot (`K1.App f x`, kernel binder `Value`). Lowering it
+                    // as `Unfold` demanded an order >= 1 reified operand, so `checker::check`
+                    // reported `E-CGG-ILL-TYPED` on ground carriers (e.g. `若开，则流`) even
+                    // though the same tree verified in `daoli-kernel`.
+                    let fn_expr = Box::new(self.leaf(n));
+                    let arg = self.one(n, cs);
+                    CGGExpr::RoleApp {
+                        role: RoleSlot::Patient,
+                        fn_expr,
+                        arg,
+                    }
                 }
             }
             CombinatorSymbol::K2SigmaRefine => CGGExpr::Bearer(self.one(n, cs)),
@@ -957,20 +996,7 @@ pub fn execute_wire_op(v: &Value) -> Result<Value, Diagnostic> {
     let export_lean = v.get("export_lean").and_then(|x| x.as_bool()) == Some(true)
         || wire.get("export_lean").and_then(|x| x.as_bool()) == Some(true);
 
-    match wire.get("schema_version") {
-        Some(Value::String(s)) if s == WIRE_SCHEMA_VERSION => {}
-        Some(Value::String(s)) => {
-            return Err(syntax(format!(
-                "unsupported schema_version `{s}` (expected `{WIRE_SCHEMA_VERSION}`)"
-            )))
-        }
-        Some(_) => return Err(syntax("`schema_version` must be a string")),
-        None => {
-            return Err(syntax(format!(
-                "missing `schema_version` (expected `{WIRE_SCHEMA_VERSION}`)"
-            )))
-        }
-    }
+    check_schema_version(wire)?;
     let ast_v = wire
         .get("ast")
         .or_else(|| wire.get("node"))
@@ -1100,6 +1126,681 @@ pub fn execute_wire_op(v: &Value) -> Result<Value, Diagnostic> {
             ),
         ]),
     );
+
+    match kernel_certify(&expr, export_lean) {
+        Ok(k) => {
+            out.insert("ok", Value::Bool(true));
+            out.insert("status", Value::from(STATUS_KERNEL_VERIFIED));
+            out.insert("kernel_verified", Value::Bool(true));
+            out.insert("error_codes", Value::Array(Vec::new()));
+            out.insert("root_id", Value::number(CONST_COMPILED_WITNESS as usize));
+            out.insert("root_eff", taint_effect_json(&k.root_eff));
+            out.insert(
+                "kernel_stratum",
+                Value::from(Stratum::from_kernel(k.root_eff.stratum).as_str()),
+            );
+            out.insert("dcert_len", Value::number(k.dcert_len));
+            out.insert("sha256", Value::from(k.sha256_hex.as_str()));
+            out.insert("steps_used", Value::u64_num(k.steps_used));
+            match k.lean4 {
+                Some(Ok(src)) => out.insert("lean4", Value::from(src)),
+                Some(Err(e)) => out.insert("lean4_error", Value::from(e)),
+                None => {}
+            }
+        }
+        Err(d) => {
+            out.insert("ok", Value::Bool(false));
+            out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+            out.insert("error", d.to_json());
+            out.insert("error_codes", str_array([d.code].into_iter()));
+        }
+    }
+    Ok(out)
+}
+
+// ---------------------------------------------------------------------------
+// Op 13: `VerbSchema` spec -> Firewall 2 -> Rule 2 -> `[U]` -> daoli-kernel
+// ---------------------------------------------------------------------------
+
+/// Markers that keep a schema or slot open under Rule 2
+/// (mirror of `bridge_cgg.py::_UNMAPPED_MARKERS`).
+const UNMAPPED_MARKERS: [&str; 3] = ["依然未知", "unmapped_yet", "UNMAPPED_YET"];
+/// `verb_schemas.py::_PRECONDITION_KINDS`.
+const PRECONDITION_KINDS: [&str; 4] = ["attr", "edge", "entity", "view"];
+const MAX_SCHEMA_ROLES: usize = 64;
+const MAX_SCHEMA_ITEMS: usize = 128;
+const MAX_RATIONAL_DIGITS: usize = 4096;
+/// The schema's own offer id when it is verified at `S3`.
+const SCHEMA_OFFER_ID: u32 = 1;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum FieldKind {
+    /// An entity slot (`"$agent"`, `"$target"`, ...): an operand leaf of the signature.
+    Slot,
+    SlotList,
+    /// A relation / attribute / kind / action name: part of the signature label.
+    Name,
+    NameOpt,
+    NameList,
+    /// An exact non-float datum (`bool`, integer, string, `"p/q"`, `null`).
+    Datum,
+    /// An exact number: an integer or a `"p/q"` rational string.
+    Rational,
+}
+
+/// Field table of the 11 `GraphOp`s, in `bridge_cgg.py::_serialize_graph_op` order
+/// (mirror of `bridge_cgg.py::_VERB_SCHEMA_EFFECT_FIELDS`).
+fn effect_fields(op: &str) -> Option<&'static [(&'static str, FieldKind)]> {
+    let fields: &'static [(&'static str, FieldKind)] = match op {
+        "add_entity" => &[("entity", FieldKind::Slot), ("kind", FieldKind::Name)],
+        "remove_entity" => &[("entity", FieldKind::Slot)],
+        "split_entity" => &[
+            ("source", FieldKind::Slot),
+            ("parts", FieldKind::SlotList),
+            ("part_rel", FieldKind::Name),
+        ],
+        "merge_entities" => &[
+            ("parts", FieldKind::SlotList),
+            ("target", FieldKind::Slot),
+            ("seam_attr", FieldKind::Name),
+        ],
+        "add_edge" | "remove_edge" => &[
+            ("rel", FieldKind::Name),
+            ("src", FieldKind::Slot),
+            ("dst", FieldKind::Slot),
+        ],
+        "set_attr" => &[
+            ("entity", FieldKind::Slot),
+            ("key", FieldKind::Name),
+            ("value", FieldKind::Datum),
+        ],
+        "delta_attr" => &[
+            ("entity", FieldKind::Slot),
+            ("key", FieldKind::Name),
+            ("delta", FieldKind::Rational),
+            ("delta_role", FieldKind::NameOpt),
+        ],
+        "set_view" => &[
+            ("viewer", FieldKind::Slot),
+            ("target", FieldKind::Slot),
+            ("key", FieldKind::Name),
+            ("value", FieldKind::Datum),
+        ],
+        "restrict_transitions" => &[
+            ("entity", FieldKind::Slot),
+            ("blocked_actions", FieldKind::NameList),
+        ],
+        "allow_transitions" => &[
+            ("entity", FieldKind::Slot),
+            ("allowed_actions", FieldKind::NameList),
+        ],
+        _ => return None,
+    };
+    Some(fields)
+}
+
+/// `bridge_cgg.py::_serialize_precondition` fields that carry content.
+const PRECONDITION_FIELDS: [(&str, FieldKind); 3] = [
+    ("subject", FieldKind::Slot),
+    ("key_or_rel", FieldKind::Name),
+    ("target_or_value", FieldKind::Datum),
+];
+
+fn is_unmapped_marker(s: &str) -> bool {
+    UNMAPPED_MARKERS.contains(&s)
+}
+
+/// An identifier is open (Rule 2) when it is empty or carries an unknown marker.
+fn is_unmapped_token(s: &str) -> bool {
+    s.is_empty() || is_unmapped_marker(s)
+}
+
+fn marked_unmapped(v: &Value) -> bool {
+    is_true(v.get("unmapped_yet"))
+        || v.str("status").is_some_and(is_unmapped_marker)
+        || v.str("epistemic_status").is_some_and(is_unmapped_marker)
+}
+
+fn all_digits(s: &str) -> bool {
+    !s.is_empty() && s.len() <= MAX_RATIONAL_DIGITS && s.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// `"p/q"`: integer `p` (optional leading `-`) over a positive integer `q`.
+fn is_exact_rational(s: &str) -> bool {
+    let Some((num, den)) = s.split_once('/') else {
+        return false;
+    };
+    let num_digits = num.strip_prefix('-').unwrap_or(num);
+    all_digits(num_digits) && all_digits(den) && den.bytes().any(|b| b != b'0')
+}
+
+/// A datum string made only of digits, `-` and `/` (with a `/`) claims to be a rational.
+fn looks_rational(s: &str) -> bool {
+    s.contains('/')
+        && s.bytes().any(|b| b.is_ascii_digit())
+        && s.bytes().all(|b| b.is_ascii_digit() || b == b'-' || b == b'/')
+}
+
+fn datum_text(v: &Value) -> String {
+    match v {
+        Value::Bool(true) => String::from("true"),
+        Value::Bool(false) => String::from("false"),
+        Value::Int(n) => n.to_string(),
+        Value::String(s) => s.clone(),
+        Value::Array(_) | Value::Object(_) => String::from("..."),
+        _ => String::from("null"),
+    }
+}
+
+/// One precondition (an obligation) or one effect of the schema's signature.
+struct SchemaItem {
+    label: String,
+    slots: Vec<String>,
+    negate: bool,
+}
+
+struct ParsedSchema {
+    verb: String,
+    stratum: Stratum,
+    roles: Vec<String>,
+    anchors: Vec<String>,
+    preconditions: Vec<SchemaItem>,
+    effects: Vec<SchemaItem>,
+    effect_ops: Vec<String>,
+    unmapped: Vec<String>,
+    operator_kind: &'static str,
+    head: CombinatorSymbol,
+}
+
+fn read_field(
+    item: &Value,
+    path: &str,
+    field: &str,
+    kind: FieldKind,
+    it: &mut SchemaItem,
+    unmapped: &mut Vec<String>,
+) -> Result<(), Diagnostic> {
+    let fpath = format!("{path}.{field}");
+    let raw = item.get(field);
+    match kind {
+        FieldKind::Slot | FieldKind::Name | FieldKind::NameOpt => {
+            let s = match raw {
+                Some(Value::String(s)) => s,
+                None | Some(Value::Null) if kind == FieldKind::NameOpt => return Ok(()),
+                _ => return Err(syntax(format!("`{fpath}` must be a string"))),
+            };
+            if is_unmapped_token(s) {
+                unmapped.push(fpath);
+            }
+            if kind == FieldKind::Slot {
+                it.slots.push(s.clone());
+            } else {
+                it.label.push(':');
+                it.label.push_str(s);
+            }
+        }
+        FieldKind::SlotList | FieldKind::NameList => {
+            let arr = match raw {
+                Some(Value::Array(a)) => a,
+                _ => return Err(syntax(format!("`{fpath}` must be an array of strings"))),
+            };
+            for (j, x) in arr.iter().enumerate() {
+                let s = x
+                    .as_str()
+                    .ok_or_else(|| syntax(format!("`{fpath}[{j}]` must be a string")))?;
+                if is_unmapped_token(s) {
+                    unmapped.push(format!("{fpath}[{j}]"));
+                }
+                if kind == FieldKind::SlotList {
+                    it.slots.push(String::from(s));
+                } else {
+                    it.label.push(':');
+                    it.label.push_str(s);
+                }
+            }
+        }
+        FieldKind::Datum => {
+            let d = raw.ok_or_else(|| syntax(format!("missing `{fpath}`")))?;
+            if let Value::String(s) = d {
+                if looks_rational(s) && !is_exact_rational(s) {
+                    return Err(syntax(format!(
+                        "`{fpath}` = `{s}` is not an exact \"p/q\" rational (q > 0)"
+                    )));
+                }
+                if is_unmapped_marker(s) {
+                    unmapped.push(fpath);
+                }
+            }
+            it.label.push('=');
+            it.label.push_str(&datum_text(d));
+        }
+        FieldKind::Rational => {
+            let text = match raw {
+                Some(Value::Int(n)) => n.to_string(),
+                Some(Value::String(s)) if is_exact_rational(s) => s.clone(),
+                _ => {
+                    return Err(syntax(format!(
+                        "`{fpath}` must be an integer or an exact \"p/q\" rational string (floats are rejected)"
+                    )))
+                }
+            };
+            it.label.push_str(":Δ");
+            it.label.push_str(&text);
+        }
+    }
+    Ok(())
+}
+
+fn items_of<'v>(spec: &'v Value, key: &str) -> Result<&'v [Value], Diagnostic> {
+    match spec.get(key) {
+        None | Some(Value::Null) => Ok(&[][..]),
+        Some(Value::Array(a)) => Ok(a.as_slice()),
+        Some(_) => Err(syntax(format!("`{key}` must be an array"))),
+    }
+}
+
+/// Validate a `verb_schema_to_cgg_spec` dict. Unmapped paths are recorded in the order
+/// of `bridge_cgg.py::collect_verb_schema_unmapped_slots`: `status`, `verb`, `roles`,
+/// `effects` (nothing mapped), then each precondition and each effect, field by field.
+fn parse_verb_schema(spec: &Value) -> Result<ParsedSchema, Diagnostic> {
+    let mut unmapped: Vec<String> = Vec::new();
+    if marked_unmapped(spec) {
+        unmapped.push(String::from("status"));
+    }
+
+    let verb = match spec.get("verb").or_else(|| spec.get("name")) {
+        Some(Value::String(s)) if !s.is_empty() => s.clone(),
+        Some(Value::String(_)) => return Err(syntax("`verb` must be a non-empty string")),
+        _ => return Err(syntax("missing `verb` (or `name`) string")),
+    };
+    if let (Some(Value::String(a)), Some(Value::String(b))) = (spec.get("verb"), spec.get("name")) {
+        if a != b {
+            return Err(syntax(format!("`verb` `{a}` disagrees with `name` `{b}`")));
+        }
+    }
+    if is_unmapped_marker(&verb) {
+        unmapped.push(String::from("verb"));
+    }
+
+    let stratum = spec
+        .str("stratum")
+        .and_then(parse_stratum)
+        .ok_or_else(|| syntax("`stratum` must be one of S1/S2/S3/U"))?;
+
+    let roles_arr = match spec.get("roles") {
+        Some(Value::Array(a)) => a,
+        _ => return Err(syntax("`roles` must be an array of role names")),
+    };
+    if roles_arr.len() > MAX_SCHEMA_ROLES {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("verb schema has more than {MAX_SCHEMA_ROLES} roles"),
+        ));
+    }
+    if roles_arr.is_empty() {
+        unmapped.push(String::from("roles"));
+    }
+    let mut roles = Vec::with_capacity(roles_arr.len());
+    for (i, r) in roles_arr.iter().enumerate() {
+        let s = r
+            .as_str()
+            .ok_or_else(|| syntax(format!("`roles[{i}]` must be a string")))?;
+        if is_unmapped_token(s) {
+            unmapped.push(format!("roles[{i}]"));
+        }
+        roles.push(String::from(s));
+    }
+
+    let mut anchors = Vec::new();
+    for (i, a) in items_of(spec, "lean_anchors")?.iter().enumerate() {
+        let s = a
+            .as_str()
+            .ok_or_else(|| syntax(format!("`lean_anchors[{i}]` must be a string")))?;
+        anchors.push(String::from(s));
+    }
+
+    let pre_arr = items_of(spec, "preconditions")?;
+    let eff_arr = items_of(spec, "effects")?;
+    if pre_arr.len() + eff_arr.len() > MAX_SCHEMA_ITEMS {
+        return Err(Diagnostic::err(
+            "E-CGG-LIMIT",
+            format!("verb schema has more than {MAX_SCHEMA_ITEMS} preconditions and effects"),
+        ));
+    }
+    if pre_arr.is_empty() && eff_arr.is_empty() {
+        unmapped.push(String::from("effects"));
+    }
+
+    let mut preconditions = Vec::with_capacity(pre_arr.len());
+    for (i, p) in pre_arr.iter().enumerate() {
+        let path = format!("preconditions[{i}]");
+        if p.as_object().is_none() {
+            return Err(syntax(format!("`{path}` must be an object")));
+        }
+        let kind = p
+            .str("kind")
+            .ok_or_else(|| syntax(format!("`{path}.kind` must be a string")))?;
+        if !PRECONDITION_KINDS.contains(&kind) {
+            return Err(syntax(format!(
+                "`{path}.kind` = `{kind}` is not one of attr/edge/entity/view"
+            )));
+        }
+        let negate = match p.get("negate") {
+            None | Some(Value::Null) => false,
+            Some(Value::Bool(b)) => *b,
+            Some(_) => return Err(syntax(format!("`{path}.negate` must be a boolean"))),
+        };
+        if marked_unmapped(p) {
+            unmapped.push(path.clone());
+        }
+        let mut it = SchemaItem {
+            label: format!("pre:{kind}"),
+            slots: Vec::new(),
+            negate,
+        };
+        for &(field, fk) in PRECONDITION_FIELDS.iter() {
+            read_field(p, &path, field, fk, &mut it, &mut unmapped)?;
+        }
+        preconditions.push(it);
+    }
+
+    let mut effects = Vec::with_capacity(eff_arr.len());
+    let mut effect_ops = Vec::with_capacity(eff_arr.len());
+    let mut all_observe = true;
+    for (i, e) in eff_arr.iter().enumerate() {
+        let path = format!("effects[{i}]");
+        if e.as_object().is_none() {
+            return Err(syntax(format!("`{path}` must be an object")));
+        }
+        let op = e
+            .str("op")
+            .ok_or_else(|| syntax(format!("`{path}.op` must be a string")))?;
+        let fields = effect_fields(op)
+            .ok_or_else(|| syntax(format!("`{path}.op` = `{op}` is not one of the 11 GraphOps")))?;
+        if marked_unmapped(e) {
+            unmapped.push(path.clone());
+        }
+        let mut it = SchemaItem {
+            label: String::from(op),
+            slots: Vec::new(),
+            negate: false,
+        };
+        for &(field, fk) in fields.iter() {
+            read_field(e, &path, field, fk, &mut it, &mut unmapped)?;
+        }
+        let observe = op == "set_view" || (op == "add_edge" && e.str("rel") == Some("observed_by"));
+        all_observe = all_observe && observe;
+        effect_ops.push(String::from(op));
+        effects.push(it);
+    }
+
+    // Mirror of `bridge_cgg.py::_is_pure_observe_schema` (`OBSERVE` -> K4.ContextEq).
+    let (operator_kind, head) = if !effects.is_empty() && all_observe {
+        ("OBSERVE", CombinatorSymbol::K4ContextEq)
+    } else {
+        ("VERB_ACTION", CombinatorSymbol::K1App)
+    };
+    match spec.get("operator_kind") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(s)) if s == operator_kind => {}
+        Some(_) => {
+            return Err(syntax(format!(
+                "`operator_kind` disagrees with the effects (expected `{operator_kind}`)"
+            )))
+        }
+    }
+    match spec.get("const_id") {
+        None | Some(Value::Null) => {}
+        Some(x) if x.as_u64() == Some(u64::from(head.const_id())) => {}
+        Some(_) => {
+            return Err(syntax(format!(
+                "`const_id` disagrees with the effects (expected {})",
+                head.const_id()
+            )))
+        }
+    }
+    match spec.get("combinator_symbol") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(s)) if symbol_by_name(s) == Some(head) => {}
+        Some(_) => {
+            return Err(syntax(format!(
+                "`combinator_symbol` disagrees with the effects (expected `{}`)",
+                head.symbol_name()
+            )))
+        }
+    }
+
+    Ok(ParsedSchema {
+        verb,
+        stratum,
+        roles,
+        anchors,
+        preconditions,
+        effects,
+        effect_ops,
+        unmapped,
+        operator_kind,
+        head,
+    })
+}
+
+/// Lowers a schema signature onto `CGGExpr` heads whose `ConstId` lowering paths are
+/// the ones `Op 12` already exercises (`Core.Root`, `K1.App`, `K3.Meet`, `K6a`).
+struct SchemaLowering {
+    taint: Taint,
+    ids: BTreeSet<u32>,
+}
+
+impl SchemaLowering {
+    fn mk(&mut self, e: CGGExpr) -> CGGExpr {
+        self.ids.insert(e.combinator_symbol().const_id());
+        e
+    }
+
+    fn leaf(&mut self, name: &str) -> CGGExpr {
+        let taint = self.taint.clone();
+        self.mk(CGGExpr::Root {
+            name: String::from(name),
+            taint,
+        })
+    }
+
+    fn meet_all(&mut self, mut xs: Vec<CGGExpr>) -> Option<CGGExpr> {
+        let mut acc = xs.pop()?;
+        while let Some(prev) = xs.pop() {
+            acc = self.mk(CGGExpr::Meet(Box::new(prev), Box::new(acc)));
+        }
+        Some(acc)
+    }
+
+    /// `K1.App (label) (slot_1 ∧ ... ∧ slot_n)`, negated by `K1.App`-`Not` when asked.
+    fn item(&mut self, it: &SchemaItem, mode: AttitudeMode) -> CGGExpr {
+        let verb = self.leaf(&it.label);
+        let mut leaves = Vec::with_capacity(it.slots.len());
+        for s in &it.slots {
+            leaves.push(self.leaf(s));
+        }
+        let target = match self.meet_all(leaves) {
+            Some(t) => t,
+            None => self.leaf(&it.label),
+        };
+        let act = self.mk(CGGExpr::ValenceAct {
+            mode,
+            verb: Box::new(verb),
+            target: Box::new(target),
+        });
+        if it.negate {
+            self.mk(CGGExpr::Not(Box::new(act)))
+        } else {
+            act
+        }
+    }
+}
+
+/// `roles ∧ (preconditions ⇒ effects)`; at `S2` inside a finite `K6a` window, at `S3`
+/// over leaves carrying the schema's own offer.
+fn lower_verb_schema(p: &ParsedSchema) -> (CGGExpr, BTreeSet<u32>) {
+    let taint = match p.stratum {
+        Stratum::S3 => Taint::s3_offer(SCHEMA_OFFER_ID),
+        _ => Taint::clean_s1(),
+    };
+    let mut lw = SchemaLowering {
+        taint,
+        ids: BTreeSet::new(),
+    };
+    let mut role_leaves = Vec::with_capacity(p.roles.len());
+    for r in &p.roles {
+        role_leaves.push(lw.leaf(r));
+    }
+    let role_conj = lw.meet_all(role_leaves);
+    let mut pres = Vec::with_capacity(p.preconditions.len());
+    for it in &p.preconditions {
+        pres.push(lw.item(it, AttitudeMode::Putative));
+    }
+    let mut effs = Vec::with_capacity(p.effects.len());
+    for it in &p.effects {
+        effs.push(lw.item(it, AttitudeMode::Causative));
+    }
+    let pre_conj = lw.meet_all(pres);
+    let eff_conj = lw.meet_all(effs);
+    let body = match (pre_conj, eff_conj) {
+        (Some(a), Some(b)) => Some(lw.mk(CGGExpr::Implies(Box::new(a), Box::new(b)))),
+        (a, b) => a.or(b),
+    };
+    let core = match (role_conj, body) {
+        (Some(r), Some(b)) => lw.mk(CGGExpr::Meet(Box::new(r), Box::new(b))),
+        (Some(x), None) | (None, Some(x)) => x,
+        (None, None) => lw.leaf(&p.verb),
+    };
+    let expr = if p.stratum == Stratum::S2 {
+        lw.mk(CGGExpr::Monitor {
+            mon: format!("verb_schema:{}", p.verb),
+            horizon: 1,
+            inner: Box::new(core),
+        })
+    } else {
+        core
+    };
+    (expr, lw.ids)
+}
+
+/// `Op 13`: verify a `bridge_cgg.verb_schema_to_cgg_spec` dict (raw, or wrapped as
+/// `{"spec": {...}, "export_lean": bool}`).
+///
+/// Returns `Err` only for malformed input (`E-CGG-SYNTAX` / `E-CGG-LIMIT`); every verdict
+/// (`KERNEL_VERIFIED`, `UNDECIDED_UNMAPPED_YET`, `REJECTED_FW2`, `REJECTED_READING_U`,
+/// `KERNEL_REJECTED`) is an `Ok` object carrying `ok` and `status`.
+pub fn execute_verb_schema_wire_op(v: &Value) -> Result<Value, Diagnostic> {
+    if v.as_object().is_none() {
+        return Err(syntax("Op 13 input must be a JSON object"));
+    }
+    let spec = match v.get("spec") {
+        Some(s @ Value::Object(_)) => s,
+        Some(_) => return Err(syntax("`spec` must be an object")),
+        None => v,
+    };
+    let export_lean = is_true(v.get("export_lean")) || is_true(spec.get("export_lean"));
+    check_schema_version(spec)?;
+    let p = parse_verb_schema(spec)?;
+
+    let mut out = Value::object(&[
+        ("schema_version", Value::from(WIRE_SCHEMA_VERSION)),
+        ("overall_certification", Value::from(OVERALL_CERTIFICATION)),
+        ("role_retraction", Value::from(ROLE_RETRACTION)),
+        ("verb", Value::from(p.verb.as_str())),
+        ("stratum", Value::from(p.stratum.as_str())),
+        ("operator_kind", Value::from(p.operator_kind)),
+        ("const_id", Value::number(p.head.const_id() as usize)),
+        ("combinator_symbol", Value::from(p.head.symbol_name())),
+        ("roles", str_array(p.roles.iter().map(|s| s.as_str()))),
+        ("role_count", Value::number(p.roles.len())),
+        ("effect_count", Value::number(p.effects.len())),
+        ("precondition_count", Value::number(p.preconditions.len())),
+        ("effect_ops", str_array(p.effect_ops.iter().map(|s| s.as_str()))),
+        ("lean_anchors", str_array(p.anchors.iter().map(|s| s.as_str()))),
+        ("kernel_verified", Value::Bool(false)),
+    ]);
+
+    // 1. Firewall 2: an `S3` / `U` schema cannot declare `lean_anchors`
+    //    (mirror of `verb_schema_to_cgg_spec`'s `E-FW2-SMUGGLE`).
+    if matches!(p.stratum, Stratum::S3 | Stratum::U) && !p.anchors.is_empty() {
+        let msg = format!(
+            "E-FW2-SMUGGLE: Stratum {} VerbSchema {} cannot declare lean_anchors",
+            p.stratum.as_str(),
+            py_repr(&p.verb)
+        );
+        let (code, py_code) = map_fw2_error(&msg);
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_REJECTED_FW2));
+        out.insert("error", diag_json(code, &msg));
+        out.insert(
+            "errors",
+            Value::Array(vec![Value::object(&[
+                ("code", Value::from(code)),
+                ("python_code", Value::from(py_code)),
+                ("message", Value::from(msg.as_str())),
+            ])]),
+        );
+        out.insert("error_codes", str_array([code].into_iter()));
+        return Ok(out);
+    }
+
+    // 2. Rule 2: an unknown or empty slot keeps the schema open; never certified, never erased.
+    if !p.unmapped.is_empty() {
+        out.insert("ok", Value::Bool(true));
+        out.insert("status", Value::from(STATUS_UNMAPPED));
+        out.insert("error_codes", Value::Array(Vec::new()));
+        out.insert(
+            "unmapped_slots",
+            str_array(p.unmapped.iter().map(|s| s.as_str())),
+        );
+        out.insert(
+            "rule2",
+            Value::from("依然未知: unmapped schema slots are kept as open unknowns; the kernel is not asked to certify them"),
+        );
+        return Ok(out);
+    }
+
+    // 3. An isolated reading [U] schema cannot enter the logical kernel.
+    if p.stratum == Stratum::U {
+        let msg = "Reading [U] cannot enter logical kernel (E-READ-IMPORT)";
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_REJECTED_READING_U));
+        out.insert("error", diag_json("E-CGG-FW2-TAINT", msg));
+        out.insert("error_codes", str_array(["E-CGG-FW2-TAINT"].into_iter()));
+        return Ok(out);
+    }
+
+    // 4. Lower the obligation/effect signature, check it, and verify it in `daoli-kernel`.
+    let (expr, lowered_ids) = lower_verb_schema(&p);
+    let rep = checker::check(&expr);
+    out.insert(
+        "lowered_const_ids",
+        Value::Array(lowered_ids.iter().map(|&c| Value::number(c as usize)).collect()),
+    );
+    let mut checker_codes: BTreeSet<&'static str> = BTreeSet::new();
+    for d in &rep.errors {
+        checker_codes.insert(d.code);
+    }
+    out.insert(
+        "cgg_checker",
+        Value::object(&[
+            ("ok", Value::Bool(rep.ok)),
+            (
+                "error_codes",
+                Value::Array(rep.errors.iter().map(|d| Value::from(d.code)).collect()),
+            ),
+        ]),
+    );
+    if !rep.ok {
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_KERNEL_REJECTED));
+        if let Some(d) = rep.errors.first() {
+            out.insert("error", d.to_json());
+        }
+        out.insert("error_codes", str_array(checker_codes.into_iter()));
+        return Ok(out);
+    }
 
     match kernel_certify(&expr, export_lean) {
         Ok(k) => {

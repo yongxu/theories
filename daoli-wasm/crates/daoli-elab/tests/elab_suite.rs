@@ -283,3 +283,402 @@ theorem use_def_with_param [S2@1] (x : DBool) : DEq DBool x x := by {
         assert!(out.dcert_bytes.starts_with(b"DCERT\x01"));
     }
 }
+
+// ======================= M5.3 =======================
+
+use std::collections::BTreeMap;
+
+use daoli_elab::{compile_module_graph, CacheEntry};
+
+fn mods(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+    pairs
+        .iter()
+        .map(|(k, v)| (String::from(*k), String::from(*v)))
+        .collect()
+}
+
+/// Re-verify an elaborator result independently in `daoli-kernel`.
+fn kernel_replay(p: &daoli_elab::CompiledProof) {
+    let (v, _) = verify_dcert_against_goal_bundle(&p.dcert_bytes, &p.goal_bytes, &mut KernelBudget::default())
+        .expect("independent kernel replay");
+    assert_eq!(v.root_id, p.root_id);
+}
+
+#[test]
+fn m53_import_topological_diamond_compiles_and_verifies() {
+    let m = mods(&[
+        ("A", "prelude; def a : DNat := 1;"),
+        ("B", "引 A; def b : DNat := DNat.succ a;"),
+        ("C", "import A; def c : DNat := dadd a a;"),
+        (
+            "D",
+            "引 B; 引 C; theorem b_eq_c : DEq DNat b c := by { rfl };",
+        ),
+    ]);
+    let g = compile_module_graph("D", &m, &BTreeMap::new(), &[], true).expect("diamond graph");
+    assert_eq!(g.order.last().map(String::as_str), Some("D"));
+    let pos = |n: &str| g.order.iter().position(|x| x == n).unwrap();
+    assert!(pos("A") < pos("B") && pos("A") < pos("C") && pos("B") < pos("D") && pos("C") < pos("D"));
+    assert_eq!(g.proof.root_name, "b_eq_c");
+    assert_eq!(g.proof.goal_origin, "elaborated-statement");
+    assert!(g.proof.lean4.as_ref().unwrap().contains("#print axioms "));
+    kernel_replay(&g.proof);
+    // Every library module with a root also emits a verified cache artifact.
+    for m in &g.modules {
+        assert!(m.dcert.as_ref().is_some_and(|d| d.starts_with(b"DCERT\x01")), "{}", m.name);
+    }
+
+    // A wrong statement still fails inside the kernel-checked path.
+    let bad = mods(&[
+        ("A", "prelude; def a : DNat := 1;"),
+        ("Main", "引 A; theorem wrong : DEq DNat a 2 := by { rfl };"),
+    ]);
+    assert!(compile_module_graph("Main", &bad, &BTreeMap::new(), &[], false).is_err());
+
+    // Missing module and single-module use of 引 are rejected.
+    let missing = mods(&[("Main", "引 Nowhere; prelude; def x : DNat := 0;")]);
+    let e = compile_module_graph("Main", &missing, &BTreeMap::new(), &[], false).unwrap_err();
+    assert_eq!(e.code(), "E-MODULE-UNKNOWN");
+    let e2 = compile_and_verify("引 A; prelude; def x : DNat := 0;", None, false).unwrap_err();
+    assert_eq!(e2.code(), "E-MODULE-UNKNOWN");
+}
+
+#[test]
+fn m53_module_cycle_rejected() {
+    let m = mods(&[
+        ("A", "引 B; prelude; def a : DNat := 0;"),
+        ("B", "引 C; def b : DNat := 0;"),
+        ("C", "引 A; def c : DNat := 0;"),
+    ]);
+    let e = compile_module_graph("A", &m, &BTreeMap::new(), &[], false).unwrap_err();
+    assert_eq!(e.code(), "E-MODULE-CYCLE", "{:?}", e);
+    assert!(e.detail().contains("A -> B -> C -> A"), "{}", e.detail());
+}
+
+#[test]
+fn m53_cache_hit_and_corruption() {
+    let m = mods(&[
+        ("Base", "prelude; def two : DNat := 2;"),
+        ("Main", "引 Base; theorem two_eq : DEq DNat two 2 := by { rfl };"),
+    ]);
+    let g = compile_module_graph("Main", &m, &BTreeMap::new(), &[], false).unwrap();
+    let base = g.modules.iter().find(|a| a.name == "Base").unwrap();
+    let entry = base.cache_entry().unwrap();
+
+    // Valid cache entry: verified hit.
+    let mut cache = BTreeMap::new();
+    cache.insert(String::from("Base"), entry.clone());
+    let g2 = compile_module_graph("Main", &m, &cache, &[], false).unwrap();
+    assert!(g2.modules.iter().find(|a| a.name == "Base").unwrap().cache_hit);
+    assert_eq!(g2.proof.dcert_bytes, g.proof.dcert_bytes);
+
+    // Tampered body (checksum trailer no longer matches).
+    let mut t1 = entry.clone();
+    t1.dcert[10] ^= 1;
+    let mut c1 = BTreeMap::new();
+    c1.insert(String::from("Base"), t1);
+    assert_eq!(compile_module_graph("Main", &m, &c1, &[], false).unwrap_err().code(), "E-CACHE-CORRUPT");
+
+    // Recorded sha256 mismatch.
+    let mut t2 = entry.clone();
+    t2.sha256[0] ^= 0xff;
+    let mut c2 = BTreeMap::new();
+    c2.insert(String::from("Base"), t2);
+    assert_eq!(compile_module_graph("Main", &m, &c2, &[], false).unwrap_err().code(), "E-CACHE-CORRUPT");
+
+    // Bad magic.
+    let mut t3 = entry.clone();
+    t3.dcert[0] = b'X';
+    let mut c3 = BTreeMap::new();
+    c3.insert(String::from("Base"), t3);
+    assert_eq!(compile_module_graph("Main", &m, &c3, &[], false).unwrap_err().code(), "E-CACHE-CORRUPT");
+
+    // A well-formed certificate of a *different* module under a matching digest.
+    let other = compile_and_verify("prelude; def two : DNat := 3;", None, false).unwrap();
+    let mut sha = [0u8; 32];
+    sha.copy_from_slice(&other.dcert_bytes[other.dcert_bytes.len() - 32..]);
+    let swapped = CacheEntry { digest: entry.digest, dcert: other.dcert_bytes.clone(), sha256: sha };
+    let mut c4 = BTreeMap::new();
+    c4.insert(String::from("Base"), swapped);
+    assert_eq!(compile_module_graph("Main", &m, &c4, &[], false).unwrap_err().code(), "E-CACHE-CORRUPT");
+
+    // Stale (digest of other source): recompiled, not a hit, not an error.
+    let mut stale = entry.clone();
+    stale.digest[0] ^= 1;
+    let mut c5 = BTreeMap::new();
+    c5.insert(String::from("Base"), stale);
+    let g5 = compile_module_graph("Main", &m, &c5, &[], false).unwrap();
+    assert!(!g5.modules.iter().find(|a| a.name == "Base").unwrap().cache_hit);
+}
+
+#[test]
+fn m53_fw2_read_import_and_taint_drop() {
+    // [U] reading module into a logical module.
+    let m = mods(&[
+        ("Obs", "prelude; reading obs (id := 9) : \"trace\"; def o : DBool := btrue;"),
+        ("Main", "引 Obs; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    let e = compile_module_graph("Main", &m, &BTreeMap::new(), &[], false).unwrap_err();
+    assert_eq!(e.code(), "E-READ-IMPORT", "{:?}", e);
+
+    // [U] acknowledgment of an ordinary module is also a reading import.
+    let m_u = mods(&[
+        ("Base", "prelude; def x : DBool := btrue;"),
+        ("Main", "引 Base [U]; theorem t : DEq DBool x x := by { rfl };"),
+    ]);
+    assert_eq!(
+        compile_module_graph("Main", &m_u, &BTreeMap::new(), &[], false).unwrap_err().code(),
+        "E-READ-IMPORT"
+    );
+
+    // Lowering an [S3@7] module to [S1] at the import is a taint drop.
+    let tainted = "prelude; offer o (id := 7) : \"x\"; def s3v [S3@7] : DBool := btrue;";
+    let m2 = mods(&[
+        ("Tainted", tainted),
+        ("Main", "引 Tainted [S1]; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    let e2 = compile_module_graph("Main", &m2, &BTreeMap::new(), &[], false).unwrap_err();
+    assert_eq!(e2.code(), "E-FW2-TAINT-DROP", "{:?}", e2);
+
+    // Honest acknowledgment is accepted and the importer's module taint is monotone.
+    let m3 = mods(&[
+        ("Tainted", tainted),
+        ("Main", "引 Tainted [S3@7]; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    let g3 = compile_module_graph("Main", &m3, &BTreeMap::new(), &[], false).unwrap();
+    let main = g3.modules.iter().find(|a| a.name == "Main").unwrap();
+    assert_eq!(main.taint.stratum, Stratum::S3);
+    assert!(main.taint.offers.contains(&7));
+    kernel_replay(&g3.proof);
+}
+
+#[test]
+fn m53_struct_single_ctor_inductive_and_projections() {
+    for (label, src) in [
+        (
+            "en",
+            r#"
+prelude;
+struct Point where { x : DNat; y : DNat };
+theorem px : DEq DNat (Point.x (Point.mk 3 4)) 3 := by { rfl };
+theorem py : DEq DNat (Point.y (Point.mk 3 4)) 4 := by { rfl };
+"#,
+        ),
+        (
+            "wen",
+            r#"
+序;
+构 偶 (甲 : Type) 曰 { 首 : 甲; 次 : 甲 };
+律 首真 [理] : «偶.首» («偶.mk» btrue bfalse) 同于 btrue := 证 { 自反 };
+"#,
+        ),
+    ] {
+        let p = compile_and_verify(src, None, true).unwrap_or_else(|e| panic!("{label}: {e:?}"));
+        assert_eq!(p.goal_origin, "elaborated-statement", "{label}");
+        assert!(p.lean4.as_ref().unwrap().contains("#print axioms "), "{label}");
+        kernel_replay(&p);
+    }
+    // Dependent fields are an honest stop, not a guess.
+    let e = compile_and_verify(
+        "prelude; struct Dep where { n : DNat; v : DEq DNat n n }; def z : DNat := 0;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(e.code(), "E-ELAB-TYPE-MISMATCH");
+}
+
+#[test]
+fn m53_class_instance_bounded_resolution() {
+    let ok = r#"
+prelude;
+class Pointed (A : Type) where { pt : A };
+instance natPointed : Pointed DNat := Pointed.mk 7;
+instance boolPointed : Pointed DBool := Pointed.mk btrue;
+theorem pt_nat : DEq DNat Pointed.pt 7 := by { rfl };
+theorem pt_bool : DEq DBool Pointed.pt btrue := by { rfl };
+"#;
+    let p = compile_and_verify(ok, None, true).expect("class/instance resolution");
+    kernel_replay(&p);
+
+    // Instance with an instance premise (depth 2 resolution).
+    let chained = r#"
+prelude;
+class Pointed (A : Type) where { pt : A };
+struct Box (A : Type) where { unbox : A };
+instance natPointed : Pointed DNat := Pointed.mk 5;
+instance boxPointed {A : Type} [Pointed A] : Pointed (Box A) := Pointed.mk (Box.mk Pointed.pt);
+theorem boxed : DEq DNat (Box.unbox (Pointed.pt : Box DNat)) 5 := by { rfl };
+"#;
+    let p2 = compile_and_verify(chained, None, false).expect("chained instance");
+    kernel_replay(&p2);
+
+    let ambiguous = r#"
+prelude;
+class Pointed (A : Type) where { pt : A };
+instance natA : Pointed DNat := Pointed.mk 7;
+instance natB : Pointed DNat := Pointed.mk 8;
+theorem amb : DEq DNat Pointed.pt 7 := by { rfl };
+"#;
+    let e = compile_and_verify(ambiguous, None, false).unwrap_err();
+    assert_eq!(e.code(), "WALL_INSTANCE_AMBIGUOUS", "{:?}", e);
+    assert_eq!(e.verdict(), "WALL_INSTANCE_AMBIGUOUS");
+
+    let looping = r#"
+prelude;
+class Loop (A : Type) where { v : A };
+instance loopI {A : Type} [Loop A] : Loop A := Loop.mk Loop.v;
+theorem lp : DEq DNat Loop.v 0 := by { rfl };
+"#;
+    let e2 = compile_and_verify(looping, None, false).unwrap_err();
+    assert_eq!(e2.code(), "WALL_INSTANCE_DEPTH", "{:?}", e2);
+    assert_eq!(e2.verdict(), "WALL_INSTANCE_DEPTH");
+    assert_eq!(daoli_elab::MAX_INSTANCE_DEPTH, 16);
+
+    let missing = r#"
+prelude;
+class Pointed (A : Type) where { pt : A };
+theorem none : DEq DBool Pointed.pt btrue := by { rfl };
+"#;
+    assert_eq!(
+        compile_and_verify(missing, None, false).unwrap_err().code(),
+        "E-ELAB-INSTANCE-NOT-FOUND"
+    );
+
+    // Classes and instances travel through 引.
+    let m = mods(&[
+        ("Cls", "prelude; class Pointed (A : Type) where { pt : A };"),
+        ("Inst", "引 Cls; instance natPointed : Pointed DNat := Pointed.mk 9;"),
+        ("Main", "引 Inst; theorem nine : DEq DNat Pointed.pt 9 := by { rfl };"),
+    ]);
+    let g = compile_module_graph("Main", &m, &BTreeMap::new(), &[], false).expect("classes across modules");
+    kernel_replay(&g.proof);
+}
+
+#[test]
+fn m53_have_calc_simp_tactics() {
+    let src = r#"
+prelude;
+theorem add_zero_right : forall (n : DNat), dadd n 0 = n := by {
+  intro n;
+  induction n;
+  rfl;
+  rw ih;
+  rfl;
+};
+theorem have_t : forall (P Q : Prop), P -> (P -> Q) -> Q := by {
+  intro P Q hp hpq;
+  have hq : Q := hpq hp;
+  exact hq;
+};
+theorem have_goal_t : forall (P : Prop), P -> DAnd P P := by {
+  intro P hp;
+  have h2 : DAnd P P;
+  exact (DAnd.conj hp hp);
+  exact h2;
+};
+theorem calc_t : forall (a b c : DNat), a = b -> b = c -> a = c := by {
+  intro a b c hab hbc;
+  calc [ a = b := hab; _ = c := hbc ];
+};
+theorem simp_def_t : forall (n : DNat), dadd 0 n = n := by {
+  intro n;
+  simp;
+};
+theorem simp_lemma_t : forall (n m : DNat), n = m -> dadd n 0 = m := by {
+  intro n m h;
+  simp [add_zero_right n, h];
+};
+"#;
+    let p = compile_and_verify(src, None, true).expect("得/链/化 tactics");
+    kernel_replay(&p);
+
+    let wen = r#"
+序;
+律 链文 [理] : 凡 (甲 乙 丙 : DNat), 甲 同于 乙 即 乙 同于 丙 即 甲 同于 丙 := 证 {
+  引 甲 乙 丙 一 二;
+  链 [ 甲 同于 乙 := 一; _ 同于 丙 := 二 ];
+};
+律 得文 [理] : 凡 (甲 : 命), 甲 即 甲 := 证 { 引 甲 证甲; 得 再 : 甲 := 证甲; 正 再 };
+律 化文 [理] : dadd 2 2 同于 4 := 证 { 化 };
+"#;
+    kernel_replay(&compile_and_verify(wen, None, false).expect("文 得/链/化"));
+
+    // A calc chain that does not reach the goal is rejected.
+    let bad = r#"
+prelude;
+theorem calc_bad : forall (a b c : DNat), a = b -> b = c -> a = b := by {
+  intro a b c hab hbc;
+  calc [ a = b := hab; _ = c := hbc ];
+};
+"#;
+    assert!(compile_and_verify(bad, None, false).is_err());
+}
+
+#[test]
+fn m53_smt_dnat_semantic_translation_and_walls() {
+    let src = r#"
+prelude;
+theorem smt_add : dadd 2 3 = 5 := by { smt };
+theorem smt_ne : ~(dadd 2 2 = 5) := by { smt };
+theorem smt_bool_ne : ~(btrue = bfalse) := by { smt };
+theorem smt_mix : DAnd (dadd 1 1 = 2) (DOr (dadd 1 1 = 3) (band btrue btrue = btrue)) := by { smt };
+theorem smt_forall_bool : forall (b : DBool), DOr (b = btrue) (b = bfalse) := by { smt };
+theorem smt_imp : (dadd 1 2 = 4) -> dadd 0 0 = 7 := by { smt };
+"#;
+    let p = compile_and_verify(src, None, true).expect("算 ground goals");
+    kernel_replay(&p);
+    assert!(p.lean4.as_ref().unwrap().contains("#print axioms "));
+
+    let wen = "序;\n律 二加三 [理] : dadd 2 3 同于 5 := 证 { 算 };\n";
+    kernel_replay(&compile_and_verify(wen, None, false).expect("文 算"));
+
+    for (label, bad) in [
+        ("counter_model", "prelude; theorem f : dadd 2 2 = 5 := by { smt };"),
+        (
+            "open_dnat_needs_induction",
+            "prelude; theorem g : forall (n : DNat), dadd n 0 = n := by { smt };",
+        ),
+        (
+            "outside_fragment",
+            "prelude; theorem h : forall (P : Prop), P -> P := by { smt };",
+        ),
+        (
+            "too_large_for_unary_replay",
+            "prelude; theorem k : dadd 150 150 = dadd 200 100 := by { smt };",
+        ),
+    ] {
+        let e = compile_and_verify(bad, None, false).unwrap_err();
+        assert_eq!(e.code(), "WALL_UNDECIDABLE_DELEGATE", "{label}: {:?}", e);
+        assert_eq!(e.verdict(), "WALL_UNDECIDABLE_DELEGATE", "{label}");
+    }
+}
+
+#[test]
+fn m53_tri_surface_keywords_parse() {
+    use daoli_elab::ast::{SDecl, STactic, SExpr};
+    let m = daoli_elab::parse_module(
+        "import A [S2@1]; 引 B; 导入 C; struct S where (x : DNat); 构 T 曰 { y : DNat }; class K (A : Type) where | k : A; 类 L (A : Type) 曰 { l : A }; instance i : K DNat := K.mk 0; 例 j : L DNat := L.mk 0; def d : DNat := by { smt; 算; simp; 化 [h]; have h : DNat := 0; 得 g : DNat; calc [ a = b := p ]; 链 [ a = b := p ] };",
+    )
+    .expect("tri-surface M5.3 keywords");
+    let imports = m.decls.iter().filter(|d| matches!(d, SDecl::Import { .. })).count();
+    let structs = m.decls.iter().filter(|d| matches!(d, SDecl::Struct { is_class: false, .. })).count();
+    let classes = m.decls.iter().filter(|d| matches!(d, SDecl::Struct { is_class: true, .. })).count();
+    let insts = m.decls.iter().filter(|d| matches!(d, SDecl::Instance { .. })).count();
+    assert_eq!((imports, structs, classes, insts), (3, 2, 2, 2));
+    let Some(SDecl::Def { val: SExpr::By(tacs), .. }) = m.decls.last() else {
+        panic!("expected tactic def");
+    };
+    assert_eq!(tacs.len(), 8);
+    assert!(matches!(tacs[0], STactic::Smt) && matches!(tacs[1], STactic::Smt));
+    assert!(matches!(tacs[3], STactic::Simp(ref l) if l.len() == 1));
+    assert!(matches!(tacs[5], STactic::Have { proof: None, .. }));
+    assert!(matches!(tacs[7], STactic::Calc(ref s) if s.len() == 1));
+    // `引` stays `intro` inside tactic blocks (existing 文 sources keep working).
+    assert!(compile_and_verify(
+        "序;\n律 恒等文 [理] : 凡 (甲 : 命), 甲 即 甲 := 证 { 引 甲 证甲; 正 证甲 };",
+        None,
+        false
+    )
+    .is_ok());
+}

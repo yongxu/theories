@@ -66,6 +66,7 @@ pub fn run_tactics(
     if !goals.is_empty() {
         return Err(ElabError::UnsolvedGoals(goals.len()));
     }
+    ectx.resolve_pending_instances()?;
 
     let z = eterm_zonk(&ectx.state.metas, &root_meta_term);
     if crate::unify::has_unsolved_meta(&ectx.state.metas, &z) {
@@ -273,6 +274,401 @@ fn step_tactic(
             ectx.unify_with_levels(&mut goal.ctx, &l_t, &r_t, 0)?;
             Ok(vec![goal])
         }
+        STactic::Have { name, ty, proof } => have_tactic(ectx, goal, name, ty, proof.as_ref()),
+        STactic::Calc(steps) => calc_tactic(ectx, goal, steps),
+        STactic::Simp(lemmas) => simp_tactic(ectx, goal, lemmas),
+        STactic::Smt => {
+            let target = eterm_zonk(&ectx.state.metas, &goal.target);
+            let proof = crate::smt_bridge::smt_prove(ectx, &mut goal.ctx, &target)?;
+            ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
+            Ok(vec![])
+        }
+    }
+}
+
+/// `得 h : T := p` / `have h : T`: proof of `G` is `(fun (h : T) => ?main) p`
+/// (an opaque beta-redex, so `h` does not unfold inside `?main`).
+fn have_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    name: &str,
+    ty_expr: &crate::ast::SExpr,
+    proof: Option<&crate::ast::SExpr>,
+) -> Result<Vec<Goal>, ElabError> {
+    let (ty_t, _, ty_eff) = ectx.infer_sort(&mut goal.ctx, ty_expr, 0)?;
+    if !ty_eff.le_taint(&goal.eff) {
+        return Err(ElabError::TaintDrop(String::from(
+            "have type taint exceeds goal effect",
+        )));
+    }
+    let (pf_term, pf_goal) = match proof {
+        Some(p) => {
+            let (t, e) = ectx.check(&mut goal.ctx, p, &ty_t, &goal.eff, 0)?;
+            if !e.le_taint(&goal.eff) {
+                return Err(ElabError::TaintDrop(String::from(
+                    "have proof taint exceeds goal effect",
+                )));
+            }
+            (t, None)
+        }
+        None => {
+            let m = ectx
+                .state
+                .fresh_meta(&goal.ctx, ty_t.clone(), goal.eff.clone());
+            let ETerm::Meta(mid, _) = m else {
+                unreachable!();
+            };
+            (
+                m,
+                Some(Goal {
+                    meta_id: mid,
+                    ctx: goal.ctx.clone(),
+                    target: ty_t.clone(),
+                    eff: goal.eff.clone(),
+                }),
+            )
+        }
+    };
+    let mut main_ctx = goal.ctx.clone();
+    main_ctx.push(LocalBinder {
+        name: String::from(name),
+        role: RoleSlot::Proof,
+        ty: ty_t.clone(),
+        eff: goal.eff.clone(),
+        val: None,
+    });
+    let main_target = eterm_shift(&goal.target, 1, 0);
+    let main_m = ectx
+        .state
+        .fresh_meta(&main_ctx, main_target.clone(), goal.eff.clone());
+    let ETerm::Meta(main_id, _) = main_m else {
+        unreachable!();
+    };
+    let lam = ETerm::Lam {
+        role: RoleSlot::Proof,
+        dom_eff: goal.eff.clone(),
+        capture_eff: goal.eff.clone(),
+        dom: Box::new(ty_t),
+        body: Box::new(main_m),
+    };
+    ectx.state.metas[goal.meta_id as usize].solution = Some(ETerm::app(lam, pf_term));
+    let mut out = Vec::new();
+    if let Some(g) = pf_goal {
+        out.push(g);
+    }
+    out.push(Goal {
+        meta_id: main_id,
+        ctx: main_ctx,
+        target: main_target,
+        eff: goal.eff,
+    });
+    Ok(out)
+}
+
+struct CalcAcc {
+    carrier: ETerm,
+    lhs: ETerm,
+    rhs: ETerm,
+    proof: ETerm,
+    lvls: Box<[Level]>,
+}
+
+/// `链 [a = b := p₁; _ = c := p₂; …]`: compose steps by `DEq` transitivity, each link
+/// `DEq.rec.{u,0} A b (fun y _ => DEq A a y) h₁ c h₂ : DEq A a c`.
+fn calc_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    steps: &[(crate::ast::SExpr, crate::ast::SExpr)],
+) -> Result<Vec<Goal>, ElabError> {
+    let Some((eq_id, _)) = ectx.find_eq_inductive() else {
+        return Err(ElabError::TacticFailed(String::from(
+            "calc failed: no equality inductive in scope",
+        )));
+    };
+    let DeclKind::Inductive(eq_info) = &ectx.state.env.get(eq_id).unwrap().kind else {
+        unreachable!();
+    };
+    let eq_rec_id = eq_info.rec_id;
+    let mut acc: Option<CalcAcc> = None;
+    for (rel, pf) in steps {
+        let (rel_t, step) = match (rel, acc.as_ref()) {
+            (crate::ast::SExpr::Eq(l, r), Some(prev))
+                if matches!(**l, crate::ast::SExpr::Hole(None)) =>
+            {
+                let (r_t, _) = ectx.check(&mut goal.ctx, r, &prev.carrier, &goal.eff, 0)?;
+                let rel_t = mk_eterm_apps(
+                    ETerm::Const(eq_id, prev.lvls.clone(), Box::new([])),
+                    vec![prev.carrier.clone(), prev.rhs.clone(), r_t.clone()],
+                );
+                (
+                    rel_t,
+                    (prev.carrier.clone(), prev.rhs.clone(), r_t, prev.lvls.clone()),
+                )
+            }
+            _ => {
+                let (t, _, _) = ectx.infer(&mut goal.ctx, rel, 0)?;
+                let norm = eterm_whnf(ectx.state, &goal.ctx, &t, 0)?;
+                let (head, args) = unfold_eterm_apps(&norm);
+                let ETerm::Const(cid, lvls, _) = head else {
+                    return Err(ElabError::TacticFailed(String::from(
+                        "calc step is not an equality",
+                    )));
+                };
+                if *cid != eq_id || args.len() != 3 {
+                    return Err(ElabError::TacticFailed(String::from(
+                        "calc step is not an equality",
+                    )));
+                }
+                let step = (
+                    args[0].clone(),
+                    args[1].clone(),
+                    args[2].clone(),
+                    lvls.clone(),
+                );
+                (norm.clone(), step)
+            }
+        };
+        let (pf_t, pf_eff) = ectx.check(&mut goal.ctx, pf, &rel_t, &goal.eff, 0)?;
+        if !pf_eff.le_taint(&goal.eff) {
+            return Err(ElabError::TaintDrop(String::from(
+                "calc step proof taint exceeds goal effect",
+            )));
+        }
+        let (carrier, lhs, rhs, lvls) = step;
+        acc = Some(match acc.take() {
+            None => CalcAcc {
+                carrier,
+                lhs,
+                rhs,
+                proof: pf_t,
+                lvls,
+            },
+            Some(prev) => {
+                ectx.unify_with_levels(&mut goal.ctx, &prev.rhs, &lhs, 0)?;
+                ectx.unify_with_levels(&mut goal.ctx, &prev.carrier, &carrier, 0)?;
+                let a = prev.carrier.clone();
+                let motive = ETerm::lam_clean(
+                    RoleSlot::Value,
+                    a.clone(),
+                    ETerm::lam_clean(
+                        RoleSlot::Proof,
+                        mk_eterm_apps(
+                            ETerm::Const(eq_id, prev.lvls.clone(), Box::new([])),
+                            vec![eterm_shift(&a, 1, 0), eterm_shift(&prev.rhs, 1, 0), ETerm::Var(0)],
+                        ),
+                        mk_eterm_apps(
+                            ETerm::Const(eq_id, prev.lvls.clone(), Box::new([])),
+                            vec![eterm_shift(&a, 2, 0), eterm_shift(&prev.lhs, 2, 0), ETerm::Var(1)],
+                        ),
+                    ),
+                );
+                let mut rec_lvls = prev.lvls.to_vec();
+                rec_lvls.push(Level::Zero);
+                let proof = mk_eterm_apps(
+                    ETerm::Const(eq_rec_id, rec_lvls.into_boxed_slice(), Box::new([])),
+                    vec![
+                        a.clone(),
+                        prev.rhs.clone(),
+                        motive,
+                        prev.proof,
+                        rhs.clone(),
+                        pf_t,
+                    ],
+                );
+                CalcAcc {
+                    carrier: a,
+                    lhs: prev.lhs,
+                    rhs,
+                    proof,
+                    lvls: prev.lvls,
+                }
+            }
+        });
+    }
+    let fin = acc.ok_or_else(|| ElabError::TacticFailed(String::from("calc has no steps")))?;
+    let total = mk_eterm_apps(
+        ETerm::Const(eq_id, fin.lvls.clone(), Box::new([])),
+        vec![fin.carrier.clone(), fin.lhs.clone(), fin.rhs.clone()],
+    );
+    ectx.unify_with_levels(&mut goal.ctx, &total, &goal.target, 0)
+        .map_err(|_| {
+            ElabError::TacticFailed(format!(
+                "calc chain proves {:?}, not the goal {:?}",
+                total, goal.target
+            ))
+        })?;
+    ectx.state.metas[goal.meta_id as usize].solution = Some(fin.proof);
+    Ok(vec![])
+}
+
+const MAX_SIMP_REWRITES: usize = 32;
+const SIMP_NF_FUEL: u32 = 64;
+
+/// `化` / `simp [h…]`: bounded `rw` (`DEq.rec`) with the given equations, then
+/// definitional normalization; closes `a = a` by `DEq.refl` and `DTrue` by its constructor,
+/// otherwise leaves the (definitionally equal) normalized goal.
+fn simp_tactic(
+    ectx: &mut ElabContext<'_>,
+    goal: Goal,
+    lemmas: &[crate::ast::SExpr],
+) -> Result<Vec<Goal>, ElabError> {
+    let mut cur = goal;
+    let mut rewrites = 0usize;
+    let mut progress = !lemmas.is_empty();
+    while progress && rewrites < MAX_SIMP_REWRITES {
+        progress = false;
+        for lem in lemmas {
+            if rewrites >= MAX_SIMP_REWRITES {
+                break;
+            }
+            let snap = ectx.state.snapshot();
+            match rewrite_tactic(ectx, cur.clone(), false, lem) {
+                Ok(mut gs) if gs.len() == 1 => {
+                    cur = gs.remove(0);
+                    rewrites += 1;
+                    progress = true;
+                }
+                Ok(_) | Err(_) => ectx.state.restore(snap),
+            }
+        }
+    }
+    let target_z = eterm_zonk(&ectx.state.metas, &cur.target);
+    let mut nctx = cur.ctx.clone();
+    let nf = eterm_nf(ectx, &mut nctx, &target_z, SIMP_NF_FUEL)?;
+    if let Some(proof) = try_close_trivial(ectx, &mut cur.ctx, &nf)? {
+        ectx.state.metas[cur.meta_id as usize].solution = Some(proof);
+        return Ok(vec![]);
+    }
+    if nf == target_z && rewrites == 0 {
+        return Err(ElabError::TacticFailed(String::from(
+            "simp / 化 made no progress",
+        )));
+    }
+    let m = ectx
+        .state
+        .fresh_meta(&cur.ctx, nf.clone(), cur.eff.clone());
+    let ETerm::Meta(mid, _) = m else {
+        unreachable!();
+    };
+    ectx.state.metas[cur.meta_id as usize].solution = Some(m);
+    Ok(vec![Goal {
+        meta_id: mid,
+        ctx: cur.ctx,
+        target: nf,
+        eff: cur.eff,
+    }])
+}
+
+fn try_close_trivial(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    nf: &ETerm,
+) -> Result<Option<ETerm>, ElabError> {
+    let (head, args) = unfold_eterm_apps(nf);
+    let ETerm::Const(cid, lvls, effs) = head else {
+        return Ok(None);
+    };
+    if let Some((eq_id, refl_id)) = ectx.find_eq_inductive() {
+        if *cid == eq_id && args.len() == 3 {
+            if args[1] == args[2] || def_eq_no_mutate(ectx, ctx, args[1], args[2]) {
+                return Ok(Some(mk_eterm_apps(
+                    ETerm::Const(refl_id, lvls.clone(), effs.clone()),
+                    vec![args[0].clone(), args[1].clone()],
+                )));
+            }
+            return Ok(None);
+        }
+    }
+    if args.is_empty() {
+        if let Some((true_id, intro_id)) = find_true_const(&ectx.state.env) {
+            if *cid == true_id {
+                return Ok(Some(ETerm::Const(intro_id, Box::new([]), Box::new([]))));
+            }
+        }
+    }
+    Ok(None)
+}
+
+/// Bounded definitional normal form: WHNF at every node, except that a stuck recursor
+/// keeps the original (folded) head so `dadd n 0` stays readable.
+pub(crate) fn eterm_nf(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    t: &ETerm,
+    fuel: u32,
+) -> Result<ETerm, ElabError> {
+    if fuel == 0 {
+        return Ok(t.clone());
+    }
+    let w = eterm_whnf(ectx.state, ctx, t, 0)?;
+    let stuck = {
+        let (h, _) = unfold_eterm_apps(&w);
+        matches!(h, ETerm::Const(id, ..)
+            if matches!(ectx.state.env.get(*id).map(|d| &d.kind), Some(DeclKind::Recursor(_))))
+    };
+    let base = if stuck { t.clone() } else { w };
+    match &base {
+        ETerm::App(..) => {
+            let (h, args) = unfold_eterm_apps(&base);
+            let h = h.clone();
+            let args: Vec<ETerm> = args.into_iter().cloned().collect();
+            let mut out = Vec::with_capacity(args.len());
+            for a in &args {
+                out.push(eterm_nf(ectx, ctx, a, fuel - 1)?);
+            }
+            Ok(mk_eterm_apps(h, out))
+        }
+        ETerm::Pi {
+            role,
+            dom_eff,
+            latent_eff,
+            dom,
+            cod,
+        } => {
+            let d = eterm_nf(ectx, ctx, dom, fuel - 1)?;
+            ctx.push(LocalBinder {
+                name: String::from("_nf"),
+                role: *role,
+                ty: (**dom).clone(),
+                eff: dom_eff.clone(),
+                val: None,
+            });
+            let c = eterm_nf(ectx, ctx, cod, fuel - 1);
+            ctx.pop();
+            Ok(ETerm::Pi {
+                role: *role,
+                dom_eff: dom_eff.clone(),
+                latent_eff: latent_eff.clone(),
+                dom: Box::new(d),
+                cod: Box::new(c?),
+            })
+        }
+        ETerm::Lam {
+            role,
+            dom_eff,
+            capture_eff,
+            dom,
+            body,
+        } => {
+            let d = eterm_nf(ectx, ctx, dom, fuel - 1)?;
+            ctx.push(LocalBinder {
+                name: String::from("_nf"),
+                role: *role,
+                ty: (**dom).clone(),
+                eff: dom_eff.clone(),
+                val: None,
+            });
+            let b = eterm_nf(ectx, ctx, body, fuel - 1);
+            ctx.pop();
+            Ok(ETerm::Lam {
+                role: *role,
+                dom_eff: dom_eff.clone(),
+                capture_eff: capture_eff.clone(),
+                dom: Box::new(d),
+                body: Box::new(b?),
+            })
+        }
+        _ => Ok(base),
     }
 }
 

@@ -68,6 +68,16 @@ pub enum Kw {
     Decide,
     Rewrite,
     Unify,
+    // M5.3 declarations (`引` at declaration level is `Import`, inside tactics `Intro`)
+    Import,
+    Struct,
+    Class,
+    Instance,
+    // M5.3 tactics
+    Smt,
+    Simp,
+    Have,
+    Calc,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -157,6 +167,14 @@ fn keyword_of(word: &str) -> Option<Kw> {
         "decide" | "判定" | "决" => Some(Kw::Decide),
         "rw" | "rewrite" | "改写" => Some(Kw::Rewrite),
         "unify" | "合一" => Some(Kw::Unify),
+        "import" | "导入" => Some(Kw::Import),
+        "struct" | "structure" | "构" | "结构" => Some(Kw::Struct),
+        "class" | "类" | "类型类" => Some(Kw::Class),
+        "instance" | "例" | "实例" => Some(Kw::Instance),
+        "smt" | "算" => Some(Kw::Smt),
+        "simp" | "化" | "化简" => Some(Kw::Simp),
+        "have" | "得" => Some(Kw::Have),
+        "calc" | "链" => Some(Kw::Calc),
         _ => None,
     }
 }
@@ -558,6 +576,21 @@ impl Parser {
         if self.eat_kw(Kw::Reading) {
             return self.parse_reading();
         }
+        // `引` is `intro` inside tactic blocks but `import` at declaration level.
+        if self.eat_kw(Kw::Import) || self.eat_kw(Kw::Intro) {
+            let module = self.expect_ident()?;
+            let ack_eff = self.try_parse_eff_bracket()?;
+            return Ok(SDecl::Import { module, ack_eff });
+        }
+        if self.eat_kw(Kw::Struct) {
+            return self.parse_struct(false);
+        }
+        if self.eat_kw(Kw::Class) {
+            return self.parse_struct(true);
+        }
+        if self.eat_kw(Kw::Instance) {
+            return self.parse_instance();
+        }
 
         let mut totality = Totality::Total;
         let mut transparent = true;
@@ -612,6 +645,162 @@ impl Parser {
             ty,
             val,
             is_thm,
+        })
+    }
+
+    /// `构 名 (params) [: Sort] 曰 { f : T; g : U }` / `struct N (A : Type) where (f : A) (g : A)`
+    /// / `class C (A : Type) where | m : A -> A`.
+    fn parse_struct(&mut self, is_class: bool) -> Result<SDecl, ElabError> {
+        let name = self.expect_ident()?;
+        let (level_params, eff_params) = self.parse_decl_params()?;
+        let declared_eff = self.try_parse_eff_bracket()?;
+        let params = self.parse_binders()?;
+        let ty = if self.eat_sym(Sym::Colon) {
+            Some(self.parse_expr()?)
+        } else {
+            None
+        };
+        let braced = if self.eat_kw(Kw::Where) || self.eat_sym(Sym::ColonEq) {
+            self.eat_sym(Sym::LBrace)
+        } else if self.eat_sym(Sym::LBrace) {
+            true
+        } else {
+            return self.err("expected 'where' / '曰' / ':=' or '{' in structure/class declaration");
+        };
+        let mut fields = Vec::new();
+        let push_field = |fields: &mut Vec<SBinder>, names: Vec<String>, ty: SExpr| {
+            for n in names {
+                fields.push(SBinder {
+                    name: n,
+                    kind: BinderKind::Explicit,
+                    role: RoleSlot::Value,
+                    dom_eff: None,
+                    ty: Some(ty.clone()),
+                });
+            }
+        };
+        if braced {
+            loop {
+                while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Comma) {}
+                if self.eat_sym(Sym::RBrace) {
+                    break;
+                }
+                let names = self.parse_field_names()?;
+                self.expect_sym(Sym::Colon)?;
+                let fty = self.parse_expr()?;
+                push_field(&mut fields, names, fty);
+            }
+        } else {
+            loop {
+                if self.eat_sym(Sym::Pipe) {
+                    let names = self.parse_field_names()?;
+                    self.expect_sym(Sym::Colon)?;
+                    let fty = self.parse_expr()?;
+                    push_field(&mut fields, names, fty);
+                    continue;
+                }
+                let bs = self.parse_binders()?;
+                if bs.is_empty() {
+                    break;
+                }
+                for mut b in bs {
+                    b.kind = BinderKind::Explicit;
+                    b.role = RoleSlot::Value;
+                    fields.push(b);
+                }
+            }
+        }
+        if fields.is_empty() {
+            return self.err("structure/class declares no fields");
+        }
+        Ok(SDecl::Struct {
+            name,
+            level_params,
+            eff_params,
+            declared_eff,
+            params,
+            ty,
+            fields,
+            is_class,
+        })
+    }
+
+    fn parse_field_names(&mut self) -> Result<Vec<String>, ElabError> {
+        let mut names = Vec::new();
+        while matches!(
+            self.peek(),
+            TokKind::Ident(_) | TokKind::Quoted(_) | TokKind::Sym(Sym::Underscore)
+        ) {
+            names.push(self.expect_ident()?);
+        }
+        if names.is_empty() {
+            return self.err("expected field name");
+        }
+        Ok(names)
+    }
+
+    fn peek_is_eff_bracket(&self) -> bool {
+        if *self.peek() != TokKind::Sym(Sym::LBracket) {
+            return false;
+        }
+        match self.toks.get(self.pos + 1).map(|t| &t.kind) {
+            Some(TokKind::Ident(s)) => matches!(
+                s.as_str(),
+                "S1" | "S2" | "S3" | "U" | "理" | "用" | "愿" | "应" | "读"
+            ),
+            Some(TokKind::Kw(Kw::Apply | Kw::Offer | Kw::Reading)) => true,
+            _ => false,
+        }
+    }
+
+    /// `例 名 {A : Type} [C A] : C (F A) := C.mk …` / `instance i : Show DNat := Show.mk f`.
+    fn parse_instance(&mut self) -> Result<SDecl, ElabError> {
+        let name = self.expect_ident()?;
+        let (level_params, _eff_params) = self.parse_decl_params()?;
+        let declared_eff = if self.peek_is_eff_bracket() {
+            self.try_parse_eff_bracket()?
+        } else {
+            None
+        };
+        let mut params = Vec::new();
+        let mut inst_premises = Vec::new();
+        loop {
+            if self.eat_sym(Sym::LBracket) {
+                let t = self.parse_expr()?;
+                self.expect_sym(Sym::RBracket)?;
+                params.push(SBinder {
+                    name: format!("_inst{}", params.len()),
+                    kind: BinderKind::Explicit,
+                    role: RoleSlot::Value,
+                    dom_eff: None,
+                    ty: Some(t),
+                });
+                inst_premises.push(true);
+                continue;
+            }
+            let bs = self.parse_binders()?;
+            if bs.is_empty() {
+                break;
+            }
+            for b in bs {
+                params.push(b);
+                inst_premises.push(false);
+            }
+        }
+        self.expect_sym(Sym::Colon)?;
+        let ty = self.parse_expr()?;
+        if !self.eat_sym(Sym::ColonEq) {
+            return self.err("expected ':=' in instance declaration");
+        }
+        let val = self.parse_expr()?;
+        Ok(SDecl::Instance {
+            name,
+            level_params,
+            declared_eff,
+            params,
+            inst_premises,
+            ty,
+            val,
         })
     }
 
@@ -1432,6 +1621,10 @@ impl Parser {
                         | Kw::Opaque
                         | Kw::Offer
                         | Kw::Reading
+                        | Kw::Import
+                        | Kw::Struct
+                        | Kw::Class
+                        | Kw::Instance
                 )
         )
     }
@@ -1490,6 +1683,61 @@ impl Parser {
             }
             let rhs = self.parse_expr()?;
             return Ok(STactic::Unify(lhs, rhs));
+        }
+        if self.eat_kw(Kw::Smt) {
+            return Ok(STactic::Smt);
+        }
+        if self.eat_kw(Kw::Simp) {
+            let mut lemmas = Vec::new();
+            if self.eat_sym(Sym::LBracket) && !self.eat_sym(Sym::RBracket) {
+                loop {
+                    lemmas.push(self.parse_expr()?);
+                    if !self.eat_sym(Sym::Comma) {
+                        break;
+                    }
+                }
+                self.expect_sym(Sym::RBracket)?;
+            }
+            return Ok(STactic::Simp(lemmas));
+        }
+        if self.eat_kw(Kw::Have) {
+            let name = self.expect_ident()?;
+            self.expect_sym(Sym::Colon)?;
+            let ty = self.parse_expr()?;
+            let proof = if self.eat_sym(Sym::ColonEq) {
+                Some(self.parse_expr()?)
+            } else {
+                None
+            };
+            return Ok(STactic::Have { name, ty, proof });
+        }
+        if self.eat_kw(Kw::Calc) {
+            let close = if self.eat_sym(Sym::LBracket) {
+                Sym::RBracket
+            } else if self.eat_sym(Sym::LBrace) {
+                Sym::RBrace
+            } else {
+                return self.err("expected '[' or '{' after calc / 链");
+            };
+            let mut steps = Vec::new();
+            loop {
+                while self.eat_sym(Sym::Semi) {}
+                if self.eat_sym(close) {
+                    break;
+                }
+                let rel = self.parse_expr()?;
+                self.expect_sym(Sym::ColonEq)?;
+                let pf = self.parse_expr()?;
+                steps.push((rel, pf));
+                if !self.eat_sym(Sym::Semi) {
+                    self.expect_sym(close)?;
+                    break;
+                }
+            }
+            if steps.is_empty() {
+                return self.err("calc / 链 requires at least one step");
+            }
+            return Ok(STactic::Calc(steps));
         }
         self.err(format!("expected tactic, found {:?}", self.peek()))
     }

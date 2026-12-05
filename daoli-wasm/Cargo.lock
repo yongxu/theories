@@ -36,8 +36,10 @@ dependencies = [
 name = "daoli-elab"
 version = "0.1.0"
 dependencies = [
+ "daoli-core",
  "daoli-goal",
  "daoli-kernel",
+ "daoli-smt",
 ]
 
 [[package]]

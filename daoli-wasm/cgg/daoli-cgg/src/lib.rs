@@ -1,6 +1,7 @@
 //! `daoli-cgg`: Unified Cognitive-Generative Grammar (`CGG v3.1`) compiler +
 //! Live Context Revision (`Op 6`) + Pragmatics Engine (`Op 7`) +
-//! Compiler Bridge (`Op 8`) + `daoli-smt` `field_wother` Bridge (`Op 9`).
+//! Compiler Bridge (`Op 8`) + `daoli-smt` `field_wother` Bridge (`Op 9`) +
+//! `cgg-wall3-v1` `SemExpr` wire verifier (`Op 12`) + `VerbSchema` spec verifier (`Op 13`).
 //!
 //! `#![no_std]`, `#![forbid(unsafe_code)]`, zero floats, wired directly to `daoli-kernel` & `daoli-smt`.
 
@@ -345,6 +346,10 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             // Op 12: `cgg-wall3-v1` wire (Python `SemExpr`) -> FW2 re-check -> Rule 2 ->
             // `lower_ucic` -> independent `daoli-kernel` DCERT verification
             12 => wire_v1::execute_wire_op(&v),
+            // Op 13: `cgg-wall3-v1` `VerbSchema` spec (`bridge_cgg.verb_schema_to_cgg_spec`)
+            // -> syntax / exact rationals -> FW2 -> Rule 2 -> `[U]` -> obligation/effect
+            // signature lowered via `lower_ucic` -> independent `daoli-kernel` DCERT verification
+            13 => wire_v1::execute_verb_schema_wire_op(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

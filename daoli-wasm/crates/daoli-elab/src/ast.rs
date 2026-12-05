@@ -74,6 +74,19 @@ pub enum STactic {
     Decide,
     Rewrite { rev: bool, eq: SExpr },
     Unify(SExpr, SExpr),
+    /// `化` / `simp [h₁, …]`: bounded rewriting (`DEq.rec`) + definitional normalization.
+    Simp(Vec<SExpr>),
+    /// `得 h : T := p` / `have h : T` (explicit type; proof term or new first subgoal).
+    Have {
+        name: String,
+        ty: SExpr,
+        proof: Option<SExpr>,
+    },
+    /// `链 [a = b := p₁; _ = c := p₂]` / `calc`: `DEq` transitivity chain.
+    Calc(Vec<(SExpr, SExpr)>),
+    /// `算` / `smt`: decidable `Bool`/`DNat`/`QF_LRA` goal via the `daoli-smt` oracle,
+    /// re-elaborated into a kernel-checked proof term.
+    Smt,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -152,6 +165,35 @@ pub enum SDecl {
         id: u32,
         name: String,
         summary: String,
+    },
+    /// `引 M;` / `import M [eff];` — resolved by `module_graph::compile_module_graph`.
+    /// `ack_eff` is the importer's acknowledged taint of `M` (monotone: never below `M`'s own).
+    Import {
+        module: String,
+        ack_eff: Option<SEff>,
+    },
+    /// `构` / `struct` (and `类` / `class` when `is_class`): a single-constructor
+    /// inductive `Name.mk` plus one kernel-checked projection `Name.field` per field.
+    Struct {
+        name: String,
+        level_params: Vec<String>,
+        eff_params: Vec<String>,
+        declared_eff: Option<SEff>,
+        params: Vec<SBinder>,
+        ty: Option<SExpr>,
+        fields: Vec<SBinder>,
+        is_class: bool,
+    },
+    /// `例` / `instance`: a transparent definition registered for bounded `类` resolution.
+    /// `inst_premises[i]` marks parameter `i` as an instance premise `[C A]`.
+    Instance {
+        name: String,
+        level_params: Vec<String>,
+        declared_eff: Option<SEff>,
+        params: Vec<SBinder>,
+        inst_premises: Vec<bool>,
+        ty: SExpr,
+        val: SExpr,
     },
 }
 
