@@ -25,24 +25,21 @@ To stop parallel wheel-reinvention across complexity and cross-scale tracks:
 
 ---
 
-## 3. Serialized Solo `-j 1` Lean Landing Order & Horizontal Moratorium
+## 3. Serialized Solo `-j 1` Lean Landing Order & Open Extension Policy
 
-- **Moratorium on new horizontal Lean packages:** No new standalone `Extended Domains` Lean packages may be opened until host swap drops sustainably below `24 GiB` and the active in-flight queue drains.
+- **Open Extension Policy under Serialized `-j 1` Discipline (per [Ren's 6 Dec 02:28 directive](../sources/15-codex-theory-conversations/2026-12-06-lift-horizontal-lean-moratorium.md)):** There is **no blanket moratorium** on opening new Lean extension packages. Any new Lean track is welcome anytime provided it: (1) checks `_process/board/rows/` and claims a non-overlapping row first, (2) authors Phase 1 at `EXACT_LEAN=0` in a non-`--lake` CoW worktree (zero edits to `lakefile.toml` or global manifests), and (3) enters the serialized solo `-j 1` Lean build queue under swap/disk headroom guardrails.
 - **Serialized landing order:**
-  1. `HC-TRAIN-40` (`WF0` Wave 3: `WF1` `StatisticalLearningBounds #114` @ `ead0ddda0a`)
-  2. Non-Lean hygiene & runtime tracks: `CC2` (this payload) + `PRC7 M5.2` (`daoli-goal` + `KernelSoundness.lean`) + `PRC8` (`daoli/semantic_compiler/`, superseding drifted `PRC7 M5.1`/`M5.3+` front-end; pure Rust/Python/WASM, zero Lean builds)
-  3. `WF0` Wave 4 (`WH1` `InfiniteDimOperational`)
-  4. `RG2` (`ScaleRenormalization` time-scale boundaries)
-  5. `OGP1` (`OverlapGapGluing`)
-  6. `GU0` Track C (`CrossScaleUnification` — Rule 4/9 net-subtraction folding across landed `#109`–`#114` + `RG2` + `OGP1`)
-  7. `HA2` (`AestheticCognitionMirror` — converged into a single build worktree `ha2-aesthetic-cognition-mirror` before claiming a `-j 1` slot; max ≤ 3 staggered workers during Phase 1)
-  8. Reconciled `PNP1` (disjoint cuts only, post-`OGP1`)
+  1. `WF0` Wave 4 (`WH1` `InfiniteDimOperational` — active `-j 1` slot)
+  2. `RG2` (`ScaleRenormalization` time-scale boundaries)
+  3. `OGP1` (`OverlapGapGluing`)
+  4. `GU0` Track C (`CrossScaleUnification` — Rule 4/9 net-subtraction folding across landed `#109`–`#114` + `RG2` + `OGP1`)
+  5. Followed (subject to swap/disk headroom) by `HA2` (`AestheticCognitionMirror`, converged into one build worktree), `GU0` Track A (`QuantumAC0Advantage`), reconciled `PNP1`, `PTO1`, and any newly claimed non-overlapping packages, while non-Lean `PRC7 M5.2` + `PRC8` (`daoli/semantic_compiler/`) advance in parallel.
 
 ---
 
 ## 4. Next-Stage Priority Pivot (Toward Remaining 20% Gaps)
 
-With `Formal Theory (理 ⊢)` already at `612` closure / `590` core / `27,934` `0`-axiom theorems and `113+` Extended Domain modules, effort pivots deliberately from horizontal Lean expansion to closing the real remaining gaps:
+With `Formal Theory (理 ⊢)` already at `612` closure / `590` core / `27,934` `0`-axiom theorems and `114+` Extended Domain modules, effort pivots deliberately toward closing the real remaining gaps (without blocking new Lean ideas):
 
 1. **Rule 4/9 Net-Subtraction & Ledger Folding (`理 ⊢`):** Fold recent standalone Extended Domain leaves under unifying mother-laws (`GU0` `WindowOrder`, `DeadlineCore`, `OperationalSpace`) and bring `theories/becoming/results/records/` (`753` records) up to parity with `#108–#114+`.
 2. **Prospective Real-System / LLM Contact (`用 ▷`):** Advance beyond synthetic toys and matched simple-baseline ties (`COORDINATION.md`) to prospective, pre-registered (`FREEZE-SPEC.json`) tests on live/non-toy LLM or real operational pipelines with honest `NEVER_CERTIFIED_BY_FINITE_LOGS` failure walls.
