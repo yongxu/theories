@@ -196,6 +196,40 @@ class TestPrc6SingleTrackWasmCli(unittest.TestCase):
             self.assertEqual(data["imports"], 0)
             self.assertEqual(data["result_i64"], "42")
 
+    def test_host_lean_only_runs_static_checks_before_delegate(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            bad = {
+                "schema_version": "prc-ir-v1",
+                "stage": "compile",
+                "execution_class": "host_lean_only",
+                "declarations": [
+                    {"id": "offer-1", "kind": "offer", "stratum": "S3", "statement": "Keep future open"},
+                    {"id": "c1", "kind": "claim", "stratum": "S2", "imports": ["offer-1"], "V_set": []},
+                ],
+                "query": {"kind": "static_check", "target": "c1"},
+            }
+            p_bad = Path(td) / "bad_host.json"
+            p_bad.write_text(json.dumps(bad), encoding="utf-8")
+            res_bad = _run_daoli("compile", str(p_bad), "--backend", "wasm", "--json")
+            self.assertEqual(res_bad.returncode, 4, res_bad.stdout + res_bad.stderr)
+            self.assertEqual(json.loads(res_bad.stdout)["verdict"], "COMPILE_ERROR:TAINT_ERASURE")
+
+            good = {
+                "schema_version": "prc-ir-v1",
+                "stage": "compile",
+                "execution_class": "host_lean_only",
+                "declarations": [
+                    {"id": "offer-1", "kind": "offer", "stratum": "S3", "statement": "Keep future open"},
+                    {"id": "c1", "kind": "claim", "stratum": "S2@V", "imports": ["offer-1"], "V_set": ["offer-1"]},
+                ],
+                "query": {"kind": "static_check", "target": "c1"},
+            }
+            p_good = Path(td) / "good_host.json"
+            p_good.write_text(json.dumps(good), encoding="utf-8")
+            res_good = _run_daoli("compile", str(p_good), "--backend", "wasm", "--json")
+            self.assertEqual(res_good.returncode, 0, res_good.stdout + res_good.stderr)
+            self.assertEqual(json.loads(res_good.stdout)["verdict"], "UNBOUNDED_DELEGATE_TO_LEAN")
+
 
 if __name__ == "__main__":
     unittest.main()

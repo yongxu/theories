@@ -153,20 +153,37 @@ def run_prc_via_wasm(
             "exit_code": 2,
         }
 
-    # Respect execution_class discipline: host_lean_only obligations never silently downgrade.
+    # Respect execution_class discipline: host_lean_only obligations still pass static checks
+    # (Firewall 1, Firewall 2 taint, READ_IMPORT, S3 offer lock) before delegating to host Lean 4.
+    safe_payload = prc_ir.json_safe(raw_bundle)
     if command == "compile":
         exec_class = raw_bundle.get("execution_class")
         if exec_class == "host_lean_only":
+            static_payload = {**safe_payload, "query": {"kind": "static_check"}}
+            s_resp = wb.run_prc1_envelope(static_payload)
+            s_res = s_resp.get("result", s_resp) if isinstance(s_resp, dict) else {}
+            s_verdict = _normalize_wasm_verdict(s_res.get("verdict"))
+            s_exit = s_res.get("exit_code")
+            if not isinstance(s_exit, int):
+                s_exit = prc_ir.verdict_exit_code(s_verdict)
+            if s_verdict != prc_ir.VERDICT_PASSED_TYPECHECK or s_exit != 0:
+                return {
+                    **s_res,
+                    "backend": "wasm",
+                    "engine": "daoli-core-wasm",
+                    "execution_class": "host_lean_only",
+                    "verdict": s_verdict,
+                    "exit_code": s_exit,
+                }
             return {
                 "backend": "wasm",
                 "engine": "daoli-core-wasm",
                 "execution_class": "host_lean_only",
                 "verdict": prc_ir.VERDICT_UNBOUNDED_DELEGATE,
-                "reason": "host_lean_only obligation requires external Lean 4 CompilerTarget referee",
+                "reason": "host_lean_only obligation passed static checks and delegates to external Lean 4 CompilerTarget referee",
                 "exit_code": 0,
             }
 
-    safe_payload = prc_ir.json_safe(raw_bundle)
     if command in {"refute", "run", "monitor", "compile"} and "query" not in safe_payload:
         safe_payload = {**safe_payload, "query": {"kind": "static_check"}}
     resp = wb.run_prc1_envelope(safe_payload)
@@ -258,6 +275,7 @@ def run_prove_cli(args: Any, repo_root: Path) -> int:
             "engine": "daoli-elab-wasm + daoli-kernel-wasm",
             "verdict": verdict,
             "ok": dual_ok,
+            "referee_scope": "independent_dcert_proof_check_against_elaborated_goal",
             "elab_verdict": elab_res.get("verdict"),
             "independent_kernel": kernel_ver,
             "dcert_bytes": len(dcert_bytes) if dcert_bytes is not None else 0,

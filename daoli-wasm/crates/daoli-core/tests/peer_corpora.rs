@@ -237,4 +237,37 @@ fn prc1_m4_p0_expr_refs_and_s3_reading_parity() {
         "query":{"kind":"static_check","target":"c1"}
     }"#;
     assert_eq!(check(bound_ok).str("verdict"), Some("PASSED_TYPECHECK"));
+
+    // Opus adversarial P1-2 & P2 regressions: binder types, domain, var_types, lambda, reading src_span/delta_premise.
+    for (label, expr) in [
+        ("binders_type", r#"{"op":"forall","binders":[{"name":"x","type":"offer-1"}],"body":true}"#),
+        ("forall_domain_shadow", r#"{"op":"forall","var":"offer-1","domain":"offer-1","body":true}"#),
+        ("forall_var_types_shadow", r#"{"op":"forall","var":"offer-1","var_types":{"offer-1":"offer-1"},"body":true}"#),
+        ("lambda_no_bind", r#"{"op":"lambda","var":"offer-1","body":"offer-1"}"#),
+    ] {
+        let case = format!(
+            r#"{{"schema_version":"prc-ir-v1","stage":"refute","declarations":[{{"id":"offer-1","kind":"offer","stratum":"S3","statement":"Keep future open"}},{{"id":"c1","kind":"claim","stratum":"S2","imports":[],"V_set":[],"expr":{expr}}}],"query":{{"kind":"static_check","target":"c1"}}}}"#
+        );
+        let res = check(&case);
+        assert_eq!(res.str("verdict"), Some("COMPILE_ERROR:TAINT_ERASURE"), "{label}");
+        assert_eq!(res.at("exit_code").and_then(|v| v.usize()), Ok(4), "{label}");
+    }
+
+    let read_binders = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[
+            {"id":"read-1","kind":"reading","stratum":"U","src_span":"L1","delta_premise":["","d1"],"reading_role":"orthodox"},
+            {"id":"c1","kind":"claim","stratum":"S1/0ax","imports":[],"V_set":[],
+             "expr":{"op":"exists","binders":[{"name":"x","type":"read-1"}],"body":true}}
+        ],
+        "query":{"kind":"static_check","target":"c1"}
+    }"#;
+    assert_eq!(check(read_binders).str("verdict"), Some("COMPILE_ERROR:READ_IMPORT"));
+
+    let missing_span = r#"{
+        "schema_version":"prc-ir-v1","stage":"refute",
+        "declarations":[{"id":"read-1","kind":"reading","stratum":"U","delta_premise":["d1"],"reading_role":"orthodox"}],
+        "query":{"kind":"static_check","target":"read-1"}
+    }"#;
+    assert_eq!(check(missing_span).str("verdict"), Some("REJECTED_TAMPER:MISSING_DELTA_PREMISE"));
 }

@@ -67,49 +67,106 @@ fn collect_expr_refs<'a>(
             }
         }
         V::Object(map) => {
-            let mut next_bound = bound.clone();
-            if matches!(
-                map.get("op").and_then(V::string),
-                Some("forall" | "exists" | "lambda")
-            ) {
+            let op_raw = map
+                .get("op")
+                .or_else(|| map.get("kind"))
+                .and_then(V::string)
+                .unwrap_or("");
+            let is_quant = op_raw.eq_ignore_ascii_case("forall")
+                || op_raw.eq_ignore_ascii_case("exists");
+            let is_closed_op = op_raw.eq_ignore_ascii_case("closed")
+                || op_raw.eq_ignore_ascii_case("modalclosed")
+                || op_raw.eq_ignore_ascii_case("closedrp");
+            let empty_bound = BTreeSet::new();
+            if is_quant {
+                let mut names: Vec<&'a str> = Vec::new();
                 if let Some(v) = map.get("var").and_then(V::string) {
-                    next_bound.insert(v);
+                    names.push(v);
                 }
                 for b in node.list("vars") {
                     if let Some(v) = b.string() {
-                        next_bound.insert(v);
-                    } else if let Some(v) = b.str("name") {
-                        next_bound.insert(v);
+                        names.push(v);
                     }
                 }
-                for b in node.list("binders") {
-                    if let Some(v) = b.string() {
-                        next_bound.insert(v);
-                    } else if let Some(v) = b.str("name") {
-                        next_bound.insert(v);
+                let var_types = match map.get("var_types") {
+                    Some(V::Object(m)) => Some(m),
+                    _ => None,
+                };
+                let mut local = bound.clone();
+                let mut bound_names: BTreeSet<&'a str> = BTreeSet::new();
+                for name in &names {
+                    if let Some(vt) = var_types.and_then(|m| m.get(*name)) {
+                        collect_expr_refs(vt, decl_ids, &local, out);
+                    }
+                    local.insert(name);
+                    bound_names.insert(name);
+                }
+                if let Some(vt_map) = var_types {
+                    for (k, vt) in vt_map {
+                        if !bound_names.contains(k.as_str()) {
+                            collect_expr_refs(vt, decl_ids, bound, out);
+                        }
                     }
                 }
+                for field in ["body", "expr"] {
+                    if let Some(child) = map.get(field) {
+                        collect_expr_refs(child, decl_ids, &local, out);
+                    }
+                }
+                for (k, child) in map {
+                    if matches!(
+                        k.as_str(),
+                        "op" | "kind" | "canon_op" | "body" | "expr" | "var" | "vars"
+                            | "var_types" | "_span" | "_var_spans"
+                    ) {
+                        continue;
+                    }
+                    let table_ref = matches!(
+                        k.as_str(),
+                        "predicate" | "pred" | "relation" | "rel" | "summary" | "live" | "indices"
+                    ) || (k == "args" && is_closed_op);
+                    collect_expr_refs(
+                        child,
+                        decl_ids,
+                        if table_ref { &empty_bound } else { bound },
+                        out,
+                    );
+                }
+                return;
             }
             for (k, child) in map {
-                if matches!(k.as_str(), "op" | "var" | "vars" | "binders") {
+                if matches!(k.as_str(), "op" | "kind" | "canon_op" | "_span" | "_var_spans") {
                     continue;
                 }
-                collect_expr_refs(child, decl_ids, &next_bound, out);
+                let table_ref = matches!(
+                    k.as_str(),
+                    "predicate" | "pred" | "relation" | "rel" | "summary" | "live" | "indices"
+                ) || (k == "args" && is_closed_op);
+                collect_expr_refs(
+                    child,
+                    decl_ids,
+                    if table_ref { &empty_bound } else { bound },
+                    out,
+                );
             }
         }
         _ => {}
     }
 }
-fn has_valid_delta_premise(d: &V) -> bool {
+fn has_valid_reading_metadata(d: &V) -> bool {
+    let has_span = d
+        .get("src_span")
+        .and_then(V::string)
+        .is_some_and(|s| !s.trim().is_empty());
+    if !has_span {
+        return false;
+    }
     match d.get("delta_premise") {
         Some(V::String(s)) => !s.trim().is_empty(),
-        Some(V::Array(items)) => {
-            !items.is_empty()
-                && items.iter().all(|it| {
-                    it.string().is_some_and(|s| !s.trim().is_empty())
-                        || matches!(it, V::Object(m) if !m.is_empty())
-                })
-        }
+        Some(V::Array(items)) => items.iter().any(|it| {
+            it.string().is_some_and(|s| !s.trim().is_empty())
+                || matches!(it, V::Object(m) if !m.is_empty())
+        }),
         Some(V::Object(m)) => !m.is_empty(),
         _ => false,
     }
@@ -124,7 +181,7 @@ fn static_check(c: &V) -> Result<()> {
         if d.str("kind") == Some("offer") && d.get("lean_anchors").is_some() {
             return Err("REJECTED_TAMPER:STRATUM3_LEAN_ANCHOR_FORBIDDEN");
         }
-        if d.str("kind") == Some("reading") && !has_valid_delta_premise(d) {
+        if d.str("kind") == Some("reading") && !has_valid_reading_metadata(d) {
             return Err("REJECTED_TAMPER:MISSING_DELTA_PREMISE");
         }
         if matches!(d.str("stratum"),Some("S1/0ax"|"S1/Std3")) &&

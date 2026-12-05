@@ -207,14 +207,18 @@ def _strip_comments_for_scan(source: str) -> str:
                 i += 1
             continue
         if ch == "/" and i + 1 < n and source[i + 1] == "*":
+            closed = False
             i += 2
             while i < n:
                 if source[i] == "*" and i + 1 < n and source[i + 1] == "/":
                     i += 2
+                    closed = True
                     break
                 if source[i] == "\n":
                     out.append("\n")
                 i += 1
+            if not closed:
+                raise prc_ir.PrcCompileError("E-PARSE:COMMENT", "Unclosed block comment `/* ...`")
             continue
         out.append(ch)
         i += 1
@@ -414,8 +418,8 @@ def partition_unified_wen(source: str) -> dict[str, Any]:
         else:
             spec_stmts.append(stmt)
 
-    # Cross-section Firewall 2 & Rule 6 (`READ_IMPORT`) enforcement across sections
-    for section_name, section_list in (("spec", spec_stmts), ("proof", proof_stmts)):
+    # Cross-section Firewall 2 & Rule 6 (`READ_IMPORT`) enforcement across ALL sections (spec, proof, exec)
+    for section_name, section_list in (("spec", spec_stmts), ("proof", proof_stmts), ("exec", exec_stmts)):
         for stmt in section_list:
             head = _first_token(stmt)
             if head in {"愿", "offer", "读", "reading", "序", "prelude"}:
@@ -426,6 +430,13 @@ def partition_unified_wen(source: str) -> dict[str, Any]:
                         "code": prc_ir.COMPILE_ERR_READ_IMPORT,
                         "detail": f"{section_name} declaration illegally imports reading {r_id!r}",
                     })
+            if section_name == "proof" and head in {"律", "theorem", "定理", "law"}:
+                for o_id in offers:
+                    if re.search(rf"(?<![A-Za-z0-9_\-]){re.escape(o_id)}(?![A-Za-z0-9_\-])", stmt):
+                        firewall_errors.append({
+                            "code": prc_ir.COMPILE_ERR_SMUGGLE,
+                            "detail": f"S1 proof theorem cannot import S3 offer {o_id!r}",
+                        })
             if head in {"律", "theorem", "定理", "law"} and "[S3]" in stmt and "[S1" in stmt:
                 firewall_errors.append({
                     "code": prc_ir.COMPILE_ERR_SMUGGLE,
@@ -504,12 +515,16 @@ def project_unified_wen(source: str, target_surface: str) -> str:
             continue
         if ch == "/" and i + 1 < n and source[i + 1] == "*":
             start = i
+            closed = False
             i += 2
             while i < n:
                 if source[i] == "*" and i + 1 < n and source[i + 1] == "/":
                     i += 2
+                    closed = True
                     break
                 i += 1
+            if not closed:
+                raise ValueError("E-PARSE:COMMENT: unclosed block comment")
             out.append(source[start:i])
             continue
         # Two-char symbols
@@ -550,7 +565,19 @@ def run_unified_wen_source(
 ) -> dict[str, Any]:
     """Compile, verify, and execute a multi-section Unified `文` 1.0 module end-to-end."""
     fiber_check = verify_fiber_context_disjoint()
-    parts = partition_unified_wen(source)
+    try:
+        parts = partition_unified_wen(source)
+    except prc_ir.PrcCompileError as exc:
+        code = getattr(exc, "code", "E-PARSE:COMMENT")
+        return {
+            "verdict": code,
+            "reason": str(exc),
+            "firewall_errors": [{"code": code, "detail": str(exc)}],
+            "sections": {"spec": 0, "exec": 0, "proof": 0},
+            "fiber_disjoint_ok": fiber_check["ok"],
+            "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+            "exit_code": 2,
+        }
 
     if parts["firewall_errors"]:
         first = parts["firewall_errors"][0]
@@ -575,19 +602,35 @@ def run_unified_wen_source(
     first_err_verdict: str | None = None
     first_err_rc = 0
 
-    # 1. Spec/Refutation section (`daoli/prc_surface.py`)
+    # 1. Spec/Refutation section (`daoli/prc_surface.py` -> full `prc_ir.compile_check_bundle`)
     if parts["spec_source"]:
         try:
             manifest = prc_surface.load_import_manifest()
             ast = prc_surface.parse_surface(parts["spec_source"], manifest=manifest)
             resolved = prc_surface.resolve_surface(ast, manifest)
-            result["spec"] = {
-                "ok": True,
-                "verdict": prc_ir.VERDICT_PASSED_TYPECHECK,
-                "declarations": len(resolved.get("declarations", ())),
-                "wen": prc_surface.print_wen(ast),
-                "ascii": prc_surface.print_ascii(ast),
-            }
+            lowered = prc_surface.lower_surface(ast, manifest=manifest, stage="compile")
+            bundle_dict = lowered["bundle_dict"]
+            bundle = prc_ir.parse_prc_bundle(bundle_dict)
+            checked = prc_ir.compile_check_bundle(bundle)
+            if not checked.ok:
+                all_ok = False
+                code = str(checked.verdict)
+                first_err_verdict = first_err_verdict or code
+                first_err_rc = first_err_rc or int(checked.exit_code or prc_ir.verdict_exit_code(code))
+                result["spec"] = {
+                    "ok": False,
+                    "verdict": code,
+                    "diagnostics": [d.to_dict() if hasattr(d, "to_dict") else dict(d) for d in checked.diagnostics],
+                    "declarations": len(resolved.get("declarations", ())),
+                }
+            else:
+                result["spec"] = {
+                    "ok": True,
+                    "verdict": str(checked.verdict),
+                    "declarations": len(resolved.get("declarations", ())),
+                    "wen": prc_surface.print_wen(ast),
+                    "ascii": prc_surface.print_ascii(ast),
+                }
         except (prc_ir.PrcCompileError, ValueError) as exc:
             all_ok = False
             code = getattr(exc, "code", "INVALID_INPUT")
@@ -619,6 +662,7 @@ def run_unified_wen_source(
         result["proof"] = {
             "ok": dual_ok,
             "verdict": "PROVED_DUAL_REFEREE_OK" if dual_ok else "PROVE_REJECTED",
+            "referee_scope": "independent_dcert_proof_check_against_elaborated_goal",
             "independent_kernel": kernel_ver,
             "dcert_bytes": dcert_len,
             "lean4_exported": bool(elab_res.get("lean4")),

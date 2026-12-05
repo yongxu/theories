@@ -136,6 +136,27 @@ class TestPrc6UnifiedWen10(unittest.TestCase):
         self.assertEqual(p2.returncode, 4, p2.stdout + p2.stderr)
         self.assertEqual(json.loads(p2.stdout)["verdict"], "REJECTED_TAMPER:STRATUM3_LEAN_ANCHOR_FORBIDDEN")
 
+        # Opus P1-3 regression: Firewall 1 eternal_from_prefix in spec section must fail full compile_check_bundle!
+        bad_f1 = '测 bad_eternal [S2] { ir_metadata = "{\\"eternal_from_prefix\\": true}" } := True\n'
+        p3 = _run_daoli("wen", bad_f1, "--json")
+        self.assertEqual(p3.returncode, 4, p3.stdout + p3.stderr)
+        self.assertEqual(json.loads(p3.stdout)["verdict"], "COMPILE_ERROR:F1_ETERNAL_FROM_PREFIX")
+
+        # Opus P2 regression: unclosed /* block comment must fail closed with E-PARSE:COMMENT (exit 2)
+        bad_comment = "序; /* unclosed comment\n律 bad : ∀ (P : 命), P := 证 { };\n"
+        p4 = _run_daoli("wen", bad_comment, "--json")
+        self.assertEqual(p4.returncode, 2, p4.stdout + p4.stderr)
+        self.assertEqual(json.loads(p4.stdout)["verdict"], "E-PARSE:COMMENT")
+
+        # Opus P2 regression: exec section referencing a U reading must be blocked by READ_IMPORT
+        bad_exec_read = (
+            '读 r_gloss := "classical gloss";\n'
+            "函 main() -> i64 { 返 r_gloss; }\n"
+        )
+        p5 = _run_daoli("wen", bad_exec_read, "--json")
+        self.assertEqual(p5.returncode, 4, p5.stdout + p5.stderr)
+        self.assertEqual(json.loads(p5.stdout)["verdict"], "COMPILE_ERROR:READ_IMPORT")
+
     def test_unified_wen_tri_surface_projection(self) -> None:
         wen_src = "序; 律 mp : ∀ (P Q : 命), (P → Q) → P → Q := 证 { 引 P Q hpq hp; 施 hpq; 确 hp; };"
         p_ascii = _run_daoli("wen", wen_src, "--surface", "ascii")

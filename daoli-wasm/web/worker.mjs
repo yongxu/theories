@@ -183,6 +183,7 @@ export async function createHandler(
         return {
           ok: dualOk,
           verdict: dualOk ? 'PROVED_DUAL_REFEREE_OK' : (kernelVer.code ?? 'KERNEL_REJECTED'),
+          referee_scope: 'independent_dcert_proof_check_against_elaborated_goal',
           elab_verdict: elabRes.verdict,
           dcert_bytes: certBytes.length,
           kernel: kernelVer,
