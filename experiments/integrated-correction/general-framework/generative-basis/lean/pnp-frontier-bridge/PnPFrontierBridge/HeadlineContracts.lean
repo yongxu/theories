@@ -33,8 +33,8 @@ def contract_williams_algo_to_lb_contradiction :
   @williams_algo_to_lb_contradiction
 
 def contract_affine_parity_capp_count :
-    ∀ {n : Nat} (mask : Bits n) (bias : Bool),
-      1 ≤ n → countAccept n (evalAffine mask bias) = fastAffineCount mask bias :=
+    ∀ (mask : List Bool) (bias : Bool),
+      1 ≤ mask.length → countAccept mask.length (evalAffine mask bias) = fastAffineCount mask bias :=
   @affine_parity_capp_count
 
 def contract_nexp_lower_bound_never_entails_np_lower_bound :
@@ -53,10 +53,11 @@ def contract_no_fast_inverter_forces_positive_soi_defect :
   @no_fast_inverter_forces_positive_soi_defect
 
 def contract_exact_mktp_oracle_breaks_forward_injection :
-    ∀ (oracle : ∀ k : Nat, BitWord k → Bool) (pref : ∀ i : Nat, BitWord i),
-      (∀ i : Nat, ∃ b : Bool, pref (i + 1) = .snoc (pref i) b) →
-      (∀ i : Nat, oracle (i + 1) (.snoc (pref i) true) = bitWordEq (pref (i + 1)) (.snoc (pref i) true)) →
-      ∀ n : Nat, recoverPrefixWord oracle n = pref n ∧ recoverQueryCount n = n :=
+    ∀ (oracle : Nat → List Bool → Bool) (pref : Nat → List Bool),
+      pref 0 = [] →
+      (∀ i : Nat, ∃ b : Bool, pref (i + 1) = b :: pref i) →
+      (∀ i : Nat, oracle (i + 1) (true :: pref i) = boolListEq (pref (i + 1)) (true :: pref i)) →
+      ∀ n : Nat, recoverPrefixBits oracle n = pref n ∧ recoverQueryCount n = n :=
   @exact_mktp_oracle_breaks_forward_injection
 
 def contract_hjkp_quadratic_proxy_ceiling :

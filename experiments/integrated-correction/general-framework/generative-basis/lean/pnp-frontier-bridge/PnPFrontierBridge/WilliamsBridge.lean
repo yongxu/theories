@@ -92,7 +92,7 @@ def NEXPSubset (sys : ClockedNondetSystem) (C : CircuitClass) (T_exp : Nat → N
 
 /-- Deterministic faster-than-brute-force CAPP algorithm solving acceptance estimation for `C`
 inside deterministic clock budget `T_fast` (`T_fast n < 2 ^ n` beyond threshold `n₀`). -/
-structure HasFastCAPP (C : CircuitClass) (T_fast : Nat → Nat) : Prop where
+structure HasFastCAPP (C : CircuitClass) (T_fast : Nat → Nat) where
   distinguish : Nat → Nat → Bool
   budgetBelowBruteForce : ∃ n₀ : Nat, ∀ n : Nat, n₀ ≤ n → T_fast n < 2 ^ n
   soundForClass : ∀ c x : Nat, distinguish c x = C.eval c x
@@ -155,192 +155,231 @@ theorem williams_dichotomy_of_fast_capp
 
 /-! ## 3. Non-Vacuous Concrete Fast-CAPP Witness (`GF(2)` Affine Parity `#SAT`) -/
 
-/-- Length-indexed bit string `Bits n` (`n` binary coordinates). -/
-inductive Bits : Nat → Type where
-  | nil : Bits 0
-  | cons : Bool → Bits n → Bits (n + 1)
+/-- Pure `Nat` helper `2 ^ (s + 1) = 2 ^ s + 2 ^ s` without `propext`. -/
+theorem pow_two_succ_wb (s : Nat) : 2 ^ (s + 1) = 2 ^ s + 2 ^ s :=
+  (Nat.mul_succ (2 ^ s) 1).trans (congrArg (· + 2 ^ s) (Nat.mul_one _))
 
-/-- Concrete `GF(2)` affine linear function `<mask, x> ⊕ bias`. -/
-def evalAffine : ∀ {n : Nat}, Bits n → Bool → Bits n → Bool
-  | 0, .nil, bias, .nil => bias
-  | _ + 1, .cons m ms, bias, .cons x xs =>
-    Bool.xor (m && x) (evalAffine ms bias xs)
+/-- Pure `Nat` helper `2 * n = n + n` without `propext`. -/
+theorem two_mul_wb (n : Nat) : 2 * n = n + n :=
+  (Nat.succ_mul 1 n).trans (congrArg (· + n) (Nat.one_mul n))
 
-/-- Exact accepting assignment count over all `2 ^ n` inputs in `Bits n`. -/
-def countAccept : ∀ n : Nat, (Bits n → Bool) → Nat
-  | 0, f => if f .nil then 1 else 0
+/-- Pure `Nat` halving cancellation `a + a = b + b → a = b` without `propext`. -/
+theorem half_add_cancel : ∀ {a b : Nat}, a + a = b + b → a = b
+  | 0, 0, _ => rfl
+  | 0, b + 1, h => by
+    have hs : 0 = (b + b + 1) + 1 := h.trans (congrArg (· + 1) (Nat.succ_add b b))
+    exact nomatch hs
+  | a + 1, 0, h => by
+    have hs : (a + a + 1) + 1 = 0 := ((congrArg (· + 1) (Nat.succ_add a a)).symm).trans h
+    exact nomatch hs
+  | a + 1, b + 1, h => by
+    have h1 : (a + a + 1) + 1 = (b + b + 1) + 1 :=
+      ((congrArg (· + 1) (Nat.succ_add a a)).symm).trans
+        (h.trans (congrArg (· + 1) (Nat.succ_add b b)))
+    have h2 : a + a = b + b := Nat.succ.inj (Nat.succ.inj h1)
+    exact congrArg Nat.succ (half_add_cancel h2)
+
+/-- Concrete `GF(2)` affine linear function `<mask, x> ⊕ bias` over boolean vectors (`0` axioms). -/
+def evalAffine : List Bool → Bool → List Bool → Bool
+  | [], bias, _ => bias
+  | m :: ms, bias, x :: xs => Bool.xor (m && x) (evalAffine ms bias xs)
+  | _ :: _, bias, [] => bias
+
+theorem evalAffine_nil (bias : Bool) (x : List Bool) : evalAffine [] bias x = bias := rfl
+
+theorem evalAffine_cons_true_neg (ms : List Bool) (bias : Bool) (xs : List Bool) :
+    evalAffine (true :: ms) bias (true :: xs) =
+      !(evalAffine (true :: ms) bias (false :: xs)) := by
+  change Bool.xor (true && true) (evalAffine ms bias xs) =
+    !(Bool.xor (true && false) (evalAffine ms bias xs))
+  cases evalAffine ms bias xs <;> rfl
+
+theorem evalAffine_cons_false_eq (ms : List Bool) (bias b : Bool) (xs : List Bool) :
+    evalAffine (false :: ms) bias (b :: xs) = evalAffine ms bias xs := by
+  change Bool.xor (false && b) (evalAffine ms bias xs) = evalAffine ms bias xs
+  cases b <;> cases evalAffine ms bias xs <;> rfl
+
+/-- Exact accepting assignment count over all `2 ^ n` inputs in `List Bool` of length `n`. -/
+def countAccept : Nat → (List Bool → Bool) → Nat
+  | 0, f => cond (f []) 1 0
   | n + 1, f =>
-    countAccept n (fun xs => f (.cons false xs)) +
-    countAccept n (fun xs => f (.cons true xs))
+    countAccept n (fun xs => f (false :: xs)) +
+    countAccept n (fun xs => f (true :: xs))
 
 /-- Zero bit-mask `0^n` (corresponding to constant Boolean function `bias`). -/
-def allZeroMask : ∀ n : Nat, Bits n
-  | 0 => .nil
-  | n + 1 => .cons false (allZeroMask n)
+def allZeroMask : Nat → List Bool
+  | 0 => []
+  | n + 1 => false :: allZeroMask n
 
-theorem allZeroMask_eval : ∀ {n : Nat} (bias : Bool) (x : Bits n),
+theorem allZeroMask_length : ∀ n : Nat, (allZeroMask n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (allZeroMask_length n)
+
+theorem allZeroMask_eval : ∀ (n : Nat) (bias : Bool) (x : List Bool),
     evalAffine (allZeroMask n) bias x = bias
-  | 0, _, .nil => rfl
-  | _ + 1, bias, .cons x xs => by
-    unfold allZeroMask evalAffine
-    have hfalse : (false && x) = false := rfl
-    rw [hfalse, Bool.false_xor]
-    exact allZeroMask_eval bias xs
+  | 0, _, _ => rfl
+  | _ + 1, bias, [] => rfl
+  | n + 1, bias, b :: xs => by
+    change evalAffine (false :: allZeroMask n) bias (b :: xs) = bias
+    rw [evalAffine_cons_false_eq (allZeroMask n) bias b xs]
+    exact allZeroMask_eval n bias xs
 
 theorem countAccept_const_true : ∀ n : Nat, countAccept n (fun _ => true) = 2 ^ n
   | 0 => rfl
   | n + 1 => by
-    unfold countAccept
-    have ih := countAccept_const_true n
-    rw [ih, Nat.pow_succ, Nat.mul_two]
+    change countAccept n (fun _ => true) + countAccept n (fun _ => true) = 2 ^ (n + 1)
+    rw [countAccept_const_true n, pow_two_succ_wb n]
 
 theorem countAccept_const_false : ∀ n : Nat, countAccept n (fun _ => false) = 0
   | 0 => rfl
   | n + 1 => by
-    unfold countAccept
-    rw [countAccept_const_false n, Nat.add_zero]
+    change countAccept n (fun _ => false) + countAccept n (fun _ => false) = 0
+    rw [countAccept_const_false n]
 
-theorem countAccept_complement : ∀ (n : Nat) (f : Bits n → Bool),
+theorem countAccept_complement : ∀ (n : Nat) (f : List Bool → Bool),
     countAccept n f + countAccept n (fun x => !(f x)) = 2 ^ n
   | 0, f => by
-    unfold countAccept
-    cases f .nil <;> rfl
+    change cond (f []) 1 0 + cond (!(f [])) 1 0 = 2 ^ 0
+    cases f [] <;> rfl
   | n + 1, f => by
-    unfold countAccept
-    have ih0 := countAccept_complement n (fun xs => f (.cons false xs))
-    have ih1 := countAccept_complement n (fun xs => f (.cons true xs))
+    change (countAccept n (fun xs => f (false :: xs)) + countAccept n (fun xs => f (true :: xs))) +
+      (countAccept n (fun xs => !(f (false :: xs))) + countAccept n (fun xs => !(f (true :: xs)))) =
+      2 ^ (n + 1)
+    have ih0 := countAccept_complement n (fun xs => f (false :: xs))
+    have ih1 := countAccept_complement n (fun xs => f (true :: xs))
     have heq :
-        (countAccept n (fun xs => f (.cons false xs)) +
-          countAccept n (fun xs => f (.cons true xs))) +
-        (countAccept n (fun xs => !(f (.cons false xs))) +
-          countAccept n (fun xs => !(f (.cons true xs)))) =
-        (countAccept n (fun xs => f (.cons false xs)) +
-          countAccept n (fun xs => !(f (.cons false xs)))) +
-        (countAccept n (fun xs => f (.cons true xs)) +
-          countAccept n (fun xs => !(f (.cons true xs)))) := by
-      rw [Nat.add_assoc, ← Nat.add_assoc (countAccept n (fun xs => f (.cons true xs)))]
-      rw [Nat.add_comm (countAccept n (fun xs => f (.cons true xs)))
-            (countAccept n (fun xs => !(f (.cons false xs))))]
-      rw [Nat.add_assoc (countAccept n (fun xs => !(f (.cons false xs))))]
+        (countAccept n (fun xs => f (false :: xs)) +
+          countAccept n (fun xs => f (true :: xs))) +
+        (countAccept n (fun xs => !(f (false :: xs))) +
+          countAccept n (fun xs => !(f (true :: xs)))) =
+        (countAccept n (fun xs => f (false :: xs)) +
+          countAccept n (fun xs => !(f (false :: xs)))) +
+        (countAccept n (fun xs => f (true :: xs)) +
+          countAccept n (fun xs => !(f (true :: xs)))) := by
+      rw [Nat.add_assoc, ← Nat.add_assoc (countAccept n (fun xs => f (true :: xs)))]
+      rw [Nat.add_comm (countAccept n (fun xs => f (true :: xs)))
+            (countAccept n (fun xs => !(f (false :: xs))))]
+      rw [Nat.add_assoc (countAccept n (fun xs => !(f (false :: xs))))]
       rw [← Nat.add_assoc]
-    rw [heq, ih0, ih1, Nat.pow_succ, Nat.mul_two]
+    rw [heq, ih0, ih1, pow_two_succ_wb n]
 
-/-- Flipping coordinate `j` where `mask` is `true` negates the affine parity value. -/
-theorem evalAffine_cons_true_neg {n : Nat} (ms : Bits n) (bias : Bool) (xs : Bits n) :
-    evalAffine (.cons true ms) bias (.cons true xs) =
-      !(evalAffine (.cons true ms) bias (.cons false xs)) := by
-  unfold evalAffine
-  cases evalAffine ms bias xs <;> rfl
-
-theorem evalAffine_cons_false_eq {n : Nat} (ms : Bits n) (bias b : Bool) (xs : Bits n) :
-    evalAffine (.cons false ms) bias (.cons b xs) = evalAffine ms bias xs := by
-  unfold evalAffine
-  have hf : (false && b) = false := rfl
-  rw [hf, Bool.false_xor]
-
-theorem countAccept_eq_of_pointwise {n : Nat} (f g : Bits n → Bool)
-    (hEq : ∀ x, f x = g x) : countAccept n f = countAccept n g := by
-  induction n with
-  | zero =>
-    unfold countAccept
-    rw [hEq .nil]
-  | succ n ih =>
-    unfold countAccept
-    have h0 := ih (fun xs => f (.cons false xs)) (fun xs => g (.cons false xs))
-      (fun xs => hEq (.cons false xs))
-    have h1 := ih (fun xs => f (.cons true xs)) (fun xs => g (.cons true xs))
-      (fun xs => hEq (.cons true xs))
+theorem countAccept_eq_of_pointwise : ∀ (n : Nat) (f g : List Bool → Bool),
+    (∀ x, f x = g x) → countAccept n f = countAccept n g
+  | 0, f, g, hEq => by
+    change cond (f []) 1 0 = cond (g []) 1 0
+    rw [hEq []]
+  | n + 1, f, g, hEq => by
+    change countAccept n (fun xs => f (false :: xs)) + countAccept n (fun xs => f (true :: xs)) =
+      countAccept n (fun xs => g (false :: xs)) + countAccept n (fun xs => g (true :: xs))
+    have h0 := countAccept_eq_of_pointwise n (fun xs => f (false :: xs)) (fun xs => g (false :: xs))
+      (fun xs => hEq (false :: xs))
+    have h1 := countAccept_eq_of_pointwise n (fun xs => f (true :: xs)) (fun xs => g (true :: xs))
+      (fun xs => hEq (true :: xs))
     rw [h0, h1]
 
-theorem countAccept_affine_nonzero : ∀ {n : Nat} (mask : Bits n) (bias : Bool),
-    mask ≠ allZeroMask n → 2 * countAccept n (evalAffine mask bias) = 2 ^ n
-  | 0, .nil, _, hNeq => absurd rfl hNeq
-  | k + 1, .cons true ms, bias, _ => by
-    unfold countAccept
-    have hEq : countAccept k (fun xs => evalAffine (.cons true ms) bias (.cons true xs)) =
-        countAccept k (fun xs => !(evalAffine (.cons true ms) bias (.cons false xs))) :=
-      countAccept_eq_of_pointwise _ _ (fun xs => evalAffine_cons_true_neg ms bias xs)
-    rw [hEq, countAccept_complement, Nat.pow_succ, Nat.mul_comm (2 ^ k) 2]
-  | k + 1, .cons false ms, bias, hNeq => by
-    have hMs : ms ≠ allZeroMask k := fun heq => hNeq (congrArg (.cons false) heq)
+theorem countAccept_affine_nonzero : ∀ (mask : List Bool) (bias : Bool),
+    mask ≠ allZeroMask mask.length →
+    countAccept mask.length (evalAffine mask bias) + countAccept mask.length (evalAffine mask bias) =
+      2 ^ mask.length
+  | [], _, hNeq => absurd rfl hNeq
+  | true :: ms, bias, _ => by
+    change (countAccept ms.length (fun xs => evalAffine (true :: ms) bias (false :: xs)) +
+        countAccept ms.length (fun xs => evalAffine (true :: ms) bias (true :: xs))) +
+      (countAccept ms.length (fun xs => evalAffine (true :: ms) bias (false :: xs)) +
+        countAccept ms.length (fun xs => evalAffine (true :: ms) bias (true :: xs))) = 2 ^ (ms.length + 1)
+    have hEq := countAccept_eq_of_pointwise ms.length
+      (fun xs => evalAffine (true :: ms) bias (true :: xs))
+      (fun xs => !(evalAffine (true :: ms) bias (false :: xs)))
+      (fun xs => evalAffine_cons_true_neg ms bias xs)
+    rw [hEq, countAccept_complement, pow_two_succ_wb ms.length]
+  | false :: ms, bias, hNeq => by
+    have hMs : ms ≠ allZeroMask ms.length := fun heq =>
+      hNeq (congrArg (List.cons false) heq)
     have ih := countAccept_affine_nonzero ms bias hMs
-    unfold countAccept
-    have h0 : countAccept k (fun xs => evalAffine (.cons false ms) bias (.cons false xs)) =
-        countAccept k (evalAffine ms bias) :=
-      countAccept_eq_of_pointwise _ _ (fun xs => evalAffine_cons_false_eq ms bias false xs)
-    have h1 : countAccept k (fun xs => evalAffine (.cons false ms) bias (.cons true xs)) =
-        countAccept k (evalAffine ms bias) :=
-      countAccept_eq_of_pointwise _ _ (fun xs => evalAffine_cons_false_eq ms bias true xs)
-    rw [h0, h1, ← Nat.two_mul, ih, Nat.pow_succ, Nat.mul_comm (2 ^ k) 2]
+    have h0 := countAccept_eq_of_pointwise ms.length
+      (fun xs => evalAffine (false :: ms) bias (false :: xs))
+      (evalAffine ms bias) (fun xs => evalAffine_cons_false_eq ms bias false xs)
+    have h1 := countAccept_eq_of_pointwise ms.length
+      (fun xs => evalAffine (false :: ms) bias (true :: xs))
+      (evalAffine ms bias) (fun xs => evalAffine_cons_false_eq ms bias true xs)
+    have hHalf : countAccept (false :: ms).length (evalAffine (false :: ms) bias) =
+        countAccept ms.length (evalAffine ms bias) + countAccept ms.length (evalAffine ms bias) := by
+      change countAccept ms.length (fun xs => evalAffine (false :: ms) bias (false :: xs)) +
+        countAccept ms.length (fun xs => evalAffine (false :: ms) bias (true :: xs)) = _
+      rw [h0, h1]
+    rw [hHalf, ih]
+    exact (pow_two_succ_wb ms.length).symm
 
 /-- Fast `O(n)` boolean check whether `mask` has at least one `true` bit. -/
-def hasNonZeroBit : ∀ {n : Nat}, Bits n → Bool
-  | 0, .nil => false
-  | _ + 1, .cons b bs => b || hasNonZeroBit bs
+def hasNonZeroBit : List Bool → Bool
+  | [] => false
+  | b :: bs => b || hasNonZeroBit bs
 
-theorem hasNonZeroBit_false_iff_allZero : ∀ {n : Nat} (mask : Bits n),
-    hasNonZeroBit mask = false ↔ mask = allZeroMask n
-  | 0, .nil => ⟨fun _ => rfl, fun _ => rfl⟩
-  | k + 1, .cons true bs =>
-    ⟨fun h => nomatch h, fun h => nomatch (congrArg (fun x => match x with | .cons hd _ => hd) h)⟩
-  | k + 1, .cons false bs => by
+theorem hasNonZeroBit_false_iff_allZero : ∀ (mask : List Bool),
+    hasNonZeroBit mask = false ↔ mask = allZeroMask mask.length
+  | [] => ⟨fun _ => rfl, fun _ => rfl⟩
+  | true :: _ => ⟨(fun h => Bool.noConfusion h), (fun h => Bool.noConfusion (List.cons.inj h).1)⟩
+  | false :: bs => by
     have ih := hasNonZeroBit_false_iff_allZero bs
     exact
-      ⟨fun h => congrArg (.cons false) (ih.mp h),
-       fun h => ih.mpr (congrArg (fun x => match x with | .cons _ tl => tl) h)⟩
+      ⟨fun h => congrArg (List.cons false) (ih.mp h),
+       fun h => ih.mpr (List.cons.inj h).2⟩
 
 /-- Exact `O(n)` CAPP formula for `GF(2)` affine parity `#SAT`. -/
-def fastAffineCount {n : Nat} (mask : Bits n) (bias : Bool) : Nat :=
-  if hasNonZeroBit mask then 2 ^ (n - 1) else if bias then 2 ^ n else 0
+def fastAffineCount (mask : List Bool) (bias : Bool) : Nat :=
+  cond (hasNonZeroBit mask) (2 ^ (mask.length - 1)) (cond bias (2 ^ mask.length) 0)
 
 /-- **Non-Vacuous Concrete Fast-CAPP Theorem (`affine_parity_capp_count`):**
-Computes exact accepting count `countAccept n (evalAffine mask bias)` in `O(n)` bit scans
-(`fastAffineCount mask bias`), beating `2 ^ n` brute-force search constructively. -/
-theorem affine_parity_capp_count : ∀ {n : Nat} (mask : Bits n) (bias : Bool),
-    1 ≤ n → countAccept n (evalAffine mask bias) = fastAffineCount mask bias
-  | 0, _, _, h1 => absurd h1 (Nat.not_succ_le_zero 0)
-  | k + 1, mask, bias, _ => by
+Computes exact accepting count `countAccept mask.length (evalAffine mask bias)` in `O(n)` bit
+scans (`fastAffineCount mask bias`), beating `2 ^ n` brute-force search constructively (`0` axioms). -/
+theorem affine_parity_capp_count : ∀ (mask : List Bool) (bias : Bool),
+    1 ≤ mask.length → countAccept mask.length (evalAffine mask bias) = fastAffineCount mask bias
+  | [], _, h1 => absurd h1 (Nat.not_succ_le_zero 0)
+  | m :: ms, bias, _ => by
     unfold fastAffineCount
-    cases hnz : hasNonZeroBit mask with
+    cases hnz : hasNonZeroBit (m :: ms) with
     | false =>
-      have hz := (hasNonZeroBit_false_iff_allZero mask).mp hnz
+      have hz := (hasNonZeroBit_false_iff_allZero (m :: ms)).mp hnz
       rw [hz]
       cases bias with
       | false =>
-        have hEq := countAccept_eq_of_pointwise (evalAffine (allZeroMask (k + 1)) false)
-          (fun _ => false) (fun x => allZeroMask_eval false x)
+        have hEq := countAccept_eq_of_pointwise (allZeroMask (m :: ms).length).length
+          (evalAffine (allZeroMask (m :: ms).length) false)
+          (fun _ => false) (fun x => allZeroMask_eval (m :: ms).length false x)
         rw [hEq, countAccept_const_false]
         rfl
       | true =>
-        have hEq := countAccept_eq_of_pointwise (evalAffine (allZeroMask (k + 1)) true)
-          (fun _ => true) (fun x => allZeroMask_eval true x)
+        have hEq := countAccept_eq_of_pointwise (allZeroMask (m :: ms).length).length
+          (evalAffine (allZeroMask (m :: ms).length) true)
+          (fun _ => true) (fun x => allZeroMask_eval (m :: ms).length true x)
         rw [hEq, countAccept_const_true]
         rfl
     | true =>
-      have hNeq : mask ≠ allZeroMask (k + 1) := fun hz => by
-        have hf := (hasNonZeroBit_false_iff_allZero mask).mpr hz
+      have hNeq : m :: ms ≠ allZeroMask (m :: ms).length := fun hz => by
+        have hf := (hasNonZeroBit_false_iff_allZero (m :: ms)).mpr hz
         rw [hf] at hnz
         exact nomatch hnz
-      have hTwo := countAccept_affine_nonzero mask bias hNeq
-      have hpow : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ, Nat.mul_comm (2 ^ k) 2]
-      rw [hpow] at hTwo
-      have hcancel := Nat.mul_left_cancel (Nat.succ_pos 1) hTwo
+      have hTwo := countAccept_affine_nonzero (m :: ms) bias hNeq
+      have hLen : (m :: ms).length = ms.length + 1 := rfl
+      have hSub : (m :: ms).length - 1 = ms.length := rfl
+      rw [hLen, pow_two_succ_wb ms.length] at hTwo
+      have hcancel := half_add_cancel hTwo
+      rw [← hLen] at hcancel
+      rw [hSub]
       exact hcancel
 
 /-- Concrete `CircuitClass` + `HasFastCAPP` witness instantiated by parity distinguisher `n + 1 < 2 ^ n`. -/
 def affineCircuitClass : CircuitClass :=
-  { eval := fun c x => (c == x), cSize := fun c => bitSize c }
+  { eval := fun c x => Nat.beq c x, cSize := fun c => bitSize c }
 
 theorem linear_lt_two_pow : ∀ n : Nat, 3 ≤ n → n + 1 < 2 ^ n
   | 0, h => absurd h (Nat.not_succ_le_zero _)
   | 1, h => absurd (Nat.le_of_succ_le_succ h) (Nat.not_succ_le_zero _)
   | 2, h => absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ h)) (Nat.not_succ_le_zero _)
-  | 3, _ => Nat.lt_of_sub_eq_succ (rfl : 8 - 4 = 4) |> fun _ =>
-      Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3))))
+  | 3, _ => Nat.lt_of_lt_of_le (Nat.lt_succ_self 4) (Nat.le_add_right 5 3)
   | k + 4, _ => by
     have ih := linear_lt_two_pow (k + 3) (Nat.le_add_left 3 k)
-    have hpow : 2 ^ (k + 4) = 2 ^ (k + 3) + 2 ^ (k + 3) := by
-      rw [Nat.pow_succ, Nat.mul_two]
+    have hpow := pow_two_succ_wb (k + 3)
     have hsum : (k + 3 + 1) + (k + 3 + 1) < 2 ^ (k + 3) + 2 ^ (k + 3) :=
       Nat.add_lt_add ih ih
     have hle : (k + 4) + 1 ≤ (k + 3 + 1) + (k + 3 + 1) := by

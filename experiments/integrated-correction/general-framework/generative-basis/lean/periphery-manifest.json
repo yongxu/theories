@@ -1625,6 +1625,20 @@
       "source": "aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
       "receipt": "aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
       "checker": "aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py"
+    },
+    {
+      "module": "PnPFrontierBridge",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "p-vs-np-frontier-3d-packing-williams-algo-to-lb-meta-complexity-kt-and-six-wall-boundaries",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "pnp-frontier-bridge/PnPFrontierBridge.lean",
+      "receipt": "pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
+      "checker": "pnp-frontier-bridge/check_pnp_frontier_bridge.py",
+      "tamper_test": "pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py"
     }
   ]
 }

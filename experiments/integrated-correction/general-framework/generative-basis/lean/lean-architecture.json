@@ -268,7 +268,8 @@
         "KRWComposition",
         "QuantumShallowAdvantage",
         "OverlapGapGluing",
-        "AestheticCognitionMirror"
+        "AestheticCognitionMirror",
+        "PnPFrontierBridge"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -319,7 +320,8 @@
         "KRWComposition",
         "QuantumShallowAdvantage",
         "OverlapGapGluing",
-        "AestheticCognitionMirror"
+        "AestheticCognitionMirror",
+        "PnPFrontierBridge"
       ]
     }
   }

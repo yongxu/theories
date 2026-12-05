@@ -106,7 +106,16 @@ COMPILER_SUFFIXES = (
     ".eq_8",
     ".eq_def",
 )
-INTERNAL_SPLITTER_MARKERS = ("._match_", ".match_", "._proof_", "._simp_", ".eq_def", ".eq_")
+INTERNAL_SPLITTER_MARKERS = (
+    "._match_",
+    ".match_",
+    "._proof_",
+    "._simp_",
+    "._sunfold",
+    "._sparseCasesOn_",
+    ".eq_def",
+    ".eq_",
+)
 
 MODULE_SPECS = [
     {

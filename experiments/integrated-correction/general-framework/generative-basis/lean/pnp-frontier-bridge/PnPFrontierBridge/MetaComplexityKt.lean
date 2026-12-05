@@ -362,47 +362,41 @@ theorem opaque_bijection_positive_soi_defect :
 
 /-! ## 3. Conditional Liu–Pass `Avg-MK^tP ⇒ ¬ OWF` Prefix Recovery -/
 
-/-- Length-indexed boolean sequence for explicit bit-prefix inversion (`0` axioms). -/
-inductive BitWord : Nat → Type where
-  | nil : BitWord 0
-  | snoc : BitWord n → Bool → BitWord (n + 1)
-deriving DecidableEq
-
-/-- Exact boolean equality without `propext` or `BEq`. -/
+/-- Exact boolean equality without `propext` or sparse-case splitter helpers. -/
 def boolEqb : Bool → Bool → Bool
-  | true, true => true
-  | false, false => true
-  | _, _ => false
+  | true, b => b
+  | false, b => !b
 
-/-- Bitwise equality test on `BitWord n` returning `Bool` without `propext`. -/
-def bitWordEq : ∀ {n : Nat}, BitWord n → BitWord n → Bool
-  | 0, .nil, .nil => true
-  | _ + 1, .snoc xs x, .snoc ys y => bitWordEq xs ys && boolEqb x y
+/-- Bitwise list equality returning `Bool` without dependent type indices (`0` axioms). -/
+def boolListEq : List Bool → List Bool → Bool
+  | [], [] => true
+  | x :: xs, y :: ys => boolEqb x y && boolListEq xs ys
+  | _ :: _, [] => false
+  | [], _ :: _ => false
 
-theorem bitWordEq_snoc {n : Nat} (xs ys : BitWord n) (x y : Bool) :
-    bitWordEq (.snoc xs x) (.snoc ys y) = (bitWordEq xs ys && boolEqb x y) := rfl
+theorem boolListEq_true_self : ∀ (w : List Bool), boolListEq w w = true
+  | [] => rfl
+  | x :: xs => by
+    unfold boolListEq
+    cases x with
+    | true => exact boolListEq_true_self xs
+    | false => exact boolListEq_true_self xs
 
-theorem bitWordEq_true_self : ∀ {n : Nat} (w : BitWord n), bitWordEq w w = true
-  | 0, .nil => rfl
-  | _ + 1, .snoc xs x => by
-    rw [bitWordEq_snoc, bitWordEq_true_self xs]
-    cases x <;> rfl
+/-- Decode bit list into `Nat` (`LSB`-at-head or `MSB`-at-tail folding: `head + 2 * tail` after reversing?
+Here `foldBitsNat [] = 0`, `foldBitsNat (b :: rest) = 2 * foldBitsNat rest + cond b 1 0` so head is LSB). -/
+def bitsToNat : List Bool → Nat
+  | [] => 0
+  | b :: rest => 2 * bitsToNat rest + cond b 1 0
 
-/-- Decode `BitWord n` into `Nat` (`MSB`-first). -/
-def bitWordToNat : ∀ {n : Nat}, BitWord n → Nat
-  | 0, .nil => 0
-  | _ + 1, .snoc xs false => 2 * bitWordToNat xs
-  | _ + 1, .snoc xs true => 2 * bitWordToNat xs + 1
-
-/-- Adaptive bit-by-bit prefix inverter querying compressibility oracle `oracle y cand`
+/-- Adaptive bit-by-bit prefix inverter querying compressibility oracle `oracle depth cand`
 at each prefix depth `i = 0 .. n` (`n` total oracle queries). -/
-def recoverPrefixWord (oracle : ∀ k : Nat, BitWord k → Bool) : ∀ n : Nat, BitWord n
-  | 0 => .nil
+def recoverPrefixBits (oracle : Nat → List Bool → Bool) : Nat → List Bool
+  | 0 => []
   | i + 1 =>
-    let p := recoverPrefixWord oracle i
-    if oracle (i + 1) (.snoc p true) then .snoc p true else .snoc p false
+    let p := recoverPrefixBits oracle i
+    cond (oracle (i + 1) (true :: p)) (true :: p) (false :: p)
 
-/-- Number of oracle queries executed by `recoverPrefixWord` on an `n`-bit secret. -/
+/-- Number of oracle queries executed by `recoverPrefixBits` on an `n`-bit secret. -/
 def recoverQueryCount : Nat → Nat
   | 0 => 0
   | i + 1 => recoverQueryCount i + 1
@@ -415,67 +409,62 @@ theorem recoverQueryCount_eq (n : Nat) : recoverQueryCount n = n := by
     rw [ih]
 
 /-- **Conditional Liu–Pass Prefix-Inversion Theorem (`exact_mktp_oracle_breaks_forward_injection`):**
-Given any coherent prefix chain `pref` (`pref (i + 1) = .snoc (pref i) b`) and an `MK^tP`
-compressibility-gap oracle distinguishing `cand = .snoc (pref i) true` (`oracle (i+1) cand = true`
-iff `pref (i+1) = .snoc (pref i) true`), adaptive `recoverPrefixWord` recovers `pref n`
-identically in `n` oracle queries (`0` axioms). -/
+Given any coherent prefix chain `pref : Nat → List Bool` (`pref 0 = []`, `pref (i + 1) = b :: pref i`)
+and an `MK^tP` compressibility-gap oracle distinguishing `cand = true :: pref i`
+(`oracle (i + 1) cand = true` iff `pref (i + 1) = true :: pref i`), adaptive `recoverPrefixBits`
+recovers `pref n` identically in `n` oracle queries (`0` axioms). -/
 theorem exact_mktp_oracle_breaks_forward_injection
-    (oracle : ∀ k : Nat, BitWord k → Bool)
-    (pref : ∀ i : Nat, BitWord i)
-    (hChain : ∀ i : Nat, ∃ b : Bool, pref (i + 1) = .snoc (pref i) b)
-    (hOracle : ∀ i : Nat, oracle (i + 1) (.snoc (pref i) true) = bitWordEq (pref (i + 1)) (.snoc (pref i) true)) :
-    ∀ n : Nat, recoverPrefixWord oracle n = pref n ∧ recoverQueryCount n = n
-  | 0 => by
-    refine ⟨?_, rfl⟩
-    cases h0 : pref 0 with
-    | nil => rfl
+    (oracle : Nat → List Bool → Bool)
+    (pref : Nat → List Bool)
+    (hZero : pref 0 = [])
+    (hChain : ∀ i : Nat, ∃ b : Bool, pref (i + 1) = b :: pref i)
+    (hOracle : ∀ i : Nat, oracle (i + 1) (true :: pref i) = boolListEq (pref (i + 1)) (true :: pref i)) :
+    ∀ n : Nat, recoverPrefixBits oracle n = pref n ∧ recoverQueryCount n = n
+  | 0 => ⟨hZero.symm, rfl⟩
   | i + 1 => by
-    have ih := (exact_mktp_oracle_breaks_forward_injection oracle pref hChain hOracle i).1
+    have ih := (exact_mktp_oracle_breaks_forward_injection oracle pref hZero hChain hOracle i).1
     have hq := recoverQueryCount_eq i
     refine ⟨?_, by unfold recoverQueryCount; rw [hq]⟩
-    change (if oracle (i + 1) (.snoc (recoverPrefixWord oracle i) true) = true
-      then .snoc (recoverPrefixWord oracle i) true
-      else .snoc (recoverPrefixWord oracle i) false) = pref (i + 1)
+    change cond (oracle (i + 1) (true :: recoverPrefixBits oracle i))
+      (true :: recoverPrefixBits oracle i)
+      (false :: recoverPrefixBits oracle i) = pref (i + 1)
     rw [ih, hOracle i]
     match hChain i with
     | ⟨false, hEq⟩ =>
-      rw [hEq, bitWordEq_snoc]
-      have hFalse : (bitWordEq (pref i) (pref i) && boolEqb false true) = false := by
-        cases bitWordEq (pref i) (pref i) <;> rfl
+      rw [hEq]
+      have hFalse : boolListEq (false :: pref i) (true :: pref i) = false := rfl
       rw [hFalse]
       rfl
     | ⟨true, hEq⟩ =>
-      rw [hEq, bitWordEq_snoc, bitWordEq_true_self (pref i)]
+      rw [hEq]
+      have hTrue : boolListEq (true :: pref i) (true :: pref i) = true :=
+        boolListEq_true_self (true :: pref i)
+      rw [hTrue]
       rfl
 
 /-- Concrete `8`-bit prefix chain (`173 = 0b10101101`) recovered identically in `8` queries (`0` axioms). -/
-def witnessPrefix8 : ∀ i : Nat, BitWord i
-  | 0 => .nil
-  | 1 => .snoc .nil true
-  | 2 => .snoc (witnessPrefix8 1) false
-  | 3 => .snoc (witnessPrefix8 2) true
-  | 4 => .snoc (witnessPrefix8 3) false
-  | 5 => .snoc (witnessPrefix8 4) true
-  | 6 => .snoc (witnessPrefix8 5) true
-  | 7 => .snoc (witnessPrefix8 6) false
-  | k + 8 => .snoc (witnessPrefix8 (k + 7)) true
+def bitAt8 (i : Nat) : Bool :=
+  cond (Nat.beq i 0) true
+    (cond (Nat.beq i 1) false
+      (cond (Nat.beq i 2) true
+        (cond (Nat.beq i 3) false
+          (cond (Nat.beq i 4) true
+            (cond (Nat.beq i 5) true
+              (cond (Nat.beq i 6) false true))))))
+
+def witnessPrefix8 : Nat → List Bool
+  | 0 => []
+  | i + 1 => bitAt8 i :: witnessPrefix8 i
 
 theorem concrete_bit_shift_oracle_inversion :
-    let oracle : ∀ k : Nat, BitWord k → Bool := fun k cand => bitWordEq (witnessPrefix8 k) cand
-    recoverPrefixWord oracle 8 = witnessPrefix8 8 ∧
-      bitWordToNat (recoverPrefixWord oracle 8) = 173 ∧
+    let oracle : Nat → List Bool → Bool := fun k cand => boolListEq (witnessPrefix8 k) cand
+    recoverPrefixBits oracle 8 = witnessPrefix8 8 ∧
+      bitsToNat (recoverPrefixBits oracle 8) = 173 ∧
       recoverQueryCount 8 = 8 := by
-  let oracle : ∀ k : Nat, BitWord k → Bool := fun k cand => bitWordEq (witnessPrefix8 k) cand
-  have hChain : ∀ i : Nat, ∃ b : Bool, witnessPrefix8 (i + 1) = .snoc (witnessPrefix8 i) b
-    | 0 => ⟨true, rfl⟩
-    | 1 => ⟨false, rfl⟩
-    | 2 => ⟨true, rfl⟩
-    | 3 => ⟨false, rfl⟩
-    | 4 => ⟨true, rfl⟩
-    | 5 => ⟨true, rfl⟩
-    | 6 => ⟨false, rfl⟩
-    | _ + 7 => ⟨true, rfl⟩
-  have hRec := exact_mktp_oracle_breaks_forward_injection oracle witnessPrefix8 hChain
+  let oracle : Nat → List Bool → Bool := fun k cand => boolListEq (witnessPrefix8 k) cand
+  have hChain : ∀ i : Nat, ∃ b : Bool, witnessPrefix8 (i + 1) = b :: witnessPrefix8 i :=
+    fun i => ⟨bitAt8 i, rfl⟩
+  have hRec := exact_mktp_oracle_breaks_forward_injection oracle witnessPrefix8 rfl hChain
     (fun _ => rfl) 8
   refine ⟨hRec.1, ?_, hRec.2⟩
   rw [hRec.1]

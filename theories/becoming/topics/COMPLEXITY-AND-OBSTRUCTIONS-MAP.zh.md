@@ -33,7 +33,7 @@ flowchart LR
 ## 2. 这些复杂度障碍如何回扣「见道」主线
 
 1. **同一根跨尺度问题：** 这些模块从计算视角刻画了「局域描述何时无法捕捉全局结构约束」——无论是 `ProjectionAudit` 的投影核、量子态单比特边缘盲区、还是 `BGK1` 中有界扇入光锥造成的局域孤立与 `KRW1` 中组合退化（`TC`、`e^{-B}` KL 衰减）。
-2. **四道防线纪律：** 任何进一步的复杂度推进，必须先通过 [`COMPLEXITY-BOUNDARY-CHARTER.md`](COMPLEXITY-BOUNDARY-CHARTER.md#4-route-b--the-four-wall-rejection-filter) 的四重过滤（相对化、可解特例对照 `3-XOR`、自然证明、代数化），并严格维持 `有限检验 ⊭ 永恒` 与 `动力规律 ⊭ 规范取向`。
+2. **四道防线纪律：** 任何进一步的复杂度推进，必须先通过 [`COMPLEXITY-BOUNDARY-CHARTER.md`](COMPLEXITY-BOUNDARY-CHARTER.md#4-route-b--the-six-wall-rejection-filter) 的四重过滤（相对化、可解特例对照 `3-XOR`、自然证明、代数化），并严格维持 `有限检验 ⊭ 永恒` 与 `动力规律 ⊭ 规范取向`。
 
 ---
 
