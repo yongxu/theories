@@ -954,3 +954,230 @@ fn v4_time_support_chang_split_and_fw1_temporal_mix() {
     let good_meta_rep = checker::check(&good_meta);
     assert!(good_meta_rep.ok, "Meta-denial should pass: {:?}", good_meta_rep.errors);
 }
+
+#[test]
+fn cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants() {
+    use daoli_cgg::ir::{CombinatorSymbol, ALL_COMBINATOR_SYMBOLS};
+    use daoli_cgg::lower_ucic::{cgg_prelude_decls, expr_to_ucic_term};
+    use daoli_kernel::{
+        check::{is_def_eq_with_ctx, LocalEntry},
+        encode_dcert, export_env_to_lean4, verify_dcert_against_goal_bundle, CertBundle,
+        DeclInput, KernelBudget, Level, RoleSlot as KRole, Stratum as KStratum,
+        TaintEffect as KTaint, Term as KTerm, Totality,
+    };
+
+    // 1. All 23 combinators (ConstId 1..=23) have pairwise-distinct types AND pairwise-distinct bodies.
+    let prelude = cgg_prelude_decls();
+    let mut comb_tys: Vec<(u32, KTerm)> = Vec::new();
+    let mut comb_vals: Vec<(u32, KTerm)> = Vec::new();
+    for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
+        let cid = sym.const_id();
+        let decl = prelude
+            .iter()
+            .find(|d| matches!(d, DeclInput::Def { id, .. } if *id == cid))
+            .expect("missing combinator decl");
+        let DeclInput::Def {
+            name,
+            declared_eff,
+            ty,
+            val,
+            ..
+        } = decl
+        else {
+            panic!("combinator {cid} must be a Def");
+        };
+        assert_eq!(name, sym.kernel_decl_name());
+        assert_eq!(declared_eff.stratum, sym.stratum().to_kernel());
+        assert_ne!(declared_eff.stratum, KStratum::U);
+        for (other_id, other_ty) in &comb_tys {
+            assert_ne!(
+                ty, other_ty,
+                "Combinators {cid} and {other_id} must not share identical types"
+            );
+        }
+        for (other_id, other_val) in &comb_vals {
+            assert_ne!(
+                val, other_val,
+                "Combinators {cid} and {other_id} must not share identical dummy bodies"
+            );
+        }
+        comb_tys.push((cid, ty.clone()));
+        comb_vals.push((cid, val.clone()));
+    }
+    assert_eq!(comb_tys.len(), 23);
+
+    // 2. Operational algebraic check in daoli-kernel:
+    //    K2_ProjDom(K3_Swap(K3_Prod x y)) == y and K2_ProjCod(K3_Swap(K3_Prod x y)) id == x
+    let env = build_cgg_kernel_env().expect("prelude must check cleanly");
+    let mut budget = KernelBudget::default();
+    for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
+        let exported = export_env_to_lean4(&env, sym.const_id()).expect("lean4 export");
+        assert!(exported.contains(sym.kernel_decl_name()));
+    }
+
+    let s1 = KTaint::clean_s1();
+    let prop = KTerm::Sort(Level::Zero);
+    let mut ctx = vec![
+        LocalEntry { ty: prop.clone(), eff: s1.clone(), val: None }, // A = Var(2)
+        LocalEntry { ty: KTerm::Var(0), eff: s1.clone(), val: None }, // x = Var(1)
+        LocalEntry { ty: KTerm::Var(1), eff: s1.clone(), val: None }, // y = Var(0)
+    ];
+    let a_ref = KTerm::Var(2);
+    let x_ref = KTerm::Var(1);
+    let y_ref = KTerm::Var(0);
+    let pair_xy = KTerm::app(
+        KTerm::app(
+            KTerm::app(
+                KTerm::const_with(CombinatorSymbol::K3Prod.const_id(), vec![], vec![s1.clone(), s1.clone()]),
+                a_ref.clone(),
+            ),
+            x_ref.clone(),
+        ),
+        y_ref.clone(),
+    );
+    let swapped = KTerm::app(
+        KTerm::app(
+            KTerm::const_with(CombinatorSymbol::K3Swap.const_id(), vec![], vec![s1.clone()]),
+            a_ref.clone(),
+        ),
+        pair_xy,
+    );
+    let proj_dom_swapped = KTerm::app(
+        KTerm::app(
+            KTerm::const_with(CombinatorSymbol::K2ProjDom.const_id(), vec![], vec![s1.clone()]),
+            a_ref.clone(),
+        ),
+        swapped.clone(),
+    );
+    let id_a = KTerm::lam_clean(KRole::Value, a_ref.clone(), KTerm::Var(0));
+    let proj_cod_swapped = KTerm::app(
+        KTerm::app(
+            KTerm::app(
+                KTerm::const_with(CombinatorSymbol::K2ProjCod.const_id(), vec![], vec![s1.clone()]),
+                a_ref,
+            ),
+            swapped,
+        ),
+        id_a,
+    );
+    assert!(
+        is_def_eq_with_ctx(&env, &mut ctx, &proj_dom_swapped, &y_ref, &mut budget).unwrap(),
+        "K2_ProjDom(K3_Swap(K3_Prod x y)) must reduce to y"
+    );
+    assert!(
+        is_def_eq_with_ctx(&env, &mut ctx, &proj_cod_swapped, &x_ref, &mut budget).unwrap(),
+        "K2_ProjCod(K3_Swap(K3_Prod x y)) id must reduce to x"
+    );
+
+    // 3. All S1 combinator groups compile & verify cleanly against daoli-kernel
+    let s1_cases = [
+        "凡 x : 域, 非 消(x)",
+        "物化(生)",
+        "施[means](道, 理)",
+        "限(域, 动)",
+        "能(流)",
+        "所(守)",
+        "流 逆",
+        "生 × 化",
+        "守 与 达",
+        "相生",
+        "所生",
+        "展开(物化(生))",
+        "护(稳, 河)",
+        "可(流, 达)",
+        "递升(物化(生), 生)",
+        "位[现场](生)",
+        "凝化[河形](流)",
+        "守 ; 达",
+        "及(流)",
+        "必(流, 形同)",
+        "称[2](曰[1](道))",
+    ];
+    for src in s1_cases {
+        let ast = surface::parse(SurfaceLang::Zh, src).unwrap();
+        let out = compile_and_verify_kernel(&ast)
+            .unwrap_or_else(|e| panic!("S1 kernel compile failed for `{src}`: {e:?}"));
+        assert_eq!(out.report.taint.stratum, Stratum::S1, "{src}");
+        assert_eq!(&out.dcert_bytes[0..6], b"DCERT\x01");
+    }
+
+    // 4. S2 finite monitor nested inside S1 negation compiles at S2 and fails an S1 goal
+    let s2_nested = surface::parse(SurfaceLang::Zh, "非(验[边检, 10](流))").unwrap();
+    let s2_bundle = compile_and_verify_kernel(&s2_nested).expect("nested S2 must compile");
+    assert_eq!(s2_bundle.report.taint.stratum, Stratum::S2);
+
+    // Build clean S1 goal bundle
+    let mut goal_decls = cgg_prelude_decls();
+    let s1_goal_ty = KTerm::Pi {
+        role: KRole::Domain,
+        dom_eff: s1.clone(),
+        latent_eff: s1.clone(),
+        dom: Box::new(prop.clone()),
+        cod: Box::new(KTerm::Pi {
+            role: KRole::Witness,
+            dom_eff: s1.clone(),
+            latent_eff: s1.clone(),
+            dom: Box::new(KTerm::Var(0)),
+            cod: Box::new(KTerm::Var(1)),
+        }),
+    };
+    goal_decls.push(DeclInput::Thm {
+        id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+        name: String::from("cgg_compiled_witness"),
+        level_params: 0,
+        eff_params: 0,
+        declared_eff: s1.clone(),
+        totality: Totality::Total,
+        ty: s1_goal_ty.clone(),
+        proof: prop.clone(),
+        level_constraints: vec![],
+    });
+    let s1_goal_bytes = encode_dcert(
+        &CertBundle {
+            root_id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+            decls: goal_decls,
+        },
+        &mut budget,
+    )
+    .unwrap();
+    assert!(
+        verify_dcert_against_goal_bundle(&s2_bundle.dcert_bytes, &s1_goal_bytes, &mut budget).is_err(),
+        "S2 monitor bundle must not satisfy an S1 goal"
+    );
+
+    // 5. FW2: positive S1 -> S3 smuggle rejected; negative meta-denial allowed at S3 (not S1)
+    let smuggle = surface::parse(SurfaceLang::Zh, "若 律 则 愿[1, 端]").unwrap();
+    assert_eq!(compile_and_verify_kernel(&smuggle).err().unwrap().code, "E-CGG-FW2-TAINT");
+
+    let denial = surface::parse(SurfaceLang::Zh, "非(若 律 则 愿[1, 端])").unwrap();
+    let denial_bundle = compile_and_verify_kernel(&denial).expect("negative FW2 denial must verify");
+    assert!(denial_bundle.report.fw2_meta_denial);
+    assert_eq!(denial_bundle.report.taint.stratum, Stratum::S3);
+    assert!(denial_bundle.report.taint.offers.contains(&1));
+    assert!(
+        verify_dcert_against_goal_bundle(&denial_bundle.dcert_bytes, &s1_goal_bytes, &mut budget)
+            .is_err(),
+        "S3 negative meta-denial must remain S3-tainted and fail an S1 goal"
+    );
+
+    // 6. Stratum U isolation: rejected at compile_and_verify_kernel AND rejected by daoli-kernel directly
+    let u_ast = surface::parse(SurfaceLang::Ascii, "root[U](leak)").unwrap();
+    assert_eq!(compile_and_verify_kernel(&u_ast).err().unwrap().code, "E-CGG-FW2-TAINT");
+    let u_term = expr_to_ucic_term(&u_ast);
+    let mut u_env = build_cgg_kernel_env().unwrap();
+    let u_res = u_env.add_decl(
+        DeclInput::Thm {
+            id: daoli_cgg::lower_ucic::CONST_COMPILED_WITNESS,
+            name: String::from("u_smuggle"),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: s1,
+            totality: Totality::Total,
+            ty: s1_goal_ty,
+            proof: u_term,
+            level_constraints: vec![],
+        },
+        &mut budget,
+    );
+    assert!(u_res.is_err(), "daoli-kernel must reject U-tainted lowered term");
+}
