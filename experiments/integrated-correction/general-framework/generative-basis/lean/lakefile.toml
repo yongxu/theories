@@ -503,3 +503,8 @@ roots = ["StructuralBasis"]
 name = "HarmonyAesthetics"
 srcDir = "harmony-aesthetics"
 roots = ["HarmonyAesthetics"]
+
+[[lean_lib]]
+name = "QuantumShallowAdvantage"
+srcDir = "quantum-shallow-advantage"
+roots = ["QuantumShallowAdvantage"]
