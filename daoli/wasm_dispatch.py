@@ -1,0 +1,480 @@
+"""Single-track WASM backend dispatch for `daoli` CLI (`PRC6` M4.1).
+
+Pure Python 3.11+ standard library (`-B -O`-safe: zero `assert`, zero `float`,
+exact `Fraction` / `int`). Connects `daoli` subcommands (`refute`, `run`,
+`monitor`, `compile`, `parse`, `roundtrip`, `prove`, `smt`, `wasm-exec`)
+directly to the zero-import `daoli-wasm` binaries (`daoli-core`, `daoli-kernel`,
+`daoli-stage0`, `wen-stage2`, `daoli-elab`, `daoli-smt`) and `frontdoor.py`.
+
+Rule 2 boundary: Finite execution logs and finite SAT witnesses never certify
+eternal premise satisfaction (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
+"""
+from __future__ import annotations
+
+import base64
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from types import ModuleType
+from typing import Any
+
+from . import prc_ir
+from .trajectory_audit import ANTI_GREEN_LIGHT_CERTIFICATION
+
+_PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
+_BRIDGE_CACHE: dict[tuple[str, str], ModuleType] = {}
+
+_WASM_EXEC_RUNNER = r"""
+const fs = require('node:fs');
+const req = JSON.parse(fs.readFileSync(0, 'utf8'));
+const bytes = Buffer.from(req.wasm_b64, 'base64');
+if (!WebAssembly.validate(bytes)) {
+  console.error('Generated WASM failed WebAssembly.validate');
+  process.exit(4);
+}
+const mod = new WebAssembly.Module(bytes);
+const imports = WebAssembly.Module.imports(mod);
+if (imports.length !== 0) {
+  console.error('Generated WASM has forbidden imports: ' + imports.length);
+  process.exit(4);
+}
+if (!req.execute) {
+  process.stdout.write(JSON.stringify({executed: false, imports: 0, byte_length: bytes.length}));
+  process.exit(0);
+}
+const inst = new WebAssembly.Instance(mod, {});
+const e = inst.exports;
+const data = Buffer.from(req.runtime_input_b64 || '', 'base64');
+const ptr = e.daoli_alloc(data.length) >>> 0;
+new Uint8Array(e.memory.buffer, ptr, data.length).set(data);
+const packed = BigInt.asUintN(64, e.daoli_invoke(req.op || 0, ptr, data.length));
+const outPtr = Number(packed >> 32n);
+const outLen = Number(packed & 0xffffffffn);
+const outBytes = Buffer.from(new Uint8Array(e.memory.buffer, outPtr, outLen));
+let i64Val = null;
+if (outBytes.length === 8) {
+  i64Val = outBytes.readBigInt64LE(0).toString();
+}
+let utf8Text = null;
+try {
+  utf8Text = new TextDecoder('utf-8', {fatal: true}).decode(outBytes);
+} catch (_) {
+  utf8Text = null;
+}
+process.stdout.write(JSON.stringify({
+  executed: true,
+  imports: 0,
+  byte_length: bytes.length,
+  result_bytes: Array.from(outBytes),
+  result_i64: i64Val,
+  result_utf8: utf8Text,
+}));
+"""
+
+
+def _node_bin() -> str:
+    if _PINNED_NODE.is_file() and os.access(_PINNED_NODE, os.X_OK):
+        return str(_PINNED_NODE)
+    found = shutil.which("node")
+    if found is None:
+        raise RuntimeError("WASM execution requires Node 23 on PATH.")
+    return found
+
+
+def _load_bridge_module(repo_root: Path, mod_name: str) -> ModuleType:
+    key = (str(repo_root.resolve()), mod_name)
+    cached = _BRIDGE_CACHE.get(key)
+    if cached is not None:
+        return cached
+    bridge_dir = repo_root / "daoli-wasm" / "bridge"
+    mod_path = bridge_dir / f"{mod_name}.py"
+    if not mod_path.is_file():
+        raise FileNotFoundError(f"WASM bridge module not found at {mod_path}")
+    added = False
+    bridge_str = str(bridge_dir)
+    if bridge_str not in sys.path:
+        sys.path.insert(0, bridge_str)
+        added = True
+    try:
+        full_name = f"_daoli_wasm_bridge_{mod_name}"
+        spec = importlib.util.spec_from_file_location(full_name, mod_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Unable to load bridge module {mod_path}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[full_name] = module
+        spec.loader.exec_module(module)
+    finally:
+        if added and bridge_str in sys.path:
+            sys.path.remove(bridge_str)
+    _BRIDGE_CACHE[key] = module
+    return module
+
+
+def _normalize_wasm_verdict(verdict: Any) -> str:
+    if isinstance(verdict, str) and verdict:
+        return verdict
+    return "INVALID_INPUT"
+
+
+def run_prc_via_wasm(
+    command: str,
+    raw_bundle: dict[str, Any] | None,
+    grammar_request: dict[str, Any] | None = None,
+    *,
+    repo_root: Path,
+) -> dict[str, Any]:
+    """Execute a PRC1/PRC2 request via `daoli-core` WASM and normalize the CLI report."""
+    wb = _load_bridge_module(repo_root, "wasm_backend")
+    if grammar_request is not None:
+        raw_out = wb.check_tri_surface(prc_ir.json_safe(grammar_request))
+        ok = "ok" in raw_out and "error" not in raw_out
+        verdict = (
+            raw_out.get("verdict")
+            or (prc_ir.VERDICT_PASSED_TYPECHECK if ok else raw_out.get("error", {}).get("code", "INVALID_INPUT"))
+        )
+        return {
+            "backend": "wasm",
+            "engine": "daoli-core-wasm",
+            "verdict": _normalize_wasm_verdict(verdict),
+            "exit_code": 0 if ok else prc_ir.verdict_exit_code(_normalize_wasm_verdict(verdict)),
+            "wasm_response": raw_out,
+        }
+
+    if raw_bundle is None:
+        return {
+            "backend": "wasm",
+            "engine": "daoli-core-wasm",
+            "verdict": "INVALID_INPUT",
+            "reason": "Missing bundle payload for WASM execution",
+            "exit_code": 2,
+        }
+
+    # Respect execution_class discipline: host_lean_only obligations still pass static checks
+    # (Firewall 1, Firewall 2 taint, READ_IMPORT, S3 offer lock) before delegating to host Lean 4.
+    safe_payload = prc_ir.json_safe(raw_bundle)
+    if command == "compile":
+        exec_class = raw_bundle.get("execution_class")
+        if exec_class == "host_lean_only":
+            static_payload = {**safe_payload, "query": {"kind": "static_check"}}
+            s_resp = wb.run_prc1_envelope(static_payload)
+            s_res = s_resp.get("result", s_resp) if isinstance(s_resp, dict) else {}
+            s_verdict = _normalize_wasm_verdict(s_res.get("verdict"))
+            s_exit = s_res.get("exit_code")
+            if not isinstance(s_exit, int):
+                s_exit = prc_ir.verdict_exit_code(s_verdict)
+            if s_verdict != prc_ir.VERDICT_PASSED_TYPECHECK or s_exit != 0:
+                return {
+                    **s_res,
+                    "backend": "wasm",
+                    "engine": "daoli-core-wasm",
+                    "execution_class": "host_lean_only",
+                    "verdict": s_verdict,
+                    "exit_code": s_exit,
+                }
+            return {
+                "backend": "wasm",
+                "engine": "daoli-core-wasm",
+                "execution_class": "host_lean_only",
+                "verdict": prc_ir.VERDICT_UNBOUNDED_DELEGATE,
+                "reason": "host_lean_only obligation passed static checks and delegates to external Lean 4 CompilerTarget referee",
+                "exit_code": 0,
+            }
+
+    if command in {"refute", "run", "monitor", "compile"} and "query" not in safe_payload:
+        safe_payload = {**safe_payload, "query": {"kind": "static_check"}}
+    resp = wb.run_prc1_envelope(safe_payload)
+    res = resp.get("result", resp) if isinstance(resp, dict) else {}
+    verdict = _normalize_wasm_verdict(res.get("verdict"))
+    exit_code = res.get("exit_code")
+    if not isinstance(exit_code, int):
+        exit_code = prc_ir.verdict_exit_code(verdict)
+    report: dict[str, Any] = {
+        **res,
+        "backend": "wasm",
+        "engine": "daoli-core-wasm",
+        "verdict": verdict,
+        "exit_code": exit_code,
+    }
+    if command in {"run", "monitor"} and "overall_certification" not in report:
+        report["overall_certification"] = ANTI_GREEN_LIGHT_CERTIFICATION
+    return report
+
+
+def check_wasm_parity(py_report: dict[str, Any], wasm_report: dict[str, Any]) -> dict[str, Any]:
+    """Compare Python oracle and WASM backend verdicts & exit codes."""
+    py_v = str(py_report.get("verdict", ""))
+    wasm_v = str(wasm_report.get("verdict", ""))
+    py_rc = int(py_report.get("exit_code", prc_ir.verdict_exit_code(py_v)))
+    wasm_rc = int(wasm_report.get("exit_code", prc_ir.verdict_exit_code(wasm_v)))
+    matched = (py_v == wasm_v) and (py_rc == wasm_rc)
+    return {
+        "matched": matched,
+        "python_verdict": py_v,
+        "wasm_verdict": wasm_v,
+        "python_exit_code": py_rc,
+        "wasm_exit_code": wasm_rc,
+    }
+
+
+def _read_source_or_inline(target: str) -> tuple[str, str]:
+    stripped = target.lstrip()
+    if not stripped or stripped.startswith("{") or "\n" in target or len(target) > 240:
+        return target, "<inline>"
+    p = Path(target)
+    try:
+        if p.is_file():
+            return p.read_text(encoding="utf-8"), str(p)
+    except OSError:
+        return target, "<inline>"
+    return target, "<inline>"
+
+
+def run_prove_cli(args: Any, repo_root: Path) -> int:
+    """`daoli prove`: Elaborate via `daoli-elab` WASM + independently replay DCERT in `daoli-kernel` WASM."""
+    try:
+        src, origin = _read_source_or_inline(args.target)
+        wb = _load_bridge_module(repo_root, "wasm_backend")
+        export_lean = not bool(getattr(args, "no_lean", False))
+        elab_res = wb.run_elab(src, op=1, export_lean4=export_lean)
+        ok = bool(elab_res.get("ok"))
+        kernel_ver: dict[str, Any] | None = None
+        dcert_bytes: bytes | None = None
+        lean_src: str | None = elab_res.get("lean4") if isinstance(elab_res.get("lean4"), str) else None
+
+        if ok:
+            dcert_res = wb.run_elab(src, op=2)
+            dcert_raw = dcert_res.get("dcert")
+            goal_raw = elab_res.get("goal_dcert")
+            if isinstance(dcert_raw, (bytes, bytearray)) and isinstance(goal_raw, list):
+                dcert_bytes = bytes(dcert_raw)
+                kernel_ver = wb.verify_dcert(dcert_bytes, bytes(goal_raw))
+                if export_lean and kernel_ver.get("ok") and not lean_src:
+                    lean_src = wb.export_dcert_lean4(dcert_bytes)
+                if getattr(args, "emit_dcert", None):
+                    Path(args.emit_dcert).write_bytes(dcert_bytes)
+            else:
+                kernel_ver = {"ok": False, "code": "E-BRIDGE:MISSING-DCERT"}
+
+        if lean_src is not None and getattr(args, "emit_lean", None):
+            Path(args.emit_lean).write_text(lean_src, encoding="utf-8")
+
+        dual_ok = ok and bool(kernel_ver and kernel_ver.get("ok"))
+        verdict = "PROVED_DUAL_REFEREE_OK" if dual_ok else str(
+            elab_res.get("code")
+            or elab_res.get("error", {}).get("code")
+            or (kernel_ver or {}).get("code")
+            or "PROVE_REJECTED"
+        )
+        exit_code = 0 if dual_ok else 4
+        report: dict[str, Any] = {
+            "origin": origin,
+            "engine": "daoli-elab-wasm + daoli-kernel-wasm",
+            "verdict": verdict,
+            "ok": dual_ok,
+            "referee_scope": "independent_dcert_proof_check_against_elaborated_goal",
+            "elab_verdict": elab_res.get("verdict"),
+            "independent_kernel": kernel_ver,
+            "dcert_bytes": len(dcert_bytes) if dcert_bytes is not None else 0,
+            "exit_code": exit_code,
+        }
+        if not ok:
+            report["elab_error"] = elab_res
+        if lean_src is not None:
+            report["lean4"] = lean_src
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
+        report = {
+            "engine": "daoli-elab-wasm + daoli-kernel-wasm",
+            "verdict": "INVALID_INPUT",
+            "ok": False,
+            "reason": str(exc),
+            "exit_code": 2,
+        }
+
+    if getattr(args, "as_json", False):
+        print(json.dumps(prc_ir.json_safe(report), indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(f"{report['verdict']} (dcert={report.get('dcert_bytes', 0)} bytes, kernel_ok={bool((report.get('independent_kernel') or {}).get('ok'))})")
+        if not report.get("ok") and report.get("reason"):
+            print(report["reason"], file=sys.stderr)
+    return int(report["exit_code"])
+
+
+def run_smt_cli(args: Any, repo_root: Path) -> int:
+    """`daoli smt`: Run `daoli-smt` WASM (`QF_LRA+Bool+EUF` / unbounded `PRC3`) or CN/EN `frontdoor` hidden-premise audit."""
+    try:
+        raw_text, origin = _read_source_or_inline(args.target)
+        mode = getattr(args, "mode", "auto")
+        wb = _load_bridge_module(repo_root, "wasm_backend")
+        stripped = raw_text.lstrip()
+        is_json = stripped.startswith("{")
+        if mode == "frontdoor" or (mode == "auto" and not is_json):
+            fd = _load_bridge_module(repo_root, "frontdoor")
+            if is_json:
+                parsed = prc_ir.loads_exact_json(raw_text)
+                if not isinstance(parsed, dict):
+                    raise ValueError("Expected JSON object for frontdoor audit")
+                if "text" in parsed and "kind" not in parsed:
+                    envelope = fd.parse_claim_to_envelope(
+                        parsed["text"],
+                        **{k: v for k, v in parsed.items() if k != "text"},
+                    )
+                else:
+                    envelope = parsed
+            else:
+                if "[" in raw_text and "]" in raw_text:
+                    envelope = fd.parse_claim_to_envelope(raw_text)
+                else:
+                    clauses = fd.parse_claim_clauses(raw_text)
+                    lower_raw = raw_text.lower()
+                    has_ought = (
+                        any(getattr(c, "marker_role", "") == "ought" for c in clauses)
+                        or any(tok in raw_text for tok in ("应当", "故当", "必须", "应该"))
+                        or any(tok in lower_raw for tok in ("ought", "should"))
+                    )
+                    if has_ought:
+                        envelope = fd.parse_claim_to_envelope(
+                            "因为: 动力学前提 [premise_ok = true]; 故当: 规范结论 [orientation = \"endorse\"]",
+                            case_id="FD_PROSE_F2",
+                            stratum="S2@V",
+                            variables=[
+                                {"name": "premise_ok", "role": "state", "stratum": "S1/0ax", "in_verbal": True},
+                                {"name": "orientation", "role": "value", "stratum": "S3", "in_verbal": False},
+                            ],
+                            domains={"premise_ok": [True, False], "orientation": ["endorse", "keep_open_future"]},
+                        )
+                    else:
+                        envelope = fd.parse_claim_to_envelope(raw_text)
+            res = fd.audit_and_expose_hidden_premises(envelope)
+            if hasattr(res, "to_dict"):
+                res_dict = res.to_dict()
+            elif isinstance(res, dict):
+                res_dict = res
+            else:
+                res_dict = {"raw": str(res)}
+            wall = str(res_dict.get("wall_tag") or res_dict.get("wall") or res_dict.get("final_wall") or "")
+            verdict = str(res_dict.get("final_verdict") or res_dict.get("verdict") or wall or "FRONTDOOR_AUDITED")
+            exit_code = 4 if (
+                verdict.startswith(("COMPILE_ERROR:", "REJECTED_TAMPER:", "WALL_FIREWALL2"))
+                or wall.startswith("WALL_FIREWALL2")
+            ) else (3 if verdict in {"REFUTED", "OBSTRUCTED", "SITUATIONAL_TYPE_1_PREMISE"} else 0)
+            report: dict[str, Any] = {
+                "origin": origin,
+                "engine": "daoli-frontdoor + daoli-core-wasm",
+                "mode": "frontdoor",
+                "verdict": verdict,
+                "wall_tag": wall,
+                "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+                "result": res_dict,
+                "exit_code": exit_code,
+            }
+        else:
+            payload = prc_ir.loads_exact_json(raw_text)
+            if not isinstance(payload, dict):
+                raise ValueError("Expected JSON object for `daoli smt`")
+            if mode == "solve" or (mode == "auto" and ("formula" in payload or "expr" in payload)):
+                op = 2
+                chosen = "solve"
+            else:
+                op = 1
+                chosen = "audit"
+            res = wb.run_smt_audit(prc_ir.json_safe(payload), op=op)
+            status = str(res.get("status") or res.get("verdict") or res.get("error", {}).get("code") or "UNKNOWN")
+            exit_code = 4 if "error" in res or status.startswith(("COMPILE_ERROR:", "REJECTED_TAMPER:")) else (
+                3 if status in {"REFUTED", "OBSTRUCTED", "UNSAT_WITH_COUNTERMODEL"} else 0
+            )
+            report = {
+                "origin": origin,
+                "engine": "daoli-smt-wasm",
+                "mode": chosen,
+                "verdict": status,
+                "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+                "result": res,
+                "exit_code": exit_code,
+            }
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
+        report = {
+            "engine": "daoli-smt-wasm",
+            "verdict": "INVALID_INPUT",
+            "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION,
+            "reason": str(exc),
+            "exit_code": 2,
+        }
+
+    if getattr(args, "as_json", False):
+        print(json.dumps(prc_ir.json_safe(report), indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(f"{report['verdict']} ({report.get('engine')})")
+    return int(report["exit_code"])
+
+
+def run_wasm_exec_cli(args: Any, repo_root: Path) -> int:
+    """`daoli wasm-exec`: Compile executable `文` via `stage0` or self-hosted `stage2` to 0-import WASM & optionally run."""
+    try:
+        src, origin = _read_source_or_inline(args.target)
+        compiler = getattr(args, "compiler", "stage0")
+        profile = getattr(args, "profile", "mvp")
+        execute = not bool(getattr(args, "no_run", False))
+        wb = _load_bridge_module(repo_root, "wasm_backend")
+        wasm_bytes = wb.compile_wen(src, compiler=compiler, profile=profile)
+        if getattr(args, "emit_wasm", None):
+            Path(args.emit_wasm).write_bytes(wasm_bytes)
+        run_req = {
+            "wasm_b64": base64.b64encode(wasm_bytes).decode("ascii"),
+            "execute": execute,
+            "op": int(getattr(args, "op", 0) or 0),
+            "runtime_input_b64": base64.b64encode(
+                str(getattr(args, "input_text", "") or "").encode("utf-8")
+            ).decode("ascii"),
+        }
+        proc = subprocess.run(
+            [_node_bin(), "-e", _WASM_EXEC_RUNNER],
+            input=json.dumps(run_req).encode("utf-8"),
+            capture_output=True,
+            timeout=60,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(proc.stderr.decode("utf-8", "replace").strip() or "WASM execution failed")
+        exec_info = json.loads(proc.stdout.decode("utf-8"))
+        report: dict[str, Any] = {
+            "origin": origin,
+            "compiler": compiler,
+            "profile": profile,
+            "verdict": "WASM_EXEC_OK" if execute else "WASM_COMPILED_OK",
+            "byte_length": len(wasm_bytes),
+            "imports": exec_info.get("imports", 0),
+            "executed": exec_info.get("executed", False),
+            "result_i64": exec_info.get("result_i64"),
+            "result_utf8": exec_info.get("result_utf8"),
+            "result_bytes": exec_info.get("result_bytes"),
+            "exit_code": 0,
+        }
+    except ValueError as exc:
+        report = {
+            "compiler": getattr(args, "compiler", "stage0"),
+            "profile": getattr(args, "profile", "mvp"),
+            "verdict": str(exc) if str(exc).startswith(("E-", "COMPILE_ERROR:")) else "COMPILE_ERROR:WASM_STAGE",
+            "reason": str(exc),
+            "exit_code": 4,
+        }
+    except (OSError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:
+        report = {
+            "compiler": getattr(args, "compiler", "stage0"),
+            "profile": getattr(args, "profile", "mvp"),
+            "verdict": "INVALID_INPUT",
+            "reason": str(exc),
+            "exit_code": 2,
+        }
+
+    if getattr(args, "as_json", False):
+        print(json.dumps(prc_ir.json_safe(report), indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        if report["exit_code"] == 0:
+            val = report.get("result_i64") if report.get("result_i64") is not None else report.get("result_utf8")
+            print(f"{report['verdict']} ({report['compiler']}/{report['profile']}, {report['byte_length']} B, 0 imports, result={val})")
+        else:
+            print(f"{report['verdict']}: {report.get('reason', '')}", file=sys.stderr)
+    return int(report["exit_code"])

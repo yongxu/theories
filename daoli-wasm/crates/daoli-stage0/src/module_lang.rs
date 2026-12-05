@@ -50,11 +50,27 @@ fn lex(s:&str)->Result<Vec<Vec<Tok>>> {
         if c.is_whitespace() {
             continue
         }
-        if c=='/'&&it.peek()==Some(&'/') {
+        if (c=='/'&&it.peek()==Some(&'/'))||(c=='-'&&it.peek()==Some(&'-'))||c=='#' {
+            if c!='#' { it.next(); }
             for c in it.by_ref() {
                 if c=='\n' {
                     break
                 }
+            }
+            continue
+        }
+        if c=='/'&&it.peek()==Some(&'*') {
+            it.next();
+            let mut closed=false;
+            while let Some(ch)=it.next() {
+                if ch=='*'&&it.peek()==Some(&'/') {
+                    it.next();
+                    closed=true;
+                    break
+                }
+            }
+            if !closed {
+                return Err("E-PARSE:COMMENT")
             }
             continue
         }
@@ -219,7 +235,7 @@ fn parse_surface(source:&str)->Result<Module> {
                 let name=w(ts.get(i+1).ok_or("E-PARSE")?).to_string();
                 let ps=params(&gs[group(ts.get(i+2).ok_or("E-PARSE")?,'(')?],&aliases,&props)?;
                 i+=3;
-                let ret=if ts.get(i).map(w)==Some("->") {
+                let ret=if matches!(ts.get(i).map(w), Some("->"|"→")) {
                     let t=erasure::normalize(w(ts.get(i+1).ok_or("E-PARSE:RETURN-TYPE")?),&aliases,&props)?;
                     i+=2;
                     t

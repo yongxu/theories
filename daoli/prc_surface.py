@@ -651,11 +651,39 @@ def tokenize_surface(source: str) -> list[Token]:
             line += 1
             col = 1
             continue
-        # Line comments: `-- ...` or `# ...`
-        if (ch == "-" and i + 1 < n and source[i + 1] == "-") or ch == "#":
+        # Line comments: `-- ...`, `// ...`, or `# ...` (Unified 文 1.0)
+        if (ch == "-" and i + 1 < n and source[i + 1] == "-") or (ch == "/" and i + 1 < n and source[i + 1] == "/") or ch == "#":
             while i < n and source[i] != "\n":
                 i += 1
                 col += 1
+            continue
+        # Block comments: `/* ... */` (Unified 文 1.0)
+        if ch == "/" and i + 1 < n and source[i + 1] == "*":
+            start_line, start_col = line, col
+            i += 2
+            col += 2
+            closed = False
+            while i < n:
+                if source[i] == "*" and i + 1 < n and source[i + 1] == "/":
+                    i += 2
+                    col += 2
+                    closed = True
+                    break
+                if source[i] == "\n":
+                    i += 1
+                    line += 1
+                    col = 1
+                else:
+                    i += 1
+                    col += 1
+            if not closed:
+                raise SurfaceParseError(
+                    ir.COMPILE_ERR_PRECEDENCE,
+                    "Unterminated block comment",
+                    span=_tok_span(start_line, start_col, col, "COMMENT", "/*"),
+                    channel="channel_1",
+                    offending_token="/*",
+                )
             continue
         # String literal `"..."`
         if ch == '"':
