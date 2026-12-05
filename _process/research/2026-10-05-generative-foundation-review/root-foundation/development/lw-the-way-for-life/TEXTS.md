@@ -132,7 +132,7 @@ Proposed:
 
 ### The overview, the theses table
 
-[THE-THEORY-OF-BECOMING.md](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md). Current:
+[THE-THEORY-OF-BECOMING.md](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md). Current:
 
 > | T8 | 生生, compared by widening, counted for everything (scope: the continuation condition) and ranked by what every valuer counting everything shares (order: C), is the direction | argued; both warrants open |
 
@@ -142,7 +142,7 @@ Proposed:
 
 ### The overview (Chinese), the theses table
 
-[THE-THEORY-OF-BECOMING.zh.md](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.zh.md). Current:
+[THE-THEORY-OF-BECOMING.zh.md](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md). Current:
 
 > | T8 | 以扩大来比较、对一切都计数（范围：延续条件）、并按每一个对一切都计数的评价者所共有者排序（次序：C）的生生，就是方向 | 已论证；两项根据都未决 |
 
@@ -152,7 +152,7 @@ Proposed:
 
 ### The overview, Warrant
 
-[THE-THEORY-OF-BECOMING.md](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md). Current:
+[THE-THEORY-OF-BECOMING.md](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md). Current:
 
 > - **Warrant.** Whether the condition, C and the step of invariance are warranted; whether the self's presupposition is held de se; whether status is invariant and equal. No formal work settles these, and a warrant grounding the condition cannot come from the laws of the dynamics alone (
 
@@ -162,7 +162,7 @@ Proposed:
 
 ### The overview (Chinese), Warrant
 
-[THE-THEORY-OF-BECOMING.zh.md](../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.zh.md). Current:
+[THE-THEORY-OF-BECOMING.zh.md](../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md). Current:
 
 > - **根据。** 该条件、C 与不变之步是否有根据；自我的预设是否以从己方式持有；道德地位是否不变且平等。没有任何形式工作能了结这些问题，而为该条件奠基的根据不能单从动力学之律而来（
 
@@ -252,7 +252,7 @@ Proposed:
 
 ### The collective page, "Toward generation"
 
-[COLLECTIVE-DIRECTION.md](../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md). Current:
+[COLLECTIVE-DIRECTION.md](../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md). Current:
 
 > 生生 as the direction is thesis T8, argued ([07 §8](../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md#theses)).
 
@@ -262,7 +262,7 @@ Proposed:
 
 ### The collective page, Scope
 
-[COLLECTIVE-DIRECTION.md](../../../../../../theories/becoming/COLLECTIVE-DIRECTION.md). Current:
+[COLLECTIVE-DIRECTION.md](../../../../../../theories/becoming/topics/COLLECTIVE-DIRECTION.md). Current:
 
 > Without the step of invariance, concern for one's own continuation reaches successors in one's own line and members fed by conditions one affects, on witnesses ([07 §4.5](../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md#r-reach-through-a-shared-condition), [§4.6](../../../../../../theories/becoming/chapters/07-SIGNIFICANCE.md#future-path)); future beings in no one's line still need the step.
 
@@ -272,7 +272,7 @@ Proposed:
 
 ### OPENING, footnote [^ethics] (AI-written; README re-rendered)
 
-[OPENING.md](../../../../../../theories/becoming/OPENING.md). Current:
+[OPENING.md](../../../../../../theories/becoming/topics/OPENING.md). Current:
 
 > That all ethics rests on this ground is not proved.
 

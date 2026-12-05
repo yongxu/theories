@@ -38,7 +38,7 @@ The first two commands also check every relative Markdown file link in `*.md` an
 Pinned upstream receipt SHA-256:
 
 ```text
-78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80
+af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4
 ```
 
 The provenance record is maintained in [companion/PROVENANCE.md](companion/PROVENANCE.md).

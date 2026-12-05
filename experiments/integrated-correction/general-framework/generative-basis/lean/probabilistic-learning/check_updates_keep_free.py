@@ -16,6 +16,6 @@ if __name__ == "__main__":
         retained_dir=HERE / "updates-keep-free-checks",
         scope="Feature-span updates preserve orthogonal scores. Shared prediction-based updates retain the initial query gap, with a sharp residual-norm bound.",
         caller_file=Path(__file__),
-        layer="L2-continuous",
-        package="BecomingMath",
+        layer="bridges-domain",
+        package="BecomingBridges",
     )

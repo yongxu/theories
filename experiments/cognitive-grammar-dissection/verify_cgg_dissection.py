@@ -137,7 +137,58 @@ def verify_all(
     valid_sort_or_alg = valid_sorts | valid_combinators
 
     # --- 1. Verify 74-glue anatomy ---
-    expected_glue_chars = list(dag["strict_glue"])
+    if "strict_glue" in dag:
+        expected_glue_chars = list(dag["strict_glue"])
+        live_glue_counts = recompute_glue_corpus_counts(dag)
+    elif "lexical_substrate" in dag:
+        baseline_path = HERE / "glue_74_v2_4_baseline.json"
+        if not baseline_path.is_file():
+            errors.append(f"Missing v2.4.0 baseline file: {baseline_path}")
+            expected_glue_chars = []
+            live_glue_counts = {}
+        else:
+            baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+            expected_glue_chars = list(baseline.get("strict_glue", ""))
+            live_glue_counts = baseline.get("corpus_counts", {})
+            mig = baseline.get("v2_5_migration", {})
+            promoted_chars = set(mig.get("promoted_to_derived", []))
+            unmapped_chars = set(mig.get("unmapped_yet", []))
+            sub = dag["lexical_substrate"]
+            sub_str = "".join(
+                sub.get(k, "")
+                for k in (
+                    "pure_grammar",
+                    "logic_combinators",
+                    "order_polarity",
+                    "finite_numerals",
+                    "unmapped_yet",
+                )
+            )
+            sub_set = set(sub_str)
+            derived_chars = {d["char"] for d in dag.get("derived", [])}
+            if len(sub_set) != len(sub_str):
+                errors.append("Duplicate characters inside live dag lexical_substrate")
+            if sub_set & promoted_chars:
+                errors.append(
+                    f"Overlap between live lexical_substrate and promoted_to_derived: {sorted(sub_set & promoted_chars)}"
+                )
+            missing_unmapped = unmapped_chars - set(sub.get("unmapped_yet", ""))
+            if missing_unmapped:
+                errors.append(
+                    f"Unmapped-yet characters silently dropped from live lexical_substrate.unmapped_yet: {sorted(missing_unmapped)}"
+                )
+            missing_promoted = promoted_chars - derived_chars
+            if missing_promoted:
+                errors.append(f"Promoted glyphs missing from live dag derived: {sorted(missing_promoted)}")
+            if (sub_set | promoted_chars) != set(expected_glue_chars):
+                errors.append(
+                    "Live v2.5.0 partition (substrate | promoted) != v2.4.0 baseline strict_glue"
+                )
+    else:
+        errors.append("daoli-glyph-dag.json missing both 'strict_glue' and 'lexical_substrate'")
+        expected_glue_chars = []
+        live_glue_counts = {}
+
     glue_items = glue_data.get("items", [])
     if len(glue_items) != 74:
         errors.append(f"glue_74_anatomy count mismatch: expected 74, got {len(glue_items)}")
@@ -146,7 +197,6 @@ def verify_all(
 
     seen_glue_chars: list[str] = []
     glue_class_counter: Counter[str] = Counter()
-    live_glue_counts = recompute_glue_corpus_counts(dag)
 
     for idx, item in enumerate(glue_items, 1):
         ch = item.get("char")

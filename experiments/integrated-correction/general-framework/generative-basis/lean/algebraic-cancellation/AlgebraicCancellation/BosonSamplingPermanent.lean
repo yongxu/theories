@@ -1,6 +1,6 @@
 import AlgebraicCancellation.ArithmeticCircuits
 import QuantumOperatorLayer
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import QuantumMultiBody.OperationalBridge
 
 /-! Collision-free transitions in the symmetric and alternating tensor subspaces. -/

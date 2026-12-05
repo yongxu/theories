@@ -1,5 +1,6 @@
 import Becoming.Actuation
 import Becoming.TreeSearch
+import Becoming.LegacyPrelude
 
 /-!
 # Dispatch: a found route is re-read in the current installation before it is acted on

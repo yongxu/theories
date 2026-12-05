@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T11:06:48+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "At a fine and a coarse class and on branches, the pattern goes on along some branch or ends on every branch; generation and keeping exclude degeneration and can share a point; with keeping from some point on, excluded middle makes the regions cover; telling going on from ending is excluded middle.",
     "zh": "以细类与粗类同读、按分支读，样式或沿某支而延，或于诸支皆尽；生成与守皆排斥退化，且可共处一点；以守读为自某点起之守，排中使诸域周遍；分辨延与尽即排中。"
@@ -384,28 +384,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMap.lean",
       "role": "proof",
-      "sha256": "ff2f5d683a74d5d9fbc6f1042317a5e74d308cce8442ae2f52001790b5d39e2a",
+      "sha256": "411c10ea2242d4e0f888c7509ba0a3398a078b3ebe3678378c5203c3dcdc7b54",
       "declarations": [
-        "Becoming.Map.Branch",
-        "Becoming.Map.Endless.generates",
-        "Becoming.Map.Endless.generation",
-        "Becoming.Map.Short.reaches_end",
-        "Becoming.Map.Short.ends",
-        "Becoming.Map.Short.renews_and_ends",
-        "Becoming.Map.Short.renews_and_ends_everywhere",
-        "Becoming.Map.Still.keeping",
-        "Becoming.Map.Still.keeps",
-        "Becoming.Map.fork",
-        "Becoming.Map.fork_chain_begins",
-        "Becoming.Map.short",
-        "Becoming.Map.short_end",
-        "Becoming.Map.step",
-        "Becoming.Map.step_irrefl",
-        "Becoming.Map.step_reached_le",
-        "Becoming.Map.step_reaches",
-        "Becoming.Map.step_reaches_of_le",
-        "Becoming.Map.still",
-        "Becoming.Map.«生守相杂»",
         "Becoming.«不穷则延»",
         "Becoming.«不穷有终之定当且仅当排中»",
         "Becoming.«传»",
@@ -540,7 +520,7 @@
         "Becoming.«生则或粗生或传»",
         "Becoming.«粗有前则生为传»"
       ],
-      "sha256": "38fbdabaed8ca6396b323d6c23b3f7578e57af33c262e5f81d8421e75b28e0db"
+      "sha256": "255f411826e204eacf9c5520bd6cc91322ffbaa9c50b670a2b377b72015308fb"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/gw-generation-and-widening/NOTE.md",
@@ -555,8 +535,35 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMapWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Map.Branch",
+        "Becoming.Map.Endless.generates",
+        "Becoming.Map.Endless.generation",
+        "Becoming.Map.Short.reaches_end",
+        "Becoming.Map.Short.ends",
+        "Becoming.Map.Short.renews_and_ends",
+        "Becoming.Map.Short.renews_and_ends_everywhere",
+        "Becoming.Map.Still.keeping",
+        "Becoming.Map.Still.keeps",
+        "Becoming.Map.fork",
+        "Becoming.Map.fork_chain_begins",
+        "Becoming.Map.short",
+        "Becoming.Map.short_end",
+        "Becoming.Map.step",
+        "Becoming.Map.step_irrefl",
+        "Becoming.Map.step_reached_le",
+        "Becoming.Map.step_reaches",
+        "Becoming.Map.step_reaches_of_le",
+        "Becoming.Map.still",
+        "Becoming.Map.«生守相杂»"
+      ],
+      "sha256": "174c52281e0a56d7f9c0cc01825e85a49171bee35ef5651334225c8922eb24d7"
     }
   ],
   "proof_bindings": [
@@ -578,6 +585,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MapRegions.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.MapRegions",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMapWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarMapWitnesses",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -622,6 +636,9 @@
     {
       "en": "1 November 2026, board item EL6: Web.degenerates_of_gone renamed Web.end_of_gone and Map.Short.degeneration renamed Map.Short.reaches_end, on their owner's yes: each law concludes an end (有终), not «退化»; nothing the record says changes. Web.end_of_gone and the laws that a line is not without end are now proved in Becoming.MapInstances from degeneration (record degeneration-from-a-horizon), their statements unchanged.",
       "zh": "2026年11月1日，工作板条目 EL6：经所属者同意，Web.degenerates_of_gone 改名为 Web.end_of_gone，Map.Short.degeneration 改名为 Map.Short.reaches_end：两律所推出的是有终，不是 «退化»；记录所说无一改变。Web.end_of_gone 与\"线非不穷\"诸律今在 Becoming.MapInstances 中由退化证明（记录 degeneration-from-a-horizon），陈述不变。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

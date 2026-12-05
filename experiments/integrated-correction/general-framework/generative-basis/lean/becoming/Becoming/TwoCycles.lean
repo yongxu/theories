@@ -427,8 +427,8 @@ theorem sixty_of_120_pairs_agree_in_parity :
   decide
 
 /-- The general window theorem gives the statement of
-`Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from`
-(`Kernel/FiniteCounting.lean:233`, reading §E.1) at periods two and three. -/
+`Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from`
+(`PinwheelTwoThree.lean`, reading §E.1) at periods two and three. -/
 theorem two_three_hit_from (T : Nat) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) :
     ∃ j, j < 6 ∧ (T + j) % 2 = r₂ ∧ (T + j) % 3 = r₃ := by
   have zero (r : Nat) : r % 1 = 0 :=

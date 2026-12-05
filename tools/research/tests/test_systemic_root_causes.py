@@ -25,6 +25,7 @@ import ast
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -274,7 +275,10 @@ class ArchitectureSvgSingleSourceTests(unittest.TestCase):
             self.assertIn(f"{pm['total']}-MODULE" if lang == "en" else f"{pm['total']} 模块", svg)
             self.assertIn(f"{rt['tests']} tests" if lang == "en" else f"{rt['tests']} 单测", svg)
             for stale in ("444 closure", "423 core", "19-module", "39 tests", "444 闭包", "423 核心", "19 模块", "39 单测"):
-                self.assertNotIn(stale, svg, f"stale count {stale!r} leaked into {lang} SVG")
+                self.assertIsNone(
+                    re.search(rf"(?<!\d){re.escape(stale)}", svg),
+                    f"stale count {stale!r} leaked into {lang} SVG",
+                )
 
 
 class ArchitectureSvgLongLabelTests(unittest.TestCase):

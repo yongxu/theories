@@ -50926,7 +50926,7 @@
       "qol-finite-type1-posdef": "definition"
     }
   },
-  "GenerativeViability.inductiveRenewSafe_gives_certificate": {
+  "GenerativeViability.Core.inductiveRenewSafe_gives_certificate": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -50951,7 +50951,7 @@
       "eval-ind-parameter-independent-and-counter-witness": "definition"
     }
   },
-  "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict": {
+  "ScaleIrreducibility.generated_context_hierarchy_strict": {
     "family": "B",
     "source": "source text",
     "binders": [],

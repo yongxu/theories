@@ -1,4 +1,5 @@
 import Becoming.JoiningCodes
+import Becoming.LegacyPrelude
 
 /-!
 # Joining roles and retained references: branching tests, units and the traces of a process

@@ -374,7 +374,7 @@
         "Becoming.Weighting.increasingInOwnOn_every_iff",
         "Becoming.Weighting.increasingInOwnOn_of_increasingInOwn"
       ],
-      "sha256": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287"
+      "sha256": "7a21edceb309751dd605b8e9377385ef2930b2d228a77f6cf17af42eeaadc578"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -392,12 +392,12 @@
       "declarations": [
         "Becoming.«及之首步»"
       ],
-      "sha256": "cfba51cd3747dcd00f7cb25ad52fd3bd7cecc5f366913f89910a44a7e8448645"
+      "sha256": "056666709aa76999782a2d45d2560f2e6cc57274c82373b3c22c508ada229272"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

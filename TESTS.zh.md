@@ -2,7 +2,7 @@
 
 # 检验
 
-[English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
+[English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
 *约 39–51 分钟读完。*
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 65 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 65 项列在最后一行。论题名取自[总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

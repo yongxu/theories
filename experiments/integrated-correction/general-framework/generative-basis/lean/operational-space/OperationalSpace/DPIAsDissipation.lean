@@ -16,7 +16,7 @@ are Willems' theorems `storage_trace_le_of_nonpos_supply` and `sublevel_certifie
 applied to that system, not separate facts.
 
 1. Abstract setting (`Distinguishability`, `IsNonExpansiveDPI`): `pairSystem`.
-2. Base-norm vectors (`OperationalChannel`, `baseDist_vec_dpi`): `channelPairSystem`, an instance
+2. Base-norm vectors (`PositiveUnitMap`, `baseDist_vec_dpi`): `channelPairSystem`, an instance
    of 1, and the headlines `dpi_is_zero_supply_dissipativity`,
    `indistinguishable_stays_indistinguishable`.
 3. Converse: zero-supply dissipativity of the pair system is exactly non-expansiveness.
@@ -91,46 +91,46 @@ section BaseNorm
 variable {V : Type u} [AddCommGroup V] [Module ℝ V] {B : BaseNormSpace V} {U : Type v}
 
 /-- A channel's linear map as a self-map of vectors. -/
-def channelMap (Φ : U → OperationalChannel B B) (u : U) : AdmissibleMap V V := ⟨(Φ u).map⟩
+def channelMap (Φ : U → PositiveUnitMap B B) (u : U) : AdmissibleMap V V := ⟨(Φ u).map⟩
 
 /-- The pair system of a family of channels on vectors; its dissipation field is
-`OperationalChannel.baseDist_vec_dpi`. -/
-noncomputable def channelPairSystem (Φ : U → OperationalChannel B B) :
+`PositiveUnitMap.baseDist_vec_dpi`. -/
+noncomputable def channelPairSystem (Φ : U → PositiveUnitMap B B) :
     RelDissipative (V × V) U Unit :=
   pairSystem B.toDistinguishability (channelMap Φ) (fun u x y => (Φ u).baseDist_vec_dpi x y)
 
 /-- **A data-processing inequality is a zero-supply dissipation inequality.** For every family of
 endo-channels there is a Willems system on pairs whose step applies the channel to both
-components, whose storage is the base-norm distance and whose supply is zero. -/
-theorem dpi_is_zero_supply_dissipativity (Φ : U → OperationalChannel B B) :
+components, whose storage is the base-seminorm distance and whose supply is zero. -/
+theorem dpi_is_zero_supply_dissipativity (Φ : U → PositiveUnitMap B B) :
     ∃ C : RelDissipative (V × V) U Unit,
       (∀ p u p', C.step p u p' ↔ p' = ((Φ u).map p.1, (Φ u).map p.2)) ∧
       (∀ p, C.storage p = B.baseDist p.1 p.2) ∧
       (∀ u y, C.supplyRate u y = 0) :=
   ⟨channelPairSystem Φ, fun _ _ _ => Iff.rfl, fun _ => rfl, fun _ _ => rfl⟩
 
-/-- Base-norm distance never increases along any trace of the channel pair process. -/
-theorem channel_dist_trace_le (Φ : U → OperationalChannel B B)
+/-- Base-seminorm distance never increases along any trace of the channel pair process. -/
+theorem channel_dist_trace_le (Φ : U → PositiveUnitMap B B)
     {p p' : V × V} {us : List U}
     (htr : Generative.Trace ((channelPairSystem Φ).toProcess allInputs) p us p') :
     B.baseDist p'.1 p'.2 ≤ B.baseDist p.1 p.2 :=
   pair_dist_trace_le _ _ _ htr
 
-/-- **Indistinguishable stays indistinguishable.** A pair within `ε` in base-norm distance lies in
+/-- **Indistinguishable stays indistinguishable.** A pair within `ε` in base-seminorm distance lies in
 the viability kernel of the channel pair process for the guard "within `ε`". -/
-theorem indistinguishable_stays_indistinguishable (Φ : U → OperationalChannel B B) (ε : ℝ)
+theorem indistinguishable_stays_indistinguishable (Φ : U → PositiveUnitMap B B) (ε : ℝ)
     {p : V × V} (hp : B.baseDist p.1 p.2 ≤ ε) :
     Becoming.Viability.Kernel ((channelPairSystem Φ).toProcess allInputs)
       (fun q : V × V => B.baseDist q.1 q.2 ≤ ε) p :=
   within_stays_within _ _ _ ε hp
 
-/-- The same on normalized states, by `OperationalChannel.isNonExpansiveDPI`. -/
-noncomputable def statePairSystem (Φ : U → OperationalChannel B B) :
+/-- The same on normalized states, by `PositiveUnitMap.isNonExpansiveDPI`. -/
+noncomputable def statePairSystem (Φ : U → PositiveUnitMap B B) :
     RelDissipative (State B × State B) U Unit :=
   pairSystem B.stateDistinguishability (fun u => (Φ u).toAdmissibleMap)
     (fun u => (Φ u).isNonExpansiveDPI)
 
-theorem state_indistinguishable_stays_indistinguishable (Φ : U → OperationalChannel B B) (ε : ℝ)
+theorem state_indistinguishable_stays_indistinguishable (Φ : U → PositiveUnitMap B B) (ε : ℝ)
     {p : State B × State B} (hp : B.baseDist p.1.val p.2.val ≤ ε) :
     Becoming.Viability.Kernel ((statePairSystem Φ).toProcess allInputs)
       (fun q : State B × State B => B.baseDist q.1.val q.2.val ≤ ε) p :=

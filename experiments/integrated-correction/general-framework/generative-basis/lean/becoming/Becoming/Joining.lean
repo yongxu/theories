@@ -1,4 +1,5 @@
 import Becoming.Likeness
+import Becoming.LegacyPrelude
 
 /-!
 # Joining: fragments that join, read through what they join with

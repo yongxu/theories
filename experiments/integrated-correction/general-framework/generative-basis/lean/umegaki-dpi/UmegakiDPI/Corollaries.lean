@@ -1,6 +1,6 @@
 import UmegakiDPI.Core
 import QuantumOperatorLayer.PetzRecovery
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # UmegakiDPI.Corollaries — Consequences, Recovery, Pinsker, Composition, & Sharp Walls
@@ -385,53 +385,19 @@ theorem cqBlockMat_supportLe {κ n : Type*} [Fintype κ] [DecidableEq κ] [Finty
     · have hzero : w k = 0 := le_antisymm (not_lt.mp hpos) (hw k)
       simp [hzero]
 
-/-- Partial trace over `κ` as a CPTP `KrausChannel κ (κ × n) n`. -/
-def partialTraceLeft {κ n : Type*} [Fintype κ] [DecidableEq κ] [Fintype n] [DecidableEq n] :
-    KrausChannel κ (κ × n) n where
-  kraus k := Matrix.of fun i p => if p.1 = k ∧ p.2 = i then 1 else 0
-  tp := by
-    ext p q
-    rcases p with ⟨k₁, i₁⟩
-    rcases q with ⟨k₂, i₂⟩
-    simp only [Matrix.sum_apply, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply,
-      Matrix.one_apply]
-    by_cases h12 : k₁ = k₂ ∧ i₁ = i₂
-    · have hpq : (k₁, i₁) = (k₂, i₂) := Prod.ext h12.1 h12.2
-      rw [if_pos hpq]
-      rw [Finset.sum_eq_single k₁]
-      · rw [Finset.sum_eq_single i₁]
-        · simp [h12.1, h12.2]
-        · intro i _ hi; simp [Ne.symm hi]
-        · intro hi; exact absurd (Finset.mem_univ i₁) hi
-      · intro k _ hk; simp [Ne.symm hk]
-      · intro hk; exact absurd (Finset.mem_univ k₁) hk
-    · have hpq : (k₁, i₁) ≠ (k₂, i₂) := fun h => h12 ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
-      rw [if_neg hpq]
-      refine Finset.sum_eq_zero fun k _ => Finset.sum_eq_zero fun i _ => ?_
-      by_cases h1 : k₁ = k ∧ i₁ = i
-      · have h2 : ¬ (k₂ = k ∧ i₂ = i) := fun h2 => h12 ⟨h1.1.trans h2.1.symm, h1.2.trans h2.2.symm⟩
-        simp [h1, h2]
-      · simp [h1]
+/-- Partial trace over `κ` as a CPTP `KrausChannel κ (κ × n) n` (delegated to `QuantumOperatorLayer.partialTraceLeftChannel`). -/
+noncomputable abbrev partialTraceLeft {κ n : Type*} [Fintype κ] [DecidableEq κ] [Fintype n] [DecidableEq n] :
+    KrausChannel κ (κ × n) n :=
+  QuantumOperatorLayer.partialTraceLeftChannel κ n
 
 theorem partialTraceLeft_cqBlockMat {κ n : Type*} [Fintype κ] [DecidableEq κ]
     [Fintype n] [DecidableEq n] (w : κ → ℝ) (A : κ → Matrix n n ℂ) :
     (partialTraceLeft (κ := κ) (n := n)).apply (cqBlockMat w A) =
       ∑ k : κ, (w k : ℂ) • A k := by
+  rw [partialTraceLeft, QuantumOperatorLayer.partialTraceLeftChannel_apply]
   ext i₁ i₂
-  simp only [KrausChannel.apply, partialTraceLeft, cqBlockMat, Matrix.sum_apply, Matrix.mul_apply,
-    Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_eq_single (k, i₂)]
-  · rw [Finset.sum_eq_single (k, i₁)]
-    · simp
-    · intro p _ hp
-      have hp' : ¬ (p.1 = k ∧ p.2 = i₁) := fun h => hp (Prod.ext h.1 h.2)
-      simp [hp']
-    · intro hp; exact absurd (Finset.mem_univ _) hp
-  · intro q _ hq
-    have hq' : ¬ (q.1 = k ∧ q.2 = i₂) := fun h => hq (Prod.ext h.1 h.2)
-    simp [hq']
-  · intro hq; exact absurd (Finset.mem_univ _) hq
+  simp [QuantumOperatorLayer.partialTraceLeft, QuantumOperatorLayer.partialTraceA, cqBlockMat,
+    Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply]
 
 noncomputable def cqBlockSpectralWitness {κ n : Type*} [Fintype κ] [DecidableEq κ]
     [Fintype n] [DecidableEq n] (w : κ → ℝ) {A : κ → Matrix n n ℂ}

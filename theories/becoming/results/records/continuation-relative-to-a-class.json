@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "For every carrier and relation, continuation is 缘 met with a class; its positions depend on the class, a class constant under 缘 never lets a continuation end, a line's own regularity is the class's core, and the World model's arising, ceasing, lineage and passing are its instances.",
     "zh": "对每个载体与关系，续是缘与类之合；其诸位依于类，对缘有常之类其续永不终了，一条线自身之规律是其类之核；World 模型之生起、终止、世系与传是其实例。"
@@ -488,23 +488,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
       "role": "proof",
-      "sha256": "cfba51cd3747dcd00f7cb25ad52fd3bd7cecc5f366913f89910a44a7e8448645",
+      "sha256": "056666709aa76999782a2d45d2560f2e6cc57274c82373b3c22c508ada229272",
       "declarations": [
-        "Becoming.Flame",
-        "Becoming.Flame.alike",
-        "Becoming.Flame.alike_class",
-        "Becoming.Flame.burns",
-        "Becoming.Flame.fuel",
-        "Becoming.Flame.joint_eq",
-        "Becoming.Flame.not_core_f₀",
-        "Becoming.Flame.not_core_f₁",
-        "Becoming.Flame.sameFuel",
-        "Becoming.Flame.step",
-        "Becoming.TwoFlames",
-        "Becoming.TwoFlames.alike",
-        "Becoming.TwoFlames.sameFlame",
-        "Becoming.TwoFlames.sameFuel",
-        "Becoming.TwoFlames.step",
         "Becoming.«一»",
         "Becoming.«一为类»",
         "Becoming.«一之下无复生»",
@@ -514,15 +499,12 @@
         "Becoming.«一之续»",
         "Becoming.«不复生则息»",
         "Becoming.«不穷»",
-        "Becoming.«两火以薪定理»",
-        "Becoming.«两火同火不足以定理»",
         "Becoming.«两端分则中有标»",
         "Becoming.«亡»",
         "Becoming.«亡于核下不变»",
         "Becoming.«生于逆核下不变»",
         "Becoming.«亡于粗则亡于细»",
         "Becoming.«亡于细者不必亡于粗»",
-        "Becoming.«以核为判据则火无续»",
         "Becoming.«任一缘可为续»",
         "Becoming.«位同则住同»",
         "Becoming.«位同则生亡同»",
@@ -571,8 +553,6 @@
         "Becoming.«核为类»",
         "Becoming.«核之单调»",
         "Becoming.«根»",
-        "Becoming.«火之见证不择类»",
-        "Becoming.«火薪相须»",
         "Becoming.«生»",
         "Becoming.«生于位核下不变»",
         "Becoming.«生于粗则生于细»",
@@ -708,8 +688,35 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Flame",
+        "Becoming.Flame.alike",
+        "Becoming.Flame.alike_class",
+        "Becoming.Flame.burns",
+        "Becoming.Flame.fuel",
+        "Becoming.Flame.joint_eq",
+        "Becoming.Flame.not_core_f₀",
+        "Becoming.Flame.not_core_f₁",
+        "Becoming.Flame.sameFuel",
+        "Becoming.Flame.step",
+        "Becoming.TwoFlames",
+        "Becoming.TwoFlames.alike",
+        "Becoming.TwoFlames.sameFlame",
+        "Becoming.TwoFlames.sameFuel",
+        "Becoming.TwoFlames.step",
+        "Becoming.«两火以薪定理»",
+        "Becoming.«两火同火不足以定理»",
+        "Becoming.«以核为判据则火无续»",
+        "Becoming.«火之见证不择类»",
+        "Becoming.«火薪相须»"
+      ],
+      "sha256": "3b3b74c798a9ddb94516df31d9738d68db30260da37b6811ab9e83c9ff6d137e"
     }
   ],
   "proof_bindings": [
@@ -768,6 +775,13 @@
       "sha256_pointer": "/source_sha256/Becoming.Space",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -802,6 +816,9 @@
     {
       "en": "30 November 2026. Row EV22 added «保之及» to Becoming.Grammar: a map carrying the steps of one relation to steps of another carries its reach; «及之单调» is now its case at the identity. The declaration is listed.",
       "zh": "2026年11月30日，EV22 在 Becoming.Grammar 加入「保之及」：把一关系之步映为另一关系之步的映射，也把其可及映过去；「及之单调」现为其在恒等映射下的情形。已列出该声明。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

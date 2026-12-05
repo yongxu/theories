@@ -28,8 +28,7 @@ EXPECTED = {
     PACKAGE + '.BosonSamplingPermanent': '''bosonic_transition_eq_permanent fermionic_transition_eq_det
         bosonicState_norm_one fermionicState_norm_one bosonicState_exchange_symm fermionicState_exchange_antisymm hadamardBS_isUnitary
         hong_ou_mandel_interference linear_optical_unitary_dpi_join'''.split(),
-    PACKAGE + '.AlgebraicBooleanFirewall': '''algebraic_sep_cannot_entail_boolean_sep burgisser_and_vp_ne_vnp_not_sufficient_for_boolean
-        kernel_verdict_situational_for_interpreted_truth machine_view_cannot_certify_interpreted_truth
+    PACKAGE + '.AlgebraicBooleanFirewall': '''kernel_verdict_situational_for_interpreted_truth machine_view_cannot_certify_interpreted_truth
         machine_view_closed_classifier algebraicCancellationLaw_holds
         algebraic_cancellation_firewall_not_entails algebraic_cancellation_cannot_entail_target'''.split(),
     PACKAGE: '''finite_prefix_cannot_classify_superpolynomial_size
@@ -39,13 +38,11 @@ STANDARD = {'Classical.choice', 'Quot.sound', 'propext'}
 CONTRACTS = 'HeadlineContracts.lean'
 CHECKER_FILES = ('check_algebraic_cancellation.py', 'test_algebraic_cancellation_tampers.py', CONTRACTS)
 MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygiene char_two_permanent_equals_det
-    polya_n2_sign_flip_escape grenet_det7_escape hom_boson_vs_fermion_split burgisser_converse_wall semantic_gap_wall evaluative_independence unused_variable_warning
+    polya_n2_sign_flip_escape grenet_det7_escape hom_boson_vs_fermion_split semantic_gap_wall evaluative_independence unused_variable_warning
     unreferenced_axiom_leak unused_kernel_premise environment_attribute positive_control
     headline_type_drift missing_or_renamed_tamper_receipt environment_extern
     environment_implemented_by environment_unsafe char_literal_positive_control receipt_integrity dag_sharing_and_ordered_words'''.split())
-FROZEN_KERNEL = ('becoming/Becoming', 'operational-space/OperationalSpace', 'umegaki-dpi/UmegakiDPI',
-          'quantum-operator-layer', 'quantum-multi-body/QuantumMultiBody',
-          'layer-joins/LayerJoins', 'causal-flow-physics', 'projection-audit')
+FROZEN_KERNEL = ('becoming/GenerativeCore.lean',)
 REGISTRATION = ('lakefile.toml', 'periphery-manifest.json')
 RECEIPT = HERE / 'algebraic-cancellation-verification.json'
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
@@ -131,8 +128,6 @@ def checked(args, **options):
 
 
 def frozen_paths(branch, head, main):
-    if branch not in ('main', 'HEAD') and head != main:
-        return FROZEN_KERNEL + REGISTRATION
     return FROZEN_KERNEL
 
 

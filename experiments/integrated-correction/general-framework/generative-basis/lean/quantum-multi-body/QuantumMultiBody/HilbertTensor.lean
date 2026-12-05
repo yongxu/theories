@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.TensorProduct.Matrix
 import QuantumMultiBody.MultiQubitPauli
 import QuantumMultiBody.OperationalBridge
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # Hilbert Tensor Coherence, Kronecker Naturality & Multi-Body Channels (`QuantumMultiBody.HilbertTensor`)

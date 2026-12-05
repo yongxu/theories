@@ -5,8 +5,8 @@
 | Source | What I did |
 |---|---|
 | `theories/becoming/chapters/07-SIGNIFICANCE.md` | read in full (lines 1–791, in chunks) |
-| `theories/becoming/COLLECTIVE-DIRECTION.md` (CD) | read in full |
-| `theories/becoming/ONE-ARGUMENT.md` | read in full |
+| `theories/becoming/topics/COLLECTIVE-DIRECTION.md` (CD) | read in full |
+| `theories/becoming/topics/ONE-ARGUMENT.md` | read in full |
 | `theories/becoming/review/ALIGNMENT.md` | read lines 1–66 (ten-minute part, tests, item list, Terms) and 305–539 (A-10b through A-17). A-01–A-10 and A-18–A-20: headings only |
 | `GOALS.md` §Generative alignment | read in full (lines 100–138) |
 | `…/aj-joint-selection/PLAN.md` | read in full |

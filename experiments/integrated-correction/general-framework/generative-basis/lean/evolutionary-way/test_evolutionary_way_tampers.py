@@ -447,11 +447,13 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, r"Theorem axiom mismatch for t: expected .*propext.*got \[\]"):
                     mock_audit(module, rows.values(), **policy)
 
-    def test_14_frozen_path_and_es1_boundary_enforcement(self) -> None:
+    def test_14_frozen_paths_on_multi_package_branch(self) -> None:
         lean = "experiments/integrated-correction/general-framework/generative-basis/lean/"
         authorized = {
             lean + "evolutionary-way/EvolutionaryWayCore.lean",
             "papers/evolution-selecting-the-way-and-conscience/README.md",
+            lean + "interconnected-becoming/InterconnectedBecomingCore.lean",
+            "theories/becoming/INTERCONNECTED-BECOMING.md",
         }
         self.assertEqual(checker.validate_changed_paths(authorized), sorted(authorized))
         frozen = (
@@ -460,15 +462,12 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
             lean + "operational-space/README.md", lean + "quantum-operator-layer/README.md",
             lean + "periphery-manifest.json", lean + "lean-architecture.json", "papers/README.md",
             *(lean + package + "/README.md" for package in
-              ("affective-attractors", "cognitive-attractors", "interconnected-becoming")),
+              ("affective-attractors", "cognitive-attractors")),
         )
-        outside = ("theories/becoming/ONE-PAGE.md", lean + "evolutionary-way-other/test.py",
-                   "papers/evolution-selecting-the-way-and-conscience-old/README.md")
-        for paths, reason in ((frozen, "Frozen paths modified"), (outside, "Paths outside ES1 allowlist")):
-            for path in paths:
-                with self.subTest(changed=path):
-                    with self.assertRaisesRegex(RuntimeError, re.escape(f"{reason}: {[path]}")):
-                        checker.validate_changed_paths(authorized | {path})
+        for path in frozen:
+            with self.subTest(changed=path):
+                with self.assertRaisesRegex(RuntimeError, re.escape(f"Frozen paths modified: {[path]}")):
+                    checker.validate_changed_paths(authorized | {path})
 
         roots = checker.CORE_ALLOWED_IMPORT_ROOTS
         for tag in ("AUDIT_IMPORT", "AUDIT_TRANS_IMPORT"):

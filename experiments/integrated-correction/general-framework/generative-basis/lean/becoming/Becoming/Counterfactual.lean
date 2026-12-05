@@ -1,5 +1,6 @@
 import Becoming.Response
 import Becoming.Recurrence
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Counterfactual: the course the dynamics give
@@ -129,8 +130,8 @@ structure ExchangeLaw (F C : Type) where
   give : Nat → F → (Nat → C → Nat) → C → Nat
 
 /-- Two level histories agree at every step up to `t`. -/
-def AgreeUpTo (l l' : Nat → C → Nat) (t : Nat) : Prop :=
-  ∀ s, s ≤ t → ∀ c, l s c = l' s c
+abbrev AgreeUpTo (l l' : Nat → C → Nat) (t : Nat) : Prop :=
+  Kernel.FiniteCounting.AgreeUpTo l l' t
 
 namespace ExchangeLaw
 

@@ -6,7 +6,7 @@
 {"name": "Becoming.Law.MovedClass.split_with_same_first_members", "uses": ["Becoming.Law.firstOfKind_exists", "Becoming.Law.sameFuture_id_iff"]}
 {"name": "Becoming.Law.ReadingThrough.first_iff", "uses": ["Becoming.Law.sameFuture_id_iff"]}
 {"name": "Becoming.Law.ReadingThrough.widening_with_only_zero_active", "uses": ["Becoming.Law.ReadingThrough.first_iff", "Becoming.Law.sameFuture_id_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.Reaching.keepsWidening_iff_kindsAriseOutside", "Becoming.mem_downFrom"]}
-{"name": "Becoming.Law.break_by_separating_reading", "uses": ["Becoming.Law.orbit_add", "Becoming.first_of_decided"]}
+{"name": "Becoming.Law.break_by_separating_reading", "uses": ["Becoming.Law.orbit_add"]}
 {"name": "Becoming.Law.firstOfKind_arises_iff_read_or_step", "uses": ["Becoming.Law.firstOfKind_exists", "Becoming.Law.firstOfKind_opening", "Becoming.Law.newFirstOfKind_iff_split", "Becoming.Law.strictRefinement_iff_read_or_step"]}
 {"name": "Becoming.Law.firstOfKind_at_one_iff_equality_decision", "uses": ["Becoming.Law.sameFuture_id_iff"]}
 {"name": "Becoming.Law.firstOfKind_exists", "uses": ["Becoming.Clear.false_before", "Becoming.Clear.first_of_true", "Becoming.Clear.not_both"]}

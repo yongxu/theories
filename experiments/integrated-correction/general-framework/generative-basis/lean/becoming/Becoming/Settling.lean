@@ -1,5 +1,6 @@
 import Becoming.Enough
 import Becoming.Change
+import Becoming.LegacyPrelude
 
 /-!
 # Settling: when the runs of a process stop changing

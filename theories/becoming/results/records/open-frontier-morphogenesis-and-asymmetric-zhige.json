@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-03T06:52:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Across six open-frontier tracks, pre-extinction reflux splits restore viable summaries while leaving uncoupled one-way dependents independent, two-phase hysteretic bridges secure cyclic asynchronous upgrades, multiplicative deflation restores anytime Ville validity under bounded drift bias up to a sharp signal threshold, interface parameters shift reduced-form basin selection while leaving normative values independent, base-norm data processing extends to infinite-dimensional sequence spaces with finite Petz recovery bounds, and bounded de-escalation meets an explicit asymmetry horizon."
   },
@@ -58,10 +58,10 @@
     {
       "en": "Dimension-free base-norm data processing holds on infinite-dimensional l1 sequence channels and pairs on the same residual stack with lower pass-through contraction, alongside finite classical Petz recovery bounds.",
       "declarations": [
-        "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
-        "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
-        "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
-        "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+        "OperationalSpace.InfiniteDim.general_baseSeminorm_dpi",
+        "OperationalSpace.InfiniteDim.l1_nat_infinite_dim_operational_dpi",
+        "ProbabilityCore.ClassicalRecovery.petz_approximate_recovery_bound",
+        "ProbabilityCore.ClassicalRecovery.epsilon_passthrough_stability",
         "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough"
       ]
     },
@@ -162,7 +162,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "c5e4076774595dabe78d18411e02969fc666fc8ed3dea72c0247e57c4128a3f5"
+      "sha256": "41844f12b6ea3e4c930ab7ad91fab8a23d5a6ab04aa42466ee40e290371ce70c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
@@ -179,13 +179,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
       "role": "proof",
-      "declarations": [
-        "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
-        "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
-        "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
-        "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge"
-      ],
-      "sha256": "cb689a8d4b7e3c2c12d3301d83557e804fc5e2fd477f95e86fb95e1be7a54448"
+      "declarations": [],
+      "sha256": "040a84b2eaa60a865500f82e89b4b34feb4b5aea04775d64500fca63e86b7f00"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
@@ -195,42 +190,25 @@
         "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
         "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin"
       ],
-      "sha256": "154e0e4b51d34d45ef3b81d01bc23329c5828356d4955f9a35f8ac0dfe660666"
+      "sha256": "be8af9d3c86926132cb1900ac3dd656b00039a6507f62edf1a6f7b1606d003f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
       "role": "proof",
-      "declarations": [
-        "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
-        "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
-        "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
-        "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
-        "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
-        "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
-      ],
-      "sha256": "193b63049c4918a0d5962d87e726dcf58cd2b8b0080202b22abefc2f9eecda09"
+      "declarations": [],
+      "sha256": "079eaff8150da4266f6eb716ae5e5bdbf62928c5f53fdb5dbb95d6985b28cac3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
       "role": "proof",
-      "declarations": [
-        "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
-        "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
-        "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
-        "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
-      ],
-      "sha256": "2db90a569dea9436fd697e67ac6abafcdb5e813e1d42f1a9c3a95ca6493d9869"
+      "declarations": [],
+      "sha256": "67e8ae780d05b8e9b0a73a5b74153332625d77d6b5ae182f2c0020c229040fa1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
       "role": "proof",
-      "declarations": [
-        "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
-        "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
-        "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
-        "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability"
-      ],
-      "sha256": "23fea1ae00ee4934676e44573f8e692e3f0d5c7c5ff0d5f73fabe1084812ca0d"
+      "declarations": [],
+      "sha256": "d241f49d4f17fa30f3248d260062f52e9e065e3eb0b9e3c08214ef374a94f9bd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
@@ -241,7 +219,7 @@
         "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
         "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2"
       ],
-      "sha256": "3ffd1d54336db3ef4a10b34c83dd1ea99e472ce4f99c714bdac1eea35dede4ce"
+      "sha256": "cb5f4731d6df7cea5f51712e6a472f357add7eb568ef278c65667f2a0b16e024"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
@@ -251,25 +229,114 @@
         "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
         "OpenFrontier.Synthesis.open_frontier_six_questions_witness"
       ],
-      "sha256": "b6c3d6165b70c5f2325dab00be8109b73a9290255f82a692b36cec3d1f4b5b44"
+      "sha256": "34a7be3cd380bb557f7a3ab833fa1a19e4ed0843db524f5a76d5d76e54307b36"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9f3f5bdcba2912cfec741cd200293c507fa488ed43a618afd33644feb8a9b580"
+      "sha256": "0446dd498040e9b823f51e42c84be21175e951a2af5f078ce02f13d56252a68a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "c6fdd56afab07be8ff1a956cdd07603800bda5d502fa89df17d969bfb16d1ab5"
+      "sha256": "6b311b8b2853f23b5c6b40746bdfbb312d400ff60b3c97f89a7dd7c35c028426"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+        "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold"
+      ],
+      "sha256": "288c0846402a95624072f497a8a6734a608041f7b1839b2305cb240be0401f23"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+        "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence"
+      ],
+      "sha256": "05a8940a8435580288cf0b07033cde7bd54fb035fc515e87db87c30f3d67f5d3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade"
+      ],
+      "sha256": "12fb0a7ef65ac59da2b7f26fa8d321476071ea3bdc20c94e250f0dffffcc59a2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+        "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+        "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge"
+      ],
+      "sha256": "b4d0435253b2b7b4a3385f12e76c9854cae46af091602ecff62bcdd959f95baa"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+        "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+        "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+        "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation"
+      ],
+      "sha256": "369d5d542a4a60c3aaf88d326799c52d4c68e9df96492d2865feb5e50e79c8c7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+        "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light"
+      ],
+      "sha256": "5cee402b30a22663bf3c83cb186df7946e1fc012fc19fbd4fbc29b754b5f3dfe"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/InfiniteDim.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.InfiniteDim.general_baseSeminorm_dpi",
+        "OperationalSpace.InfiniteDim.l1_nat_infinite_dim_operational_dpi"
+      ],
+      "sha256": "faf379b54c0419c42f5c15b408314d407258b3be10bcaa9603e22ce8f1ae7c4e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityCore.ClassicalRecovery.petz_approximate_recovery_bound",
+        "ProbabilityCore.ClassicalRecovery.epsilon_passthrough_stability"
+      ],
+      "sha256": "9cb98dc10c00890d5f030d6a80703b348b9c3062dad9d0d9babc8d3a02245b2f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "de1404629ca6e12a98cae0807d389d5ab50e086136e024c77b010800740093b2"
     }
   ],
   "related": [],
   "history": [
     {
       "en": "3 December 2026: Registered OpenFrontier (Row OF1, 9 modules, 167 theorems / 312 declarations across L1 zero-axiom and L2 Mathlib) into unified periphery-manifest.json and canonical result records. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 8 split/target Lean module binding(s); updated 4 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "counterexamples": [
@@ -341,6 +408,62 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
       "sha256_pointer": "/source_sha256/OpenFrontier.Synthesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.BasinSelectionFirewallTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.BasinSelectionFirewallWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.EvolvingCertificatesCoreTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.EvolvingCertificatesCoreWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.NonMarkovRobustnessTheory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+      "sha256_pointer": "/source_sha256/OpenFrontier.NonMarkovRobustnessWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/InfiniteDim.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.InfiniteDim",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityCore.ClassicalRecovery",
       "success_pointer": "/status",
       "success_value": "passed"
     }

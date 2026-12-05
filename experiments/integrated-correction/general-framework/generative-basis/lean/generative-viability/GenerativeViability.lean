@@ -33,4 +33,8 @@ Root re-export module for the three-layer `GenerativeViability` package:
 6. `GenerativeViability.ReserveCoupledReadingBridges` (`L2`/`L3`, continuous FEP coarse-vs-refined flow
    viability, non-commuting introspection disturbance vs. commuting subalgebra widening, and the
    cross-layer witnesses)
+
+## Scope & Limitations (Rule 2 Admission Card)
+- **Scope:** Formalizes reserve-coupled reading, inhibitory hold before steering, refined reading partitions, co-regulation networks, non-possessive support (`L1` `0`-axiom), continuous FEP headroom (`L2`), and dynamic subalgebra disturbance (`L3`).
+- **Limitations / What Is Not Proved:** Does not certify empirically that bounded agents satisfy the assumed debit, lag, or Markov/quantum channel conditions (Rule 2), and explicitly blocks deriving normative obligations from viability mechanics (Firewall 2).
 -/

@@ -65,17 +65,17 @@ PRESETS: dict[str, dict] = {
     "cga-tampers": {
         "tier": "seal",
         "inputs": [
-            "experiments/cognitive-grammar-alignment/lean/**/*.lean",
-            "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
-            "experiments/cognitive-grammar-alignment/lean/cga-verification.json",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/**/*.lean",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
         ],
         "command": [
             sys.executable,
             "-B",
             "-O",
-            "experiments/cognitive-grammar-alignment/lean/test_cga_lean_tampers.py",
+            "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
         ],
-        "description": "CognitiveGrammarAlignment Lean 4 tamper test suite",
+        "description": "Unified DaoliGrammar Lean 4 tamper test suite",
     },
     "hard-unknowns-tampers": {
         "tier": "seal",

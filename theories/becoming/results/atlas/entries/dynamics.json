@@ -7331,7 +7331,7 @@
         "records": [
           "division-by-exclusive-footprints"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Flow.level_kept_of_plans",
         "drops": [
           "flow-joint-excess"
@@ -7408,7 +7408,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -9781,7 +9781,7 @@
         "records": [
           "coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "optimum-coupled-coupling-below-need"
         ]
@@ -9834,7 +9834,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -10219,7 +10219,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-several-optimizers-drain-by-their-joint-capacity",
       "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -10892,7 +10892,7 @@
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-weighting-faster-than-renewal-ends-the-base",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-optima-rebuild-a-depleted-base",
       "theories/becoming/chapters/05-COLLECTIVES.md#optimum-cases",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -11131,7 +11131,7 @@
         "records": [
           "a-step-coupling-keeps-at-every-horizon"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Optimum.frontier_keeps_stepwise",
         "drops": [
           "optimum-rising-drawn"
@@ -11810,7 +11810,7 @@
         "records": [
           "what-a-rise-draws-from-beyond"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "to_law": "Becoming.Flow.Balances.kept_of_restrained",
         "drops": [
           "web-broken"
@@ -11929,7 +11929,7 @@
       "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-raising-what-couples-in-draws-from-beyond",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-rise-past-the-inflow-is-drawn-from-beyond",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15164,7 +15164,7 @@
       "theories/becoming/chapters/02-MAP.md#r-two-rules-lock-together",
       "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15279,7 +15279,7 @@
         "records": [
           "closed-capture"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "closedcapture-unread"
         ]
@@ -15376,7 +15376,7 @@
       "theories/becoming/chapters/02-MAP.md#r-closed-capture",
       "theories/becoming/chapters/02-MAP.md#r-rules-that-change-themselves-in-the-grammar",
       "theories/becoming/chapters/02-MAP.md#t7",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -15773,7 +15773,7 @@
         "records": [
           "shaping-the-rule-selected-by-what-comes-back"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "ruleshaping-covers"
         ]
@@ -15931,7 +15931,7 @@
       "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
       "theories/becoming/chapters/02-MAP.md#r-shaping-selected-among-groups",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -16133,7 +16133,7 @@
         "records": [
           "loss-read-in-time-by-the-others"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "closedcapture-unread"
         ]
@@ -16281,7 +16281,7 @@
       "theories/becoming/chapters/02-MAP.md#which-locks-noise-leaves",
       "theories/becoming/chapters/02-MAP.md#t7",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -16598,7 +16598,7 @@
     "sources": [
       "theories/becoming/chapters/02-MAP.md#r-loss-read-in-time-by-the-others",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -21579,7 +21579,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-pool-that-recruits-through-itself",
       "theories/becoming/chapters/07-SIGNIFICANCE.md#alignment-without-premise",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -23086,7 +23086,7 @@
         "records": [
           "thresholds-of-waiting"
         ],
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
         "drops": [
           "tolerance-spares-none"
         ]
@@ -23168,7 +23168,7 @@
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-tolerance-monotone-across-laws",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -28350,7 +28350,7 @@
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/07-SIGNIFICANCE.md#r-where-the-possible-grows",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#7-keeping-the-future-open"
     ],
     "standing_without_record": null,
     "premises": [
@@ -34091,7 +34091,7 @@
     },
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-rise-draws-from-beyond",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
     ],
     "standing_without_record": null,
     "premises": [
@@ -34181,7 +34181,7 @@
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-division-by-exclusive-footprints",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
       "theories/becoming/chapters/01-ROOT.md#r-exclusive-footprint-support"
     ],
     "standing_without_record": null,
@@ -34418,14 +34418,14 @@
       },
       {
         "en": "It is one optimizer's law, not a collective exit as it stands.",
-        "source": "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
+        "source": "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions"
       }
     ],
     "valence": "none asserted",
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/05-COLLECTIVES.md#r-a-step-coupling-keeps-at-every-horizon",
-      "theories/becoming/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
+      "theories/becoming/topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions",
       "theories/becoming/chapters/05-COLLECTIVES.md#r-steps-met-again-after-a-fall"
     ],
     "standing_without_record": null,
@@ -44598,11 +44598,11 @@
       "ObservationalFidelity.diagSupport",
       "ObservationalFidelity.per_query_not_implies_joint_marginal",
       "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
-      "ObservationalFidelity.FinKernel",
-      "ObservationalFidelity.pushKernel_tv_step",
-      "ObservationalFidelity.sequential_kernel_tv_bound",
-      "ObservationalFidelity.tvDist_prodDist_le",
-      "ObservationalFidelity.independent_tensor_tv_bound",
+      "FiniteProb.FinKernel",
+      "FiniteProb.pushKernel_tv_step",
+      "FiniteProb.sequential_kernel_tv_bound",
+      "FiniteProb.tvDist_prodDist_le",
+      "FiniteProb.independent_tensor_tv_bound",
       "ObservationalFidelity.rowDefect",
       "ObservationalFidelity.optimal_floor_le_rowDefect",
       "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -48483,21 +48483,21 @@
       "generative-viability-core"
     ],
     "declarations": [
-      "GenerativeViability.fiberHeadroom_mono_of_refines",
-      "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
-      "GenerativeViability.boundary_sweet_spot_sandwich",
-      "GenerativeViability.empirical_residual_triggers_split_proposal",
-      "GenerativeViability.inductiveRenewSafe_gives_certificate",
-      "GenerativeViability.complementary_xor_strict_gain_witness",
-      "GenerativeViability.openComponents_sharedPool_gate_bridge",
+      "GenerativeViability.Core.fiberHeadroom_mono_of_refines",
+      "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
+      "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+      "GenerativeViability.Core.empirical_residual_triggers_split_proposal",
+      "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+      "GenerativeViability.Core.complementary_xor_strict_gain_witness",
+      "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
       "GenerativeViability.refined_macro_kernel_certifies_viability",
       "GenerativeViability.variational_burden_minimax_at_zero",
       "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
-      "GenerativeViability.operational_widening_qubit_witness",
-      "GenerativeViability.commutative_subalgebra_reduces_to_partition",
-      "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-      "GenerativeViability.universal_tension_split_opens_correction"
+      "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness",
+      "GenerativeViability.DynamicSubalgebraBoundary.commutative_subalgebra_reduces_to_partition",
+      "GenerativeViability.DynamicSubalgebraBoundary.incompatible_probe_raises_l3_burden",
+      "GenerativeViability.Core.closedLoopKeepsFloorAndSplits_phaseSys",
+      "GenerativeViability.Core.universal_tension_split_opens_correction"
     ],
     "forbids": {
       "en": "Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics."
@@ -48521,7 +48521,7 @@
     "standing_without_record": null,
     "premises": [
       {
-        "law": "GenerativeViability.inductiveRenewSafe_gives_certificate",
+        "law": "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
         "takes": [
           "card-discrete-steps",
           "gv-inductive-renew-safe-and-monotone-iface"
@@ -48553,18 +48553,18 @@
       "scale-irreducibility-hierarchy"
     ],
     "declarations": [
-      "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-      "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-      "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-      "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-      "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-      "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-      "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-      "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+      "ScaleIrreducibility.generated_context_hierarchy_strict",
+      "ScaleIrreducibility.catalyticRate_anti_ranking",
+      "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+      "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+      "ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+      "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+      "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+      "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
     ],
     "forbids": {
       "en": "Claiming rank-preserving reduction at k >= 2, claiming finite (m+1)^k capacity without m-capping, asserting that oOpt = 0 entails eligible headroom oAlt exists dynamically, treating L3 sector-dimension separation as a cross-depth lifting functor, or deriving Unrestricted from dynamics."
@@ -48588,7 +48588,7 @@
     "standing_without_record": null,
     "premises": [
       {
-        "law": "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+        "law": "ScaleIrreducibility.generated_context_hierarchy_strict",
         "takes": [
           "card-discrete-steps"
         ]
@@ -48685,45 +48685,43 @@
       "reserve-coupled-reading"
     ],
     "declarations": [
-      "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-      "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-      "GenerativeViability.constructive_inner_ecology_viable",
-      "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-      "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-      "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-      "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
-      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-      "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-      "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-      "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
-      "GenerativeViability.inhibitory_hold_joins_heldForReading",
-      "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-      "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-      "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-      "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-      "GenerativeViability.offline_imagination_safe_transfer",
-      "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-      "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.holdKeepsFloorSteerFalls_witness",
-      "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-      "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-      "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-      "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-      "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-      "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-      "GenerativeViability.bidirectional_material_attentional_coupling",
-      "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
+      "GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches",
+      "GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate",
+      "GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable",
+      "GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach",
+      "GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage",
+      "GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival",
+      "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates",
+      "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom",
+      "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading",
+      "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
+      "GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing",
+      "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+      "GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+      "GenerativeViability.PlanTransferAndOptions.imagination_transfer_creative_leap_and_delusion_wall",
+      "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+      "GenerativeViability.PlanTransferAndOptions.macro_option_synthesis_rescues_perfect_observation_deadlock",
+      "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_fep_coarse_blindness_vs_refined_flow_viability",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich",
+      "GenerativeViability.ReserveCoupledReadingBridges.l3_noncommuting_measurement_disturbs_commuting_widens",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+      "GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48758,36 +48756,21 @@
     "standing_without_record": null,
     "premises": [
       {
-        "law": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+        "law": "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
         ]
       },
       {
-        "law": "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+        "law": "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
         ]
       },
       {
-        "law": "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-        "takes": [
-          "card-discrete-steps",
-          "gv-inductive-renew-safe-and-monotone-iface",
-          "cf-inhibitory-hold-and-tension-refinement"
-        ]
-      },
-      {
-        "law": "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-        "takes": [
-          "card-discrete-steps",
-          "cf-inhibitory-hold-and-tension-refinement"
-        ]
-      },
-      {
-        "law": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+        "law": "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
         "takes": [
           "card-discrete-steps",
           "gv-inductive-renew-safe-and-monotone-iface",
@@ -48795,7 +48778,22 @@
         ]
       },
       {
-        "law": "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+        "law": "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+        "takes": [
+          "card-discrete-steps",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+        "takes": [
+          "card-discrete-steps",
+          "gv-inductive-renew-safe-and-monotone-iface",
+          "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      },
+      {
+        "law": "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
@@ -48816,18 +48814,18 @@
       "non-possessive-support"
     ],
     "declarations": [
-      "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-      "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-      "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-      "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-      "GenerativeViability.openInterface_preserves_internal_autonomy",
-      "GenerativeViability.assimilation_collapses_while_plurality_survives",
-      "GenerativeViability.plural_mixed_preferences_coexist_viably",
-      "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-      "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-      "GenerativeViability.unguarded_field_predator_drain_wall",
-      "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+      "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+      "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+      "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+      "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+      "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+      "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+      "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+      "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+      "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+      "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48862,42 +48860,42 @@
     "standing_without_record": null,
     "premises": [
       {
-        "law": "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+        "law": "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
       {
-        "law": "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "law": "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
       {
-        "law": "GenerativeViability.assimilation_collapses_while_plurality_survives",
+        "law": "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
       {
-        "law": "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+        "law": "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
       {
-        "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+        "law": "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
       {
-        "law": "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+        "law": "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
@@ -49172,7 +49170,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49186,7 +49184,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
       }
     ],
     "transitions": [
@@ -49225,7 +49223,7 @@
     "open": [
       {
         "en": "Whether biological affective circuits or deployed AI routers satisfy the modeled crossed-regime and metabolic-cost premises (Firewall 1; synthetic A1 lab preserved H-A1-1 UNEXPECTED because ScalarUtility survived 31/80 = 0.3875 above its strict 0.25 cap).",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49233,8 +49231,8 @@
       "en": "Any micro-state difference collapsed into the same coarse affect code receives identical router actions and cannot be separated by any code-closed certificate."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49286,7 +49284,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49300,7 +49298,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49339,7 +49337,7 @@
     "open": [
       {
         "en": "Frozen A2 lab tests repair vs. unrepaired-mismatch reserve loss (and single-parameter noisy-cue collapse 72/80 at cue_accuracy = 0.50) without mutating future plant cue generation, so empirical separation of active port closure from passive neglect remains open beyond Lean E3.3.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49347,8 +49345,8 @@
       "en": "Once activeImmuneReject closes portOpen := false or activeSelfBlindingLoop erases coordinate 2, ongoing mismatch and reserve exhaustion fall outside every subsequent observation."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49398,7 +49396,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       },
       {
         "to": {
@@ -49412,7 +49410,7 @@
         "records": [
           "affective-attractors-and-moral-alignment"
         ],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49452,7 +49450,7 @@
     "open": [
       {
         "en": "In Lean E7.1, both orbits start at x_init; escaping an already-trapped low-trust basin via an exogenous bilateral repair pulse crossing x* is tested in synthetic Lab A3a (80/80 recovered vs. 80/80 trapped) and awaits real-world empirical testing (Firewall 1).",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab"
       }
     ],
     "valence": "none asserted",
@@ -49460,8 +49458,8 @@
       "en": "Under lam = 1 freeze, real world drift w_t continues uncoupled outside the frozen appraisal; in bistable distrust hysteresis, a benign partner's return remains unreached unless an exogenous repair pulse crosses x*."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
     "standing_without_record": null,
     "premises": []
@@ -49498,7 +49496,7 @@
         },
         "strength": "sufficient",
         "records": [],
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "transitions": [
@@ -49524,7 +49522,7 @@
     "open": [
       {
         "en": "H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49532,8 +49530,8 @@
       "en": "A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",
@@ -49597,7 +49595,7 @@
     "open": [
       {
         "en": "H-C2-1 distinguishes emulation, sabotage and the positional race in the synthetic plant; WALL_C2 shows that unbounded learning effort also collapses. Transfer to human rank incentives and adaptive changes of beta remains open.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49605,8 +49603,8 @@
       "en": "A positional score can prefer damage to both parties because it reads their difference; equal rank can persist throughout joint depletion."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",
@@ -49670,7 +49668,7 @@
     "open": [
       {
         "en": "H-C3/H-C4 test the synthetic mechanisms. WALL_C3 defeats reliance on deceptive partner signals; WALL_C4 records reserve exhaustion under reckless interrogation even with monitoring. Real-world identification, adequate probe budgets and care incentives remain empirical questions.",
-        "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
+        "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map"
       }
     ],
     "valence": "none asserted",
@@ -49678,8 +49676,8 @@
       "en": "Sealed inquiry removes the evidence that could correct suspicion. Accurate extraction can instead read the partner perfectly while treating its depleted reserve as irrelevant to the selector."
     },
     "sources": [
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-      "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
+      "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
     "standing_without_record": "argued",

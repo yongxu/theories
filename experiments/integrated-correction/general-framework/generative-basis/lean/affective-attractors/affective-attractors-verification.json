@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T070744.645387Z",
+  "utc": "20261205T004713.742514Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
@@ -17,7 +17,7 @@
   "source_sha256": {
     "AffectiveAttractors": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
     "AffectiveAttractorsCore": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
-    "AffectiveAttractorsPhaseTransitions": "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2"
+    "AffectiveAttractorsPhaseTransitions": "fc950a3f33b36c678cd89f89038ad6de03a90ff16c010a48fd6a7df49148ad75"
   },
   "modules": {
     "AffectiveAttractorsCore": {
@@ -40,7 +40,7 @@
         "Init",
         "OverlappingBoundaries.StoppingConflictCore"
       ],
-      "transitive_import_count": 1233,
+      "transitive_import_count": 808,
       "total_env_constants": 243,
       "authored_theorem_count": 27,
       "authored_def_and_type_count": 119,
@@ -207,10 +207,11 @@
     },
     "AffectiveAttractorsPhaseTransitions": {
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "sha256": "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2",
+      "sha256": "fc950a3f33b36c678cd89f89038ad6de03a90ff16c010a48fd6a7df49148ad75",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.PassThroughWaldBridge",
         "ConstructiveSynthesis.VilleSupermartingale",
         "ConstructiveSynthesis.WaldChernoffDetection",
         "Init",
@@ -220,10 +221,9 @@
         "OpenConcern.ReplicatorThresholds",
         "OperationalSpace.WillemsDissipative",
         "OverlappingBoundaries.StoppingConflictDynamics",
-        "PassThrough.OperationalDichotomy",
-        "PassThrough.WaldChernoffBridge"
+        "RealDynamics.OperationalDichotomy"
       ],
-      "transitive_import_count": 5769,
+      "transitive_import_count": 5804,
       "total_env_constants": 41,
       "authored_theorem_count": 10,
       "authored_def_and_type_count": 6,

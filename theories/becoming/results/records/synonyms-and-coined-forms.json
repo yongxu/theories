@@ -106,7 +106,7 @@
         "Becoming.SharedCodes.runBy_other_sense",
         "Becoming.SharedCodes.synonyms_read_iff"
       ],
-      "sha256": "4aacee44931693591843a84d425f70af8e76e27ba3e7999e658b90995dc1b3e3"
+      "sha256": "a27ccbdc21f91cda80cf2cc9c768e77c4b91a6e452f78622f2eaeabb192f0073"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -136,7 +136,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

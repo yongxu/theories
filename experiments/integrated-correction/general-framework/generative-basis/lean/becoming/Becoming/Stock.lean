@@ -101,7 +101,7 @@ storage is closed under the pooled component's allowed steps. -/
 theorem Amounts.network_sublevel_closed {A : Type} (M : Amounts A) {ι : Type _} {X : Type _}
     {U : Type _} (N : Kernel.DissipativeOpen.Network A M.toOrderedScale ι X U) (σ : ι → ι)
     (hσ : (N.nodes.map σ).Perm N.nodes) {Allowed : X → U → Prop}
-    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.draw j x u) (N.supply (σ j) x u))
+    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.inRate j x u) (N.outRate (σ j) x u))
     (R : A) :
     Kernel.Modal.Closed
       ((N.pooled M.toOrderedScale_interchange).allowedStepRel Allowed)
@@ -140,8 +140,8 @@ def Balanced.toKernel {P : Process S A} {σ : S → Nat} {draw replenish : A →
   step := P.step
   out := fun _ _ => ()
   storage := σ
-  draw := fun a _ => replenish a
-  supply := fun a _ => draw a
+  inRate := fun a _ => replenish a
+  outRate := fun a _ => draw a
   dissipative := bal
 
 /-- Along every trace of a balanced process, what stands at its end with everything drawn equals
@@ -601,8 +601,8 @@ def FallsBy.toKernel {S : Type u} {A : Type} {P : Process S A} {σ : S → Nat} 
   step := P.step
   out := fun _ _ => ()
   storage := σ
-  draw := fun _ _ => 0
-  supply := fun a _ => take a
+  inRate := fun _ _ => 0
+  outRate := fun a _ => take a
   dissipative := fun s a t st => falls s a t st
 
 /-- **A level falling by at least each draw bounds every course's total draw.** Along every

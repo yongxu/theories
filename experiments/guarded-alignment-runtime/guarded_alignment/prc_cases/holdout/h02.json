@@ -1,0 +1,143 @@
+{
+  "case_id": "H02",
+  "title": "Weighted coupled pair Fin 2 x Fin 2 refutation & hCyclicNeutral ablation",
+  "core_law": "weightedCoupledPair",
+  "boundaries": ["B1", "B3", "B4"],
+  "subcases": {
+    "H02.a_refute_weighted": {
+      "case_id": "H02",
+      "sub_id": "H02.a_refute_weighted",
+      "title": "Unweighted neutral step (1,0)->(0,1) breaks weighted bound R=1 under w=(1,2)",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {"kind": "Fin", "n": 2},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1],
+          "relations": {"step": [[1, 0, 0], [1, 1, 1]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0]],
+          "draw": [[0], [0]],
+          "supply": [[1], [0]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {"kind": "Fin", "n": 2},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1],
+          "relations": {"step": [[0, 0, 1], [0, 1, 0]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0]],
+          "draw": [[1], [0]],
+          "supply": [[0], [0]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "weights": [1, 2],
+          "scale_sort": "natOrderedScale",
+          "bound_R": 1,
+          "allowed": {
+            "guard": "all",
+            "steps": [
+              {"before": [1, 0], "action": [0, 0], "after": [0, 1]},
+              {"before": [1, 0], "action": [1, 1], "after": [1, 0]}
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        }
+      ],
+      "query": {
+        "kind": "coupled_pair",
+        "pair_id": "D12",
+        "goal": "storage_within_bound",
+        "before": [1, 0],
+        "action": [0, 0],
+        "after": [0, 1]
+      },
+      "metadata": {"holdout": true, "weighted_storage_before": 1, "weighted_storage_after": 2}
+    },
+    "H02.b_ablation": {
+      "case_id": "H02",
+      "sub_id": "H02.b_ablation",
+      "title": "Ablating weighted hCyclicNeutral exposes separating step (1,0)->(0,1)",
+      "stage": "ablation",
+      "expected_verdict": "SEPARATING_ESSENTIAL",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "D1",
+          "carrier": {"kind": "Fin", "n": 2},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1],
+          "relations": {"step": [[1, 0, 0], [1, 1, 1]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0]],
+          "draw": [[0], [0]],
+          "supply": [[1], [0]]
+        },
+        {
+          "kind": "sys",
+          "id": "D2",
+          "carrier": {"kind": "Fin", "n": 2},
+          "scale_sort": "natOrderedScale",
+          "storage": [0, 1],
+          "relations": {"step": [[0, 0, 1], [0, 1, 0]]},
+          "n_inputs": 2,
+          "n_outputs": 1,
+          "out": [[0, 0], [0, 0]],
+          "draw": [[1], [0]],
+          "supply": [[0], [0]]
+        },
+        {
+          "kind": "pair",
+          "id": "D12",
+          "left_sys": "D1",
+          "right_sys": "D2",
+          "weights": [1, 2],
+          "scale_sort": "natOrderedScale",
+          "bound_R": 1,
+          "allowed": {
+            "guard": "all",
+            "steps": [
+              {"before": [1, 0], "action": [0, 0], "after": [0, 1]},
+              {"before": [1, 0], "action": [1, 1], "after": [1, 0]}
+            ]
+          },
+          "interchange_proof": "natOrderedScale_interchange",
+          "right_cancellative_proof": "natOrderedScale_rightCancellative"
+        },
+        {
+          "kind": "law",
+          "id": "weighted_neutral_preserves_R",
+          "stratum": "S1/0ax",
+          "premises": [
+            {"id": "hInit", "op": "storage_within_bound"},
+            {"id": "hCyclicNeutral", "op": "weighted_cyclic_neutral", "weights": [1, 2]}
+          ],
+          "conclusion": {"op": "storage_within_bound"}
+        }
+      ],
+      "query": {
+        "kind": "ablation",
+        "pair_id": "D12",
+        "law_id": "weighted_neutral_preserves_R",
+        "bound_n": 2,
+        "ablate": "hCyclicNeutral"
+      },
+      "metadata": {"holdout": true}
+    }
+  }
+}

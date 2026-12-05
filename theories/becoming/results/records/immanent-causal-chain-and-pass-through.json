@@ -79,7 +79,7 @@
   "progress": [
     {
       "en": "Verified 24 authored theorems across ImmanentChainCore (18 zero-axiom theorems) and ImmanentChainDynamics (6 Mathlib theorems) with a passing negative tamper suite.",
-      "source": "theories/becoming/IMMANENT-CAUSAL-CHAIN.md"
+      "source": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md"
     }
   ],
   "correspondence": {
@@ -115,10 +115,10 @@
   ],
   "references": [
     {
-      "path": "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+      "path": "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "c5c1d48f9f934644863857d0124f75d58dcb6f14a998082d01d2c176536e039b"
+      "sha256": "52f6d2300cda8b66ad6929e8d115adb0afe5e022283d6a24af9273d2c3458606"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
@@ -151,13 +151,13 @@
         "«通链定量».«高阶对称收敛与分岔律»",
         "«通链定量».«定量内在因果通链总纲»"
       ],
-      "sha256": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9"
+      "sha256": "d92c6309320aa9bc88699c3a8d9825cb03558acbf2a23e8c399e3a99070a1f7c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/immanent-chain-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "4634da09e1752f873fda74baa233d058b6ebb7e451588c5fe1f090225e9bef96"
+      "sha256": "5ec9acf07722038efbf1e15b99a129ecb5aa48b969fed6581858a0836b0f880e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",

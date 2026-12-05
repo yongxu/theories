@@ -67,25 +67,36 @@ EXPECTED_PUB_ARTIFACTS = frozenset({
 })
 
 APPROVED_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
-ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
+ZERO_AXIOM_MODULES = frozenset({
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
+    "MultiLevelCodes.Learning",
+})
 KNOWN_MODULE_NAMES = frozenset({
     "MultiLevelCodes",
     "MultiLevelCodes.Core",
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
     "MultiLevelCodes.Learning",
     "MultiLevelCodes.Dynamics",
+    "MultiLevelCodes.DynamicsTheory",
+    "MultiLevelCodes.DynamicsWitnesses",
     "Becoming.Joining",
     "Becoming.Kernel.Modal",
     "Becoming.SharedCodes",
     "Becoming.PerformativeRecognition",
     "Becoming.EvaluativeIndependence",
     "Becoming.ScaleIrreducibility",
+    "ScaleIrreducibility",
+    "OpenOntology",
     "OpenOntology.Core",
 })
 FORBIDDEN_LEAN_TOKENS_RE = re.compile(
     r"\b(sorry|admit|axiom|native_decide|unsafe|lemma|class|opaque|private|implemented_by)\b"
 )
 BACKTICK_QUAL_RE = re.compile(
-    r"`((?:MultiLevelCodes|Becoming|OpenOntology)(?:\.[A-Za-z0-9_.']+)?)`"
+    r"`((?:MultiLevelCodes|Becoming|OpenOntology|ScaleIrreducibility)(?:\.[A-Za-z0-9_.']+)?)`"
 )
 DECL_DEF_RE = re.compile(
     r"^\s*(?:@\[[^\]]+\]\s*)*(?:noncomputable\s+)?(theorem|def|structure|inductive|abbrev)\s+([A-Za-z0-9_.']+)(?:\s|:|\{|\[|\(|$)"
@@ -227,13 +238,17 @@ def strip_lean_comments_and_strings(source: str) -> str:
 def parse_lean_declarations(module: str, source_text: str) -> dict[str, tuple[str, int]]:
     """Parse top-level authored declarations `(qualified_id -> (kind, 1-based line))`."""
     cleaned = strip_lean_comments_and_strings(source_text)
+    parsed_ns = paperkit_lean.parse_lean_file_decls(source_text)
     parsed: dict[str, tuple[str, int]] = {}
     for idx, line in enumerate(cleaned.splitlines(), 1):
         m = DECL_DEF_RE.match(line)
         if not m:
             continue
         kind, raw_name = m.group(1), m.group(2)
-        qid = raw_name if raw_name.startswith(module + ".") else f"{module}.{raw_name}"
+        if idx in parsed_ns:
+            qid = parsed_ns[idx][1]
+        else:
+            qid = raw_name if raw_name.startswith(module + ".") else f"{module}.{raw_name}"
         parsed[qid] = (kind, idx)
     return parsed
 
@@ -317,13 +332,22 @@ def check_layer_a(
     if rec.get("source_unchanged_during_check") is not True:
         errors.append("Layer A: Receipt source_unchanged_during_check must be boolean true")
     not_aud = rec.get("not_audited_by_name")
-    if not isinstance(not_aud, dict) or not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
+    if not_aud is not None:
         if not isinstance(not_aud, dict):
             errors.append("Layer A: Receipt not_audited_by_name must be a dict")
         elif not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
             errors.append("Layer A: Non-empty not_audited_by_name in receipt")
 
-    expected_mc_mods = {"MultiLevelCodes", "MultiLevelCodes.Core", "MultiLevelCodes.Learning", "MultiLevelCodes.Dynamics"}
+    expected_mc_mods = {
+        "MultiLevelCodes",
+        "MultiLevelCodes.Core",
+        "MultiLevelCodes.CoreTheory",
+        "MultiLevelCodes.CoreWitnesses",
+        "MultiLevelCodes.Learning",
+        "MultiLevelCodes.Dynamics",
+        "MultiLevelCodes.DynamicsTheory",
+        "MultiLevelCodes.DynamicsWitnesses",
+    }
     src_paths = rec.get("source_paths")
     src_shas = rec.get("source_sha256")
     if not isinstance(src_paths, dict) or not isinstance(src_shas, dict) or not src_paths or not src_shas:

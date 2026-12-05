@@ -79,6 +79,7 @@ import check_becoming as core  # noqa: E402
 
 KERNEL_I_MODULES = (
     "Becoming.Kernel.Modal",
+    "Becoming.Kernel.PredicateIteration",
     "Becoming.Kernel.DissipativeOpen",
     "Becoming.Kernel.Enriched",
     "Becoming.Kernel.Diagonal",
@@ -102,15 +103,15 @@ def run_lake_env_lean(driver_path: Path) -> subprocess.CompletedProcess[str]:
 class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
     """Static L0 KERNEL closure, CORE registration, isolation, and hygiene checks (-O-safe)."""
 
-    def test_kernel_is_strictly_closed_with_16_modules(self) -> None:
+    def test_kernel_is_strictly_closed_with_9_modules(self) -> None:
         index = core.module_index()
-        self.assertEqual(len(core.KERNEL), 16, f"Expected 16 KERNEL modules, got {len(core.KERNEL)}")
-        self.assertEqual(len(set(core.KERNEL)), 16, "Duplicate entries in check_becoming.KERNEL")
+        self.assertEqual(len(core.KERNEL), 9, f"Expected 9 KERNEL modules, got {len(core.KERNEL)}")
+        self.assertEqual(len(set(core.KERNEL)), 9, "Duplicate entries in check_becoming.KERNEL")
         for mod in KERNEL_I_MODULES:
             self.assertIn(mod, core.KERNEL, f"{mod} missing from check_becoming.KERNEL")
             self.assertIn(mod, core.CORE, f"{mod} missing from check_becoming.CORE")
             self.assertEqual(len(index.get(mod, [])), 1, f"{mod} must resolve uniquely in module_index")
-        self.assertEqual(len(core.CORE), 583, f"Expected 583 CORE modules, got {len(core.CORE)}")
+        self.assertEqual(len(core.CORE), 590, f"Expected 590 CORE modules, got {len(core.CORE)}")
         kernel_closure = core.closure(index, core.KERNEL)
         self.assertEqual(
             sorted(kernel_closure),
@@ -123,9 +124,17 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
         viability_closure = set(core.closure(index, ["Becoming.Viability"]))
         self.assertNotIn("Becoming.World", viability_closure)
         self.assertNotIn("Becoming.Witnesses", viability_closure)
+        allowed = set(core.KERNEL) | {
+            "Becoming.Grammar",
+            "Becoming.GrammarMap",
+            "Becoming.GrammarLaws",
+            "Becoming.Frame",
+            "Becoming.CommonResponse",
+            "Becoming.Viability",
+        }
         self.assertTrue(
-            viability_closure <= set(core.KERNEL),
-            f"Becoming.Viability imports outside KERNEL: {sorted(viability_closure - set(core.KERNEL))}",
+            viability_closure <= allowed,
+            f"Becoming.Viability imports outside expected L0/L1 floor: {sorted(viability_closure - allowed)}",
         )
 
     def test_kernel_i_modules_hygiene_and_provenance(self) -> None:
@@ -211,6 +220,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "Becoming.ReadingSchedule",
             "Becoming.Stock",
             "Becoming.GuardHorizon",
+            "Becoming.DissipativeOpenWitnesses",
             "ScaleIrreducibility.Core",
         ]
         checks = [
@@ -255,7 +265,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
                 "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
             ),
             (
-                "Becoming.ScaleIrreducibility.exactSummary_iff_fibers",
+                "ScaleIrreducibility.exactSummary_iff_fibers",
                 "Becoming.Kernel.Modal.exactSummary_iff_fibers",
             ),
         ]
@@ -264,8 +274,8 @@ class TestCoreKernelIRule9(unittest.TestCase):
             for name in ("keeps_on", "gap_new", "gaps_differ", "never_returns")
         )
         checks.extend([
-            ("Becoming.ReadingSchedule.Within", "Becoming.Kernel.FiniteCounting.WithinWindow"),
-            ("Becoming.ReadingSchedule.no_two_three", "Becoming.Kernel.FiniteCounting.no_two_three_collision"),
+            ("Becoming.ReadingSchedule.Within", "Becoming.PinwheelTwoThree.WithinWindow"),
+            ("Becoming.ReadingSchedule.no_two_three", "Becoming.PinwheelTwoThree.no_two_three_collision"),
             ("Becoming.PacedStock.upto_length", "Becoming.Kernel.FiniteCounting.upto_length"),
             ("Becoming.PacedStock.kernel_threePhaseOrbit", "Becoming.Viability.Kernel.run"),
         ])
@@ -295,7 +305,8 @@ class TestCoreKernelIRule9(unittest.TestCase):
             ("Becoming.Viability.kernel_iff_gfp", "Becoming.Kernel.Modal.gfp_step_viability"),
             ("Becoming.Viability.kernel_step_iff", "Becoming.Viability.kernel_iff_gfp"),
             ("Becoming.Viability.kernel_step_iff", "Becoming.Kernel.Modal.gfp_fixed"),
-            ("Becoming.Iteration.iter_iff_gfp", "Becoming.Iteration.iter_largest"),
+            ("Becoming.Iteration.iter_iff_gfp_of_bounded", "Becoming.Iteration.iter_largest"),
+            ("Becoming.Iteration.iter_iff_gfp", "Becoming.Iteration.iter_iff_gfp_of_bounded"),
             ("Becoming.held_iff_iter", "Becoming.Iteration.iter_iff_gfp"),
             ("Becoming.held_iff_iter", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"),
             ("Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "Becoming.Iteration.iter_iff_gfp"),

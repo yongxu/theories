@@ -125,10 +125,10 @@ abbrev «储» {V : Type u} {M : OrderedScale V} {X : Type v} {U : Type w} {Y : 
     (D : DiscreteDissipative V M X U Y) (x : X) : V := D.storage x
 
 abbrev «补» {V : Type u} {M : OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-    (D : DiscreteDissipative V M X U Y) (u : U) (y : Y) : V := D.supply u y
+    (D : DiscreteDissipative V M X U Y) (u : U) (y : Y) : V := D.outRate u y
 
 abbrev «耗» {V : Type u} {M : OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
-    (D : DiscreteDissipative V M X U Y) (u : U) (y : Y) : V := D.draw u y
+    (D : DiscreteDissipative V M X U Y) (u : U) (y : Y) : V := D.inRate u y
 
 /-- 有限时间窗 `0..T` 前缀一致关系（Firewall 1 抽象原语）。 -/
 abbrev «窗同» {S : Type u} (T : Nat) : «际» (Nat → S) :=

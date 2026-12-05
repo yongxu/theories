@@ -358,7 +358,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyGuarantees.lean",
       "role": "proof",
-      "sha256": "6a4890e5c985b4e2f20738d82dd829ab643f4c8a14a604ed2133463b0ba3eff5"
+      "sha256": "8e8aaae779f5440725c3dd37c90f251a1b0fbd1c1eb7c2dc175c6133684c14ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_cells_under_noise.py",
@@ -393,13 +393,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/cells-under-noise-verification.json",
       "role": "receipt",
-      "sha256": "7dbea709b0f2252ab73cc68c5d1333cce3b571d79ed1b5bfa77cbc45c0474919",
+      "sha256": "45ad96184d684d8e68a7bc2a3cb5f0625834c12dc9c5d6bb9411ec84c4256441",
       "declarations": []
     }
   ],

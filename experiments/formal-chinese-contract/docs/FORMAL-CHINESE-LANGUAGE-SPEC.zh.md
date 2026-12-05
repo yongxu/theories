@@ -140,16 +140,16 @@
 
 ## 6. `CGG7` 全栈核验与实证收据（`道言·契证`）
 
-1. **Lean 4 形式化内核扩展（`Init`-only `0`-axiom，[`lean/fcc-lean-verification.json`](../lean/fcc-lean-verification.json)）：**
-   - 包名与工具链：`FormalChineseContract`（`leanprover/lean4:v4.30.0-rc2`，`init_only=true`，`mathlib=false`，`axioms: []`）。
+1. **Lean 4 形式化内核扩展（`Init`-only `0`-axiom，[`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)）：**
+   - 命名空间与托管：`FormalChineseContract` 并入统一 `DaoliGrammar` 包（`leanprover/lean4:v4.30.0-rc2`，`init_only=true`，`mathlib=false`，`axioms: []`）。
    - 模块与定理规模：**`5` 个模块**：
      - `FormalChineseContract.Syntax`：`29` 声明 / `9` 定理 / `284` 常量（`axioms: []`）
      - `FormalChineseContract.ExecutableContract`：`25` 声明 / `7` 定理 / `118` 常量（`axioms: []`）
      - `FormalChineseContract.XRayDichotomy`：`20` 声明 / `7` 定理 / `119` 常量（`axioms: []`）
-     - `FormalChineseContract.ExportedShowcases`（[`ExportedShowcases.lean`](../lean/FormalChineseContract/ExportedShowcases.lean)，SHA-256 `28c7c4c512d1042005a516c1959f6c0128f18ede2cda25ee3965090c185d67ac`）：`60` 声明 / `30` 定理 / `60` 常量（`axioms: []`，直接由 `lang.chinese_codec.export_lean4` 生成全部 `6` 份旗舰契证 `SHOWCASE-01..06` 与 `4` 条代表性 `BF1` Class 1 条目 `CC07`、`CC12`、`SI06`、`MP03`）
-     - 顶层汇流 `FormalChineseContract`（[`FormalChineseContract.lean`](../lean/FormalChineseContract.lean)，SHA-256 `4dea9df1aef068ce0d5139f243aa7011dc9bb35408c2ca7c64ece00b7ff75683`）：`5` 声明 / `2` 定理 / `5` 常量（`axioms: []`，含 `formal_chinese_contract_master_theorem` 与 `exported_showcases_all_verified_and_safe`）
-   - 合计：**`55` 条定理**（含 `42` 条核心旗舰定理）、**`139` 条作者声明**、**`586` 个环境常量**、**`axioms: []`（零公理）**。
-   - 收据与防篡改：`lean/fcc-lean-verification.json` SHA-256 `4533e8c69340a37fc7ea85bf2e7feed7c15abd2aa4b7009413144341cdeff3f7`；[`lean/test_fcc_lean_tampers.py`](../lean/test_fcc_lean_tampers.py) **`6/6` `-B -O` 通过**。
+     - `FormalChineseContract.ExportedShowcases`（[`ExportedShowcases.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean)）：`60` 声明 / `30` 定理 / `60` 常量（`axioms: []`，直接由 `lang.chinese_codec.export_lean4` 生成全部 `6` 份旗舰契证 `SHOWCASE-01..06` 与 `4` 条代表性 `BF1` Class 1 条目 `CC07`、`CC12`、`SI06`、`MP03`）
+     - 顶层汇流 `FormalChineseContract`（[`Master.lean`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean)）：`5` 声明 / `2` 定理 / `5` 常量（`axioms: []`，含 `formal_chinese_contract_master_theorem` 与 `exported_showcases_all_verified_and_safe`）
+   - 合计：**`55` 条定理**（含 `42` 条核心旗舰定理）、**`139` 条作者声明**、**`586` 个环境常量**、**`axioms: []`（零公理）**（于行 `LU1` 并入统一 `daoli-grammar-verification.json`）。
+   - 统一收据与防篡改：[`daoli-grammar-verification.json`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)；[`test_daoli_grammar_tampers.py`](../../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) `-B -O` 通过。
 2. **形式中文编译器、`【令】` 双风格表面、通用译解器与统一 CLI（[`lang/`](../lang/)，[`tools/daoli.py`](../../../tools/daoli.py)）：**
    - 完整实现 **`30` 个 `FormalTerm` 构造子**与 `5` 类照妖镜标签（`【隐前提】`、`【盲商化】`、`【窃义】`、`【越界一】`、`【越界二】`），源码全零 `assert`、全零原生 `float`（使用精确 `int`/`Fraction`）。
    - 支持默认 `style="prose"`（`【令】` 子式提升）与 `style="compact"`、与 `Syntax.lean` 对齐的可编译 `export_lean4`（`symbolTable` + `_roundtrip` + `_verified` + `_no_self_replay`）、零查表通用译解器 `general_translator.py`，以及统一 CLI `python3 -B -O tools/daoli.py contract ...`。

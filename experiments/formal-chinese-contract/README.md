@@ -15,7 +15,7 @@
 
 1. **Class 1 (`15` Newly Mapped `BF1` Operators within `30` `FormalTerm` Constructs):** `字@义境`, `名动`, `意动`, `使动`, `互文`, `释界`, `比喻`, `引语`, `时对`, `反诘`, `位序`, `视点`, `比域`, `度证`, `拓及` — rendered cleanly via default `style="prose"` (`【令】` named sub-term bindings, eliminating deep Lisp-like nested parentheses) alongside backward-compatible `style="compact"`, both 100% lossless round-trip verified.
 2. **Class 2 (`【照妖镜诊断】` Explicit Refusals) & Zero-Hardcoding General NL Translator:** `lang/general_translator.py` performs zero-lookup-table structural/lexical/relational/rational analysis across arbitrary Chinese or English inputs (`【隐前提】`, `【盲商化】`, `【窃义】`, `【越界一】`, `【越界二】`) with `PP7` (`LightweightRuntimeTheory`) linear step-cost telemetry (`O(n)_LINEAR_SINGLE_PASS`), paired with a pre-registered 16-passage unseen corpus (`U01`–`U16`) that includes the honest subtle-metaphor rule-parser wall `U12`.
-3. **Executable Contract Identity (`所读即所证，所证即所行`) & Compile-Checked Lean 4 Export:** `export_lean4` emits valid `Syntax.lean` 30-constructor Lean 4 code with `symbolTable`, `decode_encode_roundtrip`, `verifyTerm = true := rfl`, and `compiledEffect ≠ ProseEffect.selfReplay` (`axioms: []`), compiled and audited in the 5th Lean module [`FormalChineseContract/ExportedShowcases.lean`](lean/FormalChineseContract/ExportedShowcases.lean) and integrated into the unified CLI via [`tools/daoli.py`](../../tools/daoli.py) (`python3 -B -O tools/daoli.py contract ...`).
+3. **Executable Contract Identity (`所读即所证，所证即所行`) & Compile-Checked Lean 4 Export:** `export_lean4` emits valid `Syntax.lean` 30-constructor Lean 4 code with `symbolTable`, `decode_encode_roundtrip`, `verifyTerm = true := rfl`, and `compiledEffect ≠ ProseEffect.selfReplay` (`axioms: []`), compiled and audited inside the unified `DaoliGrammar` module [`DaoliGrammar/FormalChinese/ExportedShowcases.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean) and integrated into the unified CLI via [`tools/daoli.py`](../../tools/daoli.py) (`python3 -B -O tools/daoli.py contract ...`).
 
 ---
 
@@ -28,18 +28,15 @@ experiments/formal-chinese-contract/
 │   ├── FORMAL-CHINESE-LANGUAGE-SPEC.md           # English language & architecture spec
 │   ├── FORMAL-CHINESE-LANGUAGE-SPEC.zh.md        # Chinese language & architecture spec
 │   └── SHOWCASE-READABLE-PROOFS.zh.md            # 6 flagship【令】proofs + verify_doc + Lean 4 exports
-├── lean/
-│   ├── lean-toolchain                            # leanprover/lean4:v4.30.0-rc2
-│   ├── lakefile.toml                             # Init-only 0-axiom package FormalChineseContract
-│   ├── FormalChineseContract.lean                # Root module + master & exported_showcases theorems
-│   ├── FormalChineseContract/
-│   │   ├── Syntax.lean                           # 30 FormalTerm tags & lossless encode/decode proofs
-│   │   ├── ExecutableContract.lean               # Sidecar RT02 bypass vs CompiledContractSystem proofs
-│   │   ├── XRayDichotomy.lean                    # X-Ray dichotomy + Rule 2 & ParamIndep boundary
-│   │   └── ExportedShowcases.lean                # Auto-generated 0-axiom proofs for 6 showcases + 4 BF1
-│   ├── verify_fcc_lean.py                        # Zero-axiom & constant-audit receipt generator
-│   ├── test_fcc_lean_tampers.py                  # 6/6 -B -O tamper & FW2 smuggling suite
-│   └── fcc-lean-verification.json                # SHA-256: 4533e8c69340a37fc7ea85bf2e7feed7c15abd2aa4b7009413144341cdeff3f7
+├── (Lean 4 FormalChineseContract.* modules hosted in `../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/`)
+│   ├── DaoliGrammar/FormalChinese/Syntax.lean         # 30 FormalTerm tags & lossless encode/decode proofs
+│   ├── DaoliGrammar/FormalChinese/ExecutableContract.lean # Sidecar RT02 bypass vs CompiledContractSystem proofs
+│   ├── DaoliGrammar/FormalChinese/XRayDichotomy.lean  # X-Ray dichotomy + Rule 2 & ParamIndep boundary
+│   ├── DaoliGrammar/FormalChinese/ExportedShowcases.lean # Auto-generated 0-axiom proofs for 6 showcases + 4 BF1
+│   ├── DaoliGrammar/FormalChinese/Master.lean         # Master & exported_showcases theorems
+│   ├── check_daoli_grammar.py                         # Unified 0-axiom & constant-audit receipt generator
+│   ├── test_daoli_grammar_tampers.py                  # -B -O tamper suite
+│   └── daoli-grammar-verification.json                # Unified DaoliGrammar receipt (LU1)
 ├── lang/
 │   ├── ast_schema.py                             # 30 FormalTerm constructs, 5 XRayTag codes, 0 floats
 │   ├── chinese_codec.py                          # Lossless 【令】prose/compact codec + compile-checked export_lean4
@@ -79,9 +76,9 @@ python3 -B -O tools/daoli.py contract showcase --format zh
 python3 -B -O tools/daoli.py contract showcase --format lean4
 python3 -B -O tools/daoli.py contract unseen-eval --summary
 
-# 2. Lean 4 0-axiom verification & tamper suite (5 modules, 55 thms, 139 decls, 586 constants, axioms: [])
-python3 -B -O experiments/formal-chinese-contract/lean/verify_fcc_lean.py
-python3 -B -O -m unittest experiments/formal-chinese-contract/lean/test_fcc_lean_tampers.py -v
+# 2. Unified Lean 4 0-axiom verification & tamper suite (`DaoliGrammar`, incl. all 5 FormalChineseContract modules)
+python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py
+python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py -v
 
 # 3. Formal Chinese language, 【照妖镜诊断】, general translator & unseen-16 tests (`8/8` + `6/6` + `5/5`, `-B -O`)
 python3 -B -O -m unittest discover -s experiments/formal-chinese-contract/lang/tests -v

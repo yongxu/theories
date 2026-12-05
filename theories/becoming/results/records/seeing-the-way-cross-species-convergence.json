@@ -142,7 +142,7 @@
         "«见道».«道贯文法»",
         "«见道».«耗散入道»"
       ],
-      "sha256": "1cc216efe85e935f2358bfddae99ddfc833fbe8248ea08079d372fabbfd4ca40"
+      "sha256": "9f927a1c15d3392fd45f2d2b0161f9781d62790a10c1a6438a12658a3cbf2cbc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/MindAndContext.lean",
@@ -190,7 +190,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/seeing-the-way-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5d91f820923e4072326e70bc276a77f2090cf014904b0b3b74e528e5ac4efcfd"
+      "sha256": "6504b0d45c67525d757af0fe5c9a1951274a6e5663b2dfda0932e01474aa0104"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/test_seeing_the_way_tampers.py",

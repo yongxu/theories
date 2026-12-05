@@ -36,7 +36,7 @@ Fix in the glossary:
 
 **2. A formal 生生不息 is still written plain; the kit missed it**
 
-File: `theories/becoming/COLLECTIVE-DIRECTION.md:102`
+File: `theories/becoming/topics/COLLECTIVE-DIRECTION.md:102`
 
 - **Current words:** "renewal without end holds from moment `0` (`RaisedEveryOther.both`): widening relative to what is held and 生生不息 can hold together."
 - **Why it is wrong:** this is the formal result. The theorem's docstring cites `«生生不息»`, and 07's home of the result writes "(`«生生»`, `«生生不息»`; `RaisedEveryOther.both`)". Under the new rule, plain text means the ethics' or the corpus's sense. Read that way, the sentence claims far more than the Lean. It also contradicts the note's claim that "every other plain use … is the ethics' sense or a quotation".

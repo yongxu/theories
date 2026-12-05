@@ -430,7 +430,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "role": "proof",
-      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411",
+      "sha256": "25b4153efb4fff45c3ad40e6fdf018c14c0da1843f4962c23e012502e307c8bf",
       "declarations": [
         "Becoming.Viability.below_closed",
         "Becoming.Viability.kept_below_iff"
@@ -439,7 +439,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
       "role": "proof",
-      "sha256": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad",
+      "sha256": "e206dc2a9ec831669cf59eea24fc9134e2fb9d4239f2a498f32dd79c3efc06f8",
       "declarations": [
         "Becoming.RegimeMargin.falls_at_most",
         "Becoming.RegimeMargin.regime_not_before"
@@ -448,7 +448,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

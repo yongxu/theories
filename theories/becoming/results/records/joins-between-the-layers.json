@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T21:32:51+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. In the chosen basis the diagonal density states are exactly the embedded finite distributions."
   },
@@ -204,7 +204,102 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
       "role": "proof",
-      "sha256": "ccae79d6c3e20b0897272821ea3a9f8a917676295b94149a087c5346168c16cc",
+      "sha256": "a8f67365c2f433bc3ff5052c2443cc5d3fd66e7febb860e30e0609b24f412511",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "role": "proof",
+      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "role": "proof",
+      "sha256": "cfc22d1883fcfad1501453860b8af0f245be86ab906ba30841d4bd7ef6a1f1be",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+      "role": "proof",
+      "sha256": "22b0447d7b9ec0a9ec6d3a4dabf00b9e48fd0cd15595372ca03d784eecd0d181",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "role": "proof",
+      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
+      "role": "integration",
+      "sha256": "de7f6f6d062eff932415a4f8db20c5491871f7cb8f52559ba61edfce91304d29"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+      "role": "integration",
+      "sha256": "2f530ce876b3bd319b64e3688f4ae8c39d71f72cfe0c3d1ad4b1faba40c51467"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
+      "role": "integration",
+      "sha256": "d9923c65a0370feff272af73a792f89e57a5f8b4d3cd778e7966623e45a835c9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
+      "role": "integration",
+      "sha256": "2da11258475a8fa20071e7551030af24e51e401694b3be5d2c37c145c567e8dd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
+      "role": "integration",
+      "sha256": "f90e35abcd493a96e66e4f84005c53fc4202ca7753c04885dd3566721a4b99cc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
+      "role": "receipt",
+      "sha256": "7edc38521c63dbe5db5c17aae4a1464503db62bb0a830e06eba61d8bd36e1ee8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+      "role": "receipt",
+      "sha256": "f3a2563d78f00ba08c9d0c9a31f4e9b2cb8a50ae2bd299c024c19e1d09bb9281"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
+      "role": "receipt",
+      "sha256": "9fd69e3583ca001f18a7189ff9d0f5c430e63b71653e5af497f0ce51e6e5d92d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
+      "role": "receipt",
+      "sha256": "cc0c7eaa8f8d6ec19877bea0a7c16804a0b9a0cd54c3d9dc37999e85c1b0708f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+      "role": "receipt",
+      "sha256": "c2100903049094c3417c097a8ea7e59160773189e5c3e99bd5b7c7c80a466113"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
+      "role": "review",
+      "sha256": "6e8bff6be256be2b6c81d9ad24672af6f3a158962b3ee55d88af3bfc05158a92"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md",
+      "role": "provenance",
+      "sha256": "16d0e7612ba3c8ad1356937bfd2b76e5a9daf58fd57fc36d0320a12ad3f2cbdf"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+      "role": "proof",
       "declarations": [
         "LayerJoins.supportProcess",
         "LayerJoins.massOff",
@@ -215,26 +310,24 @@
         "LayerJoins.certificate_gives_sure",
         "LayerJoins.same_support_same_sure",
         "LayerJoins.support_forgets_amounts"
-      ]
+      ],
+      "sha256": "a80a114af8a486c955a2b4d6b07656eff5d09df0008713d7d35df66c2d0fe5cd"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
       "role": "proof",
-      "sha256": "d579c9a023672df86322a27502da3a503b1235cdc21f48b6f14d94da0752378e",
       "declarations": [
-        "LayerJoins.below_sharp_absorbed",
-        "LayerJoins.sharp_effect_joint_iff_commute",
-        "LayerJoins.sharp_joint_iff_commute",
-        "LayerJoins.effect_eq_effectOfMatrix",
-        "LayerJoins.sharp_effect_joint_iff_commute_all",
-        "LayerJoins.projZ0_mul_projXPlus_ne",
-        "LayerJoins.commuting_effects_joint"
-      ]
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.joint_with_basis_iff_diagonal",
+        "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+        "LayerJoins.all_pairs_joint_iff_subsingleton",
+        "LayerJoins.unsharp_joint_without_commuting"
+      ],
+      "sha256": "9e8d513fc0504a7b25ca00e0a271fb82427158100605afd3c776d7c5ad83dceb"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
       "role": "proof",
-      "sha256": "ba5f0c3099eec6cf6cf5a24d12d922ee85890cb6e2e7f426fc3ff855faa11abc",
       "declarations": [
         "LayerJoins.classical_respects_none",
         "LayerJoins.classical_some_context_unsure",
@@ -249,105 +342,54 @@
         "LayerJoins.square_off_line_not_joint",
         "LayerJoins.square_joint_iff_same_line",
         "LayerJoins.square_not_classical"
-      ]
+      ],
+      "sha256": "9004d3ac6db14359b7e88c121cf82063f579f14e37bfaf97d95050fa3de2eac9"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
       "role": "proof",
-      "sha256": "dfeade93e132c6630520c96eec171b45296a62773b73a02bb5eb41673d4c8d0b",
       "declarations": [
         "LayerJoins.diagonal_iff_classical",
         "LayerJoins.commute_basisProj_iff_offDiag_zero",
         "LayerJoins.commutes_with_diagonals_iff_classical",
         "LayerJoins.diagState_injective"
-      ]
+      ],
+      "sha256": "658705c72f644cca2c2c9f527a362951e01e398fd9af6d886c5d8928f2d973e7"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "role": "proof",
-      "sha256": "cdc4f5df4903c7a0f4b2b3090a0bef68f81eab9aa54ac25a5a5dc3e92b0f82cd",
-      "declarations": [
-        "LayerJoins.diagonal_effects_joint",
-        "LayerJoins.joint_with_basis_iff_diagonal",
-        "LayerJoins.family_with_basis_pairwise_iff_diagonal",
-        "LayerJoins.all_pairs_joint_iff_subsingleton",
-        "LayerJoins.unsharp_joint_without_commuting"
-      ]
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "role": "proof",
       "declarations": [
         "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
         "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible"
       ],
-      "sha256": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81"
+      "sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
-      "role": "integration",
-      "sha256": "860e120ecedab822ef38a4232d1362d98d5917a94f85d8f7ff2c826c58a90d8a"
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+      "role": "proof",
+      "declarations": [
+        "LayerJoins.below_sharp_absorbed",
+        "LayerJoins.sharp_effect_joint_iff_commute",
+        "LayerJoins.sharp_joint_iff_commute",
+        "LayerJoins.effect_eq_effectOfMatrix",
+        "LayerJoins.sharp_effect_joint_iff_commute_all",
+        "LayerJoins.projZ0_mul_projXPlus_ne",
+        "LayerJoins.commuting_effects_joint"
+      ],
+      "sha256": "58943c1d163834ac384842033255b3ad9b959e018d93ce06d2ae6f6a70d01de8"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-      "role": "integration",
-      "sha256": "423a9335e792bbd63af5302379ca4d66e7b42aecc0ac0df404591a2019837af3"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
-      "role": "integration",
-      "sha256": "ab66ac77c8ef63c328e7443ef7aa4a50c07dc4fe828187631804caf724c71859"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
-      "role": "integration",
-      "sha256": "97b0db3ab3915adeabaf60fc3ddc7b7dfb0c752ca47d0366f69de1bdfed43a5b"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-      "role": "integration",
-      "sha256": "46a39d72aacb8286d13d80f9d278eaae2722f86a079625c59f7b4b88bfb685ec"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
-      "role": "receipt",
-      "sha256": "2ebfaa0483d28c7c940da7948af91ca34477c89723dbd8e8b0da9c7a4bd0f592"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "role": "receipt",
-      "sha256": "d038b7acb03d2aee77d355df75026bfab8e0575a6a143dc4575bd96e978ae06d"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-      "role": "receipt",
-      "sha256": "d8b5db931244734f34745df96a1066de3d90ae03440fe08b379a3bc6d3956511"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-      "role": "receipt",
-      "sha256": "c6110979001f999e31daa21418e8d8c6e7299340be4c71da16330e8c9beeb8cc"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "role": "receipt",
-      "sha256": "0cb33a791a875ad3a9cb700ac69d0f680d9e08769c11b71334a2f51b78ff567f"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a01e195e8490db7dada3a0114a84f380254b37fba8f5fe6bf658d0db82805d4f"
+      "sha256": "2f2049aed624812136cebae88f079d7c6386b5d49a641a23056015dfc049031a"
     },
     {
-      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
-      "role": "review",
-      "sha256": "6e8bff6be256be2b6c81d9ad24672af6f3a158962b3ee55d88af3bfc05158a92"
-    },
-    {
-      "path": "sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md",
-      "role": "provenance",
-      "sha256": "16d0e7612ba3c8ad1356937bfd2b76e5a9daf58fd57fc36d0320a12ad3f2cbdf"
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "136d2f08c5503e52fea7476246bf1a6473b9abb6a826425ba3846aa6b250e2f7"
     }
   ],
   "proof_bindings": [
@@ -387,9 +429,44 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256_pointer": "/source_sha256/OperationalSpace.Models.QuantumL3",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+      "sha256_pointer": "/source_sha256/ObservationalChannels.SureSafety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.ClassicalFamilies",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.ContextJoin",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.DiagonalImage",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.QuantumL3",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.SharpCompatibility",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -403,6 +480,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): traceForm and the equivalence of a joint table with a table of four positive semidefinite matrices (jointEffectCompatible_iff_psd_table) now sit in OperationalSpace.Models.QuantumL3; joint_of_psd_table is its backward half, and both directions of the sharp iff go through it; law 1 says so. pauli_break_is_case, which restated the landed l3_pauli_not_joint_effect_compatible by a second route, is retired; the counterexample cites projZ0_mul_projXPlus_ne and the landed theorem, and QuantumL3.lean is added to the references and proof bindings. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 6 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

@@ -1,10 +1,11 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import QuantumOperatorLayer
 import QuantumMultiBody.OperationalBridge
 import CausalFlowPhysics.InternalEntropyProduction
 import CausalFlowPhysics.DecoherenceAndClassicality
+import QuantumOperatorLayer.Dephasing
 
 /-!
 # Two-path visibility and detector distinguishability

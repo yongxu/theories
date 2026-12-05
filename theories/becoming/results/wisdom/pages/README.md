@@ -21,6 +21,43 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Ending and letting go (终局与日损放手)](dt-ending-and-letting-go.md) | `in-part` | 3 | 8 | 4 | 10 |
 | [Practical wisdom: rule and weighing (经权与时中)](dt-practical-wisdom.md) | `in-part` | 3 | 7 | 4 | 7 |
 | [Flourishing beyond mere continuing (生生与超越单纯延续)](dt-flourishing-beyond-continuing.md) | `in-part` | 3 | 4 | 2 | 8 |
+| [Finite Passing Logs Can Refute, Never Eternally Certify (有限不保永安)](w-anti-green-light.md) | `in-part` | 1 | 4 | 2 | 20 |
+| [When Feedback Trails Drawdown, Truth Arrives Too Late (时不及救)](w-cadence-headroom.md) | `in-part` | 2 | 4 | 2 | 16 |
+| [A Rule Reset Only by Its Winners Locks (The Meta-Attractor) (自指成锁)](w-closed-capture.md) | `in-part` | 1 | 4 | 2 | 16 |
+| [What Looks Fine Alone Breaks Together (Complementary Witnesses) (合证破盲)](w-complementary-witness.md) | `in-part` | 1 | 4 | 2 | 17 |
+| [Optimization Drains What It Cannot Read (视域即盲区)](w-coupling-blindness.md) | `in-part` | 1 | 4 | 2 | 16 |
+| [Individually Safe Draws Can Collapse the Whole (众小成溃)](w-joint-overdraw.md) | `in-part` | 2 | 4 | 2 | 14 |
+| [Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生) (理不代德)](w-not-entails-shengsheng.md) | `in-part` | 2 | 4 | 2 | 21 |
+| [Nothing Lasts Alone (相依而续)](w-open-renewal.md) | `in-part` | 1 | 4 | 2 | 18 |
+| [Coarse Scales Can Hide Lethal Splits (Scale Irreducibility) (跨阶有界)](w-scale-irreducibility.md) | `in-part` | 1 | 4 | 2 | 20 |
+| [Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured (共文成协)](w-shared-grammar.md) | `in-part` | 1 | 4 | 2 | 16 |
+| [Some Laws Hold Everywhere; Others Break Under Non-Commutation (底异律分)](w-substrate-periodic-table.md) | `in-part` | 2 | 4 | 2 | 10 |
+| [Viability Lives in the Cone Between Blindness and Exhaustion (和实生物)](w-viability-cone.md) | `in-part` | 1 | 4 | 2 | 18 |
+| [Quotient Blindness, Widening & Catalytic Code Bounds (商盲区、拓界愈盲与催化码字下界)](ir-breakage-1.md) | `in-part` | 3 | 0 | 0 | 0 |
+| [Universal Base-Norm Data-Processing Inequality (DPI) (普适基范数数据处理不等式（DPI）)](ir-breakage-2.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Joint Effect Compatibility (`JointEffectCompatible`) (联合效应相容性（`JointEffectCompatible`）)](ir-breakage-3.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Projective Readout Non-Disturbance (`InstrumentNonDisturbing`) (投影读出无扰动性（`InstrumentNonDisturbing`）)](ir-breakage-4.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Bipartite Bell–CHSH Locality (`&#124;CHSH&#124; <= 2`) (二分贝尔–CHSH 局域界（`&#124;CHSH&#124; <= 2`）)](ir-breakage-5.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Universal State Broadcasting (`StateBroadcastable`) (普适态广播（`StateBroadcastable`）)](ir-breakage-6.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Continuous Donsker–Varadhan & Willems Reserve Recovery (连续 Donsker–Varadhan 与 Willems 储备还原)](ir-breakage-7.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Commutative `L3 -> L2` Embedding & Cone Separation Wall (对易 `L3 -> L2` 还原与锥分离边界)](ir-breakage-8.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Firewall 1 — Rule 2 Empirical Correspondence (Anti-Green-Light) (防火墙 1 — 规则二经验对应（反绿灯）)](ir-fw1-rule2-correspondence.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Firewall 2 — Evaluative Independence (`not_entails`) (防火墙 2 — 评价独立性（`not_entails`）)](ir-fw2-evaluative-independence.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Quotient Blindness & Optimization Drain (商盲与优化暗耗)](ir-k1-modal-blindness.md) | `in-part` | 3 | 0 | 0 | 0 |
+| [Exponential Supermartingale Barrier Bound & Non-Stationary SGD Tracking (指数上鞅越障上界与非平稳追踪)](ir-k10-barrier-crossing-and-tracking.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Catalytic Block Viability & Asymptotic Resource Spectrum (催化块存活性与渐近资源谱)](ir-k11-catalytic-block-and-spectrum.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing (线性黏合、Löb 框与开界不封闭)](ir-k12-gluing-lob-and-open-ontology.md) | `in-part` | 3 | 0 | 0 | 0 |
+| [Dissipative Openness & Cyclic Small-Gain (耗散开放与小增益环)](ir-k2-dissipative-openness.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Gfp Viability & Partial-Obs Policy Synthesis (不动点存活性与部分观测策略综合)](ir-k3-viability-gfp-synthesis.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Anti-Ranking, Monotone Bounded Rank & Scale Bounds (反排序、单调有界秩与尺度下界)](ir-k4-enriched-anti-ranking.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Lawvere Diagonal, Finite Counting & Pace Law (对角盲隙与步长律)](ir-k5-diagonal-and-counting.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Universal Base-Norm DPI & Donsker–Varadhan Bridge (基范数 DPI 与变分桥)](ir-k6-operational-dpi-and-dv.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Reflective Capture, Competing Clocks & Open Future (自指捕获与竞速三钟)](ir-k7-reflective-capture-clocks.md) | `in-part` | 2 | 0 | 0 | 0 |
+| [Guardian-Free Repeated-Game Self-Generation (APS) (无守门人自生协调)](ir-k8-guardian-free-aps.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Anytime-Valid Ville Audits & Active Private Probes (鞅审计与主动私探)](ir-k9-anytime-ville-and-probes.md) | `in-part` | 1 | 0 | 0 | 0 |
+| [Guardian-Free Open Common Ground (无守门人之开放共地)](ir-s3-open-common-ground.md) | `normative` | 0 | 0 | 0 | 0 |
+| [Ethics of Shengsheng (Counting One-Way Losses) (生生之约（计及单向之损）)](ir-s3-shengsheng-one-way-care.md) | `normative` | 0 | 0 | 0 | 0 |
+| [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt) (防火墙 2 自动双分与古典智慧机制索引（待接 `DaoliL2` 根回执）)](w-firewall-2-bifurcation.md) | `translation` | 0 | 0 | 0 | 0 |
 
 ## Wisdoms by law
 

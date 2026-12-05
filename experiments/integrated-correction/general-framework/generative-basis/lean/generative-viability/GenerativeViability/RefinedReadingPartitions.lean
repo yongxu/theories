@@ -33,7 +33,10 @@ Proves L1 laws on refining the partition an agent reads with, paid from the same
    2-step trajectory separation, `OpensAlong`, and lookahead-depth reserve bounds.
 -/
 
-namespace GenerativeViability
+namespace GenerativeViability.RefinedReadingPartitions
+
+open GenerativeViability.Core
+open GenerativeViability.ReserveCoupledReading
 
 open Becoming
 open Becoming.EndogenousHeadroomDP
@@ -490,4 +493,20 @@ theorem multi_step_trajectory_synthesis_resolves_delayed_trap {X Act : Type}
   exact ⟨⟨hSameObs, hTrajDiv⟩, hCount,
     ⟨rfl, by decide, hAdm4, hNotAdm2, ⟨[()], hTrace⟩, hUncorr, hCorr⟩⟩
 
+end GenerativeViability.RefinedReadingPartitions
+
+namespace GenerativeViability
+export GenerativeViability.RefinedReadingPartitions (
+  metacognitive_diagonal_tower_breaches_cone metacognitive_diagonal_tower_witness
+  self_sealing_metacog_worsens_burden_and_opens_nothing cogXs cogActs cogTensionPlant cogO₀
+  cogProbe cogOFine cogIface cogReading cogAcceptable cogExecutable cogInv cog_probe_some_at_0
+  cog_probe_none_at_fine cogInv_inductive
+  flow_tension_metacog_births_concept_and_opens_correction synthesizeInteractionProbe
+  cogSynthProbe endogenous_residual_synthesis_splits_without_probe_bank xorPlant pXorJoint
+  oXorFine xorReading xorAcceptable xorExecutable
+  interaction_synthesis_escapes_xor_stall_and_opens_correction trajectorySignature
+  synthesizeTrajectoryProbe delayedTrapPlant delayedO₀ delayedIfaceZero pDelayed1 pDelayed2
+  oDelayedFine delayedReading delayedAcceptable delayedExecutable
+  multi_step_trajectory_synthesis_resolves_delayed_trap
+)
 end GenerativeViability

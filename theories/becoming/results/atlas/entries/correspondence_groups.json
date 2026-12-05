@@ -255,8 +255,8 @@
    "theories/becoming/chapters/06-CLASSICAL-TEXTS.md: lines 170-176, 204, 394-416, 429, 448, 565-582, 589, 617",
    "theories/becoming/chapters/07-SIGNIFICANCE.md: lines 9-14, 219-222, 516-534, 542, 583-585, 664-672, 702, 734-735, 767, 778, 795-804",
    "theories/becoming/chapters/08-METHOD.md: lines 507, 606, 610-616, 701-712",
-   "theories/becoming/FREE-ENERGY-PRINCIPLE.md: lines 43, 60",
-   "theories/becoming/COLLECTIVE-DIRECTION.md: line 126",
+   "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md: lines 43, 60",
+   "theories/becoming/topics/COLLECTIVE-DIRECTION.md: line 126",
    "theories/becoming/review/ALIGNMENT.md: lines 10, 303, 307; review/PHILOSOPHY.md: lines 179, 184",
    "GLOSSARY.md: rows 理, boundary, meta-attractor, center",
    "theories/becoming/history/VALUATION-DEVELOPMENT.md: lines 1-32, as history",
@@ -675,8 +675,8 @@
    "theories/becoming/chapters/02-MAP.md, long lines cut: the merge law's first part, the recorder theorem and its two readings, the row on forgetting, T7's opening, frozen test and reading",
    "theories/becoming/chapters/05-COLLECTIVES.md, long lines cut: relative position, the reading on the proxy problem, re-optimizing above a renewal, what pooled coupling reaches, the reading on a shared interface",
    "theories/becoming/chapters/01-ROOT.md: the definition of a class and its reading",
-   "theories/becoming/COLLECTIVE-DIRECTION.md: its header, the answer in brief, §1, §6, §7, §8",
-   "theories/becoming/ONE-ARGUMENT.md: its header; theories/becoming/review/README.md: to 'What is asked'; GLOSSARY.md: its opening and the rows on generation, widening, C, 生生 and standing",
+   "theories/becoming/topics/COLLECTIVE-DIRECTION.md: its header, the answer in brief, §1, §6, §7, §8",
+   "theories/becoming/topics/ONE-ARGUMENT.md: its header; theories/becoming/review/README.md: to 'What is asked'; GLOSSARY.md: its opening and the rows on generation, widening, C, 生生 and standing",
    "theories/becoming/ONE-PAGE.zh.md, its opening paragraphs only",
    "theories/becoming/results/records: hypotheses and does_not_show, cut to 300 and 600 characters, of what-a-summary-keeps, coupling-closures-of-training-pipelines and what-would-give-c; one change-log line of becoming-spine-instances",
    "For the labels of this file: 02's recorder theorem and its readings; 05 §10's last reading and the paragraph before it; 08 §6 to the theorem on type formation; 08's reading of the work by its own laws; 06's paragraph on its restatement's standing; each cited record's status and kind"
@@ -1037,7 +1037,7 @@
   },
   "read": [
    "theories/the-fork-and-cooperative-infrastructure/README.md: in full",
-   "theories/becoming/COLLECTIVE-DIRECTION.md: in full",
+   "theories/becoming/topics/COLLECTIVE-DIRECTION.md: in full",
    "theories/becoming/chapters/05-COLLECTIVES.md: §3 and §10 to §12, What this chapter does not show, Open, the readings of §5; long laws cut at length",
    "theories/becoming/chapters/07-SIGNIFICANCE.md: §3.3 from route (b) to its last reading, §5 and §6 (long passages cut at length), T4, T5 and the start of T8, What this chapter does not show",
    "theories/becoming/chapters/02-MAP.md: §9's readings and T7 (long passages cut), the table of the two grains",
@@ -3637,7 +3637,7 @@
    "Record JSON, fields statement, hypotheses, does_not_show, correspondence: several-optimizers-drain-by-their-joint-capacity, relative-position-is-zero-sum, a-race-for-position-draws-everything, shaping-the-rule-selected-by-what-comes-back; statement, does_not_show and correspondence only: when-complying-when-read-is-best, shaping-selected-among-groups, coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it, selection-with-returns-to-groupmates, what-readings-fix-of-the-unread, shaping-read-by-readers-drawn-from-the-selected"
   ],
   "skimmed": [
-   "theories/becoming/FREE-ENERGY-PRINCIPLE.md: lines 13, 25, 35, 43, the table's rows on forbidden statements and the habit, by grep; its table counted",
+   "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md: lines 13, 25, 35, 43, the table's rows on forbidden statements and the habit, by grep; its table counted",
    "Record JSON does_not_show and correspondence only: readers-reading-readers, coupling-closures-of-training-pipelines, a-reading-informed-and-revalued, selection-through-couplings, what-an-optimum-does-beyond-what-couples-in, capture-by-counted-choices, what-a-set-point-optimum-does-beyond, what-the-dynamics-leave-open; correspondence only of alignment-approaches-under-the-selection-laws, a-narrowing-above-its-widening",
    "theories/becoming/review/SCIENCES.md S-17: its lines on the habit by grep; COLLECTIVE-DIRECTION.md: grep lines on lock",
    "record-index.tsv: titles filtered by mechanism (depend, replac, substitut, withdraw, exit, reader, influence, learn, model, belief, expect, reward, value, control, explor, develop, care, parent, memory, revis, confirm, self, predict, fixed, truth)"
@@ -3706,7 +3706,7 @@
     },
     {
      "what": "The free-energy principle claim by claim",
-     "where": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+     "where": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
      "extent": "A table of 15 rows; five statements forbidden, two weakly; five left open"
     },
     {

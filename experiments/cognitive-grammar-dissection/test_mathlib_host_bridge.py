@@ -28,7 +28,7 @@ class DualModeHostBridgeTests(unittest.TestCase):
 
     def test_rejects_missing_constant_and_budget_violation_mode_a(self) -> None:
         ok, res = mhb.audit_mode_a_live(
-            import_modules=["HostBridge"],
+            import_modules=["DaoliGrammarHostBridge"],
             obligations=[
                 {
                     "global_index": 999,
@@ -45,7 +45,7 @@ class DualModeHostBridgeTests(unittest.TestCase):
                     "bridge_witness": "HostBridge.pushforward_satisfies_cgg_vdpi",
                 },
             ],
-            extra_lean_paths=[mhb.HERE / "lean-host-bridge/build/lib/lean"],
+            extra_lean_paths=[mhb.BECOMING_WS / ".lake/build/lib/lean"],
             audit_root_module=None,
         )
         self.assertFalse(ok)

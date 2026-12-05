@@ -189,7 +189,7 @@ fn hygiene(c: &Value) -> Result<()> {
         if c.str("conclusion_stratum") == Some("S3") ||
                 c.list("premises").iter().any(|p|
                         p.str("stratum") == Some("S3")) {
-            return Err("COMPILE_ERROR:独不推义");
+            return Err("COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN");
         }
     }
     if c.flag("claimed_lossless") && c.str("profile") != Some("l2_lossless")

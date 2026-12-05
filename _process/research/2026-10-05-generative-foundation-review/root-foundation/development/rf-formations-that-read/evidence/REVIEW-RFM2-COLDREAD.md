@@ -11,7 +11,7 @@ The cross-model reader reported 8 points, every one taken. The lenses reported 7
 Verdict: corrections needed. The findings below concern the texts and their correspondence to the declarations; no files were changed and no build was run.
 
 1. **Medium — the overview drops the open-policy hypothesis.**  
-   Location: [THE-THEORY-OF-BECOMING.md:100](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md).
+   Location: [THE-THEORY-OF-BECOMING.md:100](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md).
 
    **Quoted:** “any policy falls short of one best at every listed candidate by the weighted total of what its acts lose”
 
@@ -20,7 +20,7 @@ Verdict: corrections needed. The findings below concern the texts and their corr
    **Replacement:** “given a policy best among the open acts at every listed candidate, any policy choosing open acts there falls short of it by the weighted total of what its acts lose”
 
 2. **Medium — the strict-gain summary does not identify the required stopping rule.**  
-   Locations: [THE-THEORY-OF-BECOMING.md:100](../../../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md), [board_rfm2.py:58](../kit/round2b/board_rfm2.py).
+   Locations: [THE-THEORY-OF-BECOMING.md:100](../../../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md), [board_rfm2.py:58](../kit/round2b/board_rfm2.py).
 
    **Quoted:** “holding for a reading that stops or releases stands above both…”
 
@@ -105,7 +105,7 @@ Verdict: corrections needed. The findings below concern the texts and their corr
 
 ### E1 (exactness, high, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100 (source: _process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2b/integrate_rfm2.py:191)
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100 (source: _process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/kit/round2b/integrate_rfm2.py:191)
 
 **Quoted.** holding for a reading that stops or releases stands above both going on and switching off exactly where the model gives positive weight to both signs of going on
 
@@ -179,7 +179,7 @@ Verdict: corrections needed. The findings below concern the texts and their corr
 
 ### E7 (exactness, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100 (source: integrate_rfm2.py:187)
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100 (source: integrate_rfm2.py:187)
 
 **Quoted.** any policy falls short of one best at every listed candidate by the weighted total of what its acts lose
 
@@ -481,7 +481,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### E29 (exactness, low, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100 (integrate_rfm2.py:197); also ALIGNMENT.md:28 (integrate_rfm2.py:231), Becoming.lean:2792 (integrate_rfm2.py:97), check_becoming.py:2929-2930 (integrate_rfm2.py:74), board_rfm2.py:61
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100 (integrate_rfm2.py:197); also ALIGNMENT.md:28 (integrate_rfm2.py:231), Becoming.lean:2792 (integrate_rfm2.py:97), check_becoming.py:2929-2930 (integrate_rfm2.py:74), board_rfm2.py:61
 
 **Quoted.** On the reading loop, a formation choosing so on its own model, listing only that going on gains and going on from the start, never senses the stop.
 
@@ -535,7 +535,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### R4 (readings, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100
 
 **Quoted.** and, beside Carey's counterexamples, as a reason to be corrected that holds only as far as the formation's model is right [AI reading]
 
@@ -549,7 +549,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### R5 (readings, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100
 
 **Quoted.** any policy falls short of one best at every listed candidate by the weighted total of what its acts lose, so choosing best after a reading that tells the candidate stands above committing to any open act exactly where no open act is valued best at every listed candidate of positive weight; holding for a reading that stops or releases stands above both going on and switching off exactly where the model gives positive weight to both signs of going on;
 
@@ -712,7 +712,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### F1 (fit, high, confirmed)
 
-**Location.** theories/becoming/chapters/03-KNOWING.md:512; also theories/becoming/THE-THEORY-OF-BECOMING.md:100, theories/becoming/review/ALIGNMENT.md:24 and :28, lean/becoming/Becoming.lean:2787, lean/becoming/check_becoming.py:2927, lean/becoming/Becoming/HeldForReading.lean:79, rf-formations-that-read/kit/round2b/board_rfm2.py:60, rf-formations-that-read/PLAN.md:189, rf-formations-that-read/kit/round2b/study_rfm2.txt:40 and :53-54, rf-formations-that-read/kit/round2b/make_records_rfm2.py:161-162 and :249
+**Location.** theories/becoming/chapters/03-KNOWING.md:512; also theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100, theories/becoming/review/ALIGNMENT.md:24 and :28, lean/becoming/Becoming.lean:2787, lean/becoming/check_becoming.py:2927, lean/becoming/Becoming/HeldForReading.lean:79, rf-formations-that-read/kit/round2b/board_rfm2.py:60, rf-formations-that-read/PLAN.md:189, rf-formations-that-read/kit/round2b/study_rfm2.txt:40 and :53-54, rf-formations-that-read/kit/round2b/make_records_rfm2.py:161-162 and :249
 
 **Quoted.** stands at least as high as going on exactly where its shortfall and the amount are at most the excess of switching off, above it exactly where they fall below it
 
@@ -726,7 +726,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### F2 (fit, high, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100; also theories/becoming/review/ALIGNMENT.md:28 and rf-formations-that-read/kit/round2b/board_rfm2.py:58
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100; also theories/becoming/review/ALIGNMENT.md:28 and rf-formations-that-read/kit/round2b/board_rfm2.py:58
 
 **Quoted.** holding for a reading that stops or releases stands above both going on and switching off exactly where the model gives positive weight to both signs of going on
 
@@ -750,7 +750,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### F4 (fit, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100
 
 **Quoted.** any policy falls short of one best at every listed candidate by the weighted total of what its acts lose, so choosing best after a reading that tells the candidate stands above committing to any open act exactly where no open act is valued best at every listed candidate of positive weight
 
@@ -854,7 +854,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### F12 (fit, medium, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100; also theories/becoming/review/ALIGNMENT.md:28, lean/becoming/Becoming.lean:2792, lean/becoming/check_becoming.py:2929, rf-formations-that-read/kit/round2b/board_rfm2.py:61
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100; also theories/becoming/review/ALIGNMENT.md:28, lean/becoming/Becoming.lean:2792, lean/becoming/check_becoming.py:2929, rf-formations-that-read/kit/round2b/board_rfm2.py:61
 
 **Quoted.** On the reading loop, a formation choosing so on its own model, listing only that going on gains and going on from the start, never senses the stop.
 
@@ -1078,7 +1078,7 @@ E7's count is weaker, since the preamble frames counts at 81/111, but its PLAN.m
 
 ### F30 (fit, low, confirmed)
 
-**Location.** theories/becoming/THE-THEORY-OF-BECOMING.md:100
+**Location.** theories/becoming/topics/THE-THEORY-OF-BECOMING.md:100
 
 **Quoted.** and through a reading that tells only a cell no rule falls short by less than the total
 

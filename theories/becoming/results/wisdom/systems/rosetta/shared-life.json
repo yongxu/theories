@@ -1,0 +1,9 @@
+{
+  "id": "rosetta/shared-life",
+  "kind": "framing",
+  "paradigm": "shared_life",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/wisdom/wisdoms"
+}

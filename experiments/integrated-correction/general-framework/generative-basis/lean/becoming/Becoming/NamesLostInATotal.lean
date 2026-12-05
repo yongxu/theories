@@ -1,5 +1,6 @@
 import Becoming.Flow
 import Becoming.Kernel.Modal
+import Becoming.LegacyPrelude
 
 /-!
 Clearing receipts at each consolidation adds exactly one extra rate for every later

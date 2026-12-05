@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "finitely-generated-cones-checks",
         scope="For a base-norm space whose positive cone is finitely generated and whose unit is positive on every nonzero positive element, every pair of effects has a joint table exactly where a linear equivalence carries its cone and unit onto a finite classical model’s; a quadrant whose unit vanishes on an axis shows the positivity premise is needed.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

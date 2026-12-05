@@ -1,4 +1,5 @@
 import Becoming.Weighted
+import Becoming.LegacyPrelude
 
 /-!
 # Chance floors: what pointwise continuation of a due protection gives under a law of chance

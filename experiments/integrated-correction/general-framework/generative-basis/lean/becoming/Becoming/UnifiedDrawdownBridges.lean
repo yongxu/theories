@@ -1,5 +1,6 @@
 import Becoming.UnifiedDrawdown
 import Becoming.AdaptiveLoops
+import Becoming.LegacyPrelude
 
 /-!
 # Unified Drawdown — `AdaptiveLoops` & `FreeEnergyGuarantees` Bridges (`Becoming.UnifiedDrawdownBridges`)

@@ -2,7 +2,7 @@ import QuantumMultiBody.HeisenbergWeyl
 import QuantumMultiBody.MultiQubitPauli
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import QuantumOperatorLayer.QuantumOperatorBase
 import QuantumOperatorLayer.IncompatibleObservables
 import QuantumOperatorLayer.SubalgebraBoundary
@@ -59,8 +59,8 @@ def unitaryKrausChannel {n : Type*} [Fintype n] [DecidableEq n]
 /-- Operational channel on `quantumBaseNormSpace n` induced by `unitaryKrausChannel`. -/
 noncomputable def unitaryOperationalChannel {n : Type*} [Fintype n] [DecidableEq n]
     (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) :
-    OperationalChannel (quantumBaseNormSpace n) (quantumBaseNormSpace n) :=
-  krausOperationalChannel (unitaryKrausChannel U hU)
+    PositiveUnitMap (quantumBaseNormSpace n) (quantumBaseNormSpace n) :=
+  krausPositiveUnitMap (unitaryKrausChannel U hU)
 
 theorem unitaryKrausChannel_inv_apply {n : Type*} [Fintype n] [DecidableEq n]
     (U : Matrix n n ℂ) (hU1 : Uᴴ * U = 1) (hU2 : U * Uᴴ = 1) (X : Matrix n n ℂ) :
@@ -104,7 +104,7 @@ theorem unitary_preserves_baseDist {n : Type*} [Fintype n] [DecidableEq n]
   have hBase := le_antisymm hDown hUp
   refine ⟨hBase, ?_⟩
   rw [← quantum_baseDist_eq_traceDist, ← quantum_baseDist_eq_traceDist]
-  simpa [Φ, unitaryOperationalChannel, krausOperationalChannel_applyState] using hBase
+  simpa [Φ, unitaryOperationalChannel, krausPositiveUnitMap_applyState] using hBase
 
 /-- Heisenberg–Weyl phase-point channels preserve `baseDist` and `traceDist` identically. -/
 theorem heisenbergWeyl_channel_preserves_baseDist (p : ℕ) [Fact p.Prime]

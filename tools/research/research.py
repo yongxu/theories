@@ -71,7 +71,7 @@ def input_snapshot():
             paths.add(path)
             try:
                 data = json.loads(path.read_text())
-                paths.update(ROOT / ref['path'] for ref in data.get('references', []) if isinstance(ref, dict) and isinstance(ref.get('path'), str))
+                paths.update(ROOT / moves.current_path(ref['path'], ROOT) for ref in data.get('references', []) if isinstance(ref, dict) and isinstance(ref.get('path'), str))
             except (ValueError, AttributeError):
                 pass  # The ordinary validator reports malformed input.
     return {str(p): registry.digest(p) if p.is_file() else None for p in paths}

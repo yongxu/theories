@@ -43,7 +43,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": false,
-      "utc": "20261202T164633.825741Z",
+      "utc": "20261204T204957.078905Z",
       "expected_status": "passed",
       "notes": "Core L0/L1 Init-only Becoming modules (605 closure modules)"
     },
@@ -54,7 +54,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T180806.322757Z",
+      "utc": "20261205T005314.711222Z",
       "expected_status": "passed",
       "notes": "GenerativeViability Core, NonPossessiveSupport, HoldBeforeSteering (11 modules)"
     },
@@ -65,7 +65,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T172559.408501Z",
+      "utc": "20261204T230641.512751Z",
       "expected_status": "passed",
       "notes": "Core Kernel II OperationalSpace + WillemsDissipative (12 modules, Std 3)"
     },
@@ -76,7 +76,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T175315.375986Z",
+      "utc": "20261204T233331.253403Z",
       "expected_status": "passed",
       "notes": "ConstructiveSynthesis APSSelfGeneration (Std 3) & ReflectiveCaptureAndOpenFuture ([] axioms) (11 modules)"
     },
@@ -87,7 +87,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T225647.975078Z",
+      "utc": "20261205T010323.334101Z",
       "expected_status": "passed",
       "notes": "OB1 + OB2 unified package landed on main (6f2db6b244, receipt refreshed post-S1-TRAIN): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
     }
@@ -2013,9 +2013,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.SharedPoolProcess",
-      "module": "GenerativeViability.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "id": "GenerativeViability.Core.SharedPoolProcess",
+      "module": "GenerativeViability.CoreComposition",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreComposition.lean",
       "line": 1687,
       "kind": "def",
       "axiom_profile": [],
@@ -2027,9 +2027,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.sharedOrbitUncond",
-      "module": "GenerativeViability.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "id": "GenerativeViability.Core.sharedOrbitUncond",
+      "module": "GenerativeViability.CoreComposition",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreComposition.lean",
       "line": 1693,
       "kind": "def",
       "axiom_profile": [],
@@ -2041,9 +2041,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 540,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2056,9 +2056,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.openInterface_preserves_internal_autonomy",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 729,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2071,9 +2071,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.assimilation_collapses_while_plurality_survives",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 788,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2086,9 +2086,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.plural_mixed_preferences_coexist_viably",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 849,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2101,9 +2101,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.unguarded_field_predator_drain_wall",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 942,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2116,9 +2116,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 983,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2131,9 +2131,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.careFieldGate",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.careFieldGate",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 957,
       "kind": "def",
       "axiom_profile": [],
@@ -2146,9 +2146,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.careFieldStep",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.careFieldStep",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 961,
       "kind": "def",
       "axiom_profile": [],
@@ -2161,9 +2161,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.prodOnt",
-      "module": "GenerativeViability.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "id": "GenerativeViability.Core.prodOnt",
+      "module": "GenerativeViability.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreTheory.lean",
       "line": 279,
       "kind": "def",
       "axiom_profile": [],
@@ -2175,9 +2175,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.xorPartnerA",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.xorPartnerA",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 770,
       "kind": "def",
       "axiom_profile": [],
@@ -2189,9 +2189,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.xorPartnerB",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.xorPartnerB",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 771,
       "kind": "def",
       "axiom_profile": [],
@@ -2203,9 +2203,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.fiberHeadroom",
-      "module": "GenerativeViability.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "id": "GenerativeViability.Core.fiberHeadroom",
+      "module": "GenerativeViability.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreTheory.lean",
       "line": 411,
       "kind": "def",
       "axiom_profile": [],
@@ -2217,9 +2217,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 138,
       "kind": "theorem",
       "axiom_profile": [],
@@ -2232,9 +2232,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.inhibitoryHoldStep",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.inhibitoryHoldStep",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 120,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -2247,9 +2247,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.gatedSteerStep",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.gatedSteerStep",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 92,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -2262,9 +2262,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.flowProcess",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.flowProcess",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 58,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -2277,9 +2277,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.initFlowState",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.initFlowState",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 73,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -2292,9 +2292,9 @@
       "notes": "Inherited main declaration cited by OB1+OB2 / DOSSIER-OB-FORMAL"
     },
     {
-      "id": "GenerativeViability.gatedSteerOrbit",
-      "module": "GenerativeViability.HoldBeforeSteering",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+      "id": "GenerativeViability.HoldBeforeSteering.gatedSteerOrbit",
+      "module": "GenerativeViability.HoldBeforeSteeringTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringTheory.lean",
       "line": 93,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -2422,8 +2422,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.SelfGenSet",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 247,
       "kind": "def",
       "axiom_profile": [
@@ -2441,8 +2441,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.apsOp",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 222,
       "kind": "def",
       "axiom_profile": [
@@ -2460,8 +2460,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.aps_self_generation_subset",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 261,
       "kind": "theorem",
       "axiom_profile": [
@@ -2479,8 +2479,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 704,
       "kind": "theorem",
       "axiom_profile": [
@@ -2498,8 +2498,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.IsPublicPerfectEq",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 407,
       "kind": "def",
       "axiom_profile": [
@@ -2517,8 +2517,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.GuardedCommons2Spec",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 757,
       "kind": "structure",
       "axiom_profile": [
@@ -2536,8 +2536,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.UnilateralIC",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 153,
       "kind": "def",
       "axiom_profile": [
@@ -2555,8 +2555,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.BoxVec",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 89,
       "kind": "abbrev",
       "axiom_profile": [
@@ -2574,8 +2574,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.gc2SigDist",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 780,
       "kind": "def",
       "axiom_profile": [
@@ -2593,8 +2593,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.gc2Game",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 789,
       "kind": "def",
       "axiom_profile": [
@@ -2612,8 +2612,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.gc2CoopVec",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 803,
       "kind": "def",
       "axiom_profile": [
@@ -2631,8 +2631,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.gc2DefectVec",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 810,
       "kind": "def",
       "axiom_profile": [
@@ -2650,8 +2650,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.gc2DeltaCrit",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 818,
       "kind": "def",
       "axiom_profile": [
@@ -2669,8 +2669,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coop_impossible_below_threshold",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1168,
       "kind": "theorem",
       "axiom_profile": [
@@ -2688,8 +2688,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1262,
       "kind": "theorem",
       "axiom_profile": [
@@ -2707,8 +2707,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1281,
       "kind": "theorem",
       "axiom_profile": [
@@ -2726,8 +2726,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.OpenFuture",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1293,
       "kind": "def",
       "axiom_profile": [],
@@ -2741,8 +2741,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.liftTargets",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1515,
       "kind": "def",
       "axiom_profile": [],
@@ -2756,8 +2756,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1524,
       "kind": "theorem",
       "axiom_profile": [],

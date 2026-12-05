@@ -167,7 +167,7 @@ I would do the following next, in order:
 [M]: ../../../../../theories/becoming/chapters/08-METHOD.md
 [R]: ../../../../../theories/becoming/chapters/01-ROOT.md
 [ONE]: ../../../../../theories/becoming/ONE-PAGE.md
-[OV]: ../../../../../theories/becoming/THE-THEORY-OF-BECOMING.md
+[OV]: ../../../../../theories/becoming/topics/THE-THEORY-OF-BECOMING.md
 [W]: ../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/WHAT-REMAINS.md
 [MEASURE]: ../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3e-step-indexed-bridges/measure-after-ou3e.json
 [METRIC]: ../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py

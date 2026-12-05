@@ -48,8 +48,8 @@ def main() -> None:
         caller_file=Path(__file__),
         mathlib=True,
         allowed_axioms=mc.STANDARD_AXIOMS,
-        layer='L2-continuous',
-        package='BecomingMath',
+        layer='bridges-domain',
+        package='BecomingBridges',
     )
 
 

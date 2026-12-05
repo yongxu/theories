@@ -30,7 +30,7 @@ GOLDEN_PATH = (
 )
 LEAN_RECEIPT_PATH = (
     WORKTREE
-    / "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-grammar/cognitive-grammar-verification.json"
+    / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"
 )
 NODE_BIN = "/opt/homebrew/Cellar/node/23.11.0/bin/node"
 

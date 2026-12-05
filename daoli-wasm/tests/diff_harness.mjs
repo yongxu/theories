@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-function peer(train,file){const tail='experiments/guarded-alignment-runtime/guarded_alignment/'+file;const choices=[path.resolve(root,'..',train,tail),path.join(root,tail)];const p=choices.find(existsSync);assert.ok(p,`missing peer ${file}`);return p;}
+function peer(train,file){const tail='experiments/guarded-alignment-runtime/guarded_alignment/'+file;const choices=[path.join(root,tail),path.resolve(root,'..',train,tail)];const p=choices.find(existsSync);assert.ok(p,`missing peer ${file}`);return p;}
 function load(train,file){return JSON.parse(readFileSync(peer(train,file),'utf8'));}
 function wasm(name){const bytes=readFileSync(path.join(root,'daoli-wasm/target/wasm32-unknown-unknown/release',name+'.wasm'));const mod=new WebAssembly.Module(bytes);assert.equal(WebAssembly.Module.imports(mod).length,0);assert.deepEqual(WebAssembly.Module.exports(mod).map(e=>e.name).sort(),['daoli_alloc','daoli_invoke','daoli_reset','memory']);const e=new WebAssembly.Instance(mod).exports;console.log(`${name}: ${bytes.length} bytes, 0 imports`);return (op,data)=>{e.daoli_reset();const b=Buffer.isBuffer(data)?data:Buffer.from(JSON.stringify(data));const p=e.daoli_alloc(b.length)>>>0;new Uint8Array(e.memory.buffer,p,b.length).set(b);const r=BigInt.asUintN(64,e.daoli_invoke(op,p,b.length));return JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(new Uint8Array(e.memory.buffer,Number(r>>32n),Number(r&0xffffffffn))));};}
 assert.equal(process.versions.node.split('.')[0],'23','Use the frozen Node 23 runtime');

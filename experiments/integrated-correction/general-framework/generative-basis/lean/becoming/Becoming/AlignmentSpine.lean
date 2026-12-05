@@ -8,6 +8,7 @@ import Becoming.TransformativeViability
 import Becoming.ClosedCapture
 import Becoming.Flow
 import Becoming.Grammar
+import Becoming.GrammarWitnesses
 import Becoming.PremiseWitnesses
 import Becoming.Significance
 import Becoming.Selection

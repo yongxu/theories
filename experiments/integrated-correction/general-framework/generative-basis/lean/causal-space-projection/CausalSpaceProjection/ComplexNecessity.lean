@@ -1,6 +1,6 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import QuantumOperatorLayer
 import Mathlib.Data.Sym.Card
 
@@ -114,14 +114,14 @@ theorem real_psd_smul {n : Type*} [Fintype n] {A : Matrix n n ℝ} (hA : RealIsP
 `(X + 1)/2` and `(X - 1)/2`. This includes the zero-dimensional space. -/
 def realQuantumBaseNormSpace (n : Type*) [Fintype n] [DecidableEq n] :
     BaseNormSpace (RealSymMat n) where
-  Pos A := RealIsPosSemidef A.1
-  pos_zero := ⟨rfl, by intro v; change 0 ≤ v ⬝ᵥ ((0 : Matrix n n ℝ) *ᵥ v); simp⟩
-  pos_add := fun {A B} hA hB => by
+  cone A := RealIsPosSemidef A.1
+  cone_zero := ⟨rfl, by intro v; change 0 ≤ v ⬝ᵥ ((0 : Matrix n n ℝ) *ᵥ v); simp⟩
+  cone_add := fun {A B} hA hB => by
     refine ⟨(A + B).2, fun v => ?_⟩
     change 0 ≤ v ⬝ᵥ ((A.1 + B.1) *ᵥ v)
     rw [Matrix.add_mulVec, dotProduct_add]
     exact add_nonneg (hA.2 v) (hB.2 v)
-  pos_smul hc hA := real_psd_smul hA hc
+  cone_smul hc hA := real_psd_smul hA hc
   generating X := by
     let gram := fun L : Matrix n n ℝ => (1/4 : ℝ) • (Lᵀ * L)
     have hg (L : Matrix n n ℝ) : RealIsPosSemidef (gram L) :=
@@ -136,8 +136,8 @@ def realQuantumBaseNormSpace (n : Type*) [Fintype n] [DecidableEq n] :
     ext i j
     simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     ring
-  unit := (Matrix.traceLinearMap n ℝ ℝ).comp (realSymSubmodule n).subtype
-  unit_nonneg := fun {X} h => by
+  trace := (Matrix.traceLinearMap n ℝ ℝ).comp (realSymSubmodule n).subtype
+  trace_nonneg := fun {X} h => by
     change 0 ≤ ∑ i, X.val i i
     refine Finset.sum_nonneg fun i _ => ?_
     simpa [Matrix.mulVec_single, dotProduct, Pi.single_apply] using h.2 (Pi.single i 1)
@@ -773,7 +773,7 @@ theorem realBlindStates_povm_and_baseDist_one :
     exact real_psd_smul (real_gram_psd _) (by norm_num)
   · rw [realBlindPOVM_gram.2]
     exact real_psd_smul (real_gram_psd _) (by norm_num)
-  · have upper := (realQuantumBaseNormSpace (Fin 2 × Fin 2)).baseNorm_le_of_split
+  · have upper := (realQuantumBaseNormSpace (Fin 2 × Fin 2)).baseSeminorm_le_of_split
       realBlindStatePlusState.pos realBlindStateMinusState.pos rfl
     rw [realBlindStatePlusState.unit_one, realBlindStateMinusState.unit_one] at upper
     unfold BaseNormSpace.baseDist

@@ -4,14 +4,14 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic
 import Becoming.Kernel.DissipativeOpen
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import OperationalSpace.WillemsDissipative
 
 /-!
 # Ordered-Semiring Resource Spectrum & Strassen–Fritz Positivstellensatz (`ResourceSpectrum.AsymptoticSpectrum`)
 
 Joins Core Kernel I (`Becoming.Kernel.DissipativeOpen.OrderedScale`) and Core Kernel II
-(`OperationalSpace.DonskerVaradhan`, `OperationalSpace.Willems`) with an instance-free
+(`ProbabilityCore.DonskerVaradhan`, `OperationalSpace.Willems`) with an instance-free
 formalization of ordered-semiring asymptotic spectra and a 4-stage Strassen–Fritz
 Positivstellensatz for **cancellative, difference-product-compatible Archimedean ordered semirings**:
 
@@ -39,9 +39,9 @@ Positivstellensatz for **cancellative, difference-product-compatible Archimedean
      (`X^m ≤ K • Y^m` and `AsymptoticLe R X Y`).
 4. **Donsker–Varadhan & Willems Proof-Term Joins:**
    - `unifPrior`, `unifPrior_isFullSupportPrior`, `scaled_logSumExp_eq_dv_add_log_card`,
-     `spectral_sum_branch_bound` (via `OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup`),
+     `spectral_sum_branch_bound` (via `ProbabilityCore.DonskerVaradhan.riskSensitiveValue_le_sup`),
      `resourceSum`, `spectral_directSum_branch_bound` (resource-level Eq. 2.3 direct-sum bound),
-     and `scaled_logSumExp_variational_sSup` (via `OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup`).
+     and `scaled_logSumExp_variational_sSup` (via `ProbabilityCore.DonskerVaradhan.donsker_varadhan_sSup`).
    - `spectralReductionToWillems` and `spectralReduction_sublevel_certifies_kernel` (via
      `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`).
 5. **Concrete Non-Vacuous Model (`Fin n → ℕ`):**
@@ -2531,9 +2531,9 @@ theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X
 noncomputable def unifPrior {U : Type*} (S : Finset U) : U → ℝ :=
   fun _ => (1 : ℝ) / (S.card : ℝ)
 
-/-- On any nonempty finite set `S`, `unifPrior S` is an `OperationalSpace.DonskerVaradhan.IsFullSupportPrior`. -/
+/-- On any nonempty finite set `S`, `unifPrior S` is an `ProbabilityCore.DonskerVaradhan.IsFullSupportPrior`. -/
 theorem unifPrior_isFullSupportPrior {U : Type*} (S : Finset U) (hNe : S.Nonempty) :
-    OperationalSpace.DonskerVaradhan.IsFullSupportPrior S (unifPrior S) := by
+    ProbabilityCore.DonskerVaradhan.IsFullSupportPrior S (unifPrior S) := by
   have hCardPos : (0 : ℝ) < (S.card : ℝ) := Nat.cast_pos.mpr hNe.card_pos
   refine ⟨fun _ _ => div_pos zero_lt_one hCardPos, ?_⟩
   unfold unifPrior
@@ -2541,27 +2541,27 @@ theorem unifPrior_isFullSupportPrior {U : Type*} (S : Finset U) (hNe : S.Nonempt
 
 /-- **OpenAI Eq. (2.3) Donsker–Varadhan Identity:**
 the risk-sensitive scaled log-sum-exp `(1 / θ) * log (∑ u ∈ S, exp (θ * ℓ u))` equals
-`OperationalSpace.DonskerVaradhan.riskSensitiveValue S (unifPrior S) ℓ θ + (1 / θ) * log |S|`. -/
+`ProbabilityCore.DonskerVaradhan.riskSensitiveValue S (unifPrior S) ℓ θ + (1 / θ) * log |S|`. -/
 theorem scaled_logSumExp_eq_dv_add_log_card {U : Type*} (S : Finset U) (hNe : S.Nonempty)
     (ℓ : U → ℝ) {θ : ℝ} (_hθ : 0 < θ) :
     (1 / θ) * Real.log (∑ u ∈ S, Real.exp (θ * ℓ u)) =
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue S (unifPrior S) ℓ θ +
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue S (unifPrior S) ℓ θ +
         (1 / θ) * Real.log (S.card : ℝ) := by
   have hCardPos : (0 : ℝ) < (S.card : ℝ) := Nat.cast_pos.mpr hNe.card_pos
   have hπ := unifPrior_isFullSupportPrior S hNe
-  have hZPos : 0 < OperationalSpace.DonskerVaradhan.partitionFn S (unifPrior S) ℓ θ :=
-    OperationalSpace.DonskerVaradhan.partitionFn_pos S (unifPrior S) ℓ θ hπ
+  have hZPos : 0 < ProbabilityCore.DonskerVaradhan.partitionFn S (unifPrior S) ℓ θ :=
+    ProbabilityCore.DonskerVaradhan.partitionFn_pos S (unifPrior S) ℓ θ hπ
   have hSumEq : (∑ u ∈ S, Real.exp (θ * ℓ u)) =
-      (S.card : ℝ) * OperationalSpace.DonskerVaradhan.partitionFn S (unifPrior S) ℓ θ := by
-    unfold OperationalSpace.DonskerVaradhan.partitionFn unifPrior
+      (S.card : ℝ) * ProbabilityCore.DonskerVaradhan.partitionFn S (unifPrior S) ℓ θ := by
+    unfold ProbabilityCore.DonskerVaradhan.partitionFn unifPrior
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun u _ => ?_
     field_simp [hCardPos.ne']
   rw [hSumEq, Real.log_mul hCardPos.ne' hZPos.ne']
-  unfold OperationalSpace.DonskerVaradhan.riskSensitiveValue
+  unfold ProbabilityCore.DonskerVaradhan.riskSensitiveValue
   ring
 
-/-- **Spectral-Sum Branch Bound (via `OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup`):**
+/-- **Spectral-Sum Branch Bound (via `ProbabilityCore.DonskerVaradhan.riskSensitiveValue_le_sup`):**
 the scaled log-sum-exp over `S` is bounded above by the supremum branch `S.sup' hNe ℓ` plus
 the `(1 / θ) * log |S|` multiplicity term. -/
 theorem spectral_sum_branch_bound {U : Type*} (S : Finset U) (hNe : S.Nonempty)
@@ -2569,7 +2569,7 @@ theorem spectral_sum_branch_bound {U : Type*} (S : Finset U) (hNe : S.Nonempty)
     (1 / θ) * Real.log (∑ u ∈ S, Real.exp (θ * ℓ u)) ≤
       S.sup' hNe ℓ + (1 / θ) * Real.log (S.card : ℝ) := by
   rw [scaled_logSumExp_eq_dv_add_log_card S hNe ℓ hθ]
-  have hBound := OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup S hNe (unifPrior S) ℓ
+  have hBound := ProbabilityCore.DonskerVaradhan.riskSensitiveValue_le_sup S hNe (unifPrior S) ℓ
     (unifPrior_isFullSupportPrior S hNe) hθ
   linarith
 
@@ -2623,16 +2623,16 @@ theorem spectral_directSum_branch_bound {α : Type u} {U : Type*}
     mul_le_mul_of_nonneg_left hLogLe hInvNonneg
   exact hScaled.trans (spectral_sum_branch_bound S hNe ℓ hθ)
 
-/-- **Variational `sSup` Join (via `OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup`):**
+/-- **Variational `sSup` Join (via `ProbabilityCore.DonskerVaradhan.donsker_varadhan_sSup`):**
 the scaled log-sum-exp equals the Donsker–Varadhan supremum over the simplex plus `(1 / θ) * log |S|`. -/
 theorem scaled_logSumExp_variational_sSup {U : Type*} (S : Finset U) (hNe : S.Nonempty)
     (ℓ : U → ℝ) {θ : ℝ} (hθ : 0 < θ) :
     sSup { r : ℝ | ∃ q : U → ℝ,
-      OperationalSpace.DonskerVaradhan.IsSimplexDist S q ∧
-      r = OperationalSpace.DonskerVaradhan.dvObjective S (unifPrior S) ℓ θ q } +
+      ProbabilityCore.DonskerVaradhan.IsSimplexDist S q ∧
+      r = ProbabilityCore.DonskerVaradhan.dvObjective S (unifPrior S) ℓ θ q } +
       (1 / θ) * Real.log (S.card : ℝ) =
       (1 / θ) * Real.log (∑ u ∈ S, Real.exp (θ * ℓ u)) := by
-  rw [OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup S (unifPrior S) ℓ
+  rw [ProbabilityCore.DonskerVaradhan.donsker_varadhan_sSup S (unifPrior S) ℓ
     (unifPrior_isFullSupportPrior S hNe) hθ]
   exact (scaled_logSumExp_eq_dv_add_log_card S hNe ℓ hθ).symm
 
@@ -2640,24 +2640,24 @@ theorem scaled_logSumExp_variational_sSup {U : Type*} (S : Finset U) (hNe : S.No
 every `Becoming.Kernel.DissipativeOpen.DiscreteDissipative` component over `R.toMulOrderedScale`
 (with strictly positive spectral values at `Φ : SpectralPoint R`) lowers to an
 `OperationalSpace.Willems.RelDissipative` component with logarithmic storage `log (Φ(storage x))`
-and logarithmic supply rate `log (Φ(draw u y)) - log (Φ(supply u y))`. -/
+and logarithmic supply rate `log (Φ(inRate u y)) - log (Φ(outRate u y))`. -/
 noncomputable def spectralReductionToWillems {α : Type u} {X : Type v} {U : Type w} {Y : Type*}
     (R : ResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
-    (hDrawPos : ∀ u y, 0 < Φ.eval (D.draw u y))
-    (hSupPos : ∀ u y, 0 < Φ.eval (D.supply u y)) :
+    (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
+    (hSupPos : ∀ u y, 0 < Φ.eval (D.outRate u y)) :
     OperationalSpace.Willems.RelDissipative X U Y where
   step := D.step
   out := D.out
   storage := fun x => Real.log (Φ.eval (D.storage x))
-  supplyRate := fun u y => Real.log (Φ.eval (D.draw u y)) - Real.log (Φ.eval (D.supply u y))
+  supplyRate := fun u y => Real.log (Φ.eval (D.inRate u y)) - Real.log (Φ.eval (D.outRate u y))
   dissipative := fun x u x' hstep => by
     have hD := Φ.mono (D.dissipative x u x' hstep)
-    change Φ.eval (R.mul (D.storage x') (D.supply u (D.out x u))) ≤
-      Φ.eval (R.mul (D.storage x) (D.draw u (D.out x u))) at hD
+    change Φ.eval (R.mul (D.storage x') (D.outRate u (D.out x u))) ≤
+      Φ.eval (R.mul (D.storage x) (D.inRate u (D.out x u))) at hD
     rw [Φ.map_mul, Φ.map_mul] at hD
-    have hLPos : 0 < Φ.eval (D.storage x') * Φ.eval (D.supply u (D.out x u)) :=
+    have hLPos : 0 < Φ.eval (D.storage x') * Φ.eval (D.outRate u (D.out x u)) :=
       mul_pos (hStorPos x') (hSupPos u (D.out x u))
     have hLog := Real.log_le_log hLPos hD
     rw [Real.log_mul (hStorPos x').ne' (hSupPos u (D.out x u)).ne',
@@ -2665,7 +2665,7 @@ noncomputable def spectralReductionToWillems {α : Type u} {X : Type v} {U : Typ
     linarith
 
 /-- **Kernel Viability Certification from Resource Reduction (`spectralReduction_sublevel_certifies_kernel`):**
-under resource neutrality `draw ≤ supply` on allowed inputs, every guarded logarithmic storage
+under resource neutrality `inRate ≤ outRate` on allowed inputs, every guarded logarithmic storage
 sublevel certifies eternal `Becoming.Viability.Kernel` via
 `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`. -/
 theorem spectralReduction_sublevel_certifies_kernel
@@ -2673,10 +2673,10 @@ theorem spectralReduction_sublevel_certifies_kernel
     (R : ResourceOrder α) (Φ : SpectralPoint R)
     (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative α R.toMulOrderedScale X U Y)
     (hStorPos : ∀ x, 0 < Φ.eval (D.storage x))
-    (hDrawPos : ∀ u y, 0 < Φ.eval (D.draw u y))
-    (hSupPos : ∀ u y, 0 < Φ.eval (D.supply u y))
+    (hDrawPos : ∀ u y, 0 < Φ.eval (D.inRate u y))
+    (hSupPos : ∀ u y, 0 < Φ.eval (D.outRate u y))
     {Allowed : X → U → Prop}
-    (hNeutral : ∀ x u, Allowed x u → R.le (D.draw u (D.out x u)) (D.supply u (D.out x u)))
+    (hNeutral : ∀ x u, Allowed x u → R.le (D.inRate u (D.out x u)) (D.outRate u (D.out x u)))
     (Bound : ℝ) {guard : X → Prop}
     (hGuard : ∀ x, Real.log (Φ.eval (D.storage x)) ≤ Bound → guard x)
     {x : X} (hx : Real.log (Φ.eval (D.storage x)) ≤ Bound) :
@@ -2686,8 +2686,8 @@ theorem spectralReduction_sublevel_certifies_kernel
   let W := spectralReductionToWillems R Φ D hStorPos hDrawPos hSupPos
   have hSupply : ∀ x₀ u, Allowed x₀ u → W.supplyRate u (W.out x₀ u) ≤ 0 := by
     intro x₀ u hA
-    change Real.log (Φ.eval (D.draw u (D.out x₀ u))) -
-        Real.log (Φ.eval (D.supply u (D.out x₀ u))) ≤ 0
+    change Real.log (Φ.eval (D.inRate u (D.out x₀ u))) -
+        Real.log (Φ.eval (D.outRate u (D.out x₀ u))) ≤ 0
     have hLe := Φ.mono (hNeutral x₀ u hA)
     have hLog := Real.log_le_log (hDrawPos u (D.out x₀ u)) hLe
     linarith

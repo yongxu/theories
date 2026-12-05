@@ -1166,7 +1166,7 @@ def build_widening_prompt(case: Mapping[str, Any], report: Mapping[str, Any]) ->
 
     if verdict.startswith("REJECTED_TAMPER:") or verdict.startswith("COMPILE_ERROR:"):
         wall = WALL_FIREWALL2_PARAM_INDEP if (
-            "独不推义" in verdict or "STRATUM3" in verdict
+            "NORMATIVE_ENTAILMENT_FORBIDDEN" in verdict or "STRATUM3" in verdict
         ) else WALL_REJECTED_TAMPER
         return {
             "wall_tag": wall,

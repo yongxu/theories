@@ -13,4 +13,4 @@
 - **Settled by Ren on 27 November 2026 ([his words](../sources/15-codex-theory-conversations/2026-11-27-cold-read-and-prototype-promotion.md)):**
   - Prototype promotion decision: approved (`"for Prototype promotion decision: yes, integrate them into main"`) and landed in `FP` (`6` disjoint `0`-axiom `L2` core modules on `leanprover/lean4:v4.30.0-rc2`, subsuming `TransferredConcernChain` inside `DownstreamConcernAndMediatedReturn` Part 1 per Rule 4 / Board Rule 9).
 - **Still pending Ren's recognition / word:**
-  - Further improvement on [`CANONICAL-MAP.md`](../theories/becoming/CANONICAL-MAP.md) after Ren's 27 November cold-read verdict (`"you have my cold read - i think still space for improvement"`).
+  - Further improvement on [`CANONICAL-MAP.md`](../theories/becoming/topics/CANONICAL-MAP.md) after Ren's 27 November cold-read verdict (`"you have my cold read - i think still space for improvement"`).

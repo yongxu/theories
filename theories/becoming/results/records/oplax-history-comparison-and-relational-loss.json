@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "With 0 axioms, Becoming.OplaxHistory proves all-n bracketing coherence and macro refinement for Span(F) chi, equates chi bijectivity with pullback preservation and universal Beck-Chevalley families, constructs emergent/C2 obstructions, and bridges Trace, CausalAbstraction, and GrammarLaws."
   },
@@ -201,15 +201,9 @@
         "Becoming.OplaxHistory.chi_bijective_iff_pullback",
         "Becoming.OplaxHistory.chi_bijective_iff_bc_all",
         "Becoming.OplaxHistory.bc_isBijective_of_chi_bij",
-        "Becoming.OplaxHistory.bc_empty_family_trivial_counterexample",
-        "Becoming.OplaxHistory.EmergentCrossSeamWitness.chiZeroToOne_not_surjective",
-        "Becoming.OplaxHistory.EmergentCrossSeamWitness.chiTwoToFour_not_surjective",
-        "Becoming.OplaxHistory.C2RelativeLossWitness.pairOrbit_universal",
-        "Becoming.OplaxHistory.C2RelativeLossWitness.c2_chi_two_to_one",
-        "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse",
         "Becoming.RelSpan.mapTrace"
       ],
-      "sha256": "5fc36cf1ad5e44259f19936abff2294baeff28263c74401a6e02ae2217a0be43"
+      "sha256": "4d440d5b7d1b78e79c07042d061a73a5dbd0a6e5521a7355e7cf8f48dddce5ab"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
@@ -269,8 +263,21 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelSpanWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OplaxHistory.bc_empty_family_trivial_counterexample",
+        "Becoming.OplaxHistory.EmergentCrossSeamWitness.chiZeroToOne_not_surjective",
+        "Becoming.OplaxHistory.EmergentCrossSeamWitness.chiTwoToFour_not_surjective",
+        "Becoming.OplaxHistory.C2RelativeLossWitness.pairOrbit_universal",
+        "Becoming.OplaxHistory.C2RelativeLossWitness.c2_chi_two_to_one",
+        "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse"
+      ],
+      "sha256": "99a3cb5cc42a15d8c727510ed6f93eecd25c91e67d622f4ab025837463c3da73"
     }
   ],
   "proof_bindings": [
@@ -294,6 +301,13 @@
       "sha256_pointer": "/source_sha256/Becoming.OplaxHistoryBridges",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelSpanWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RelSpanWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -308,6 +322,9 @@
     },
     {
       "en": "27 November 2026 (Wave 3 / ECW3): factored CausalAbstraction and PolyComposition bridges into Becoming.OplaxHistoryBridges (preserving identical Becoming.OplaxHistory.* FQNs), dropping OpenComposition, CausalAbstraction, and PolyComposition imports from Becoming.OplaxHistory. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

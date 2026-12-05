@@ -785,7 +785,7 @@ theorem w3_merge_ff_ft_breaks_trace {O : Type*} (obs : Fin 3 → O) (merge : obs
 
 open ConstructiveSynthesis.ReflectiveCapture
 open Generative
-open Becoming.ScaleIrreducibility.ContinuousMargin
+open ScaleIrreducibility.ContinuousMargin
 
 /-- Path lifting from each representative transports both reachability quantifiers in AG EF. -/
 theorem openFuture_condensation_iff {S A : Type} (dom : List S) (eqB : S → S → Bool)

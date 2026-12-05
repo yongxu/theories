@@ -12,7 +12,7 @@
 2. **“把动力学抽象成结构”必须严格拆成两种性质相反的操作：**
    - **粗粒化 / 商化（`C3_QUOTIENT`）：** 通过摘要映射 $\pi : \alpha \to S$ 折叠微观差异，把复杂过程打包成宏观名词（如“河流”“市场”“安全分”）。**必然代价：产生盲区**——凡经摘要读取者，必无法分辨被摘要合并的纤维（已证：`Kernel.Modal.merged_reads_alike`、`exactSummary_iff_fibers`）。
    - **高阶对象化 / 反射提升（`C4_REIFY`）：** 把映射 $f : A \to B$、规则 $R$ 或策略 $\pi$ 本身提升为更高阶的载体，让元动力学 $F : f \to g$ 作用于其上。这一步**未必丢信息**，但一旦闭环自指或失去外部因果穿透，**必然撞上两堵硬墙**：表达上的 Lawvere 对角不完备（已证：`Kernel.Diagonal.gap_unsaid`）与动力学上的自指锁死/判断冻结（已证：`RuleCapture`、`SymbolicFlow.Tripartite.pure_self_refit_freezes_judgment_under_drift`）。
-3. **现实—认知—语言三层统一于内在因果流：** 认知与语言不是站在现实之外的另外两套平行文法，而是生长在同一因果流内部的子系统：现实是底层耦合与耗散演化；认知是局部有界系统通过 `C3` 粗粒化 + `C2` 凝聚 + `C4` 高阶重入构建内部模型；语言是多个认知体之间对齐粗粒化结构与组合操作的公共路由协议（[SYMBOLIC-FLOW-AND-LIVE-DUALITY.md](../../theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md)）。
+3. **现实—认知—语言三层统一于内在因果流：** 认知与语言不是站在现实之外的另外两套平行文法，而是生长在同一因果流内部的子系统：现实是底层耦合与耗散演化；认知是局部有界系统通过 `C3` 粗粒化 + `C2` 凝聚 + `C4` 高阶重入构建内部模型；语言是多个认知体之间对齐粗粒化结构与组合操作的公共路由协议（[SYMBOLIC-FLOW-AND-LIVE-DUALITY.md](../../theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md)）。
 
 ---
 

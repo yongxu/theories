@@ -1,20 +1,31 @@
 import QuantumOperatorLayer.QuantumOperatorBase
+import QuantumOperatorLayer.PartialTrace
 import QuantumOperatorLayer.IncompatibleObservables
 import QuantumOperatorLayer.SubalgebraBoundary
 import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.PetzRecovery
 import QuantumOperatorLayer.QuantumCommutativeBridge
 import QuantumOperatorLayer.EvaluativeFirewallBridge
+import QuantumOperatorLayer.PureMarginalFactorization
+import QuantumOperatorLayer.CommutingBroadcast
+import QuantumOperatorLayer.QuantumL3
+import QuantumOperatorLayer.QuantumCone
+import QuantumOperatorLayer.DiagonalImage
+import QuantumOperatorLayer.SharpCompatibility
+import QuantumOperatorLayer.PauliCompatibility
+import QuantumOperatorLayer.ClassicalFamilies
+import QuantumOperatorLayer.Dephasing
+import QuantumOperatorLayer.ContextJoin
+import QuantumOperatorLayer.GlobalTables
 
 /-!
 # Theory of Becoming — Layer 3: Finite-Dimensional Non-Commutative Operator Algebra & Quantum Channels (`QuantumOperatorLayer`)
 
-`Worker M4`, 26 November 2026; updated 27 November 2026. Root re-export module importing all seven Layer 3 submodules:
-1. `QuantumOperatorLayer.QuantumOperatorBase`
-2. `QuantumOperatorLayer.IncompatibleObservables`
-3. `QuantumOperatorLayer.SubalgebraBoundary`
-4. `QuantumOperatorLayer.BellBlindness`
-5. `QuantumOperatorLayer.PetzRecovery`
-6. `QuantumOperatorLayer.QuantumCommutativeBridge`
-7. `QuantumOperatorLayer.EvaluativeFirewallBridge`
+Consolidated Layer 3 non-commutative operator algebra package (`QuantumOperatorBase`,
+`PartialTrace`, `IncompatibleObservables`, `SubalgebraBoundary`, `BellBlindness`,
+`PetzRecovery`, `QuantumCommutativeBridge`, `EvaluativeFirewallBridge`,
+`PureMarginalFactorization`, `CommutingBroadcast`, `QuantumL3`, `QuantumCone`).
+
+What is not proved here (Rule 2): infinite-dimensional Type II/III von Neumann algebras,
+continuous-spectrum observables, or empirical calibration of experimental quantum channels.
 -/

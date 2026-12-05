@@ -158,15 +158,6 @@ example : ∀ ρ σ : DensityState (Fin 2),
         (WithLp.toLp 2 (tensorPowerApply hadamardBS (fermionicState ports))) = -1 :=
   @AlgebraicCancellation.linear_optical_unitary_dpi_join
 
-example : ∀ law : Prop → Prop, law True →
-    (¬ (∀ w : ComplexityWorld, law w.vpNeVnp → w.pNeNp)) ∧
-      ¬ (∀ w : ComplexityWorld, law w.vpNeVnp → ¬ w.pNeNp) :=
-  @AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep
-
-example : ∃ w : ComplexityWorld, w.grh ∧ w.vpNeVnp ∧ BurgisserImplication w ∧
-    ¬ w.pNeNp ∧ ¬ w.npNotInPpoly :=
-  @AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean
-
 example : ∀ {F I : Type*} (semantics : F → I → Prop) (stmt : F) (i : I) (_ : semantics stmt i), ∃ a b : FormalProofArtifact F I,
     machineView.verbal a = (stmt, True) ∧ machineView.verbal b = (stmt, True) ∧
       interpretedTruth semantics i a ∧ ¬ interpretedTruth semantics i b :=

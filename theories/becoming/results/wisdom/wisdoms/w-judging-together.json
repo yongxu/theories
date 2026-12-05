@@ -46,5 +46,7 @@
     "wd-2-judging-together"
   ],
   "owner": "WD",
-  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03",
+  "register": "translation",
+  "non_canonical": true
 }

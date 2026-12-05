@@ -3,7 +3,7 @@
 > **英文副标题：** *A Dynamical Map of Emotions and Behavioral Attractors: Machine-Checked Mechanisms of Multi-Modal Cognitive Alignment, Phase-Transition Walls, and Falsifiable Neuro-Behavioral Predictions*  
 > **系列编号：** Paper 9（承接本仓库内在因果穿透基础、`OverlappingBoundaries` 止戈体系、Paper 7《演化蓝图、语言妄想与王阳明“良知”》及 Paper 8《见道与跨物种收敛猜想》）  
 > **署名与公共知识声明（`AGENTS.md` 规则 5）：** 项目共同署名与公共知识声明统一归位至 [COMMONS.md](../../COMMONS.md)，本文不另设独立署名或专有许可。  
-> **本地状态与核验声明（`AGENTS.md` 规则 7）：** 本文、配套机器核查清单（[citations.json](citations.json)）、`-O` 安全核验脚本（[verify_citations.py](verify_citations.py) · [单测](test_verify_citations.py)）、双语结构总图（[AFFECTIVE-ATTRACTORS.zh.md](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md) · [English](../../theories/becoming/AFFECTIVE-ATTRACTORS.md)）、预注册压力实验室（[RESULTS.md](../../experiments/affective-attractors-lab/RESULTS.md) · [事后归因诊断](../../experiments/affective-attractors-lab/POSTHOC-DIAGNOSTICS.md)）及跨模型同行评审记录（[companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）均仅保存于本地 Mac 工作区，未推送、未投稿、未外发。本文 §2 与 §8 锚定的全部 `29` 条核心形式定理均来自经 `Lean v4.30.0-rc2` 机检验证的 `AffectiveAttractors` 包（共 `37` 条自著定理：`AffectiveAttractorsCore.lean` `27` 条严格零公理 `[]`、`2` 条编译器生成 `.mk.injEq` 含 `propext` 已在收据单列、传递导入闭包严格零 Mathlib；`AffectiveAttractorsPhaseTransitions.lean` `10` 条标准 Mathlib 三公理 `Std 3`；`0` `sorry`、`0` 警告、`10/10` 负向／分类篡改测试 `-O` 通过，含 `9` 项正则报错断言与 `1` 项编译器助手分类测试；详见[验证溯源记录](companion/PROVENANCE.md)）。
+> **本地状态与核验声明（`AGENTS.md` 规则 7）：** 本文、配套机器核查清单（[citations.json](citations.json)）、`-O` 安全核验脚本（[verify_citations.py](verify_citations.py) · [单测](test_verify_citations.py)）、双语结构总图（[AFFECTIVE-ATTRACTORS.zh.md](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md) · [English](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.md)）、预注册压力实验室（[RESULTS.md](../../experiments/affective-attractors-lab/RESULTS.md) · [事后归因诊断](../../experiments/affective-attractors-lab/POSTHOC-DIAGNOSTICS.md)）及跨模型同行评审记录（[companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）均仅保存于本地 Mac 工作区，未推送、未投稿、未外发。本文 §2 与 §8 锚定的全部 `29` 条核心形式定理均来自经 `Lean v4.30.0-rc2` 机检验证的 `AffectiveAttractors` 包（共 `37` 条自著定理：`AffectiveAttractorsCore.lean` `27` 条严格零公理 `[]`、`2` 条编译器生成 `.mk.injEq` 含 `propext` 已在收据单列、传递导入闭包严格零 Mathlib；`AffectiveAttractorsPhaseTransitions.lean` `10` 条标准 Mathlib 三公理 `Std 3`；`0` `sorry`、`0` 警告、`10/10` 负向／分类篡改测试 `-O` 通过，含 `9` 项正则报错断言与 `1` 项编译器助手分类测试；详见[验证溯源记录](companion/PROVENANCE.md)）。
 
 ---
 
@@ -33,7 +33,7 @@
 |---|---|---|---|
 | **Stratum 1：形式数学机制** | `AffectiveAttractors` 包（`37` 条自著定理；§2 与 §8 精锚 `29` 条核心定理） | `Lean v4.30.0-rc2` 机检验证（[溯源与收据记录](companion/PROVENANCE.md)） + `--check-only` 全传递导入审计 + `10/10` `-O` 篡改测试 + [`verify_citations.py`](verify_citations.py)（强检源码 SHA-256、完整未截断签名、行号、公理谱与 §8 总表同步；正文 §1–§7 释义由跨模型同行评审复核） | Lean 定理只对其显式形式模型与前提成立；**绝不证明**真实生物脑必须实现多模路由或某离散状态机；`AffectiveValenceState` 是带显式 `repairCost` 与 `portOpen` 的形式三分见证，不替代临床心理学诊断。 |
 | **Stratum 2：可证伪科学假说与合成压力实验室** | 情绪与行为吸引子映射假说 M（§3）、文献正反对勘（§4）、神经—行为可证伪预言 `F1–F6`（§5）、`affective-attractors-lab` `v1.1.0`/`v2.0.0` 及事后归因诊断（§6）、AI 功能同构工程假说（§7.1） | 独立于情绪词的先验结构操作定义、预注册 `FREEZE-SPEC.json` 哈希时序、明确数值等价界限与控制臂、正反文献并列与 `tools/daoli.py` 防火墙一锁（`NEVER_CERTIFIED_BY_FINITE_LOGS`） | 明确标定为**待实证检验的科学假说**与**合成机制压力测试**；拒绝 1-to-1 脑区“情绪指纹”本质论，亦不拿合成仿真或事后诊断冒充生物实测。 |
-| **Stratum 3 & 正交平面** | 敞开伦理方向 `生生`（§7.2）与三阶古典对照（[`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md) §5） | 公开反思、严格遵守 Tier 1 Lean → Tier 2 受控释义 → Tier 3 非规范文言简铭，受防火墙二（`E6.2`，含 `¬ Target v₀`）硬隔离 | 绝不从生物演化情绪、形式反例或动力学稳定性偷渡“应当”；不宣称形式定理证明了某项具体生物演化史。 |
+| **Stratum 3 & 正交平面** | 敞开伦理方向 `生生`（§7.2）与三阶古典对照（[`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md) §5） | 公开反思、严格遵守 Tier 1 Lean → Tier 2 受控释义 → Tier 3 非规范文言简铭，受防火墙二（`E6.2`，含 `¬ Target v₀`）硬隔离 | 绝不从生物演化情绪、形式反例或动力学稳定性偷渡“应当”；不宣称形式定理证明了某项具体生物演化史。 |
 
 ---
 
@@ -140,7 +140,7 @@
 3. **外生扰动识别的双边跨伙伴响应增益乘积（Exogenously Identified Dyadic Cross-Gain $\hat{\gamma}_{A\leftarrow B}\hat{\gamma}_{B\leftarrow A}$）**：通过在独立标定轮注入随机有界外生微扰（而非仅做被动耦合序列自回归）测得的一阶跨伙伴响应斜率乘积，与结局测试轮严格分离；
 4. **独立界定的生态共存半径与探测余裕**：仅由重复共现、退出成本、非行为互赖与对称易损性预先界定共存半径，由实验操控的资源储备／时间成本比预先界定探测余裕。
 
-六大情绪与行为吸引子族（储备早警、边界止戈、信任内疚滞后、痛痒关切半径、玩耍好奇探针、代理成瘾自蔽）的**活态 vs. 死锁态**对照及可视化相图已同步建档于双语总图 [`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/AFFECTIVE-ATTRACTORS.zh.md)（§1–§2）。
+六大情绪与行为吸引子族（储备早警、边界止戈、信任内疚滞后、痛痒关切半径、玩耍好奇探针、代理成瘾自蔽）的**活态 vs. 死锁态**对照及可视化相图已同步建档于双语总图 [`AFFECTIVE-ATTRACTORS.zh.md`](../../theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md)（§1–§2）。
 
 ---
 

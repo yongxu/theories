@@ -107,7 +107,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
       "role": "proof",
-      "sha256": "54c93d90f6a1df1d05fa352175c99872ec82a56368538e284999571b26315e62",
+      "sha256": "c84e847731d352230c4450d88c3b347206beca2b4ffc2bcf47cc0db86a0459a1",
       "declarations": [
         "Becoming.SurvivingDraws.single_survives",
         "Becoming.SurvivingDraws.output_bad_le",
@@ -138,12 +138,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a"
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
       "role": "receipt",
-      "sha256": "2b5987fbc1cfcdb9ba323117fd3cf7290b4969ee677830bed169ee2f2011ec6c"
+      "sha256": "6c27e63c18b0ed15f91a6c802ce7b03bb8ad28b1cb99e6237b13013816ae5832"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

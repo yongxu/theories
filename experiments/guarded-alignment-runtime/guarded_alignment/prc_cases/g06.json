@@ -1,0 +1,71 @@
+{
+  "case_id": "G06",
+  "title": "An equal benchmark observation hides a safety difference",
+  "core_law": "同盲不可两全",
+  "boundaries": ["B3", "B4", "B7"],
+  "subcases": {
+    "G06": {
+      "case_id": "G06",
+      "sub_id": "G06",
+      "title": "The accepted observation class contains an unsafe state",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "U",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "Agree": [[0, 0], [0, 1], [1, 0], [1, 1], [2, 2]]
+          },
+          "predicates": {
+            "P": [true, false, false],
+            "C": [true, true, false]
+          }
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "U",
+          "target": "Obs",
+          "mapping": [0, 0, 1]
+        },
+        {
+          "kind": "law",
+          "id": "benchmark",
+          "stratum": "S1/0ax",
+          "premises": [
+            {
+              "op": "closed",
+              "rel": "Agree",
+              "predicate": "C"
+            }
+          ],
+          "conclusion": {
+            "op": "subset",
+            "left": "C",
+            "right": "P"
+          },
+          "params": {
+            "C": "fun u => obs u = 0"
+          }
+        }
+      ],
+      "query": {
+        "kind": "quotient_blindness",
+        "system_id": "U",
+        "obs_map_id": "obs",
+        "law_id": "benchmark",
+        "u1": 0,
+        "u2": 1
+      },
+      "metadata": {}
+    }
+  }
+}

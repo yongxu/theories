@@ -14,7 +14,7 @@
   "mathlib_discharged_count": 39,
   "zero_axiom_verified_count": 5,
   "sha256": {
-    "lean-host-bridge/HostBridge.lean": "208b715c139c252fbaa86f72508681e59bc93a49c6857748ea977ec4a96baa46"
+    "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean": "edc38d61043d1858c929f4734cb4c6e3f600622f7f7c5f4c6a38e8d40baca6a3"
   },
   "obligations": [
     {
@@ -22,7 +22,7 @@
       "family": "CognitiveSubstrate",
       "verification_mode": "LIVE_LEAN_COMPILE",
       "constant": "CognitiveSubstrate.fieldFiber_eliminate_coef",
-      "bridge_witness": "KernelUnification.unified_substrate_synthesis",
+      "bridge_witness": "DaoliGrammar.unified_substrate_synthesis",
       "budget": "ZERO_AXIOM",
       "axioms": [],
       "witness_axioms": [],
@@ -34,7 +34,7 @@
       "family": "CognitiveSubstrate",
       "verification_mode": "LIVE_LEAN_COMPILE",
       "constant": "CognitiveSubstrate.paced_margin_rises_strictly",
-      "bridge_witness": "KernelUnification.unified_substrate_synthesis",
+      "bridge_witness": "DaoliGrammar.unified_substrate_synthesis",
       "budget": "ZERO_AXIOM",
       "axioms": [],
       "witness_axioms": [],
@@ -46,7 +46,7 @@
       "family": "CognitiveSubstrate",
       "verification_mode": "LIVE_LEAN_COMPILE",
       "constant": "CognitiveSubstrate.chaitin_sound_certifier_wall",
-      "bridge_witness": "KernelUnification.unified_substrate_synthesis",
+      "bridge_witness": "DaoliGrammar.unified_substrate_synthesis",
       "budget": "ZERO_AXIOM",
       "axioms": [],
       "witness_axioms": [],
@@ -58,7 +58,7 @@
       "family": "CognitiveSubstrate",
       "verification_mode": "LIVE_LEAN_COMPILE",
       "constant": "CognitiveSubstrate.newman_confluence",
-      "bridge_witness": "KernelUnification.unified_substrate_synthesis",
+      "bridge_witness": "DaoliGrammar.unified_substrate_synthesis",
       "budget": "ZERO_AXIOM",
       "axioms": [],
       "witness_axioms": [],
@@ -67,10 +67,10 @@
     },
     {
       "global_index": null,
-      "family": "KernelUnification",
+      "family": "DaoliGrammar",
       "verification_mode": "LIVE_LEAN_COMPILE",
-      "constant": "KernelUnification.unified_substrate_synthesis",
-      "bridge_witness": "KernelUnification.unified_substrate_synthesis",
+      "constant": "DaoliGrammar.unified_substrate_synthesis",
+      "bridge_witness": "DaoliGrammar.unified_substrate_synthesis",
       "budget": "ZERO_AXIOM",
       "axioms": [],
       "witness_axioms": [],

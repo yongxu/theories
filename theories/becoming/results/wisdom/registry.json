@@ -1175,7 +1175,8 @@
   "caribbean",
   "central-asian",
   "himalayan",
-  "lineage"
+  "lineage",
+  "rosetta"
  ],
  "formal_systems": [
   "formal/lean4",

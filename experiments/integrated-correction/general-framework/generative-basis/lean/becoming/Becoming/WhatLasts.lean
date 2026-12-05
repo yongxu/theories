@@ -1035,7 +1035,7 @@ theorem sharers_giving_join_forward {L : Flow F C} {W : Web F C} {members : List
 theorem last_from_other [DecidableEq F] {R : F → F → Prop} :
     ∀ {g f : F}, «及» R g f → g ≠ f → ∃ x, «所闭» R g x ∧ x ≠ f ∧ R x f
   | _, _, .one r, apart => ⟨_, «所闭之自反» _ _, apart, r⟩
-  | g, f, @«及».more _ _ _ y _ r rest, apart =>
+  | g, f, .more (y := y) r rest, apart =>
     if same : y = f then ⟨g, «所闭之自反» _ g, apart, same ▸ r⟩
     else match last_from_other rest same with
       | ⟨x, reached, other, last⟩ => ⟨x, «所闭之传递» («缘在所闭» r) reached, other, last⟩
@@ -1044,7 +1044,7 @@ theorem last_from_other [DecidableEq F] {R : F → F → Prop} :
 theorem first_to_other [DecidableEq F] {R : F → F → Prop} :
     ∀ {g f : F}, «及» R g f → g ≠ f → ∃ x, R g x ∧ x ≠ g ∧ «所闭» R x f
   | _, _, .one r, apart => ⟨_, r, fun same => apart same.symm, «所闭之自反» _ _⟩
-  | g, _, @«及».more _ _ _ y _ r rest, apart =>
+  | g, _, .more (y := y) r rest, apart =>
     if same : y = g then
       match first_to_other rest (fun yf => apart (same ▸ yf)) with
       | ⟨x, step, other, reach⟩ => ⟨x, same ▸ step, same ▸ other, reach⟩

@@ -21100,10 +21100,10 @@ Output→input: conditioning-by-restriction, free-energy-bounds-surprisal, gener
 
 ## 454. The free-energy principle in the theory, on one page (UE20)
 
-UE16 to UE19 stated the free-energy principle's quantities and claims in the theory and forbade four statements of its literature. UE20 gathers them for readers from that literature on [one page](../../../../theories/becoming/FREE-ENERGY-PRINCIPLE.md), as the last item of the plan for the principle as an integral part of the theory ([plan](development/ue-unified-explanation/FEP-INTEGRATION.md)).
+UE16 to UE19 stated the free-energy principle's quantities and claims in the theory and forbade four statements of its literature. UE20 gathers them for readers from that literature on [one page](../../../../theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md), as the last item of the plan for the principle as an integral part of the theory ([plan](development/ue-unified-explanation/FEP-INTEGRATION.md)).
 
 ```text
-Result(s): none new; the page theories/becoming/FREE-ENERGY-PRINCIPLE.md, documents only, with no Lean and no record.
+Result(s): none new; the page theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md, documents only, with no Lean and no record.
 Delta: (1) claim by claim: belief, surprisal, variational and expected free energy, the Markov blanket, self-evidencing,
        the existence claim and the habit, each with its home section, standing and relation, and the statements of the
        literature forbidden or graded.

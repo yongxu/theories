@@ -1,12 +1,12 @@
 # `CGG v4.0`：统一数学底座（选项 B 综合架构说明）
 
-**选项 B 核心成果**：在严格保持 `Init`-only `0`-公理（`[]`）与零 Mathlib 导入的前提下，完成三项核心基础设施的构造与机器验证：（1）通过 [`KernelUnification.lean`](lean-unification/KernelUnification.lean) 将 `CGG1`（`CognitiveGrammar`）、`CGG2`（`CognitiveSubstrate`）、`CGG3`（`CognitiveGrammarAlignment`）与 `Becoming.Kernel` 向下折叠为单一规范关联底座；（2）在 `CognitiveSubstrate` 内新增 `SemiringFieldFiber` 与 `ComputationFiber` 攻克 `W_OTHER` 与离散组合/合流/催化墙；（3）构建与 `0`-公理内核严格隔离的**双模自动化 Mathlib 宿主桥**（`Std 3`）并在 `FullSet 125` 基准上将全图覆盖率推进至 **`117/125`（`93.6%`）**（其中纯 `0`-公理吸收 **`78/125` / `62.4%`**，Mathlib 宿主桥接 **`39/125` / `31.2%`**，诚实残余见证 **`8/125` / `6.4%`**）。
+**选项 B 核心成果**：在严格保持 `Init`-only `0`-公理（`[]`）与零 Mathlib 导入的前提下，完成三项核心基础设施的构造与机器验证：（1）通过 [`KernelUnification.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) 将 `CGG1`（`CognitiveGrammar`）、`CGG2`（`CognitiveSubstrate`）、`CGG3`（`CognitiveGrammarAlignment`）与 `Becoming.Kernel` 向下折叠为单一规范关联底座；（2）在 `CognitiveSubstrate` 内新增 `SemiringFieldFiber` 与 `ComputationFiber` 攻克 `W_OTHER` 与离散组合/合流/催化墙；（3）构建与 `0`-公理内核严格隔离的**双模自动化 Mathlib 宿主桥**（`Std 3`）并在 `FullSet 125` 基准上将全图覆盖率推进至 **`117/125`（`93.6%`）**（其中纯 `0`-公理吸收 **`78/125` / `62.4%`**，Mathlib 宿主桥接 **`39/125` / `31.2%`**，诚实残余见证 **`8/125` / `6.4%`**）。
 
 ---
 
 ## 一、向下大折叠：`KernelUnification.lean`（严格 `0` 公理、零 Mathlib）
 
-实现于 [`lean-unification/KernelUnification.lean`](lean-unification/KernelUnification.lean)，由 [`lean-unification/verify_unification.py`](lean-unification/verify_unification.py) 在 `LEAN_PATH` 物理排除 Mathlib 的环境中实测审计（遍历 `2,173` 条传递导入，`mathlib_leaks = []`）：
+实现于 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean)，由 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py) 在 `LEAN_PATH` 物理排除 Mathlib 的环境中实测审计（遍历 `2,173` 条传递导入，`mathlib_leaks = []`）：
 
 1. **三向精确同构至 `Becoming.Kernel.DissipativeOpen.OrderedScale`**：
    - `cgg2ToKernel` / `kernelToCgg2`（定义相等 `rfl`：`cgg2_kernel_roundtrip`、`kernel_cgg2_roundtrip`）以及 `cgg2_natAdd_eq_kernel_natOrderedScale`（`rfl`）证明 `CGG2.ValueBase` 与内核 `OrderedScale` 同一体。
@@ -24,16 +24,16 @@
 
 ## 二、纯 `0`-公理底座扩展：`SemiringFieldFiber` 与 `ComputationFiber`
 
-[`CognitiveSubstrate`](lean/CognitiveSubstrate.lean) 从 `420` 条声明扩展至 **`710` 条声明、`211` 条定理、`58/58` 项旗舰（严格 `0` 公理 `[]`）**：
+[`CognitiveSubstrate`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) 从 `420` 条声明扩展至 **`710` 条声明、`211` 条定理、`58/58` 项旗舰（严格 `0` 公理 `[]`）**：
 
-- **[`SemiringFieldFiber.lean`](lean/CognitiveSubstrate/SemiringFieldFiber.lean)**：定义双运算 `SemiringFiber V`（双投射 `toAddBase` / `toMulBase`）与 `FieldFiber F`，构造 `natSemiringFiber` 与 `gf2Field`，证明幂等基不可能是域（`idempotent_base_cannot_be_field`）、高斯主元消元（`fieldFiber_eliminate_coef` `#012`）、分数序比例上升（`SharePair` / `paced_margin_rises_strictly` `#022`）及三角数配对单射（`tri_twice` `#093`、`pairCode_inj` `#094`）。内置纯结构归纳算术引理绕开 `Init` 内的 `propext` 污染。
-- **[`ComputationFiber.lean`](lean/CognitiveSubstrate/ComputationFiber.lean)**：定义燃料索引通用求值（`FuelFamily` / `universal_invariance` / `chaitin_sound_certifier_wall`）、列表去重唯一性（`distinct_dedupNat` `#092`、`distinct_append_flatMap` `#072`）、良基局部合流引理（`newman_confluence` `#007`）与催化分支规模上界（`catalytic_branching_power_le` `#018`）。
+- **[`SemiringFieldFiber.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean)**：定义双运算 `SemiringFiber V`（双投射 `toAddBase` / `toMulBase`）与 `FieldFiber F`，构造 `natSemiringFiber` 与 `gf2Field`，证明幂等基不可能是域（`idempotent_base_cannot_be_field`）、高斯主元消元（`fieldFiber_eliminate_coef` `#012`）、分数序比例上升（`SharePair` / `paced_margin_rises_strictly` `#022`）及三角数配对单射（`tri_twice` `#093`、`pairCode_inj` `#094`）。内置纯结构归纳算术引理绕开 `Init` 内的 `propext` 污染。
+- **[`ComputationFiber.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean)**：定义燃料索引通用求值（`FuelFamily` / `universal_invariance` / `chaitin_sound_certifier_wall`）、列表去重唯一性（`distinct_dedupNat` `#092`、`distinct_append_flatMap` `#072`）、良基局部合流引理（`newman_confluence` `#007`）与催化分支规模上界（`catalytic_branching_power_le` `#018`）。
 
 ---
 
 ## 三、双模自动化 Mathlib 宿主桥（`Std 3` 防火墙隔离边界）
 
-实现于 [`lean-host-bridge/HostBridge.lean`](lean-host-bridge/HostBridge.lean)、[`mathlib_host_bridge.py`](mathlib_host_bridge.py) 与 [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)：
+实现于 [`../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean)、[`mathlib_host_bridge.py`](mathlib_host_bridge.py) 与 [`test_mathlib_host_bridge.py`](test_mathlib_host_bridge.py)：
 
 - **`HostBridge.lean` 核心桥接定理**（`28` 条宿主声明，实测公理严格落入 `{propext, Classical.choice, Quot.sound}`）：
   - `realValueBase`（直接取自 `KernelUnification.kernelToCgg2 OperationalSpace.realOrderedScale`）、`realFieldFiber`、`real_not_idempotent` 与 `real_field_eliminate_coef`。

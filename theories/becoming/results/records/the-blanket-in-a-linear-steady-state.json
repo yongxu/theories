@@ -463,20 +463,20 @@
       "sha256": "38e9b31ee0a288198791b787765ac05adc8a14747e14ac1384b4d131fc818bfc"
     },
     {
-      "path": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+      "path": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
       "role": "integration",
-      "sha256": "f4b0fbaf273cf40a52f7f12e064b7fa812eba080bf7c555cf85b461f738972bb"
+      "sha256": "173f2c09fc920e14683cf1952a05ca48e08973a15ff90913bfbad39b61a777ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "role": "receipt",
-      "sha256": "2add9de437148bb0f3f8503858ff63980f66471dd36cdf30df935a600d0cb1aa",
+      "sha256": "f92a13bed7c1ef7ef9c3b6c1a2785f061356e9c7b11f7b8483babe4842cc2402",
       "declarations": []
     }
   ],
