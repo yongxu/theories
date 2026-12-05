@@ -1,6 +1,6 @@
 # Lightweight Runtime Verification, Sub-10 µs WASM Engine & Deferred Model-Training Predictions (`PP7 v2`)
 
-- **Board Row:** [`PP7`](../../_process/board/rows/PP7.md) (`order: 160`)
+- **Board Row:** [`PP7`](../../_process/BECOMING-WORKBOARD.md) (`order: 160`)
 - **Source Directive:** [`2026-12-04-lightweight-runtime-prediction-paper.md`](../../sources/15-codex-theory-conversations/2026-12-04-lightweight-runtime-prediction-paper.md)
 - **Status:** `NON_TRAINING_VERIFIED_MODEL_TRAINING_DEFERRED` · `DEFERRED_PREDICTION_ONLY` · `NEVER_CERTIFIED_BY_FINITE_LOGS`
 
