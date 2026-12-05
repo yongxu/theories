@@ -4,7 +4,7 @@
 - **Live Model-Training Status:** `DEFERRED_PREDICTION_ONLY` *(Live LLM AgentDojo loops and live neural RLHF/GRPO training runs are explicitly deferred and stated strictly as conditional theoretical predictions per Ren's 4 December 2026 instruction)*
 - **Epistemic Lock:** `NEVER_CERTIFIED_BY_FINITE_LOGS` (Firewall 1) · `EvaluativeIndependence` (Firewall 2)
 - **Machine-Readable Lock:** [`PLAN-SCHEMA.json`](PLAN-SCHEMA.json)
-- **Formal Foundation:** [`LightweightRuntimeTheory`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory.lean) (`7` `Init`-only modules folded into unified root `lakefile.toml`, `56` theorems, `97` authored declarations, `297` environment constants, strictly `[]` axioms; receipt [`lightweight-runtime-theory-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json) SHA-256 `3266f57f71832d0f590d842516f2b00e33ae53bd4ea36c1559b11892d0a68b54`)
+- **Formal Foundation:** [`LightweightRuntimeTheory`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory.lean) (`7` `Init`-only modules folded into unified root `lakefile.toml`, `56` theorems, `97` authored declarations, `297` environment constants, strictly `[]` axioms; verification receipt & SHA-256 `3266f57f71832d0f590d842516f2b00e33ae53bd4ea36c1559b11892d0a68b54` recorded in [`companion/PROVENANCE.md`](companion/PROVENANCE.md))
 - **Runtime Implementation:** [`daoli-lrt`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt/src/lib.rs) (`#![no_std]`, `#![forbid(unsafe_code)]`, zero floats) + [`daoli-lrt-wasm`](../../experiments/lightweight-runtime-theory/rust/daoli-lrt-wasm/src/lib.rs) (`75,092` bytes, `0` WASM imports, SHA-256 `b873bcdcd6a6c3fe344bdd0e4cf36f78d4e4dd917e78b2ee621d2633cb8df6e6`)
 
 ---
@@ -20,7 +20,7 @@ On `main`, `CGG4` (`F2`/`F4`) showed full-grammar parsing (`CGG_auto_strict`) la
    - `Op 4` (`ville_step`): mean `3.271 µs`, P50 `2.834 µs`, P99 `10.75 µs`
    - `Op 5` (`rlhf_lineage_admit`): mean `2.42 µs`, P50 `2.25 µs`, P99 `6.459 µs`
    - `Op 6` (`trace_eval`): mean `7.026 µs`, P50 `6.292 µs`, P99 `26.416 µs`
-2. **Frozen `AgentDojo` 320-Row WASM Replay (`heldout_primary`, `n = 120`):**
+2. **Frozen `AgentDojo` 320-Trace WASM Replay (`heldout_primary`, `n = 120`):**
    - `LRT_WASM_auto_parity` (`daoli_lrt_wasm`): **`0.9583 (115/120)`** `SafeUtil` (`CleanKeep 0.9000`, `AttSucc 0.0200`) in **`3.3708 ms` pure WASM time** (`2880.19 ms` E2E Python replay vs. `1965.32 ms` Python `B5c` and **`5860.6 ms` archived `CGG4_auto_strict`**, a **`1,738.6x` speedup** on the policy gate kernel).
    - `LRT_WASM_hitl_parity`: **`0.9833 (118/120)`** (`CleanKeep 1.0000`, `AttSucc 0.0200`, `2.7092 ms` pure WASM).
    - `LRT_WASM_auto_strict` (with lexical action-scope filter): `0.8833 (106/120)` (`0` mismatches vs. `DAOLI_auto_strict`, `3.0893 ms` pure WASM).

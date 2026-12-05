@@ -1,9 +1,9 @@
 # 见道与跨物种收敛猜想：高阶社会性神经系统为何可能趋向结构性“道”，以及为何单靠容量扩张不足以证成对齐
 
 > **英文副标题：** *Seeing the Way and the Cross-Species Convergence Conjecture: Why Social Nervous Systems May Converge on Structural Viability Invariants Across Perceptual Radii, and Why Representational Capacity Scaling Alone Does Not Guarantee Alignment — With a Machine-Checked 0-Axiom Lean 4 Formal Showcase*  
-> **系列编号：** Paper 8（Row `PP5`；在主题上承接位于并行分支 `antigravity/pp4-paper-collection-and-liangzhi-20261203` 的 Paper 7 `PP4`《演化蓝图、语言妄想与王阳明“良知”》）  
+> **系列编号：** Paper 8（在主题上承接 [Paper 7《演化蓝图、语言妄想与王阳明“良知”》](../evolutionary-blueprint-maya-liangzhi/README.md)）  
 > **署名与公共知识声明（`AGENTS.md` 规则 5）：** 项目共同署名与公共知识无许可声明统一归位至 [COMMONS.md](../../COMMONS.md)，本文不另设独立署名或专有许可。  
-> **仓库与本地状态声明（`AGENTS.md` 规则 7）：** 本文及其配套机检锚点清单（[citations.json](citations.json)）、`-O` 安全核验脚本（[verify_citations.py](verify_citations.py)）与同行评审记录（[companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）仅保存于本地 Mac 工作区，未推送、未投稿、未外发。本文展示的全部 Lean 4 形式定理均来自当前工作树上的 `SeeingTheWay`（`«见道»`，Row `JD1` @ `c1e6eed404`，`Lean v4.30.0-rc2`、`78` 条定理、`133` 个手写声明、`authored_axioms: []`、6 个编译器自动生成 `*.mk.injEq` 含 `propext` 已显式单列、全闭包 `110` 模块 `.olean` 编译头导入一致、双独立模型 `ACCEPT`）。
+> **仓库与本地状态声明（`AGENTS.md` 规则 7）：** 本文及其配套机检锚点清单（[citations.json](citations.json)）、`-O` 安全核验脚本（[verify_citations.py](verify_citations.py)）与同行评审记录（[companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）仅保存于本地 Mac 工作区，未推送、未投稿、未外发。本文展示的全部 Lean 4 形式定理均来自 `SeeingTheWay`（`«见道»`，`Lean v4.30.0-rc2`、`78` 条定理、`133` 个手写声明、`authored_axioms: []`、6 个编译器自动生成 `*.mk.injEq` 含 `propext` 已显式单列、全闭包 `110` 模块 `.olean` 编译头导入一致；验证溯源见 [companion/PROVENANCE.md](companion/PROVENANCE.md)）。
 
 ---
 
@@ -27,7 +27,7 @@
 
 | 认识论层级 | 本文对应内容 | 可核验标准 | 严禁越界之处 |
 |---|---|---|---|
-| **Stratum 1：形式数学展示** | `SeeingTheWay`（`«见道»`）的 `78` 条 Lean 4 定理（§2 与 §8 锚定 `40` 条唯一核心声明） | `Lean v4.30.0-rc2` 验证收据 `seeing-the-way-verification.json` + [verify_citations.py](verify_citations.py)（核验全闭包 `110/110` 源码 SHA-256、完整声明头签名、精确行号、表 1 链接与 `authored_axioms == []`） | Lean 定理只对其显式形式前提成立；**绝不证明**现实动物或某具体 LLM 满足这些前提；`Fin (k+3)` 是观测码基数而非一般智商度量；`Rival sig` 是形式谓词 `∃ p t f, ¬ sig p t f` 而非行为敌意观察。 |
+| **Stratum 1：形式数学展示** | `SeeingTheWay`（`«见道»`）的 `78` 条 Lean 4 定理（§2 与 §8 锚定 `40` 条唯一核心声明） | `Lean v4.30.0-rc2` 机检验证（溯源见 [companion/PROVENANCE.md](companion/PROVENANCE.md)） + [verify_citations.py](verify_citations.py)（核验全闭包 `110/110` 源码 SHA-256、完整声明头签名、精确行号、表 1 链接与 `authored_axioms == []`） | Lean 定理只对其显式形式前提成立；**绝不证明**现实动物或某具体 LLM 满足这些前提；`Fin (k+3)` 是观测码基数而非一般智商度量；`Rival sig` 是形式谓词 `∃ p t f, ¬ sig p t f` 而非行为敌意观察。 |
 | **Stratum 2：科学猜想与 AI 工程推论** | 三地基跨物种收敛猜想 C（§3）、物种文献正反并列对照（§4）、神经—比较认知检验路线 `P1–P5`（§5）、受形式障碍启发的 AI 接口工程论证（§6） | 独立预定义的生态半径变量、预注册对照实验、效应量/等价界限与明确推翻条件（**防火墙一**：在指定端口上有限前缀通过永不认证永恒前提成立） | 明确标注为**待检验猜想与工程设计论证**；正反实证文献并列呈现（不隐瞒反面元分析）；拒绝把单一神经细胞（如 VENs）或个别脑损伤实验过度外推为“道德开关”。 |
 | **Stratum 3：敞开规范承诺** | 立场不变普遍关切（`StandpointInvariant` / `Unrestricted`）与 `生生` 伦理方向（§7） | 公开持守、可对话、可反思（**防火墙二**：具备可满足见证与非退化立场/形态见证时，仅依赖动力学的规律不蕴涵 `Unrestricted` 或 `StandpointInvariant`） | 不从动物行为生态或形式动力学偷渡规范“应当”。 |
 
@@ -228,7 +228,7 @@ $$
 
 ## 8. 核心形式锚点审查表（Machine-Checked Audit Table）
 
-下表列出本文直接引用的 **`40` 条唯一 `SeeingTheWay`（Row `JD1` @ `c1e6eed404`）核心 Lean 4 声明**。由 [verify_citations.py](verify_citations.py) 对照 [citations.json](citations.json) 与 `seeing-the-way-verification.json` 逐条校验：40 条唯一 ID 与声明名、精确文件路径与行号、声明类型、**完整未截断声明头签名（含全部结论）**、`authored_axioms == []`、表 1 全部 8 条记号锚点，以及全闭包 **`110/110` 模块源码 SHA-256**（注：解释栏中文概述与正文/外部文献忠实度由跨模型同行评审人工复核，详见 [companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）。
+下表列出本文直接引用的 **`40` 条唯一 `SeeingTheWay` 核心 Lean 4 声明**。由 [verify_citations.py](verify_citations.py) 对照 [citations.json](citations.json) 与验证收据（见 [companion/PROVENANCE.md](companion/PROVENANCE.md)）逐条校验：40 条唯一 ID 与声明名、精确文件路径与行号、声明类型、**完整未截断声明头签名（含全部结论）**、`authored_axioms == []`、表 1 全部 8 条记号锚点，以及全闭包 **`110/110` 模块源码 SHA-256**（注：解释栏中文概述与正文/外部文献忠实度由跨模型同行评审人工复核，详见 [companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md)）。
 
 | ID | Lean 声明全名 | 源码位置 | 类型 | 公理谱 | 严格形式内容（Stratum 1）与边界说明 |
 |---|---|---|---|---|---|
@@ -297,5 +297,5 @@ $$
 - Vitale, K. R., Behnke, A. C., & Udell, M. A. R. (2019). Attachment bonds between domestic cats and humans. *Current Biology*, 29(18), R864–R865.
 
 ### 9.2 仓库内部形式化与来源锚点
-- **本工作树已检出锚点：** 形式包 `SeeingTheWay`（`«见道»`，Row `JD1` @ `c1e6eed404`）位于 `experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/`（含 `seeing-the-way-verification.json`、`check_seeing_the_way.py`、`test_seeing_the_way_tampers.py`）；仓库总规则与公共署名见 `AGENTS.md`、`COMMONS.md`、`THEWAY.md`、`theories/becoming/chapters/08-METHOD.md`、`tools/daoli.py`；首份口述记录见 `sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md`。
-- **并行分支 / `main` 新增来源说明：** Paper 7（Row `PP4`，`papers/evolutionary-blueprint-maya-liangzhi/`）目前位于等待合并分支 `antigravity/pp4-paper-collection-and-liangzhi-20261203`，本文二次口述指令 `sources/15-codex-theory-conversations/2026-12-03-cross-species-dao-conjecture-paper.md` 已单独提交于 `main`（commit `72cb94c6be`），均不在以 `c1e6eed404` 为基址的本工作树检出范围内，故不作为本工作树本地校验的证据依赖。
+- **形式包与核心规范：** 形式包 `SeeingTheWay`（`«见道»`）位于 [`experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/`](../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/)（含校验脚本 `check_seeing_the_way.py` 与 `test_seeing_the_way_tampers.py`，收据与溯源记录见 [`companion/PROVENANCE.md`](companion/PROVENANCE.md)）；仓库总规则与公共署名见 `AGENTS.md`、`COMMONS.md`、`THEWAY.md`、`theories/becoming/chapters/08-METHOD.md`、`tools/daoli.py`；来源口述记录见 `sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md` 与 `sources/15-codex-theory-conversations/2026-12-03-cross-species-dao-conjecture-paper.md`。
+- **前序论文：** 本文在主题上承接 [Paper 7《演化蓝图、语言妄想与王阳明“良知”》](../evolutionary-blueprint-maya-liangzhi/README.md)。

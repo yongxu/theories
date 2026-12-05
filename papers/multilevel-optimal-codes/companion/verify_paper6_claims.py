@@ -44,9 +44,19 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-import pypdf
+
+try:
+    import pypdf
+except ImportError:
+    pypdf = None
 
 sys.dont_write_bytecode = True
+
+_REPO_ROOT_FOR_IMPORT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT_FOR_IMPORT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT_FOR_IMPORT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 
 EXPECTED_PUB_ARTIFACTS = frozenset({
     "papers/multilevel-optimal-codes/figures/fig1_decoupling_phase_and_lockin.svg",
@@ -57,25 +67,36 @@ EXPECTED_PUB_ARTIFACTS = frozenset({
 })
 
 APPROVED_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
-ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
+ZERO_AXIOM_MODULES = frozenset({
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
+    "MultiLevelCodes.Learning",
+})
 KNOWN_MODULE_NAMES = frozenset({
     "MultiLevelCodes",
     "MultiLevelCodes.Core",
+    "MultiLevelCodes.CoreTheory",
+    "MultiLevelCodes.CoreWitnesses",
     "MultiLevelCodes.Learning",
     "MultiLevelCodes.Dynamics",
+    "MultiLevelCodes.DynamicsTheory",
+    "MultiLevelCodes.DynamicsWitnesses",
     "Becoming.Joining",
     "Becoming.Kernel.Modal",
     "Becoming.SharedCodes",
     "Becoming.PerformativeRecognition",
     "Becoming.EvaluativeIndependence",
     "Becoming.ScaleIrreducibility",
+    "ScaleIrreducibility",
+    "OpenOntology",
     "OpenOntology.Core",
 })
 FORBIDDEN_LEAN_TOKENS_RE = re.compile(
     r"\b(sorry|admit|axiom|native_decide|unsafe|lemma|class|opaque|private|implemented_by)\b"
 )
 BACKTICK_QUAL_RE = re.compile(
-    r"`((?:MultiLevelCodes|Becoming|OpenOntology)(?:\.[A-Za-z0-9_.']+)?)`"
+    r"`((?:MultiLevelCodes|Becoming|OpenOntology|ScaleIrreducibility)(?:\.[A-Za-z0-9_.']+)?)`"
 )
 DECL_DEF_RE = re.compile(
     r"^\s*(?:@\[[^\]]+\]\s*)*(?:noncomputable\s+)?(theorem|def|structure|inductive|abbrev)\s+([A-Za-z0-9_.']+)(?:\s|:|\{|\[|\(|$)"
@@ -211,58 +232,23 @@ def recompute_mc4_verdicts(mc4_data: dict) -> list[dict[str, object]]:
 
 def strip_lean_comments_and_strings(source: str) -> str:
     """Strip Lean comments and string literals without bare assert."""
-    out: list[str] = []
-    i, n, depth, quoted = 0, len(source), 0, False
-    while i < n:
-        ch, pair = source[i], source[i : i + 2]
-        if depth > 0:
-            if pair == "/-":
-                depth += 1
-                out.append("  ")
-                i += 2
-            elif pair == "-/":
-                depth -= 1
-                out.append("  ")
-                i += 2
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif quoted:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            else:
-                quoted = ch != '"'
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-        elif pair == "/-":
-            depth = 1
-            out.append("  ")
-            i += 2
-        elif pair == "--":
-            while i < n and source[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif ch == '"':
-            quoted = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
+    return paperkit_lean.mask(source, mask_strings=True)
 
 
 def parse_lean_declarations(module: str, source_text: str) -> dict[str, tuple[str, int]]:
     """Parse top-level authored declarations `(qualified_id -> (kind, 1-based line))`."""
     cleaned = strip_lean_comments_and_strings(source_text)
+    parsed_ns = paperkit_lean.parse_lean_file_decls(source_text)
     parsed: dict[str, tuple[str, int]] = {}
     for idx, line in enumerate(cleaned.splitlines(), 1):
         m = DECL_DEF_RE.match(line)
         if not m:
             continue
         kind, raw_name = m.group(1), m.group(2)
-        qid = raw_name if raw_name.startswith(module + ".") else f"{module}.{raw_name}"
+        if idx in parsed_ns:
+            qid = parsed_ns[idx][1]
+        else:
+            qid = raw_name if raw_name.startswith(module + ".") else f"{module}.{raw_name}"
         parsed[qid] = (kind, idx)
     return parsed
 
@@ -322,7 +308,14 @@ def git_blob_sha(root: Path, rev_or_path: str, is_disk: bool = False) -> str | N
     return proc.stdout.strip() if proc.returncode == 0 else None
 
 
-def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
+def check_layer_a(
+    root: Path,
+    manifest: dict,
+    skip_git: bool,
+    *,
+    gate_mode: bool = False,
+    notices: list[str] | None = None,
+) -> list[str]:
     """Validate Lean receipt, source reconciliation, SHA-256s, external anchors, and MC3 freeze integrity."""
     errors: list[str] = []
     lean_base = root / "experiments/integrated-correction/general-framework/generative-basis/lean"
@@ -339,13 +332,22 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
     if rec.get("source_unchanged_during_check") is not True:
         errors.append("Layer A: Receipt source_unchanged_during_check must be boolean true")
     not_aud = rec.get("not_audited_by_name")
-    if not isinstance(not_aud, dict) or not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
+    if not_aud is not None:
         if not isinstance(not_aud, dict):
             errors.append("Layer A: Receipt not_audited_by_name must be a dict")
         elif not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
             errors.append("Layer A: Non-empty not_audited_by_name in receipt")
 
-    expected_mc_mods = {"MultiLevelCodes", "MultiLevelCodes.Core", "MultiLevelCodes.Learning", "MultiLevelCodes.Dynamics"}
+    expected_mc_mods = {
+        "MultiLevelCodes",
+        "MultiLevelCodes.Core",
+        "MultiLevelCodes.CoreTheory",
+        "MultiLevelCodes.CoreWitnesses",
+        "MultiLevelCodes.Learning",
+        "MultiLevelCodes.Dynamics",
+        "MultiLevelCodes.DynamicsTheory",
+        "MultiLevelCodes.DynamicsWitnesses",
+    }
     src_paths = rec.get("source_paths")
     src_shas = rec.get("source_sha256")
     if not isinstance(src_paths, dict) or not isinstance(src_shas, dict) or not src_paths or not src_shas:
@@ -458,11 +460,20 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
         lines = fpath.read_text(encoding="utf-8").splitlines()
         lno = ext["line"]
         if not (1 <= lno <= len(lines)):
-            errors.append(f"Layer A: External anchor line {lno} out of range in {ext['file']}")
-            continue
-        short = ext["qualified_id"].split(".")[-1]
-        if ext["kind"] not in lines[lno - 1] or short not in lines[lno - 1]:
-            errors.append(f"Layer A: External anchor {ext['qualified_id']} mismatch at {ext['file']}:{lno}")
+            if not gate_mode:
+                errors.append(f"Layer A: External anchor line {lno} out of range in {ext['file']}")
+                continue
+        at_line, found_lines = paperkit_lean.find_decl(lines, ext["kind"], ext["qualified_id"], lno)
+        if not at_line:
+            if not found_lines:
+                errors.append(f"Layer A: External anchor {ext['qualified_id']} not found in {ext['file']}")
+            elif gate_mode:
+                if notices is not None:
+                    notices.append(
+                        f"External anchor {ext['qualified_id']} shifted in {ext['file']}: {lno} -> {found_lines}"
+                    )
+            else:
+                errors.append(f"Layer A: External anchor {ext['qualified_id']} mismatch at {ext['file']}:{lno}")
 
     # Verify MC3 freeze SHA, recomputed verdicts, and git commit blob bindings
     emp = manifest["mc3_empirical"]
@@ -552,6 +563,9 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
             raw_pdf = ap.read_bytes()
             if len(raw_pdf) < 3000 or not raw_pdf.startswith(b"%PDF-") or not raw_pdf.rstrip().endswith(b"%%EOF") or b"/Type /Page" not in raw_pdf:
                 errors.append(f"Layer A: Truncated or malformed PDF artifact {rel_art}")
+                continue
+            if pypdf is None:
+                errors.append(f"Layer A: pypdf not installed to validate {rel_art}")
                 continue
             try:
                 reader = pypdf.PdfReader(str(ap), strict=True)
@@ -857,6 +871,9 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=default_root, help="Repository or worktree root")
     parser.add_argument("--require-paper", action="store_true", help="Fail if English paper, Chinese twin, or audit log is absent")
     parser.add_argument("--skip-git", action="store_true", help="Skip git commit ancestry and blob checks")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--strict-lines", action="store_true", help="Require exact line numbers (default).")
+    mode.add_argument("--gate", action="store_true", help="Allow shifted external-anchor lines with notice.")
     args = parser.parse_args()
 
     root = args.root.resolve()
@@ -867,7 +884,8 @@ def main() -> int:
         return 1
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    err_a = check_layer_a(root, manifest, skip_git=args.skip_git)
+    notices: list[str] = []
+    err_a = check_layer_a(root, manifest, skip_git=args.skip_git, gate_mode=args.gate, notices=notices)
     err_b, stats = check_layer_b(paper_dir, manifest, require_paper=args.require_paper)
 
     all_errors = err_a + err_b
@@ -880,6 +898,8 @@ def main() -> int:
         "layer_b_errors": len(err_b),
         "declarations_verified": len(manifest["declarations"]),
         "external_anchors_verified": len(manifest.get("external_anchors", [])),
+        "citations_verified": len(manifest["declarations"]) + len(manifest.get("external_anchors", [])),
+        "notices": notices,
         "mc3_scoreboard": f"{manifest['mc3_empirical']['passed']}/{manifest['mc3_empirical']['total']}",
         "mc3_r2_scoreboard": f"{manifest['mc3_r2_empirical']['passed']}/{manifest['mc3_r2_empirical']['total']}",
         "mc4_scoreboard": f"{manifest['mc4_empirical']['passed']}/{manifest['mc4_empirical']['total']}",

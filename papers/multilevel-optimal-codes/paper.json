@@ -10,7 +10,7 @@
     "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md",
     "papers/multilevel-optimal-codes/paper6-glyph-kernel-companion.zh.md"
   ],
-  "manifest_kind": "citation_manifest_v1",
+  "manifest_kind": "citation_manifest_v2",
   "manifest": "papers/multilevel-optimal-codes/companion/CITATION-MANIFEST.json",
   "verifier": "papers/multilevel-optimal-codes/companion/verify_paper6_claims.py",
   "notes": "Landed onto main via MC-TRAIN and reconciled with MC4 (140 theorems / 200 decls, MC3/MC3-R2/MC4 labs) via HC-TRAIN-2.",

@@ -22,7 +22,6 @@ emits `"citations_verified"` in JSON stdout).
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -32,6 +31,10 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_DIR = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors"
 RECEIPT_PATH = LEAN_DIR / "cognitive-attractors-verification.json"
 PAPER_PATH = HERE / "paper-zh.md"
@@ -79,113 +82,25 @@ def require(cond: bool, msg: str) -> None:
         raise RuntimeError(f"PAPER10 VERIFICATION FAILURE: {msg}")
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+sha256_file = paperkit_lean.sha256_file
 
 
 def strip_lean_comments(src: str) -> str:
-    out: list[str] = []
-    i, n = 0, len(src)
-    depth = 0
-    in_str = False
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if depth > 0:
-            if ch == "/" and nxt == "-":
-                depth += 1
-                out.append("  ")
-                i += 2
-            elif ch == "-" and nxt == "/":
-                depth -= 1
-                out.append("  ")
-                i += 2
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-            continue
-        if in_str:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-            elif ch == '"':
-                in_str = False
-                out.append(" ")
-                i += 1
-            else:
-                out.append("\n" if ch == "\n" else " ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            depth = 1
-            out.append("  ")
-            i += 2
-        elif ch == "-" and nxt == "-":
-            while i < n and src[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif ch == '"':
-            in_str = True
-            out.append(" ")
-            i += 1
-        else:
-            out.append(ch)
-            i += 1
-    require(depth == 0, "Unclosed block comment in Lean source")
-    require(not in_str, "Unclosed string in Lean source")
-    return "".join(out)
+    return paperkit_lean.mask(src, mask_strings=True, strict=True, error_cls=RuntimeError)
 
 
-def find_top_level_assign(text: str) -> int:
-    n = len(text)
-    depth = 0
-    in_let = False
-    i = 0
-    while i < n:
-        ch = text[i]
-        if ch in "([{":
-            depth += 1
-            i += 1
-            continue
-        if ch in ")]}":
-            depth = max(0, depth - 1)
-            i += 1
-            continue
-        if depth == 0:
-            if text[i : i + 3] == "let" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_")) and (
-                i + 3 == n or text[i + 3].isspace()
-            ):
-                in_let = True
-                i += 3
-                continue
-            if text[i : i + 2] == ":=":
-                if in_let:
-                    in_let = False
-                    i += 2
-                    continue
-                return i
-        i += 1
-    return -1
+find_top_level_assign = paperkit_lean.find_top_level_assign
 
 
 def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> str:
-    cleaned_lines = strip_lean_comments(raw_src).splitlines()
-    buf: list[str] = []
-    next_decl_re = re.compile(r"^(?:theorem|def|structure|inductive|abbrev|end)\b")
-    for idx in range(start_line_1based - 1, len(cleaned_lines)):
-        line = cleaned_lines[idx]
-        if idx > start_line_1based - 1 and next_decl_re.match(line):
-            break
-        if not line.strip():
-            continue
-        buf.append(line.strip())
-        joined = " ".join(buf)
-        pos = find_top_level_assign(joined)
-        if pos != -1:
-            header = re.sub(r"\s+", " ", joined[:pos]).strip()
-            require(bool(header) and not header.endswith(":"), f"Truncated header at L{start_line_1based}: {header!r}")
-            return header
-    raise RuntimeError(f"Could not locate top-level `:=` for declaration at line {start_line_1based}")
+    return paperkit_lean.header_signature(
+        raw_src,
+        start_line_1based,
+        allow_where=False,
+        allow_equation=False,
+        strict_delims=False,
+        error_cls=RuntimeError,
+    )
 
 
 def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:

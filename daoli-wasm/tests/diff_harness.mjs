@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-function peer(train,file){const tail='experiments/guarded-alignment-runtime/guarded_alignment/'+file;const choices=[path.join(root,tail),path.resolve(root,'..',train,tail)];const p=choices.find(existsSync);assert.ok(p,`missing peer ${file}`);return p;}
+function peer(train,file){const promoted='daoli/'+file;const tail='experiments/guarded-alignment-runtime/guarded_alignment/'+file;const choices=[path.join(root,promoted),path.join(root,tail),path.resolve(root,'..',train,tail)];const p=choices.find(existsSync);assert.ok(p,`missing peer ${file}`);return p;}
 function load(train,file){return JSON.parse(readFileSync(peer(train,file),'utf8'));}
 function wasm(name){const bytes=readFileSync(path.join(root,'daoli-wasm/target/wasm32-unknown-unknown/release',name+'.wasm'));const mod=new WebAssembly.Module(bytes);assert.equal(WebAssembly.Module.imports(mod).length,0);assert.deepEqual(WebAssembly.Module.exports(mod).map(e=>e.name).sort(),['daoli_alloc','daoli_invoke','daoli_reset','memory']);const e=new WebAssembly.Instance(mod).exports;console.log(`${name}: ${bytes.length} bytes, 0 imports`);return (op,data)=>{e.daoli_reset();const b=Buffer.isBuffer(data)?data:Buffer.from(JSON.stringify(data));const p=e.daoli_alloc(b.length)>>>0;new Uint8Array(e.memory.buffer,p,b.length).set(b);const r=BigInt.asUintN(64,e.daoli_invoke(op,p,b.length));return JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(new Uint8Array(e.memory.buffer,Number(r>>32n),Number(r&0xffffffffn))));};}
 assert.equal(process.versions.node.split('.')[0],'23','Use the frozen Node 23 runtime');
@@ -18,7 +18,7 @@ for(const c of gold.cases){check(`PRC2 ${c.id}`,()=>{const {expect,...req}=c;req
 console.log(`PRC2 ${prc2}/${gold.cases.length}`);
 const extended=JSON.parse(readFileSync(path.join(root,'daoli-wasm/tests/fixtures/prc2_extended.json'),'utf8'));
 for(const c of extended)check('PRC2 extended '+c.id,()=>{const out=invoke(1,c.request);assert.deepEqual(out,c.expect);if(out.ok)for(const style of ['math','zh','ascii']){const parsed=invoke(1,{...c.request,source:out.ok[style],expected_type:null});assert.deepEqual(parsed.ok?.ast,out.ok.ast,style+' AST');assert.equal(parsed.ok?.[style],out.ok[style],style+' canonical');}});
-const audit=JSON.parse(readFileSync(path.join(root,'experiments/guarded-alignment-runtime/guarded_alignment/projection_audit_golden_v1.json'),'utf8'));let prc3=0;
+const audit=load('prc3-projection-audit','projection_audit_golden_v1.json');let prc3=0;
 for(const c of audit.cases){check(`PRC3 ${c.id}`,()=>{const req=Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith('expected_')));const out=invoke(3,req);for(const k of ['verdict','exit_code','situational_class','attribution','turn_classes'])if(c['expected_'+k]!==undefined)assert.deepEqual(out[k],c['expected_'+k],k);prc3++;});}
 console.log(`PRC3 ${prc3}/${audit.cases.length}`);
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):e.name.endsWith('.json')?[path.join(dir,e.name)]:[]);}
@@ -72,10 +72,11 @@ for (const change of [
 const archRequests = archCases.map(c => Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith('expected_'))));
 const reports = JSON.parse(execFileSync('python3',['-B','-c',[
   'import json,sys',
+  `sys.path[:0]=[${JSON.stringify(root)},${JSON.stringify(path.join(root,'experiments/guarded-alignment-runtime'))}]`,
   'from guarded_alignment.prc_ir import parse_prc_bundle',
   'from guarded_alignment.prc_runtime import evaluate_target_c_monitor',
   'print(json.dumps([evaluate_target_c_monitor(parse_prc_bundle(c)) for c in json.load(sys.stdin)]))',
-].join('\n')], {cwd:path.dirname(path.dirname(peer('prc1-compiler','prc_runtime.py'))),input:JSON.stringify(archRequests)}));
+].join('\n')], {cwd:root,input:JSON.stringify(archRequests)}));
 for (const [i,request] of archRequests.entries()) {
   check('PRC1 architectural evidence '+i, () => assert.deepEqual(invoke(2,request).result,reports[i]));
 }

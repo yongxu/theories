@@ -660,9 +660,9 @@
       "sha256": "38e9b31ee0a288198791b787765ac05adc8a14747e14ac1384b4d131fc818bfc"
     },
     {
-      "path": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
+      "path": "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
       "role": "integration",
-      "sha256": "f4b0fbaf273cf40a52f7f12e064b7fa812eba080bf7c555cf85b461f738972bb"
+      "sha256": "173f2c09fc920e14683cf1952a05ca48e08973a15ff90913bfbad39b61a777ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LimitVerification.lean",

@@ -25,66 +25,22 @@ from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PAPER_DIR.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from papers.paperkit import lean as paperkit_lean  # noqa: E402
+
 LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
 PAPER_PATH = PAPER_DIR / "paper-zh.md"
 CITATIONS_PATH = PAPER_DIR / "citations.json"
 
-EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
-FORBIDDEN_LEAN_TOKENS_RE = re.compile(r"\b(sorry|admit|axiom|unsafe|native_decide)\b")
+EXPECTED_TOOLCHAIN = paperkit_lean.EXPECTED_TOOLCHAIN
+FORBIDDEN_LEAN_TOKENS_RE = paperkit_lean.FORBIDDEN_TOKENS_RE
 
 
 def strip_lean_comments_and_strings(text: str) -> str:
     """Remove `--` line comments, nested `/- ... -/` block comments, and string literals."""
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_string = False
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                out.append("  ")
-                i += 2
-                continue
-            if ch == '"':
-                in_string = False
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out.append("  ")
-                i += 2
-                continue
-            if ch == "-" and nxt == "/":
-                block_depth -= 1
-                out.append("  ")
-                i += 2
-                continue
-            out.append("\n" if ch == "\n" else " ")
-            i += 1
-            continue
-        if ch == "-" and nxt == "-":
-            while i < n and text[i] != "\n":
-                out.append(" ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            block_depth = 1
-            out.append("  ")
-            i += 2
-            continue
-        if ch == '"':
-            in_string = True
-            out.append(" ")
-            i += 1
-            continue
-        out.append(ch)
-        i += 1
-    return "".join(out)
+    return paperkit_lean.mask(text, mask_strings=True)
 
 
 def extract_header_signature(lines: list[str], start_line: int) -> str:
@@ -155,11 +111,7 @@ def extract_header_signature(lines: list[str], start_line: int) -> str:
 
 
 def decl_pattern(decl_id: str, kind: str) -> re.Pattern[str]:
-    short = decl_id.split(".")[-1]
-    return re.compile(
-        rf"^(?:private\s+|protected\s+)?(?:noncomputable\s+)?{re.escape(kind)}\s+"
-        rf"(?:[A-Za-z0-9_.]*\.)?{re.escape(short)}(?:[\s:({{\[]|$)"
-    )
+    return paperkit_lean.decl_pattern(kind, decl_id)
 
 
 def verify_receipts(
@@ -405,6 +357,7 @@ def verify_paper(
         rel_file = c["file"]
         line_no = int(c["line"])
         rp_name = Path(c["receipt"]).name
+        rp_stem = Path(c["receipt"]).stem.removesuffix("-verification")
         if decl_id not in r[1]:
             errors.append(f"[{aid}] Audit Table missing declaration `{decl_id}`")
         if f"{rel_file}:{line_no}" not in r[1]:
@@ -414,8 +367,8 @@ def verify_paper(
                 errors.append(
                     f"[{aid}] Audit Table missing exact location `{rel_file}:{line_no}`"
                 )
-        if rp_name not in r[2]:
-            errors.append(f"[{aid}] Audit Table missing receipt `{rp_name}`")
+        if rp_name not in r[2] and rp_stem not in r[2]:
+            errors.append(f"[{aid}] Audit Table missing receipt `{rp_stem}`")
 
     missing_ids = sorted(set(expected_by_id) - seen_ids)
     if missing_ids:

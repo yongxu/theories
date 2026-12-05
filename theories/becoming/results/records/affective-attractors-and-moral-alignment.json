@@ -99,7 +99,7 @@
   "progress": [
     {
       "en": "Verified 37 authored theorems across AffectiveAttractorsCore (27 zero-axiom theorems) and AffectiveAttractorsPhaseTransitions (10 Mathlib theorems) with a 10-test tamper suite, pre-registered empirical lab, and Paper 9 (29 verified citations).",
-      "source": "theories/becoming/AFFECTIVE-ATTRACTORS.md"
+      "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md"
     }
   ],
   "correspondence": {
@@ -135,10 +135,10 @@
   ],
   "references": [
     {
-      "path": "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+      "path": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "23d80bfa8fde5ffed8018512ef8537eeb7f2bccfe2355cdfc961fce1bb1204af"
+      "sha256": "a7f984ee0d4ddaacc8d14e25db7a8206bee287029bc9f70fde7f3123e453ca0b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",

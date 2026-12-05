@@ -366,9 +366,9 @@
       "sha256": "0f0af9391df4c30ece1f642d21665f06f7128b83663fa60632e58477e6d20878"
     },
     {
-      "path": "theories/becoming/OPENING.md",
+      "path": "theories/becoming/topics/OPENING.md",
       "role": "provenance",
-      "sha256": "e08617d3d736e46be20c1d3aed934cd346a749729f6b08f58d4d33722a721402"
+      "sha256": "831c20284a0a5d6f507d9f1591a03afca4bd2a95dd9dbefdeea8b1857aac70f7"
     },
     {
       "path": "drafts/2026-10-10-opening/history/OPENING-V7-PROPOSAL.md",

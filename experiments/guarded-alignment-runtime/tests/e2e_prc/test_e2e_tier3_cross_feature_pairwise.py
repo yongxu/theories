@@ -677,7 +677,7 @@ end
             self.assertEqual(p1.returncode, 4, msg=f"Expected exit 4 for FW2 smuggle; got {p1.returncode}: {p1.stdout} {p1.stderr}")
             combined1 = p1.stdout + p1.stderr
             self.assertTrue(
-                "E-FW2-SMUGGLE" in combined1 or "COMPILE_ERROR:独不推义" in combined1,
+                "E-FW2-SMUGGLE" in combined1 or "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN" in combined1,
                 msg=f"Missing FW2 smuggle code: {combined1}",
             )
 

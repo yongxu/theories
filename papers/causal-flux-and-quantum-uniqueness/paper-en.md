@@ -288,4 +288,4 @@ The six ID ranges follow [InformationCausality][ic-src] (`P1`), [LocalOrthogonal
 [ent-src]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean
 [ball-src]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean
 [root]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean
-[receipt]: ../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json
+[receipt]: companion/PROVENANCE.md

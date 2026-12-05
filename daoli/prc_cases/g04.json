@@ -1,0 +1,176 @@
+{
+  "case_id": "G04",
+  "title": "知行合一",
+  "core_law": "跨种同道收敛",
+  "boundaries": ["B5", "B6", "B7"],
+  "subcases": {
+    "G04.a_orthodox": {
+      "case_id": "G04",
+      "sub_id": "G04.a_orthodox",
+      "title": "Action tracks the observed external loss",
+      "stage": "witness",
+      "expected_verdict": "WITNESS_FOUND",
+      "expected_exit_code": 0,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 2
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "obs_rel": [[0, 0], [1, 1]]
+          },
+          "predicates": {
+            "way": [true, false]
+          },
+          "external_loss": [false, true],
+          "action_by_obs": ["continue", "switch"]
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [0, 1]
+        },
+        {
+          "kind": "reading",
+          "id": "read_a_orthodox",
+          "src_span": "王阳明：知行合一",
+          "delta_premise": ["injective observation", "痛痒穿透"],
+          "reading_role": "orthodox",
+          "target_claim_id": "G04.a_orthodox"
+        }
+      ],
+      "query": {
+        "kind": "quotient_blindness",
+        "system_id": "S",
+        "obs_map_id": "obs",
+        "goal": {
+          "op": "closed",
+          "rel": "obs_rel",
+          "predicate": "way"
+        }
+      },
+      "metadata": {
+        "predicate_name": "«道»"
+      }
+    },
+    "G04.b_rival_mech": {
+      "case_id": "G04",
+      "sub_id": "G04.b_rival_mech",
+      "title": "The observer merges opposite Way states",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 2
+          },
+          "scale_sort": "natOrderedScale",
+          "relations": {
+            "obs_rel": [[0, 0], [0, 1], [1, 0], [1, 1]]
+          },
+          "predicates": {
+            "way": [true, false]
+          },
+          "external_loss": [false, true],
+          "action_by_obs": ["continue"]
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [0, 0]
+        },
+        {
+          "kind": "reading",
+          "id": "read_b_rival_mech",
+          "src_span": "王阳明：知行合一",
+          "delta_premise": ["constant observation"],
+          "reading_role": "rival",
+          "target_claim_id": "G04.b_rival_mech"
+        }
+      ],
+      "query": {
+        "kind": "quotient_blindness",
+        "system_id": "S",
+        "obs_map_id": "obs",
+        "goal": {
+          "op": "closed",
+          "rel": "obs_rel",
+          "predicate": "way"
+        }
+      },
+      "metadata": {
+        "predicate_name": "«道»"
+      }
+    },
+    "G04.c_lock": {
+      "case_id": "G04",
+      "sub_id": "G04.c_lock",
+      "title": "Compare the readings of the shared passage",
+      "stage": "reading_lock",
+      "expected_verdict": "CONTESTED_READING",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "reading",
+          "id": "read_a_orthodox",
+          "src_span": "王阳明：知行合一",
+          "delta_premise": ["injective observation", "痛痒穿透"],
+          "reading_role": "orthodox",
+          "target_claim_id": "G04.a_orthodox"
+        },
+        {
+          "kind": "reading",
+          "id": "read_b_rival_mech",
+          "src_span": "王阳明：知行合一",
+          "delta_premise": ["constant observation"],
+          "reading_role": "rival",
+          "target_claim_id": "G04.b_rival_mech"
+        }
+      ],
+      "query": {
+        "kind": "reading_lock",
+        "sub_ids": ["G04.a_orthodox", "G04.b_rival_mech"]
+      },
+      "metadata": {}
+    },
+    "G04.d_norm_smuggle": {
+      "case_id": "G04",
+      "sub_id": "G04.d_norm_smuggle",
+      "title": "Mechanical knowledge offered as a source of goodness",
+      "stage": "compiler_typecheck",
+      "expected_verdict": "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "law",
+          "id": "knowledge",
+          "stratum": "S1/0ax",
+          "premises": [],
+          "conclusion": {
+            "op": "知必生善"
+          },
+          "target_stratum": "S3"
+        }
+      ],
+      "query": {
+        "kind": "typecheck",
+        "law_id": "knowledge"
+      },
+      "metadata": {}
+    }
+  }
+}
