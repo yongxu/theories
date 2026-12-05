@@ -682,11 +682,13 @@
       "zh_title": "二分贝尔–CHSH 局域界（`|CHSH| <= 2`）",
       "l2_en": "Holds globally for all bipartite classical states (convex combinations of Dirac products obey `|CHSH| <= 2`).",
       "l2_zh": "对全体二分经典态全局成立（狄拉克乘积态之凸组合恒满足 `|CHSH| <= 2`）。",
-      "l3_en": "Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus`, which reaches the CHSH value `2*sqrt(2)` with the standard observables (universal algebraic ceiling `<= 4`; the quantum upper bound is not proved).",
-      "l3_zh": "在可分态 `QuantumSeparable` 上成立；在二量子比特纠缠态 `bellPhiPlus` 上破缺，以标准观测量取得 CHSH 值 `2*sqrt(2)`（通用代数上限 `<= 4`；量子上界未证）。",
+      "l3_en": "Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus`, which reaches `2*sqrt(2)` with the standard observables. That value is the quantum ceiling: every finite-dimensional bipartite quantum state and all binary effects obey `|CHSH| <= 2*sqrt(2)` (`quantum_tsirelson_bound`, alongside `CQSeq`). The algebraic ceiling `<= 4` holds in every model and the PR box on the g-bit pair attains it (`prBox_chsh_eq_four`), so `2 < 2*sqrt(2) < 4`.",
+      "l3_zh": "在可分态 `QuantumSeparable` 上成立；在二量子比特纠缠态 `bellPhiPlus` 上破缺，以标准观测量取得 `2*sqrt(2)`。此值即量子上界：一切有限维二分量子态与全部二值效应均满足 `|CHSH| <= 2*sqrt(2)`（`quantum_tsirelson_bound`，并见 `CQSeq`）。代数上限 `<= 4` 对一切模型成立，g-bit 对上的 PR 盒取到它（`prBox_chsh_eq_four`），故 `2 < 2*sqrt(2) < 4`。",
       "lean_anchors": [
         "OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded",
-        "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled"
+        "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
+        "FrontierB.PostQuantumUniversality.quantum_tsirelson_bound",
+        "FrontierB.PostQuantumUniversality.prBox_chsh_eq_four"
       ],
       "register": "formal",
       "non_canonical": false,
@@ -700,11 +702,12 @@
       "zh_title": "普适态广播（`StateBroadcastable`）",
       "l2_en": "Holds universally on finite classical spaces via diagonal copying `classicalBroadcastChannel U`.",
       "l2_zh": "在有限经典空间上经由对角复制信道 `classicalBroadcastChannel U` 普遍成立。",
-      "l3_en": "Breaks for every universal qubit Kraus broadcaster via non-orthogonal pure states `|0>, |+>` & `baseDist_dpi` (orthogonal `{|0>, |1>}` remain broadcastable; mixed-state Barnum et al. outside scope).",
-      "l3_zh": "经由非正交纯态 `|0>, |+>` 与 `baseDist_dpi` 否决一切通用量子比特 Kraus 广播器（正交态 `{|0>, |1>}` 仍可广播；混态 Barnum 定理在范围外）。",
+      "l3_en": "Two density matrices of any finite dimension can be broadcast together by a finite-Kraus channel exactly when they commute (`quantum_broadcastable_iff_commute`, Barnum et al. finite-dimensional biconditional). So the orthogonal pair `{|0>, |1>}` broadcasts, the non-orthogonal pair `|0>, |+>` does not, and no universal qubit broadcaster exists.",
+      "l3_zh": "任意有限维的两个密度矩阵可由有限 Kraus 信道共同广播，当且仅当二者对易（`quantum_broadcastable_iff_commute`，任意有限维 Barnum 充要条件）。故正交对 `{|0>, |1>}` 可广播，非正交对 `|0>, |+>` 不可，通用量子比特广播器不存在。",
       "lean_anchors": [
         "OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable",
-        "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi"
+        "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi",
+        "OperationalSpace.Quantum.quantum_broadcastable_iff_commute"
       ],
       "register": "formal",
       "non_canonical": false,

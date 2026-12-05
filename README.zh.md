@@ -4,8 +4,6 @@
 
 [English](README.md) · **首页** · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 12 月 4 日的[英文版](README.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 > 见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）——打破自盲吸锁与人机对齐的可核验公共地图。
 
 *首屏约 5–7 分钟，全页约 9–11 分钟；各入口另注耗时。*
@@ -16,7 +14,7 @@
 
 **整体骨架——一脉、三域、二不推，贯以公（横跨动力学内组合三阶 `本 · 影 · 构`，依赖解耦为`零公理核 Init` 与`算析拓域 Mathlib`，废除「外围」旧称）：**
 
-- **理（形式推演，`⊢`）— [形式数学核](theories/becoming/KERNEL.zh.md)（约 83–108 分钟）：** 关系素核（`Becoming.Kernel.*` 位于 9 个纯 `Init` 零公理模块、612 闭包 / 590 核心模块、Lean `v4.30.0-rc2` 核验 27,919 条定理、0 条核心公理）与 96 个算析拓域模块（88 个 Mathlib、8 个非 Mathlib，含操作算核 `OperationalSpace` 经典总变差与量子迹距离不增定理及构造法 `ConstructiveSynthesis`）。[已知结果](theories/becoming/chapters/08-METHOD.md#known-results) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–21 分钟） · [道理总图](theories/becoming/topics/CANONICAL-MAP.zh.md#quick-tour)。
+- **理（形式推演，`⊢`）— [形式数学核](theories/becoming/KERNEL.zh.md)（约 86–111 分钟）：** 关系素核（`Becoming.Kernel.*` 位于 9 个纯 `Init` 零公理模块、612 闭包 / 590 核心模块、Lean `v4.30.0-rc2` 核验 27,919 条定理、0 条核心公理）与 96 个算析拓域模块（88 个 Mathlib、8 个非 Mathlib，含操作算核 `OperationalSpace` 基范数 DPI、Donsker–Varadhan、Willems 小增益、任意有限维混态 Barnum 广播充要条件、`ConstructiveSynthesis`、`LayerJoins`、`UmegakiDPI`、`FrontierB.PostQuantumUniversality`〔`CQSeq`、Tsirelson `2√2` 对 `4`〕、`CausalSpaceProjection`〔`RenouNetwork`、`ComplexNecessity`〕、`OpenFrontier`、`ResourceSpectrum`、`CausalFlowPhysics`、`AlgebraicCancellation` 与 `LinearBlankets`），并接轨道 3 [`DaoliUCIC`](experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean) 与 [`daoli-wasm`](daoli-wasm/README.md)（微核模糊矩阵 [`FIVE-PLANE-INVARIANT-MATRIX.md`](experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md) 因 1 项 Lean 预言机兼容发现记录 `Strict suite status: FAIL`）。[已知结果](theories/becoming/chapters/08-METHOD.md#known-results) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–21 分钟） · [道理总图](theories/becoming/topics/CANONICAL-MAP.zh.md#quick-tour)。
 - **一不推 · 验（模世之界，`验 ⊭`；[规则 2](AGENTS.md#what-to-work-on) · [`TESTS.zh.md`](TESTS.zh.md)）：** 有限通过日志只能证伪违约或保持未决，永不证成现实系统永恒满足模型前提。指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)），神经试界场（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）亦在相关漂移、长滞后、高学习率与严重混叠下击穿受护控制器。
 - **用（实证与工程，`▷`）— [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · 对齐护轨器（[`tools/daoli.py`](tools/daoli.py)）：** 让*智能*拥有*智慧*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，以开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕与可撤回交接落地，并提供 `8` 项检查、`-O` 下 `479` 项测试的[对齐护轨器](experiments/guarded-alignment-runtime/README.md)（[已登记 752 项结果](RESULTS.md)中 721 项已核验）。
 - **二不推 · 独（律义之界，`律 ⊭ 义`；`ParamIndep` / `not_entails`）：** 不随评价参数变化的动力学律，只要在某处成立且某评价命题在同动力学反参数下不成立，就永不蕴涵该命题（`not_entails`，[第七章 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）；存储中规范条目硬锁零 `lean_anchors`。
@@ -25,7 +23,7 @@
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](theories/becoming/results/four-intuitions.zh.svg)
 
-**一起探索、使用和贡献。** [道理属于所有人。](COMMONS.md) 先读[《见道：一页》](theories/becoming/ONE-PAGE.zh.md)，运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`，查阅[1 小时审计指南](theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md)、[复核证明](MAP.md#check-the-proofs-yourself)、[为何重要](theories/becoming/topics/USES.zh.md#why-this-matters)、[开放问题](OPEN-QUESTIONS.md) · [可搜索的读者网站](https://yongxu.github.io/theories/)，或 [fork 仓库](https://github.com/yongxu/theories/fork)并从[第一次贡献](_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)提交 [pull request](https://github.com/yongxu/theories/compare)。
+**一起探索、使用和贡献。** [道理属于所有人。](COMMONS.md) 先读[《见道：一页》](theories/becoming/ONE-PAGE.zh.md)，运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`，查阅[1 小时审计指南](theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md)、[复核证明](MAP.md#check-the-proofs-yourself)、[论文集](papers/README.md)、[为何重要](theories/becoming/topics/USES.zh.md#why-this-matters)、[开放问题](OPEN-QUESTIONS.md) · [可搜索的读者网站](https://yongxu.github.io/theories/)，或 [fork 仓库](https://github.com/yongxu/theories/fork)并从[第一次贡献](_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)提交 [pull request](https://github.com/yongxu/theories/compare)。
 
 ## 从哪里读起
 
@@ -33,7 +31,7 @@
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 83–108 分钟 |
+| [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 86–111 分钟 |
 | [道理总图](theories/becoming/topics/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一初读综合（[英文版](theories/becoming/topics/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生及仓库总账 | 英文约 30–39 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[对齐护轨器](experiments/guarded-alignment-runtime/README.md)与试界场极限 | 专题入口 |
 | [人工审计指南](theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/topics/HUMAN-AUDIT-GUIDE.md)）：验凭审计、单主张追踪、护轨器与 `B1`–`B5` 失效 | 约 1 小时审计 |
@@ -44,7 +42,7 @@
 | [开篇](theories/becoming/topics/OPENING.zh.md) | 作者第一人称写下的信念与动机（[英文原文](theories/becoming/topics/OPENING.md)） | 正文约 19–25 分钟，注释另计 |
 | [八章](theories/becoming/chapters/README.md) | 各章正文，诸结果的所属之处；除第六章外为英文 | 每章约 2–10 小时 |
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 134–174 分钟 |
-| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 39–51 分钟 |
+| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 54–71 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先理论文件夹与各思想领域在本论中的对照，附图、计数与各组一览 | 约 7–9 分钟 |
 | [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 33–42 分钟） | 约 33–42 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 133–173 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 37–49 分钟 |
