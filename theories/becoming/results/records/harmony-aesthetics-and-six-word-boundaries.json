@@ -297,6 +297,7 @@
       "success_value": "passed"
     }
   ],
+  "related": [],
   "history": [
     {
       "en": "2026-12-05 (Row HA1): Recorded compiled HarmonyAesthetics Lean 4 package (78 explicit theorem declarations / 83 receipt-classified theorems / 334 kernel constants across 5 Init-only L1 modules and 2 Mathlib L2 modules) together with pre-registered simulation results (7/8 supported, H-HA6 WALL-1 preserved as UNEXPECTED), tightened after Codex adversarial audit. AI-written."
