@@ -15,9 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-05",
-   "english": "de92f88acde7a0330f0fad7ebaeb09fc92a8ed05239c95ed5137ed6005b462e6",
-   "chinese": "428496e55ea2c491618d8f6fb61b39576ba933119b3a902a3555ac06e85d7068",
-   "english_commit": "9df2587385"
+   "english": "89d50799db210ae630f05f67112393eca89f4bbff1a9a8612ef5d07a8cf290ef",
+   "chinese": "9ffc80c613367ab245402d42d60887bbb54aa55cc7b96d1fa2c7d533cdb613d7",
+   "english_commit": "3ce3e65490"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-05",
@@ -51,9 +51,9 @@
   },
   "theories/becoming/topics/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-05",
-   "english": "58bacb61fc9a036d99bef054686a5fb2e82effb7516dec529e86615fc27d5405",
-   "chinese": "c0858224913244727acf2ac215fe90257a0082ff72bd4e5d3a55c12eb317e902",
-   "english_commit": "9df2587385"
+   "english": "9c631725c4cada28c660855865df46d92ecdef0702b1d48923caa276c2e41fe2",
+   "chinese": "595bd26f833050838415274ccf293e0bf74ee91b10660c4620abdb99735cfc88",
+   "english_commit": "3ce3e65490"
   },
   "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
@@ -63,9 +63,9 @@
   },
   "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-05",
-   "english": "c78776be89ea192dfe9ce457f53b0732f27e838adf69b3080d1d6ba16a656378",
-   "chinese": "7eef33348f73397bbdc132c21ac29664885e18d922a0f7981bfa42ecf580b797",
-   "english_commit": "9df2587385"
+   "english": "54619695553ded75e8f890dcf621b7775f35a55e96a398c7b95c282df6c17702",
+   "chinese": "3419adb9066383e2d93ada131d6532e47ad4c7a6f68f731479c7a12dc769f659",
+   "english_commit": "3ce3e65490"
   },
   "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",
