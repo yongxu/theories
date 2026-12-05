@@ -647,7 +647,7 @@ asymptotically indistinguishable from the fair coin against every observer. -/
 theorem bern_inv_poly_not_asympIndist :
     ¬ AsympCompIndist (Y := fun _ => Bool) (fun _ => Set.univ) (fun _ => bernHalf) bernInv := by
   rintro ⟨ε, hε, hI⟩
-  have hT : ∀ lam, 1 / (2 * ((lam : ℝ) + 1)) ≤ ε lam := fun lam => by
+  have hT : ∀ lam : ℕ, 1 / (2 * ((lam : ℝ) + 1)) ≤ ε lam := fun lam => by
     have h : tvDist bernHalf (bernInv lam) ≤ ε lam :=
       (unbounded_compIndist_iff_tvDist_le _ _ _).mp (hI lam)
     rw [tvDist_bernHalf_bernInv] at h

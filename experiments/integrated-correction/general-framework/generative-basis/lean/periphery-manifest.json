@@ -1638,6 +1638,19 @@
       "source": "quantum-ac0-advantage/QuantumAC0Advantage.lean",
       "receipt": "quantum-ac0-advantage/quantum-ac0-advantage-verification.json",
       "checker": "quantum-ac0-advantage/check_quantum_ac0_advantage.py"
+    },
+    {
+      "module": "PolyTimeOversight",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "polynomial-time-oversight-qtree-random-trigger-blindness-asymptotic-hybrid-indistinguishability-and-delegated-verification-bounds",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "polytime-oversight/PolyTimeOversight.lean",
+      "receipt": "polytime-oversight/polytime-oversight-verification.json",
+      "checker": "polytime-oversight/check_polytime_oversight.py"
     }
   ]
 }

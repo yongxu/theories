@@ -269,7 +269,8 @@
         "QuantumShallowAdvantage",
         "OverlapGapGluing",
         "AestheticCognitionMirror",
-        "QuantumAC0Advantage"
+        "QuantumAC0Advantage",
+        "PolyTimeOversight"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -321,7 +322,8 @@
         "QuantumShallowAdvantage",
         "OverlapGapGluing",
         "AestheticCognitionMirror",
-        "QuantumAC0Advantage"
+        "QuantumAC0Advantage",
+        "PolyTimeOversight"
       ]
     }
   }

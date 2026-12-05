@@ -219,10 +219,11 @@ theorem paritySigmaZK_sim_accepts (x : Bool × Bool) :
 /-- `[false, true]` has no repetition. -/
 theorem distinct_false_true : Becoming.Distinct [false, true] := by
   show ¬ false ∈ [true] ∧ (¬ true ∈ ([] : List Bool) ∧ True)
-  exact ⟨fun h => match Becoming.mem_cons_cases h with
-      | .inl e => Bool.noConfusion e
-      | .inr m => nomatch m,
-    fun h => nomatch h, trivial⟩
+  refine ⟨?_, ⟨(fun h => nomatch h), trivial⟩⟩
+  intro h
+  cases Becoming.mem_cons_cases h with
+  | inl e => exact Bool.noConfusion e
+  | inr m => exact nomatch m
 
 /-- **Grade 2, witnessed.** On the false parity statement `(false, true)`, a prover forging both
 challenges with the simulator opens at least two first messages. -/
