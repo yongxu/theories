@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261204T222231.421791Z",
+  "utc": "20261205T094142.127479Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
@@ -16,18 +16,19 @@
     "StructuralBasis": "structural-basis/StructuralBasis.lean"
   },
   "source_sha256": {
-    "StructuralBasis.MinimalGenerators": "9b985144e64a123ee31abae219bcc02bb752a6a1aa44b13ea03ecf4cfa64e998",
-    "StructuralBasis.ErlangenInvariance": "2dc6211cedf13953cdd48f779673fc36523c9f57bbbfa7986833e22ad12a1541",
+    "StructuralBasis.MinimalGenerators": "f8d84861cb18cf25d35254a05cd49add00b66138fbc0c047bd560fcebb27c349",
+    "StructuralBasis.ErlangenInvariance": "6f65c70986192f3bdb0c6b6c6153aca1f782018b598bed9f13b574cc2fa15c45",
     "StructuralBasis.FiberPolysemy": "84dfb63cc2bad6d9779b364abaf7d7eeb1e0e6489ef46645a1376866caa16244",
-    "StructuralBasis.ThreeTierBoundary": "226ba58893ec17973e31a2e4aa05110d705c89bc5fd5c47783ed46cf35d1d3f4",
+    "StructuralBasis.ThreeTierBoundary": "39c63554f8acc7e32bc9bd58a01286512c0f55f9df66f7e08c506b9b559090fd",
     "StructuralBasis": "a101982715056957a4eaf14286aa01a7d7f70ce2e467c62586fb6700c753757d"
   },
   "modules": {
     "StructuralBasis.MinimalGenerators": {
       "file": "structural-basis/StructuralBasis/MinimalGenerators.lean",
-      "sha256": "9b985144e64a123ee31abae219bcc02bb752a6a1aa44b13ea03ecf4cfa64e998",
+      "sha256": "f8d84861cb18cf25d35254a05cd49add00b66138fbc0c047bd560fcebb27c349",
       "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
       "header_imports": [
+        "Becoming.Grammar",
         "Becoming.Kernel.Diagonal",
         "Becoming.Kernel.Modal",
         "Init",
@@ -134,14 +135,15 @@
     },
     "StructuralBasis.ErlangenInvariance": {
       "file": "structural-basis/StructuralBasis/ErlangenInvariance.lean",
-      "sha256": "2dc6211cedf13953cdd48f779673fc36523c9f57bbbfa7986833e22ad12a1541",
+      "sha256": "6f65c70986192f3bdb0c6b6c6153aca1f782018b598bed9f13b574cc2fa15c45",
       "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
       "header_imports": [
+        "Becoming.GrammarLaws",
         "Becoming.Kernel.Modal",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 596,
+      "transitive_import_count": 598,
       "total_env_constants": 97,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 53,
@@ -234,7 +236,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 596,
+      "transitive_import_count": 592,
       "total_env_constants": 161,
       "authored_theorem_count": 6,
       "authored_def_and_type_count": 79,
@@ -333,9 +335,10 @@
     },
     "StructuralBasis.ThreeTierBoundary": {
       "file": "structural-basis/StructuralBasis/ThreeTierBoundary.lean",
-      "sha256": "226ba58893ec17973e31a2e4aa05110d705c89bc5fd5c47783ed46cf35d1d3f4",
+      "sha256": "39c63554f8acc7e32bc9bd58a01286512c0f55f9df66f7e08c506b9b559090fd",
       "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
       "header_imports": [
+        "Becoming.Grammar",
         "Becoming.Kernel.Modal",
         "Init",
         "Init"
@@ -517,7 +520,7 @@
         "StructuralBasis.MinimalGenerators",
         "StructuralBasis.ThreeTierBoundary"
       ],
-      "transitive_import_count": 601,
+      "transitive_import_count": 603,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
