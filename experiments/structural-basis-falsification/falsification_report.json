@@ -1,0 +1,5392 @@
+{
+  "suite_version": "1.0.0",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "dag_path": "theories/becoming/results/data/daoli-glyph-dag.json",
+  "dag_schema_version": "2.6.0",
+  "experiment_1": {
+    "experiment": "Experiment 1: Held-Out Classical Corpus Falsification",
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "dag_schema_version": "2.6.0",
+    "vocab_sizes": {
+      "baseline_substrate": 155,
+      "baseline_closed_vocab": 408,
+      "expanded_structural_basis": 269,
+      "expanded_closed_vocab": 464,
+      "banned_nicknames_excluded": [
+        "克",
+        "凯",
+        "厄",
+        "吕",
+        "康",
+        "斯",
+        "泡",
+        "洛",
+        "箭",
+        "莫",
+        "铃",
+        "阿",
+        "马",
+        "鸽"
+      ],
+      "a_grade_compound_rules": 22,
+      "a_grade_single_rules": 53
+    },
+    "aggregate": {
+      "baseline_substrate": {
+        "total_tokens": 20487,
+        "covered_tokens": 8709,
+        "token_coverage_pct": 42.51,
+        "unique_types": 1601,
+        "covered_types": 128,
+        "type_coverage_pct": 8.0,
+        "fw_tokens": 10898,
+        "fw_covered": 8450,
+        "fw_coverage_pct": 77.54
+      },
+      "baseline_closed_vocab": {
+        "total_tokens": 20487,
+        "covered_tokens": 10375,
+        "token_coverage_pct": 50.64,
+        "unique_types": 1601,
+        "covered_types": 276,
+        "type_coverage_pct": 17.24,
+        "fw_tokens": 10898,
+        "fw_covered": 9497,
+        "fw_coverage_pct": 87.14
+      },
+      "expanded_structural_basis": {
+        "total_tokens": 20487,
+        "covered_tokens": 10150,
+        "token_coverage_pct": 49.54,
+        "unique_types": 1601,
+        "covered_types": 217,
+        "type_coverage_pct": 13.55,
+        "fw_tokens": 10898,
+        "fw_covered": 9055,
+        "fw_coverage_pct": 83.09
+      },
+      "expanded_structural_basis_with_a_reductions": {
+        "total_tokens": 20550,
+        "covered_tokens": 10577,
+        "token_coverage_pct": 51.47,
+        "unique_types": 1576,
+        "covered_types": 220,
+        "type_coverage_pct": 13.96,
+        "fw_tokens": 10996,
+        "fw_covered": 9476,
+        "fw_coverage_pct": 86.18
+      },
+      "expanded_closed_vocab_with_a_reductions": {
+        "total_tokens": 20550,
+        "covered_tokens": 11544,
+        "token_coverage_pct": 56.18,
+        "unique_types": 1576,
+        "covered_types": 323,
+        "type_coverage_pct": 20.49,
+        "fw_tokens": 10996,
+        "fw_covered": 10018,
+        "fw_coverage_pct": 91.11
+      },
+      "delta_substrate_token_pp": 8.96,
+      "delta_substrate_fw_pp": 8.64,
+      "a_grade_reductions_total_fired": 423,
+      "a_grade_reductions_breakdown": {
+        "不然:=不然": 15,
+        "予:=我": 3,
+        "从而:=从而": 1,
+        "伊:=彼": 1,
+        "休:=勿": 2,
+        "何以:=何以": 9,
+        "余:=我": 14,
+        "党:=倘": 6,
+        "兹:=此": 3,
+        "厥:=其": 1,
+        "因而:=因而": 2,
+        "奚:=何": 2,
+        "尔:=汝": 10,
+        "恶:=乌": 35,
+        "惟:=唯": 15,
+        "所以:=所以": 21,
+        "斯:=此": 2,
+        "於:=于": 171,
+        "旃:=之焉": 6,
+        "是以:=以是": 5,
+        "毋:=勿": 11,
+        "然而:=然而": 1,
+        "爰:=于": 1,
+        "甫:=方": 1,
+        "盍:=何不": 1,
+        "维:=唯": 1,
+        "罔:=无": 1,
+        "而已:=耳": 2,
+        "肆:=故": 1,
+        "蔑:=无": 2,
+        "虽然:=虽然": 1,
+        "诸:=之于": 58,
+        "适:=仅": 9,
+        "逮:=及": 2,
+        "遍:=周": 3,
+        "邪:=乎": 1,
+        "靡:=无": 3
+      },
+      "b_grade_disputed_hits": {
+        "勿": {
+          "count": 4,
+          "proposed_target": "毋之",
+          "evidence_grade": "B_disputed",
+          "counterexample_watch": "传世文献大量存在「勿+显性宾语」反例（如「己所不欲，勿施于人」「勿用」），故 A 级表仅单向归约「毋:=勿」，不将「勿」拆作「毋+之」。"
+        },
+        "弗": {
+          "count": 32,
+          "proposed_target": "不之",
+          "evidence_grade": "B_disputed",
+          "counterexample_watch": "《左传》《墨经》多见「弗+显性宾语」及「弗能+V」（如「弗之许」「弗能胜」），直接构成无例外合音说的实证反例；仅作统计倾向标记，禁止做无损自动改写。"
+        }
+      }
+    },
+    "per_corpus": [
+      {
+        "id": "mojing_6",
+        "title": "《墨经》六篇（经上/经下/经说上/经说下/大取/小取）",
+        "source_files": [
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-JS.txt",
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-JX.txt",
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-SS.txt",
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-SX.txt",
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-DQ.txt",
+          "sources/civilization-thought-v1.0/evidence/additions/ming/MI1-S-XQ.txt"
+        ],
+        "baseline_substrate": {
+          "total_tokens": 8384,
+          "covered_tokens": 4496,
+          "token_coverage_pct": 53.63,
+          "unique_types": 757,
+          "covered_types": 108,
+          "type_coverage_pct": 14.27,
+          "fw_tokens": 5425,
+          "fw_covered": 4371,
+          "fw_coverage_pct": 80.57
+        },
+        "baseline_closed_vocab": {
+          "total_tokens": 8384,
+          "covered_tokens": 5281,
+          "token_coverage_pct": 62.99,
+          "unique_types": 757,
+          "covered_types": 203,
+          "type_coverage_pct": 26.82,
+          "fw_tokens": 5425,
+          "fw_covered": 4892,
+          "fw_coverage_pct": 90.18
+        },
+        "expanded_structural_basis": {
+          "total_tokens": 8384,
+          "covered_tokens": 5067,
+          "token_coverage_pct": 60.44,
+          "unique_types": 757,
+          "covered_types": 169,
+          "type_coverage_pct": 22.32,
+          "fw_tokens": 5425,
+          "fw_covered": 4661,
+          "fw_coverage_pct": 85.92
+        },
+        "expanded_structural_basis_with_a_reductions": {
+          "total_tokens": 8398,
+          "covered_tokens": 5250,
+          "token_coverage_pct": 62.51,
+          "unique_types": 747,
+          "covered_types": 172,
+          "type_coverage_pct": 23.03,
+          "fw_tokens": 5463,
+          "fw_covered": 4844,
+          "fw_coverage_pct": 88.67
+        },
+        "expanded_closed_vocab_with_a_reductions": {
+          "total_tokens": 8398,
+          "covered_tokens": 5719,
+          "token_coverage_pct": 68.1,
+          "unique_types": 747,
+          "covered_types": 238,
+          "type_coverage_pct": 31.86,
+          "fw_tokens": 5463,
+          "fw_covered": 5106,
+          "fw_coverage_pct": 93.47
+        },
+        "a_grade_reductions_fired": 201
+      },
+      {
+        "id": "zuozhuan_xuangong",
+        "title": "《春秋左氏传·宣公》（留出叙事语料）",
+        "source_files": [
+          "sources/chinese-classical-texts/wikisource/春秋左氏傳__宣公.json"
+        ],
+        "baseline_substrate": {
+          "total_tokens": 10700,
+          "covered_tokens": 3564,
+          "token_coverage_pct": 33.31,
+          "unique_types": 1273,
+          "covered_types": 118,
+          "type_coverage_pct": 9.27,
+          "fw_tokens": 4648,
+          "fw_covered": 3446,
+          "fw_coverage_pct": 74.14
+        },
+        "baseline_closed_vocab": {
+          "total_tokens": 10700,
+          "covered_tokens": 4242,
+          "token_coverage_pct": 39.64,
+          "unique_types": 1273,
+          "covered_types": 227,
+          "type_coverage_pct": 17.83,
+          "fw_tokens": 4648,
+          "fw_covered": 3889,
+          "fw_coverage_pct": 83.67
+        },
+        "expanded_structural_basis": {
+          "total_tokens": 10700,
+          "covered_tokens": 4234,
+          "token_coverage_pct": 39.57,
+          "unique_types": 1273,
+          "covered_types": 183,
+          "type_coverage_pct": 14.38,
+          "fw_tokens": 4648,
+          "fw_covered": 3713,
+          "fw_coverage_pct": 79.88
+        },
+        "expanded_structural_basis_with_a_reductions": {
+          "total_tokens": 10746,
+          "covered_tokens": 4452,
+          "token_coverage_pct": 41.43,
+          "unique_types": 1254,
+          "covered_types": 187,
+          "type_coverage_pct": 14.91,
+          "fw_tokens": 4704,
+          "fw_covered": 3925,
+          "fw_coverage_pct": 83.44
+        },
+        "expanded_closed_vocab_with_a_reductions": {
+          "total_tokens": 10746,
+          "covered_tokens": 4842,
+          "token_coverage_pct": 45.06,
+          "unique_types": 1254,
+          "covered_types": 262,
+          "type_coverage_pct": 20.89,
+          "fw_tokens": 4704,
+          "fw_covered": 4156,
+          "fw_coverage_pct": 88.35
+        },
+        "a_grade_reductions_fired": 192
+      },
+      {
+        "id": "ch06_direct_quotes",
+        "title": "`06-CLASSICAL-TEXTS.md` 直接引文",
+        "source_files": [
+          "theories/becoming/chapters/06-CLASSICAL-TEXTS.md"
+        ],
+        "baseline_substrate": {
+          "total_tokens": 1403,
+          "covered_tokens": 649,
+          "token_coverage_pct": 46.26,
+          "unique_types": 379,
+          "covered_types": 80,
+          "type_coverage_pct": 21.11,
+          "fw_tokens": 825,
+          "fw_covered": 633,
+          "fw_coverage_pct": 76.73
+        },
+        "baseline_closed_vocab": {
+          "total_tokens": 1403,
+          "covered_tokens": 852,
+          "token_coverage_pct": 60.73,
+          "unique_types": 379,
+          "covered_types": 149,
+          "type_coverage_pct": 39.31,
+          "fw_tokens": 825,
+          "fw_covered": 716,
+          "fw_coverage_pct": 86.79
+        },
+        "expanded_structural_basis": {
+          "total_tokens": 1403,
+          "covered_tokens": 849,
+          "token_coverage_pct": 60.51,
+          "unique_types": 379,
+          "covered_types": 130,
+          "type_coverage_pct": 34.3,
+          "fw_tokens": 825,
+          "fw_covered": 681,
+          "fw_coverage_pct": 82.55
+        },
+        "expanded_structural_basis_with_a_reductions": {
+          "total_tokens": 1406,
+          "covered_tokens": 875,
+          "token_coverage_pct": 62.23,
+          "unique_types": 375,
+          "covered_types": 133,
+          "type_coverage_pct": 35.47,
+          "fw_tokens": 829,
+          "fw_covered": 707,
+          "fw_coverage_pct": 85.28
+        },
+        "expanded_closed_vocab_with_a_reductions": {
+          "total_tokens": 1406,
+          "covered_tokens": 983,
+          "token_coverage_pct": 69.91,
+          "unique_types": 375,
+          "covered_types": 179,
+          "type_coverage_pct": 47.73,
+          "fw_tokens": 829,
+          "fw_covered": 756,
+          "fw_coverage_pct": 91.19
+        },
+        "a_grade_reductions_fired": 30,
+        "quote_count": 215
+      }
+    ],
+    "unmapped_yet_frontier": {
+      "rule2_compliance": "all_escaped_or_zero_hit_items_labeled_unmapped_yet",
+      "deadwood_count": 0,
+      "total_oov_types": 1253,
+      "total_oov_tokens": 9006,
+      "structural_candidates": [
+        {
+          "char": "齐",
+          "count": 86,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:及，及非齐之及也",
+            "zuozhuan_xuangong:公子遂如齐逆女"
+          ]
+        },
+        {
+          "char": "命",
+          "count": 62,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:勇，以其敢于是也，命之，不以其不敢于彼也，害之",
+            "zuozhuan_xuangong:元年春王正月，公子遂如齐逆女，尊君命也",
+            "ch06_direct_quotes:复命曰常"
+          ]
+        },
+        {
+          "char": "夫",
+          "count": 57,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:物尽同名，二与斗，爱，食与招，白与视，丽与暴，夫与履",
+            "zuozhuan_xuangong:三月，遂以夫人妇姜至自齐",
+            "ch06_direct_quotes:夫孝者，善继人之志"
+          ]
+        },
+        {
+          "char": "去",
+          "count": 46,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:损，偏去也",
+            "zuozhuan_xuangong:「去之，夫其口众我寡",
+            "ch06_direct_quotes:去者因去法成，去法因去者成"
+          ]
+        },
+        {
+          "char": "吾",
+          "count": 44,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:唯吾谓，非名也，则不可，说在仮",
+            "zuozhuan_xuangong:「我侵崇，秦急崇必救之，吾以求成焉",
+            "ch06_direct_quotes:吾将镇之以无名之朴"
+          ]
+        },
+        {
+          "char": "类",
+          "count": 43,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:名，达、类、私",
+            "zuozhuan_xuangong:』此类之谓也"
+          ]
+        },
+        {
+          "char": "卒",
+          "count": 40,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:或寿或卒，其利天下也相若，其类在誉石",
+            "zuozhuan_xuangong:陈共公之卒，楚人不礼焉",
+            "ch06_direct_quotes:卒未亲附而罚之，则不服"
+          ]
+        },
+        {
+          "char": "见",
+          "count": 35,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:见，体、尽",
+            "zuozhuan_xuangong:半入，华元逃归，立于门外，告而入，见叔牂，曰",
+            "ch06_direct_quotes:读书百周，其义自见"
+          ]
+        },
+        {
+          "char": "弗",
+          "count": 32,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:无说而惧，说在弗必",
+            "zuozhuan_xuangong:冬，赵穿侵崇，秦弗与成"
+          ]
+        },
+        {
+          "char": "举",
+          "count": 31,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:举，拟实也",
+            "zuozhuan_xuangong:荆尸而举，商农工贾，不败其业，而卒乘辑睦，事不奸矣",
+            "ch06_direct_quotes:不正，谓偏举也"
+          ]
+        },
+        {
+          "char": "犹",
+          "count": 30,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:言也谓言，犹名致也",
+            "zuozhuan_xuangong:」犹不改",
+            "ch06_direct_quotes:重县于俛而犹未平"
+          ]
+        },
+        {
+          "char": "久",
+          "count": 28,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:久，弥异时也",
+            "zuozhuan_xuangong:二三子无淹久",
+            "ch06_direct_quotes:久，弥异时也"
+          ]
+        },
+        {
+          "char": "周",
+          "count": 28,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:唱无过，无所周，若粺",
+            "zuozhuan_xuangong:」宣子使赵穿逆公子黑臀于周，而立之",
+            "ch06_direct_quotes:读书百周，其义自见"
+          ]
+        },
+        {
+          "char": "又",
+          "count": 22,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:臧也今死，而春也得之又死也，可",
+            "zuozhuan_xuangong:又会之于侯于扈，将为鲁讨齐，皆取赂而还"
+          ]
+        },
+        {
+          "char": "克",
+          "count": 21,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": true,
+          "sample_contexts": [
+            "zuozhuan_xuangong:晋人讨不用命者，放胥甲父于卫，而立胥克，先辛奔齐"
+          ]
+        },
+        {
+          "char": "前",
+          "count": 20,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:穷，或有前不容尺也",
+            "zuozhuan_xuangong:若惠顾前好，徼福于厉、宣、桓、武，不泯其社稷，使改事君，夷于九县，君之惠也，孤之愿也，非所敢望也",
+            "ch06_direct_quotes:后生次于前生"
+          ]
+        },
+        {
+          "char": "加",
+          "count": 17,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:谓，移、举、加",
+            "zuozhuan_xuangong:其君之举也，内姓选于亲，外姓选于旧，举不失德，赏不失劳，老有加惠，旅有施舍，君子小人，物有服章，"
+          ]
+        },
+        {
+          "char": "百",
+          "count": 17,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:一日而百万生，爱不加厚，其类在乌害",
+            "zuozhuan_xuangong:二月，壬子，战于大棘，宋师败绩，囚华元，获乐吕，及甲车四百六十乘，俘二百五十人，馘百人",
+            "ch06_direct_quotes:远输则百姓贫"
+          ]
+        },
+        {
+          "char": "莫",
+          "count": 17,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": true,
+          "sample_contexts": [
+            "mojing_6:尽，莫不然也",
+            "zuozhuan_xuangong:「谏而不入，则莫之继也",
+            "ch06_direct_quotes:群臣莫及"
+          ]
+        },
+        {
+          "char": "令",
+          "count": 16,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:令，不为所非也",
+            "zuozhuan_xuangong:」及令尹子文卒，斗般为令尹，子越为司马，蒍贾为工正，谮子扬而杀之"
+          ]
+        },
+        {
+          "char": "益",
+          "count": 16,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:任，士损己而益所为也",
+            "zuozhuan_xuangong:「彼宗竞于楚，殆将毙矣，姑益其疾，乃去之",
+            "ch06_direct_quotes:殷因于夏礼，所损益可知也"
+          ]
+        },
+        {
+          "char": "胜",
+          "count": 15,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:辩胜，当也",
+            "zuozhuan_xuangong:楚师骤胜而骄，其师老矣，而不设备，子击之，郑师为承，楚师必败",
+            "ch06_direct_quotes:柔弱胜刚强"
+          ]
+        },
+        {
+          "char": "数",
+          "count": 14,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:不知其数而知其尽也，说在问者",
+            "zuozhuan_xuangong:右广初驾，数及日中，左则受之，以至于昏",
+            "ch06_direct_quotes:于有爱数四住地，无明住地其力最大"
+          ]
+        },
+        {
+          "char": "初",
+          "count": 13,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:『无不有初，鲜克有终",
+            "ch06_direct_quotes:若决定有去、有去者，应有初发"
+          ]
+        },
+        {
+          "char": "否",
+          "count": 11,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:合与一，或复否，说在拒",
+            "zuozhuan_xuangong:「宦三年矣，未知母之存否，今近焉，请以遗之",
+            "ch06_direct_quotes:物不可以终否，故受之以同人"
+          ]
+        },
+        {
+          "char": "直",
+          "count": 11,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:直，参也",
+            "zuozhuan_xuangong:『师直为壮，曲为老",
+            "ch06_direct_quotes:循理虽枉而天下之至直也"
+          ]
+        },
+        {
+          "char": "致",
+          "count": 11,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:言也谓言，犹名致也",
+            "zuozhuan_xuangong:杀敌为果，致果为毅",
+            "ch06_direct_quotes:此三者，不可致诘，故混而为一"
+          ]
+        },
+        {
+          "char": "次",
+          "count": 10,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:次，无间而不撄撄也",
+            "zuozhuan_xuangong:」遂次于郑，以待晋师",
+            "ch06_direct_quotes:后生次于前生"
+          ]
+        },
+        {
+          "char": "昔",
+          "count": 9,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:昔者之虑也，非今日之虑也",
+            "zuozhuan_xuangong:「畴昔之羊，子为政，今日之事，我为政，与入郑师，故败"
+          ]
+        },
+        {
+          "char": "万",
+          "count": 8,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:藉臧也死，而天下害，吾持养臧也万倍，吾爱臧也不加厚",
+            "zuozhuan_xuangong:壬午，犹绎，万入，去籥",
+            "ch06_direct_quotes:穷则须变，万事乃生"
+          ]
+        },
+        {
+          "char": "果",
+          "count": 8,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:戎昭果毅以听之，之谓礼",
+            "ch06_direct_quotes:缘成由于果，以果后、缘先故"
+          ]
+        },
+        {
+          "char": "具",
+          "count": 7,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:荆之大其沈，浅也，说在具",
+            "zuozhuan_xuangong:令尹蒍艾猎城沂，使封人虑事，以授司徒，量功命日，分财用，平板榦，称畚筑，程土物，议远迩，略基趾，",
+            "ch06_direct_quotes:介汝有心，即具三千"
+          ]
+        },
+        {
+          "char": "宁",
+          "count": 7,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:秋，七月，戊戌，楚子与若敖氏战于皋浒，伯棼射王，汰辀，及鼓跗，着于丁宁"
+          ]
+        },
+        {
+          "char": "弥",
+          "count": 7,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:久，弥异时也",
+            "zuozhuan_xuangong:秋，九月，晋侯饮赵盾酒，伏甲将攻之，其右提弥明知之，趋登曰",
+            "ch06_direct_quotes:久，弥异时也"
+          ]
+        },
+        {
+          "char": "称",
+          "count": 7,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:厚亲不称行，而类行",
+            "zuozhuan_xuangong:凡弑君称君，君无道也"
+          ]
+        },
+        {
+          "char": "绝",
+          "count": 7,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:均之绝不",
+            "zuozhuan_xuangong:『若绝君好，宁归死焉"
+          ]
+        },
+        {
+          "char": "庸",
+          "count": 6,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「其君能下人，必能信用其民矣，庸可几乎"
+          ]
+        },
+        {
+          "char": "比",
+          "count": 6,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:比度，多少也",
+            "zuozhuan_xuangong:初，若敖娶于郧，生斗伯比，若敖卒，从其母畜于邧，淫于邧子之女，生子文焉"
+          ]
+        },
+        {
+          "char": "甚",
+          "count": 6,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:物甚不甚，说在若是",
+            "zuozhuan_xuangong:不行谓之临，有帅而不从，临孰甚焉，此之谓矣"
+          ]
+        },
+        {
+          "char": "里",
+          "count": 6,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:不至尺之不至也，与不至千里之不至，其不至同",
+            "zuozhuan_xuangong:子臧得罪而出，诱子华而杀之南里，使盗杀子臧于陈宋之间"
+          ]
+        },
+        {
+          "char": "哉",
+          "count": 5,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「可哉"
+          ]
+        },
+        {
+          "char": "尝",
+          "count": 5,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:可无也，有之而不可去，说在尝然",
+            "zuozhuan_xuangong:「他日我如此，必尝异味"
+          ]
+        },
+        {
+          "char": "徒",
+          "count": 5,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:既而与为公介，倒戟以御公徒，而免之"
+          ]
+        },
+        {
+          "char": "教",
+          "count": 5,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:和而不唱，是不教也",
+            "ch06_direct_quotes:一人学战，教成十人"
+          ]
+        },
+        {
+          "char": "经",
+          "count": 5,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:语经，语经也非白马焉执驹焉说求之舞说非也渔大之舞大非也",
+            "zuozhuan_xuangong:昔岁入陈，今此入郑，民不罢劳，君无怨讟，政有经矣"
+          ]
+        },
+        {
+          "char": "语",
+          "count": 5,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:为暴人语天之为是也",
+            "zuozhuan_xuangong:郑公子曼满，与王子伯廖语，欲为卿",
+            "ch06_direct_quotes:不使群臣相为语"
+          ]
+        },
+        {
+          "char": "顾",
+          "count": 5,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:若惠顾前好，徼福于厉、宣、桓、武，不泯其社稷，使改事君，夷于九县，君之惠也，孤之愿也，非所敢望也"
+          ]
+        },
+        {
+          "char": "云",
+          "count": 4,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「诗云",
+            "ch06_direct_quotes:成坏相违，云何一时有"
+          ]
+        },
+        {
+          "char": "似",
+          "count": 4,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:似，有以相撄，有不相撄也",
+            "zuozhuan_xuangong:「征舒似汝"
+          ]
+        },
+        {
+          "char": "安",
+          "count": 4,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:』夫武，禁暴、戢兵、保大、定功、安民、和众、丰财者也，故使子孙无忘其章"
+          ]
+        },
+        {
+          "char": "尚",
+          "count": 4,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:凡学爱人，爱众众世，与爱寡世相若，兼爱之有相若，爱尚世与爱后世，一若今之世",
+            "zuozhuan_xuangong:「牛则有皮，犀兕尚多，弃甲则那",
+            "ch06_direct_quotes:爱尚世与爱后世，一若今之世"
+          ]
+        },
+        {
+          "char": "继",
+          "count": 4,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「谏而不入，则莫之继也",
+            "ch06_direct_quotes:夫孝者，善继人之志"
+          ]
+        },
+        {
+          "char": "但",
+          "count": 3,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:尽，但止动",
+            "ch06_direct_quotes:但是金生"
+          ]
+        },
+        {
+          "char": "况",
+          "count": 3,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「畜老犹惮杀之，而况君乎"
+          ]
+        },
+        {
+          "char": "千",
+          "count": 3,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:不至尺之不至也，与不至千里之不至，其不至同",
+            "zuozhuan_xuangong:晋侯赏桓子狄臣千室，亦赏士伯以瓜衍之县，曰",
+            "ch06_direct_quotes:介汝有心，即具三千"
+          ]
+        },
+        {
+          "char": "姑",
+          "count": 3,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:罪不在禁，唯害无罪殆姑",
+            "zuozhuan_xuangong:「彼宗竞于楚，殆将毙矣，姑益其疾，乃去之"
+          ]
+        },
+        {
+          "char": "循",
+          "count": 3,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:循所闻而得其意，心之察也",
+            "ch06_direct_quotes:循理虽枉而天下之至直也"
+          ]
+        },
+        {
+          "char": "肯",
+          "count": 3,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:四年春王正月，公及齐侯平莒及郯，莒人不肯，公伐莒，取向"
+          ]
+        },
+        {
+          "char": "藉",
+          "count": 3,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:藉臧也死，而天下害，吾持养臧也万倍，吾爱臧也不加厚",
+            "zuozhuan_xuangong:然楚不克，君之羞也，敢藉君灵，以济楚师"
+          ]
+        },
+        {
+          "char": "骤",
+          "count": 3,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:于是晋侯侈，赵宣子为政，骤谏而不入，故不竞于楚"
+          ]
+        },
+        {
+          "char": "便",
+          "count": 2,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:是有便谓焉也",
+            "ch06_direct_quotes:不汝，便无恒相持用"
+          ]
+        },
+        {
+          "char": "号",
+          "count": 2,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:还无社与司马卯言，号申叔展"
+          ]
+        },
+        {
+          "char": "就",
+          "count": 2,
+          "corpora_hit": [
+            "mojing_6"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:免虭还园，去就也"
+          ]
+        },
+        {
+          "char": "悉",
+          "count": 2,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「晋师悉起，将至矣",
+            "ch06_direct_quotes:染法、净法皆悉相待"
+          ]
+        },
+        {
+          "char": "最",
+          "count": 2,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:端，体之无序而最前者也",
+            "ch06_direct_quotes:于有爱数四住地，无明住地其力最大"
+          ]
+        },
+        {
+          "char": "竟",
+          "count": 2,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:「子为正卿，亡不越竟，反不讨贼，非子而谁"
+          ]
+        },
+        {
+          "char": "遭",
+          "count": 2,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:之于所遭执而欲乌生者，人不必以其请得焉",
+            "zuozhuan_xuangong:「寡君少遭闵凶，不能文"
+          ]
+        },
+        {
+          "char": "咸",
+          "count": 1,
+          "corpora_hit": [
+            "ch06_direct_quotes"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "ch06_direct_quotes:咸，感也"
+          ]
+        },
+        {
+          "char": "垂",
+          "count": 1,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:辛巳，有事于大庙，仲遂卒于垂"
+          ]
+        },
+        {
+          "char": "尤",
+          "count": 1,
+          "corpora_hit": [
+            "mojing_6"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:劒尤早，死生也"
+          ]
+        },
+        {
+          "char": "屡",
+          "count": 1,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:『绥万邦，屡丰年"
+          ]
+        },
+        {
+          "char": "恐",
+          "count": 1,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:齐君恐不得礼，故不出，而使四子来"
+          ]
+        },
+        {
+          "char": "浸",
+          "count": 1,
+          "corpora_hit": [
+            "mojing_6"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:故浸淫之辞，其类在于鼓栗"
+          ]
+        },
+        {
+          "char": "表",
+          "count": 1,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:明日以表尸之，皆重获在木下"
+          ]
+        },
+        {
+          "char": "较",
+          "count": 1,
+          "corpora_hit": [
+            "ch06_direct_quotes"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "ch06_direct_quotes:长短相较，高下相倾"
+          ]
+        }
+      ],
+      "open_domain_top_25": [
+        {
+          "char": "人",
+          "count": 328,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:物之所以然，与所以知之，与所以使人知之，不必同，说在病",
+            "zuozhuan_xuangong:三月，遂以夫人妇姜至自齐",
+            "ch06_direct_quotes:衡不正，则重县于仰，而人以为轻"
+          ]
+        },
+        {
+          "char": "子",
+          "count": 301,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:不知其所处，不害爱之，说在丧子者",
+            "zuozhuan_xuangong:公子遂如齐逆女",
+            "ch06_direct_quotes:天行健，君子以自强不息"
+          ]
+        },
+        {
+          "char": "晋",
+          "count": 157,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:晋放其大夫胥甲父于卫"
+          ]
+        },
+        {
+          "char": "楚",
+          "count": 132,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:楚子、郑人，侵陈，遂侵宋"
+          ]
+        },
+        {
+          "char": "师",
+          "count": 104,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:晋赵盾帅师救陈"
+          ]
+        },
+        {
+          "char": "说",
+          "count": 102,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:说，所以明也",
+            "zuozhuan_xuangong:右广，鸡鸣而驾，日中而说，左则受之，日入而说",
+            "ch06_direct_quotes:此覆说上文通其变之事"
+          ]
+        },
+        {
+          "char": "郑",
+          "count": 101,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:楚子、郑人，侵陈，遂侵宋"
+          ]
+        },
+        {
+          "char": "爱",
+          "count": 93,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:仁，体爱也",
+            "zuozhuan_xuangong:「君姬氏之爱子也，微君姬氏，则臣狄人也",
+            "ch06_direct_quotes:于有爱数四住地，无明住地其力最大"
+          ]
+        },
+        {
+          "char": "君",
+          "count": 88,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:君，臣萌通约也",
+            "zuozhuan_xuangong:元年春王正月，公子遂如齐逆女，尊君命也",
+            "ch06_direct_quotes:天行健，君子以自强不息"
+          ]
+        },
+        {
+          "char": "马",
+          "count": 86,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": true,
+          "sample_contexts": [
+            "mojing_6:不可牛马之非牛，与可之同，说在兼",
+            "zuozhuan_xuangong:残民以逞，宋人以兵车百乘，文马百驷，以赎华元于郑"
+          ]
+        },
+        {
+          "char": "侯",
+          "count": 82,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:公会齐侯于平州"
+          ]
+        },
+        {
+          "char": "智",
+          "count": 79,
+          "corpora_hit": [
+            "mojing_6"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:智，明也"
+          ]
+        },
+        {
+          "char": "伐",
+          "count": 75,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:宋公、陈侯、卫侯、曹伯，会晋师于棐林，伐郑",
+            "ch06_direct_quotes:伐柯"
+          ]
+        },
+        {
+          "char": "知",
+          "count": 75,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:知，材也",
+            "zuozhuan_xuangong:「吾知所过矣，将改之",
+            "ch06_direct_quotes:天下皆知美之为美，此乌已"
+          ]
+        },
+        {
+          "char": "王",
+          "count": 73,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:王刀无变，籴有变，岁变籴则岁变刀，若鬻子",
+            "zuozhuan_xuangong:元年春王正月，公即位",
+            "ch06_direct_quotes:王者之制名"
+          ]
+        },
+        {
+          "char": "宋",
+          "count": 61,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:楚子、郑人，侵陈，遂侵宋"
+          ]
+        },
+        {
+          "char": "月",
+          "count": 57,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:元年春王正月，公即位"
+          ]
+        },
+        {
+          "char": "杀",
+          "count": 55,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:狗，犬也，而杀狗非杀犬也，可，说在重",
+            "zuozhuan_xuangong:杀敌为果，致果为毅",
+            "ch06_direct_quotes:杀己以存天下，是杀己以利天下"
+          ]
+        },
+        {
+          "char": "陈",
+          "count": 54,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:之于陈执既有所为，而我为之，陈执执之所为，因吾所为也",
+            "zuozhuan_xuangong:楚子、郑人，侵陈，遂侵宋"
+          ]
+        },
+        {
+          "char": "牛",
+          "count": 53,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:不可牛马之非牛，与可之同，说在兼",
+            "zuozhuan_xuangong:「牛则有皮，犀兕尚多，弃甲则那"
+          ]
+        },
+        {
+          "char": "天",
+          "count": 51,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:义，志以天下为芬，而能能利之，不必用",
+            "zuozhuan_xuangong:冬，十月，乙亥，天王崩",
+            "ch06_direct_quotes:天下皆知美之为美，此乌已"
+          ]
+        },
+        {
+          "char": "夏",
+          "count": 49,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:疑，逢，为务则士，为牛庐者夏寒，逢也",
+            "zuozhuan_xuangong:夏，季孙行父如齐",
+            "ch06_direct_quotes:殷因于夏礼，所损益可知也"
+          ]
+        },
+        {
+          "char": "重",
+          "count": 46,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 3,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:同，重、体、合、类",
+            "zuozhuan_xuangong:楚子问鼎之大小轻重焉",
+            "ch06_direct_quotes:衡不正，则重县于仰"
+          ]
+        },
+        {
+          "char": "伯",
+          "count": 45,
+          "corpora_hit": [
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 1,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:宋公、陈侯、卫侯、曹伯，会晋师于棐林，伐郑"
+          ]
+        },
+        {
+          "char": "会",
+          "count": 41,
+          "corpora_hit": [
+            "ch06_direct_quotes",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "zuozhuan_xuangong:公会齐侯于平州",
+            "ch06_direct_quotes:之于根合会是成相，之于缘各住自位是坏相"
+          ]
+        }
+      ]
+    },
+    "zero_morpheme_probes": [
+      {
+        "corpus_id": "mojing_6",
+        "probe_kind": "heuristic_structural_candidate",
+        "clauses_scanned": 887,
+        "causative_shidong": {
+          "count": 13,
+          "samples": [
+            "义，志以天下为芬，而能能利之，不必用",
+            "援执服，难成言，务成之九，则求执之法",
+            "以臧为其亲也而利之，非利其亲也",
+            "以乐为利其子，而为其子欲之，爱其子也",
+            "以乐为利其子，而为其子求之，非利其子也"
+          ]
+        },
+        "putative_yidong": {
+          "count": 28,
+          "samples": [
+            "荆之大其沈，浅也，说在具",
+            "𧨜，为是之台彼也，弗为也",
+            "力，重之谓下，与重奋也",
+            "止，彼以此其然也，说是其然也",
+            "我以此其不然也，疑是其然也"
+          ]
+        },
+        "noun_adverbial_mingzuozhuang": {
+          "count": 1,
+          "samples": [
+            "王刀无变，籴有变，岁变籴则岁变刀，若鬻子"
+          ]
+        }
+      },
+      {
+        "corpus_id": "zuozhuan_xuangong",
+        "probe_kind": "heuristic_structural_candidate",
+        "clauses_scanned": 1042,
+        "causative_shidong": {
+          "count": 10,
+          "samples": [
+            "」宣子使赵穿逆公子黑臀于周，而立之",
+            "」与孔将鉏、侯宣多，纳之，盟于大宫，而立之，以与晋平",
+            "以乱平乱，何治之有",
+            "楚为众舒叛故，伐舒蓼，灭之",
+            "「楚自克庸以来，其君无日不讨国人而训之，于民生之不易，祸至之无日，戒惧之不可以怠"
+          ]
+        },
+        "putative_yidong": {
+          "count": 1,
+          "samples": [
+            "「崔氏」，非其罪也，且告以族，不以名"
+          ]
+        },
+        "noun_adverbial_mingzuozhuang": {
+          "count": 2,
+          "samples": [
+            "潘党既逐魏锜，赵旃夜至於楚军，席於军门之外，使其徒入之",
+            "」从之，宋人惧，使华元夜入楚师，登子反之床，起之曰"
+          ]
+        }
+      },
+      {
+        "corpus_id": "ch06_direct_quotes",
+        "probe_kind": "heuristic_structural_candidate",
+        "clauses_scanned": 219,
+        "causative_shidong": {
+          "count": 6,
+          "samples": [
+            "生生之谓易",
+            "生生之厚",
+            "以如来藏无前际故，无明之相亦无有始",
+            "生生之谓易",
+            "生生之谓易"
+          ]
+        },
+        "putative_yidong": {
+          "count": 0,
+          "samples": []
+        },
+        "noun_adverbial_mingzuozhuang": {
+          "count": 2,
+          "samples": [
+            "日新",
+            "日新"
+          ]
+        }
+      }
+    ]
+  },
+  "experiment_2": {
+    "experiment": "Experiment 2: Lean Independence & Reduction Cross-Check",
+    "mode": "integrated_verification",
+    "status": "PASS",
+    "receipt_path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/structural-basis-verification.json",
+    "receipt_sha256": "e697275ea2d12d8c1969dac117e444f41747c1ba22392c9364afe25bea7c94fa",
+    "receipt_found": true,
+    "theorem_count_audited": 58,
+    "axiom_violations": {},
+    "padoa_independence": {
+      "required_anchors": [
+        "core_not_independent",
+        "core_ought_independent"
+      ],
+      "required_min_count": 11,
+      "matched_anchors": [
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_ought_independent"
+      ],
+      "missing_anchors": [],
+      "all_independent_theorems": [
+        "StructuralBasis.MinimalGenerators.core_and_independent",
+        "StructuralBasis.MinimalGenerators.core_eq_independent",
+        "StructuralBasis.MinimalGenerators.core_factor_independent",
+        "StructuralBasis.MinimalGenerators.core_forall_independent",
+        "StructuralBasis.MinimalGenerators.core_indexical_independent",
+        "StructuralBasis.MinimalGenerators.core_measure_independent",
+        "StructuralBasis.MinimalGenerators.core_not_independent",
+        "StructuralBasis.MinimalGenerators.core_ought_independent",
+        "StructuralBasis.MinimalGenerators.core_reach_independent",
+        "StructuralBasis.MinimalGenerators.core_step_independent",
+        "StructuralBasis.MinimalGenerators.core_zhe_independent"
+      ]
+    },
+    "fiber_polysemy": {
+      "slotDisjoint_iff_lossless_polysemy_found": [
+        "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy"
+      ],
+      "same_slot_clique_causes_fw2_leak_found": [
+        "StructuralBasis.FiberPolysemy.same_slot_clique_causes_fw2_leak"
+      ]
+    },
+    "diagonal_wall_found": [
+      "StructuralBasis.MinimalGenerators.stratified_meta_diagonal_wall"
+    ],
+    "reduction_iff_theorems_found": [
+      "StructuralBasis.FiberPolysemy.lossless_polysemy_iff_closed_fibers",
+      "StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy",
+      "StructuralBasis.MinimalGenerators.buran_iff_not_so",
+      "StructuralBasis.MinimalGenerators.er_iff_eryi",
+      "StructuralBasis.MinimalGenerators.fei_iff_not_eq",
+      "StructuralBasis.MinimalGenerators.fouze_iff_not_then",
+      "StructuralBasis.MinimalGenerators.he_iff_why_not",
+      "StructuralBasis.MinimalGenerators.mi_iff_wu",
+      "StructuralBasis.MinimalGenerators.mie_iff_wu",
+      "StructuralBasis.MinimalGenerators.po_iff_not_ke",
+      "StructuralBasis.MinimalGenerators.raner_iff_so_yet",
+      "StructuralBasis.MinimalGenerators.suiran_iff_although_so",
+      "StructuralBasis.MinimalGenerators.wang_iff_wu",
+      "StructuralBasis.MinimalGenerators.wu_prohib_iff_not_ought",
+      "StructuralBasis.MinimalGenerators.yu_variant_iff_yu",
+      "StructuralBasis.MinimalGenerators.zhan_iff_zhi_yan",
+      "StructuralBasis.MinimalGenerators.zhu_iff_zhi_yu",
+      "StructuralBasis.MinimalGenerators.zhu_plural_iff_all"
+    ],
+    "reduction_table_check": {
+      "a_grade_compound_count": 22,
+      "a_grade_single_count": 53,
+      "b_grade_disputed_count": 2,
+      "issues": [],
+      "valid": true
+    },
+    "failures": []
+  },
+  "experiment_3": {
+    "experiment": "Experiment 3: treatise_40 & native_kernel_bindings Slot-Type & FW2 Audit",
+    "dag_schema_version": "2.6.0",
+    "fw2_watchlist_chars": [
+      "当",
+      "则",
+      "为",
+      "宜",
+      "应",
+      "勿",
+      "故",
+      "上",
+      "而",
+      "以",
+      "可",
+      "必",
+      "宁",
+      "微",
+      "诚",
+      "信",
+      "常"
+    ],
+    "fw2_watchlist_char_count": 17,
+    "v2_6_schema_features_present": {
+      "fw2_dual_guard": true,
+      "normative_modals_fw2": true,
+      "three_tier_boundary_law": true,
+      "domain_hijack_registry": true,
+      "classical_reductions": true
+    },
+    "substrate_unguarded_dang": false,
+    "tier_b_to_tier_c_upward_leaks": [
+      {
+        "tier_b_char": "升",
+        "def_expr": "由一维之序而每选不减增其量",
+        "tier_c_dependencies": [
+          "选",
+          "量"
+        ]
+      },
+      {
+        "tier_b_char": "实",
+        "def_expr": "以有限步外测之真失验其界模",
+        "tier_c_dependencies": [
+          "失",
+          "限",
+          "验"
+        ]
+      },
+      {
+        "tier_b_char": "开",
+        "def_expr": "外有补流且不出限而无尽闭",
+        "tier_c_dependencies": [
+          "补",
+          "限"
+        ]
+      },
+      {
+        "tier_b_char": "显",
+        "def_expr": "两效可同读于共而两不互扰",
+        "tier_c_dependencies": [
+          "读"
+        ]
+      },
+      {
+        "tier_b_char": "聚",
+        "def_expr": "随正鞅多步而率更并入真律",
+        "tier_c_dependencies": [
+          "正",
+          "率"
+        ]
+      },
+      {
+        "tier_b_char": "隐",
+        "def_expr": "分选之中自失不入记之外态",
+        "tier_c_dependencies": [
+          "失",
+          "选"
+        ]
+      }
+    ],
+    "treatise_40_summary": {
+      "total_audited": 40,
+      "clean_count": 36,
+      "guarded_s3_count": 4,
+      "fw2_alert_count": 0,
+      "hijack_alert_count": 0,
+      "fw2_watchlist_char_hits": {
+        "上": 6,
+        "为": 13,
+        "信": 1,
+        "则": 10,
+        "可": 19,
+        "常": 6,
+        "应": 1,
+        "微": 2,
+        "必": 9,
+        "而": 7
+      }
+    },
+    "native_kernel_bindings_summary": {
+      "total_audited": 61,
+      "clean_count": 57,
+      "guarded_s3_count": 2,
+      "fw2_alert_count": 0,
+      "hijack_alert_count": 2,
+      "fw2_watchlist_char_hits": {
+        "上": 1,
+        "为": 3,
+        "信": 3,
+        "可": 8,
+        "常": 2,
+        "必": 6,
+        "而": 2
+      }
+    },
+    "treatise_40_alerts": [],
+    "native_kernel_bindings_alerts": [
+      {
+        "theorem": "对易即相通",
+        "ascii_mirror": "comm_eq_zero_iff",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "HIJACK_ALERT",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "ALIASED_SAFE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "NAKED_DOMAIN_HIJACK_YII"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "相"
+          ],
+          "tier_b": [
+            "通"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "非易实证",
+        "ascii_mirror": "pauli_xz_noncommuting",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "HIJACK_ALERT",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "NAKED_DOMAIN_HIJACK_YII"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "非"
+          ],
+          "tier_b": [
+            "实"
+          ],
+          "tier_c": []
+        }
+      }
+    ],
+    "treatise_40_entries": [
+      {
+        "id": "C01",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "为",
+            "凡",
+            "必",
+            "所",
+            "有"
+          ],
+          "tier_b": [
+            "亡",
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "id": "C02",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "乃",
+            "其",
+            "必"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "id": "C03",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          },
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "不",
+            "且",
+            "两",
+            "为",
+            "则",
+            "必",
+            "所",
+            "有",
+            "若",
+            "行",
+            "许"
+          ],
+          "tier_b": [
+            "动",
+            "取",
+            "成",
+            "散",
+            "流",
+            "立",
+            "续",
+            "行"
+          ],
+          "tier_c": [
+            "储",
+            "内",
+            "耗",
+            "补",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C04",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "破",
+            "alias": "扰破",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "不",
+            "且",
+            "于",
+            "全",
+            "必",
+            "有",
+            "相"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "生",
+            "距"
+          ]
+        }
+      },
+      {
+        "id": "C05",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "则",
+            "必",
+            "有",
+            "由",
+            "而"
+          ],
+          "tier_b": [
+            "开",
+            "返"
+          ],
+          "tier_c": [
+            "指",
+            "言"
+          ]
+        }
+      },
+      {
+        "id": "C06",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "二",
+            "六",
+            "必",
+            "有"
+          ],
+          "tier_b": [
+            "环"
+          ],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C07",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "之",
+            "二",
+            "必",
+            "有",
+            "离"
+          ],
+          "tier_b": [
+            "离"
+          ],
+          "tier_c": [
+            "正",
+            "距"
+          ]
+        }
+      },
+      {
+        "id": "C08",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "显",
+            "alias": "共显",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "ALIASED_SAFE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "上",
+            "不",
+            "与",
+            "且",
+            "两",
+            "为",
+            "二",
+            "亦",
+            "从",
+            "使",
+            "可",
+            "在",
+            "无",
+            "有",
+            "能"
+          ],
+          "tier_b": [
+            "变",
+            "显",
+            "通"
+          ],
+          "tier_c": [
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C09",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "两",
+            "非"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "熵",
+            "率",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C10",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "两",
+            "为",
+            "则",
+            "或",
+            "有"
+          ],
+          "tier_b": [
+            "流"
+          ],
+          "tier_c": [
+            "储",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C11",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "乃",
+            "例",
+            "其",
+            "半",
+            "可",
+            "各",
+            "在",
+            "始",
+            "沿",
+            "近"
+          ],
+          "tier_b": [
+            "实",
+            "闭"
+          ],
+          "tier_c": [
+            "内",
+            "耗",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C12",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          },
+          {
+            "char": "微",
+            "classification": "SAFE_INFINITESIMAL_OR_SMALL_PARAM"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "应",
+            "classification": "SAFE_COMPOUND_CORRESPONDENCE"
+          },
+          {
+            "char": "微",
+            "classification": "SAFE_INFINITESIMAL_OR_SMALL_PARAM"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "下",
+            "与",
+            "为",
+            "各",
+            "应",
+            "无",
+            "有",
+            "盖",
+            "相",
+            "等",
+            "至",
+            "行",
+            "零"
+          ],
+          "tier_b": [
+            "作",
+            "动",
+            "定",
+            "行",
+            "通"
+          ],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C13",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "则",
+            "无",
+            "若",
+            "虽"
+          ],
+          "tier_b": [
+            "环"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "id": "C14",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "不",
+            "亦",
+            "可",
+            "各",
+            "在",
+            "无",
+            "有",
+            "每",
+            "而"
+          ],
+          "tier_b": [
+            "返"
+          ],
+          "tier_c": [
+            "内"
+          ]
+        }
+      },
+      {
+        "id": "C15",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "于",
+            "每"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "正",
+            "率",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C16",
+        "section": "上篇·理核",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "亦",
+            "则",
+            "在",
+            "无"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "内",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C17",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "于",
+            "可",
+            "唯",
+            "既",
+            "有",
+            "谓"
+          ],
+          "tier_b": [
+            "存",
+            "定",
+            "成"
+          ],
+          "tier_c": [
+            "储",
+            "失",
+            "指",
+            "选",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C18",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "隐",
+            "alias": "界隐",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "为",
+            "乃",
+            "向",
+            "由",
+            "自"
+          ],
+          "tier_b": [
+            "闭",
+            "隐"
+          ],
+          "tier_c": [
+            "耗",
+            "读"
+          ]
+        }
+      },
+      {
+        "id": "C19",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "则",
+            "而",
+            "至"
+          ],
+          "tier_b": [
+            "逆"
+          ],
+          "tier_c": [
+            "选"
+          ]
+        }
+      },
+      {
+        "id": "C20",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "乃",
+            "于",
+            "可",
+            "有"
+          ],
+          "tier_b": [
+            "返"
+          ],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C21",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "隐",
+            "alias": "界隐",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "为",
+            "可",
+            "无",
+            "有"
+          ],
+          "tier_b": [
+            "定",
+            "隐",
+            "静"
+          ],
+          "tier_c": [
+            "指",
+            "读",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C22",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "破",
+            "alias": "扰破",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "破",
+            "alias": "扰破",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "临",
+            "向",
+            "在",
+            "抑",
+            "每",
+            "而",
+            "若",
+            "非"
+          ],
+          "tier_b": [
+            "流"
+          ],
+          "tier_c": [
+            "储",
+            "言",
+            "量"
+          ]
+        }
+      },
+      {
+        "id": "C23",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "为",
+            "乃",
+            "例",
+            "依",
+            "必",
+            "有",
+            "行"
+          ],
+          "tier_b": [
+            "存",
+            "实",
+            "行"
+          ],
+          "tier_c": [
+            "代",
+            "读"
+          ]
+        }
+      },
+      {
+        "id": "C24",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "两",
+            "之",
+            "则",
+            "各",
+            "唯",
+            "必",
+            "非"
+          ],
+          "tier_b": [
+            "亡"
+          ],
+          "tier_c": [
+            "失"
+          ]
+        }
+      },
+      {
+        "id": "C25",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "且",
+            "之",
+            "于",
+            "可",
+            "在",
+            "所",
+            "无"
+          ],
+          "tier_b": [
+            "取"
+          ],
+          "tier_c": [
+            "害"
+          ]
+        }
+      },
+      {
+        "id": "C26",
+        "section": "中篇·用阵",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "不",
+            "且",
+            "为",
+            "于",
+            "全",
+            "唯",
+            "在",
+            "或",
+            "无",
+            "有",
+            "每"
+          ],
+          "tier_b": [
+            "实"
+          ],
+          "tier_c": [
+            "失",
+            "限",
+            "验"
+          ]
+        }
+      },
+      {
+        "id": "C27",
+        "section": "下篇·道向",
+        "is_s3_boundary_section": true,
+        "audit_status": "GUARDED_S3",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "于",
+            "可",
+            "由"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "义"
+          ]
+        }
+      },
+      {
+        "id": "C28",
+        "section": "下篇·道向",
+        "is_s3_boundary_section": true,
+        "audit_status": "GUARDED_S3",
+        "fw2_l1_findings": [
+          {
+            "char": "而",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "可",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          },
+          {
+            "char": "常",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "可",
+            "所",
+            "由",
+            "相",
+            "而",
+            "非"
+          ],
+          "tier_b": [
+            "动",
+            "定",
+            "开",
+            "返",
+            "闭",
+            "静"
+          ],
+          "tier_c": [
+            "生"
+          ]
+        }
+      },
+      {
+        "id": "C29",
+        "section": "下篇·道向",
+        "is_s3_boundary_section": true,
+        "audit_status": "GUARDED_S3",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "可",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "显",
+            "alias": "共显",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "不",
+            "之",
+            "于",
+            "何",
+            "可",
+            "向",
+            "归",
+            "所",
+            "者",
+            "谁",
+            "零"
+          ],
+          "tier_b": [
+            "动",
+            "开",
+            "显",
+            "立",
+            "返",
+            "闭"
+          ],
+          "tier_c": [
+            "内",
+            "失",
+            "生",
+            "耗",
+            "言"
+          ]
+        }
+      },
+      {
+        "id": "C30",
+        "section": "下篇·道向",
+        "is_s3_boundary_section": true,
+        "audit_status": "GUARDED_S3",
+        "fw2_l1_findings": [
+          {
+            "char": "常",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S3_EXPLICIT_BOUNDARY_GUARDED"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "为",
+            "于",
+            "其",
+            "向",
+            "承",
+            "由",
+            "自",
+            "零"
+          ],
+          "tier_b": [
+            "动",
+            "承",
+            "立"
+          ],
+          "tier_c": [
+            "义",
+            "生",
+            "言"
+          ]
+        }
+      },
+      {
+        "id": "C31",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "与",
+            "于",
+            "从",
+            "其",
+            "所"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "熵",
+            "率",
+            "读",
+            "距"
+          ]
+        }
+      },
+      {
+        "id": "C32",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "之",
+            "可"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "正",
+            "量"
+          ]
+        }
+      },
+      {
+        "id": "C33",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "且",
+            "两",
+            "之",
+            "例",
+            "其",
+            "可",
+            "各",
+            "所",
+            "有",
+            "离",
+            "等",
+            "至"
+          ],
+          "tier_b": [
+            "取",
+            "变",
+            "实",
+            "离"
+          ],
+          "tier_c": [
+            "正",
+            "距",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C34",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          },
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "下",
+            "与",
+            "两",
+            "为",
+            "乃",
+            "任",
+            "可",
+            "在",
+            "如",
+            "有"
+          ],
+          "tier_b": [
+            "亡",
+            "存",
+            "续"
+          ],
+          "tier_c": [
+            "言",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C35",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "聚",
+            "alias": "鞅聚",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "下",
+            "与",
+            "为",
+            "二",
+            "其",
+            "可",
+            "所",
+            "有",
+            "由"
+          ],
+          "tier_b": [
+            "定",
+            "环",
+            "聚"
+          ],
+          "tier_c": [
+            "失",
+            "指",
+            "读",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C36",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "ALIASED_SAFE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "不",
+            "与",
+            "且",
+            "两",
+            "使",
+            "其",
+            "可",
+            "换",
+            "无",
+            "有",
+            "由",
+            "而",
+            "零",
+            "非"
+          ],
+          "tier_b": [
+            "变"
+          ],
+          "tier_c": [
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C37",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "退",
+            "alias": "退相",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "两",
+            "为",
+            "乃",
+            "二",
+            "任",
+            "全",
+            "其",
+            "则",
+            "唯",
+            "在",
+            "无",
+            "有",
+            "某",
+            "由",
+            "等",
+            "至",
+            "零",
+            "非"
+          ],
+          "tier_b": [
+            "越",
+            "退"
+          ],
+          "tier_c": [
+            "指",
+            "正",
+            "熵",
+            "率",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C38",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "与",
+            "两",
+            "乃",
+            "之",
+            "于",
+            "互",
+            "其",
+            "则",
+            "唯",
+            "相",
+            "而"
+          ],
+          "tier_b": [
+            "止"
+          ],
+          "tier_c": [
+            "储",
+            "耗",
+            "补",
+            "读",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C39",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "则",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          },
+          {
+            "char": "信",
+            "classification": "FW2_DUAL_POSITION_WATCH"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "下",
+            "两",
+            "之",
+            "二",
+            "从",
+            "例",
+            "其",
+            "再",
+            "则",
+            "可",
+            "在",
+            "或",
+            "所",
+            "换",
+            "无",
+            "每",
+            "盖",
+            "者"
+          ],
+          "tier_b": [
+            "动",
+            "定",
+            "实",
+            "返"
+          ],
+          "tier_c": [
+            "失",
+            "指",
+            "量",
+            "限"
+          ]
+        }
+      },
+      {
+        "id": "C40",
+        "section": "外篇·全景",
+        "is_s3_boundary_section": false,
+        "audit_status": "CLEAN",
+        "fw2_l1_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_l2_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "源",
+            "alias": "外源",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "与",
+            "之",
+            "互",
+            "可",
+            "有",
+            "相"
+          ],
+          "tier_b": [
+            "流",
+            "返"
+          ],
+          "tier_c": [
+            "耗",
+            "补",
+            "量"
+          ]
+        }
+      }
+    ],
+    "native_kernel_bindings_entries": [
+      {
+        "theorem": "闭之及",
+        "ascii_mirror": "closed_along_reach",
+        "rosetta_slot": "K3",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "之"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "闭即所闭",
+        "ascii_mirror": "closed_along_closure",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "所"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "核即自守",
+        "ascii_mirror": "gfp_is_fixed",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "核为至大守",
+        "ascii_mirror": "gfp_greatest_guard",
+        "rosetta_slot": "K3",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "为",
+            "大",
+            "至"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "核即全步守",
+        "ascii_mirror": "gfp_iff_all_traces_guard",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "全",
+            "即"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "闭不推",
+        "ascii_mirror": "closed_not_entails",
+        "rosetta_slot": "K1",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "同盲不可两全",
+        "ascii_mirror": "quotient_blindness_no_exact_cert",
+        "rosetta_slot": "K1",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "两",
+            "全",
+            "可"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "同盲三判",
+        "ascii_mirror": "quotient_blindness_trilemma",
+        "rosetta_slot": "K1",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "全"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "闭证即标闭",
+        "ascii_mirror": "closed_cert_iff_target_closed",
+        "rosetta_slot": "K1",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "拟确即分同",
+        "ascii_mirror": "exact_summary_iff_fibers",
+        "rosetta_slot": "K1",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "宽界必分盲",
+        "ascii_mirror": "widening_refines_separates",
+        "rosetta_slot": "K1",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "必"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "错局无全序",
+        "ascii_mirror": "crossed_contexts_refute_total_order",
+        "rosetta_slot": "K4",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "全",
+            "无"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "限秩必同",
+        "ascii_mirror": "bounded_rank_stabilizes",
+        "rosetta_slot": "K4",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "必"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "移遗不言",
+        "ascii_mirror": "diagonal_gap_unsaid",
+        "rosetta_slot": "K5",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "全"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "言"
+          ]
+        }
+      },
+      {
+        "theorem": "自指无全言",
+        "ascii_mirror": "claims_incomplete",
+        "rosetta_slot": "K5",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "全",
+            "无",
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "指",
+            "言"
+          ]
+        }
+      },
+      {
+        "theorem": "限态不尽异",
+        "ascii_mirror": "finite_stock_unheld",
+        "rosetta_slot": "K5",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "步储补耗衡",
+        "ascii_mirror": "nat_stretch_balance",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [],
+          "tier_b": [],
+          "tier_c": [
+            "储",
+            "耗",
+            "补"
+          ]
+        }
+      },
+      {
+        "theorem": "偶环中和守核",
+        "ascii_mirror": "cyclic_pair_neutral_gfp",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "两",
+            "每",
+            "许"
+          ],
+          "tier_b": [
+            "散",
+            "环",
+            "闭"
+          ],
+          "tier_c": [
+            "储",
+            "耗",
+            "补"
+          ]
+        }
+      },
+      {
+        "theorem": "闭核合一",
+        "ascii_mirror": "closed_gfp_dissipative_unification",
+        "rosetta_slot": "K2",
+        "kind": "native_join",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "为"
+          ],
+          "tier_b": [
+            "散",
+            "闭"
+          ],
+          "tier_c": [
+            "储",
+            "耗",
+            "补"
+          ]
+        }
+      },
+      {
+        "theorem": "窗验不证全",
+        "ascii_mirror": "finite_prefix_monitor_cannot_certify_eternal",
+        "rosetta_slot": "F1",
+        "kind": "native_join",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "全"
+          ],
+          "tier_b": [
+            "闭"
+          ],
+          "tier_c": [
+            "验"
+          ]
+        }
+      },
+      {
+        "theorem": "窗验无常证",
+        "ascii_mirror": "finite_prefix_no_green_light_witness",
+        "rosetta_slot": "F1",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "全",
+            "无"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "验"
+          ]
+        }
+      },
+      {
+        "theorem": "独不推义",
+        "ascii_mirror": "paramIndep_cannot_entail_target",
+        "rosetta_slot": "F2",
+        "kind": "native_join",
+        "audit_status": "GUARDED_S3",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不"
+          ],
+          "tier_b": [
+            "动"
+          ],
+          "tier_c": [
+            "义"
+          ]
+        }
+      },
+      {
+        "theorem": "四盲合一",
+        "ascii_mirror": "four_blindnesses_unified",
+        "rosetta_slot": "K1",
+        "kind": "native_join",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "且",
+            "于",
+            "使",
+            "反",
+            "四",
+            "无",
+            "有",
+            "沿",
+            "而"
+          ],
+          "tier_b": [
+            "动",
+            "反",
+            "取",
+            "坏",
+            "开",
+            "成",
+            "立",
+            "闭"
+          ],
+          "tier_c": [
+            "读",
+            "量"
+          ]
+        }
+      },
+      {
+        "theorem": "验独并锁",
+        "ascii_mirror": "dual_firewall_joint_lock",
+        "rosetta_slot": "F2",
+        "kind": "native_join",
+        "audit_status": "GUARDED_S3",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "反"
+          ],
+          "tier_b": [
+            "动",
+            "反",
+            "成",
+            "立",
+            "闭"
+          ],
+          "tier_c": [
+            "义",
+            "量",
+            "验"
+          ]
+        }
+      },
+      {
+        "theorem": "察转早于三限",
+        "ascii_mirror": "reflective_competing_clocks_iff",
+        "rosetta_slot": "K7",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "于"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "撤接保返",
+        "ascii_mirror": "revocable_handoff_preserves_open_future",
+        "rosetta_slot": "K7",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "可"
+          ],
+          "tier_b": [
+            "升",
+            "返"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "返大于守",
+        "ascii_mirror": "open_future_strictly_stronger_than_safety",
+        "rosetta_slot": "K7",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "于",
+            "大"
+          ],
+          "tier_b": [
+            "返"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "复耗必外补",
+        "ascii_mirror": "fed_from_beyond",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "必"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "耗",
+            "补"
+          ]
+        }
+      },
+      {
+        "theorem": "并溃序守",
+        "ascii_mirror": "concurrent_serial_dichotomy",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "破",
+            "alias": "扰破",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "体",
+            "各",
+            "自"
+          ],
+          "tier_b": [
+            "体"
+          ],
+          "tier_c": [
+            "读",
+            "验"
+          ]
+        }
+      },
+      {
+        "theorem": "中界在粗细间",
+        "ascii_mirror": "boundary_sweet_spot_sandwich",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "其",
+            "在",
+            "有",
+            "每",
+            "至"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "常律二限步",
+        "ascii_mirror": "pace_law",
+        "rosetta_slot": "K5",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "常",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "二"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "私探破伪",
+        "ascii_mirror": "private_challenge_catches_facade_before_collapse",
+        "rosetta_slot": "K9",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "破",
+            "alias": "扰破",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "借复守核",
+        "ascii_mirror": "catalytic_block_gfp_viability",
+        "rosetta_slot": "K11",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "始",
+            "每",
+            "许"
+          ],
+          "tier_b": [
+            "起",
+            "进",
+            "闭"
+          ],
+          "tier_c": [
+            "耗",
+            "补"
+          ]
+        }
+      },
+      {
+        "theorem": "二步逾一步",
+        "ascii_mirror": "catalytic_stride_two_strict_separation",
+        "rosetta_slot": "K11",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "与",
+            "之",
+            "二",
+            "任",
+            "体",
+            "含",
+            "永",
+            "除"
+          ],
+          "tier_b": [
+            "体",
+            "化",
+            "定",
+            "续",
+            "闭"
+          ],
+          "tier_c": [
+            "储",
+            "指",
+            "量"
+          ]
+        }
+      },
+      {
+        "theorem": "谬证无全合",
+        "ascii_mirror": "contradicts_noGlobal",
+        "rosetta_slot": "K12",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "全",
+            "无"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "及尽即自证",
+        "ascii_mirror": "lobAt_iff",
+        "rosetta_slot": "K12",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "裕足开界无封",
+        "ascii_mirror": "open_ontology_universal_non_sealing",
+        "rosetta_slot": "K12",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "且",
+            "两",
+            "从",
+            "其",
+            "可",
+            "在",
+            "无",
+            "许"
+          ],
+          "tier_b": [
+            "存",
+            "定",
+            "开"
+          ],
+          "tier_c": [
+            "内",
+            "指"
+          ]
+        }
+      },
+      {
+        "theorem": "码易律不异",
+        "ascii_mirror": "symbol_relabeling_preserves_invariants",
+        "rosetta_slot": "K1",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "下",
+            "不",
+            "互",
+            "四",
+            "沿"
+          ],
+          "tier_b": [
+            "逆",
+            "闭"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "无实皆可推",
+        "ascii_mirror": "vacuous_premise_entails_anything",
+        "rosetta_slot": "F1",
+        "kind": "native_proof",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "可",
+            "无",
+            "皆",
+            "阻"
+          ],
+          "tier_b": [
+            "实"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "通而不封",
+        "ascii_mirror": "coherent_yet_unsealed",
+        "rosetta_slot": "K12",
+        "kind": "native_join",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "而",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "开",
+            "alias": "补开",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "三",
+            "不",
+            "全",
+            "必",
+            "无",
+            "而",
+            "自"
+          ],
+          "tier_b": [
+            "取",
+            "定",
+            "开",
+            "立",
+            "通"
+          ],
+          "tier_c": [
+            "指",
+            "言"
+          ]
+        }
+      },
+      {
+        "theorem": "四盾判真伪",
+        "ascii_mirror": "four_gates_against_fake_symbol_systems",
+        "rosetta_slot": "F1",
+        "kind": "native_join",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "全",
+            "可",
+            "四",
+            "无",
+            "皆",
+            "自"
+          ],
+          "tier_b": [
+            "取",
+            "定",
+            "实",
+            "立"
+          ],
+          "tier_c": [
+            "义",
+            "指",
+            "言",
+            "验"
+          ]
+        }
+      },
+      {
+        "theorem": "正渠不增距",
+        "ascii_mirror": "baseDist_dpi",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "正",
+            "距"
+          ]
+        }
+      },
+      {
+        "theorem": "不对易混态不可传",
+        "ascii_mirror": "no_faithful_qubit_pair_broadcasting",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "ALIASED_SAFE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "任",
+            "可"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "对易即相通",
+        "ascii_mirror": "comm_eq_zero_iff",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "HIJACK_ALERT",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "ALIASED_SAFE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "NAKED_DOMAIN_HIJACK_YII"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "相"
+          ],
+          "tier_b": [
+            "通"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "非易实证",
+        "ascii_mirror": "pauli_xz_noncommuting",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "HIJACK_ALERT",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          },
+          {
+            "char": "易",
+            "alias": "对易",
+            "classification": "NAKED_DOMAIN_HIJACK_YII"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "非"
+          ],
+          "tier_b": [
+            "实"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "无差确可挽",
+        "ascii_mirror": "kl_zero_exact_reversibility",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "可",
+            "无"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "险差即熵",
+        "ascii_mirror": "dv_gap_eq_kl",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "熵"
+          ]
+        }
+      },
+      {
+        "theorem": "自由能即相对熵",
+        "ascii_mirror": "free_energy_eq_divergence",
+        "rosetta_slot": "K6",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "由",
+            "相",
+            "能",
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "熵"
+          ]
+        }
+      },
+      {
+        "theorem": "趋拐缓升",
+        "ascii_mirror": "stationary_variance_tendsto",
+        "rosetta_slot": "K10",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [],
+          "tier_b": [
+            "升"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "小耦环守核",
+        "ascii_mirror": "quadratic_small_gain_certifies_kernel",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "小"
+          ],
+          "tier_b": [
+            "环"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "逾耦环必逸",
+        "ascii_mirror": "small_gain_gt_one_escapes",
+        "rosetta_slot": "K2",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [
+          {
+            "char": "为",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "为",
+            "必"
+          ],
+          "tier_b": [
+            "环"
+          ],
+          "tier_c": [
+            "储"
+          ]
+        }
+      },
+      {
+        "theorem": "守信即有策",
+        "ascii_mirror": "winningBelief_iff_exists_safe_obs_policy",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "信",
+            "classification": "SAFE_BELIEF_KERNEL_OR_TRUST_BOUNDARY"
+          }
+        ],
+        "fw2_signature_findings": [
+          {
+            "char": "信",
+            "classification": "SAFE_BELIEF_KERNEL_OR_TRUST_BOUNDARY"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "有"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "余足探乃守",
+        "ascii_mirror": "probe_resolution_reserve_iff",
+        "rosetta_slot": "K3",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "信",
+            "classification": "SAFE_BELIEF_KERNEL_OR_TRUST_BOUNDARY"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "乃"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "自复即共衡",
+        "ascii_mirror": "mem_selfGenSet_iff_ppe",
+        "rosetta_slot": "K8",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "即",
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "单偏止多偏",
+        "ascii_mirror": "one_shot_deviation_principle",
+        "rosetta_slot": "K8",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [],
+          "tier_b": [
+            "止"
+          ],
+          "tier_c": []
+        }
+      },
+      {
+        "theorem": "折足自协",
+        "ascii_mirror": "coop_in_selfGenSet_iff_ge_crit",
+        "rosetta_slot": "K8",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "自"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "正鞅随限误",
+        "ascii_mirror": "anytime_ville_inequality",
+        "rosetta_slot": "K9",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "上",
+            "classification": "SAFE_ORDER_OR_SUPERMARTINGALE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "上",
+            "非"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "正",
+            "率",
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "止时不低于熵率",
+        "ascii_mirror": "wald_chernoff_lower_bound",
+        "rosetta_slot": "K9",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "不",
+            "于",
+            "至"
+          ],
+          "tier_b": [
+            "断",
+            "止"
+          ],
+          "tier_c": [
+            "熵",
+            "率"
+          ]
+        }
+      },
+      {
+        "theorem": "势障限穿率",
+        "ascii_mirror": "crossing_le_exp_of_dvObjective",
+        "rosetta_slot": "K10",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [],
+          "tier_b": [],
+          "tier_c": [
+            "率",
+            "限"
+          ]
+        }
+      },
+      {
+        "theorem": "协步界守核",
+        "ascii_mirror": "moving_target_sgd_certifies_kernel",
+        "rosetta_slot": "K10",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [],
+        "fw2_signature_findings": [
+          {
+            "char": "可",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "domain_hijack_findings": [],
+        "tier_profile": {
+          "tier_a": [
+            "任",
+            "可",
+            "在",
+            "自"
+          ],
+          "tier_b": [
+            "动",
+            "成"
+          ],
+          "tier_c": [
+            "内"
+          ]
+        }
+      },
+      {
+        "theorem": "逾步必逸",
+        "ascii_mirror": "sgd_overshoot_diverges_wall",
+        "rosetta_slot": "K10",
+        "kind": "backend_bridge",
+        "audit_status": "CLEAN",
+        "fw2_theorem_findings": [
+          {
+            "char": "必",
+            "classification": "S1_STRUCTURAL_ROLE"
+          }
+        ],
+        "fw2_signature_findings": [],
+        "domain_hijack_findings": [
+          {
+            "char": "实",
+            "alias": "有限实",
+            "classification": "PROCESS_OR_COMPOUND_USE"
+          }
+        ],
+        "tier_profile": {
+          "tier_a": [
+            "一",
+            "且",
+            "二",
+            "何",
+            "例",
+            "必"
+          ],
+          "tier_b": [
+            "实",
+            "散"
+          ],
+          "tier_c": []
+        }
+      }
+    ]
+  }
+}

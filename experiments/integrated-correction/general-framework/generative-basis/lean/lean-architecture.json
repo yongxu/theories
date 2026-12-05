@@ -251,7 +251,8 @@
         "EndogenousDiscovery",
         "TransitionEscape",
         "ScopeOrderFormation",
-        "CharacterPolymorphism"
+        "CharacterPolymorphism",
+        "StructuralBasis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -293,7 +294,8 @@
         "EndogenousDiscovery",
         "TransitionEscape",
         "ScopeOrderFormation",
-        "CharacterPolymorphism"
+        "CharacterPolymorphism",
+        "StructuralBasis"
       ]
     }
   }

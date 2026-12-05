@@ -2,7 +2,7 @@
 
 [English README](../../../README.md) · [Direction 北极星](../../../_process/DIRECTION.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md) · [THEWAY](../../../THEWAY.md)
 
-> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **16 重检查** 核验。它把全仓 **`30` 极核 → `253` 四角色形式字 → `198` 古典智慧正交字（`27` 条 `0`-axiom 防火墙定理）→ `7 AA / 22 AB` 词 → `40` 节《道理经》（`715` 字）→ `20` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。
+> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **24 重检查** 核验。它把全仓 **`30` 极核 → `253` 四角色形式字 → `198` 古典智慧正交字（`27` 条 `0`-axiom 防火墙定理）→ `7 AA / 22 AB` 词 → `40` 节《道理经》（`715` 字）→ `20` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。
 
 ---
 

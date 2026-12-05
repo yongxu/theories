@@ -136,6 +136,8 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean", "LightweightRuntimeTheory.stateless_blind_to_k_hop_split"),
     # Pre-SK1 Wave-B-based sealed FPC2 package landed by HC-TRAIN-23 (0 new allowed):
     ("probability-closure/ProbabilityClosure/DriftCoupling.lean", "ProbabilityClosure.DriftCoupling.discrete_to_continuous_exp_sandwich"),
+    # Pre-SK1 sealed NDB1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-26 (0 new allowed):
+    ("structural-basis/StructuralBasis/ErlangenInvariance.lean", "StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws"),
 })
 
 # Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
@@ -353,6 +355,8 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean", "EndogenousDiscovery.CrossTrackBridges.groundingWorld_toCausalSystem_passive_vs_do"),
     ("endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean", "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift"),
     ("probability-closure/ProbabilityClosure/CausalCore.lean", "ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do"),
+    # Pre-SK1 sealed NDB1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-26 (0 new allowed):
+    ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -396,6 +400,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "ProbabilisticLearning.UpdatesKeepFree",
     "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
+    "StructuralBasis",  # Pre-SK1 sealed NDB1 receipt landed by HC-TRAIN-26 (SHA-pinned)
 })
 
 # Frozen ratchet for existing HEAD + pre-2026-12-04 queued CB1/CB2/CB4 `*firewall*` declarations (0 new allowed).
@@ -510,6 +515,9 @@ GRANDFATHERED_FIREWALL_THEOREMS: frozenset[tuple[str, str]] = frozenset({
     # Pre-SK1 authored CP1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-25 (0 new allowed):
     ("character-polymorphism/CharacterPolymorphism/Core.lean", "CharacterPolymorphism.Core.context_underdetermination_firewall1_join"),
     ("character-polymorphism/CharacterPolymorphism/Core.lean", "CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order"),
+    # Pre-SK1 sealed NDB1 package rebased onto 7cf1f301ce and landed by HC-TRAIN-26 (0 new allowed):
+    ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs"),
+    ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "StructuralBasis.ThreeTierBoundary.firewall2_normative_modals_param_indep"),
 })
 
 

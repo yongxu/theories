@@ -1,12 +1,19 @@
 {
-  "schema_version": "2.5.0",
-  "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 253 / 307 Closed Vocab; Stratified 54-Char Substrate incl. 1 Unmapped-Yet)",
+  "schema_version": "2.6.0",
+  "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 253 Formal / 155 Stratified Non-Domain Substrate = 408 Closed Vocab; P0 FW2 Guardrails, 3-Tier Boundary Law, 8+1 Domain-Hijack Registry & 45 Classical Reductions)",
   "lexical_substrate": {
     "pure_grammar": "乃之以为于从其亦在故既由然虽至当",
     "logic_combinators": "不与且互仅全凡则即可各唯得必或所无有每相者而能自若非皆",
     "order_polarity": "上下大小",
     "finite_numerals": "一三两二六四",
-    "unmapped_yet": "如"
+    "unmapped_yet": "如",
+    "finite_numerals_extended": "零五七八九十半",
+    "normative_modals_fw2": "勿应宜欲敢",
+    "deixis_and_analogical": "此彼他己我汝旁向临隔跨沿归离近远",
+    "inquiry_and_metalang": "何孰谁乌岂乎也谓名矣焉耳曰",
+    "causal_and_choice_verbs": "因依使许阻被辄行用遇承",
+    "aspect_and_degree_operators": "始今曾将永暂遂待再渐顿愈须固堪盖殆疑",
+    "formal_science_operators": "映属含等是抑苟倘悖设任某俱兼体递迭略除滤反顺左右替换例域层倍级"
   },
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
   "roots": [
@@ -6120,7 +6127,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "随步而出异或出先界而易其态序",
+      "def_expr": "随步而出异或出先界而更其态序",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -6192,7 +6199,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "非自选所能易之先限与外际定分",
+      "def_expr": "非自选所能更之先限与外际定分",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -6385,7 +6392,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "随步转移而众流贯通并转易其势局",
+      "def_expr": "随步转移而众流贯通并更转其势局",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -7481,7 +7488,7 @@
       ],
       "relation": "相分",
       "proof_status": "FIREWALL_2_ORIENTED",
-      "def_expr": "于生而不私占并能于当撤时自撤自执以开多方",
+      "def_expr": "于生而不私占并能于应撤时自撤自执以开多方",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [],
@@ -7604,7 +7611,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "明指共律与可验界限乃判裁随实测而不随私偏易移",
+      "def_expr": "明指共律与可验界限乃判裁随实测而不随私偏更移",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -8261,7 +8268,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "既至极限而不止增而逸出或折转入退",
+      "def_expr": "既至极限而不止增而逸出或反转入失",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -8457,7 +8464,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "经多步震扰与耗折仍守正核而不移易之持能",
+      "def_expr": "经多步震扰与耗折仍守正核而不更移之持能",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -8530,7 +8537,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "逾多变局仍当不变之常核与门限",
+      "def_expr": "逾多变局仍合不变之常核与门限",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -8701,7 +8708,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "储裕而各流稳守核然若失审察则易潜入稳态之盲",
+      "def_expr": "储裕而各流稳守核然若失审察则殆潜入稳态之盲",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -9119,7 +9126,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "聚选能于单限小界然当防遗失界外之隐耗",
+      "def_expr": "聚选能于单限小界然须防遗失界外之隐耗",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -9336,7 +9343,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "低算外耗之权而妄易无审致基移败",
+      "def_expr": "低算外耗之权而妄更无审致基移败",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -9434,7 +9441,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "先循之法随外际移而实效尽失乃当止撤",
+      "def_expr": "先循之法随外际移而实效尽失乃须止撤",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -9556,7 +9563,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "锁于单一先分或假标而不随实测易移以入闭亡",
+      "def_expr": "锁于单一先分或假标而不随实测更移以入闭亡",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -9776,7 +9783,7 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "未审稳定而多步数易且大扰引震逾障之失",
+      "def_expr": "未审稳定而多步数更且大扰引震逾障之失",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -10632,7 +10639,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_NEW",
-      "def_expr": "止妄追而观当际不执伪标自明之定慧态",
+      "def_expr": "止妄追而观今际不执伪标自明之定慧态",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -10828,7 +10835,7 @@
       ],
       "relation": "相分",
       "proof_status": "FIREWALL_2_ORIENTED",
-      "def_expr": "于生而自持不为外扰与小补移易之恒定愿",
+      "def_expr": "于生而自持不为外扰与小补更移之恒定愿",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [],
@@ -11414,5 +11421,902 @@
       "rosetta_slot": "K10",
       "signature_preview": "一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖"
     }
-  ]
+  ],
+  "fw2_dual_guard": {
+    "description": "Cross-Firewall-2 (Stratum 1/2 mechanics vs Stratum 3 normative orientation) dual-position (字, 位) guardrails covering all 16 cross-FW2 slots (17 glyphs, splitting 诚/信). Explicitly decomposes `当` into `即`(↔), `今`(now), and `应`(FW2 O), and isolates `normative_modals_fw2` (`勿应宜欲敢`) from Stratum-1 def_expr.",
+    "normative_modals_fw2": "勿应宜欲敢",
+    "dang_three_way_split": {
+      "glyph": "当",
+      "iff": {
+        "replacement": "即",
+        "slot": "logic_combinators",
+        "sense": "当且仅当 (↔)"
+      },
+      "now": {
+        "replacement": "今",
+        "slot": "aspect_and_degree_operators",
+        "sense": "当际 (t = now)"
+      },
+      "deontic_O": {
+        "replacement": "应",
+        "slot": "normative_modals_fw2",
+        "sense": "当为/当防/当撤 (FW2 O)"
+      }
+    },
+    "entries": [
+      {
+        "slot_id": "FW2-01",
+        "char": "当",
+        "in_v25_substrate": true,
+        "s1_role": "双义分裂：逻辑等价「当且仅当」(↔) 应改用「即」；此刻时间锚「当际」(t=now) 应改用「今」",
+        "s3_role": "规范义务「当为 / 当防 / 当撤」(FW2 deontic O) 应改用隔离词「应」",
+        "disambiguation_rule": "按(字,位)三拆消解混淆团：当[↔]→即；当[now]→今；当[O]→应（入 normative_modals_fw2 隔离）。禁止在 Stratum-1 def_expr 裸用，已有定理中「当且仅当」与「当为」分别标注。"
+      },
+      {
+        "slot_id": "FW2-02",
+        "char": "则",
+        "in_v25_substrate": true,
+        "s1_role": "逻辑条件蕴涵 / 规则推出（若 P 则 Q，P → Q）",
+        "s3_role": "规范准则 / 应当仿效（「准则 / 则之」含规范推荐）",
+        "disambiguation_rule": "Stratum-1 限作条件连词「若…则…」；规范义「准则/效法」须改用「律」或显式标注 FW2 评价参量 v。"
+      },
+      {
+        "slot_id": "FW2-03",
+        "char": "为",
+        "in_v25_substrate": true,
+        "s1_role": "结构系词或构造映射（「A 为 B」「以为」「成为」）",
+        "s3_role": "规范目的「为了」或应然行动「当为 / 为之」",
+        "disambiguation_rule": "Stratum-1 限用于无价值负荷的系词/构造位；目的与应然行为位须分离为 Stratum-3 `愿 / 应`。"
+      },
+      {
+        "slot_id": "FW2-04",
+        "char": "宜",
+        "in_v25_substrate": false,
+        "s1_role": "无 Stratum-1 力学角色（ParamIndep / EvaluativeIndependence 已证独立于动力学律）",
+        "s3_role": "规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2）",
+        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；机器检查零出现于 Stratum-1 `def_expr` 与原生核绑定。"
+      },
+      {
+        "slot_id": "FW2-05",
+        "char": "应",
+        "in_v25_substrate": false,
+        "s1_role": "仅作双边机制响应（如「相应 / 应对」），不表示义务",
+        "s3_role": "规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2)",
+        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；Stratum-1 `def_expr` 零出现，表机制响应时须避开裸「应」。"
+      },
+      {
+        "slot_id": "FW2-06",
+        "char": "勿",
+        "in_v25_substrate": false,
+        "s1_role": "无 Stratum-1 力学角色（纯逻辑否定用「不 / 非 / 无」）",
+        "s3_role": "规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2)",
+        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；禁止在 Stratum-1 `def_expr` 中替代「不 / 非」使用。"
+      },
+      {
+        "slot_id": "FW2-07",
+        "char": "故",
+        "in_v25_substrate": true,
+        "s1_role": "逻辑因果推论连接词（「故」= 因此 / ⊢）",
+        "s3_role": "有意/故意（agentive intent）或规范正当理由（「无故 / 故意」）",
+        "disambiguation_rule": "Stratum-1 限作推论连词「故」；涉及主体动机或规范问责时显式拆出主体意图位。"
+      },
+      {
+        "slot_id": "FW2-08",
+        "char": "上",
+        "in_v25_substrate": true,
+        "s1_role": "序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity）",
+        "s3_role": "价值崇尚（「尚 / 上贤 / 上善」的规范推崇序）",
+        "disambiguation_rule": "Stratum-1 限作偏序上界与空间/层级方位；严禁将偏序「上」偷渡为伦理「更善/更优」。"
+      },
+      {
+        "slot_id": "FW2-09",
+        "char": "而",
+        "in_v25_substrate": true,
+        "s1_role": "纯合取/顺承/转折关系连接算子（logic_combinators）",
+        "s3_role": "道义转折或规范责备（「然而不应如此」的隐含应然评判）",
+        "disambiguation_rule": "Stratum-1 仅作中性逻辑连接与顺序转承；不得在「而」后夹带未声明的规范前提。"
+      },
+      {
+        "slot_id": "FW2-10",
+        "char": "以",
+        "in_v25_substrate": true,
+        "s1_role": "工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，pure_grammar）",
+        "s3_role": "规范目的（「用以 / 以期」所指价值目标）",
+        "disambiguation_rule": "Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。"
+      },
+      {
+        "slot_id": "FW2-11",
+        "char": "可",
+        "in_v25_substrate": true,
+        "s1_role": "动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators）",
+        "s3_role": "规范许可（「可以 / 允许」，deontic P = ¬O¬）",
+        "disambiguation_rule": "Stratum-1 限作可达/可能模态 ◇；严禁将「技术上可行」偷渡为「规范上允许」。"
+      },
+      {
+        "slot_id": "FW2-12",
+        "char": "必",
+        "in_v25_substrate": true,
+        "s1_role": "动力学或逻辑必然性模态（「必然 / □」，logic_combinators）",
+        "s3_role": "规范绝对义务（「必须 / 必定应当」，deontic O）",
+        "disambiguation_rule": "Stratum-1 限作必然成立算子 □；严禁将「演化必然」偷渡为「规范必须」。"
+      },
+      {
+        "slot_id": "FW2-13",
+        "char": "宁",
+        "in_v25_substrate": false,
+        "s1_role": "外显实然选择对比（极罕用于 Stratum-1；探询反诘用「岂」）",
+        "s3_role": "规范权衡取舍（「与其…宁…」的 Stratum-3 价值抉择）",
+        "disambiguation_rule": "留在 CWM 与 S3 取舍位型；不得在无参量声明下用于 Stratum-1 机制优选。"
+      },
+      {
+        "slot_id": "FW2-14",
+        "char": "微",
+        "in_v25_substrate": false,
+        "s1_role": "小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字）",
+        "s3_role": "反事实条件谦辞（「微 X = 若无 X」）或规范隐微警示",
+        "disambiguation_rule": "在 `derived` 锁定为小尺度渐微；古籍「微=若无」按语境显式归约，不与小尺度义混用。"
+      },
+      {
+        "slot_id": "FW2-15a",
+        "char": "诚",
+        "in_v25_substrate": false,
+        "s1_role": "无 Stratum-1 原语（CWM MECH 映射外显与内态经实探仍同）",
+        "s3_role": "儒家「诚意/真实无妄」伦理德目，及条件让步「诚然/果真」",
+        "disambiguation_rule": "不入 Stratum-1 基底；条件义归「若/苟」，德目归 CWM 与 S3。"
+      },
+      {
+        "slot_id": "FW2-15b",
+        "char": "信",
+        "in_v25_substrate": false,
+        "s1_role": "信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字）",
+        "s3_role": "人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL）",
+        "disambiguation_rule": "在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度；伦理「守信」显式双分并受 FW2 隔离。"
+      },
+      {
+        "slot_id": "FW2-16",
+        "char": "常",
+        "in_v25_substrate": false,
+        "s1_role": "动力学不变量 / 稳态常律（「常稳 / 静有常」，derived 形式字）",
+        "s3_role": "伦理常道 / 纲常规范（「常德 / 恒道」S3 规范执守）",
+        "disambiguation_rule": "在 `derived` 锁定为步序/时间不变性；禁止将规律之「常」直接推为应当遵循的「常道」。"
+      }
+    ]
+  },
+  "three_tier_boundary_law": {
+    "dependency_rule": "Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems",
+    "tier_a_structural_operators": {
+      "criterion": "Zero-Dynamics Pure-Logic Test: definable over pure Init polymorphic types ∀ {α : Type u} with 0 time steps, 0 state transitions, 0 real measures, 0 value axioms (Erlangen G0-G4, plus isolated G5/FW2 slot).",
+      "substrate_buckets": [
+        "pure_grammar",
+        "logic_combinators",
+        "order_polarity",
+        "finite_numerals",
+        "unmapped_yet",
+        "finite_numerals_extended",
+        "normative_modals_fw2",
+        "deixis_and_analogical",
+        "inquiry_and_metalang",
+        "causal_and_choice_verbs",
+        "aspect_and_degree_operators",
+        "formal_science_operators"
+      ],
+      "tier_ab_roots_in_legacy_30": [
+        "际",
+        "合",
+        "同",
+        "分",
+        "界",
+        "入",
+        "步",
+        "态",
+        "序",
+        "律"
+      ]
+    },
+    "tier_b_universal_process": {
+      "criterion": "Bare Transition-Composition Test: requires only minimal relational skeleton ⟨体/用, 态, 步/际, 界/分/合/入, 序⟩ with 0 real measures, 0 entropy/probability, 0 storage/draw, 0 value axioms.",
+      "b0_irreducible": "化反成坏体用立",
+      "b0_details": [
+        {
+          "char": "化",
+          "sense": "跨载体/跨型转换 f : A → B（突破单载体 R : α → α → Prop）",
+          "seat": "CWM MECH + Tier B0"
+        },
+        {
+          "char": "反",
+          "sense": "极性折反/负反馈拮抗/对合反演 σ²=id/反例",
+          "seat": "formal_science_operators + Tier B0"
+        },
+        {
+          "char": "成",
+          "sense": "涌现成型与高阶守恒边界形成（异于并发积 合）",
+          "seat": "CWM MECH + Tier B0"
+        },
+        {
+          "char": "坏",
+          "sense": "结构解体溃散（异于单态死锁 亡）",
+          "seat": "Tier B0"
+        },
+        {
+          "char": "体",
+          "sense": "承载结构本体（跨尺度体用二分）",
+          "seat": "formal_science_operators + Tier B0"
+        },
+        {
+          "char": "用",
+          "sense": "外部功能作用与接口行用（跨尺度体用二分）",
+          "seat": "causal_and_choice_verbs + Tier B0"
+        },
+        {
+          "char": "立",
+          "sense": "建构确立 / 证立 ⊢（异于被动落入集合 入）",
+          "seat": "Tier B0"
+        }
+      ],
+      "b1_process_duals": "动静存亡变动定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚实行作取舍观遇承通闭开",
+      "non_cwm_process_complement": "坏立动存降利损寡",
+      "cwm_cross_reference": {
+        "description": "Process/CWM terms that already exist in classical_wisdom_map (status=NEW) are cross-referenced here rather than placed into lexical_substrate, avoiding Check 15 status=NEW collisions while preserving full Tier B coverage.",
+        "chars": "化定进虚取舍观变断盈盛衰治乱"
+      },
+      "upward_leakage_audit": [
+        {
+          "glyph": "开",
+          "legacy_leak": "def_expr references Tier C root 补 (外有补流且不出限而无尽闭)",
+          "canonical_fix": "domain alias 补开; Tier B topological open"
+        },
+        {
+          "glyph": "及",
+          "legacy_leak": "Grammar/Reach chain indirect dependency path audited against Tier C 量",
+          "canonical_fix": "pure Init reachability闭包 (DaoliNative «及»)"
+        },
+        {
+          "glyph": "更",
+          "legacy_leak": "overloaded across 34 def_expr as both verb 'change' and adverb 'again/more'",
+          "canonical_fix": "split verb 变/更 vs iterative 再/愈"
+        }
+      ]
+    },
+    "tier_c_domain_axiom_roots": {
+      "criterion": "Axiom-Lift & Countermodel Test: requires explicit mathematical axioms or firewalls beyond Bare Transition-Composition, with countermodels satisfying Tier A+B while failing Tier C.",
+      "total_count": 20,
+      "groups": {
+        "C1_quantity_dissipation": [
+          "量",
+          "限",
+          "储",
+          "耗",
+          "补",
+          "失"
+        ],
+        "C2_information_probability_operator": [
+          "率",
+          "距",
+          "熵",
+          "正"
+        ],
+        "C3_agent_interface_lineage_harm": [
+          "读",
+          "选",
+          "内",
+          "指",
+          "言",
+          "代",
+          "害"
+        ],
+        "C4_firewalls_and_normative_anchor": [
+          "验",
+          "义",
+          "生"
+        ]
+      }
+    }
+  },
+  "domain_hijack_registry": {
+    "description": "Registry of the 8+1 universal process glyphs hijacked by narrow L2/L3 domain theorems in v2.5.0 (`退 聚 破 显 隐 实 源 开` + `易`). Existing `derived` glyph IDs are preserved for 100% backward compatibility with DaoliNative Lean bindings and verify_cgg_dissection.py, while canonical 2-char/3-char domain aliases (`退相 鞅聚 扰破 共显 界隐 有限实 外源 补开 对易`) disambiguate their domain senses and CWM homograph contamination is eliminated.",
+    "entries": [
+      {
+        "hijacked_glyph": "退",
+        "canonical_domain_alias": "退相",
+        "universal_tier_b_sense": "通用退步 / 回撤 / 退出边界",
+        "narrow_domain_sense": "量子退相干捏缩通道 (Dephasing / pinch)",
+        "derived_module": "layer-joins/LayerJoins/Dephasing.lean",
+        "derived_anchors": [
+          "pinch",
+          "pinch_state"
+        ]
+      },
+      {
+        "hijacked_glyph": "聚",
+        "canonical_domain_alias": "鞅聚",
+        "universal_tier_b_sense": "通用汇聚 / 聚集 (与 散 对偶)",
+        "narrow_domain_sense": "正鞅后验收敛 (PosteriorConcentration / ratio_supermartingale)",
+        "derived_module": "probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+        "derived_anchors": [
+          "ratio_supermartingale",
+          "ratio_excursion_le"
+        ]
+      },
+      {
+        "hijacked_glyph": "破",
+        "canonical_domain_alias": "扰破",
+        "universal_tier_b_sense": "通用破局 / 打破边界",
+        "narrow_domain_sense": "量子不相容测扰破缺 (incompatible_implies_instrument_disturbs)",
+        "derived_module": "operational-space/OperationalSpace/Classicality.lean",
+        "derived_anchors": [
+          "incompatible_implies_instrument_disturbs"
+        ]
+      },
+      {
+        "hijacked_glyph": "显",
+        "canonical_domain_alias": "共显",
+        "universal_tier_b_sense": "通用显现 / 显明 (与 隐 对偶)",
+        "narrow_domain_sense": "量子联合 POVM 相容无扰 (JointPOVMCompatiblePair)",
+        "derived_module": "universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
+        "derived_anchors": [
+          "l3_pauli_not_joint_povm_compatible",
+          "JointPOVMCompatiblePair"
+        ]
+      },
+      {
+        "hijacked_glyph": "隐",
+        "canonical_domain_alias": "界隐",
+        "universal_tier_b_sense": "通用隐微 / 隐藏 (与 显 对偶)",
+        "narrow_domain_sense": "分选遗漏不入报告之外态 (cycle_two_reports_of_omission)",
+        "derived_module": "becoming/Becoming/StandpointReports.lean",
+        "derived_anchors": [
+          "cycle_two_reports_of_omission"
+        ]
+      },
+      {
+        "hijacked_glyph": "实",
+        "canonical_domain_alias": "有限实",
+        "universal_tier_b_sense": "通用充实 / 实况 (与 虚 对偶)",
+        "narrow_domain_sense": "有限步实验测试 (Takes / fixes_of_takes)",
+        "derived_module": "becoming/Becoming/Experiment.lean",
+        "derived_anchors": [
+          "Takes",
+          "fixes_of_takes"
+        ]
+      },
+      {
+        "hijacked_glyph": "源",
+        "canonical_domain_alias": "外源",
+        "universal_tier_b_sense": "通用本源 / 来处",
+        "narrow_domain_sense": "多代流跨界外补源 (Course / Balances / givenOver)",
+        "derived_module": "representation/Representation.lean",
+        "derived_anchors": [
+          "Course",
+          "Balances",
+          "givenOver"
+        ]
+      },
+      {
+        "hijacked_glyph": "开",
+        "canonical_domain_alias": "补开",
+        "universal_tier_b_sense": "通用开放 / 开启 (与 闭 对偶)",
+        "narrow_domain_sense": "外有补流且不出限之无尽闭破除 (cycle_reading_not_finite)",
+        "derived_module": "becoming/Becoming/Horizon.lean",
+        "derived_anchors": [
+          "cycle_reading_not_finite"
+        ]
+      },
+      {
+        "hijacked_glyph": "易",
+        "canonical_domain_alias": "对易",
+        "universal_tier_b_sense": "通用变易 / 易换 (不可混作算子对易)",
+        "narrow_domain_sense": "算子对易子 [A, B] = 0 (comm / comm_eq_zero_iff)",
+        "derived_module": "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
+        "derived_anchors": [
+          "comm",
+          "comm_eq_zero_iff",
+          "classical_vs_quantum_incompatibility_contrast"
+        ]
+      }
+    ],
+    "cwm_homograph_repairs": [
+      {
+        "char": "变",
+        "issue": "误引量子对易「易」作「更易」",
+        "fix": "改写为「随步而出异或出先界而更其态序」"
+      },
+      {
+        "char": "命",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「非自选所能更之先限与外际定分」"
+      },
+      {
+        "char": "运",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「随步转移而众流贯通并更转其势局」"
+      },
+      {
+        "char": "法",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「明指共律与可验界限乃判裁随实测而不随私偏更移」"
+      },
+      {
+        "char": "毅",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「经多步震扰与耗折仍守正核而不更移之持能」"
+      },
+      {
+        "char": "安",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「储裕而各流稳守核然若失审察则殆潜入稳态之盲」"
+      },
+      {
+        "char": "轻",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「低算外耗之权而妄更无审致基移败」"
+      },
+      {
+        "char": "执",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「锁于单一先分或假标而不随实测更移以入闭亡」"
+      },
+      {
+        "char": "躁",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「未审稳定而多步数更且大扰引震逾障之失」"
+      },
+      {
+        "char": "志",
+        "issue": "误引量子对易「易」",
+        "fix": "改写为「于生而自持不为外扰与小补更移之恒定愿」"
+      },
+      {
+        "char": "盈",
+        "issue": "误引折现因子「折」与量子退相干「退」",
+        "fix": "改写为「既至极限而不止增而逸出或反转入失」"
+      },
+      {
+        "char": "经",
+        "issue": "MECH 句中误用跨层双面字「当」",
+        "fix": "改写为「逾多变局仍合不变之常核与门限」"
+      },
+      {
+        "char": "专",
+        "issue": "MECH 句中误用跨层双面字「当」",
+        "fix": "改写为「聚选能于单限小界然须防遗失界外之隐耗」"
+      },
+      {
+        "char": "废",
+        "issue": "MECH 句中误用跨层双面字「当」",
+        "fix": "改写为「先循之法随外际移而实效尽失乃须止撤」"
+      },
+      {
+        "char": "禅",
+        "issue": "MECH 句中「当际」拆为「今际」",
+        "fix": "改写为「止妄追而观今际不执伪标自明之定慧态」"
+      },
+      {
+        "char": "舍",
+        "issue": "ETH 句中「当撤」显式拆为FW2隔离词「应撤」",
+        "fix": "改写为「于生而不私占并能于应撤时自撤自执以开多方」"
+      }
+    ]
+  },
+  "classical_reductions": {
+    "description": "Explicit lossless classical Chinese lexical & phonetic-fusion reduction table. Grade A entries are philological consensus equivalences normalizing archaic variants/fusions into the clean non-domain structural basis without inflating the core vocabulary. Grade B entries are disputed hypotheses kept explicitly with `counterexample_watch` (Rule 2).",
+    "a_grade_consensus": [
+      {
+        "source": "叵",
+        "target": "不可",
+        "grade": "A",
+        "category": "phonetic_fusion",
+        "note": "合音否定可能 (pǒ := bù kě)"
+      },
+      {
+        "source": "盍",
+        "target": "何不",
+        "grade": "A",
+        "category": "phonetic_fusion",
+        "note": "合音反诘 (hé := hé bù)"
+      },
+      {
+        "source": "诸",
+        "target": "之于",
+        "grade": "A",
+        "category": "phonetic_fusion",
+        "note": "句中「之于」/句末「之乎」；定语位作「众」"
+      },
+      {
+        "source": "旃",
+        "target": "之焉",
+        "grade": "A",
+        "category": "phonetic_fusion",
+        "note": "合音兼代 (zhān := zhī yān)"
+      },
+      {
+        "source": "靡",
+        "target": "无",
+        "grade": "A",
+        "category": "negation_existential",
+        "note": "无/莫不 (如「靡不有初」)"
+      },
+      {
+        "source": "罔",
+        "target": "无",
+        "grade": "A",
+        "category": "negation_existential",
+        "note": "先秦全称无有"
+      },
+      {
+        "source": "蔑",
+        "target": "无",
+        "grade": "A",
+        "category": "negation_existential",
+        "note": "先秦无有否定"
+      },
+      {
+        "source": "匪",
+        "target": "非",
+        "grade": "A",
+        "category": "negation_copular",
+        "note": "通假判断否定「非」"
+      },
+      {
+        "source": "厥",
+        "target": "其",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "领属代词「其」"
+      },
+      {
+        "source": "攸",
+        "target": "所",
+        "grade": "A",
+        "category": "nominalizer",
+        "note": "名词化算子「所」"
+      },
+      {
+        "source": "曷",
+        "target": "何",
+        "grade": "A",
+        "category": "interrogative",
+        "note": "先秦疑问代词「何」"
+      },
+      {
+        "source": "胡",
+        "target": "何",
+        "grade": "A",
+        "category": "interrogative",
+        "note": "先秦疑问「何/何故」"
+      },
+      {
+        "source": "奚",
+        "target": "何",
+        "grade": "A",
+        "category": "interrogative",
+        "note": "先秦疑问「何」"
+      },
+      {
+        "source": "於",
+        "target": "于",
+        "grade": "A",
+        "category": "graphic_variant",
+        "note": "介引位异体归一"
+      },
+      {
+        "source": "毋",
+        "target": "勿",
+        "grade": "A",
+        "category": "normative_prohibitive",
+        "note": "禁戒模态归一于 FW2「勿」"
+      },
+      {
+        "source": "兹",
+        "target": "此",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "近指代词「此」"
+      },
+      {
+        "source": "斯",
+        "target": "此",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "近指「此」；连词位作「则」"
+      },
+      {
+        "source": "伊",
+        "target": "彼",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "远指代词「彼/其」"
+      },
+      {
+        "source": "予",
+        "target": "我",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "第一人称「我」"
+      },
+      {
+        "source": "余",
+        "target": "我",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "第一人称「我」(人称代词位)"
+      },
+      {
+        "source": "朕",
+        "target": "我",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "先秦第一人称通用「我」"
+      },
+      {
+        "source": "尔",
+        "target": "汝",
+        "grade": "A",
+        "category": "deixis_pronoun",
+        "note": "第二人称「汝」(代词位)"
+      },
+      {
+        "source": "它",
+        "target": "他",
+        "grade": "A",
+        "category": "graphic_variant",
+        "note": "第三人称/他者异体"
+      },
+      {
+        "source": "恶",
+        "target": "乌",
+        "grade": "A",
+        "category": "interrogative",
+        "note": "疑问读 wū 归于「乌/何」"
+      },
+      {
+        "source": "没",
+        "target": "无",
+        "grade": "A",
+        "category": "negation_existential",
+        "note": "存无否定异体"
+      },
+      {
+        "source": "休",
+        "target": "勿",
+        "grade": "A",
+        "category": "normative_prohibitive",
+        "note": "禁戒助词归一于 FW2「勿」"
+      },
+      {
+        "source": "暨",
+        "target": "与",
+        "grade": "A",
+        "category": "conjunction",
+        "note": "并列连词「与/及」"
+      },
+      {
+        "source": "迨",
+        "target": "及",
+        "grade": "A",
+        "category": "temporal_reach",
+        "note": "时间/步序可达「及/至」"
+      },
+      {
+        "source": "迄",
+        "target": "至",
+        "grade": "A",
+        "category": "temporal_reach",
+        "note": "终极到达「至」"
+      },
+      {
+        "source": "惟",
+        "target": "唯",
+        "grade": "A",
+        "category": "restrictive_focus",
+        "note": "限止聚焦词「唯」"
+      },
+      {
+        "source": "维",
+        "target": "唯",
+        "grade": "A",
+        "category": "restrictive_focus",
+        "note": "发语/限止虚词归「唯」"
+      },
+      {
+        "source": "党",
+        "target": "倘",
+        "grade": "A",
+        "category": "counterfactual",
+        "note": "古反事实假设 tǎng 归「倘」"
+      },
+      {
+        "source": "佥",
+        "target": "皆",
+        "grade": "A",
+        "category": "quantifier",
+        "note": "全称量词「皆」"
+      },
+      {
+        "source": "啻",
+        "target": "仅",
+        "grade": "A",
+        "category": "restrictive_focus",
+        "note": "限止副词「仅」"
+      },
+      {
+        "source": "遽",
+        "target": "顿",
+        "grade": "A",
+        "category": "aspect_phase",
+        "note": "相变突变「顿/即」"
+      },
+      {
+        "source": "讫",
+        "target": "终",
+        "grade": "A",
+        "category": "aspect_phase",
+        "note": "体貌完结「终/已」"
+      },
+      {
+        "source": "逮",
+        "target": "及",
+        "grade": "A",
+        "category": "temporal_reach",
+        "note": "可达「及/至」"
+      },
+      {
+        "source": "邪",
+        "target": "乎",
+        "grade": "A",
+        "category": "modal_particle",
+        "note": "句末疑问语力 yé 归「乎」"
+      },
+      {
+        "source": "耶",
+        "target": "乎",
+        "grade": "A",
+        "category": "modal_particle",
+        "note": "句末疑问语力归「乎」"
+      },
+      {
+        "source": "渠",
+        "target": "岂",
+        "grade": "A",
+        "category": "interrogative",
+        "note": "反诘语气虚词归「岂」"
+      },
+      {
+        "source": "俩",
+        "target": "两",
+        "grade": "A",
+        "category": "numeral_fusion",
+        "note": "二数合音「两」"
+      },
+      {
+        "source": "而已",
+        "target": "耳",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "句末紧上界限止「耳」"
+      },
+      {
+        "source": "是以",
+        "target": "以是",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "介宾倒装「以+是」"
+      },
+      {
+        "source": "所以",
+        "target": "所+以",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "理由/工具名物化「所+以」"
+      },
+      {
+        "source": "何以",
+        "target": "何+以",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "探询手段/原因「何+以」"
+      },
+      {
+        "source": "于是",
+        "target": "于+是",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "时空/因果承接「于+是」"
+      },
+      {
+        "source": "虽然",
+        "target": "虽+然",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "让步转折「虽+然」"
+      },
+      {
+        "source": "然而",
+        "target": "然+而",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "承转算子「然+而」"
+      },
+      {
+        "source": "否则",
+        "target": "否+则",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "反条件「否+则」（基底等价展开：不+然+则）"
+      },
+      {
+        "source": "不然",
+        "target": "不+然",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "反命题条件「不+然」"
+      },
+      {
+        "source": "从而",
+        "target": "从+而",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "因果顺接「从+而」"
+      },
+      {
+        "source": "因而",
+        "target": "因+而",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "成因连结「因+而」"
+      },
+      {
+        "source": "岂非",
+        "target": "岂+非",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "双重反诘「岂+非」"
+      },
+      {
+        "source": "苟非",
+        "target": "苟+非",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "最低反条件「苟+非」"
+      },
+      {
+        "source": "除非",
+        "target": "除+非",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "集合排除条件「除+非」"
+      },
+      {
+        "source": "而已矣",
+        "target": "耳+矣",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "限止兼已然「耳+矣」"
+      },
+      {
+        "source": "焉耳",
+        "target": "焉+耳",
+        "grade": "A",
+        "category": "compound_fusion",
+        "note": "局域限止「焉+耳」"
+      }
+    ],
+    "b_grade_disputed": [
+      {
+        "source": "弗",
+        "target": "不之",
+        "grade": "B",
+        "category": "disputed_phonetic_fusion",
+        "hypothesis": "传统音韵假说认为「弗」为「不+之」合音（仅用于无显性宾语及物动词前）",
+        "counterexample_watch": "《左传》《墨经》多见「弗+显性宾语」及「弗能+V」（如「弗之许」「弗能胜」），直接构成无例外合音说的实证反例；仅作统计倾向标记，禁止做无损自动改写。"
+      },
+      {
+        "source": "勿",
+        "target": "毋之",
+        "grade": "B",
+        "category": "disputed_phonetic_fusion",
+        "hypothesis": "丁声树/吕叔湘假说认为先秦「勿」为「毋+之」合音",
+        "counterexample_watch": "传世文献大量存在「勿+显性宾语」反例（如「己所不欲，勿施于人」「勿用」），故 A 级表仅单向归约「毋:=勿」，不将「勿」拆作「毋+之」。"
+      }
+    ]
+  }
 }

@@ -493,3 +493,8 @@ roots = ["ScopeOrderFormation"]
 name = "CharacterPolymorphism"
 srcDir = "character-polymorphism"
 roots = ["CharacterPolymorphism"]
+
+[[lean_lib]]
+name = "StructuralBasis"
+srcDir = "structural-basis"
+roots = ["StructuralBasis"]

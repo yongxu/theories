@@ -1456,6 +1456,19 @@
       "source": "character-polymorphism/CharacterPolymorphism.lean",
       "receipt": "character-polymorphism/character-polymorphism-verification.json",
       "checker": "character-polymorphism/check_character_polymorphism.py"
+    },
+    {
+      "module": "StructuralBasis",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "non-domain-structural-basis-erlangen-minimal-generators-fiber-polysemy-and-three-tier-boundary-law",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "structural-basis/StructuralBasis.lean",
+      "receipt": "structural-basis/structural-basis-verification.json",
+      "checker": "structural-basis/check_structural_basis.py"
     }
   ]
 }

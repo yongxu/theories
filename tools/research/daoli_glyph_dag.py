@@ -404,14 +404,51 @@ def check_transitive_core_imports(lean_base: Path, start_code: str, rel_path: st
 
 ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
-REQUIRED_SUBSTRATE_KEYS = (
+LEGACY_V25_SUBSTRATE_KEYS = (
     "pure_grammar",
     "logic_combinators",
     "order_polarity",
     "finite_numerals",
     "unmapped_yet",
 )
+V26_EXPANSION_SUBSTRATE_KEYS = (
+    "finite_numerals_extended",
+    "normative_modals_fw2",
+    "deixis_and_analogical",
+    "inquiry_and_metalang",
+    "causal_and_choice_verbs",
+    "aspect_and_degree_operators",
+    "formal_science_operators",
+)
+REQUIRED_SUBSTRATE_KEYS = LEGACY_V25_SUBSTRATE_KEYS + V26_EXPANSION_SUBSTRATE_KEYS
 ALLOW_EMPTY_SUBSTRATE_KEYS = frozenset({"unmapped_yet"})
+EXPECTED_FW2_DUAL_GLYPHS = frozenset("当则为宜应勿故上而以可必宁微诚信常")
+EXPECTED_NORMATIVE_MODALS_FW2 = "勿应宜欲敢"
+EXPECTED_B0_IRREDUCIBLE = "化反成坏体用立"
+EXPECTED_TIER_C_GROUPS = {
+    "C1_quantity_dissipation": ("量", "限", "储", "耗", "补", "失"),
+    "C2_information_probability_operator": ("率", "距", "熵", "正"),
+    "C3_agent_interface_lineage_harm": ("读", "选", "内", "指", "言", "代", "害"),
+    "C4_firewalls_and_normative_anchor": ("验", "义", "生"),
+}
+EXPECTED_HIJACK_ALIASES = {
+    "退": "退相",
+    "聚": "鞅聚",
+    "破": "扰破",
+    "显": "共显",
+    "隐": "界隐",
+    "实": "有限实",
+    "源": "外源",
+    "开": "补开",
+    "易": "对易",
+}
+CWM_NO_QUANTUM_YI_CHARS = frozenset("变命运法毅安轻执躁志")
+REQUIRED_A_GRADE_REDUCTION_SOURCES = (
+    "叵", "盍", "诸", "旃", "靡", "罔", "蔑", "匪", "厥", "攸",
+    "曷", "胡", "奚", "於", "毋", "而已", "是以", "所以", "何以",
+    "于是", "虽然", "然而", "否则", "不然",
+)
+REQUIRED_B_GRADE_REDUCTION_PAIRS = {("弗", "不之"), ("勿", "毋之")}
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
     {"check", "diagnose", "colearning", "refute", "run", "monitor", "compile",
@@ -491,9 +528,17 @@ def check_grammar_contract(data: dict, grammar_dir: Path) -> list[str]:
     substrate_chars = "".join(sub_obj.values()) if isinstance(sub_obj, dict) else data["strict_glue"]
     vocab = set(roles) | set(substrate_chars)
     if isinstance(sub_obj, dict):
+        v25_mapped = "".join(
+            sub_obj.get(k, "")
+            for k in ("pure_grammar", "logic_combinators", "order_polarity", "finite_numerals")
+        )
         mapped_substrate = "".join(v for k, v in sub_obj.items() if k != "unmapped_yet")
-        if len(set(roles) | set(mapped_substrate)) != 306 or len(vocab) < 306:
-            errors.append("mapped closed vocabulary must contain 306 characters")
+        if (
+            len(set(roles) | set(v25_mapped)) != 306
+            or len(set(roles) | set(mapped_substrate)) not in (306, 407)
+            or len(vocab) < 306
+        ):
+            errors.append("mapped closed vocabulary must contain 306 (v2.5) or 407 (v2.6) characters")
     elif len(vocab) != 307:
         errors.append("closed vocabulary must contain 307 characters")
 
@@ -602,8 +647,20 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
 
     if len(strata["pure_grammar"]) > 20:
         errors.append(f"lexical_substrate.pure_grammar length {len(strata['pure_grammar'])} > 20")
-    if len(substrate_set) > 55:
-        errors.append(f"lexical_substrate total length {len(substrate_set)} > 55")
+    if len(substrate_set) > 160:
+        errors.append(f"lexical_substrate total length {len(substrate_set)} > 160")
+    if "如" not in strata["unmapped_yet"]:
+        errors.append("Rule 2 violation: '如' must remain preserved in lexical_substrate.unmapped_yet")
+    num_union = set(strata["finite_numerals"] + strata["finite_numerals_extended"])
+    if num_union != set("零一二两三四五六七八九十半"):
+        errors.append(
+            f"finite_numerals + finite_numerals_extended mismatch: got {sorted(num_union)}"
+        )
+    if strata["normative_modals_fw2"] != EXPECTED_NORMATIVE_MODALS_FW2:
+        errors.append(
+            f"lexical_substrate.normative_modals_fw2 mismatch: expected {EXPECTED_NORMATIVE_MODALS_FW2!r}, "
+            f"got {strata['normative_modals_fw2']!r}"
+        )
 
     root_map = {r["char"]: r for r in roots}
     derived_map = {d["char"]: d for d in derived}
@@ -620,6 +677,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         errors.append(f"Overlap roots/derived: {sorted(root_chars & derived_chars)}")
     if all_formal & substrate_set:
         errors.append(f"Overlap formal/lexical_substrate: {sorted(all_formal & substrate_set)}")
+    if substrate_set & banned:
+        errors.append(f"Overlap lexical_substrate/banned_nicknames: {sorted(substrate_set & banned)}")
     if all_formal & banned:
         errors.append(f"Overlap formal/banned_nicknames: {sorted(all_formal & banned)}")
     for ch in all_formal:
@@ -1516,11 +1575,187 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 f"Native Rosetta slot-anchor pin mismatch (Check 19) for {req_slot}: missing {missing_anc}"
             )
 
+    # Check 20: P0-1 FW2 Dual-Position Guardrails & Normative Modals Isolation
+    fw2_guard = data.get("fw2_dual_guard")
+    fw2_entries: list[dict] = []
+    if not isinstance(fw2_guard, dict):
+        errors.append("Missing or invalid 'fw2_dual_guard' object")
+    else:
+        if fw2_guard.get("normative_modals_fw2") != EXPECTED_NORMATIVE_MODALS_FW2:
+            errors.append(
+                f"fw2_dual_guard.normative_modals_fw2 mismatch: {fw2_guard.get('normative_modals_fw2')!r}"
+            )
+        dang_split = fw2_guard.get("dang_three_way_split", {})
+        if (
+            dang_split.get("iff", {}).get("replacement") != "即"
+            or dang_split.get("now", {}).get("replacement") != "今"
+            or dang_split.get("deontic_O", {}).get("replacement") != "应"
+        ):
+            errors.append("fw2_dual_guard.dang_three_way_split must split 当 -> 即(↔) / 今(now) / 应(FW2 O)")
+        fw2_entries = fw2_guard.get("entries", [])
+        seen_fw2: set[str] = set()
+        for row in fw2_entries:
+            ch = row.get("char", "")
+            if ch in seen_fw2:
+                errors.append(f"Duplicate char in fw2_dual_guard: {ch!r}")
+            seen_fw2.add(ch)
+            for req_f in ("slot_id", "s1_role", "s3_role", "disambiguation_rule"):
+                if not str(row.get(req_f, "")).strip():
+                    errors.append(f"fw2_dual_guard '{ch}' missing {req_f}")
+        if seen_fw2 != EXPECTED_FW2_DUAL_GLYPHS:
+            errors.append(
+                f"fw2_dual_guard glyph coverage mismatch: missing={sorted(EXPECTED_FW2_DUAL_GLYPHS - seen_fw2)}, "
+                f"extra={sorted(seen_fw2 - EXPECTED_FW2_DUAL_GLYPHS)}"
+            )
+
+    norm_fw2_set = set(strata["normative_modals_fw2"])
+    for d in derived:
+        hits = sorted(norm_fw2_set & set(d.get("def_expr", "")))
+        if hits:
+            errors.append(f"FW2 isolation violation: Stratum-1 derived '{d['char']}' uses normative_modals_fw2 {hits}")
+    for cl in treatise_clauses:
+        if not cl["module"].startswith("Normative"):
+            hits = sorted(norm_fw2_set & set(cl.get("l1_zh", "")))
+            if hits:
+                errors.append(f"FW2 isolation violation: Treatise {cl['id']} uses normative_modals_fw2 {hits}")
+    for nb in native_bindings:
+        hits = sorted(norm_fw2_set & set(nb.get("theorem", "")))
+        if hits:
+            errors.append(f"FW2 isolation violation: Native theorem '{nb['theorem']}' uses normative_modals_fw2 {hits}")
+    for w in w_entries:
+        mode = w.get("aspect_mode", "")
+        if mode == "MECH":
+            hits = sorted(norm_fw2_set & set(w.get("def_expr") or ""))
+            if hits:
+                errors.append(f"FW2 isolation violation: CWM MECH '{w['char']}' uses normative_modals_fw2 {hits}")
+        elif mode == "DUAL":
+            hits = sorted(norm_fw2_set & set(w.get("mech_expr") or ""))
+            if hits:
+                errors.append(f"FW2 isolation violation: CWM DUAL '{w['char']}' mech_expr uses normative_modals_fw2 {hits}")
+
+    # Check 21: P0-2 Three-Tier Boundary Law
+    ttbl = data.get("three_tier_boundary_law")
+    tier_c_total = 0
+    if not isinstance(ttbl, dict):
+        errors.append("Missing or invalid 'three_tier_boundary_law' object")
+    else:
+        ta = ttbl.get("tier_a_structural_operators", {})
+        tb = ttbl.get("tier_b_universal_process", {})
+        tc = ttbl.get("tier_c_domain_axiom_roots", {})
+        if tb.get("b0_irreducible") != EXPECTED_B0_IRREDUCIBLE:
+            errors.append(
+                f"three_tier_boundary_law.tier_b_universal_process.b0_irreducible mismatch: "
+                f"expected {EXPECTED_B0_IRREDUCIBLE!r}, got {tb.get('b0_irreducible')!r}"
+            )
+        if not tb.get("b1_process_duals"):
+            errors.append("three_tier_boundary_law missing b1_process_duals")
+        cwm_xref = tb.get("cwm_cross_reference", {}).get("chars", "")
+        if not set("化定进虚取舍观").issubset(set(cwm_xref)):
+            errors.append("three_tier_boundary_law cwm_cross_reference missing required CWM process chars")
+        if set(cwm_xref) & substrate_set:
+            errors.append(
+                f"Collision: CWM process chars {sorted(set(cwm_xref) & substrate_set)} leaked into lexical_substrate"
+            )
+        tc_groups = tc.get("groups", {})
+        tier_c_set: set[str] = set()
+        for gname, exp_tup in EXPECTED_TIER_C_GROUPS.items():
+            actual = tuple(tc_groups.get(gname, ()))
+            if actual != exp_tup:
+                errors.append(f"three_tier_boundary_law Tier C group {gname} mismatch: {actual!r} != {exp_tup!r}")
+            overlap_tc = tier_c_set & set(actual)
+            if overlap_tc:
+                errors.append(f"Duplicate root across Tier C groups: {sorted(overlap_tc)}")
+            tier_c_set |= set(actual)
+        tier_c_total = len(tier_c_set)
+        tier_ab_roots = set(ta.get("tier_ab_roots_in_legacy_30", []))
+        if tier_ab_roots & tier_c_set:
+            errors.append(f"Overlap Tier A/B roots and Tier C roots: {sorted(tier_ab_roots & tier_c_set)}")
+        if (tier_ab_roots | tier_c_set) != root_chars:
+            errors.append(
+                f"Three-tier root partition != 30 roots: missing={sorted(root_chars - (tier_ab_roots | tier_c_set))}, "
+                f"extra={sorted((tier_ab_roots | tier_c_set) - root_chars)}"
+            )
+
+    # Check 22: P0-2 Domain-Hijack Registry (8+1) & CWM Homograph Contamination Audit
+    hijack_reg = data.get("domain_hijack_registry")
+    hijack_entries: list[dict] = []
+    if not isinstance(hijack_reg, dict):
+        errors.append("Missing or invalid 'domain_hijack_registry' object")
+    else:
+        hijack_entries = hijack_reg.get("entries", [])
+        seen_hijack: dict[str, str] = {}
+        for row in hijack_entries:
+            hg = row.get("hijacked_glyph", "")
+            alias = row.get("canonical_domain_alias", "")
+            if hg in seen_hijack:
+                errors.append(f"Duplicate hijacked_glyph in domain_hijack_registry: {hg!r}")
+            seen_hijack[hg] = alias
+            if hg not in derived_map:
+                errors.append(f"domain_hijack_registry '{hg}' missing from derived")
+            if not alias or len(alias) < 2:
+                errors.append(f"domain_hijack_registry '{hg}' invalid canonical_domain_alias={alias!r}")
+        if seen_hijack != EXPECTED_HIJACK_ALIASES:
+            errors.append(
+                f"domain_hijack_registry aliases mismatch: expected {EXPECTED_HIJACK_ALIASES!r}, got {seen_hijack!r}"
+            )
+    for w in w_entries:
+        ch = w.get("char", "")
+        if ch in CWM_NO_QUANTUM_YI_CHARS:
+            for fld in ("def_expr", "mech_expr", "eth_expr"):
+                if "易" in (w.get(fld) or ""):
+                    errors.append(f"CWM homograph contamination: '{ch}' ({fld}) still references quantum '易'")
+        if ch == "盈":
+            d_txt = w.get("def_expr") or ""
+            if "折" in d_txt or "退" in d_txt:
+                errors.append(f"CWM homograph contamination: '盈' still references '折'/'退': {d_txt!r}")
+
+    # Check 23: P1-2 Classical Reductions (A-grade consensus >= 35 & B-grade disputed with counterexample_watch)
+    cred = data.get("classical_reductions")
+    a_grade_list: list[dict] = []
+    b_grade_list: list[dict] = []
+    if not isinstance(cred, dict):
+        errors.append("Missing or invalid 'classical_reductions' object")
+    else:
+        a_grade_list = cred.get("a_grade_consensus", [])
+        b_grade_list = cred.get("b_grade_disputed", [])
+        if len(a_grade_list) < 35:
+            errors.append(f"classical_reductions.a_grade_consensus count {len(a_grade_list)} < 35")
+        a_sources: set[str] = set()
+        for row in a_grade_list:
+            src = row.get("source", "")
+            tgt = row.get("target", "")
+            if not src or not tgt or row.get("grade") != "A" or not row.get("category"):
+                errors.append(f"Invalid A-grade classical_reductions row: {row!r}")
+            if src in a_sources:
+                errors.append(f"Duplicate A-grade reduction source: {src!r}")
+            a_sources.add(src)
+        missing_a_req = [s for s in REQUIRED_A_GRADE_REDUCTION_SOURCES if s not in a_sources]
+        if missing_a_req:
+            errors.append(f"Missing required A-grade reduction sources: {missing_a_req}")
+
+        b_pairs: set[tuple[str, str]] = set()
+        b_sources: set[str] = set()
+        for row in b_grade_list:
+            src = row.get("source", "")
+            tgt = row.get("target", "")
+            if not src or not tgt or row.get("grade") != "B" or not str(row.get("counterexample_watch", "")).strip():
+                errors.append(f"Invalid B-grade classical_reductions row (must set counterexample_watch): {row!r}")
+            if src in b_sources:
+                errors.append(f"Duplicate B-grade reduction source: {src!r}")
+            b_sources.add(src)
+            b_pairs.add((src, tgt))
+        missing_b_req = sorted(REQUIRED_B_GRADE_REDUCTION_PAIRS - b_pairs)
+        if missing_b_req:
+            errors.append(f"Missing required B-grade disputed hypotheses: {missing_b_req}")
+        if a_sources & b_sources:
+            errors.append(f"Overlap between A-grade and B-grade reduction sources: {sorted(a_sources & b_sources)}")
+
+    # Check 24: Grammar & wire schema contract (PP7)
     try:
         issues = check_grammar_contract(data, repo_root / RUNTIME / "guarded_alignment")
     except (OSError, KeyError, TypeError, ValueError, ImportError, AttributeError) as exc:
         issues = [str(exc)]
-    errors.extend(f"Check 20: {issue}" for issue in issues)
+    errors.extend(f"Check 24: {issue}" for issue in issues)
 
     used_corpus_chars: set[str] = set()
     for d in derived:
@@ -1541,14 +1776,30 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         used_corpus_chars.update(nb.get("theorem", ""))
     substrate_unobserved = sorted(substrate_set - used_corpus_chars)
 
+    substrate_v25_total = sum(len(strata[k]) for k in LEGACY_V25_SUBSTRATE_KEYS)
+    substrate_v26_expansion = sum(len(strata[k]) for k in V26_EXPANSION_SUBSTRATE_KEYS)
     metrics = {
         "pure_grammar": len(strata["pure_grammar"]),
         "logic_combinators": len(strata["logic_combinators"]),
         "order_polarity": len(strata["order_polarity"]),
         "finite_numerals": len(strata["finite_numerals"]),
         "unmapped_yet": len(strata["unmapped_yet"]),
+        "finite_numerals_extended": len(strata["finite_numerals_extended"]),
+        "normative_modals_fw2": len(strata["normative_modals_fw2"]),
+        "deixis_and_analogical": len(strata["deixis_and_analogical"]),
+        "inquiry_and_metalang": len(strata["inquiry_and_metalang"]),
+        "causal_and_choice_verbs": len(strata["causal_and_choice_verbs"]),
+        "aspect_and_degree_operators": len(strata["aspect_and_degree_operators"]),
+        "formal_science_operators": len(strata["formal_science_operators"]),
+        "substrate_v25_total": substrate_v25_total,
+        "substrate_v26_expansion": substrate_v26_expansion,
         "substrate_unobserved": substrate_unobserved,
         "substrate_total": len(substrate_set),
+        "fw2_dual_guard_count": len(fw2_entries),
+        "tier_c_roots_count": tier_c_total,
+        "hijack_registry_count": len(hijack_entries),
+        "reductions_a_count": len(a_grade_list),
+        "reductions_b_count": len(b_grade_list),
         "glue": len(strata["pure_grammar"]),
         "roots": len(roots),
         "derived": len(derived),
@@ -1630,13 +1881,13 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        f"> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`{metrics['roots']}` 个 Tier-0 核心极核 → `{metrics['derived']}` 个递归衍生字 = **`{metrics['total_formal']}` 形式字**（配 `{metrics['substrate_total']}` 非领域词汇基底：`{metrics['pure_grammar']}` 纯语法虚词 + `{metrics['logic_combinators']}` 逻辑组合子 + `{metrics['order_polarity']}` 序阶极性 + `{metrics['finite_numerals']}` 有限数词 + `{metrics['unmapped_yet']}` 依然未知 = **`{metrics['closed_vocab']}` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`{metrics['native_core_thms']}` 条 `0`-axiom + `{metrics['native_periph_thms']}` 条操作算核 + `{metrics['native_synth_thms']}` 条构造综合 = `{metrics['native_total_thms']}` 条，配 `1:1` ASCII 镜像与 `{metrics['native_unexpanders']}` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`{metrics['wisdom_total']}` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`{metrics['pillars_total']}` 大理论支柱**与 **`{metrics['thm_total']}` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。",
+        f"> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: {data.get('schema_version')}`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`{metrics['roots']}` 个 Tier-0 核心极核 → `{metrics['derived']}` 个递归衍生字 = **`{metrics['total_formal']}` 形式字**（配 `{metrics['substrate_total']}` 非领域词汇基底 = v2.5 `{metrics['substrate_v25_total']}` 基核 + v2.6 `{metrics['substrate_v26_expansion']}` 零碰撞正交扩展，含 `{metrics['normative_modals_fw2']}` 隔离 `FW2` 模态与 `{metrics['unmapped_yet']}` 依然未知 `如` = **`{metrics['closed_vocab']}` 闭集**），配套 **`{metrics['fw2_dual_guard_count']}`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 虚 / Tier B 动 化反成坏体用立 / Tier C {metrics['tier_c_roots_count']} 纯域根`）、**`{metrics['hijack_registry_count']}`** 领域劫持别名表、以及 **`{metrics['reductions_a_count']}` A 级 + `{metrics['reductions_b_count']}` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`{metrics['native_core_thms']}` 条 `0`-axiom + `{metrics['native_periph_thms']}` 条操作算核 + `{metrics['native_synth_thms']}` 条构造综合 = `{metrics['native_total_thms']}` 条，配 `1:1` ASCII 镜像与 `{metrics['native_unexpanders']}` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`{metrics['wisdom_total']}` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`{metrics['pillars_total']}` 大理论支柱**与 **`{metrics['thm_total']}` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。",
         "",
-        "## 一、19 重自动化校验 Scorecard",
+        "## 一、24 重自动化校验 Scorecard",
         "",
         "| 校验项目 | 实测指标 | 约束要求 | 状态 |",
         "| :--- | :--- | :--- | :---: |",
-        f"| 1. 分层词汇基底与纯语法极限 | `{metrics['pure_grammar']}` 纯语法虚词 + `{metrics['logic_combinators']}` 逻辑 + `{metrics['order_polarity']}` 序阶 + `{metrics['finite_numerals']}` 数词 + `{metrics['unmapped_yet']}` 依然未知 = `{metrics['substrate_total']}` 字 | 纯语法 `≤ 20`、各层互斥、零实词偷渡、不假设死字（`0` 出现记作「依然未知」） | PASS |",
+        f"| 1. 分层词汇基底与纯语法极限 | v2.5 `{metrics['substrate_v25_total']}`（`{metrics['pure_grammar']}` 纯语法 + `{metrics['logic_combinators']}` 逻辑 + `{metrics['order_polarity']}` 序阶 + `{metrics['finite_numerals']}` 数词 + `{metrics['unmapped_yet']}` 依然未知）+ v2.6 `{metrics['substrate_v26_expansion']}` = **`{metrics['substrate_total']}`** 字 | 纯语法 `≤ 20`、12 子桶两两互斥、零实词/禁用字碰撞、不假设死字（`如` 保留于 `unmapped_yet`） | PASS |",
         f"| 2. 核心极核极限收敛 | **`{metrics['roots']}`** 原子基字（`40 → 30` 再压；全图 `Δ\\|ROOTS\\| = 0`） | 无环真极小生成基 | PASS |",
         f"| 3. 全图形式字闭集 | `{metrics['roots']}` 极核 + `{metrics['derived']}` 衍生 = **`{metrics['total_formal']}`** 形式字（闭集 **`{metrics['closed_vocab']}`** 字） | 单字唯一、零借音昵称 | PASS |",
         f"| 4. 递归定义 `0 OOV` | `{metrics['derived']}/{metrics['derived']}` 定义式零未定义字 | 严格落于下层形式字与非领域词汇基底 | PASS |",
@@ -1655,6 +1906,11 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`{metrics['native_abbrevs']}/{metrics['native_abbrevs']}` 原语精确集合闭锁与 `rfl` 钉死、`{sum(EXPECTED_THEOREMS_TYPE_PINNED.values())}` 核心定理裸类型钉死、`{metrics['native_total_thms']}/{metrics['native_total_thms']}` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |",
         f"| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `{metrics['closed_vocab']}` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；删任一反展开器即失败 | PASS |",
         f"| 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`{metrics['native_rosetta_slots']}/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |",
+        f"| 20. FW2 双面字护栏与规范模态隔离 | `{metrics['fw2_dual_guard_count']}` 字（16 槽，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 `勿应宜欲敢`） | Stratum-1 `def_expr` / 经文 / 原生核 / CWM-MECH 零越界出现 | PASS |",
+        f"| 21. 三层边界律（虚 · 动 · 域） | `Tier A` 虚 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`{metrics['tier_c_roots_count']}`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |",
+        f"| 22. 领域劫持登记与 CWM 同形清污 | **`{metrics['hijack_registry_count']}`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/有限实/外源/补开/对易`） | CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |",
+        f"| 23. 古典汉语显式归约表 | **`{metrics['reductions_a_count']}`** 条 A 级共识方程 + **`{metrics['reductions_b_count']}`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |",
+        "| 24. 运行时文法与 Wire 契约 | 5 种构词读法 / 306+407 闭集映射 / `zh_grammar` 原语角色双向一致 | 与 `prc_v3_adt_schema.json` 及 `zh_grammar_golden_v1.json` 零漂移 | PASS |",
         "",
         f"## 二、全图拓扑结构（`{metrics['roots']}` 极核 → `{metrics['pillars_total']}` 大支柱 → `{metrics['total_formal']}` 形式字）",
         "",
@@ -1767,13 +2023,15 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
 
     sub = data["lexical_substrate"]
     unmapped_display = " ".join(sorted(sub["unmapped_yet"])) if sub["unmapped_yet"] else "（当前为空）"
+    fw2_guard = data["fw2_dual_guard"]
+    ttbl = data["three_tier_boundary_law"]
+    hijack_reg = data["domain_hijack_registry"]
+    cred = data["classical_reductions"]
     lines.extend([
         "",
-        f"## 八、非领域词汇基底（`{metrics['substrate_total']}` 字 · 分层显式分离，零实词偷渡，不假设「死字」）",
+        f"## 八、非领域词汇基底（`{metrics['substrate_total']}` 字 = v2.5 `{metrics['substrate_v25_total']}` + v2.6 `{metrics['substrate_v26_expansion']}` · 12 子桶互斥，零实词/禁用字碰撞）",
         "",
-        f"> `schema_version: {data.get('schema_version')}` 已将原 `strict_glue` 中混杂的 **`20` 个实质语义概念**（`先 后 仍 已 未 常 终 早 晚 更 真 假 高 低 多 少 众 单 足 方`）"
-        f"升格入形式字 DAG（共 `{metrics['derived']}` 衍生字），并将余下 **`{metrics['substrate_total']}`** 字按已识规律与未知前沿显式分层（各层互斥、`0` 跨层重叠）："
-        f"遵循 Firewall 1（Rule 2 经验谦卑）与 `gap_unsaid`，当下有限语料中出现 `0` 次的字符（例如 `如`：`例如` 举证、`如同` 结构同态/比况）**绝不假定为「死字」或安全删弃**，而是显式保留在 `8.5 依然未知` 槽中，待发现其形式规律后再归位或升格。",
+        f"> `schema_version: {data.get('schema_version')}` 保留 v2.5 既有 5 桶（`54` 字，保持 `verify_cgg_dissection.py` 100% 兼容）并将 `v2.6.0` 非西方 `(字, 位)` 正交功能家族（`{metrics['substrate_v26_expansion']}` 字，与 `30 roots ∪ 223 derived ∪ 14 banned_nicknames` 及 `CWM NEW` 绝对零碰撞）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。",
         "",
         f"### 8.1 纯语法虚词集（`{metrics['pure_grammar']}` 字 `≤ 20`，零领域与零逻辑语义）",
         "",
@@ -1787,24 +2045,96 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         f"`{' '.join(sorted(sub['order_polarity']))}`",
         "",
-        f"### 8.4 有限基数 / 数词字面量（`{metrics['finite_numerals']}` 字，`ℕ` 常量与语境数学意义）",
+        f"### 8.4 有限基数 / 数词字面量（v2.5 `{metrics['finite_numerals']}` + v2.6 `{metrics['finite_numerals_extended']}` = `13` 字：`零一二两三四五六七八九十半`）",
         "",
         "| 数词字面量 | 数学常量 | 语境数学意义与实仓出处 |",
         "| :---: | :---: | :--- |",
+        "| `零` | `0 : ℕ` | 数值零基元（v2.6 新增，严格解耦于存在否定「无」，区分 `0 ≠ ∅ ≠ ¬∃`） |",
         "| `一` | `1 : ℕ` | 单位步、单界或单一整体（如 `步步` 单步、`为一体`） |",
         "| `二` | `2 : ℕ` | 二元正锥 / 双通道 / 两态基底（如 `退斜乃单分正锥，对分二锥`、`二步逾一步`） |",
         "| `两` | `2 : ℕ` | 成对耦合双方 / 对称对偶量（如 `两态`、`两界`、`两步`） |",
         "| `三` | `3 : ℕ` | 三重退化期限（枯/锁/晦`三限`）与三向区分（`同盲三判`、`三分`） |",
         "| `四` | `4 : ℕ` | 四重障碍 / 护栏基数（`四盲合一`、`四盾判真伪`） |",
+        "| `五 七 八 九 十` | `5, 7, 8, 9, 10 : ℕ` | 十进制闭环扩展数基（`finite_numerals_extended`） |",
         "| `六` | `6 : ℕ` | 最小公倍周期耦合窗口（`C06`：`二三环，六窗同入`，即 `lcm(2, 3) = 6`） |",
+        "| `半` | `1/2` | 二分临界比例（`finite_numerals_extended`） |",
         "",
         f"### 8.5 依然未知 / 待识规律（`{metrics['unmapped_yet']}` 字；当前有限语料未覆盖，严禁假定为「死字」）",
         "",
         f"`{unmapped_display}`",
         "",
-        "- `如`：见于 `例如`（举证/反例见证）、`如同`（结构同态/相似/模拟）与条件比况（`如…则…`）；在当前有限语料切片中尚未被显式规律捕获，故保留为「依然未知」（`unmapped_yet`），严禁删除或禁写。",
+        "- `如`：见于 `例如`（举证/反例见证）、`如同`（结构同态/相似/模拟，交连于 `8.6` `deixis_and_analogical`）与条件比况（`如…则…`）；永久保留于 `unmapped_yet` 契约，严禁删作「死字」。",
         "",
+        f"### 8.6 v2.6.0 非西方 `(字, 位)` 结构正交扩展（`{metrics['substrate_v26_expansion']}` 字，7 子桶两两互斥）",
+        "",
+        f"- **`finite_numerals_extended`（`{metrics['finite_numerals_extended']}` 字）**：`{' '.join(sub['finite_numerals_extended'])}`",
+        f"- **`normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 · Stratum 3 FW2 隔离槽）**：`{' '.join(sub['normative_modals_fw2'])}`（Stratum-1 `def_expr` 机器锁死零出现）",
+        f"- **`deixis_and_analogical`（`{metrics['deixis_and_analogical']}` 字 · 流内指示、人称与局域拓扑；类比 `如` 交连 8.5）**：`{' '.join(sub['deixis_and_analogical'])}`",
+        f"- **`inquiry_and_metalang`（`{metrics['inquiry_and_metalang']}` 字 · 主动探询与分层元语言隔离）**：`{' '.join(sub['inquiry_and_metalang'])}`",
+        f"- **`causal_and_choice_verbs`（`{metrics['causal_and_choice_verbs']}` 字 · Pearl 因果阶梯与实然取何动作基）**：`{' '.join(sub['causal_and_choice_verbs'])}`",
+        f"- **`aspect_and_degree_operators`（`{metrics['aspect_and_degree_operators']}` 字 · 时序体貌与认知势态）**：`{' '.join(sub['aspect_and_degree_operators'])}`",
+        f"- **`formal_science_operators`（`{metrics['formal_science_operators']}` 字 · 范畴/K3/部分整体/递归/集合差/对称/替换/分层）**：`{' '.join(sub['formal_science_operators'])}`",
+        "",
+        f"## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `{metrics['fw2_dual_guard_count']}` 字 / 16 槽）",
+        "",
+        f"> **「当」三拆铁律**：`当[↔] → 即`（如当且仅当）· `当[now] → 今`（如当际）· `当[O] → 应`（入 `normative_modals_fw2`：`{' '.join(sub['normative_modals_fw2'])}`）。",
+        "",
+        "| 槽位 | 字 | 现行v2.5基底 | Stratum-1 机制位型 | Stratum-3 FW2 规范位型 | 消歧隔离规则 |",
+        "| :---: | :---: | :---: | :--- | :--- | :--- |",
     ])
+    for row in fw2_guard["entries"]:
+        in_v25 = "是" if row["in_v25_substrate"] else "否"
+        lines.append(
+            f"| `{row['slot_id']}` | **{row['char']}** | {in_v25} | {row['s1_role']} | {row['s3_role']} | {row['disambiguation_rule']} |"
+        )
+    tb = ttbl["tier_b_universal_process"]
+    tc = ttbl["tier_c_domain_axiom_roots"]
+    lines.extend([
+        "",
+        "## 十、三层边界律（Tier A 虚 · Tier B 动 · Tier C 域）与 `8+1` 领域劫持登记表",
+        "",
+        f"- **依赖铁律**：`{ttbl['dependency_rule']}`",
+        f"- **Tier A（虚 · 非领域结构算子）**：涵盖 `lexical_substrate` 12 子桶及旧 30 根中 `{len(ttbl['tier_a_structural_operators']['tier_ab_roots_in_legacy_30'])}` 枚结构/过程根（`{' '.join(ttbl['tier_a_structural_operators']['tier_ab_roots_in_legacy_30'])}`）。",
+        f"- **Tier B（动 · 通用过程层）**：不可约 7 基 `b0_irreducible = {tb['b0_irreducible']}`；通用衍生/对偶 `b1_process_duals = {tb['b1_process_duals']}`；CWM 共享过程字（`{tb['cwm_cross_reference']['chars']}`）在此交连引用而不撞入 `lexical_substrate`。",
+        f"- **Tier C（域 · `{metrics['tier_c_roots_count']}` 纯分域公理根）**：",
+        f"  - `C1` 量度与耗散储耗（6）：`{' '.join(tc['groups']['C1_quantity_dissipation'])}`",
+        f"  - `C2` 信息概率与算子几何（4）：`{' '.join(tc['groups']['C2_information_probability_operator'])}`",
+        f"  - `C3` 代理、接口、符号与代际（7）：`{' '.join(tc['groups']['C3_agent_interface_lineage_harm'])}`",
+        f"  - `C4` 双防火墙与规范愿向锚（3）：`{' '.join(tc['groups']['C4_firewalls_and_normative_anchor'])}`",
+        "",
+        "### 10.1 `8+1` 领域劫持别名登记表（`domain_hijack_registry`）",
+        "",
+        "| 原劫持单字 | 标准领域别名 | Tier B 通用过程义 | 窄领域定理实指（保留旧 ID 向后兼容） | 锚点 |",
+        "| :---: | :---: | :--- | :--- | :--- |",
+    ])
+    for row in hijack_reg["entries"]:
+        anc = ", ".join(f"`{a}`" for a in row["derived_anchors"])
+        lines.append(
+            f"| **{row['hijacked_glyph']}** | **`{row['canonical_domain_alias']}`** | {row['universal_tier_b_sense']} | {row['narrow_domain_sense']} | `{row['derived_module']}`: {anc} |"
+        )
+    lines.extend([
+        "",
+        f"## 十一、古典汉语显式归约表（`classical_reductions` · `{metrics['reductions_a_count']}` A 级共识 + `{metrics['reductions_b_count']}` B 级待证伪假说）",
+        "",
+        "### 11.1 A 级共识归约方程（前 24 必检方程 + 扩展全表共 `{metrics['reductions_a_count']}` 条）",
+        "",
+        "| 源形 | 归约目标 | 类别 | 说明 |",
+        "| :---: | :---: | :--- | :--- |",
+    ])
+    for row in cred["a_grade_consensus"]:
+        lines.append(f"| **{row['source']}** | `{row['target']}` | `{row['category']}` | {row['note']} |")
+    lines.extend([
+        "",
+        f"### 11.2 B 级争议假说（含显式 `counterexample_watch` · `{metrics['reductions_b_count']}` 条）",
+        "",
+        "| 源形 | 假说展开 | 假说说明 | 反例守望（Counterexample Watch） |",
+        "| :---: | :---: | :--- | :--- |",
+    ])
+    for row in cred["b_grade_disputed"]:
+        lines.append(
+            f"| **{row['source']}** | `{row['target']}` | {row['hypothesis']} | {row['counterexample_watch']} |"
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -1835,7 +2165,7 @@ def render_treatise(data: dict, metrics: dict, computed: dict | None = None) -> 
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`{metrics['closed_vocab']}` 闭集**（`{metrics['roots']}` 核心极核 + `{metrics['derived']}` 衍生字 + `{metrics['substrate_total']}` 分层非领域词汇基底：`{metrics['pure_grammar']}` 纯语法虚词 + `{metrics['logic_combinators']}` 逻辑组合子 + `{metrics['order_polarity']}` 序阶极性 + `{metrics['finite_numerals']}` 有限数词 + `{metrics['unmapped_yet']}` 依然未知）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `{metrics['treatise_roots_used']}/{metrics['roots']}` 全部极核与 `{metrics['treatise_formal_used']}/{metrics['total_formal']}` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`{metrics['treatise_clauses'] - metrics['treatise_stratum3']}` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
+        f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: {data.get('schema_version')}`）自动生成并核验。以 **`{metrics['closed_vocab']}` 闭集**（`{metrics['roots']}` 核心极核 + `{metrics['derived']}` 衍生字 + `{metrics['substrate_total']}` 分层非领域词汇基底 = v2.5 `{metrics['substrate_v25_total']}` 基核 + v2.6 `{metrics['substrate_v26_expansion']}` 正交扩展，含 `{metrics['unmapped_yet']}` 依然未知 `如`）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `{metrics['treatise_roots_used']}/{metrics['roots']}` 全部极核与 `{metrics['treatise_formal_used']}/{metrics['total_formal']}` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`{metrics['treatise_clauses'] - metrics['treatise_stratum3']}` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
         "",
         "---",
         "",
@@ -1924,7 +2254,7 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "[English README](../../../README.md) · [Direction 北极星](../../../_process/DIRECTION.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md) · [THEWAY](../../../THEWAY.md)",
         "",
-        f"> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **16 重检查** 核验。它把全仓 **`{metrics['roots']}` 极核 → `{metrics['total_formal']}` 四角色形式字 → `{metrics['wisdom_total']}` 古典智慧正交字（`{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 防火墙定理）→ `{metrics['reduplicatives_count']} AA / {metrics['structural_compounds_count']} AB` 词 → `{metrics['treatise_clauses']}` 节《道理经》（`{metrics['treatise_cjk']}` 字）→ `{metrics['l2_bindings']}` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。",
+        f"> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **24 重检查** 核验。它把全仓 **`{metrics['roots']}` 极核 → `{metrics['total_formal']}` 四角色形式字 → `{metrics['wisdom_total']}` 古典智慧正交字（`{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 防火墙定理）→ `{metrics['reduplicatives_count']} AA / {metrics['structural_compounds_count']} AB` 词 → `{metrics['treatise_clauses']}` 节《道理经》（`{metrics['treatise_cjk']}` 字）→ `{metrics['l2_bindings']}` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。",
         "",
         "---",
         "",
@@ -2053,7 +2383,7 @@ def render_wisdom_lexicon(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "[English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [THEWAY](../../../THEWAY.md)",
         "",
-        f"> **Scope / 生成声明**：本总谱由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **16 重校验** 核实。在严格维持 **`Δ|ROOTS| = 0`**（`{metrics['roots']}` 核心极核 + `{metrics['derived']}` 衍生 + `{metrics['substrate_total']}` 非领域词汇基底 = `{metrics['closed_vocab']}` 基础闭集不增任何新公理基字）的前提下，把儒/道/易/墨/法/兵/医/禅/宋明 **`{metrics['wisdom_total']}` 个古典智慧核心字** 以 `0 OOV`、`0` 环路（最大 DAG 深 `{metrics['wisdom_max_depth']}`）展开并逐一定址于 **`Canonical Pillar (P01–P12)` × `Rosetta Slot (K1–K12 / F1 / F2 / S3)` × `Situational Awareness (SA1–SA6)` × `Firewall-2 (MECH / ETH / DUAL)`** 四维地图坐标，并配实仓零公理模块 [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean)（**`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 声明**）。",
+        f"> **Scope / 生成声明**：本总谱由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成并经 **24 重校验** 核实。在严格维持 **`Δ|ROOTS| = 0`**（`{metrics['roots']}` 核心极核 + `{metrics['derived']}` 衍生 + `{metrics['substrate_total']}` 非领域词汇基底 = `{metrics['closed_vocab']}` 基础闭集不增任何新公理基字）的前提下，把儒/道/易/墨/法/兵/医/禅/宋明 **`{metrics['wisdom_total']}` 个古典智慧核心字** 以 `0 OOV`、`0` 环路（最大 DAG 深 `{metrics['wisdom_max_depth']}`）展开并逐一定址于 **`Canonical Pillar (P01–P12)` × `Rosetta Slot (K1–K12 / F1 / F2 / S3)` × `Situational Awareness (SA1–SA6)` × `Firewall-2 (MECH / ETH / DUAL)`** 四维地图坐标，并配实仓零公理模块 [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean)（**`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 声明**）。",
         "",
         "---",
         "",
@@ -2291,15 +2621,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--verify", action="store_true", help="Run full verification against live Lean files")
     parser.add_argument("--render", action="store_true", help="Verify and render markdown pages")
+    parser.add_argument("--write", action="store_true", help="Alias for --render: verify and write markdown pages")
     args = parser.parse_args(argv)
-    if not args.verify and not args.render:
+    if not args.verify and not args.render and not args.write:
         args.verify = True
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     errors, metrics, computed = verify_data(data, ROOT)
     print(
         f"daoli_glyph_dag: roots={metrics['roots']}, derived={metrics['derived']}, "
-        f"formal={metrics['total_formal']}, pure_grammar={metrics['pure_grammar']}, unmapped_yet={metrics['unmapped_yet']}, substrate={metrics['substrate_total']}, closed={metrics['closed_vocab']}, "
+        f"formal={metrics['total_formal']}, pure_grammar={metrics['pure_grammar']}, unmapped_yet={metrics['unmapped_yet']}, "
+        f"substrate={metrics['substrate_total']} (v2.5={metrics['substrate_v25_total']}+v2.6={metrics['substrate_v26_expansion']}), "
+        f"closed={metrics['closed_vocab']}, fw2_guard={metrics['fw2_dual_guard_count']}, tier_c={metrics['tier_c_roots_count']}, "
+        f"hijack={metrics['hijack_registry_count']}, reductions={metrics['reductions_a_count']}A/{metrics['reductions_b_count']}B, "
         f"max_depth={metrics['max_depth']}, mods={metrics['verified_mods']}, anchors={metrics['verified_anchors']}, "
         f"theorems={metrics['thm_total']}, pillars={metrics['pillars_total']}, "
         f"sa_rows={metrics['sa_rows']}, l2_bindings={metrics['l2_bindings']}, "
@@ -2314,7 +2648,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  -", e)
         return 1
     print("ALL VERIFICATION CHECKS PASSED (0 errors).")
-    if args.render:
+    if args.render or args.write:
         atlas_md = render_atlas(data, metrics, computed)
         treatise_md = render_treatise(data, metrics, computed)
         sa_md = render_sa_context(data, metrics, computed)

@@ -2,15 +2,15 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `223` 个递归衍生字 = **`253` 形式字**（配 `54` 非领域词汇基底：`16` 纯语法虚词 + `27` 逻辑组合子 + `4` 序阶极性 + `6` 有限数词 + `1` 依然未知 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。
+> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 2.6.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `223` 个递归衍生字 = **`253` 形式字**（配 `155` 非领域词汇基底 = v2.5 `54` 基核 + v2.6 `101` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`408` 闭集**），配套 **`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 虚 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`9`** 领域劫持别名表、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。
 
-## 一、19 重自动化校验 Scorecard
+## 一、24 重自动化校验 Scorecard
 
 | 校验项目 | 实测指标 | 约束要求 | 状态 |
 | :--- | :--- | :--- | :---: |
-| 1. 分层词汇基底与纯语法极限 | `16` 纯语法虚词 + `27` 逻辑 + `4` 序阶 + `6` 数词 + `1` 依然未知 = `54` 字 | 纯语法 `≤ 20`、各层互斥、零实词偷渡、不假设死字（`0` 出现记作「依然未知」） | PASS |
+| 1. 分层词汇基底与纯语法极限 | v2.5 `54`（`16` 纯语法 + `27` 逻辑 + `4` 序阶 + `6` 数词 + `1` 依然未知）+ v2.6 `101` = **`155`** 字 | 纯语法 `≤ 20`、12 子桶两两互斥、零实词/禁用字碰撞、不假设死字（`如` 保留于 `unmapped_yet`） | PASS |
 | 2. 核心极核极限收敛 | **`30`** 原子基字（`40 → 30` 再压；全图 `Δ\|ROOTS\| = 0`） | 无环真极小生成基 | PASS |
-| 3. 全图形式字闭集 | `30` 极核 + `223` 衍生 = **`253`** 形式字（闭集 **`307`** 字） | 单字唯一、零借音昵称 | PASS |
+| 3. 全图形式字闭集 | `30` 极核 + `223` 衍生 = **`253`** 形式字（闭集 **`408`** 字） | 单字唯一、零借音昵称 | PASS |
 | 4. 递归定义 `0 OOV` | `223/223` 定义式零未定义字 | 严格落于下层形式字与非领域词汇基底 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..15`（`{0: 30, 1: 14, 2: 19, 3: 31, 4: 23, 5: 27, 6: 27, 7: 17, 8: 19, 9: 12, 10: 10, 11: 9, 12: 6, 13: 3, 14: 5, 15: 1}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
@@ -25,8 +25,13 @@
 | 15. 古典智慧 4D 正交总谱 | **`198`** 字（`169M/23E/6D`，`Δ\|ROOTS\|=0`，`0` OOV，`0` 环，深 `≤18`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |
 | 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`27/27`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |
 | 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`41`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`10`** = **`61`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`58/58` 原语精确集合闭锁与 `rfl` 钉死、`17` 核心定理裸类型钉死、`61/61` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |
-| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`58`** 汉字原语与 **`61`** 定理全落 `307` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；删任一反展开器即失败 | PASS |
+| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`58`** 汉字原语与 **`61`** 定理全落 `408` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；删任一反展开器即失败 | PASS |
 | 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`14/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |
+| 20. FW2 双面字护栏与规范模态隔离 | `17` 字（16 槽，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`5` 字 `勿应宜欲敢`） | Stratum-1 `def_expr` / 经文 / 原生核 / CWM-MECH 零越界出现 | PASS |
+| 21. 三层边界律（虚 · 动 · 域） | `Tier A` 虚 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`20`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |
+| 22. 领域劫持登记与 CWM 同形清污 | **`9`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/有限实/外源/补开/对易`） | CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |
+| 23. 古典汉语显式归约表 | **`57`** 条 A 级共识方程 + **`2`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |
+| 24. 运行时文法与 Wire 契约 | 5 种构词读法 / 306+407 闭集映射 / `zh_grammar` 原语角色双向一致 | 与 `prc_v3_adt_schema.json` 及 `zh_grammar_golden_v1.json` 零漂移 | PASS |
 
 ## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `253` 形式字）
 
@@ -462,9 +467,9 @@ flowchart TD
 | `«闭»` | `becoming/Becoming/GrammarLaws.lean` | 给定迁移下的单步封闭不越出谓词 | 直接与 `Becoming.Kernel.Modal.Closed` 统一为 `闭` |
 | `«逾»` | `becoming/Becoming/GrammarLaws.lean` | 严格超越某序门限或上界 | 直接继承为 Tier-2 衍生字 `逾 := 由序而大且出其限` |
 
-## 八、非领域词汇基底（`54` 字 · 分层显式分离，零实词偷渡，不假设「死字」）
+## 八、非领域词汇基底（`155` 字 = v2.5 `54` + v2.6 `101` · 12 子桶互斥，零实词/禁用字碰撞）
 
-> `schema_version: 2.5.0` 已将原 `strict_glue` 中混杂的 **`20` 个实质语义概念**（`先 后 仍 已 未 常 终 早 晚 更 真 假 高 低 多 少 众 单 足 方`）升格入形式字 DAG（共 `223` 衍生字），并将余下 **`54`** 字按已识规律与未知前沿显式分层（各层互斥、`0` 跨层重叠）：遵循 Firewall 1（Rule 2 经验谦卑）与 `gap_unsaid`，当下有限语料中出现 `0` 次的字符（例如 `如`：`例如` 举证、`如同` 结构同态/比况）**绝不假定为「死字」或安全删弃**，而是显式保留在 `8.5 依然未知` 槽中，待发现其形式规律后再归位或升格。
+> `schema_version: 2.6.0` 保留 v2.5 既有 5 桶（`54` 字，保持 `verify_cgg_dissection.py` 100% 兼容）并将 `v2.6.0` 非西方 `(字, 位)` 正交功能家族（`101` 字，与 `30 roots ∪ 223 derived ∪ 14 banned_nicknames` 及 `CWM NEW` 绝对零碰撞）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。
 
 ### 8.1 纯语法虚词集（`16` 字 `≤ 20`，零领域与零逻辑语义）
 
@@ -478,19 +483,152 @@ flowchart TD
 
 `上 下 大 小`
 
-### 8.4 有限基数 / 数词字面量（`6` 字，`ℕ` 常量与语境数学意义）
+### 8.4 有限基数 / 数词字面量（v2.5 `6` + v2.6 `7` = `13` 字：`零一二两三四五六七八九十半`）
 
 | 数词字面量 | 数学常量 | 语境数学意义与实仓出处 |
 | :---: | :---: | :--- |
+| `零` | `0 : ℕ` | 数值零基元（v2.6 新增，严格解耦于存在否定「无」，区分 `0 ≠ ∅ ≠ ¬∃`） |
 | `一` | `1 : ℕ` | 单位步、单界或单一整体（如 `步步` 单步、`为一体`） |
 | `二` | `2 : ℕ` | 二元正锥 / 双通道 / 两态基底（如 `退斜乃单分正锥，对分二锥`、`二步逾一步`） |
 | `两` | `2 : ℕ` | 成对耦合双方 / 对称对偶量（如 `两态`、`两界`、`两步`） |
 | `三` | `3 : ℕ` | 三重退化期限（枯/锁/晦`三限`）与三向区分（`同盲三判`、`三分`） |
 | `四` | `4 : ℕ` | 四重障碍 / 护栏基数（`四盲合一`、`四盾判真伪`） |
+| `五 七 八 九 十` | `5, 7, 8, 9, 10 : ℕ` | 十进制闭环扩展数基（`finite_numerals_extended`） |
 | `六` | `6 : ℕ` | 最小公倍周期耦合窗口（`C06`：`二三环，六窗同入`，即 `lcm(2, 3) = 6`） |
+| `半` | `1/2` | 二分临界比例（`finite_numerals_extended`） |
 
 ### 8.5 依然未知 / 待识规律（`1` 字；当前有限语料未覆盖，严禁假定为「死字」）
 
 `如`
 
-- `如`：见于 `例如`（举证/反例见证）、`如同`（结构同态/相似/模拟）与条件比况（`如…则…`）；在当前有限语料切片中尚未被显式规律捕获，故保留为「依然未知」（`unmapped_yet`），严禁删除或禁写。
+- `如`：见于 `例如`（举证/反例见证）、`如同`（结构同态/相似/模拟，交连于 `8.6` `deixis_and_analogical`）与条件比况（`如…则…`）；永久保留于 `unmapped_yet` 契约，严禁删作「死字」。
+
+### 8.6 v2.6.0 非西方 `(字, 位)` 结构正交扩展（`101` 字，7 子桶两两互斥）
+
+- **`finite_numerals_extended`（`7` 字）**：`零 五 七 八 九 十 半`
+- **`normative_modals_fw2`（`5` 字 · Stratum 3 FW2 隔离槽）**：`勿 应 宜 欲 敢`（Stratum-1 `def_expr` 机器锁死零出现）
+- **`deixis_and_analogical`（`16` 字 · 流内指示、人称与局域拓扑；类比 `如` 交连 8.5）**：`此 彼 他 己 我 汝 旁 向 临 隔 跨 沿 归 离 近 远`
+- **`inquiry_and_metalang`（`13` 字 · 主动探询与分层元语言隔离）**：`何 孰 谁 乌 岂 乎 也 谓 名 矣 焉 耳 曰`
+- **`causal_and_choice_verbs`（`11` 字 · Pearl 因果阶梯与实然取何动作基）**：`因 依 使 许 阻 被 辄 行 用 遇 承`
+- **`aspect_and_degree_operators`（`18` 字 · 时序体貌与认知势态）**：`始 今 曾 将 永 暂 遂 待 再 渐 顿 愈 须 固 堪 盖 殆 疑`
+- **`formal_science_operators`（`31` 字 · 范畴/K3/部分整体/递归/集合差/对称/替换/分层）**：`映 属 含 等 是 抑 苟 倘 悖 设 任 某 俱 兼 体 递 迭 略 除 滤 反 顺 左 右 替 换 例 域 层 倍 级`
+
+## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `17` 字 / 16 槽）
+
+> **「当」三拆铁律**：`当[↔] → 即`（如当且仅当）· `当[now] → 今`（如当际）· `当[O] → 应`（入 `normative_modals_fw2`：`勿 应 宜 欲 敢`）。
+
+| 槽位 | 字 | 现行v2.5基底 | Stratum-1 机制位型 | Stratum-3 FW2 规范位型 | 消歧隔离规则 |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| `FW2-01` | **当** | 是 | 双义分裂：逻辑等价「当且仅当」(↔) 应改用「即」；此刻时间锚「当际」(t=now) 应改用「今」 | 规范义务「当为 / 当防 / 当撤」(FW2 deontic O) 应改用隔离词「应」 | 按(字,位)三拆消解混淆团：当[↔]→即；当[now]→今；当[O]→应（入 normative_modals_fw2 隔离）。禁止在 Stratum-1 def_expr 裸用，已有定理中「当且仅当」与「当为」分别标注。 |
+| `FW2-02` | **则** | 是 | 逻辑条件蕴涵 / 规则推出（若 P 则 Q，P → Q） | 规范准则 / 应当仿效（「准则 / 则之」含规范推荐） | Stratum-1 限作条件连词「若…则…」；规范义「准则/效法」须改用「律」或显式标注 FW2 评价参量 v。 |
+| `FW2-03` | **为** | 是 | 结构系词或构造映射（「A 为 B」「以为」「成为」） | 规范目的「为了」或应然行动「当为 / 为之」 | Stratum-1 限用于无价值负荷的系词/构造位；目的与应然行为位须分离为 Stratum-3 `愿 / 应`。 |
+| `FW2-04` | **宜** | 否 | 无 Stratum-1 力学角色（ParamIndep / EvaluativeIndependence 已证独立于动力学律） | 规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2） | 严格隔离于 `normative_modals_fw2`；机器检查零出现于 Stratum-1 `def_expr` 与原生核绑定。 |
+| `FW2-05` | **应** | 否 | 仅作双边机制响应（如「相应 / 应对」），不表示义务 | 规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2) | 严格隔离于 `normative_modals_fw2`；Stratum-1 `def_expr` 零出现，表机制响应时须避开裸「应」。 |
+| `FW2-06` | **勿** | 否 | 无 Stratum-1 力学角色（纯逻辑否定用「不 / 非 / 无」） | 规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2) | 严格隔离于 `normative_modals_fw2`；禁止在 Stratum-1 `def_expr` 中替代「不 / 非」使用。 |
+| `FW2-07` | **故** | 是 | 逻辑因果推论连接词（「故」= 因此 / ⊢） | 有意/故意（agentive intent）或规范正当理由（「无故 / 故意」） | Stratum-1 限作推论连词「故」；涉及主体动机或规范问责时显式拆出主体意图位。 |
+| `FW2-08` | **上** | 是 | 序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity） | 价值崇尚（「尚 / 上贤 / 上善」的规范推崇序） | Stratum-1 限作偏序上界与空间/层级方位；严禁将偏序「上」偷渡为伦理「更善/更优」。 |
+| `FW2-09` | **而** | 是 | 纯合取/顺承/转折关系连接算子（logic_combinators） | 道义转折或规范责备（「然而不应如此」的隐含应然评判） | Stratum-1 仅作中性逻辑连接与顺序转承；不得在「而」后夹带未声明的规范前提。 |
+| `FW2-10` | **以** | 是 | 工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，pure_grammar） | 规范目的（「用以 / 以期」所指价值目标） | Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。 |
+| `FW2-11` | **可** | 是 | 动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators） | 规范许可（「可以 / 允许」，deontic P = ¬O¬） | Stratum-1 限作可达/可能模态 ◇；严禁将「技术上可行」偷渡为「规范上允许」。 |
+| `FW2-12` | **必** | 是 | 动力学或逻辑必然性模态（「必然 / □」，logic_combinators） | 规范绝对义务（「必须 / 必定应当」，deontic O） | Stratum-1 限作必然成立算子 □；严禁将「演化必然」偷渡为「规范必须」。 |
+| `FW2-13` | **宁** | 否 | 外显实然选择对比（极罕用于 Stratum-1；探询反诘用「岂」） | 规范权衡取舍（「与其…宁…」的 Stratum-3 价值抉择） | 留在 CWM 与 S3 取舍位型；不得在无参量声明下用于 Stratum-1 机制优选。 |
+| `FW2-14` | **微** | 否 | 小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字） | 反事实条件谦辞（「微 X = 若无 X」）或规范隐微警示 | 在 `derived` 锁定为小尺度渐微；古籍「微=若无」按语境显式归约，不与小尺度义混用。 |
+| `FW2-15a` | **诚** | 否 | 无 Stratum-1 原语（CWM MECH 映射外显与内态经实探仍同） | 儒家「诚意/真实无妄」伦理德目，及条件让步「诚然/果真」 | 不入 Stratum-1 基底；条件义归「若/苟」，德目归 CWM 与 S3。 |
+| `FW2-15b` | **信** | 否 | 信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字） | 人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL） | 在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度；伦理「守信」显式双分并受 FW2 隔离。 |
+| `FW2-16` | **常** | 否 | 动力学不变量 / 稳态常律（「常稳 / 静有常」，derived 形式字） | 伦理常道 / 纲常规范（「常德 / 恒道」S3 规范执守） | 在 `derived` 锁定为步序/时间不变性；禁止将规律之「常」直接推为应当遵循的「常道」。 |
+
+## 十、三层边界律（Tier A 虚 · Tier B 动 · Tier C 域）与 `8+1` 领域劫持登记表
+
+- **依赖铁律**：`Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems`
+- **Tier A（虚 · 非领域结构算子）**：涵盖 `lexical_substrate` 12 子桶及旧 30 根中 `10` 枚结构/过程根（`际 合 同 分 界 入 步 态 序 律`）。
+- **Tier B（动 · 通用过程层）**：不可约 7 基 `b0_irreducible = 化反成坏体用立`；通用衍生/对偶 `b1_process_duals = 动静存亡变动定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚实行作取舍观遇承通闭开`；CWM 共享过程字（`化定进虚取舍观变断盈盛衰治乱`）在此交连引用而不撞入 `lexical_substrate`。
+- **Tier C（域 · `20` 纯分域公理根）**：
+  - `C1` 量度与耗散储耗（6）：`量 限 储 耗 补 失`
+  - `C2` 信息概率与算子几何（4）：`率 距 熵 正`
+  - `C3` 代理、接口、符号与代际（7）：`读 选 内 指 言 代 害`
+  - `C4` 双防火墙与规范愿向锚（3）：`验 义 生`
+
+### 10.1 `8+1` 领域劫持别名登记表（`domain_hijack_registry`）
+
+| 原劫持单字 | 标准领域别名 | Tier B 通用过程义 | 窄领域定理实指（保留旧 ID 向后兼容） | 锚点 |
+| :---: | :---: | :--- | :--- | :--- |
+| **退** | **`退相`** | 通用退步 / 回撤 / 退出边界 | 量子退相干捏缩通道 (Dephasing / pinch) | `layer-joins/LayerJoins/Dephasing.lean`: `pinch`, `pinch_state` |
+| **聚** | **`鞅聚`** | 通用汇聚 / 聚集 (与 散 对偶) | 正鞅后验收敛 (PosteriorConcentration / ratio_supermartingale) | `probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean`: `ratio_supermartingale`, `ratio_excursion_le` |
+| **破** | **`扰破`** | 通用破局 / 打破边界 | 量子不相容测扰破缺 (incompatible_implies_instrument_disturbs) | `operational-space/OperationalSpace/Classicality.lean`: `incompatible_implies_instrument_disturbs` |
+| **显** | **`共显`** | 通用显现 / 显明 (与 隐 对偶) | 量子联合 POVM 相容无扰 (JointPOVMCompatiblePair) | `universal-kernel/UniversalKernel/ClassicalitySeparations.lean`: `l3_pauli_not_joint_povm_compatible`, `JointPOVMCompatiblePair` |
+| **隐** | **`界隐`** | 通用隐微 / 隐藏 (与 显 对偶) | 分选遗漏不入报告之外态 (cycle_two_reports_of_omission) | `becoming/Becoming/StandpointReports.lean`: `cycle_two_reports_of_omission` |
+| **实** | **`有限实`** | 通用充实 / 实况 (与 虚 对偶) | 有限步实验测试 (Takes / fixes_of_takes) | `becoming/Becoming/Experiment.lean`: `Takes`, `fixes_of_takes` |
+| **源** | **`外源`** | 通用本源 / 来处 | 多代流跨界外补源 (Course / Balances / givenOver) | `representation/Representation.lean`: `Course`, `Balances`, `givenOver` |
+| **开** | **`补开`** | 通用开放 / 开启 (与 闭 对偶) | 外有补流且不出限之无尽闭破除 (cycle_reading_not_finite) | `becoming/Becoming/Horizon.lean`: `cycle_reading_not_finite` |
+| **易** | **`对易`** | 通用变易 / 易换 (不可混作算子对易) | 算子对易子 [A, B] = 0 (comm / comm_eq_zero_iff) | `quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean`: `comm`, `comm_eq_zero_iff`, `classical_vs_quantum_incompatibility_contrast` |
+
+## 十一、古典汉语显式归约表（`classical_reductions` · `57` A 级共识 + `2` B 级待证伪假说）
+
+### 11.1 A 级共识归约方程（前 24 必检方程 + 扩展全表共 `{metrics['reductions_a_count']}` 条）
+
+| 源形 | 归约目标 | 类别 | 说明 |
+| :---: | :---: | :--- | :--- |
+| **叵** | `不可` | `phonetic_fusion` | 合音否定可能 (pǒ := bù kě) |
+| **盍** | `何不` | `phonetic_fusion` | 合音反诘 (hé := hé bù) |
+| **诸** | `之于` | `phonetic_fusion` | 句中「之于」/句末「之乎」；定语位作「众」 |
+| **旃** | `之焉` | `phonetic_fusion` | 合音兼代 (zhān := zhī yān) |
+| **靡** | `无` | `negation_existential` | 无/莫不 (如「靡不有初」) |
+| **罔** | `无` | `negation_existential` | 先秦全称无有 |
+| **蔑** | `无` | `negation_existential` | 先秦无有否定 |
+| **匪** | `非` | `negation_copular` | 通假判断否定「非」 |
+| **厥** | `其` | `deixis_pronoun` | 领属代词「其」 |
+| **攸** | `所` | `nominalizer` | 名词化算子「所」 |
+| **曷** | `何` | `interrogative` | 先秦疑问代词「何」 |
+| **胡** | `何` | `interrogative` | 先秦疑问「何/何故」 |
+| **奚** | `何` | `interrogative` | 先秦疑问「何」 |
+| **於** | `于` | `graphic_variant` | 介引位异体归一 |
+| **毋** | `勿` | `normative_prohibitive` | 禁戒模态归一于 FW2「勿」 |
+| **兹** | `此` | `deixis_pronoun` | 近指代词「此」 |
+| **斯** | `此` | `deixis_pronoun` | 近指「此」；连词位作「则」 |
+| **伊** | `彼` | `deixis_pronoun` | 远指代词「彼/其」 |
+| **予** | `我` | `deixis_pronoun` | 第一人称「我」 |
+| **余** | `我` | `deixis_pronoun` | 第一人称「我」(人称代词位) |
+| **朕** | `我` | `deixis_pronoun` | 先秦第一人称通用「我」 |
+| **尔** | `汝` | `deixis_pronoun` | 第二人称「汝」(代词位) |
+| **它** | `他` | `graphic_variant` | 第三人称/他者异体 |
+| **恶** | `乌` | `interrogative` | 疑问读 wū 归于「乌/何」 |
+| **没** | `无` | `negation_existential` | 存无否定异体 |
+| **休** | `勿` | `normative_prohibitive` | 禁戒助词归一于 FW2「勿」 |
+| **暨** | `与` | `conjunction` | 并列连词「与/及」 |
+| **迨** | `及` | `temporal_reach` | 时间/步序可达「及/至」 |
+| **迄** | `至` | `temporal_reach` | 终极到达「至」 |
+| **惟** | `唯` | `restrictive_focus` | 限止聚焦词「唯」 |
+| **维** | `唯` | `restrictive_focus` | 发语/限止虚词归「唯」 |
+| **党** | `倘` | `counterfactual` | 古反事实假设 tǎng 归「倘」 |
+| **佥** | `皆` | `quantifier` | 全称量词「皆」 |
+| **啻** | `仅` | `restrictive_focus` | 限止副词「仅」 |
+| **遽** | `顿` | `aspect_phase` | 相变突变「顿/即」 |
+| **讫** | `终` | `aspect_phase` | 体貌完结「终/已」 |
+| **逮** | `及` | `temporal_reach` | 可达「及/至」 |
+| **邪** | `乎` | `modal_particle` | 句末疑问语力 yé 归「乎」 |
+| **耶** | `乎` | `modal_particle` | 句末疑问语力归「乎」 |
+| **渠** | `岂` | `interrogative` | 反诘语气虚词归「岂」 |
+| **俩** | `两` | `numeral_fusion` | 二数合音「两」 |
+| **而已** | `耳` | `compound_fusion` | 句末紧上界限止「耳」 |
+| **是以** | `以是` | `compound_fusion` | 介宾倒装「以+是」 |
+| **所以** | `所+以` | `compound_fusion` | 理由/工具名物化「所+以」 |
+| **何以** | `何+以` | `compound_fusion` | 探询手段/原因「何+以」 |
+| **于是** | `于+是` | `compound_fusion` | 时空/因果承接「于+是」 |
+| **虽然** | `虽+然` | `compound_fusion` | 让步转折「虽+然」 |
+| **然而** | `然+而` | `compound_fusion` | 承转算子「然+而」 |
+| **否则** | `否+则` | `compound_fusion` | 反条件「否+则」（基底等价展开：不+然+则） |
+| **不然** | `不+然` | `compound_fusion` | 反命题条件「不+然」 |
+| **从而** | `从+而` | `compound_fusion` | 因果顺接「从+而」 |
+| **因而** | `因+而` | `compound_fusion` | 成因连结「因+而」 |
+| **岂非** | `岂+非` | `compound_fusion` | 双重反诘「岂+非」 |
+| **苟非** | `苟+非` | `compound_fusion` | 最低反条件「苟+非」 |
+| **除非** | `除+非` | `compound_fusion` | 集合排除条件「除+非」 |
+| **而已矣** | `耳+矣` | `compound_fusion` | 限止兼已然「耳+矣」 |
+| **焉耳** | `焉+耳` | `compound_fusion` | 局域限止「焉+耳」 |
+
+### 11.2 B 级争议假说（含显式 `counterexample_watch` · `2` 条）
+
+| 源形 | 假说展开 | 假说说明 | 反例守望（Counterexample Watch） |
+| :---: | :---: | :--- | :--- |
+| **弗** | `不之` | 传统音韵假说认为「弗」为「不+之」合音（仅用于无显性宾语及物动词前） | 《左传》《墨经》多见「弗+显性宾语」及「弗能+V」（如「弗之许」「弗能胜」），直接构成无例外合音说的实证反例；仅作统计倾向标记，禁止做无损自动改写。 |
+| **勿** | `毋之` | 丁声树/吕叔湘假说认为先秦「勿」为「毋+之」合音 | 传世文献大量存在「勿+显性宾语」反例（如「己所不欲，勿施于人」「勿用」），故 A 级表仅单向归约「毋:=勿」，不将「勿」拆作「毋+之」。 |
