@@ -25,10 +25,12 @@ from .algebra import (
     FirewallError,
     OperatorKind,
     SemExpr,
+    Stratum,
     meta_dict,
     polarity_check_fw2,
     role_dict,
 )
+from .lexicon import LEXICON, LexEntry
 from .situation import (
     DEFAULT_COMPARE_VERBS,
     PredicateSpec,
@@ -80,18 +82,111 @@ class SituationalJudgment:
     overall_certification: str = OVERALL_CERTIFICATION
 
 
+def _derive_binding_lexicon(
+    binding: SituationBinding | None,
+    *,
+    custom_lexicon: dict[str, LexEntry] | None = None,
+) -> dict[str, LexEntry] | None:
+    """Build a temporary supplemental ``LexEntry`` map from ``binding`` without mutating ``LEXICON``."""
+    derived: dict[str, LexEntry] = {}
+
+    def _add(
+        key: str,
+        category: str,
+        fiber: str,
+        erlangen: str,
+        sense: dict[str, Any],
+    ) -> None:
+        if not key or key in derived:
+            return
+        existing = LEXICON.get(key)
+        if existing is not None and existing.category != "UNMAPPED_YET":
+            return
+        derived[key] = LexEntry(
+            glyph=key,
+            category=category,
+            fiber=fiber,
+            erlangen=erlangen,
+            stratum=Stratum.S1,
+            senses=(sense,),
+        )
+
+    if binding is not None:
+        for dir_key, _delta in binding.direction_deltas:
+            _add(
+                dir_key,
+                "CARRIER",
+                "DirectionCarrier",
+                "G1_PROJ",
+                {"sense": "direction", "gloss": dir_key, "direction": dir_key},
+            )
+        for ent_key, _dst in binding.entity_map:
+            _add(
+                ent_key,
+                "CARRIER",
+                "DomainCarrier",
+                "G0_LOGIC",
+                {"sense": "bound_entity", "gloss": ent_key},
+            )
+        for pred_key, spec in binding.pred_map:
+            if spec.kind == "quotient":
+                _add(
+                    pred_key,
+                    "QUOTIENT",
+                    "QuotientPred",
+                    "G2_INV",
+                    {"sense": "bound_quotient", "gloss": pred_key},
+                )
+            else:
+                _add(
+                    pred_key,
+                    "PRED",
+                    "PropertyAdj",
+                    "G2_INV",
+                    {"sense": "bound_pred", "gloss": pred_key},
+                )
+        for attr_key, _dst in binding.attr_map:
+            _add(
+                attr_key,
+                "CARRIER",
+                "DomainCarrier",
+                "G1_PROJ",
+                {"sense": "bound_attr", "gloss": attr_key},
+            )
+        for edge_key, _dst in binding.edge_map:
+            _add(
+                edge_key,
+                "CARRIER",
+                "DomainCarrier",
+                "G1_PROJ",
+                {"sense": "bound_edge", "gloss": edge_key},
+            )
+
+    if custom_lexicon:
+        derived.update(custom_lexicon)
+
+    return derived or None
+
+
 def _unwrap_compiled_expr(
     text_or_expr: str | Any,
     *,
     context_school: str | None = None,
     registry: VerbRegistry | None = None,
+    binding: SituationBinding | None = None,
+    custom_lexicon: dict[str, LexEntry] | None = None,
 ) -> SemExpr:
     if isinstance(text_or_expr, str):
         from .parser import compile_chinese_sentence
 
+        effective_lexicon = _derive_binding_lexicon(
+            binding,
+            custom_lexicon=custom_lexicon,
+        )
         compiled = compile_chinese_sentence(
             text_or_expr,
             context_school=context_school,
+            custom_lexicon=effective_lexicon,
             registry=registry,
         )
         if getattr(compiled, "ok", True) is False:
@@ -123,9 +218,15 @@ def define_verb_from_chinese(
     registry: VerbRegistry | None = None,
     *,
     context_school: str | None = None,
+    custom_lexicon: dict[str, LexEntry] | None = None,
 ) -> tuple[VerbSchema, VerbRegistry]:
     """Compile a Chinese definitional (``DEF_EQ``) sentence into a ``VerbSchema``."""
-    expr = _unwrap_compiled_expr(text, context_school=context_school, registry=registry)
+    expr = _unwrap_compiled_expr(
+        text,
+        context_school=context_school,
+        registry=registry,
+        custom_lexicon=custom_lexicon,
+    )
     ok_fw, flags = _check_fw2(expr)
     if not ok_fw:
         raise FirewallError("E-FW2-SMUGGLE", "; ".join(flags))
@@ -1076,6 +1177,9 @@ def _eval_node(
         )
 
     if op is OperatorKind.QUOTIENT:
+        spec = binding.get_pred(expr.label)
+        if spec is not None:
+            return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
         for req_obs in ("surface", "bottom"):
             if not binding.has_observable(req_obs, situation):
                 return SituationalJudgment(
@@ -1233,12 +1337,22 @@ def _eval_node(
             )
         else:
             target = binding.resolve_entity(binding.active_prop or binding.active_target)
-        attr_key = binding.resolve_attr(view_node.label) if isinstance(view_node, SemExpr) else situation.ground_attr
+        actual_view_node = view_node
+        negate_view = False
+        if isinstance(view_node, SemExpr) and view_node.kind is OperatorKind.NOT:
+            negate_view = True
+            actual_view_node = (
+                role_dict(view_node).get("inner")
+                or (view_node.args[0] if view_node.args else None)
+            )
+        attr_key = binding.resolve_attr(actual_view_node.label) if isinstance(actual_view_node, SemExpr) else situation.ground_attr
 
         if meta.get("separates_view_from_ground"):
-            view_label = view_node.label if isinstance(view_node, SemExpr) else ""
+            view_label = actual_view_node.label if isinstance(actual_view_node, SemExpr) else ""
             view_spec = binding.get_pred(view_label) if view_label else None
             expected_view = view_spec.target_or_value if view_spec is not None else True
+            if negate_view and isinstance(expected_view, bool):
+                expected_view = not expected_view
             checked_putative = 0
             for st in states:
                 for (vw, tgt, k), vw_val in st.views:
@@ -1439,7 +1553,30 @@ def _eval_node(
         if spec is not None:
             return _eval_pred_spec_over_window(spec, situation, binding, expr_kind=op_name)
         head = roles.get("head") or roles.get("body") or (expr.args[0] if expr.args else None)
+        mod = roles.get("modifier")
         if isinstance(head, SemExpr):
+            if head.kind is OperatorKind.PRED and not head.args and isinstance(mod, SemExpr):
+                head_spec = binding.get_pred(head.label)
+                mod_ent = _resolve_entity_from_node(mod, binding)
+                if head_spec is not None and (not head_spec.subject or mod.label in dict(binding.entity_map)):
+                    return _eval_pred_spec_over_window(
+                        head_spec,
+                        situation,
+                        binding,
+                        subject_override=mod_ent,
+                        expr_kind=op_name,
+                    )
+                if head_spec is None and (
+                    head.label in dict(binding.attr_map)
+                    or any(st.has_attr(mod_ent, binding.resolve_attr(head.label)) for st in states)
+                ):
+                    inferred = PredicateSpec(
+                        "attr",
+                        subject=mod_ent,
+                        key_or_rel=binding.resolve_attr(head.label),
+                        target_or_value=True,
+                    )
+                    return _eval_pred_spec_over_window(inferred, situation, binding, expr_kind=op_name)
             res = _eval_node(head, situation, binding, registry)
             return replace(res, expr_kind=op_name)
         return SituationalJudgment(
@@ -1859,6 +1996,7 @@ def judge_sentence_in_situation(
     *,
     registry: VerbRegistry | None = None,
     context_school: str | None = None,
+    custom_lexicon: dict[str, LexEntry] | None = None,
 ) -> SituationalJudgment:
     """Compile (if str) and evaluate a ``SemExpr`` strictly structurally in ``situation``."""
     reg = registry if registry is not None else default_verb_registry()
@@ -1867,6 +2005,8 @@ def judge_sentence_in_situation(
             text_or_expr,
             context_school=context_school,
             registry=reg,
+            binding=binding,
+            custom_lexicon=custom_lexicon,
         )
     except FirewallError as exc:
         return SituationalJudgment(
@@ -1990,6 +2130,7 @@ def ablate_sentence_premises(
     *,
     registry: VerbRegistry | None = None,
     context_school: str | None = None,
+    custom_lexicon: dict[str, LexEntry] | None = None,
 ) -> dict[str, Any]:
     """Drop top-level conjuncts and observables one at a time to classify essential vs redundant premises."""
     reg = registry if registry is not None else default_verb_registry()
@@ -1997,6 +2138,8 @@ def ablate_sentence_premises(
         text_or_expr,
         context_school=context_school,
         registry=reg,
+        binding=binding,
+        custom_lexicon=custom_lexicon,
     )
     baseline = judge_sentence_in_situation(
         expr,

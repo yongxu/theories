@@ -145,6 +145,13 @@ _ASPECT_ADVERBS = frozenset({"复", "渐", "仍"})
 _RECIPIENT_CANDIDATES = frozenset({"甲", "乙", "人", "民", "彼", "他", "我", "己", "君", "臣", "父", "子"})
 
 
+def _is_direction_tok(tok: _Tok) -> bool:
+    """Return True if ``tok`` is a built-in or custom-lexicon directional token."""
+    if tok.entry.glyph in _DIRECTION_GLYPHS:
+        return True
+    return bool(tok.entry.senses and tok.entry.senses[0].get("direction"))
+
+
 def _join_taint(a: Taint, b: Taint) -> Taint:
     """Join two taints compatibly regardless of whether join_checked is method/staticmethod/fn."""
     mod_fn = getattr(algebra, "join_checked", None)
@@ -268,8 +275,14 @@ def _segment_clause(
         extra_multi.extend(k for k in custom_lexicon if len(k) > 1)
     if registry is not None:
         extra_multi.extend(k for k in registry.names() if len(k) > 1 and k not in extra_multi)
-    custom_multi = tuple(sorted(extra_multi, key=len, reverse=True))
-    multi_candidates = custom_multi + MULTI_WORD_LEXEMES
+    extra_multi_set = set(extra_multi)
+    multi_candidates = tuple(
+        sorted(
+            extra_multi_set | set(MULTI_WORD_LEXEMES),
+            key=lambda s: (len(s), s in extra_multi_set),
+            reverse=True,
+        )
+    )
 
     tokens: list[_Tok] = []
     i = 0
@@ -431,6 +444,8 @@ def _atom_from_tok(tok: _Tok) -> SemExpr:
 
     if e.category in ("PROPERTY", "PRED"):
         kind = OperatorKind.PRED
+    elif e.category == "QUOTIENT":
+        kind = OperatorKind.QUOTIENT
     elif e.category in ("OBSERVE",):
         kind = OperatorKind.OBSERVE
         extra_meta.append(("verb", e.glyph))
@@ -765,7 +780,7 @@ def _find_clause_conj_split(toks: list[_Tok]) -> int | None:
             continue
         if (
             t.entry.glyph == "而"
-            and toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+            and _is_direction_tok(toks[idx + 1])
             and (idx + 2 == n or toks[idx + 2].entry.glyph == "于")
         ):
             continue
@@ -1246,7 +1261,12 @@ def _parse_clause_tokens(
         # Split target vs effect at first verb-like token after target
         split_at = None
         for j in range(1, len(rest)):
-            if _is_verb_like(rest[j], registry=registry) or rest[j].entry.category in ("PROPERTY", "NEG"):
+            if _is_verb_like(rest[j], registry=registry) or rest[j].entry.category in (
+                "PROPERTY",
+                "PRED",
+                "QUOTIENT",
+                "NEG",
+            ):
                 split_at = j
                 break
         if split_at is not None:
@@ -1259,6 +1279,25 @@ def _parse_clause_tokens(
                     view_expr,
                     verb="以为",
                 )
+            elif (
+                rest[split_at].entry.glyph in ("不", "非", "未", "莫")
+                and split_at + 2 < len(rest)
+                and rest[split_at + 1].entry.glyph == "以为"
+            ):
+                view_expr = _parse_np(rest[split_at + 2:], registry=registry)
+                inner_put = make_putative(
+                    target_expr,
+                    SemExpr(OperatorKind.CARRIER, "此", taint=Taint.clean_s1()),
+                    view_expr,
+                    verb="以为",
+                )
+                effect_expr = SemExpr(
+                    OperatorKind.NOT,
+                    rest[split_at].entry.glyph,
+                    args=(inner_put,),
+                    roles=(("inner", inner_put),),
+                    taint=inner_put.taint,
+                )
             else:
                 effect_expr = _parse_clause_tokens(rest[split_at:], registry=registry, context_school=context_school)
         else:
@@ -1270,14 +1309,29 @@ def _parse_clause_tokens(
         return caus_expr
 
     # 15. `意动` (Putative: `以 A 为 B`, `以为 B`, `老吾老`, `小天下`)
-    # 15a: `[Agent?] 以 A 为 B`
+    # 15a: `[Agent?] [不/非/未/莫?] 以 A 为 B`
     yi_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "以"), None)
     wei_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "为"), None)
     if yi_idx is not None and wei_idx is not None and yi_idx + 1 < wei_idx and wei_idx + 1 < len(toks):
-        agent_expr = _parse_np(toks[:yi_idx], registry=registry) if yi_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
+        neg_put_a: str | None = None
+        if yi_idx > 0 and toks[yi_idx - 1].entry.glyph in ("不", "非", "未", "莫"):
+            neg_put_a = toks[yi_idx - 1].entry.glyph
+            agent_toks_a = toks[:yi_idx - 1]
+        else:
+            agent_toks_a = toks[:yi_idx]
+        agent_expr = _parse_np(agent_toks_a, registry=registry) if agent_toks_a else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
         target_expr = _parse_np(toks[yi_idx + 1:wei_idx], registry=registry)
         view_expr = _parse_np(toks[wei_idx + 1:], registry=registry)
-        return make_putative(agent_expr, target_expr, view_expr, verb="以为")
+        put_expr_a = make_putative(agent_expr, target_expr, view_expr, verb="以为")
+        if neg_put_a is not None:
+            return SemExpr(
+                OperatorKind.NOT,
+                neg_put_a,
+                args=(put_expr_a,),
+                roles=(("inner", put_expr_a),),
+                taint=put_expr_a.taint,
+            )
+        return put_expr_a
 
     # 15a-bis: Equational / definitional copula `LHS 为 RHS` (e.g. `止戈为武`, `蛙为鹑`; strip leading `仍`/`亦`/`已` aspect marker)
     if wei_idx is not None and yi_idx is None and 0 < wei_idx < len(toks) - 1:
@@ -1298,12 +1352,27 @@ def _parse_clause_tokens(
             meta=(("copula", "为"),),
         )
 
-    # 15b: `[Agent?] 以为 B`
+    # 15b: `[Agent?] [不/非/未/莫?] 以为 B`
     yiwei_idx = next((idx for idx, t in enumerate(toks) if t.entry.glyph == "以为"), None)
     if yiwei_idx is not None and yiwei_idx + 1 < len(toks):
-        agent_expr = _parse_np(toks[:yiwei_idx], registry=registry) if yiwei_idx > 0 else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
+        neg_put_b: str | None = None
+        if yiwei_idx > 0 and toks[yiwei_idx - 1].entry.glyph in ("不", "非", "未", "莫"):
+            neg_put_b = toks[yiwei_idx - 1].entry.glyph
+            agent_toks_b = toks[:yiwei_idx - 1]
+        else:
+            agent_toks_b = toks[:yiwei_idx]
+        agent_expr = _parse_np(agent_toks_b, registry=registry) if agent_toks_b else SemExpr(OperatorKind.CARRIER, "主体", taint=Taint.clean_s1())
         view_expr = _parse_np(toks[yiwei_idx + 1:], registry=registry)
-        return make_putative(agent_expr, SemExpr(OperatorKind.CARRIER, "此", taint=Taint.clean_s1()), view_expr, verb="以为")
+        put_expr_b = make_putative(agent_expr, SemExpr(OperatorKind.CARRIER, "此", taint=Taint.clean_s1()), view_expr, verb="以为")
+        if neg_put_b is not None:
+            return SemExpr(
+                OperatorKind.NOT,
+                neg_put_b,
+                args=(put_expr_b,),
+                roles=(("inner", put_expr_b),),
+                taint=put_expr_b.taint,
+            )
+        return put_expr_b
 
     # 15c: `Adj + Possessive + Noun` or `Adj + Carrier` (e.g. `老吾老`, `幼吾幼`, `小天下`, `重其本`)
     if (
@@ -1348,7 +1417,7 @@ def _parse_clause_tokens(
         if g in _ASPECT_ADVERBS and idx + 1 < n and (
             _is_verb_like(toks[idx + 1], registry=registry)
             or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
-            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+            or _is_direction_tok(toks[idx + 1])
         ):
             aspect_tag = g
             idx += 1
@@ -1356,12 +1425,12 @@ def _parse_clause_tokens(
         if g == "亦" and idx + 1 < n and (
             _is_verb_like(toks[idx + 1], registry=registry)
             or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
-            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+            or _is_direction_tok(toks[idx + 1])
         ):
             adverb_tag = g
             idx += 1
             break
-        if g in _DIRECTION_GLYPHS and idx + 1 < n:
+        if _is_direction_tok(t) and idx + 1 < n:
             direction_expr = _atom_from_tok(t)
             idx += 1
             break
@@ -1374,7 +1443,7 @@ def _parse_clause_tokens(
         if t.entry.category == "ADV_DEGREE" and idx + 1 < n and (
             _is_verb_like(toks[idx + 1], registry=registry)
             or toks[idx + 1].entry.glyph in ("以", "自", "令", "使", "不", "未", "莫")
-            or toks[idx + 1].entry.glyph in _DIRECTION_GLYPHS
+            or _is_direction_tok(toks[idx + 1])
         ):
             adverb_tag = g
             idx += 1
@@ -1399,7 +1468,7 @@ def _parse_clause_tokens(
         elif g == "亦" and adverb_tag is None and idx + 1 < n:
             adverb_tag = g
             idx += 1
-        elif g in _DIRECTION_GLYPHS and direction_expr is None and idx + 1 < n:
+        elif _is_direction_tok(toks[idx]) and direction_expr is None and idx + 1 < n:
             direction_expr = _atom_from_tok(toks[idx])
             idx += 1
         elif g in ("不", "未", "莫") and neg_glyph is None:
@@ -1563,7 +1632,7 @@ def _parse_clause_tokens(
             (
                 j
                 for j, t in enumerate(rem)
-                if t.entry.glyph in _DIRECTION_GLYPHS
+                if _is_direction_tok(t)
                 and (j + 1 == len(rem) or rem[j + 1].entry.glyph == "于")
             ),
             None,

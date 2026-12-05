@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
-from .algebra import OperatorKind, SemExpr, Stratum, Taint, role_dict
+from .algebra import OperatorKind, SemExpr, Stratum, Taint, meta_dict, role_dict
 
 _CANONICAL_ROLE_ORDER: tuple[str, ...] = (
     "agent",
@@ -103,6 +103,17 @@ _KEY_NORMALIZATION: dict[str, str] = {
     "闭": "closed",
     "存": "exists",
     "在": "exists",
+}
+
+_ACTION_TRANSITION_BY_VERB: dict[str, tuple[str, ...]] = {
+    "还": ("free_return",),
+    "返": ("free_return",),
+    "归": ("free_return",),
+    "行": ("free_move",),
+    "进": ("advance",),
+    "流": ("flow",),
+    "出": ("outflow",),
+    "入": ("inflow",),
 }
 
 
@@ -513,6 +524,15 @@ _BUILTIN_LIST: tuple[VerbSchema, ...] = (
             RestrictTransitions("$target", ("free_return",)),
         ),
         summary_zh="强行转移占有关系并限制自由返还迁移",
+    ),
+    _schema(
+        "失",
+        ("agent", "target"),
+        (
+            RemoveEdge("possesses", "$agent", "$target"),
+            RemoveEdge("held_by", "$target", "$agent"),
+        ),
+        summary_zh="失去对象占有或持握连接边",
     ),
     # --- Communication / inquiry / epistemic concealment & deception ---
     _schema(
@@ -1050,16 +1070,67 @@ def _unwrap_slot_node(node: SemExpr) -> tuple[SemExpr, bool]:
     return cur, saw_causative
 
 
-def _resolve_slot(node: SemExpr | None, *, default: str) -> str:
+def _resolve_slot(
+    node: SemExpr | None,
+    *,
+    default: str,
+    prop_for_deictic: bool = False,
+) -> str:
     if node is None:
         return default
     unwrapped, _ = _unwrap_slot_node(node)
     lbl = unwrapped.label
     if lbl.startswith("$"):
         return lbl
+    if lbl == "此" and prop_for_deictic:
+        return "$prop"
     if lbl in _SLOT_BY_LABEL:
         return _SLOT_BY_LABEL[lbl]
     return default
+
+
+def _resolve_halted_action(
+    act_node: SemExpr | None,
+    reg: VerbRegistry,
+    *,
+    default_target: str,
+    prop_for_deictic: bool,
+) -> tuple[str, tuple[str, ...]] | None:
+    """Extract ``(entity_slot, transition_names)`` from a structured action/verb AST node."""
+    if act_node is None:
+        return None
+    inner, _ = _unwrap_slot_node(act_node)
+    md = meta_dict(inner)
+    verb_key = str(md.get("verb") or inner.label)
+    if verb_key.startswith("causative:"):
+        verb_key = verb_key.split(":", 1)[1]
+    is_action_node = inner.kind in (
+        OperatorKind.VERB_ACTION,
+        OperatorKind.DO_INTERVENE,
+        OperatorKind.OBSERVE,
+    )
+    act_schema = reg.get(verb_key)
+    if not is_action_node and act_schema is None and verb_key not in _ACTION_TRANSITION_BY_VERB:
+        return None
+    act_rd = role_dict(inner)
+    act_tgt = act_rd.get("target") or act_rd.get("observed")
+    halt_ent = _resolve_slot(
+        act_tgt,
+        default=default_target,
+        prop_for_deictic=prop_for_deictic,
+    )
+    if act_schema is not None:
+        allowed: list[str] = []
+        for op in act_schema.effects:
+            if isinstance(op, AllowTransitions):
+                for act in op.allowed_actions:
+                    if act not in allowed:
+                        allowed.append(act)
+        if allowed:
+            return halt_ent, tuple(allowed)
+    if verb_key in _ACTION_TRANSITION_BY_VERB:
+        return halt_ent, _ACTION_TRANSITION_BY_VERB[verb_key]
+    return halt_ent, (_normalize_key(verb_key),)
 
 
 def _normalize_key(label: str) -> str:
@@ -1217,6 +1288,47 @@ def compile_verb_definition(
     effects: list[GraphOp] = []
     saw_causative = False
 
+    def _apply_sub_schema(
+        node: SemExpr,
+        sub_schema: VerbSchema,
+        *,
+        negated: bool,
+        actor_slot: str,
+        target_slot: str,
+    ) -> None:
+        rd = role_dict(node)
+        mapping: dict[str, str] = {
+            "$agent": actor_slot,
+            "$target": target_slot,
+        }
+        for rname, rexpr in rd.items():
+            slot_key = f"${rname}"
+            mapping[slot_key] = _resolve_slot(
+                rexpr,
+                default=mapping.get(slot_key, slot_key),
+                prop_for_deictic=rhs_has_prop,
+            )
+        if not negated:
+            for pre in sub_schema.preconditions:
+                preconditions.append(_subst_precondition(pre, mapping))
+            for op in sub_schema.effects:
+                effects.append(_subst_op(op, mapping))
+            return
+        for op in sub_schema.effects:
+            mapped_op = _subst_op(op, mapping)
+            if isinstance(mapped_op, AllowTransitions):
+                effects.append(
+                    RestrictTransitions(mapped_op.entity, mapped_op.allowed_actions)
+                )
+            elif isinstance(mapped_op, RestrictTransitions):
+                effects.append(
+                    AllowTransitions(mapped_op.entity, mapped_op.blocked_actions)
+                )
+            elif isinstance(mapped_op, SetAttr) and isinstance(mapped_op.value, bool):
+                effects.append(
+                    SetAttr(mapped_op.entity, mapped_op.key, not mapped_op.value)
+                )
+
     def walk(
         node: SemExpr,
         *,
@@ -1283,24 +1395,48 @@ def compile_verb_definition(
         if node.kind is OperatorKind.DO_INTERVENE:
             saw_causative = True
             rd = role_dict(node)
+            md = meta_dict(node)
+            verb_name = str(md.get("verb") or node.label)
+            if verb_name.startswith("causative:"):
+                verb_name = verb_name.split(":", 1)[1]
             caus_target = rd.get("target") or (node.args[1] if len(node.args) >= 2 else None)
             eff = rd.get("effect") or (node.args[2] if len(node.args) >= 3 else None)
             sub_actor = actor_slot
             sub_target = target_slot
             if caus_target is not None:
-                resolved = _resolve_slot(caus_target, default=target_slot)
+                resolved = _resolve_slot(
+                    caus_target,
+                    default=target_slot,
+                    prop_for_deictic=rhs_has_prop,
+                )
                 if resolved in ("$recipient", "$agent", "$observer"):
                     sub_actor = resolved
                 else:
                     sub_target = resolved
-            if node.label == "止" and caus_target is not None and "还" in caus_target.label:
-                effects.append(RestrictTransitions(sub_target, ("free_return",)))
-                return
-            if eff is not None and eff is not node:
-                if eff.kind is OperatorKind.DO_INTERVENE and eff.label == "止":
-                    if caus_target is not None and "还" in caus_target.label:
-                        effects.append(RestrictTransitions(sub_target, ("free_return",)))
+            if verb_name == "止":
+                halted = _resolve_halted_action(
+                    caus_target,
+                    reg,
+                    default_target=sub_target,
+                    prop_for_deictic=rhs_has_prop,
+                )
+                if halted is None and eff is not None and eff is not node:
+                    eff_rd = role_dict(eff)
+                    eff_tgt = eff_rd.get("target") or (eff.args[0] if eff.args else None)
+                    halted = _resolve_halted_action(
+                        eff_tgt,
+                        reg,
+                        default_target=sub_target,
+                        prop_for_deictic=rhs_has_prop,
+                    )
+                if halted is not None:
+                    halt_ent, actions = halted
+                    if negated:
+                        effects.append(AllowTransitions(halt_ent, actions))
+                    else:
+                        effects.append(RestrictTransitions(halt_ent, actions))
                     return
+            if eff is not None and eff is not node:
                 walk(
                     eff,
                     in_intervention=True,
@@ -1308,6 +1444,17 @@ def compile_verb_definition(
                     actor_slot=sub_actor,
                     target_slot=sub_target,
                 )
+                return
+            if verb_name not in ("使", "令"):
+                sub_schema = reg.get(verb_name)
+                if sub_schema is not None:
+                    _apply_sub_schema(
+                        node,
+                        sub_schema,
+                        negated=negated,
+                        actor_slot=sub_actor,
+                        target_slot=sub_target,
+                    )
             return
 
         if node.kind is OperatorKind.PERSPECTIVE:
@@ -1320,12 +1467,16 @@ def compile_verb_definition(
                 _, viewer_caus = _unwrap_slot_node(viewer_node)
                 if viewer_caus:
                     saw_causative = True
-            viewer_slot = _resolve_slot(viewer_node, default=actor_slot)
-
-            if tgt_node is not None and tgt_node.label == "此" and rhs_has_prop:
-                tgt_slot = "$prop"
-            else:
-                tgt_slot = _resolve_slot(tgt_node, default=target_slot)
+            viewer_slot = _resolve_slot(
+                viewer_node,
+                default=actor_slot,
+                prop_for_deictic=rhs_has_prop,
+            )
+            tgt_slot = _resolve_slot(
+                tgt_node,
+                default=target_slot,
+                prop_for_deictic=rhs_has_prop,
+            )
 
             view_val = not negated
             key_label = "observed"
@@ -1374,30 +1525,13 @@ def compile_verb_definition(
         if node.kind is OperatorKind.VERB_ACTION:
             sub_schema = reg.get(node.label)
             if sub_schema is not None:
-                rd = role_dict(node)
-                mapping: dict[str, str] = {}
-                for rname, rexpr in rd.items():
-                    mapping[f"${rname}"] = _resolve_slot(rexpr, default=f"${rname}")
-                if not negated:
-                    for pre in sub_schema.preconditions:
-                        preconditions.append(_subst_precondition(pre, mapping))
-                    for op in sub_schema.effects:
-                        effects.append(_subst_op(op, mapping))
-                else:
-                    for op in sub_schema.effects:
-                        mapped_op = _subst_op(op, mapping)
-                        if isinstance(mapped_op, AllowTransitions):
-                            effects.append(
-                                RestrictTransitions(mapped_op.entity, mapped_op.allowed_actions)
-                            )
-                        elif isinstance(mapped_op, RestrictTransitions):
-                            effects.append(
-                                AllowTransitions(mapped_op.entity, mapped_op.blocked_actions)
-                            )
-                        elif isinstance(mapped_op, SetAttr) and isinstance(mapped_op.value, bool):
-                            effects.append(
-                                SetAttr(mapped_op.entity, mapped_op.key, not mapped_op.value)
-                            )
+                _apply_sub_schema(
+                    node,
+                    sub_schema,
+                    negated=negated,
+                    actor_slot=actor_slot,
+                    target_slot=target_slot,
+                )
                 return
 
     walk(
