@@ -518,3 +518,8 @@ roots = ["ScaleRenormalization"]
 name = "OpenCarrierEmergence"
 srcDir = "open-carrier-emergence"
 roots = ["OpenCarrierEmergence"]
+
+[[lean_lib]]
+name = "KRWComposition"
+srcDir = "krw-composition"
+roots = ["KRWComposition"]
