@@ -156,14 +156,14 @@
         "expected_core_receipt_utc": "20261205T111018.802869Z"
       },
       "tier_b": {
-        "expected_entries": 118,
+        "expected_entries": 119,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 105,
+        "expected_mathlib_entries": 106,
         "expected_non_mathlib_entries": 13,
         "require_unified_toolchain": true,
         "expected_layers": {
           "L0-universal": 1,
-          "L1-L3-constructive": 45,
+          "L1-L3-constructive": 46,
           "L2-continuous": 18,
           "L3-operator": 20,
           "bridges-domain": 32,
@@ -234,7 +234,8 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/test_infinite_dim_operational_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/test_overlap_gap_gluing_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/test_cross_scale_unification_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/test_aesthetic_cognition_mirror_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/test_aesthetic_cognition_mirror_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/test_quantum_ac0_tampers.py"
         ]
       }
     },
