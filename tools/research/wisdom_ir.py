@@ -332,8 +332,15 @@ def _cell(text: str) -> str:
     return " ".join(str(text).replace("|", "\\|").split())
 
 
-def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAnchor], *, zh: bool = False) -> str:
+def render_wisdom_kernel(
+    data: dict[str, Any],
+    resolved: dict[str, la.VerifiedAnchor],
+    *,
+    zh: bool = False,
+    runtime_tests: str | None = None,
+) -> str:
     """Render the compact executive kernel card (compiled strictly from wisdom-ir.json)."""
+    rt_tests = runtime_tests if runtime_tests is not None else live_metrics.runtime_metrics(ROOT)["tests"]
     lines: list[str] = [GENERATED_HEADER, ""]
     if zh:
         lines += [
@@ -347,7 +354,7 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             "",
             "- **形式理域（`理 ⊢`：素核与算核）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。",
             "- **不推一 · 验（规则 2 / 有限前验边界 `⊭`）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。",
-            "- **经验用域（`用 ▷`：对齐护轨与界限试场）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、边界实验失败墙与 `TESTS.zh.md` 经验检验。",
+            f"- **经验用域（`用 ▷`：对齐护轨与界限试场）：** 统一运行时 `tools/daoli.py`（`{rt_tests}` 项 `-O` 单测）、边界实验失败墙与 `TESTS.zh.md` 经验检验。",
             "- **不推二 · 独（`not_entails` / `律 ⊭ 义`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。",
             "- **规范立向（`向〔生〕 ∅_dyn`：开放规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。",
             f"- **公共桥面（`公 ⇄`：测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K{len(data.get('atoms', []))}` 为翻译槽位，各自锚点公理标牌自动取自回执）。",
@@ -377,7 +384,7 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             "",
             "- **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the 16-module, zero-axiom `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.",
             "- **Non-Entailment 1 (`验`, Rule 2 / Model–World Boundary):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).",
-            "- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural failure-boundary walls, and frozen empirical tests.",
+            f"- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`{rt_tests}` `-O` tests), neural failure-boundary walls, and frozen empirical tests.",
             "- **Non-Entailment 2 (`独`, `not_entails` / Is–Ought Boundary):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.",
             "- **Normative Orientation (`向〔生〕 ∅_dyn` — Open Offer of `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.",
             f"- **Common Ground (`公 ⇄` — Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K{len(data.get('atoms', []))}` are translation slots; axiom badges come from receipts).",
@@ -565,8 +572,9 @@ def render_all(data: dict[str, Any], repo_root: Path = ROOT, *, strict_sha: bool
     if errors:
         return {}, errors
     tests_en, tests_zh = load_tests_index(repo_root)
-    wk_en = render_wisdom_kernel(data, resolved, zh=False)
-    wk_zh = render_wisdom_kernel(data, resolved, zh=True)
+    rt_tests = live_metrics.runtime_metrics(repo_root)["tests"]
+    wk_en = render_wisdom_kernel(data, resolved, zh=False, runtime_tests=rt_tests)
+    wk_zh = render_wisdom_kernel(data, resolved, zh=True, runtime_tests=rt_tests)
     outputs = {
         repo_root / "theories/becoming/daoli/WISDOM-KERNEL.md": wk_en,
         repo_root / "theories/becoming/daoli/WISDOM-KERNEL.zh.md": wk_zh,
