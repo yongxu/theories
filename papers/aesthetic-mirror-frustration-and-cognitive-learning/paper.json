@@ -1,8 +1,10 @@
 {
+  "id": "paper21",
+  "series_number": 21,
   "title": "美之镜像、受挫粘合与认知学习的统一边界",
   "language": "zh+en",
   "row": "HA2",
-  "status": "ready_for_main",
+  "status": "on_main",
   "directory": "papers/aesthetic-mirror-frustration-and-cognitive-learning",
   "manuscripts": [
     "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",

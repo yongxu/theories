@@ -325,6 +325,23 @@
       "manifest": "papers/harmony-aesthetics-and-six-word-boundaries/citations.json",
       "verifier": "papers/harmony-aesthetics-and-six-word-boundaries/verify_citations.py",
       "notes": "HA1 HarmonyAesthetics & Six-Word Boundary (真·谐·和·好·美·善) bilingual paper; compiled & kernel-audited on converged main (78 explicit theorem declarations [69 zero-axiom Init-only L1 + 9 Std-3 Mathlib L2] / 83 receipt-classified theorems and 334 kernel constants across 7 submodules + root barrel; 10/10 tampers passed; receipt SHA-256 201f5ac182e27886860718c381890e87204ff26d1d3091593854e8ef43552d36) paired with harmony-aesthetics-lab v1.0.0 (7/8 matched, H-HA6 WALL-1 + Meantone wolf sign erratum documented in POSTHOC-DIAGNOSTICS.md), Codex adversarial review notes (ADVERSARIAL-REVIEW-NOTES.md), and unified wisdom node w-harmony-six-word-boundaries."
+    },
+    {
+      "id": "paper21",
+      "series_number": 21,
+      "title": "美之镜像、受挫粘合与认知学习的统一边界",
+      "language": "zh+en",
+      "row": "HA2",
+      "status": "on_main",
+      "directory": "papers/aesthetic-mirror-frustration-and-cognitive-learning",
+      "manuscripts": [
+        "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
+        "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/aesthetic-mirror-frustration-and-cognitive-learning/citations.json",
+      "verifier": "papers/aesthetic-mirror-frustration-and-cognitive-learning/verify_citations.py",
+      "notes": "Row HA2 AestheticCognitionMirror bilingual paper covering negative aesthetics & headroom/slack boundaries (T1), taste communities & grounded-probe separation (T2), arbitrary-length cycle holonomy & pinned scalar frustration dead zones / Pareto domination by (0,1) (T3), coarse-observation/Goodhart/supplied-lag dynamic six-word gate (T4), and shared structural mechanisms alongside NeuralCognitiveDynamics & tiny-MLP empirical validation (T5). Built cleanly under Lean v4.30.0-rc2 (3699 jobs, 0 errors, 0 warnings): 177 explicit theorem declarations (140 [] L1 + 37 Std-3 L2) / 189 receipt-classified authored theorems and 597 authored declarations; 10/10 tamper tests OK; receipt SHA-256 4f6c406e3817f6af0a8237df01c65a174555bf73d67f7b38b2bab52726af763f; Codex gpt-6.2-astra/high adversarial review findings resolved in ADVERSARIAL-REVIEW-NOTES.md."
     }
   ]
 }
