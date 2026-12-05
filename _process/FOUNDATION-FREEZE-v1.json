@@ -156,9 +156,9 @@
         "expected_core_receipt_utc": "20261205T111018.802869Z"
       },
       "tier_b": {
-        "expected_entries": 112,
+        "expected_entries": 115,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 99,
+        "expected_mathlib_entries": 102,
         "expected_non_mathlib_entries": 13,
         "require_unified_toolchain": true,
         "expected_layers": {
@@ -166,7 +166,7 @@
           "L1-L3-constructive": 43,
           "L2-continuous": 18,
           "L3-operator": 20,
-          "bridges-domain": 28,
+          "bridges-domain": 31,
           "bridges-legacy": 2
         }
       },
@@ -228,7 +228,10 @@
           "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/test_scale_renormalization_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/test_open_carrier_emergence_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/test_krw_composition_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/test_robust_internal_model_stability_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/test_statistical_learning_bounds_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/test_infinite_dim_operational_tampers.py"
         ]
       }
     },

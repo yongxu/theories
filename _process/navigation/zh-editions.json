@@ -8,16 +8,16 @@
    "english_commit": "e7d6c1d4a5"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-12-05",
-   "english": "78bc68f106113ab8c7d38ff7276071421a36d4141827fecd19867c9cff82d602",
-   "chinese": "a17c726738f329608e6399a3a6ab39e4c47455e4c890a4294b00af442de47d95",
-   "english_commit": "442f76e785"
+   "revised": "2026-12-06",
+   "english": "b59064b9131306faaa06f9bfddc49a69189715017307f25ad284a399005b60ef",
+   "chinese": "67bc8d75b04af58807266294c42f838340677d64670eb2ad08dcb7a09808627e",
+   "english_commit": "e99e0104fd"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-06",
-   "english": "61b5c5f32721b18e1d18a564d0322b699ea3e44ea376e416011ef1fa22c8bc6e",
-   "chinese": "fa5f0bd755d8c9b392d3b0c1a2ecc35a35b97e90e2abf85b48f7fc08c78c668d",
-   "english_commit": "065a32b49e"
+   "english": "f17975a5c1954c8c79104c7a63524b560d6b94159b775df40a10632728254f5b",
+   "chinese": "7772c0b0fbdcb213570f2f7203bad8cdfc0de1f6a5c51c5ea727aa02c65502a5",
+   "english_commit": "26860ecff6"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-05",
@@ -51,9 +51,9 @@
   },
   "theories/becoming/topics/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-06",
-   "english": "78241599d5e9c4cf70218c4eb292927f0a02b819d261bbdcb1597f095ca1d909",
-   "chinese": "b742df330d701f25c2cf7d7dd74c625d8efb0b8e5c36f2bb9a2303246d28b3e9",
-   "english_commit": "065a32b49e"
+   "english": "b9f19ec0ffe247290b8b70dfd578d5ab04193537ef2a0927f4ffb53c801670cf",
+   "chinese": "d63e9213302fadeb192180d14c5b43cac00ea734843beac6ddfb8a4f54fb354e",
+   "english_commit": "26860ecff6"
   },
   "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
@@ -63,9 +63,9 @@
   },
   "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-06",
-   "english": "631db378984866712a2818e29ba96fe4a0f7046b6225ed9a464d5637c21d1d16",
-   "chinese": "cc6f54cc672cb8701e58a5633b620e5e6faeb05a6de1f4d3a99e3438bee80859",
-   "english_commit": "065a32b49e"
+   "english": "067c0b6e82d4c4cfdf71e0ecee9847be568a0366de316b90e81c396318c2af3f",
+   "chinese": "76427b058e46084206e6e37d4c9bfc61fba86a0cb58477f2eb6cb2a882b221e3",
+   "english_commit": "26860ecff6"
   },
   "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",

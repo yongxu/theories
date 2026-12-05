@@ -1,0 +1,12 @@
+[package]
+name = "daoli-goal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Independent #![no_std] zero-dependency goal decoder for Daoli-μCIC"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-kernel = { path = "../daoli-kernel" }

@@ -12948,6 +12948,44 @@
         "theories/becoming/topics/COGNITIVE-GENERATIVE-GRAMMAR.md"
       ]
     },
+    "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md": {
+      "title": "Master Map: Computational Complexity, Light Cones, and Local-to-Global Obstructions",
+      "local_links": [
+        "README.md",
+        "drafts/2026-12-05-krw-frontier/UNIFIED-KRW-FRONTIER-SYNTHESIS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BARRIERS.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md"
+      ]
+    },
+    "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md": {
+      "title": "复杂性壁垒、光锥深度与局部—全局障碍总图",
+      "local_links": [
+        "README.md",
+        "drafts/2026-12-05-krw-frontier/UNIFIED-KRW-FRONTIER-SYNTHESIS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-BARRIERS.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ]
+    },
     "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md": {
       "title": "Complexity Boundary & Four-Wall Rejection Filter Charter",
       "local_links": [
@@ -12969,7 +13007,9 @@
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
-        "theories/becoming/topics/CANONICAL-MAP.md"
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md",
+        "theories/becoming/topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.zh.md"
       ]
     },
     "theories/becoming/topics/COMPOSITIONAL-DEPTH.md": {
@@ -13406,6 +13446,7 @@
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {
       "title": "Unconditional Constant-Depth Quantum Advantage (`QNC^0` vs. Randomized `NC^0`)",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
@@ -13421,6 +13462,7 @@
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md": {
       "title": "无条件浅层量子优势（`QNC^0` 严格超越随机 `NC^0`）",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
@@ -13434,7 +13476,7 @@
       ]
     },
     "theories/becoming/topics/SCALE-RENORMALIZATION.md": {
-      "title": "Unified Theory of Structural Axes and Cross-Scale Renormalization (`SCALE-RENORMALIZATION` · Row `RG1`)",
+      "title": "Unified Theory of Structural Axes and Cross-Scale Renormalization (`SCALE-RENORMALIZATION` · Rows `RG1` + `RG2`)",
       "local_links": [
         "README.md",
         "TERMINOLOGY.md",
@@ -13444,12 +13486,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
         "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "sources/15-codex-theory-conversations/2026-12-06-complete-time-scale-self-similarity-boundary.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
@@ -13459,7 +13505,7 @@
       ]
     },
     "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md": {
-      "title": "结构轴与跨尺度重整化统一理论（`SCALE-RENORMALIZATION` · 任务行 `RG1`）",
+      "title": "结构轴与跨尺度重整化统一理论（`SCALE-RENORMALIZATION` · 任务行 `RG1` + `RG2`）",
       "local_links": [
         "README.zh.md",
         "TERMINOLOGY.md",
@@ -13469,12 +13515,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
         "sources/15-codex-theory-conversations/2026-12-05-unified-structural-axes-and-cross-scale-renormalization.md",
+        "sources/15-codex-theory-conversations/2026-12-06-complete-time-scale-self-similarity-boundary.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",

@@ -4,19 +4,19 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
-  "periphery_manifest_module_count": 112,
+  "periphery_manifest_module_count": 115,
   "becoming_dir_total_lean_files": 610,
   "totals": {
     "censused_lean_modules": 97,
     "wall3_internal_modules": 83,
     "wall3_external_modules": 12,
     "wall4_boundary_modules": 2,
-    "total_type_constructors": 325,
-    "total_relations_and_operators": 2495,
-    "total_theorems": 4372,
+    "total_type_constructors": 330,
+    "total_relations_and_operators": 2511,
+    "total_theorems": 4381,
     "dependency_edges": 962,
     "duplicate_clusters": 5,
-    "daoli_wasm_crates": 12
+    "daoli_wasm_crates": 13
   },
   "packages": [
     {
@@ -69,9 +69,9 @@
       "wall3_internal_modules": 28,
       "wall3_external_modules": 0,
       "wall4_boundary_modules": 0,
-      "type_constructors": 100,
-      "relations_and_operators": 427,
-      "theorems": 418
+      "type_constructors": 105,
+      "relations_and_operators": 443,
+      "theorems": 427
     },
     {
       "package": "StructuralBasis",
@@ -304,7 +304,7 @@
         {
           "location": "daoli-wasm/cgg/daoli-cgg/src/ir.rs",
           "ast_type": "CGGExpr",
-          "ast_ctor_count": 55,
+          "ast_ctor_count": 57,
           "role_slot_count": 11,
           "stratum_variants": [
             "S1",
@@ -625,10 +625,11 @@
       "crates/daoli-smt-wasm",
       "crates/daoli-elab",
       "crates/daoli-elab-wasm",
+      "crates/daoli-goal",
       "cgg/daoli-cgg",
       "cgg/daoli-cgg-wasm"
     ],
-    "crate_count": 12,
+    "crate_count": 13,
     "frozen_kernel_wasm_seal": {
       "bytes": 155753,
       "sha256": "ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa",
@@ -1132,15 +1133,16 @@
         "member": "crates/daoli-elab",
         "name": "daoli-elab",
         "dependencies": [
+          "daoli-goal",
           "daoli-kernel"
         ],
         "src_files": 10,
-        "src_bytes": 284267,
+        "src_bytes": 283087,
         "file_sha256": {
           "daoli-wasm/crates/daoli-elab/src/ast.rs": "73c4a68a9cddf66463de99c8f09ed4df5c50a0af96e49faebf607efe288dad09",
-          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "6049bdced88f3897b386c7edf57fe5bbebd65b5d9edc6f03c55d42cc5e05a25a",
+          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "89632009f3bfff32d8b7ae7e841ac1974339eca11a7d7dbdf7ad2a9b4ec943b0",
           "daoli-wasm/crates/daoli-elab/src/cgg_hooks.rs": "d394ed463e8089561a3ffa6b6b89905ac82d3b5c566fe137944db55ae780d9de",
-          "daoli-wasm/crates/daoli-elab/src/elab.rs": "b76cc895d42cc8b82e6e08f93139a43fb34ad23ae40a655f36b3640c9d589835",
+          "daoli-wasm/crates/daoli-elab/src/elab.rs": "f55fce1fca7fa0419a381658baefa2e9b536622a03b34c8b7ac6b8d508d3d53c",
           "daoli-wasm/crates/daoli-elab/src/error.rs": "119805007e851c80eb6b73ef0ed9c433b7de469b4e3d1182c2c963621b8ca8b8",
           "daoli-wasm/crates/daoli-elab/src/lib.rs": "47ef589dc79a46f3cf023e2733dd795e3ea9168f6573b1c91ea187fbc5c6a13a",
           "daoli-wasm/crates/daoli-elab/src/surface.rs": "77e7e7508e2d8190c642018ac7890b21e09717c826d95fe3724cb3c302e15eae",
@@ -1354,6 +1356,64 @@
         "frozen": false
       },
       {
+        "member": "crates/daoli-goal",
+        "name": "daoli-goal",
+        "dependencies": [
+          "daoli-kernel"
+        ],
+        "src_files": 3,
+        "src_bytes": 55428,
+        "file_sha256": {
+          "daoli-wasm/crates/daoli-goal/src/lex.rs": "1f0ab3ffc8091a38048abd7a6a6680547edbae966cc4e97cb7cb36454d71eea2",
+          "daoli-wasm/crates/daoli-goal/src/lib.rs": "42add0f258617d5693d23cf272839d16dde78dc1d58bd4d5f3f3c055871d207f",
+          "daoli-wasm/crates/daoli-goal/src/prelude.rs": "77b00133fb2019581c7d5066f39ad26458c8eb2d2555706fe2e2f81ded4d913e"
+        },
+        "pub_enums": {
+          "Sym": [
+            "LP",
+            "RP",
+            "LB",
+            "RB",
+            "LS",
+            "RS",
+            "Col",
+            "ColEq",
+            "Com",
+            "Semi",
+            "Arr",
+            "FatArr",
+            "Iff",
+            "And",
+            "Or",
+            "Not",
+            "Eq",
+            "Turn",
+            "Pipe",
+            "At",
+            "DotLB",
+            "AtLB",
+            "Plus",
+            "Und"
+          ],
+          "Tok": [
+            "Id",
+            "Num",
+            "Str",
+            "S",
+            "Eof"
+          ],
+          "GuituKind": [
+            "CompositionalDef",
+            "DomainStub"
+          ]
+        },
+        "pub_structs": [
+          "GoalError",
+          "GuituEntry"
+        ],
+        "frozen": false
+      },
+      {
         "member": "cgg/daoli-cgg",
         "name": "daoli-cgg",
         "dependencies": [
@@ -1362,18 +1422,18 @@
           "daoli-smt"
         ],
         "src_files": 10,
-        "src_bytes": 336911,
+        "src_bytes": 356056,
         "file_sha256": {
-          "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "c169bbf52376fceaceb78d9b0dc93db6ab336f4da0c2cfacc7a93164847d5585",
+          "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "e87a8f8e27619ff385d690b5cf90764df6bd1a2bc99b671e2b160a6e045a9525",
           "daoli-wasm/cgg/daoli-cgg/src/field_smt.rs": "c4978bc2e34f073f57219601edbbbba9808149c3cf8e39c502ed9f74f1ed602e",
-          "daoli-wasm/cgg/daoli-cgg/src/ir.rs": "983e229bb56d0db3638b3c28a87eb771c13596dfa1bd518f06b1a5e7272ba91f",
+          "daoli-wasm/cgg/daoli-cgg/src/ir.rs": "155efb6e44c1544db5a8e46d3dd69c4e9c74e16243a2aa34305c5a821b98c06a",
           "daoli-wasm/cgg/daoli-cgg/src/json.rs": "f83444a538e7a7fba55862c164845436ab054c49e215c22f69e2796d2ed0ec20",
           "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "b1b77fb378d05f87ea817824cce30bd5adbd7af313db95e490b39ea85a4ee0d2",
           "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs": "4ff0858023a6be0008d5920c6622a232e331671ff4dc629eb8b317aa4209b03d",
-          "daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs": "29c525a15091d7d0984afb2b32f44d32b37f1a28fe07be448db144454e42e452",
+          "daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs": "dc014ffd849859a6b5a977845c6aa1264a5144fb630bc338ad278f18acd5d2b0",
           "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs": "1618fdf688c8c1f94aed659d4d3dce9b014e8bb483bd3733c0ba1da52f48f07c",
-          "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "16af947ecf9f387bca9f6715497ff11c2a3447a6a9282621eef52490b2c29039",
-          "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "f6f5f244e5e2eaef256e89a6ccd2e0c5376902c10ca26755b880635c53d429ee"
+          "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "d993671a7fb8d6635676ba38bc256548c738413fe671b3414e3b2417fde8bed5",
+          "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "55b375d4beac0d585e27248088bea7c4d42950e1b5133a8422fb6c1bab4753a3"
         },
         "pub_enums": {
           "SurfaceLang": [
@@ -1409,6 +1469,12 @@
             "Stage3Decoherence",
             "Stage4Conditioning",
             "Stage5MacroSummary"
+          ],
+          "TimeAtom": [
+            "Dao",
+            "Ji",
+            "Jin",
+            "Wei"
           ],
           "Family": [
             "SubstrateDyn",
@@ -1525,7 +1591,10 @@
             "JiaSuppose",
             "DangJi",
             "DangJin",
-            "DangYing"
+            "DangYing",
+            "ChangHeng",
+            "ChangPin",
+            "ChangGang"
           ],
           "AttitudeMode": [
             "Putative",
@@ -1598,7 +1667,9 @@
             "UnmappedYet",
             "UnmappedFrame",
             "IdiomDrift",
-            "UnsplitDangClaim"
+            "UnsplitDangClaim",
+            "TimeMark",
+            "UnsplitChangClaim"
           ],
           "Value": [
             "Null",
@@ -1668,6 +1739,7 @@
           "Rat",
           "SharedContext",
           "Taint",
+          "TimeSupport",
           "Wall3CompoundEntry"
         ],
         "frozen": false
@@ -1691,7 +1763,7 @@
   },
   "python_zh_grammar": {
     "path": "daoli/zh_grammar.py",
-    "sha256": "ad8742ad21eb2d7764c188a335976b69688888f45560f346c0d7dc3a6ff1db5f",
+    "sha256": "85ffefeb2f0d06e566ad70ebdb080f35a153e90568c75713e4daa72bb9af9316",
     "role_slots_count": 23,
     "role_slots": [
       "SUBJECT",
@@ -13105,9 +13177,9 @@
     {
       "module": "DaoliGrammar.Empirical.SignedFirewall",
       "path": "daoli-grammar/DaoliGrammar/Empirical/SignedFirewall.lean",
-      "sha256": "16a40ac2d6e197fb59b7e622b3d8574c29a79d19fdfbace1d5928ef2dacddd49",
-      "bytes": 5610,
-      "lines": 141,
+      "sha256": "58b559965ead4b1bceb64494905dca995dc9cb019050843657e45c3ae508f61a",
+      "bytes": 14189,
+      "lines": 425,
       "imports": [
         "Becoming.Kernel.Modal",
         "DaoliGrammar.Pragmatics"
@@ -13138,6 +13210,66 @@
           "variants": [
             "dynAtom",
             "offerAtom",
+            "notF",
+            "andF",
+            "impF"
+          ]
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom",
+          "short_name": "TimeAtom",
+          "kind": "inductive",
+          "private": false,
+          "line": 148,
+          "variants": [
+            "dao",
+            "ji",
+            "jin",
+            "wei"
+          ]
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport",
+          "short_name": "TimeSupport",
+          "kind": "structure",
+          "private": false,
+          "line": 199,
+          "variants": []
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.DiffSubgroup",
+          "short_name": "DiffSubgroup",
+          "kind": "inductive",
+          "private": false,
+          "line": 238,
+          "variants": [
+            "trivial",
+            "daoJi",
+            "daoWei",
+            "daoJin",
+            "fullV4"
+          ]
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeQuery",
+          "short_name": "TimeQuery",
+          "kind": "inductive",
+          "private": false,
+          "line": 287,
+          "variants": [
+            "yinPast",
+            "guoFuture",
+            "parityYinXorGuo"
+          ]
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TempFormula",
+          "short_name": "TempFormula",
+          "kind": "inductive",
+          "private": false,
+          "line": 382,
+          "variants": [
+            "atom",
             "notF",
             "andF",
             "impF"
@@ -13193,9 +13325,121 @@
           "kind": "def",
           "private": false,
           "line": 102
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom.yinPast",
+          "short_name": "TimeAtom.yinPast",
+          "kind": "def",
+          "private": false,
+          "line": 154
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom.guoFuture",
+          "short_name": "TimeAtom.guoFuture",
+          "kind": "def",
+          "private": false,
+          "line": 160
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom.parity",
+          "short_name": "TimeAtom.parity",
+          "kind": "def",
+          "private": false,
+          "line": 166
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom.xor",
+          "short_name": "TimeAtom.xor",
+          "kind": "def",
+          "private": false,
+          "line": 172
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.empty",
+          "short_name": "TimeSupport.empty",
+          "kind": "def",
+          "private": false,
+          "line": 205
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.singleton",
+          "short_name": "TimeSupport.singleton",
+          "kind": "def",
+          "private": false,
+          "line": 208
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.contains",
+          "short_name": "TimeSupport.contains",
+          "kind": "def",
+          "private": false,
+          "line": 214
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.join",
+          "short_name": "TimeSupport.join",
+          "kind": "def",
+          "private": false,
+          "line": 220
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.diffSubgroup",
+          "short_name": "TimeSupport.diffSubgroup",
+          "kind": "def",
+          "private": false,
+          "line": 245
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeAtom.evalQuery",
+          "short_name": "TimeAtom.evalQuery",
+          "kind": "def",
+          "private": false,
+          "line": 292
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.DiffSubgroup.preservesQuery",
+          "short_name": "DiffSubgroup.preservesQuery",
+          "kind": "def",
+          "private": false,
+          "line": 298
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.DiffSubgroup.preservedBits",
+          "short_name": "DiffSubgroup.preservedBits",
+          "kind": "def",
+          "private": false,
+          "line": 318
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TempFormula.support",
+          "short_name": "TempFormula.support",
+          "kind": "def",
+          "private": false,
+          "line": 388
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.hasEmpiricalPastOrPresent",
+          "short_name": "TimeSupport.hasEmpiricalPastOrPresent",
+          "kind": "def",
+          "private": false,
+          "line": 394
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.TimeSupport.isPureDaoTarget",
+          "short_name": "TimeSupport.isPureDaoTarget",
+          "kind": "def",
+          "private": false,
+          "line": 397
+        },
+        {
+          "name": "CognitiveEmpiricalFoundations.wfTempPol",
+          "short_name": "wfTempPol",
+          "kind": "def",
+          "private": false,
+          "line": 403
         }
       ],
-      "theorem_count": 8,
+      "theorem_count": 17,
       "theorems_sample": [
         "CognitiveEmpiricalFoundations.Pol.flip_flip",
         "CognitiveEmpiricalFoundations.wfPol_pos_blocks_direct_entailment",
@@ -13204,7 +13448,11 @@
         "CognitiveEmpiricalFoundations.wfBlind_falsely_rejects_fw2_denial",
         "CognitiveEmpiricalFoundations.wfPol_improves_over_wfBlind",
         "CognitiveEmpiricalFoundations.signed_fw2_semantic_not_entails",
-        "CognitiveEmpiricalFoundations.signed_fw2_universal_not_entails"
+        "CognitiveEmpiricalFoundations.signed_fw2_universal_not_entails",
+        "CognitiveEmpiricalFoundations.TimeAtom.xor_self",
+        "CognitiveEmpiricalFoundations.timeSupport_join_idempotent",
+        "CognitiveEmpiricalFoundations.past_join_past_ne_dao",
+        "CognitiveEmpiricalFoundations.diffSubgroup_preserves_iff_constant"
       ],
       "instance_count": 0,
       "composition_patterns": [],
@@ -13214,7 +13462,7 @@
       "axiom_policy": "0-ax Init",
       "axioms": [],
       "receipt_verified": true,
-      "env_constants": 84,
+      "env_constants": 241,
       "boundary": "wall3_internal",
       "boundary_detail": {
         "boundary": "wall3_internal",

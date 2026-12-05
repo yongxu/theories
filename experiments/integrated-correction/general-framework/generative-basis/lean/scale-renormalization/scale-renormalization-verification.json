@@ -1,18 +1,23 @@
 {
   "schema_version": 1,
   "package": "ScaleRenormalization",
-  "row": "RG1",
+  "bridge_module": "ScaleRenormalization",
+  "row": "RG1+RG2",
   "status": "passed",
+  "scope": "Machine-checks ScaleRenormalization across L1 Init-only zero-axiom core, L2 continuous scaling, and L3 quantum decoherence RG; bounded by Rule 2 empirical premise identification, finite-horizon cutoff walls (验 ⊭), is-ought non-entailment (独 ⊭), sub-ballistic H<1 smoothness breaking, and omission of pathwise stochastic calculus and infinite-dimensional Type II/III algebras.",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T152641.379419Z",
+  "utc": "20261205T204332.608842Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
     "ScaleRenormalization.RenormalizationCore": "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
     "ScaleRenormalization.AxisRotationAndDuality": "scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
     "ScaleRenormalization.AxisIndependence": "scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
+    "ScaleRenormalization.StrideDivisibilityBoundary": "scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
+    "ScaleRenormalization.BilateralTower": "scale-renormalization/ScaleRenormalization/BilateralTower.lean",
     "ScaleRenormalization.PhaseTransitionAndRG": "scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+    "ScaleRenormalization.ContinuousTimeScaling": "scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
     "ScaleRenormalization.WaveParticleDecoherenceRG": "scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
     "ScaleRenormalization": "scale-renormalization/ScaleRenormalization.lean"
   },
@@ -20,9 +25,12 @@
     "ScaleRenormalization.RenormalizationCore": "2456c8414f1ce957fb52f23085f4e79f72d54447c1939ddc5d7881e841c6c777",
     "ScaleRenormalization.AxisRotationAndDuality": "977b46f67e65140fe4ca7dcb86cfb599f9771a0e2d38a4233f6dcae2f35f1e70",
     "ScaleRenormalization.AxisIndependence": "81384b97e96189fd22ffdafc5e760a3b866d394f9972235d34f059129f893519",
+    "ScaleRenormalization.StrideDivisibilityBoundary": "faf80f91072e9d4365bf4238e94b08c82b58f00795faf1c08ea28a068a2cfc78",
+    "ScaleRenormalization.BilateralTower": "45eb8a2f141dbe5d4fda7434092ecf635b2b0d42761060cb35ba5c05ce21689b",
     "ScaleRenormalization.PhaseTransitionAndRG": "a0712f4c89f898a22d513885a88b779c0eb14d431f07978e2b735b4375b873ae",
+    "ScaleRenormalization.ContinuousTimeScaling": "cba493ac0d8b59e7ed7941df7f88788398dbf4926acb7f83601bd35c9a66a511",
     "ScaleRenormalization.WaveParticleDecoherenceRG": "1e4c0b7fd87da526b66945801c7520cd4309317e5e6124bb133c18c648500129",
-    "ScaleRenormalization": "8b01457d6613444fbf66e5d263541429aa3afd6b01b3f65a02bc8937c7d51ae8"
+    "ScaleRenormalization": "732a07e92f1137382ee51bba63be432a7ae7880a0e80997de4a4d4f5ee2ca18a"
   },
   "modules": {
     "ScaleRenormalization.RenormalizationCore": {
@@ -234,6 +242,181 @@
       "authored_union_axioms": [],
       "compiler_helpers_with_axioms": {}
     },
+    "ScaleRenormalization.StrideDivisibilityBoundary": {
+      "file": "scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
+      "layer": "L1",
+      "sha256": "faf80f91072e9d4365bf4238e94b08c82b58f00795faf1c08ea28a068a2cfc78",
+      "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.MultiScaleViability",
+        "Init",
+        "Init",
+        "ScaleRenormalization.RenormalizationCore"
+      ],
+      "transitive_import_count": 629,
+      "total_env_constants": 66,
+      "authored_theorem_count": 24,
+      "authored_def_and_type_count": 21,
+      "compiler_helper_count": 21,
+      "authored_theorems": {
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext_even": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext_odd": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityNext_two": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parity_even_stride_exactLifting": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parity_odd_stride_no_macro_cert": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.stepPow_parity_iff": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.lax_coarsen_blockSet_certificate": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.lax_divisibility_preserves_kernel": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_gfp_viability": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_open_future": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_mul_iff": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_split_add": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_split_mul": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.strict_coarsen_schedule": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stride_monotonicity_complete_boundary": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.lt_or_eq_of_le_nat'": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_add_right_cancel": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_lt_sub_of_add_lt": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_sub_pos_of_lt": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.subblock_excursion_viable": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.trace_append_one": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.trace_length_append_single": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.trace_nil_eq'": []
+      },
+      "authored_defs": {
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.idBoolUnfolding": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext._f": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext._sunfold": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext._unsafe_rec": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.iterParityNext_even._f": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityEvenRG": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityGuard": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityNext": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityProj": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.parityUnfolding": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.ParityStrideWitness.stepPow_parity_iff._f": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.blockUnfolding": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.coarsenBlockSet": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.rgBlock": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_split_add._f": [],
+        "ScaleRenormalization.StrideDivisibilityBoundary.stepPow_split_mul._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_add_right_cancel._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_lt_sub_of_add_lt._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.nat_sub_pos_of_lt._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.StrideDivisibilityBoundary.0.ScaleRenormalization.StrideDivisibilityBoundary.subblock_excursion_viable._f": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    "ScaleRenormalization.BilateralTower": {
+      "file": "scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+      "layer": "L1",
+      "sha256": "45eb8a2f141dbe5d4fda7434092ecf635b2b0d42761060cb35ba5c05ce21689b",
+      "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
+      "header_imports": [
+        "Becoming.Sampling",
+        "Becoming.Tower",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 622,
+      "total_env_constants": 111,
+      "authored_theorem_count": 44,
+      "authored_def_and_type_count": 35,
+      "compiler_helper_count": 32,
+      "authored_theorems": {
+        "ScaleRenormalization.BilateralTower.BilateralTower.balances_coarser_bilateral": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.changes_within_relative": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.dissipative_coarser_bilateral": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.flow_give_sample": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.flow_present_sample": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.flow_take_sample": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.level_coarser": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.origin_aligned_global_change_ceiling": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.origin_aligned_level_eq_forward": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.origin_aligned_stock_invariant": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_cocycle": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_strict": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_zero_of_aligned": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.strict": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.web_level_sample": [],
+        "ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary": [],
+        "ScaleRenormalization.BilateralTower.shiftFlow_balances": [],
+        "ScaleRenormalization.BilateralTower.shiftFlow_dissipative": [],
+        "ScaleRenormalization.BilateralTower.shiftFlow_once": [],
+        "ScaleRenormalization.BilateralTower.shiftLevel_antitone": [],
+        "ScaleRenormalization.BilateralTower.shiftLevel_succ": [],
+        "ScaleRenormalization.BilateralTower.shiftStand_census": [],
+        "ScaleRenormalization.BilateralTower.shiftStand_stock_eq": [],
+        "ScaleRenormalization.BilateralTower.shift_runsDown": [],
+        "ScaleRenormalization.BilateralTower.unaligned_bilateral_no_global_ceiling": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.balances_step": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.dissipative_step": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_add_ofNat_assoc": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_add_succ": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_add_zero": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_negSucc_add_self": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_subNatNat_add_left": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_subNatNat_add_right": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_zero_add_ofNat": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.nat_sub_add_right_zero": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.nat_sub_cancel_self": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.once_step": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.excess_succ_self": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_add_sub_cancel_left": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_sub_le": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_sub_succ_le": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.shift_count_falls": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.shift_fall_eq_one": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.span_succ_eq": []
+      },
+      "authored_defs": {
+        "ScaleRenormalization.BilateralTower.BilateralTower": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.OriginAligned": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower._sizeOf_1": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower._sizeOf_inst": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.balances_coarser_bilateral._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.casesOn": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.dissipative_coarser_bilateral._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.flow": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.level_coarser._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.mk._flat_ctor": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.mk.noConfusion": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.noConfusion": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta._sunfold": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta._unsafe_rec": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_cocycle._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_strict._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.readsDelta_zero_of_aligned._f": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.recOn": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.refine": [],
+        "ScaleRenormalization.BilateralTower.BilateralTower.web": [],
+        "ScaleRenormalization.BilateralTower.shiftBilateralTower": [],
+        "ScaleRenormalization.BilateralTower.shiftFlow": [],
+        "ScaleRenormalization.BilateralTower.shiftLevel": [],
+        "ScaleRenormalization.BilateralTower.shiftStand": [],
+        "ScaleRenormalization.BilateralTower.shiftWeb": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.int_add_ofNat_assoc._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.nat_sub_add_right_zero._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.BilateralTower.nat_sub_cancel_self._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.excess_succ_self._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_add_sub_cancel_left._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_sub_le._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.nat_sub_succ_le._f": [],
+        "_private.«scale-renormalization».ScaleRenormalization.BilateralTower.0.ScaleRenormalization.BilateralTower.shift_count_falls._f": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "ScaleRenormalization.BilateralTower.BilateralTower.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
     "ScaleRenormalization.PhaseTransitionAndRG": {
       "file": "scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
       "layer": "L2",
@@ -347,6 +530,228 @@
         "ScaleRenormalization.PhaseTransitionAndRG.rgPerturbFlow.eq_1": [
           "Classical.choice",
           "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ScaleRenormalization.ContinuousTimeScaling": {
+      "file": "scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
+      "layer": "L2",
+      "sha256": "cba493ac0d8b59e7ed7941df7f88788398dbf4926acb7f83601bd35c9a66a511",
+      "axiom_policy": "standard-mathlib (axioms <= {Classical.choice, Quot.sound, propext}, zero UniversalKernel)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.Algebra.Order.Archimedean",
+        "Mathlib.Topology.Instances.Rat",
+        "ScaleRenormalization.BilateralTower",
+        "ScaleRenormalization.PhaseTransitionAndRG",
+        "ScaleRenormalization.RenormalizationCore"
+      ],
+      "transitive_import_count": 5487,
+      "total_env_constants": 37,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 11,
+      "compiler_helper_count": 8,
+      "authored_theorems": {
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.flow_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.flow_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_samples_as_rgPerturbFlow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.continuous_additive_eq_linear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.continuous_scaling_factor_unique_power_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.dyadicTime_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.dyadic_grid_refinement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.dyadic_nonneg_dense": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_hurst_half_brownian": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_hurst_regime_sign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_stationary_increment_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.gronwallBound_zero_eps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.flow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.dyadicTime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.ContSemigroup.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.ContinuousTimeScaling.dyadicTime._proof_1": [
           "propext"
         ]
       }
@@ -506,7 +911,7 @@
     "ScaleRenormalization": {
       "file": "scale-renormalization/ScaleRenormalization.lean",
       "layer": "Root",
-      "sha256": "8b01457d6613444fbf66e5d263541429aa3afd6b01b3f65a02bc8937c7d51ae8",
+      "sha256": "732a07e92f1137382ee51bba63be432a7ae7880a0e80997de4a4d4f5ee2ca18a",
       "axiom_policy": "standard-mathlib (axioms <= {Classical.choice, Quot.sound, propext}, zero UniversalKernel)",
       "header_imports": [
         "Becoming.FinitePrefixFirewall",
@@ -515,13 +920,16 @@
         "OperationalSpace.Base",
         "ScaleRenormalization.AxisIndependence",
         "ScaleRenormalization.AxisRotationAndDuality",
+        "ScaleRenormalization.BilateralTower",
+        "ScaleRenormalization.ContinuousTimeScaling",
         "ScaleRenormalization.PhaseTransitionAndRG",
         "ScaleRenormalization.RenormalizationCore",
+        "ScaleRenormalization.StrideDivisibilityBoundary",
         "ScaleRenormalization.WaveParticleDecoherenceRG"
       ],
-      "transitive_import_count": 5738,
-      "total_env_constants": 17,
-      "authored_theorem_count": 9,
+      "transitive_import_count": 5743,
+      "total_env_constants": 19,
+      "authored_theorem_count": 11,
       "authored_def_and_type_count": 5,
       "compiler_helper_count": 3,
       "authored_theorems": {
@@ -541,6 +949,16 @@
           "propext"
         ],
         "ScaleRenormalization.UnifiedScaleRenormalizationLaw.l3QuantumToClassical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.complete_time_scale_boundary_non_entails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -613,9 +1031,9 @@
       }
     }
   },
-  "authored_theorems": 72,
-  "l1_authored_theorems": 42,
-  "authored_declarations": 167,
+  "authored_theorems": 160,
+  "l1_authored_theorems": 110,
+  "authored_declarations": 322,
   "l1_authored_axioms": [],
   "authored_axioms": [
     "Classical.choice",
