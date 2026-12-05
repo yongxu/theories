@@ -1,6 +1,6 @@
 # 组合深度、否定接缝与自然证明防火墙（`CB4`）
 
-[首页](../../../README.zh.md) · [English](COMPOSITIONAL-DEPTH.md) · [形式内核](../KERNEL.zh.md) · [规范总图](../CANONICAL-MAP.zh.md) · [测试总账](../../../TESTS.zh.md)
+[首页](../../../README.zh.md) · [English](COMPOSITIONAL-DEPTH.md) · [形式内核](../KERNEL.zh.md) · [规范总图](CANONICAL-MAP.zh.md) · [测试总账](../../../TESTS.zh.md)
 
 *2026 年 12 月 3 日。Lean 4 机检包 [`CompositionalDepth`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)（`5` 个模块、`252` 条定理、`188` 条定义/缩写、`15` 个类型、`60` 份独立头契约、`22/22` 活体篡改对照）+ 前沿实验 [`compositional-depth-lab`](../../../experiments/compositional-depth-lab/README.md)（`9/9` 动态判定准则、`7/7` `-O` 实时复算与负向篡改测试）。*
 
