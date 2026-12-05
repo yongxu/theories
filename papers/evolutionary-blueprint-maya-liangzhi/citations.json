@@ -51,7 +51,7 @@
     "audit_id": "P1.5",
     "declaration": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly",
     "file": "internal-model/LinearInternalModel.lean",
-    "line": 174,
+    "line": 175,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -65,7 +65,7 @@
     "audit_id": "P1.6",
     "declaration": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
     "file": "internal-model/LinearInternalModel.lean",
-    "line": 412,
+    "line": 413,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -79,7 +79,7 @@
     "audit_id": "P1.7",
     "declaration": "Becoming.RobustInternalModel.minpoly_dvd",
     "file": "internal-model/RobustInternalModel.lean",
-    "line": 204,
+    "line": 205,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -93,7 +93,7 @@
     "audit_id": "P1.8",
     "declaration": "Becoming.RobustInternalModel.regulates_all_iff_carries",
     "file": "internal-model/RobustInternalModel.lean",
-    "line": 603,
+    "line": 604,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",
@@ -107,7 +107,7 @@
     "audit_id": "P1.9",
     "declaration": "Becoming.RobustInternalModel.resonant_loop_wall",
     "file": "internal-model/RobustInternalModel.lean",
-    "line": 866,
+    "line": 867,
     "kind": "theorem",
     "axioms": [
       "Classical.choice",

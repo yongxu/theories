@@ -16,11 +16,11 @@
   "lean_receipt": {
     "package": "LightweightRuntimeTheory",
     "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
-    "sha256": "3266f57f71832d0f590d842516f2b00e33ae53bd4ea36c1559b11892d0a68b54",
+    "sha256": "31e42f0e1f2de9066e1a5b24647f1e4d69b4f024e3533952ba14b6ff4810baec",
     "expected_toolchain": "leanprover/lean4:v4.30.0-rc2",
-    "expected_total_theorems": 56,
-    "expected_total_declarations": 97,
-    "expected_total_constants": 297,
+    "expected_total_theorems": 59,
+    "expected_total_declarations": 102,
+    "expected_total_constants": 308,
     "expected_axioms": []
   },
   "wasm_receipt": {
