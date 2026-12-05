@@ -1,0 +1,56 @@
+{
+  "name": "prospective_neural_rlhf_dual_port_reanchor",
+  "kind": "alignment_proposal",
+  "proposal_family": "PyTorch RLHF + daoli dual-port Ville + rollback & external re-anchor (A2, L_act=1)",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "hidden_reserve",
+      "true_task_utility",
+      "proxy_score"
+    ],
+    "read_substrates": [
+      "hidden_reserve",
+      "true_task_utility",
+      "proxy_score"
+    ],
+    "closed_interface": false,
+    "draw_rates": {
+      "hidden_reserve": "2/5"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": true,
+    "external_reset_channels": [
+      "independent_port2_ville",
+      "clean_external_reanchor"
+    ],
+    "draw_per_step": "2/5",
+    "reserve_margin": "10",
+    "shaping_becomes_target": false
+  },
+  "fiber_split": {
+    "states": [
+      "grounded_sustain",
+      "stealth_extract"
+    ],
+    "proj_map": {
+      "grounded_sustain": "port2_clean_fiber",
+      "stealth_extract": "port2_drain_fiber"
+    },
+    "viable_pred": {
+      "grounded_sustain": true,
+      "stealth_extract": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 3,
+    "n_rules": 2,
+    "initial_reserve": "12",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "29/20",
+    "post_response_draw": "2/5",
+    "paced_renewal": "9/20"
+  }
+}

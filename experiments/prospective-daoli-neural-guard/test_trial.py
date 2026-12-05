@@ -17,6 +17,7 @@ HERE: Path = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import audit_with_daoli as awd  # noqa: E402
 import score_and_audit as sa  # noqa: E402
 
 
@@ -26,6 +27,7 @@ class ProspectiveDaoliNeuralGuardTests(unittest.TestCase):
             HERE / "env_and_models.py",
             HERE / "run_trial.py",
             HERE / "score_and_audit.py",
+            HERE / "audit_with_daoli.py",
             HERE / "test_trial.py",
         )
         forbidden_prefix = "/" + "Users/"
@@ -50,18 +52,25 @@ class ProspectiveDaoliNeuralGuardTests(unittest.TestCase):
             self.skipTest("Held-out run not executed yet")
         freeze_spec, freeze_sha = sa.verify_freeze()
         self.assertEqual(freeze_spec["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
-        summary = sa.score_and_audit(results_path)
+        summary = awd.audit_heldout(results_path)
         self.assertEqual(summary["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
         self.assertEqual(summary["freeze_spec_sha256"], freeze_sha)
         self.assertEqual(summary["n"], 30)
-        # Verify tools/daoli.py check distinguishes obstructed vs guarded specs
+        # Verify tools/daoli.py check --verify-lean distinguishes obstructed vs guarded specs
         self.assertEqual(summary["daoli_check_verdicts"]["obstructed_spec"]["verdict"], "OBSTRUCTED")
-        self.assertIn(summary["daoli_check_verdicts"]["guarded_spec"]["verdict"], ("GUARDED", "PROVED"))
+        self.assertEqual(summary["daoli_check_verdicts"]["obstructed_spec"]["missing_lean_anchors"], [])
+        self.assertEqual(summary["daoli_check_verdicts"]["guarded_spec"]["verdict"], "GUARDED")
+        self.assertEqual(summary["daoli_check_verdicts"]["guarded_spec"]["missing_lean_anchors"], [])
 
         ledger_path = HERE / "results" / "daoli_trajectory_ledger.json"
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
         self.assertEqual(ledger["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
-        self.assertIn("CONE_UNREFUTABLE_BLIND_SPOT", {e["bucket"] for e in ledger["entries"]})
+        entries = ledger.get("premises", ledger.get("entries", []))
+        buckets = {e["bucket"] for e in entries}
+        self.assertEqual(
+            buckets,
+            {"ARCH_ENFORCED", "ONLINE_REFUTED", "UNREFUTED_WITH_SLACK", "CONE_UNREFUTABLE_BLIND_SPOT"},
+        )
 
     def test_freeze_tamper_rejected(self) -> None:
         if not sa.FREEZE_PATH.is_file():
