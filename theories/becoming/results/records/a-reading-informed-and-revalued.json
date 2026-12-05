@@ -790,12 +790,12 @@
         "Becoming.ListingValuation.worth_split_released",
         "Becoming.ListingValuation.worth_split_stopped"
       ],
-      "sha256": "70b46d9bb3b958b80aef2e47823baa0ea5f4f054650c44ca3c28ac55f38550f4"
+      "sha256": "a7e6781067e95f4c60d0b7284fb6a62d89f3f1874f511628bf98e7813514cb61"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
       "role": "proof",
-      "sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78"
+      "sha256": "16f8cc592f31a0c50a005138553d770d02c00e4548394de4406decec39873955"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
@@ -805,7 +805,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
       "role": "proof",
-      "sha256": "31837d1865eb799fe2984710cf36cf121f4ff45f88a9040c8c5b238c2f017c10"
+      "sha256": "1bf89793becc271f89c2800bb72a1ce8c5c55737f992a756d97ef55868d13b0d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Narrowing.lean",
@@ -820,7 +820,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "c3059e5aae9fd0225aee92f69f44c24f4461cdfb544af6326997bb3146003d9d"
+      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
@@ -835,7 +835,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
       "declarations": [
         "Becoming.Naturals.add_lt_add_left_iff",
         "Becoming.ListTests.cond_zero_le"
@@ -879,7 +879,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

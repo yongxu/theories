@@ -1,6 +1,6 @@
 import Becoming.Recurrence
 import Becoming.Witnesses
-import Becoming.PredicateIteration
+import Becoming.Kernel.PredicateIteration
 
 /-!
 # Attraction: what is drawn in never comes back, and every law draws exactly what does not return

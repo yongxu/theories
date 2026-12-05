@@ -4,10 +4,9 @@
     "Quot.sound",
     "propext"
   ],
-  "bridge_module": "CausalFlowPhysics",
   "checker_files": {
-    "HeadlineContracts.lean": "c98e48790bc63ae2cf0df02d3033f97a9bc8ce2b8f8002c7deb179d12a2a63a4",
-    "check_causal_flow_physics.py": "0547cfb67c70662a2362dd27289307f50a34c029b73aed3256ae8ea790097d23",
+    "HeadlineContracts.lean": "b548750fa7f9ff9cc09c4c8b88eae9bf4677300fb86b7a7e671947be3974f931",
+    "check_causal_flow_physics.py": "e87cfdfb97cae212d97b626ed61c9c2b6d6570f1753c818d82c293f4e2d0642a",
     "test_causal_flow_physics_tampers.py": "2e1316ec91b1647fa9858f9cdc31431afcf6fb68c23cfaba43c3eb377138d576"
   },
   "counts": {
@@ -16,13 +15,10 @@
     "type": 2
   },
   "frozen": {
-    "diff_main_tip": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
-    ],
+    "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "ea05151a70ac4607d0d44e29db7638b858986b62",
-    "main": "05ff7e9599f316106a5a4b746c6662805b1fab6a",
+    "head": "59631ac5e569a5a0ea7e6685be3b76d2f720e64f",
+    "main": "55e8565427283600393ecde0ed012017f9a04f6c",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -1412,8 +1408,8 @@
         "Init",
         "Init",
         "CausalFlowPhysics.InternalEntropyProduction",
-        "LayerJoins.Dephasing",
-        "OperationalSpace.CommutingBroadcast",
+        "QuantumOperatorLayer.Dephasing",
+        "QuantumOperatorLayer.CommutingBroadcast",
         "QuantumOperatorLayer.SubalgebraBoundary",
         "Becoming.LeastLoss"
       ],
@@ -1505,7 +1501,7 @@
           "kind": "def"
         }
       },
-      "sha256": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
+      "sha256": "44398c70852977cba7b64d3df37da789836a41e4b1427f8c5e365ee7a2947c5c",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2040,13 +2036,13 @@
       "header_imports": [
         "Init",
         "Init",
-        "OperationalSpace.PureMarginalFactorization",
+        "QuantumOperatorLayer.PureMarginalFactorization",
         "UmegakiDPI.Core",
         "UmegakiDPI.Corollaries",
         "QuantumMultiBody.OperationalBridge",
         "QuantumOperatorLayer.BellBlindness",
         "OperationalSpace.DPIAsDissipation",
-        "OperationalSpace.Models.QuantumL3"
+        "QuantumOperatorLayer.QuantumL3"
       ],
       "other_constants": {
         "CausalFlowPhysics.bathEntropyFlow.eq_1": {
@@ -2380,7 +2376,7 @@
           "kind": "def"
         }
       },
-      "sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
+      "sha256": "fff2b362f9ae5adf4f85ea8359399aa63cc52452754fab81e58561feb2216d68",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2391,18 +2387,6 @@
   "package": "CausalFlowPhysics",
   "python_optimize": 1,
   "row": "CFP1",
-  "source_paths": {
-    "CausalFlowPhysics": "causal-flow-physics/CausalFlowPhysics.lean",
-    "CausalFlowPhysics.CurieWeissSSB": "causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean",
-    "CausalFlowPhysics.DecoherenceAndClassicality": "causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean",
-    "CausalFlowPhysics.InternalEntropyProduction": "causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean"
-  },
-  "source_sha256": {
-    "CausalFlowPhysics": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5",
-    "CausalFlowPhysics.CurieWeissSSB": "925d139fe3192ee04cd791f71f56cd2566e9e46d839248df116644b3d67a74df",
-    "CausalFlowPhysics.DecoherenceAndClassicality": "5e5cc2c144886362e7ecc2262e2adb6c98c28fee931479f07d92f5d52a8476f7",
-    "CausalFlowPhysics.InternalEntropyProduction": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca"
-  },
   "status": "passed",
   "tampers_checked": true,
   "tests": {
@@ -2426,6 +2410,5 @@
     "unused_kernel_premise": "passed",
     "unused_variable_warning": "passed"
   },
-  "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T124912Z"
+  "toolchain": "leanprover/lean4:v4.30.0-rc2"
 }

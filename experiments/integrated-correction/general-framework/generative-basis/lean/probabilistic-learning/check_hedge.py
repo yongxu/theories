@@ -16,6 +16,6 @@ if __name__ == "__main__":
         retained_dir=HERE / "hedge-checks",
         scope="Full-information exponential weights bound mixed and expected private-draw regret against each expert, including on a deterministic predictor’s diagonal.",
         caller_file=Path(__file__),
-        layer="L2-continuous",
-        package="BecomingMath",
+        layer="bridges-domain",
+        package="BecomingBridges",
     )

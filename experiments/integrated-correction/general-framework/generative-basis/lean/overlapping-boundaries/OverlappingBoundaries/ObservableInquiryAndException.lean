@@ -539,7 +539,7 @@ structure ConsentGatedBoundary (S Obs : Type) where
    `Viability.Kernel` forever via `NonPossessiveSupport.openInterface_preserves_internal_autonomy`. -/
 theorem unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy
     {S Obs : Type} (b : ConsentGatedBoundary S Obs)
-    (_hNoConsent : b.consented = false)
+    (hNoConsent : b.consented = false)
     {s₁ s₂ : S} (hObs : b.obs s₁ = b.obs s₂) (hIn : b.inner s₁) (hOut : ¬ b.inner s₂)
     (cert : S → Prop) (hClosed : Kernel.Modal.Closed (fun x y => b.obs x = b.obs y) cert)
     {S' Obs' ObsOuter Dist Int ExtKeep ExtHide : Type}
@@ -562,16 +562,20 @@ theorem unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy
       x_crit_hide k + (c.maxLag + 1) * c.preCapExt (Sum.inr k) ≤ warnHide k)
     (hide_init_margin : ∀ k,
       x_crit_hide k + c.eta init * c.preCapExt (Sum.inr k) ≤ x₀_hide k) :
+    b.consented = false ∧
     ¬ ((∀ s, b.inner s → cert s) ∧ (∀ s, cert s → b.inner s)) ∧
     Viability.Kernel
       (OpenComposition.OpenComponent.process (OpenComposition.OpenComponent.hide C G_hide wireObs) tolOuter)
       (fun p => ∀ k : ExtHide, x_crit_hide k ≤ p.2 k)
-      (init, x₀_hide) :=
-  ⟨(mindreading_verdict_refuted_on_agreeing_observables b.obs b.inner hObs hIn hOut cert hClosed).2.2,
-   (openInterface_preserves_internal_autonomy c G_hide wireObs tolOuter warnOuter
-     x_crit_hide warnHide H_safe_hide x₀_hide
-     tol_lifts G_hide_rises wire_outer_warn wire_hide_warn hide_post_viable hide_post_budget
-     hide_warn_margin hide_init_margin).2⟩
+      (init, x₀_hide) := by
+  have hVerdict :=
+    (mindreading_verdict_refuted_on_agreeing_observables b.obs b.inner hObs hIn hOut cert hClosed).2.2
+  have hAut :=
+    (openInterface_preserves_internal_autonomy c G_hide wireObs tolOuter warnOuter
+      x_crit_hide warnHide H_safe_hide x₀_hide
+      tol_lifts G_hide_rises wire_outer_warn wire_hide_warn hide_post_viable hide_post_budget
+      hide_warn_margin hide_init_margin).2
+  exact ⟨hNoConsent, hVerdict, hAut⟩
 
 /-- Decisionist sovereign asymmetry: two actors face opposite gate decisions at the same reserve
 level `R`, breaking universal rule symmetry. -/

@@ -201,7 +201,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0"
+      "sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
@@ -238,7 +238,7 @@
         "QuantumOperatorLayer.commuting_observables_joint_dist",
         "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
       ],
-      "sha256": "e39bed577d5d4c7b68ea946aa670cdb6782369c24aace0d118000286f0f55282"
+      "sha256": "2674164238f29b6df0a9aa82949add8b3453c2d78d9d9d1beb797da5dd06047b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
@@ -260,7 +260,7 @@
         "QuantumOperatorLayer.commutant_drain_blind_to_local",
         "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
       ],
-      "sha256": "540787972462b244afadae068fe1c26ef56cfeb8295a268211d049c9cc2cdfb1"
+      "sha256": "2a3b462a45a40b0aacd7efaeabe11eb87322132804c406624c40a921dc14a4d4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
@@ -276,7 +276,7 @@
         "QuantumOperatorLayer.bell_not_separable",
         "QuantumOperatorLayer.bellPhiMinus_not_separable"
       ],
-      "sha256": "cfebecf027c0f1749af159e29c9980a377a5ea21413f4ba485578e45b6fea097"
+      "sha256": "6635e963beed470dd332e12bc0be87e8fc288dce36bb2172c194d02a90ebad8c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
@@ -299,7 +299,7 @@
         "QuantumOperatorLayer.kl_zero_exact_reversibility",
         "QuantumOperatorLayer.kl_loss_margin_transfer"
       ],
-      "sha256": "df4e7cfbb8e42fd70a0ca64a09b816cd16a6437eaa9f404f304192fc5b2f08ed"
+      "sha256": "b90c9cad9533ce5c58be94bd9f6618e69c111414ca86c5a4753dcaa2b7fde9e0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
@@ -315,12 +315,12 @@
         "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
         "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
       ],
-      "sha256": "596e902d6f43b0afe5177176140487940f9f5d600149d113df4457054b04ccc2"
+      "sha256": "f36d2505b0a9f5273a8726e300938601692d9a4e24ea5104be77bfbfee760617"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "208c0a63736803c77f7350d158d459b3189040b1cac3b638e266034b9906f394"
+      "sha256": "7af7746c1011b7278a6e3efa80cd690aeca7d31822ffc75eaa5549c510f6a07b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",
@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "7f18031ac2352b156f777d1cb23a74ae27ac7e4254b058b446b8188756b9aed4",
+      "sha256": "136d2f08c5503e52fea7476246bf1a6473b9abb6a826425ba3846aa6b250e2f7",
       "declarations": []
     }
   ],

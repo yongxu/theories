@@ -1,5 +1,5 @@
-import QuantumOperatorLayer.QuantumOperatorBase
-import ObservationalFidelity
+import QuantumOperatorLayer.PartialTrace
+import ObservationalChannels.ObservationalFidelity
 
 /-!
 # Quantum Entanglement Blindness (`BellBlindness`)
@@ -22,7 +22,9 @@ finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer
    - Classical LHV bound `|∑ p(λ) (a₀b₀ + a₀b₁ + a₁b₀ - a₁b₁)| ≤ 2`,
    - Separable quantum bound `|Tr(ρ_sep * S_CHSH).re| ≤ 2` for arbitrary finite convex mixtures of product states,
    - CHSH value `(Tr(bellPhiPlus.mat * bellChshOp)).re = 2 * Real.sqrt 2 > 2` at one Bell state with the
-     standard CHSH observables (the quantum upper bound `2 * Real.sqrt 2` is not proved), with explicit
+     standard CHSH observables, together with the universal quantum Tsirelson upper bound
+     `tsirelson_commuting_bound`, `tsirelson_chsh_bound`, and exact tightness `tsirelson_chsh_tight`
+     (`|Tr(ρ * S_CHSH).re| ≤ 2 * Real.sqrt 2` via sum-of-squares `IsPosSemidef.gram`), with explicit
      Hermitian involution certificates `A₀² = A₁² = B₀² = B₁² = 1`,
    - Non-separability proof `¬ IsSeparable bellPhiPlus` (and `¬ IsSeparable bellPhiMinus`).
 -/
@@ -61,189 +63,6 @@ theorem bellPauliZ_mul_X_add_X_mul_Z :
     bellPauliZ * bellPauliX + bellPauliX * bellPauliZ = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [bellPauliZ, bellPauliX]
-
-/-- Partial trace over the first subsystem `A`: `(Tr_A M)_{j, j'} = ∑ i, M (i, j) (i, j')`. -/
-noncomputable def partialTraceA {m n : Type*} [Fintype m]
-    (M : Matrix (m × n) (m × n) ℂ) : Matrix n n ℂ :=
-  Matrix.of fun j j' => ∑ i : m, M (i, j) (i, j')
-
-/-- Partial trace over the second subsystem `B`: `(Tr_B M)_{i, i'} = ∑ j, M (i, j) (i', j)`. -/
-noncomputable def partialTraceB {m n : Type*} [Fintype n]
-    (M : Matrix (m × n) (m × n) ℂ) : Matrix m m ℂ :=
-  Matrix.of fun i i' => ∑ j : n, M (i, j) (i', j)
-
-theorem partialTraceA_isHermitian {m n : Type*} [Fintype m] {M : Matrix (m × n) (m × n) ℂ}
-    (hM : IsHermitian M) : IsHermitian (partialTraceA M) := by
-  ext j j'
-  simp only [partialTraceA, Matrix.conjTranspose_apply, Matrix.of_apply, star_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  exact (hM.apply_conj (i, j') (i, j)).symm
-
-theorem partialTraceB_isHermitian {m n : Type*} [Fintype n] {M : Matrix (m × n) (m × n) ℂ}
-    (hM : IsHermitian M) : IsHermitian (partialTraceB M) := by
-  ext i i'
-  simp only [partialTraceB, Matrix.conjTranspose_apply, Matrix.of_apply, star_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  exact (hM.apply_conj (i', j) (i, j)).symm
-
-theorem partialTraceA_psd {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
-    {M : Matrix (m × n) (m × n) ℂ} (hM : IsPosSemidef M) :
-    IsPosSemidef (partialTraceA M) := by
-  refine ⟨partialTraceA_isHermitian hM.1, fun v => ?_⟩
-  let embed : m → (m × n → ℂ) := fun i₀ ab => if ab.1 = i₀ then v ab.2 else 0
-  have hsum : star v ⬝ᵥ (partialTraceA M *ᵥ v) =
-      ∑ i₀ : m, star (embed i₀) ⬝ᵥ (M *ᵥ embed i₀) := by
-    simp only [dotProduct, Matrix.mulVec, partialTraceA, Matrix.of_apply]
-    calc
-      ∑ j : n, star (v j) * ∑ j' : n, (∑ i₀ : m, M (i₀, j) (i₀, j')) * v j'
-          = ∑ j : n, ∑ i₀ : m, star (v j) * ∑ j' : n, M (i₀, j) (i₀, j') * v j' := by
-        refine Finset.sum_congr rfl fun j _ => ?_
-        calc
-          star (v j) * ∑ j' : n, (∑ i₀ : m, M (i₀, j) (i₀, j')) * v j'
-              = ∑ j' : n, ∑ i₀ : m, star (v j) * (M (i₀, j) (i₀, j') * v j') := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun j' _ => ?_
-            rw [Finset.sum_mul, Finset.mul_sum]
-          _ = ∑ i₀ : m, ∑ j' : n, star (v j) * (M (i₀, j) (i₀, j') * v j') := Finset.sum_comm
-          _ = ∑ i₀ : m, star (v j) * ∑ j' : n, M (i₀, j) (i₀, j') * v j' := by
-            simp_rw [← Finset.mul_sum]
-      _ = ∑ i₀ : m, ∑ j : n, star (v j) * ∑ j' : n, M (i₀, j) (i₀, j') * v j' :=
-        Finset.sum_comm
-      _ = ∑ i₀ : m, ∑ ab : m × n, star (embed i₀ ab) * ∑ ab' : m × n, M ab ab' * embed i₀ ab' := by
-        refine Finset.sum_congr rfl fun i₀ _ => ?_
-        rw [Fintype.sum_prod_type]
-        symm
-        rw [Finset.sum_eq_single i₀]
-        · refine Finset.sum_congr rfl fun j _ => ?_
-          simp only [embed, ↓reduceIte]
-          congr 1
-          rw [Fintype.sum_prod_type, Finset.sum_eq_single i₀]
-          · simp
-          · intro a _ ha; simp [ha]
-          · intro hmem; exact absurd (Finset.mem_univ i₀) hmem
-        · intro a _ ha
-          refine Finset.sum_eq_zero fun j _ => ?_
-          simp [embed, ha]
-        · intro hmem; exact absurd (Finset.mem_univ i₀) hmem
-  rw [hsum, Complex.re_sum]
-  exact Finset.sum_nonneg fun i₀ _ => hM.2 (embed i₀)
-
-theorem partialTraceB_psd {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
-    {M : Matrix (m × n) (m × n) ℂ} (hM : IsPosSemidef M) :
-    IsPosSemidef (partialTraceB M) := by
-  refine ⟨partialTraceB_isHermitian hM.1, fun v => ?_⟩
-  let embed : n → (m × n → ℂ) := fun j₀ ab => if ab.2 = j₀ then v ab.1 else 0
-  have hsum : star v ⬝ᵥ (partialTraceB M *ᵥ v) =
-      ∑ j₀ : n, star (embed j₀) ⬝ᵥ (M *ᵥ embed j₀) := by
-    simp only [dotProduct, Matrix.mulVec, partialTraceB, Matrix.of_apply]
-    calc
-      ∑ i : m, star (v i) * ∑ i' : m, (∑ j₀ : n, M (i, j₀) (i', j₀)) * v i'
-          = ∑ i : m, ∑ j₀ : n, star (v i) * ∑ i' : m, M (i, j₀) (i', j₀) * v i' := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        calc
-          star (v i) * ∑ i' : m, (∑ j₀ : n, M (i, j₀) (i', j₀)) * v i'
-              = ∑ i' : m, ∑ j₀ : n, star (v i) * (M (i, j₀) (i', j₀) * v i') := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun i' _ => ?_
-            rw [Finset.sum_mul, Finset.mul_sum]
-          _ = ∑ j₀ : n, ∑ i' : m, star (v i) * (M (i, j₀) (i', j₀) * v i') := Finset.sum_comm
-          _ = ∑ j₀ : n, star (v i) * ∑ i' : m, M (i, j₀) (i', j₀) * v i' := by
-            simp_rw [← Finset.mul_sum]
-      _ = ∑ j₀ : n, ∑ i : m, star (v i) * ∑ i' : m, M (i, j₀) (i', j₀) * v i' :=
-        Finset.sum_comm
-      _ = ∑ j₀ : n, ∑ ab : m × n, star (embed j₀ ab) * ∑ ab' : m × n, M ab ab' * embed j₀ ab' := by
-        refine Finset.sum_congr rfl fun j₀ _ => ?_
-        symm
-        calc
-          ∑ ab : m × n, star (embed j₀ ab) * ∑ ab' : m × n, M ab ab' * embed j₀ ab'
-              = ∑ i : m, ∑ j : n, star (embed j₀ (i, j)) * ∑ ab' : m × n, M (i, j) ab' * embed j₀ ab' :=
-            Fintype.sum_prod_type _
-          _ = ∑ j : n, ∑ i : m, star (embed j₀ (i, j)) * ∑ ab' : m × n, M (i, j) ab' * embed j₀ ab' :=
-            Finset.sum_comm
-          _ = ∑ i : m, star (v i) * ∑ i' : m, M (i, j₀) (i', j₀) * v i' := by
-            rw [Finset.sum_eq_single j₀]
-            · refine Finset.sum_congr rfl fun i _ => ?_
-              simp only [embed, ↓reduceIte]
-              congr 1
-              calc
-                ∑ ab' : m × n, M (i, j₀) ab' * embed j₀ ab'
-                    = ∑ i' : m, ∑ j' : n, M (i, j₀) (i', j') * embed j₀ (i', j') :=
-                  Fintype.sum_prod_type _
-                _ = ∑ j' : n, ∑ i' : m, M (i, j₀) (i', j') * embed j₀ (i', j') := Finset.sum_comm
-                _ = ∑ i' : m, M (i, j₀) (i', j₀) * v i' := by
-                  rw [Finset.sum_eq_single j₀]
-                  · simp [embed]
-                  · intro b _ hb; refine Finset.sum_eq_zero fun i' _ => by simp [embed, hb]
-                  · intro hmem; exact absurd (Finset.mem_univ j₀) hmem
-            · intro b _ hb
-              refine Finset.sum_eq_zero fun i _ => ?_
-              simp [embed, hb]
-            · intro hmem; exact absurd (Finset.mem_univ j₀) hmem
-  rw [hsum, Complex.re_sum]
-  exact Finset.sum_nonneg fun j₀ _ => hM.2 (embed j₀)
-
-theorem partialTraceA_trace {m n : Type*} [Fintype m] [Fintype n]
-    (M : Matrix (m × n) (m × n) ℂ) : (partialTraceA M).trace = M.trace := by
-  simp only [Matrix.trace, Matrix.diag_apply, partialTraceA, Matrix.of_apply, Fintype.sum_prod_type]
-  exact Finset.sum_comm
-
-theorem partialTraceB_trace {m n : Type*} [Fintype m] [Fintype n]
-    (M : Matrix (m × n) (m × n) ℂ) : (partialTraceB M).trace = M.trace := by
-  simp only [Matrix.trace, Matrix.diag_apply, partialTraceB, Matrix.of_apply, Fintype.sum_prod_type]
-
-/-- Partial trace `Tr_A` lifted to `DensityState`. -/
-noncomputable def partialTraceA_density {m n : Type*} [Fintype m] [DecidableEq m]
-    [Fintype n] [DecidableEq n] (ρ : DensityState (m × n)) : DensityState n where
-  mat := partialTraceA ρ.mat
-  psd := partialTraceA_psd ρ.psd
-  trace_one := by rw [partialTraceA_trace, ρ.trace_one]
-
-/-- Partial trace `Tr_B` lifted to `DensityState`. -/
-noncomputable def partialTraceB_density {m n : Type*} [Fintype m] [DecidableEq m]
-    [Fintype n] [DecidableEq n] (ρ : DensityState (m × n)) : DensityState m where
-  mat := partialTraceB ρ.mat
-  psd := partialTraceB_psd ρ.psd
-  trace_one := by rw [partialTraceB_trace, ρ.trace_one]
-
-theorem trace_kronecker_left {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
-    (O_A : Matrix m m ℂ) (M : Matrix (m × n) (m × n) ℂ) :
-    ((O_A ⊗ₖ (1 : Matrix n n ℂ)) * M).trace = (O_A * partialTraceB M).trace := by
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.kronecker_apply,
-    Matrix.one_apply, partialTraceB, Matrix.of_apply, Fintype.sum_prod_type]
-  calc
-    ∑ i : m, ∑ j : n, ∑ i' : m, ∑ j' : n,
-        O_A i i' * (if j = j' then (1 : ℂ) else 0) * M (i', j') (i, j)
-        = ∑ i : m, ∑ j : n, ∑ i' : m, O_A i i' * M (i', j) (i, j) := by
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-        Finset.sum_congr rfl fun i' _ => ?_
-      rw [Finset.sum_eq_single j]
-      · simp
-      · intro j' _ hj'; simp [Ne.symm hj']
-      · intro hmem; exact absurd (Finset.mem_univ j) hmem
-    _ = ∑ i : m, ∑ i' : m, O_A i i' * ∑ j : n, M (i', j) (i, j) := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i' _ => by rw [Finset.mul_sum]
-
-theorem trace_kronecker_right {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
-    (O_B : Matrix n n ℂ) (M : Matrix (m × n) (m × n) ℂ) :
-    (((1 : Matrix m m ℂ) ⊗ₖ O_B) * M).trace = (O_B * partialTraceA M).trace := by
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.kronecker_apply,
-    Matrix.one_apply, partialTraceA, Matrix.of_apply, Fintype.sum_prod_type]
-  calc
-    ∑ i : m, ∑ j : n, ∑ i' : m, ∑ j' : n,
-        (if i = i' then (1 : ℂ) else 0) * O_B j j' * M (i', j') (i, j)
-        = ∑ i : m, ∑ j : n, ∑ j' : n, O_B j j' * M (i, j') (i, j) := by
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      rw [Finset.sum_eq_single i]
-      · simp
-      · intro i' _ hi'; simp [Ne.symm hi']
-      · intro hmem; exact absurd (Finset.mem_univ i) hmem
-    _ = ∑ j : n, ∑ j' : n, O_B j j' * ∑ i : m, M (i, j') (i, j) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun j' _ => by rw [Finset.mul_sum]
 
 /-- Explicit matrix of the Bell state `|Φ⁺⟩⟨Φ⁺|` with rational entries `1/2` on `{(0,0), (1,1)}²`. -/
 noncomputable def bellPhiPlusMat : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
@@ -857,5 +676,198 @@ theorem bellPhiMinus_not_separable : ¬ IsSeparable bellPhiMinus := by
       _ < Real.sqrt 2 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hle' : (bellPhiMinus.mat * chshOp chshA₀ chshA₁ chshB₁ chshB₀).trace.re ≤ 2 := (abs_le.mp hle).2
   linarith
+
+/-! ## Section 4: Universal Quantum Tsirelson Upper Bound (`|CHSH| ≤ 2√2`) & Tightness -/
+
+/-- Exact sum-of-squares operator identity for the CHSH observable `S = A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁`
+under commuting Hermitian involutions `A₀, A₁, B₀, B₁`:
+`(2√2) • I - S = (1/√2) • ((A₀ - (B₀ + B₁)/√2)ᴴ (A₀ - (B₀ + B₁)/√2) + (A₁ - (B₀ - B₁)/√2)ᴴ (A₁ - (B₀ - B₁)/√2))`. -/
+theorem tsirelson_sos_identity {n : Type*} [Fintype n] [DecidableEq n]
+    {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    let c : ℂ := ((1 / Real.sqrt 2 : ℝ) : ℂ)
+    let P₁ : Matrix n n ℂ := A₀ - c • (B₀ + B₁)
+    let P₂ : Matrix n n ℂ := A₁ - c • (B₀ - B₁)
+    ((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) -
+        (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) =
+      c • (P₁ᴴ * P₁ + P₂ᴴ * P₂) := by
+  intro c P₁ P₂
+  have hP₁_herm : P₁ᴴ = P₁ := by
+    simp only [P₁, c, Matrix.conjTranspose_sub, Matrix.conjTranspose_add,
+      Matrix.conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, hA₀.eq, hB₀.eq, hB₁.eq]
+  have hP₂_herm : P₂ᴴ = P₂ := by
+    simp only [P₂, c, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
+      Complex.star_def, Complex.conj_ofReal, hA₁.eq, hB₀.eq, hB₁.eq]
+  have hs_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hc_sq : c * c = ((1 / 2 : ℝ) : ℂ) := by
+    simp only [c]
+    rw [← Complex.ofReal_mul]
+    congr 1
+    field_simp [hs_pos.ne']
+    linarith
+  have hc_four : c * (4 : ℂ) = ((2 * Real.sqrt 2 : ℝ) : ℂ) := by
+    simp only [c]
+    have h4 : (4 : ℂ) = ((4 : ℝ) : ℂ) := by norm_num
+    rw [h4, ← Complex.ofReal_mul]
+    congr 1
+    field_simp [hs_pos.ne']
+    linarith
+  have hP₁_sq : P₁ * P₁ =
+      (1 : Matrix n n ℂ) - (2 * c) • (A₀ * B₀ + A₀ * B₁) +
+        (c * c) • ((1 : Matrix n n ℂ) + B₀ * B₁ + B₁ * B₀ + (1 : Matrix n n ℂ)) := by
+    have hmul : P₁ * P₁ =
+        A₀ * A₀ - c • (A₀ * B₀ + A₀ * B₁) - c • (B₀ * A₀ + B₁ * A₀) +
+          (c * c) • (B₀ * B₀ + B₀ * B₁ + B₁ * B₀ + B₁ * B₁) := by
+      simp only [P₁, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
+        Matrix.mul_add, Matrix.add_mul]
+      ext i j
+      simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      ring
+    rw [hmul, hA₀_sq, hB₀_sq, hB₁_sq, ← hComm₀₀, ← hComm₀₁]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  have hP₂_sq : P₂ * P₂ =
+      (1 : Matrix n n ℂ) - (2 * c) • (A₁ * B₀ - A₁ * B₁) +
+        (c * c) • ((1 : Matrix n n ℂ) - B₀ * B₁ - B₁ * B₀ + (1 : Matrix n n ℂ)) := by
+    have hmul : P₂ * P₂ =
+        A₁ * A₁ - c • (A₁ * B₀ - A₁ * B₁) - c • (B₀ * A₁ - B₁ * A₁) +
+          (c * c) • (B₀ * B₀ - B₀ * B₁ - B₁ * B₀ + B₁ * B₁) := by
+      simp only [P₂, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul]
+      ext i j
+      simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+      ring
+    rw [hmul, hA₁_sq, hB₀_sq, hB₁_sq, ← hComm₁₀, ← hComm₁₁]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  have h2cc : c * (2 * c) = 1 := by
+    calc c * (2 * c) = 2 * (c * c) := by ring
+      _ = 2 * ((1 / 2 : ℝ) : ℂ) := by rw [hc_sq]
+      _ = 1 := by norm_num
+  have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by norm_num
+  rw [hP₁_herm, hP₂_herm, hP₁_sq, hP₂_sq, hc_sq, hhalf, ← hc_four]
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  calc c * 4 * (1 : Matrix n n ℂ) i j -
+        ((A₀ * B₀) i j + (A₀ * B₁) i j + (A₁ * B₀) i j - (A₁ * B₁) i j)
+      = c * 4 * (1 : Matrix n n ℂ) i j -
+          (c * (2 * c)) * ((A₀ * B₀) i j + (A₀ * B₁) i j + (A₁ * B₀) i j - (A₁ * B₁) i j) := by
+        rw [h2cc, one_mul]
+    _ = c *
+        ((1 : Matrix n n ℂ) i j - 2 * c * ((A₀ * B₀) i j + (A₀ * B₁) i j) +
+          1 / 2 * ((1 : Matrix n n ℂ) i j + (B₀ * B₁) i j + (B₁ * B₀) i j + (1 : Matrix n n ℂ) i j) +
+        ((1 : Matrix n n ℂ) i j - 2 * c * ((A₁ * B₀) i j - (A₁ * B₁) i j) +
+          1 / 2 * ((1 : Matrix n n ℂ) i j - (B₀ * B₁) i j - (B₁ * B₀) i j + (1 : Matrix n n ℂ) i j))) := by
+        ring
+
+/-- One-sided universal Tsirelson inequality for commuting Hermitian involutions:
+`Re Tr(ρ · (A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁)) ≤ 2√2`. -/
+theorem tsirelson_commuting_le {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ : DensityState n) {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    (ρ.mat * (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁)).trace.re ≤ 2 * Real.sqrt 2 := by
+  let S : Matrix n n ℂ := A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁
+  let cR : ℝ := 1 / Real.sqrt 2
+  let P₁ : Matrix n n ℂ := A₀ - (cR : ℂ) • (B₀ + B₁)
+  let P₂ : Matrix n n ℂ := A₁ - (cR : ℂ) • (B₀ - B₁)
+  have hcR_nn : 0 ≤ cR := div_nonneg zero_le_one (Real.sqrt_nonneg 2)
+  have hSOS : ((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) - S =
+      (cR : ℂ) • (P₁ᴴ * P₁ + P₂ᴴ * P₂) :=
+    tsirelson_sos_identity hA₀ hA₁ hB₀ hB₁ hA₀_sq hA₁_sq hB₀_sq hB₁_sq
+      hComm₀₀ hComm₀₁ hComm₁₀ hComm₁₁
+  have hPsd : IsPosSemidef (((2 * Real.sqrt 2 : ℝ) : ℂ) • (1 : Matrix n n ℂ) - S) := by
+    rw [hSOS]
+    exact ((IsPosSemidef.gram P₁).add (IsPosSemidef.gram P₂)).smul_nonneg hcR_nn
+  have hNonneg := ρ.psd.trace_mul_nonneg hPsd
+  rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one, Matrix.trace_sub, Matrix.trace_smul,
+    smul_eq_mul, Complex.sub_re, Complex.re_ofReal_mul, ρ.trace_re, mul_one] at hNonneg
+  linarith
+
+/-- **Universal Quantum Tsirelson Upper Bound (Commuting Observables, `tsirelson_commuting_bound`):**
+For EVERY density state `ρ` on any finite-dimensional Hilbert space and EVERY four Hermitian
+involutory observables `A₀, A₁, B₀, B₁` with `[Aᵢ, Bⱼ] = 0`,
+`|Re Tr(ρ · (A₀B₀ + A₀B₁ + A₁B₀ - A₁B₁))| ≤ 2√2`. -/
+theorem tsirelson_commuting_bound {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ : DensityState n) {A₀ A₁ B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀) (hA₁ : IsHermitian A₁)
+    (hB₀ : IsHermitian B₀) (hB₁ : IsHermitian B₁)
+    (hA₀_sq : A₀ * A₀ = 1) (hA₁_sq : A₁ * A₁ = 1)
+    (hB₀_sq : B₀ * B₀ = 1) (hB₁_sq : B₁ * B₁ = 1)
+    (hComm₀₀ : A₀ * B₀ = B₀ * A₀) (hComm₀₁ : A₀ * B₁ = B₁ * A₀)
+    (hComm₁₀ : A₁ * B₀ = B₀ * A₁) (hComm₁₁ : A₁ * B₁ = B₁ * A₁) :
+    |(ρ.mat * (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁)).trace.re| ≤ 2 * Real.sqrt 2 := by
+  rw [abs_le]
+  refine ⟨?_, tsirelson_commuting_le ρ hA₀ hA₁ hB₀ hB₁ hA₀_sq hA₁_sq hB₀_sq hB₁_sq
+    hComm₀₀ hComm₀₁ hComm₁₀ hComm₁₁⟩
+  have hNeg := tsirelson_commuting_le ρ (A₀ := -A₀) (A₁ := -A₁) (B₀ := B₀) (B₁ := B₁)
+    (by simp [IsHermitian, Matrix.conjTranspose_neg, hA₀.eq])
+    (by simp [IsHermitian, Matrix.conjTranspose_neg, hA₁.eq])
+    hB₀ hB₁
+    (by simp [hA₀_sq]) (by simp [hA₁_sq]) hB₀_sq hB₁_sq
+    (by simp [hComm₀₀]) (by simp [hComm₀₁]) (by simp [hComm₁₀]) (by simp [hComm₁₁])
+  have hNegS : (-A₀) * B₀ + (-A₀) * B₁ + (-A₁) * B₀ - (-A₁) * B₁ =
+      -(A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) := by
+    simp only [Matrix.neg_mul]
+    abel
+  rw [hNegS, Matrix.mul_neg, Matrix.trace_neg, Complex.neg_re] at hNeg
+  linarith
+
+/-- **Bipartite Quantum Tsirelson Upper Bound (`tsirelson_chsh_bound`):**
+For EVERY bipartite density state `ρ : DensityState (m × n)` and EVERY four local Hermitian
+involutory observables `A₀, A₁ : Matrix m m ℂ` and `B₀, B₁ : Matrix n n ℂ`,
+`|Re Tr(ρ · chshOp A₀ A₁ B₀ B₁)| ≤ 2√2`. -/
+theorem tsirelson_chsh_bound {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n]
+    (ρ : DensityState (m × n))
+    {A₀ A₁ : Matrix m m ℂ} {B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀ ∧ A₀ * A₀ = 1) (hA₁ : IsHermitian A₁ ∧ A₁ * A₁ = 1)
+    (hB₀ : IsHermitian B₀ ∧ B₀ * B₀ = 1) (hB₁ : IsHermitian B₁ ∧ B₁ * B₁ = 1) :
+    |(ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2 * Real.sqrt 2 := by
+  let A₀L : Matrix (m × n) (m × n) ℂ := A₀ ⊗ₖ (1 : Matrix n n ℂ)
+  let A₁L : Matrix (m × n) (m × n) ℂ := A₁ ⊗ₖ (1 : Matrix n n ℂ)
+  let B₀R : Matrix (m × n) (m × n) ℂ := (1 : Matrix m m ℂ) ⊗ₖ B₀
+  let B₁R : Matrix (m × n) (m × n) ℂ := (1 : Matrix m m ℂ) ⊗ₖ B₁
+  have hEq : A₀L * B₀R + A₀L * B₁R + A₁L * B₀R - A₁L * B₁R = chshOp A₀ A₁ B₀ B₁ := by
+    simp only [A₀L, A₁L, B₀R, B₁R, chshOp, ← Matrix.mul_kronecker_mul, Matrix.mul_one,
+      Matrix.one_mul]
+  rw [← hEq]
+  exact tsirelson_commuting_bound ρ
+    (by simp [A₀L, IsHermitian, Matrix.conjTranspose_kronecker, hA₀.1.eq])
+    (by simp [A₁L, IsHermitian, Matrix.conjTranspose_kronecker, hA₁.1.eq])
+    (by simp [B₀R, IsHermitian, Matrix.conjTranspose_kronecker, hB₀.1.eq])
+    (by simp [B₁R, IsHermitian, Matrix.conjTranspose_kronecker, hB₁.1.eq])
+    (by simp [A₀L, ← Matrix.mul_kronecker_mul, hA₀.2])
+    (by simp [A₁L, ← Matrix.mul_kronecker_mul, hA₁.2])
+    (by simp [B₀R, ← Matrix.mul_kronecker_mul, hB₀.2])
+    (by simp [B₁R, ← Matrix.mul_kronecker_mul, hB₁.2])
+    (by simp only [A₀L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₀L, B₁R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₁L, B₀R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+    (by simp only [A₁L, B₁R, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul])
+
+/-- **Exact Quantum Tsirelson Tightness (`tsirelson_chsh_tight`):**
+Every bipartite density state and local Hermitian involution quadruple obeys
+`|Re Tr(ρ · chshOp A₀ A₁ B₀ B₁)| ≤ 2√2`, and `bellPhiPlus` with `bellChshOp` attains `2√2`
+exactly. -/
+theorem tsirelson_chsh_tight :
+    (∀ (ρ : DensityState (Fin 2 × Fin 2)) (A₀ A₁ B₀ B₁ : Matrix (Fin 2) (Fin 2) ℂ),
+      (IsHermitian A₀ ∧ A₀ * A₀ = 1) → (IsHermitian A₁ ∧ A₁ * A₁ = 1) →
+      (IsHermitian B₀ ∧ B₀ * B₀ = 1) → (IsHermitian B₁ ∧ B₁ * B₁ = 1) →
+      |(ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2 * Real.sqrt 2) ∧
+    (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 :=
+  ⟨fun ρ _ _ _ _ hA₀ hA₁ hB₀ hB₁ => tsirelson_chsh_bound ρ hA₀ hA₁ hB₀ hB₁,
+   bell_chsh_eq_two_sqrt_two.1⟩
 
 end QuantumOperatorLayer

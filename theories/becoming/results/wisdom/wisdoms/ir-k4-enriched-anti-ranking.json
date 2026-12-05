@@ -16,8 +16,8 @@
     "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
     "Becoming.Kernel.Enriched.monotone_scalar_collapse",
     "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack",
-    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-    "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+    "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
   ],
   "record_ids": [
     "scale-irreducibility-hierarchy"

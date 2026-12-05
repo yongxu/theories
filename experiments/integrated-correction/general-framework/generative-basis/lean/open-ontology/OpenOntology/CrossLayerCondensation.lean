@@ -2,7 +2,7 @@ import OpenOntology.Core
 import OpenOntology.ScaleCondensation
 import OpenOntology.ContinuousCondensation
 import OpenOntology.OperatorTower
-import UniversalKernel
+import OperationalSpace.Base
 import GenerativeViability.Core
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 
@@ -76,7 +76,7 @@ open OpenOntology.ContinuousCondensation
 open OpenOntology.OperatorTower
 open ObservationalFidelity
 open QuantumOperatorLayer
-open UniversalKernel
+open OperationalSpace
 
 /-! ## Section 1: Exact `L1 ↔ L2` Condensation Bridge, W1 `Fintype` Instantiation, & `MetricLaxSim` -/
 
@@ -432,7 +432,7 @@ def OpenOntologyCondensesAcrossThreeLayers (w : ThreeLayerOpenOntologyWitness) :
        (w.l2Manifold.coupledOrbit x₀ y₀ n).2
        (w.l2Manifold.manifold (w.l2Manifold.coupledOrbit x₀ y₀ n).1) < ε) ∧
    (∀ x₀ : ℝ, w.l2Manifold.dMacro.dist x₀ (w.l2Manifold.macroRef x₀) ≤ w.l2RSlow →
-     Viability.Kernel (UniversalKernel.detProcess w.l2Manifold.condMacroStep)
+     Viability.Kernel (OperationalSpace.detProcess w.l2Manifold.condMacroStep)
        (fun x => w.l2Manifold.dMacro.dist x (w.l2Manifold.macroRef x) ≤ w.l2RSlow) x₀)) ∧
   -- L3 <-> L2 <-> L1 operator-to-W1-condensation coupling on w's own (l3Stage, l3ToW1Equiv, l3State, l3CentralObs)
   (1 ≤ w.l3Branching ∧

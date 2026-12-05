@@ -423,7 +423,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageRegimes.lean",
       "role": "proof",
-      "sha256": "cbb50b89dd6df3846f46959ff6382d71760ed1df6467726b87bf277f67429f97",
+      "sha256": "0199bccdd7d6dce0132ac7e18a97bf0970e1c0ad3cfae688e8dbc3bb2027ecb2",
       "declarations": [
         "Becoming.LineageRegimes.FromOutside.acting",
         "Becoming.LineageRegimes.FromOutside.balances",
@@ -589,7 +589,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
     }
   ],

@@ -1,4 +1,5 @@
 import Becoming.Gated
+import Becoming.LegacyPrelude
 
 /-!
 # Copying: reproducing a sequence token by token from a shared pool

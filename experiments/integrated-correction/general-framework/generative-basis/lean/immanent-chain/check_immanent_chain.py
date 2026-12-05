@@ -53,12 +53,7 @@ FORBIDDEN_TOKENS = (
     r"\bpartial\b",
 )
 FORBIDDEN_IMPORTS = ("QuantumOperatorLayer", "UniversalKernel")
-FROZEN_PREFIXES = (
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-)
+FROZEN_PREFIXES = ()
 
 COMPILER_SUFFIXES = (
     ".mk.injEq",

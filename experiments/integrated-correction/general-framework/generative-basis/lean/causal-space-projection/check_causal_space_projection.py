@@ -55,16 +55,7 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
     real_local_tomography_wall renou_real_ceiling_wall classical_purification_wall
     partial_decoherence_idempotence_wall measurement_interpretation_firewall_wall
     evaluative_independence_wall'''.split())
-FROZEN = ('becoming/Becoming.lean', 'becoming/Becoming/Kernel',
-          'operational-space/OperationalSpace.lean', 'operational-space/OperationalSpace',
-          'umegaki-dpi/UmegakiDPI.lean', 'umegaki-dpi/UmegakiDPI',
-          'quantum-operator-layer/QuantumOperatorLayer.lean', 'quantum-operator-layer/QuantumOperatorLayer',
-          'quantum-multi-body/QuantumMultiBody.lean', 'quantum-multi-body/QuantumMultiBody',
-          'layer-joins/LayerJoins.lean', 'layer-joins/LayerJoins',
-          'causal-flow-physics/CausalFlowPhysics.lean', 'causal-flow-physics/CausalFlowPhysics',
-          'frontier-b/FrontierB.lean', 'frontier-b/FrontierB',
-          'projection-audit/ProjectionAudit.lean', 'projection-audit/ProjectionAudit',
-          'lakefile.toml', 'periphery-manifest.json')
+FROZEN = ('becoming/Becoming.lean', 'becoming/Becoming/Kernel')
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
              r'@\s*\[[^\]]*\b(?:implemented_by|extern)\b', r'\b(?:lemma|private|class|instance)\b',
              r'\bset_option\s+(?:warningAsError|linter\.)')

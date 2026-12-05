@@ -88,21 +88,7 @@ end Web
 /-- **A first failing step, where each step is decided.** Where at every step `P` or `Q` holds,
 by any step either `P` holds throughout, or some step by then has `Q` with `P` at every step before
 it. -/
-theorem first_of_decided {P Q : Nat → Prop} (decided : ∀ t, P t ∨ Q t) :
-    ∀ n, (∀ t, t ≤ n → P t) ∨ ∃ m, m ≤ n ∧ Q m ∧ ∀ t, t < m → P t
-  | 0 => match decided 0 with
-    | .inl holds => .inl fun t le => match t, le with
-      | 0, _ => holds
-      | _ + 1, le => absurd le (Nat.not_succ_le_zero _)
-    | .inr fails => .inr ⟨0, Nat.le_refl 0, fails, fun _ lt => absurd lt (Nat.not_lt_zero _)⟩
-  | n + 1 => match first_of_decided decided n with
-    | .inr ⟨m, le, fails, before⟩ => .inr ⟨m, Nat.le_succ_of_le le, fails, before⟩
-    | .inl all => match decided (n + 1) with
-      | .inl holds => .inl fun t le => match Nat.lt_or_eq_of_le le with
-        | .inl lt => all t (Nat.le_of_lt_succ lt)
-        | .inr same => Eq.subst (motive := P) same.symm holds
-      | .inr fails => .inr ⟨n + 1, Nat.le_refl _, fails,
-          fun t lt => all t (Nat.le_of_lt_succ lt)⟩
+abbrev first_of_decided := @Kernel.FiniteCounting.first_of_decided
 
 namespace Web
 
@@ -130,53 +116,43 @@ variable {C : Type}
 
 /-- **Recoverable at a step**: some course among the feasible ones, agreeing with `l` at every step
 up to `N`, keeps what `keeps` asks of a course. -/
-def Recoverable (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
-  ∃ l', feasible l' ∧ AgreeUpTo l' l N ∧ keeps l'
+abbrev Recoverable (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
+  Kernel.FiniteCounting.Recoverable feasible keeps l N
 
 /-- **The point of no return of a course**: the first step at which it is not recoverable. -/
-def NoReturnAt (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
-  ¬ Recoverable feasible keeps l N ∧ ∀ n, n < N → Recoverable feasible keeps l n
+abbrev NoReturnAt (feasible keeps : (Nat → C → Nat) → Prop) (l : Nat → C → Nat) (N : Nat) : Prop :=
+  Kernel.FiniteCounting.NoReturnAt feasible keeps l N
 
 variable {feasible keeps : (Nat → C → Nat) → Prop} {l : Nat → C → Nat} {N : Nat}
 
 /-- Recoverable at a step is recoverable at every earlier step. -/
 theorem Recoverable.earlier (rec : Recoverable feasible keeps l N) {n : Nat} (le : n ≤ N) :
     Recoverable feasible keeps l n :=
-  match rec with
-  | ⟨l', fe, agree, keep⟩ => ⟨l', fe, fun s le' => agree s (Nat.le_trans le' le), keep⟩
+  Kernel.FiniteCounting.Recoverable.earlier rec le
 
 /-- **Before the point, and only before it, the course is recoverable.** -/
 theorem NoReturnAt.recoverable_iff (point : NoReturnAt feasible keeps l N) {n : Nat} :
     Recoverable feasible keeps l n ↔ n < N :=
-  ⟨fun rec => match Nat.lt_or_ge n N with
-     | .inl lt => lt
-     | .inr ge => absurd (rec.earlier ge) point.1,
-   point.2 n⟩
+  Kernel.FiniteCounting.NoReturnAt.recoverable_iff point
 
 /-- The point of no return is one step. -/
 theorem NoReturnAt.unique {N' : Nat} (point : NoReturnAt feasible keeps l N)
     (point' : NoReturnAt feasible keeps l N') : N = N' :=
-  match Nat.lt_or_ge N N' with
-  | .inl lt => absurd (point'.2 N lt) point.1
-  | .inr ge => match Nat.lt_or_eq_of_le ge with
-    | .inl lt => absurd (point.2 N' lt) point'.1
-    | .inr same => same.symm
+  Kernel.FiniteCounting.NoReturnAt.unique point point'
 
 /-- **At the step before the point the courses part**: a feasible course agreeing with `l` up to
 that step keeps, and every feasible course agreeing with `l` up to the point does not. -/
 theorem NoReturnAt.parts (point : NoReturnAt feasible keeps l (N + 1)) :
     (∃ l', feasible l' ∧ AgreeUpTo l' l N ∧ keeps l') ∧
       ∀ l', feasible l' → AgreeUpTo l' l (N + 1) → ¬ keeps l' :=
-  ⟨point.2 N (Nat.lt_succ_self N), fun l' fe agree keep => point.1 ⟨l', fe, agree, keep⟩⟩
+  Kernel.FiniteCounting.NoReturnAt.parts point
 
 /-- **A point of no return exists where recoverability is decided at each step and fails at
 some.** -/
 theorem noReturnAt_of_past (decided : ∀ n, Recoverable feasible keeps l n ∨
       ¬ Recoverable feasible keeps l n) {n : Nat} (past : ¬ Recoverable feasible keeps l n) :
     ∃ N, N ≤ n ∧ NoReturnAt feasible keeps l N :=
-  match first_of_decided decided n with
-  | .inl all => absurd (all n (Nat.le_refl n)) past
-  | .inr ⟨m, le, fails, before⟩ => ⟨m, le, fails, before⟩
+  Kernel.FiniteCounting.noReturnAt_of_past decided past
 
 end NoReturn
 

@@ -1,4 +1,5 @@
 import Becoming.Courses
+import Becoming.LegacyPrelude
 
 /-!
 # Copy courses: the laws of copying on the courses and runs of its processes

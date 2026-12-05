@@ -33,7 +33,7 @@
 {"name": "Becoming.WayUnderARule.course_one_rule", "uses": []}
 {"name": "Becoming.WayUnderARule.ends_iff_unmet", "uses": ["Becoming.Law.stepWhile_unending_iff", "Becoming.WayUnderARule.tested_lasts", "Becoming.WayUnderARule.tested_or_ends"]}
 {"name": "Becoming.WayUnderARule.favours_while_met", "uses": ["Becoming.WayUnderARule.locked_while_met"]}
-{"name": "Becoming.WayUnderARule.first_tested", "uses": ["Becoming.WayUnderARule.tested_or_not", "Becoming.first_of_decided"]}
+{"name": "Becoming.WayUnderARule.first_tested", "uses": ["Becoming.WayUnderARule.tested_or_not"]}
 {"name": "Becoming.WayUnderARule.first_tested_or_ends", "uses": ["Becoming.WayUnderARule.first_tested", "Becoming.WayUnderARule.tested_or_ends"]}
 {"name": "Becoming.WayUnderARule.goes_one_rule", "uses": ["Becoming.WayUnderARule.course_one_rule"]}
 {"name": "Becoming.WayUnderARule.goes_upto", "uses": []}
@@ -60,6 +60,6 @@
 {"name": "Becoming.WayUnderARule.tested_or_not", "uses": ["Becoming.WayUnderARule.holds_or_not"]}
 {"name": "Becoming.WayUnderARule.unending_iff_tested", "uses": ["Becoming.Law.stepWhile_unending_iff", "Becoming.WayUnderARule.tested_lasts", "Becoming.WayUnderARule.tested_or_ends"]}
 {"name": "Becoming.WayUnderARule.unmet_before_tested", "uses": ["Becoming.WayUnderARule.unmet_before_unfavoured"]}
-{"name": "Becoming.WayUnderARule.unmet_before_unfavoured", "uses": ["Becoming.WayUnderARule.favours_while_met", "Becoming.WayUnderARule.met_or_unmet", "Becoming.first_of_decided"]}
+{"name": "Becoming.WayUnderARule.unmet_before_unfavoured", "uses": ["Becoming.WayUnderARule.favours_while_met", "Becoming.WayUnderARule.met_or_unmet"]}
 {"name": "Becoming.WayUnderARule.way_one_rule", "uses": ["Becoming.WayUnderARule.course_one_rule"]}
 {"name": "Becoming.WayUnderARule.within_along", "uses": []}

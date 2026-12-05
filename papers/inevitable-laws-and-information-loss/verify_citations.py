@@ -2,7 +2,7 @@
 """-O-safe citation & Lean-receipt verifier for CFP3 (`papers/inevitable-laws-and-information-loss`).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
-Verifies all 51 anchored theorems (`L1.1`–`L6.9`) cited in `paper-en.md` §7.2 against:
+Verifies all 50 anchored theorems (`L1.1`–`L6.9`) cited in `paper-en.md` §7.2 against:
 1. `inevitable-laws-verification.json`: status == passed, `python_optimize == True`,
    `headline_contracts_verified == True`, `frozen_paths_checked_untouched == True`,
    `tampers_checked == True`, live SHA-256 of ALL 3 `checker_files` (`check_inevitable_laws.py`,
@@ -14,7 +14,7 @@ Verifies all 51 anchored theorems (`L1.1`–`L6.9`) cited in `paper-en.md` §7.2
    `where`, skipping nested `let ... :=`; full elaborated types including section binders and
    bundle-field projections are independently locked in `HeadlineContracts.lean`), and zero
    forbidden tokens outside comments;
-3. `paper-en.md` §7.2 Audit Ledger: exact 51 unique IDs (`L1.1`–`L6.9`) & 51 unique theorem names
+3. `paper-en.md` §7.2 Audit Ledger: exact 50 unique IDs (`L1.1`–`L6.9`) & 50 unique theorem names
    matching `citations.json` 1-to-1, exact target `.lean#L<line>` link resolving to the expected
    module file, exact axiom label (`[]` or `Std k`), exact 12-char module SHA-256 prefix, exact
    reviewed `claim` text in the final column, and existence of companion files (`README.md`,
@@ -67,7 +67,7 @@ EXPECTED_IDS: tuple[str, ...] = (
     "L2.1", "L2.2", "L2.3", "L2.4", "L2.5", "L2.6", "L2.7", "L2.8",
     "L3.1", "L3.2", "L3.3", "L3.4", "L3.5", "L3.6", "L3.7", "L3.8", "L3.9",
     "L4.1", "L4.2", "L4.3", "L4.4", "L4.5", "L4.6", "L4.7", "L4.8",
-    "L5.1", "L5.2", "L5.3", "L5.4", "L5.5", "L5.6", "L5.7", "L5.8", "L5.9",
+    "L5.1", "L5.2", "L5.3", "L5.4", "L5.5", "L5.6", "L5.7", "L5.8",
     "L6.1", "L6.2", "L6.3", "L6.4", "L6.5", "L6.6", "L6.7", "L6.8", "L6.9",
 )
 

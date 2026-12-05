@@ -115,25 +115,28 @@ GRANDFATHERED_UNDERSCORE_PREMISES: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/ScopeDynamics.lean", "Becoming.ScopeDynamics.scopeLaw_admits_rival"),
     ("becoming/Becoming/UnifiedDrawdown.lean", "Becoming.UnifiedDrawdown.sampled_deadline_impossibility"),
     ("becoming/Becoming/UnifiedDrawdown.lean", "Becoming.UnifiedDrawdown.sampled_recovery_hides_fragility"),
-    ("generative-viability/GenerativeViability/HoldBeforeSteering.lean", "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l2_macro_refinement_flow_wall"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l3_commuting_widens_via_ordered_spec"),
-    ("generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean", "GenerativeViability.l3_parametric_commuting_vs_pauli_wall"),
     ("moving-feature-cone/MovingFeatureCone.lean", "Becoming.MovingFeatureCone.intra_boundary_or_osc"),
-    ("multi-level-codes/MultiLevelCodes/Dynamics.lean", "MultiLevelCodes.Dynamics.probed_cs_step_gap_ge"),
-    ("multi-level-codes/MultiLevelCodes/Dynamics.lean", "MultiLevelCodes.Dynamics.probed_global_truthful_iff"),
-    ("observational-fidelity/ObservationalFidelity.lean", "ObservationalFidelity.tvDist_pushKernel_dobrushin_step"),
-    ("open-frontier/OpenFrontier/AsymmetricZhige.lean", "OpenFrontier.AsymmetricZhige.interdependence_restores_deterrence_below_asymmetry_horizon"),
-    ("open-frontier/OpenFrontier/EvolvingCertificates.lean", "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach"),
-    ("open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean", "OpenFrontier.InfiniteDimAndRecovery.petzBayesRecovery_fixes_prior"),
-    ("open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean", "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound"),
-    ("overlapping-boundaries/OverlappingBoundaries/Core.lean", "OverlappingBoundaries.blind_sustenance_overlap_ends_both"),
-    ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy"),
+    ("observational-channels/ObservationalChannels/ObservationalFidelity.lean", "ObservationalFidelity.tvDist_pushKernel_dobrushin_step"),
     ("probabilistic-learning/ProbabilisticLearning/Hedge.lean", "ProbabilisticLearning.Hedge.finite_log_moment_le"),
     ("quantitative-transfer/QuantitativeTransfer.lean", "QuantitativeTransfer.aliased_anchor_breaks_panel_sd_with_zero_youdenJ"),
     ("resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean", "ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_kraus_apply"),
     ("umegaki-dpi/UmegakiDPI/Core.lean", "UmegakiDPI.supportLe_of_le_smul"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean", "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit"),
+    ("daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean", "CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack"),
+    ("daoli-grammar/DaoliGrammar/Empirical/CrossTurnProvenance.lean", "CognitiveEmpiricalFoundations.pure_provenance_dominates_brittle_lexical_gate"),
+    ("daoli-grammar/DaoliGrammar/Empirical/SemanticBinding.lean", "CognitiveEmpiricalFoundations.not_faithful_of_syntax"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall1"),
+    ("daoli-grammar/DaoliGrammar/LiveCognition.lean", "CognitiveGrammar.live_revision_preserves_firewall2"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.hasType_valid_eff"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaintLattice.lean", "DaoliUCIC.TaintEffect.substEffVars_monotone"),
+})
+
+# Shrinking ratchet for pre-LU1 landed standalone CGG2 Firewall-2 stubs folded into root by LU1 (named cleanup debt for LR1/LR2; 0 new allowed).
+GRANDFATHERED_EMPTY_FIREWALL2: frozenset[tuple[str, str]] = frozenset({
+    ("daoli-grammar/DaoliGrammar/PhaseSplits.lean", "CognitiveSubstrate.v_closed_not_entails"),
+    ("daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean", "HostBridge.host_bridge_preserves_firewall2"),
 })
 
 # After fixing signature termination at pattern-match clauses, the ratchet covers exactly 179 live theorems.
@@ -303,15 +306,14 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("becoming/Becoming/WayUnderARule.lean", "Becoming.WayUnderARule.NeedTwentySix.course_values"),
     ("becoming/Becoming/Weightings.lean", "Becoming.Weighting.mixed_either_way"),
     ("becoming/Becoming/WorldRepresentation.lean", "Becoming.World.amounts_decided"),
-    ("constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean", "ConstructiveSynthesis.ReflectiveCapture.lawvere_self_refining_unfolding_never_closes"),
+    ("computational-arrow/ComputationalArrow/CausalAsymmetry.lean", "ComputationalArrow.CausalAsymmetry.static_collapse_compatible_with_open_unfolding"),
     ("constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean", "ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness"),
     ("daoli-l2/WisdomFirewallBifurcation.lean", "WisdomFirewallBifurcation.ji_xiong_hui_lin_lattice"),
-    ("generative-viability/GenerativeViability/HoldBeforeSteering.lean", "GenerativeViability.inhibitory_hold_joins_heldForReading"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.situational_awareness_competing_clocks_and_blindspot"),
     ("human-ai-colearning/HumanAICoLearning/Core.lean", "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations"),
     ("immanent-chain/ImmanentChainDynamics.lean", "«通链定量».«深层透传与退化崩塌二分»"),
-    ("layer-joins/LayerJoins/ClosedCones.lean", "LayerJoins.boundedStates_needed"),
+    ("operational-space/OperationalSpace/Cones/ClosedCones.lean", "OperationalSpace.Cones.boundedStates_needed"),
     ("multi-level-codes/MultiLevelCodes/Learning.lean", "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever"),
     ("overlapping-boundaries/OverlappingBoundaries/Core.lean", "OverlappingBoundaries.relative_position_trap_vs_absolute_viability"),
     ("overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean", "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis"),
@@ -327,6 +329,12 @@ GRANDFATHERED_TUPLE_CONJUNCTIONS: frozenset[tuple[str, str]] = frozenset({
     ("projection-audit/ProjectionAudit.lean", "ProjectionAudit.projection_audit_master_witnesses"),
     ("projection-audit/ProjectionAudit/SeamAndTurn.lean", "ProjectionAudit.seamLeak_compatible_with_verbal_match"),
     ("societal-allostasis/SocietalAllostasisCore.lean", "SocietalAllostasis.nested_three_scale_necessity_separation"),
+    # Pre-LU1 landed standalone packages folded into root lakefile.toml by LU1 (named cleanup debt for LR1/LR2; 0 new allowed):
+    ("daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean", "CognitiveGrammarAlignment.rt02_virtuous_facade_witness"),
+    ("daoli-grammar/DaoliGrammar/FormalChinese/Master.lean", "FormalChineseContract.exported_showcases_all_verified_and_safe"),
+    ("daoli-ucic-metatheory/DaoliUCIC/Consistency.lean", "DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound"),
+    ("daoli-ucic-metatheory/DaoliUCIC/NonInterference.lean", "DaoliUCIC.NonInterferenceWitnesses.erased_prop_argument_taint_caught"),
+    ("daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean", "DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion"),
 })
 
 # Shrinking ratchet for pre-LR0-landing modules whose frozen receipts lack a full admission card.
@@ -339,9 +347,9 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "CausalFlowPhysics",
     "CausalSpaceProjection",
     "CognitiveAttractors",
+    "DaoliUCIC",
     "EvolutionaryWay",
     "FiniteProbKrylov",
-    "GenerativeViability",
     "ImmanentChain",
     "InevitableLaws",
     "InterconnectedBecoming",
@@ -365,11 +373,7 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "LayerJoins.SharpCompatibility",
     "LayerJoins.SureSafety",
     "MovingFeatureCone",
-    "OpenConcern",
-    "OpenOntology",
     "ProbabilisticLearning.UpdatesKeepFree",
-    "ResourceSpectrum",
-    "ScaleIrreducibility",
     "SocietalAllostasis",
 })
 
@@ -829,10 +833,18 @@ class AntiDriftLiveGatesTests(unittest.TestCase):
 
     def test_gate3a_no_empty_firewall2_witnesses(self) -> None:
         hits = find_empty_firewall2(self.theorems)
+        found = {(rel, name) for rel, _line, name in hits}
+        new_offenders = [h for h in hits if (h[0], h[2]) not in GRANDFATHERED_EMPTY_FIREWALL2]
+        stale_entries = sorted(GRANDFATHERED_EMPTY_FIREWALL2 - found)
         self.assertEqual(
-            hits,
+            new_offenders,
             [],
-            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {hits}",
+            f"Gate 3a violation — empty Firewall-2 witness quantifying only over primitives: {new_offenders}",
+        )
+        self.assertEqual(
+            stale_entries,
+            [],
+            f"Gate 3a ratchet — remove fixed entries from GRANDFATHERED_EMPTY_FIREWALL2: {stale_entries}",
         )
 
     def test_gate3b_no_new_pure_tuple_conjunction_master_theorems(self) -> None:

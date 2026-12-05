@@ -205,6 +205,19 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
+    'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
+                                   LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
+                                   LEAN + '/compiler-target/check_compiler_target.py',
+                                   '?' + LEAN + '/compiler-target/**', 'daoli-wasm/**', DATA + 'daoli-glyph-dag.json',
+                                   LEAN + '/daoli-l2/DaoliNativeKernel.lean',
+                                   LEAN + '/daoli-l2/DaoliNativePeriphery.lean',
+                                   LEAN + '/daoli-l2/check_daoli_native.py',
+                                   BECOMING + '/Becoming/Kernel/**',
+                                   LEAN + '/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean',
+                                   LEAN + '/seeing-the-way/**',
+                                   LEAN + '/operational-space/**',
+                                   LEAN + '/umegaki-dpi/**',
+                                   LEAN + '/symbolic-flow/**'),
     'test_atlas': (),
     'test_anti_drift_gates': (LEAN + '/lakefile.toml', LEAN + '/periphery-manifest.json',
                               LEAN + '/*/*verification.json', LEAN + '/**/*.lean', LEAN + '/**/check_*.py'),

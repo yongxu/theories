@@ -178,7 +178,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/check_becoming_reals.py",
       "role": "integration",
-      "sha256": "f5a9f7f941503d62fc11bb54b6987a2444c4680c2cce9c843ac9e9878fa86914"
+      "sha256": "5e702c9fd4a5ac003e6eac8e064e83e74d66cc73ba8776657341035fedf9317a"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
@@ -188,7 +188,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json",
       "role": "receipt",
-      "sha256": "391a379e6c9bc6942132016ba5914ad9b0adf32c49fe0697df7dbf71d2f75aa7",
+      "sha256": "a9853bb75f8bc5d507e97d530706a363b0193043ed1a5420566f765e886b9521",
       "declarations": []
     }
   ],

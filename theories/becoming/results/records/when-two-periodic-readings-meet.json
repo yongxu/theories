@@ -134,7 +134,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
-      "sha256": "28c81e64ebed6e1d5c3a27293fc65c2ada51fd4cf96ca533b12a74da97bc2a6d",
+      "sha256": "eecdd69756a6dc7c36200aa521fd3f74325087d628c52e61fd347d17823eb628",
       "declarations": [
         "Becoming.TwoCycles.phases_meet_iff",
         "Becoming.TwoCycles.same_phases_iff_same_mod_lcm",
@@ -153,7 +153,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
-      "sha256": "158b265796c3b438d8331633057b6f978e11f966f0c3a3f6cc44b434a25a0ca4",
+      "sha256": "ffccff9416a827b27f2b755329913e74528f5dbf218717e052e7d4d5cf5c1c3e",
       "declarations": [
         "Becoming.CoreHelpers.div_mod_decomp",
         "Becoming.CoreHelpers.div_mul_add_rem",
@@ -166,7 +166,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
       "declarations": [
         "Becoming.add_mul_split",
         "Becoming.exists_add_of_le",
@@ -179,11 +179,8 @@
     {
       "role": "statement",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
-      "sha256": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
-      "declarations": [
-        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
-        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap"
-      ]
+      "sha256": "18786a10fe70f945db569126eafaca808b4816d9dd53268517a18257b7f02abe",
+      "declarations": []
     },
     {
       "role": "provenance",
@@ -198,8 +195,17 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from",
+        "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap"
+      ],
+      "sha256": "0921c02056c15959746508c2d50f50606f2de00c333668d0374e247fa60438d5"
     }
   ],
   "history": [
@@ -214,6 +220,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30B, row WT): installed from lean/L5/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s); updated 2 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "proof_bindings": [
@@ -237,7 +246,14 @@
       "sha256_pointer": "/source_sha256/Becoming.Prelude",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PinwheelTwoThree",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
-  "reviewed_at_utc": "2026-11-30T06:37:45+00:00"
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00"
 }

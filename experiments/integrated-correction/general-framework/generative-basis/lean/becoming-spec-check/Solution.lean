@@ -11,6 +11,7 @@ import Becoming.Assurance
 import Becoming.GuardHorizon
 import Becoming.Significance
 import Becoming.OplaxHistory
+import Becoming.RelSpanWitnesses
 import Becoming.DoubleKernel
 import Becoming.MasterSpine
 import EncounterEntry

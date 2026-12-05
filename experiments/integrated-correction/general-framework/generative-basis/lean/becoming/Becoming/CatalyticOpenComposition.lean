@@ -1,5 +1,6 @@
 import Becoming.CatalyticBlockViability
 import Becoming.OpenLaxComposition
+import Becoming.DissipativeOpenWitnesses
 
 /-!
 # Coupled Open-Component Stride ≥ 2 Catalytic Composition (`Becoming.CatalyticOpenComposition`)
@@ -87,17 +88,17 @@ def coupledScalePair {V : Type u} {M : DissipativeOpen.OrderedScale V}
   step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
   out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
   storage p := M.add (D₁.storage p.1) (D₂.storage p.2)
-  draw u y := M.add (D₁.draw u.1 y.1) (D₂.draw u.2 y.2)
-  supply u y := M.add (D₁.supply u.1 y.1) (D₂.supply u.2 y.2)
+  inRate u y := M.add (D₁.inRate u.1 y.1) (D₂.inRate u.2 y.2)
+  outRate u y := M.add (D₁.outRate u.1 y.1) (D₂.outRate u.2 y.2)
   dissipative p u p' hStep :=
     M.le_trans
       (M.le_of_eq (hI (D₁.storage p'.1) (D₂.storage p'.2)
-        (D₁.supply u.1 (D₁.out p.1 u.1)) (D₂.supply u.2 (D₂.out p.2 u.2))))
+        (D₁.outRate u.1 (D₁.out p.1 u.1)) (D₂.outRate u.2 (D₂.out p.2 u.2))))
       (M.le_trans
         (M.add_le_add (D₁.dissipative p.1 u.1 p'.1 hStep.1)
           (D₂.dissipative p.2 u.2 p'.2 hStep.2))
-        (M.le_of_eq (hI (D₁.storage p.1) (D₁.draw u.1 (D₁.out p.1 u.1))
-          (D₂.storage p.2) (D₂.draw u.2 (D₂.out p.2 u.2)))))
+        (M.le_of_eq (hI (D₁.storage p.1) (D₁.inRate u.1 (D₁.out p.1 u.1))
+          (D₂.storage p.2) (D₂.inRate u.2 (D₂.out p.2 u.2)))))
 
 /-- Network pairing a shared substrate `DX` (`none`) with two open components `D₁` (`some false`)
 and `D₂` (`some true`). -/
@@ -115,14 +116,14 @@ def coupledOpenNetwork {V : Type u} {M : DissipativeOpen.OrderedScale V}
     | none => DX.storage p.1
     | some false => D₁.storage p.2.1
     | some true => D₂.storage p.2.2
-  draw j p u := match j with
-    | none => DX.draw u.1 (DX.out p.1 u.1)
-    | some false => D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)
-    | some true => D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)
-  supply j p u := match j with
-    | none => DX.supply u.1 (DX.out p.1 u.1)
-    | some false => D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)
-    | some true => D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)
+  inRate j p u := match j with
+    | none => DX.inRate u.1 (DX.out p.1 u.1)
+    | some false => D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)
+    | some true => D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)
+  outRate j p u := match j with
+    | none => DX.outRate u.1 (DX.out p.1 u.1)
+    | some false => D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)
+    | some true => D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2)
   dissipative j _ p u p' h := match j with
     | none => DX.dissipative p.1 u.1 p'.1 h.1
     | some false => D₁.dissipative p.2.1 u.2.1 p'.2.1 h.2.1
@@ -160,12 +161,12 @@ def listInputSum {V : Type u} (M : DissipativeOpen.OrderedScale V) {α U : Type}
 theorem listDissipative_supply_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (hI : DissipativeOpen.Interchange M) {α S U Y : Type}
     (D : α → DiscreteDissipative V M S U Y) (s : α → U → V)
-    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).supply u ((D i).out x u))) :
+    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).outRate u ((D i).out x u))) :
     ∀ (tail : List α) (head : α) (x : OpenComposition.ListCarrier S tail)
       (u : OpenComposition.ListCarrier U tail) (x' : OpenComposition.ListCarrier S tail),
       (listDissipative hI D head tail).step x u x' →
       M.le (listInputSum M s head tail u)
-        ((listDissipative hI D head tail).supply u ((listDissipative hI D head tail).out x u))
+        ((listDissipative hI D head tail).outRate u ((listDissipative hI D head tail).out x u))
   | [], head, x, u, x', hStep => hs head x u x' hStep
   | next :: rest, head, x, u, x', ⟨hHead, hRest⟩ =>
     M.add_le_add (hs head x.1 u.1 x'.1 hHead)
@@ -174,11 +175,11 @@ theorem listDissipative_supply_le {V : Type u} {M : DissipativeOpen.OrderedScale
 theorem listDissipative_draw_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (hI : DissipativeOpen.Interchange M) {α S U Y : Type}
     (D : α → DiscreteDissipative V M S U Y) (d : α → U → V)
-    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).draw u ((D i).out x u)) (d i u)) :
+    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).inRate u ((D i).out x u)) (d i u)) :
     ∀ (tail : List α) (head : α) (x : OpenComposition.ListCarrier S tail)
       (u : OpenComposition.ListCarrier U tail) (x' : OpenComposition.ListCarrier S tail),
       (listDissipative hI D head tail).step x u x' →
-      M.le ((listDissipative hI D head tail).draw u ((listDissipative hI D head tail).out x u))
+      M.le ((listDissipative hI D head tail).inRate u ((listDissipative hI D head tail).out x u))
         (listInputSum M d head tail u)
   | [], head, x, u, x', hStep => hd head x u x' hStep
   | next :: rest, head, x, u, x', ⟨hHead, hRest⟩ =>
@@ -208,19 +209,19 @@ theorem coupled_pooled_supply_le {V : Type u} {M : DissipativeOpen.OrderedScale 
     {Allowed : (X₀ × (X₁ × X₂)) → (U₀ × (U₁ × U₂)) → Prop}
     {s₀ : U₀ → V} {s₁ : U₁ → V} {s₂ : U₂ → V}
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+      M.le (s₀ u.1) (DX.outRate u.1 (DX.out p.1 u.1)))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+      M.le (s₁ u.2.1) (D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2))) :
+      M.le (s₂ u.2.2) (D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2))) :
     ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
       M.le (M.add (s₀ u.1) (M.add (s₁ u.2.1) (s₂ u.2.2)))
-        (((coupledOpenNetwork DX D₁ D₂).pooled hI).supply u
+        (((coupledOpenNetwork DX D₁ D₂).pooled hI).outRate u
           (((coupledOpenNetwork DX D₁ D₂).pooled hI).out p u)) :=
   fun p u p' h =>
     M.le_trans (M.add_le_add (hs₀ p u p' h) (M.add_le_add (hs₁ p u p' h) (hs₂ p u p' h)))
       (M.le_of_eq (sum_three_eq none (some false) (some true)
-        (fun j => (coupledOpenNetwork DX D₁ D₂).supply j p u)).symm)
+        (fun j => (coupledOpenNetwork DX D₁ D₂).outRate j p u)).symm)
 
 theorem coupled_pooled_draw_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (hI : DissipativeOpen.Interchange M)
@@ -233,19 +234,19 @@ theorem coupled_pooled_draw_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     {Allowed : (X₀ × (X₁ × X₂)) → (U₀ × (U₁ × U₂)) → Prop}
     {d₀ : U₀ → V} {d₁ : U₁ → V} {d₂ : U₂ → V}
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+      M.le (DX.inRate u.1 (DX.out p.1 u.1)) (d₀ u.1))
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+      M.le (D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2)) :
+      M.le (D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2)) :
     ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (((coupledOpenNetwork DX D₁ D₂).pooled hI).draw u
+      M.le (((coupledOpenNetwork DX D₁ D₂).pooled hI).inRate u
           (((coupledOpenNetwork DX D₁ D₂).pooled hI).out p u))
         (M.add (d₀ u.1) (M.add (d₁ u.2.1) (d₂ u.2.2))) :=
   fun p u p' h =>
     M.le_trans
       (M.le_of_eq (sum_three_eq none (some false) (some true)
-        (fun j => (coupledOpenNetwork DX D₁ D₂).draw j p u)))
+        (fun j => (coupledOpenNetwork DX D₁ D₂).inRate j p u)))
       (M.add_le_add (hd₀ p u p' h) (M.add_le_add (hd₁ p u p' h) (hd₂ p u p' h)))
 
 theorem list_pooled_supply_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
@@ -255,18 +256,18 @@ theorem list_pooled_supply_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     {Allowed : (X₀ × OpenComposition.ListCarrier S tail) →
       (U₀ × OpenComposition.ListCarrier U tail) → Prop}
     {s₀ : U₀ → V} {s : α → U → V}
-    (hs₀ : ∀ x u x', DX.step x u x' → M.le (s₀ u) (DX.supply u (DX.out x u)))
-    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).supply u ((D i).out x u))) :
+    (hs₀ : ∀ x u x', DX.step x u x' → M.le (s₀ u) (DX.outRate u (DX.out x u)))
+    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).outRate u ((D i).out x u))) :
     ∀ p u p', ((listOpenNetwork hI DX D head tail).pooled hI |>.toProcess Allowed).step p u p' →
       M.le (M.add (s₀ u.1) (listInputSum M s head tail u.2))
-        (((listOpenNetwork hI DX D head tail).pooled hI).supply u
+        (((listOpenNetwork hI DX D head tail).pooled hI).outRate u
           (((listOpenNetwork hI DX D head tail).pooled hI).out p u)) :=
   fun p u p' h =>
     M.le_trans
       (M.add_le_add (hs₀ p.1 u.1 p'.1 h.2.1)
         (listDissipative_supply_le hI D s hs tail head p.2 u.2 p'.2 h.2.2))
       (M.le_of_eq (sum_two_eq false true
-        (fun j => (listOpenNetwork hI DX D head tail).supply j p u)).symm)
+        (fun j => (listOpenNetwork hI DX D head tail).outRate j p u)).symm)
 
 theorem list_pooled_draw_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (hI : DissipativeOpen.Interchange M) {α X₀ U₀ Y₀ S U Y : Type}
@@ -275,16 +276,16 @@ theorem list_pooled_draw_le {V : Type u} {M : DissipativeOpen.OrderedScale V}
     {Allowed : (X₀ × OpenComposition.ListCarrier S tail) →
       (U₀ × OpenComposition.ListCarrier U tail) → Prop}
     {d₀ : U₀ → V} {d : α → U → V}
-    (hd₀ : ∀ x u x', DX.step x u x' → M.le (DX.draw u (DX.out x u)) (d₀ u))
-    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).draw u ((D i).out x u)) (d i u)) :
+    (hd₀ : ∀ x u x', DX.step x u x' → M.le (DX.inRate u (DX.out x u)) (d₀ u))
+    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).inRate u ((D i).out x u)) (d i u)) :
     ∀ p u p', ((listOpenNetwork hI DX D head tail).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (((listOpenNetwork hI DX D head tail).pooled hI).draw u
+      M.le (((listOpenNetwork hI DX D head tail).pooled hI).inRate u
           (((listOpenNetwork hI DX D head tail).pooled hI).out p u))
         (M.add (d₀ u.1) (listInputSum M d head tail u.2)) :=
   fun p u p' h =>
     M.le_trans
       (M.le_of_eq (sum_two_eq false true
-        (fun j => (listOpenNetwork hI DX D head tail).draw j p u)))
+        (fun j => (listOpenNetwork hI DX D head tail).inRate j p u)))
       (M.add_le_add (hd₀ p.1 u.1 p'.1 h.2.1)
         (listDissipative_draw_le hI D d hd tail head p.2 u.2 p'.2 h.2.2))
 
@@ -305,17 +306,17 @@ theorem coupled_open_catalytic_block_return {V : Type u} {M : DissipativeOpen.Or
     (s₀ : U₀ → V) (s₁ : U₁ → V) (s₂ : U₂ → V)
     (d₀ : U₀ → V) (d₁ : U₁ → V) (d₂ : U₂ → V)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+      M.le (s₀ u.1) (DX.outRate u.1 (DX.out p.1 u.1)))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+      M.le (s₁ u.2.1) (D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)))
+      M.le (s₂ u.2.2) (D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2)))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+      M.le (DX.inRate u.1 (DX.out p.1 u.1)) (d₀ u.1))
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+      M.le (D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
+      M.le (D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
     {p p' : X₀ × (X₁ × X₂)} {w : List (U₀ × (U₁ × U₂))}
     (hTr : Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p w p')
     (hReturn :
@@ -346,17 +347,17 @@ theorem coupled_open_catalytic_block_excursion {V : Type u} {M : DissipativeOpen
     (s₀ : U₀ → V) (s₁ : U₁ → V) (s₂ : U₂ → V)
     (d₀ : U₀ → V) (d₁ : U₁ → V) (d₂ : U₂ → V)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+      M.le (s₀ u.1) (DX.outRate u.1 (DX.out p.1 u.1)))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+      M.le (s₁ u.2.1) (D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)))
+      M.le (s₂ u.2.2) (D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2)))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+      M.le (DX.inRate u.1 (DX.out p.1 u.1)) (d₀ u.1))
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+      M.le (D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
+      M.le (D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
     {B : V} {p u : X₀ × (X₁ × X₂)} {w : List (U₀ × (U₁ × U₂))}
     (hTr : Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p w u)
     (hBorrow :
@@ -394,17 +395,17 @@ theorem coupled_open_catalytic_gfp_viability {V : Type u} {M : DissipativeOpen.O
     (s₀ : U₀ → V) (s₁ : U₁ → V) (s₂ : U₂ → V)
     (d₀ : U₀ → V) (d₁ : U₁ → V) (d₂ : U₂ → V)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+      M.le (s₀ u.1) (DX.outRate u.1 (DX.out p.1 u.1)))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+      M.le (s₁ u.2.1) (D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)))
+      M.le (s₂ u.2.2) (D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2)))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+      M.le (DX.inRate u.1 (DX.out p.1 u.1)) (d₀ u.1))
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+      M.le (D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
+      M.le (D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
     (R B : V)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p₀ w p' →
@@ -449,17 +450,17 @@ theorem coupled_open_catalytic_stride_ge_two_gfp_viability
     (s₀ : U₀ → V) (s₁ : U₁ → V) (s₂ : U₂ → V)
     (d₀ : U₀ → V) (d₁ : U₁ → V) (d₂ : U₂ → V)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+      M.le (s₀ u.1) (DX.outRate u.1 (DX.out p.1 u.1)))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+      M.le (s₁ u.2.1) (D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1)))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)))
+      M.le (s₂ u.2.2) (D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2)))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+      M.le (DX.inRate u.1 (DX.out p.1 u.1)) (d₀ u.1))
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+      M.le (D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
-      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
+      M.le (D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
     (R B : V)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p₀ w p' →
@@ -498,10 +499,10 @@ theorem list_open_catalytic_gfp_viability {V : Type u} {M : DissipativeOpen.Orde
       ((listOpenNetwork hI DX D head tail).pooled hI |>.toProcess Allowed).step p u p' →
       Epoch (t + 1) p')
     (s₀ : U₀ → V) (d₀ : U₀ → V) (s d : α → U → V)
-    (hs₀ : ∀ x u x', DX.step x u x' → M.le (s₀ u) (DX.supply u (DX.out x u)))
-    (hd₀ : ∀ x u x', DX.step x u x' → M.le (DX.draw u (DX.out x u)) (d₀ u))
-    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).supply u ((D i).out x u)))
-    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).draw u ((D i).out x u)) (d i u))
+    (hs₀ : ∀ x u x', DX.step x u x' → M.le (s₀ u) (DX.outRate u (DX.out x u)))
+    (hd₀ : ∀ x u x', DX.step x u x' → M.le (DX.inRate u (DX.out x u)) (d₀ u))
+    (hs : ∀ i x u x', (D i).step x u x' → M.le (s i u) ((D i).outRate u ((D i).out x u)))
+    (hd : ∀ i x u x', (D i).step x u x' → M.le ((D i).inRate u ((D i).out x u)) (d i u))
     (R B : V)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((listOpenNetwork hI DX D head tail).pooled hI |>.toProcess Allowed) p₀ w p' →
@@ -541,8 +542,8 @@ def catalytic_to_pathLaxSim {X : Type v} {U : Type w} {Y : Type z} {Q : Type} {B
     (Epoch : Nat → X → Prop)
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → Nat)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.supply u (D.out x u))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.draw u (D.out x u) ≤ d u)
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.outRate u (D.out x u))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.inRate u (D.out x u) ≤ d u)
     (B : Nat)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' →
@@ -634,8 +635,8 @@ theorem catalytic_path_kernel
     (Epoch : Nat → X → Prop)
     (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
     (s d : U → Nat)
-    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.supply u (D.out x u))
-    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.draw u (D.out x u) ≤ d u)
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → s u ≤ D.outRate u (D.out x u))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → D.inRate u (D.out x u) ≤ d u)
     (B B_mid R : Nat)
     (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
       Trace (D.toProcess Allowed) x₀ w x' →
@@ -694,17 +695,17 @@ def coupled_catalytic_to_pathLaxSim
     (s₀ : U₀ → Nat) (s₁ : U₁ → Nat) (s₂ : U₂ → Nat)
     (d₀ : U₀ → Nat) (d₁ : U₁ → Nat) (d₂ : U₂ → Nat)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₀ u.1 ≤ DX.supply u.1 (DX.out p.1 u.1))
+      s₀ u.1 ≤ DX.outRate u.1 (DX.out p.1 u.1))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₁ u.2.1 ≤ D₁.supply u.2.1 (D₁.out p.2.1 u.2.1))
+      s₁ u.2.1 ≤ D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₂ u.2.2 ≤ D₂.supply u.2.2 (D₂.out p.2.2 u.2.2))
+      s₂ u.2.2 ≤ D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      DX.draw u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
+      DX.inRate u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₁.draw u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
+      D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₂.draw u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
+      D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
     (B : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed) p₀ w p' →
@@ -755,17 +756,17 @@ theorem coupled_catalytic_path_kernel
     (s₀ : U₀ → Nat) (s₁ : U₁ → Nat) (s₂ : U₂ → Nat)
     (d₀ : U₀ → Nat) (d₁ : U₁ → Nat) (d₂ : U₂ → Nat)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₀ u.1 ≤ DX.supply u.1 (DX.out p.1 u.1))
+      s₀ u.1 ≤ DX.outRate u.1 (DX.out p.1 u.1))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₁ u.2.1 ≤ D₁.supply u.2.1 (D₁.out p.2.1 u.2.1))
+      s₁ u.2.1 ≤ D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₂ u.2.2 ≤ D₂.supply u.2.2 (D₂.out p.2.2 u.2.2))
+      s₂ u.2.2 ≤ D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      DX.draw u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
+      DX.inRate u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₁.draw u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
+      D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₂.draw u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
+      D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
     (B B_mid R : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed) p₀ w p' →
@@ -825,17 +826,17 @@ def coupled_catalytic_to_laxSim
     (s₀ : U₀ → Nat) (s₁ : U₁ → Nat) (s₂ : U₂ → Nat)
     (d₀ : U₀ → Nat) (d₁ : U₁ → Nat) (d₂ : U₂ → Nat)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₀ u.1 ≤ DX.supply u.1 (DX.out p.1 u.1))
+      s₀ u.1 ≤ DX.outRate u.1 (DX.out p.1 u.1))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₁ u.2.1 ≤ D₁.supply u.2.1 (D₁.out p.2.1 u.2.1))
+      s₁ u.2.1 ≤ D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₂ u.2.2 ≤ D₂.supply u.2.2 (D₂.out p.2.2 u.2.2))
+      s₂ u.2.2 ≤ D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      DX.draw u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
+      DX.inRate u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₁.draw u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
+      D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₂.draw u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
+      D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
     (B : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed) p₀ w p' →
@@ -894,17 +895,17 @@ theorem coupled_catalytic_lax_kernel
     (s₀ : U₀ → Nat) (s₁ : U₁ → Nat) (s₂ : U₂ → Nat)
     (d₀ : U₀ → Nat) (d₁ : U₁ → Nat) (d₂ : U₂ → Nat)
     (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₀ u.1 ≤ DX.supply u.1 (DX.out p.1 u.1))
+      s₀ u.1 ≤ DX.outRate u.1 (DX.out p.1 u.1))
     (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₁ u.2.1 ≤ D₁.supply u.2.1 (D₁.out p.2.1 u.2.1))
+      s₁ u.2.1 ≤ D₁.outRate u.2.1 (D₁.out p.2.1 u.2.1))
     (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      s₂ u.2.2 ≤ D₂.supply u.2.2 (D₂.out p.2.2 u.2.2))
+      s₂ u.2.2 ≤ D₂.outRate u.2.2 (D₂.out p.2.2 u.2.2))
     (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      DX.draw u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
+      DX.inRate u.1 (DX.out p.1 u.1) ≤ d₀ u.1)
     (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₁.draw u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
+      D₁.inRate u.2.1 (D₁.out p.2.1 u.2.1) ≤ d₁ u.2.1)
     (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
-      D₂.draw u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
+      D₂.inRate u.2.2 (D₂.out p.2.2 u.2.2) ≤ d₂ u.2.2)
     (B R : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed) p₀ w p' →
@@ -966,10 +967,10 @@ def list_catalytic_to_pathLaxSim
         DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
       Epoch (t + 1) p')
     (s₀ d₀ : U₀ → Nat) (s d : α → U → Nat)
-    (hs₀ : ∀ x u x', DX.step x u x' → s₀ u ≤ DX.supply u (DX.out x u))
-    (hd₀ : ∀ x u x', DX.step x u x' → DX.draw u (DX.out x u) ≤ d₀ u)
-    (hs : ∀ i x u x', (D i).step x u x' → s i u ≤ (D i).supply u ((D i).out x u))
-    (hd : ∀ i x u x', (D i).step x u x' → (D i).draw u ((D i).out x u) ≤ d i u)
+    (hs₀ : ∀ x u x', DX.step x u x' → s₀ u ≤ DX.outRate u (DX.out x u))
+    (hd₀ : ∀ x u x', DX.step x u x' → DX.inRate u (DX.out x u) ≤ d₀ u)
+    (hs : ∀ i x u x', (D i).step x u x' → s i u ≤ (D i).outRate u ((D i).out x u))
+    (hd : ∀ i x u x', (D i).step x u x' → (D i).inRate u ((D i).out x u) ≤ d i u)
     (B : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((listOpenNetwork DissipativeOpen.natOrderedScale_interchange DX D head tail).pooled
@@ -1032,10 +1033,10 @@ theorem list_catalytic_path_kernel
         DissipativeOpen.natOrderedScale_interchange |>.toProcess Allowed).step p u p' →
       Epoch (t + 1) p')
     (s₀ d₀ : U₀ → Nat) (s d : α → U → Nat)
-    (hs₀ : ∀ x u x', DX.step x u x' → s₀ u ≤ DX.supply u (DX.out x u))
-    (hd₀ : ∀ x u x', DX.step x u x' → DX.draw u (DX.out x u) ≤ d₀ u)
-    (hs : ∀ i x u x', (D i).step x u x' → s i u ≤ (D i).supply u ((D i).out x u))
-    (hd : ∀ i x u x', (D i).step x u x' → (D i).draw u ((D i).out x u) ≤ d i u)
+    (hs₀ : ∀ x u x', DX.step x u x' → s₀ u ≤ DX.outRate u (DX.out x u))
+    (hd₀ : ∀ x u x', DX.step x u x' → DX.inRate u (DX.out x u) ≤ d₀ u)
+    (hs : ∀ i x u x', (D i).step x u x' → s i u ≤ (D i).outRate u ((D i).out x u))
+    (hd : ∀ i x u x', (D i).step x u x' → (D i).inRate u ((D i).out x u) ≤ d i u)
     (B B_mid R : Nat)
     (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
       Trace ((listOpenNetwork DissipativeOpen.natOrderedScale_interchange DX D head tail).pooled
@@ -1104,15 +1105,15 @@ def coupledCatD (B : Nat) :
     DissipativeOpen.natOrderedScale_interchange
 
 /-- Phase-synchronized cyclic feedback coupling: both open components share phase `false ↔ true`
-and select their phase-matched actions, while the shared substrate takes inflow `D₁.draw u₁ 0` and
-outflow `D₂.supply u₂ 0`. -/
+and select their phase-matched actions, while the shared substrate takes inflow `D₁.inRate u₁ 0` and
+outflow `D₂.outRate u₂ 0`. -/
 def coupledCatAllowed (B : Nat)
     (p : Nat × ((Nat × Bool) × (Nat × Bool)))
     (u : (Nat × Nat) × (Bool × Bool)) : Prop :=
   p.2.1.2 = p.2.2.2 ∧
   u.2.1 = p.2.1.2 ∧
   u.2.2 = p.2.2.2 ∧
-  u.1 = ((catBuf B).draw u.2.1 0, (catBuf B).supply u.2.2 0)
+  u.1 = ((catBuf B).inRate u.2.1 0, (catBuf B).outRate u.2.2 0)
 
 /-- Stride-2 phase epoch for the coupled composite: even steps at `(false, false)`, odd steps at
 `(true, true)`. -/
@@ -1162,11 +1163,11 @@ theorem coupledCat_block_return (B : Nat) :
     ∀ k p₀ w p', coupledCatEpoch (strideTwo k) p₀ → w.length = strideTwo (k + 1) - strideTwo k →
       Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w p' →
       DissipativeOpen.natOrderedScale.sum w
-        (fun u => DissipativeOpen.natBufferComponent.draw u.1 0 +
-          ((catBuf B).draw u.2.1 0 + (catBuf B).draw u.2.2 0)) ≤
+        (fun u => DissipativeOpen.natBufferComponent.inRate u.1 0 +
+          ((catBuf B).inRate u.2.1 0 + (catBuf B).inRate u.2.2 0)) ≤
       DissipativeOpen.natOrderedScale.sum w
-        (fun u => DissipativeOpen.natBufferComponent.supply u.1 0 +
-          ((catBuf B).supply u.2.1 0 + (catBuf B).supply u.2.2 0)) :=
+        (fun u => DissipativeOpen.natBufferComponent.outRate u.1 0 +
+          ((catBuf B).outRate u.2.1 0 + (catBuf B).outRate u.2.2 0)) :=
   fun k p₀ w p' hEp hLen hTr => by
     have hMod0 : strideTwo k % 2 = 0 := two_mul_mod2 k
     have hPh0 : p₀.2.1.2 = false ∧ p₀.2.2.2 = false := match hEp with
@@ -1206,11 +1207,11 @@ theorem coupledCat_block_borrow (B : Nat) :
     ∀ k p₀ w u, coupledCatEpoch (strideTwo k) p₀ → w.length < strideTwo (k + 1) - strideTwo k →
       Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w u →
       DissipativeOpen.natOrderedScale.sum w
-        (fun a => DissipativeOpen.natBufferComponent.draw a.1 0 +
-          ((catBuf B).draw a.2.1 0 + (catBuf B).draw a.2.2 0)) ≤
+        (fun a => DissipativeOpen.natBufferComponent.inRate a.1 0 +
+          ((catBuf B).inRate a.2.1 0 + (catBuf B).inRate a.2.2 0)) ≤
       3 * B + DissipativeOpen.natOrderedScale.sum w
-        (fun a => DissipativeOpen.natBufferComponent.supply a.1 0 +
-          ((catBuf B).supply a.2.1 0 + (catBuf B).supply a.2.2 0)) :=
+        (fun a => DissipativeOpen.natBufferComponent.outRate a.1 0 +
+          ((catBuf B).outRate a.2.1 0 + (catBuf B).outRate a.2.2 0)) :=
   fun k p₀ w u hEp hLt hTr => by
     have hMod0 : strideTwo k % 2 = 0 := two_mul_mod2 k
     have hPh0 : p₀.2.1.2 = false ∧ p₀.2.2.2 = false := match hEp with
@@ -1244,7 +1245,7 @@ def coupledOscRun (R B : Nat) : Run ((coupledCatD B).toProcess (coupledCatAllowe
     (R + B, ((B, true), (B, true)))
   act t :=
     let b := !(Nat.beq (t % 2) 0)
-    (((catBuf B).draw b 0, (catBuf B).supply b 0), (b, b))
+    (((catBuf B).inRate b 0, (catBuf B).outRate b 0), (b, b))
   step t :=
     match mod2_cases t with
     | .inl hRem => by
@@ -1258,8 +1259,8 @@ def coupledOscRun (R B : Nat) : Run ((coupledCatD B).toProcess (coupledCatAllowe
           exact absurd (h1.symm.trans hz) (Naturals.succ_ne_zero 0)
       show ((coupledCatD B).toProcess (coupledCatAllowed B)).step
           (cond (Nat.beq (t % 2) 0) (R, ((0, false), (0, false))) (R + B, ((B, true), (B, true))))
-          (((catBuf B).draw (!(Nat.beq (t % 2) 0)) 0,
-            (catBuf B).supply (!(Nat.beq (t % 2) 0)) 0),
+          (((catBuf B).inRate (!(Nat.beq (t % 2) 0)) 0,
+            (catBuf B).outRate (!(Nat.beq (t % 2) 0)) 0),
            (!(Nat.beq (t % 2) 0), !(Nat.beq (t % 2) 0)))
           (cond (Nat.beq ((t + 1) % 2) 0) (R, ((0, false), (0, false)))
             (R + B, ((B, true), (B, true))))
@@ -1276,8 +1277,8 @@ def coupledOscRun (R B : Nat) : Run ((coupledCatD B).toProcess (coupledCatAllowe
       have hBeq0 : Nat.beq ((t + 1) % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr h0
       show ((coupledCatD B).toProcess (coupledCatAllowed B)).step
           (cond (Nat.beq (t % 2) 0) (R, ((0, false), (0, false))) (R + B, ((B, true), (B, true))))
-          (((catBuf B).draw (!(Nat.beq (t % 2) 0)) 0,
-            (catBuf B).supply (!(Nat.beq (t % 2) 0)) 0),
+          (((catBuf B).inRate (!(Nat.beq (t % 2) 0)) 0,
+            (catBuf B).outRate (!(Nat.beq (t % 2) 0)) 0),
            (!(Nat.beq (t % 2) 0), !(Nat.beq (t % 2) 0)))
           (cond (Nat.beq ((t + 1) % 2) 0) (R, ((0, false), (0, false)))
             (R + B, ((B, true), (B, true))))
@@ -1533,12 +1534,12 @@ theorem coupledCat_stride_two_path_kernel (R B : Nat) :
    coupled_catalytic_path_kernel
       DissipativeOpen.natBufferComponent (catBuf B) (catBuf B)
       strideTwo strideTwo_strict coupledCatEpoch (coupledCatEpoch_step B)
-      (fun u => DissipativeOpen.natBufferComponent.supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => DissipativeOpen.natBufferComponent.draw u 0)
-      (fun u => (catBuf B).draw u 0)
-      (fun u => (catBuf B).draw u 0)
+      (fun u => DissipativeOpen.natBufferComponent.outRate u 0)
+      (fun u => (catBuf B).outRate u 0)
+      (fun u => (catBuf B).outRate u 0)
+      (fun u => DissipativeOpen.natBufferComponent.inRate u 0)
+      (fun u => (catBuf B).inRate u 0)
+      (fun u => (catBuf B).inRate u 0)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
@@ -1570,7 +1571,7 @@ theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
     let guard : (Nat × ((Nat × Bool) × (Nat × Bool))) → Prop := fun p => D.storage p ≤ R + 3 * B
     let p₀ : Nat × ((Nat × Bool) × (Nat × Bool)) := (R, ((0, false), (0, false)))
     -- (1) 1-step neutrality fails on the coupled system
-    (∃ p u, Allowed p u ∧ D.supply u (D.out p u) < D.draw u (D.out p u)) ∧
+    (∃ p u, Allowed p u ∧ D.outRate u (D.out p u) < D.inRate u (D.out p u)) ∧
     -- (2) NO storage sublevel is 1-step closed
     (∀ R', ¬ Closed (D.allowedStepRel Allowed) (D.sublevel R')) ∧
     -- (3) NO autonomous (time-free storage-only `Epoch`) unit-stride `LaxSim` onto a non-increasing `Nat` macro absorbs
@@ -1682,12 +1683,12 @@ theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       DissipativeOpen.natOrderedScale_rightCancellative
       DissipativeOpen.natBufferComponent (catBuf B) (catBuf B)
       (coupledCatAllowed B) strideTwo_ge_two (coupledCatEpoch_step B)
-      (fun u => DissipativeOpen.natBufferComponent.supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => DissipativeOpen.natBufferComponent.draw u 0)
-      (fun u => (catBuf B).draw u 0)
-      (fun u => (catBuf B).draw u 0)
+      (fun u => DissipativeOpen.natBufferComponent.outRate u 0)
+      (fun u => (catBuf B).outRate u 0)
+      (fun u => (catBuf B).outRate u 0)
+      (fun u => DissipativeOpen.natBufferComponent.inRate u 0)
+      (fun u => (catBuf B).inRate u 0)
+      (fun u => (catBuf B).inRate u 0)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
       (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)

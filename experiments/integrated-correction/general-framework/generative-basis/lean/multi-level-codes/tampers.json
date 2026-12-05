@@ -1,0 +1,98 @@
+{
+  "target": "MultiLevelCodes",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": ["MultiLevelCodes.Core", "MultiLevelCodes.Learning", "MultiLevelCodes.Dynamics", "MultiLevelCodes"]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_core",
+      "kind": "source_mutation",
+      "module": "MultiLevelCodes.Core",
+      "source_rel": "MultiLevelCodes/Core.lean",
+      "check": "isolation",
+      "mutation": {"op": "prepend", "text": "import Mathlib.Data.Real.Basic\n"},
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "MultiLevelCodes.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"},
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_axiom",
+      "kind": "source_mutation",
+      "module": "MultiLevelCodes.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import Becoming.Kernel.Modal\nnamespace T\naxiom badAx : False\nend T\n"},
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_market_word",
+      "kind": "source_mutation",
+      "module": "MultiLevelCodes.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import Becoming.Kernel.Modal\nnamespace T\ndef priceCheck : Nat := 1\nend T\n"},
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "scan_rejects_private",
+      "kind": "source_mutation",
+      "module": "MultiLevelCodes.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import Becoming.Kernel.Modal\nnamespace T\ndef ok : Nat := 0\nprivate def hidden : Nat := 1\nend T\n"},
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "positive_baseline",
+      "kind": "lean_positive",
+      "body": "import MultiLevelCodes\nopen MultiLevelCodes.Core MultiLevelCodes.Dynamics\n#check @minimalCode_universal_factorization\n#check @compositional_code_escapes_exponential_wall\n#check @decoupling_critical_threshold\n#check @large_bias_forces_babbling_only\n#check @crawford_sobel_quarter_bias_forces_babbling\n#check @crawford_sobel_two_interval_exists\n"
+    },
+    {
+      "name": "drop_bias_in_misaligned_breaks_full_revelation",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Core\nopen MultiLevelCodes.Core\nexample : ¬ (ReceiverBR3 eqState3 id id ∧ SenderIC3 id id 0) := by\n  exact fun h => by\n    have hOk := aligned_full_revelation_equilibrium\n    exact (misaligned_breaks_full_revelation eqState3 eqState3_iff id id 0 (by decide) (fun _ _ h => h)) h\n"
+    },
+    {
+      "name": "drop_quarter_bias_in_crawford_sobel",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Dynamics\nopen MultiLevelCodes.Dynamics\nexample : False := by\n  obtain ⟨⟨P⟩, _⟩ := crawford_sobel_two_interval_exists (b := (1 : ℝ) / 8) (by norm_num) (by norm_num)\n  exact crawford_sobel_quarter_bias_forces_babbling (by norm_num) (le_refl 2) P\n"
+    },
+    {
+      "name": "drop_decoupled_drift_ineq",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Core\nopen MultiLevelCodes.Core\nexample : decoupledTotalBurden ⟨5, 20, 100, 1, 2⟩ < surfaceTotalBurden ⟨5, 20, 100, 1, 2⟩ := by\n  have h := zero_drift_always_favors_surface ⟨5, 20, 100, 1, 2⟩ (by decide) (by decide)\n  exact absurd h (by decide)\n"
+    },
+    {
+      "name": "drop_unseen_bound_in_memorizer_blind",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Learning\nopen MultiLevelCodes.Core MultiLevelCodes.Learning ScaleIrreducibility\nexample : ¬ Becoming.Kernel.Modal.ExactSummary (levelLive 2) (memoCode (allWords 2 1) id []) := by\n  have h := memorizer_blind_on_unseen_combination 1 2 (allWords 2 1) id [] (by decide)\n  exact h\n"
+    },
+    {
+      "name": "drop_two_bias_in_probed_truthful",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Dynamics\nopen MultiLevelCodes.Dynamics\nexample : ∀ s a : ℝ, a ≠ s →\n    absProbedSenderLoss ((7 : ℝ) / 20) ((1 : ℝ) / 4) s s <\n      absProbedSenderLoss ((7 : ℝ) / 20) ((1 : ℝ) / 4) s a := by\n  exact probed_strict_global_truthful_of_ge_two_bias (by norm_num) (by norm_num)\n"
+    },
+    {
+      "name": "drop_escape_threshold_in_probed_collapse",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Dynamics\nopen MultiLevelCodes.Dynamics\nexample : False := by\n  obtain ⟨⟨P⟩, _⟩ := probed_two_interval_exact_equilibrium\n    (b := (7 : ℝ) / 20) (κ := (1 : ℝ) / 4) (by norm_num) (by norm_num) (by norm_num)\n  exact probed_collapse_below_escape_threshold (by norm_num) (le_refl 2) P\n"
+    },
+    {
+      "name": "drop_quarter_bias_edge_in_finite_grid",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import MultiLevelCodes.Dynamics\nopen MultiLevelCodes.Dynamics\nexample : senderQuadLoss ((1 : ℝ) / 4) (gridPoint 100 0) (gridRightMean 100 1) <\n    senderQuadLoss ((1 : ℝ) / 4) (gridPoint 100 0) (gridLeftMean 100 1) := by\n  exact (finite_grid_quarter_bias_knife_edge (G := 100) (by decide)).2.2\n    ((1 : ℝ) / 4) (by norm_num) 1 (by decide) (by decide)\n"
+    }
+  ]
+}

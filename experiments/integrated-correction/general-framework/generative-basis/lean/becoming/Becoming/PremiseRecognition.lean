@@ -4,6 +4,7 @@ import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Standpoints
 import Becoming.FinitePrefixFirewall
+import Becoming.LegacyPrelude
 
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability

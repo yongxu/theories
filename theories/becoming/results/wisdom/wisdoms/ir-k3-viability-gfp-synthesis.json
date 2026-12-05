@@ -17,7 +17,7 @@
     "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
     "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
     "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
-    "GenerativeViability.boundary_sweet_spot_sandwich"
+    "GenerativeViability.Core.boundary_sweet_spot_sandwich"
   ],
   "record_ids": [
     "generative-viability-core"

@@ -12,7 +12,7 @@ import OperationalSpace.Base
 
 Unites the five domain modules with the repository's observation-factorization criterion
 (`ProjectionAudit.Core`, `Becoming.Kernel.Modal`), Firewall 1 (empirical scales, spatial
-dimension, and preparation non-entailment), and Firewall 2 (evaluative independence via
+dimension, and preparation in the formal models), and Firewall 2 (independence of the model laws from evaluation via
 `OperationalSpace.metaethical_firewall_universal`).
 -/
 
@@ -117,14 +117,14 @@ levels `{0, 1, 2}` share identical mean energy `1`, yet have distinct Shannon en
 theorem mean_energy_readout_situational_for_entropy :
     let pDet : Fin 3 → ℝ := ![0, 1, 0]
     let pMix : Fin 3 → ℝ := ![1 / 2, 0, 1 / 2]
-    OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧
-    OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧
+    ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pDet ∧
+    ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pMix ∧
     simplexMeanEnergy3 pDet = 1 ∧
     simplexMeanEnergy3 pMix = 1 ∧
     simplexShannonEnt3 pDet = 0 ∧
     simplexShannonEnt3 pMix = Real.log 2 ∧
     ProjectionAudit.Situational
-      (fun p : {q : Fin 3 → ℝ // OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q} =>
+      (fun p : {q : Fin 3 → ℝ // ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q} =>
         simplexMeanEnergy3 p.val)
       (fun p => simplexShannonEnt3 p.val = 0) := by
   let pDet : Fin 3 → ℝ := ![0, 1, 0]
@@ -135,11 +135,11 @@ theorem mean_energy_readout_situational_for_entropy :
   have hm0 : pMix 0 = 1 / 2 := rfl
   have hm1 : pMix 1 = 0 := rfl
   have hm2 : pMix 2 = 1 / 2 := rfl
-  have hpDet : OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pDet := by
+  have hpDet : ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pDet := by
     refine ⟨fun i _ => ?_, ?_⟩
     · fin_cases i <;> simp [hd0, hd1, hd2]
     · simp only [Fin.sum_univ_three, hd0, hd1, hd2]; norm_num
-  have hpMix : OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ pMix := by
+  have hpMix : ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ pMix := by
     refine ⟨fun i _ => ?_, ?_⟩
     · fin_cases i
       · change 0 ≤ pMix 0; norm_num [hm0]
@@ -322,7 +322,7 @@ def inevitableLawsWitness {Pos F : Type} (p : Pos) (f : F) :
   notUnrestricted := fun hall => hall (p, 0, f) rfl
 
 /-- **Firewall 2 (`OperationalSpace.metaethical_firewall_universal`):**
-The five-domain descriptive laws cannot entail `Becoming.Unrestricted` across evaluations. -/
+The five-domain law depends only on the modeled system. At its witness the time-zero evaluation refutes `Becoming.Unrestricted`. -/
 theorem inevitable_laws_firewall_not_entails {Pos F : Type} (p : Pos) (f : F) :
     let w := inevitableLawsWitness p f
     ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧

@@ -1,4 +1,4 @@
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 import CausalFlowPhysics.DecoherenceAndClassicality
 import CausalSpaceProjection.SpaceHierarchy
 import CausalSpaceProjection.ProjectionTaxonomy

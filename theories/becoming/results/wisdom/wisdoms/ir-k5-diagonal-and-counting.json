@@ -15,7 +15,7 @@
   "lean_anchors": [
     "Becoming.Kernel.Diagonal.gap_unsaid",
     "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
-    "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
+    "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from",
     "Becoming.Pace.pace_law"
   ],
   "record_ids": [

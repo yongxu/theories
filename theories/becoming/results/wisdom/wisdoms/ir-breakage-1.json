@@ -15,9 +15,9 @@
   "lean_anchors": [
     "Becoming.Kernel.Modal.agree_refutes_closed_cert",
     "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
-    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
     "QuantumOperatorLayer.commutant_drain_blind_to_local",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+    "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
     "OperationalSpace.incompatible_implies_instrument_disturbs"
   ],
   "record_ids": [

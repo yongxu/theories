@@ -6,36 +6,9 @@ import Becoming.FinitePrefixFirewall
 import ProjectionAudit.Core
 import OperationalSpace.Base
 
-/-! Logical models of separation, proof interpretation and evaluative independence. -/
+/-! Projection of formal proof records and parameter independence of the algebraic system law. -/
 namespace AlgebraicCancellation
 open Becoming
-
-structure ComplexityWorld where
-  vpNeVnp : Prop
-  pNeNp : Prop
-  npNotInPpoly : Prop
-  grh : Prop
-
-def BurgisserImplication (w : ComplexityWorld) : Prop :=
-  (w.grh ∧ w.npNotInPpoly) → w.vpNeVnp
-
-/-- Either Boolean polarity can vary at a fixed satisfying algebraic coordinate. -/
-theorem algebraic_sep_cannot_entail_boolean_sep (law : Prop → Prop) (holds : law True) :
-    ¬ (∀ w : ComplexityWorld, law w.vpNeVnp → w.pNeNp) ∧
-    ¬ (∀ w : ComplexityWorld, law w.vpNeVnp → ¬ w.pNeNp) := by
-  have ind : Kernel.Modal.ParamIndep (fun (a : Prop) (_ : Prop) => law a) := fun _ _ _ h => h
-  constructor
-  · intro h
-    exact ind.cannot_entail (v := True) (Target := id) holds (v₀ := False) (fun x => x)
-      (fun a b => h ⟨a, b, False, True⟩)
-  · intro h
-    exact ind.cannot_entail (v := True) (Target := Not) holds (v₀ := True) (fun x => x True.intro)
-      (fun a b => h ⟨a, b, False, True⟩)
-
-theorem burgisser_and_vp_ne_vnp_not_sufficient_for_boolean :
-    ∃ w : ComplexityWorld, w.grh ∧ w.vpNeVnp ∧ BurgisserImplication w ∧
-      ¬ w.pNeNp ∧ ¬ w.npNotInPpoly :=
-  ⟨⟨True, False, False, True⟩, True.intro, True.intro, fun _ => True.intro, id, id⟩
 
 structure FormalProofArtifact (Formal Intended : Type*) where
   formalStatement : Formal
@@ -139,12 +112,16 @@ noncomputable def algebraicCancellationWitness {P F : Type} (p : P) (f : F) :
   adverseEval := fun _ t _ => t ≠ 0
   notUnrestricted := fun hall => hall (p, 0, f) rfl
 
+/-- The formal system law depends only on the system. At the beamsplitter witness,
+the evaluation can reject time zero while the law still holds. -/
 theorem algebraic_cancellation_firewall_not_entails {P F : Type} (p : P) (f : F) :
     let w := algebraicCancellationWitness p f
     ¬ (∀ d' (sig : P → ℕ → F → Prop), w.Law d' → Unrestricted sig) ∧
       ¬ Unrestricted w.adverseEval :=
   OperationalSpace.metaethical_firewall_universal (algebraicCancellationWitness p f)
 
+/-- Changing the parameter of a target leaves the inhabited system law fixed.
+Any parameter at which the target fails therefore refutes universal entailment. -/
 theorem algebraic_cancellation_cannot_entail_target {V : Type*} (target : V → Prop)
     (v₀ : V) (fails : ¬ target v₀) : ¬ (∀ d v, AlgebraicSystemLaw d → target v) :=
   Kernel.Modal.ParamIndep.cannot_entail (law := fun d (_ : V) => AlgebraicSystemLaw d)

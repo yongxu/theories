@@ -1,7 +1,7 @@
 import UniversalKernel.UniversalLaws
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import QuantumOperatorLayer
-import OperationalSpace.Models.QuantumL3
+import QuantumOperatorLayer.QuantumL3
 
 /-!
 # Four Classicality Separations — Tier +1 Classical/Commutative Separation (`UniversalKernel.ClassicalitySeparations`)
@@ -76,7 +76,7 @@ theorem jointPOVMCompatiblePair_iff_jointEffectCompatible {n : Type*} [Fintype n
     {E F : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
     (hF : IsPosSemidef F) (h1F : IsPosSemidef (1 - F)) :
     JointPOVMCompatiblePair E (1 - E) F (1 - F) ↔
-      OperationalSpace.JointEffectCompatible
+      OperationalSpace.BinaryEffectCompatible
         (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n)
         (OperationalSpace.Models.QuantumL3.effectOfMatrix E hE h1E)
         (OperationalSpace.Models.QuantumL3.effectOfMatrix F hF h1F) := by
@@ -267,7 +267,7 @@ theorem stateBroadcastable_iff_universalBroadcastable {V : Type*} {V₂ : Type*}
     [AddCommGroup V] [Module ℝ V] [AddCommGroup V₂] [Module ℝ V₂]
     {B : OperationalSpace.BaseNormSpace V} {B₂ : OperationalSpace.BaseNormSpace V₂}
     (C : OperationalSpace.BipartiteComposite B B B₂) (Φ : OperationalSpace.OperationalChannel B B₂) :
-    OperationalSpace.StateBroadcastable C (fun _ => True) Φ ↔
+    OperationalSpace.Broadcasts C (fun _ => True) Φ ↔
       UniversalBroadcastable C.margLeft.toAdmissibleMap C.margRight.toAdmissibleMap
         Φ.toAdmissibleMap :=
   ⟨fun h => ⟨fun s => (h s trivial).1, fun s => (h s trivial).2⟩,

@@ -12,8 +12,8 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 # Evolution selecting the Way and conscience: constructive relational core
 
 Row ES1, 3 December 2026. All state quantities are natural numbers. These are conditional
-models of selection and internal evaluation; actual evolution of conscience in animals or
-information systems is an empirical interpretation, not established by these proofs.
+models of selection. “Conscience” (良知) denotes an approval function on EcoMode or the feedback gate
+in ConscienceConfig. “Unalienated” (未异化) names the explicit approval pattern or the three gate conditions.
 The stranger counterexample and boundary bridge keep normative orientation separately supplied.
 The only direct imports are the `Becoming.*` modules listed above and
 `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`. The core has zero dependencies on
@@ -81,17 +81,17 @@ monotonicity, and `configMode_keystone_iff` (keystone exactly when `UnalienatedC
 ## Conscience and alienation
 * `evolved_conscience_internalizes_long_horizon_viability`: UnalienatedConscience,
   floor ≤ pool₀, dKey ≤ renew and 0 < rKey give immediate keystone choice, viability and AG EF.
-* `conscience_selection_across_generations`: an unalienated conscience and a comparator
+* `conscience_selection_across_generations`: two approval functions, one satisfying UnalienatedConscience and one
   approving extraction, 0 < floor ≤ pool₀, 0 < rKey, dKey ≤ renew < dExt and strict overdraw
-  at K give zero comparator population, positive conscience population and viable pool at K+1+m.
+  at K give zero comparator population, positive keystone population and viable pool at K+1+m.
 * `substrate_universal_conscience_simulation`: a step-commuting map with pointwise viability
   equivalence gives orbit commutation and kernel equivalence at each mapped initial state;
   the simulation map may be many-to-one.
 * Each of the three `alienation_by_*` theorems assumes 0 < floor, renew < dExt and strict
   overdraw at K, and concludes extractor mode and failure of viability/AG EF. Proxy override
-  assumes open feedback, covered footprint and conscience weight strictly below proxy weight;
-  scale mismatch assumes open feedback, uncovered footprint and adequate conscience weight;
-  sealed feedback assumes a closed channel, covered footprint and adequate conscience weight.
+  assumes open feedback, covered footprint and weighted harm strictly below weighted proxy gain;
+  scale mismatch assumes open feedback, uncovered footprint and weighted harm at least as large as weighted proxy gain;
+  sealed feedback assumes a closed channel, covered footprint and weighted harm at least as large as weighted proxy gain.
 * `three_way_alienation_and_de_alienation_dichotomy`: 0 < floor ≤ pool₀, 0 < rKey,
   dKey ≤ renew < dExt and strict overdraw at K give UnalienatedConfig iff the kernel,
   and UnalienatedConfig implies AG EF for every supplied population target.
@@ -105,7 +105,7 @@ monotonicity, and `configMode_keystone_iff` (keystone exactly when `UnalienatedC
   the plant premise and the other violates
   its reserve/breach/drain conjunction at all T+1+k; every sound upstream monitor is non-refuting
   and undecided through T on the bad trace. No monitor completeness is assumed.
-* `evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`:
+* `evolutionary_firewall2_selection_never_entails_unrestricted`:
   ParamIndep law, law d v and a countervaluation ¬Target v₀ refute universal entailment.
 * `evolutionary_way_core_master_theorem`: a closed numerical witness combines population
   crossover (pool₀=5, floor=2, short H=3, K=4), calm steps 0,1 followed by persistent shocks,
@@ -1252,15 +1252,15 @@ theorem boundaries_decompose_exact_step_to_shengsheng
   ⟨unrestricted_iff_presupposed_along rel center,
    boundaryInvariant_iff_standpointInvariant centers presupposed⟩
 
-/-! ## §4. Evolved Conscience (`良知`) in Animals & Information Systems -/
+/-! ## §4. Mode selection by a Boolean approval function -/
 
-/-- Fast local internal evaluative signal (`良知` heuristic) selecting an ecological mode at step 0
-without waiting `H_dep` steps for extinction feedback. -/
+/-- In this model “conscience” (良知) is a Boolean approval function on EcoMode.
+The selector reads it at step zero. -/
 structure InternalConscience where
   approves : EcoMode → Bool
 
 /-- Mode selected immediately at step 0 by an `InternalConscience`: chooses `.keystone` whenever
-conscience approves `.keystone` and recoils from `.extractor`. -/
+the approval bits for `.keystone` and `.extractor` are respectively true and false. -/
 def conscienceSelectedMode (c : InternalConscience) : EcoMode :=
   match c.approves .keystone with
   | false => .extractor
@@ -1269,7 +1269,7 @@ def conscienceSelectedMode (c : InternalConscience) : EcoMode :=
     | false => .keystone
     | true => .extractor
 
-/-- Predicate asserting an unalienated internal conscience aligned with keystone viability. -/
+/-- “Unalienated” (未异化) here specifies the two approval bits used to select keystone mode. -/
 def UnalienatedConscience (c : InternalConscience) : Prop :=
   c.approves .keystone = true ∧ c.approves .extractor = false
 
@@ -1382,12 +1382,12 @@ theorem substrate_universal_conscience_simulation
     rw [hOrb t]
     exact hKer₁ _ ((reach_det_iff_orbit step₂ (φ.map s₀) _).mpr ⟨t, rfl⟩)
 
-/-! ## §5. Three Formal Mechanisms of Alienation (`异化`) & Constructive De-Alienation (`致良知`) -/
+/-! ## §5. Mode selection by a three-condition feedback gate -/
 
-/-- Bounded cognitive agent with an evolved conscience channel subject to three alienation modes:
-1. `channelOpen`: whether dissonant feedback from affected systems reaches conscience;
+/-- The ConscienceConfig feedback gate reads three inputs.
+1. `channelOpen`: whether the feedback channel is open;
 2. `rPerceived` vs. `rAction`: whether perceived causal radius covers actual action footprint;
-3. `wC * harmSignal` vs. `wP * proxyGain`: whether conscience resists external proxy override. -/
+3. `wC * harmSignal` vs. `wP * proxyGain`: comparison of the weighted harm and proxy signals. -/
 structure ConscienceConfig where
   channelOpen : Bool
   rPerceived : Nat
@@ -1397,7 +1397,7 @@ structure ConscienceConfig where
   wP : Nat
   proxyGain : Nat
 
-/-- Predicate characterizing an unalienated, reality-coupled conscience configuration. -/
+/-- “Unalienated” (未异化) for this gate means open feedback, covered footprint and weighted harm at least as large as weighted proxy gain. -/
 def UnalienatedConfig (cfg : ConscienceConfig) : Prop :=
   cfg.channelOpen = true ∧
   cfg.rAction ≤ cfg.rPerceived ∧
@@ -1473,7 +1473,7 @@ theorem alienation_by_proxy_override_reopens_collapse
 
 /-- **Theorem 5.2 (`alienation_by_scale_mismatch_blinds_ancestral_conscience`):**
 Assume `channelOpen = true` and `rPerceived < rAction`. The isolation control hypothesis
-`hWeight : wP * proxyGain ≤ wC * harmSignal` confirms that conscience weighting remains intact.
+`hWeight : wP * proxyGain ≤ wC * harmSignal` keeps the weighted harm at least as large as the weighted proxy gain.
 With `0 < floor`, `renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
 `configMode cfg = .extractor`, and from `⟨pop₀, pool₀⟩` both the viability kernel for
 `ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget` fail. -/
@@ -1504,8 +1504,8 @@ theorem alienation_by_scale_mismatch_blinds_ancestral_conscience
 
 /-- **Theorem 5.3 (`alienation_by_sealed_feedback_silences_conscience`):**
 Assume `channelOpen = false`. The isolation control hypotheses `hRad : rAction ≤ rPerceived`
-and `hWeight : wP * proxyGain ≤ wC * harmSignal` confirm that footprint coverage and conscience
-weighting remain intact.
+and `hWeight : wP * proxyGain ≤ wC * harmSignal` hold footprint coverage and the comparison of
+weighted harm with weighted proxy gain fixed.
 With `0 < floor`, `renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
 `configMode cfg = .extractor`, and from `⟨pop₀, pool₀⟩` both the viability kernel for
 `ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget` fail. -/
@@ -1533,7 +1533,7 @@ theorem alienation_by_sealed_feedback_silences_conscience
   exact ⟨rfl, hL.2.1, hL.2.2⟩
 
 /-- **Theorem 5.4 (`three_way_alienation_and_de_alienation_dichotomy`):**
-Exact constructive necessity and sufficiency of unalienated causal pass-through:
+Viability criterion for the ConscienceConfig gate under the ecological premises below:
 under `0 < floor ≤ pool₀`, `0 < rKey`, `dKey ≤ renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
 `UnalienatedConfig cfg` holds IF AND ONLY IF `Viability.Kernel` holds (and implies eternal
 `OpenFuture` for every `popTarget`). Violating any single condition breaks viability! -/
@@ -1867,11 +1867,11 @@ theorem evolutionary_firewall1_finite_calm_never_certifies
     trGood trBad hGoodPrem (fun s hs => congrArg conePlantUpObs (hAgree s hs)) m hm t ht
   exact ⟨hngl.1, hngl.2.1⟩
 
-/-- **Theorem 6.2 (`evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`):**
-Firewall 2: any satisfiable descriptive evolutionary law (`ParamIndep law`) together with a
-counter-valuation `v₀` violating normative target `Target` never entails `Target`
+/-- **Theorem 6.2 (`evolutionary_firewall2_selection_never_entails_unrestricted`):**
+A satisfiable law independent of the evaluation parameter cannot force a target at all
+evaluations when it fails at the supplied countervaluation. This applies to any such target
 (`EvaluativeIndependence.Independent.not_entails`). -/
-theorem evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality
+theorem evolutionary_firewall2_selection_never_entails_unrestricted
     {D V : Type} {law : D → V → Prop} {Target : V → Prop}
     (hInd : ParamIndep law)
     {d : D} {v v₀ : V} (hSat : law d v) (hCounter : ¬ Target v₀) :
@@ -1886,7 +1886,7 @@ Closed numerical L1 witness (the conjunction below specifies the included projec
 2. Shock-resilient biodiversity vs. brittle monoculture on a stream calm before step 2 and shocked from step 2 onward;
 3. Limit 1: single biosphere reactive AG EF failure versus anticipatory viability and AG EF;
 4. Limit 2: infinite-horizon `evolutionary_screening_paramIndep_of_uncoupled_stranger` (`not_entails`);
-5. Evolved conscience internalization, three-way alienation/de-alienation dichotomy (`UnalienatedConfig`),
+5. Approval-based mode choice and the three-condition feedback gate (`UnalienatedConfig`),
    early vs. late de-alienation recovery window, and Firewall 1 (`PremiseRecognition`). -/
 theorem evolutionary_way_core_master_theorem :
     ((∀ t : Nat, 1 ≤ t → t ≤ 3 →

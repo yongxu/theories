@@ -33,19 +33,19 @@
 - **规则 2 否证前提：** 仅在现实选择者或监视器严格经由所声明商划分分解且满足 `Rising`、`Room` 与可达到 `Frontier` 时适用；若存在函数逼近泄漏使未读特征间接耦合（`EM1`），或硬约束消除腾挪余地，则笼统推论不成立。
 - **实测失败优先条带：** failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `EM1` (mixed): 对比 X1、X2、X4 未通过，X3、X5 通过；E1 未通过，E2、E3 通过。11 个条件中 3 个未通过，桥接假设 H3 在锁定一侧未通过。; `MQ1 (simulation)` (mixed): “盲取用”（取用的是测得耦合为零的条件）能预测精确最优化者会把哪些格子耗到其“需要”，但对达不到最优的学习者，这一预测未通过。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L130-L135)
+  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L97-L102)
     ```lean
     theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
     ```
-  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L119-L121)
+  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L86-L88)
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L299-L301)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L258-L260)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
-  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L159-L167)
+  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L126-L134)
     ```lean
     theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
     ```
@@ -53,7 +53,7 @@
     ```lean
     theorem unselected_beyond_coupling {l : Nat → C → Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : ∀ t g c, L.WithinCoupling W obs f g → W.CoupledInto obs g c → L.BalancesOn W [c] t) (beyond : ∀ h, part h = true → ¬ L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level ↔ select l
     ```
-  - `Becoming.Optimum.least_of_room` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean` L609-L610)
+  - `Becoming.Optimum.least_of_room` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean` L610-L611)
     ```lean
     theorem least_of_room (rising : Rising ds better) (room : Room ds rest eligible) {o : C → Nat} (optimum : Frontier eligible better o) : Least rest eligible o
     ```
@@ -68,15 +68,15 @@
 - **规则 2 否证前提：** 若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。
 - **实测失败优先条带：** failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。; `MQ7` (failed): 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。; `CG1` (mixed): 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是... ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L490-L504)
+  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L486-L500)
     ```lean
-    theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
+    theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤ D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
     ```
-  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L558-L567)
+  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L560-L569)
     ```lean
     theorem quadratic_small_gain_certifies_kernel {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1) (hSup₁ : ∀ u y, C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) (hSup₂ : ∀ u y, C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {guard : X₁ × X₂ → Prop} (hGuard : ∀ x, smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) {x : X₁ × X₂} (hx : smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R) : Becoming.Viability.Kernel (crossFeedbackProcess C₁ C₂) guard x
     ```
-  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L646-L656)
+  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L648-L658)
     ```lean
     theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀
     ```
@@ -99,23 +99,23 @@
 - **规则 2 否证前提：** 假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。
 - **实测失败优先条带：** mixed=5 — `CAH` (mixed): 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保...; `CAHR` (mixed): 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。; `CG3 (round 2)` (mixed): 第二轮的阈值未通过：6 个条件中有 2 个未通过，对比 Z1 也未通过；早起点对比 Z3 通过，它把学习者自身行动超出更新的位置定在进程的开头。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L568-L571)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L511-L514)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
-  - `ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L389-L391)
+  - `ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean` L389-L391)
     ```lean
     theorem winningBelief_iff_exists_safe_obs_policy {X : Type u} {Act : Type v} {Obs : Type w} (G : POGame X Act Obs) (B₀ : Set X) : B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π
     ```
-  - `ConstructiveSynthesis.PartialObs.finite_exec_synthesis` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L795-L802)
+  - `ConstructiveSynthesis.PartialObs.finite_exec_synthesis` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean` L795-L802)
     ```lean
     theorem finite_exec_synthesis {X : Type u} {Act : Type v} {Obs : Type w} [Fintype X] [DecidableEq X] [Fintype Act] [Fintype Obs] [DecidableEq Obs] (G : POGame X Act Obs) [DecidablePred G.Guard] [∀ x a x', Decidable (G.Step x a x')] {acts : List Act} (hacts : ∀ a : Act, a ∈ acts) (fallback : Act) (B₀ : Finset X) : (B₀ : Set X) ∈ WinningBelief G → B₀ ∈ finWinningBelief G ∧ SafeFrom G (B₀ : Set X) (execSynthPolicy G acts fallback B₀)
     ```
-  - `ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L1014-L1016)
+  - `ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean` L201-L203)
     ```lean
     theorem probe_resolution_reserve_iff (floor probeDraw res : Nat) : probeInitBelief res ∈ WinningBelief (probeGame floor probeDraw) ↔ floor + probeDraw ≤ res
     ```
-  - `GenerativeViability.boundary_sweet_spot_sandwich` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean` L1387-L1399)
+  - `GenerativeViability.Core.boundary_sweet_spot_sandwich` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreComposition.lean` L475-L487)
     ```lean
     theorem boundary_sweet_spot_sandwich {X Act : Type} (xs : List X) (hNe : xs ≠ []) (acts : List Act) (stepDebit : X → Act → ExtNat) (ifaceDraw : Partition X → Nat) (hIfaceMono : ∀ O₁ O₂, classCount xs O₁ ≤ classCount xs O₂ → ifaceDraw O₁ ≤ ifaceDraw O₂) (O_coarse O_star O_fine : Partition X) (floor R_max : Nat) (hCoarseFail : ∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x)))) (hFineFail : R_max < floor + ifaceDraw O_fine) (hViable : ExtLe (extAdd (.fin floor) (worstTotalBurden xs acts stepDebit ifaceDraw O_star)) (.fin R_max)) (hRefCoarse : Refines xs O_star O_coarse) : (∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧ (∀ x, x ∈ xs → ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧ classCount xs O_coarse < classCount xs O_star ∧ classCount xs O_star < classCount xs O_fine
     ```
@@ -130,23 +130,23 @@
 - **规则 2 否证前提：** 标量坍缩仅在存活性确实跨语境交错时成立（`total_safe_iff_nested`；语境嵌套时全预序已足），而有界秩链暂平则另行要求秩链单调性（`BoundedRankChain`）。在 `VD1` 中，关于人机评判者对扩宽与混合对一致性的全部冻结规则皆未通过，而 `UE31b` 实证反驳了拟谷盗虫态上的三数宏观摘要。
 - **实测失败优先条带：** failed=2, mixed=1, passed=1 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `VD1` (failed): 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。; `VD2` (mixed): 评价者先不看方案，说出每个形成的终结对自己是损失、无所谓还是收益，再对只多保留一个形成的扩大比较排序；冻结规则 3 条通过（X1s、X2、S1），3 条未通过（X1、X3、S2）。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L327-L332)
+  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L385-L390)
     ```lean
     theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
     ```
-  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L358-L362)
+  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L416-L420)
     ```lean
     theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
     ```
-  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L454-L455)
+  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L512-L513)
     ```lean
     theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) : ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
     ```
-  - `Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean` L179-L184)
+  - `ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean` L179-L184)
     ```lean
     theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) {ε : ℝ} (hεHalf : ε < 1 / 2) {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q) (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes) (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) : (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)
     ```
-  - `Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean` L1402-L1402)
+  - `ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean` L476-L476)
     ```lean
     theorem alikeWithinDepthSeparatedAtNext_holds (k : Nat) : AlikeWithinDepthSeparatedAtNext k
     ```
@@ -169,7 +169,7 @@
     ```lean
     theorem indexed_stock_unheld {A : Type u} {B : Type v} {same : B → B → Prop} (hSymm : ∀ b b', same b b' → same b' b) (hTrans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (L : Nat) (r : Nat → A → B) (d : Nat → A → B) (hDiff : ∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) : ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x)
     ```
-  - `Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean` L233-L234)
+  - `Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean` L95-L96)
     ```lean
     theorem coprime_phase_hits_overlap_from (T : Nat) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) : ∃ j, j < 6 ∧ (T + j) % 2 = r₂ ∧ (T + j) % 3 = r₃
     ```
@@ -188,27 +188,27 @@
 - **规则 2 否证前提：** 普适 DPI 适用于保正、线性且保单位泛函的信道（并不逆称非保正映射必增距），而 `L2` 经典性在 `L3` 非对易处破缺（见 `BREAKAGE-ATLAS.zh.md`）；DV 对偶要求有限支集、归一化满支集先验与有限 `θ > 0`（端点极限分立证明），且朴素非对易 Pinsker–Petz 已在 `2×2` `Z`-退相干反例上被证伪（`0.379793 > 0.357628`）。
 - **实测失败优先条带：** mixed=2, passed=1 — `MQ2` (mixed): 在未用于拟合的酵母体制上，8 项冻结预测通过 4 项。; `WL-B123` (mixed): 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 ...; `W4-B3` (passed): 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMS... ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `OperationalSpace.OperationalChannel.baseDist_dpi` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean` L642-L646)
+  - `OperationalSpace.OperationalChannel.baseDist_dpi` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean` L686-L690)
     ```lean
     theorem OperationalChannel.baseDist_dpi {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂] {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) : B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val
     ```
-  - `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean` L188-L191)
+  - `ProbabilityCore.ClassicalRecovery.l2_kernel_tv_dpi_via_baseSeminorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean` L93-L96)
     ```lean
-    theorem l2_kernel_tv_dpi_via_baseNorm {U V : Type*} [Fintype U] [Fintype V] (K : ObservationalFidelity.FinKernel U V) (p q : ObservationalFidelity.FinDist U) : ObservationalFidelity.tvDist (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q) ≤ ObservationalFidelity.tvDist p q
+    theorem l2_kernel_tv_dpi_via_baseSeminorm {U V : Type*} [Fintype U] [Fintype V] (K : FiniteProb.FinKernel U V) (p q : FiniteProb.FinDist U) : FiniteProb.tvDist (FiniteProb.pushKernel K p) (FiniteProb.pushKernel K q) ≤ FiniteProb.tvDist p q
     ```
-  - `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean` L193-L196)
+  - `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean` L200-L203)
     ```lean
     theorem l3_kraus_traceDist_dpi_via_baseNorm {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (ρ σ : DensityState m) : traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ traceDist ρ σ
     ```
-  - `OperationalSpace.DonskerVaradhan.dv_gap_eq_kl` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L146-L149)
+  - `ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean` L145-L148)
     ```lean
-    theorem dv_gap_eq_kl {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ} (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) : riskSensitiveValue S π ℓ θ - dvObjective S π ℓ θ q = (1 / θ) * Becoming.FreeEnergy.divergence S q (tiltedLaw S π ℓ θ)
+    theorem dv_gap_eq_kl {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ} (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) : riskSensitiveValue S π ℓ θ - dvObjective S π ℓ θ q = (1 / θ) * ProbabilityCore.klDiv S q (tiltedLaw S π ℓ θ)
     ```
-  - `OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L192-L195)
+  - `ProbabilityCore.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean` L191-L194)
     ```lean
     theorem dvObjective_eq_riskSensitiveValue_iff {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ} (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) : dvObjective S π ℓ θ q = riskSensitiveValue S π ℓ θ ↔ ∀ u ∈ S, q u = tiltedLaw S π ℓ θ u
     ```
-  - `OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L335-L337)
+  - `ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_atTop` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean` L334-L336)
     ```lean
     theorem tendsto_riskSensitiveValue_atTop {U : Type*} (S : Finset U) (hNe : S.Nonempty) (π ℓ : U → ℝ) (hπ : IsFullSupportPrior S π) : Filter.Tendsto (fun θ => riskSensitiveValue S π ℓ θ) Filter.atTop (nhds (S.sup' hNe ℓ))
     ```
@@ -223,11 +223,11 @@
 - **规则 2 否证前提：** 确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。
 - **实测失败优先条带：** mixed=3, no-verdict=1 — `LA1` (mixed): 两个开放设置都通过；4 个锁定设置中 2 个未通过，对比 L1、L3、L4 也随之未通过，其偏差的价值是最优值的 92.5% 到 98.2%；LA1b 后来冻结的检验把这读作反馈几乎分辨不出最优...; `LA2` (mixed): 每项冻结裁决都通过，其中一个条件和对比 L3、L4 靠的是恰好打平；桥接假设未通过，9 个读者中只要一个带上关于损失的批注，评判者就转向；冻结规则判为支持、却与数据相矛盾的那一项，不作主张。; `LA3` (mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2、K4）、2 项通过（K1、K3）：未通过的两个条件里，各 5 个种子中分别只有 2 个和 3 个最终选择了塑造。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1201-L1203)
+  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean` L509-L511)
     ```lean
     theorem reflective_competing_clocks_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L627-L645)
+  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean` L198-L216)
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
@@ -235,11 +235,11 @@
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1524-L1533)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean` L253-L262)
     ```lean
     theorem openFuture_preserved_under_revocable_handoff {S : Type u} {A : Type v} {C : Type w} {B : Type z} {P : Process S A} {Q : Process C B} (π : C → S) {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C} (hOpen : OpenFuture P targets s₀) (hRevocable : ∀ c, Reach Q c₀ c → ∃ c_ret, Reach Q c c_ret ∧ Reach P s₀ (π c_ret) ∧ ∀ u, Reach P (π c_ret) u → ∃ c_u, Reach Q c_ret c_u ∧ π c_u = u) : OpenFuture Q (liftTargets π targets) c₀
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1337-L1340)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean` L66-L69)
     ```lean
     theorem openFuture_iff_kernel_reachAll {S : Type u} {A : Type v} (P : Process S A) (targets : (S → Prop) → Prop) (s : S) : OpenFuture P targets s ↔ Viability.Kernel P (fun t => ∀ g, targets g → ∃ u, Reach P t u ∧ g u) s
     ```
@@ -254,19 +254,19 @@
 - **规则 2 否证前提：** 模型假设有限平稳公共信号、纯阶段策略、有界收益与延续值、共同折现 `0 < δ < 1` 与单期联盟激励相容（不含私有不完全监控或连续边支付）。因二人 `k = 1` 博弈中全背叛并存，公共焦点语言具实证意义（`IN1` 第一轮 5/7 冻结规则失败；第二轮允许交谈后一模型 4/4 通过，另一较弱模型仅 1/4）。
 - **实测失败优先条带：** mixed=4 — `CG2` (mixed): 11 个条件中 9 个通过，5 项对比中 3 项通过；条件和对比各有 2 项未通过。; `IN1 (round 1)` (mixed): 7 项冻结预测中 5 项未通过，2 项通过：“看见不等于看重”（H4）和恒等检验。按冻结规则，一项预测要在两个模型上都通过才算通过。; `IN1 (round 2)` (mixed): 按冻结规则，一项预测要在两个模型上都通过才算通过：R1、R3、R4 未通过，R2 和恒等检验通过；一个模型 4 项全部通过，另一个只通过 R2。07 和 08 记 T4 看到了多远时两者都给：按... ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L704-L709)
+  - `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean` L704-L709)
     ```lean
     theorem mem_selfGenSet_iff_ppe {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (v₀ : BoxVec n G.bound) : v₀ ∈ SelfGenSet G 1 ↔ ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound), V [] = v₀ ∧ IsPublicPerfectEq G σ V
     ```
-  - `ConstructiveSynthesis.APS.one_shot_deviation_principle` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L586-L592)
+  - `ConstructiveSynthesis.APS.one_shot_deviation_principle` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean` L586-L592)
     ```lean
     theorem one_shot_deviation_principle {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (σ σ' : PublicStrategy G) (V : List Y → BoxVec n G.bound) (hPPE : IsPublicPerfectEq G σ V) (i : Fin n) (hdev : ∀ h j, j ≠ i → σ' h j = σ h j) (h : List Y) (v' : Fin n → ℝ) (hInf' : InfiniteReturn G σ' h v') : v' i ≤ (V h).1 i
     ```
-  - `ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L1272-L1273)
+  - `ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean` L571-L572)
     ```lean
     theorem coop_in_selfGenSet_iff_ge_crit (P : GuardedCommons2Spec) : gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 ↔ gc2DeltaCrit P.g P.γ ≤ P.δ
     ```
-  - `ConstructiveSynthesis.APS.gc3_coalition2_coexistence` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L1487-L1491)
+  - `ConstructiveSynthesis.APS.gc3_coalition2_coexistence` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean` L786-L790)
     ```lean
     theorem gc3_coalition2_coexistence (P : GuardedCommons3Spec) (hth : (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)) : gc3CoopVec P ∈ SelfGenSet (gc3Game P) 2 ∧ gc3DefectVec P ∈ SelfGenSet (gc3Game P) 2 ∧ (∃ σ V, V [] = gc3CoopVec P ∧ IsOnePeriodCoalitionPPE (gc3Game P) 2 σ V)
     ```
@@ -289,11 +289,11 @@
     ```lean
     theorem kt_jeffreys_eprocess_anytime_valid (K : List Bool → ObservationalFidelity.FinDist Bool) {p₀ α : ℝ} (hα : 0 < α) (hp₀0 : 0 < p₀) (hp₀1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) (T : ℕ) : treeProb K (crossed (bernoulliEProcess p₀ (ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))) (1 / α)) [] T ≤ α
     ```
-  - `ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1022-L1031)
+  - `ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean` L128-L137)
     ```lean
     theorem wald_chernoff_lower_bound {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (hAC : ActionAbsCont P₁ P₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ} (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar) (hsum : αBar + βBar ≤ 1) (hKLpos : 0 < maxActionKL P₁ P₀) : binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T
     ```
-  - `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1173-L1183)
+  - `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean` L279-L289)
     ```lean
     theorem passive_blindness_vs_active_probe_separation : (maxActionKL passiveChannel1 passiveChannel0 = 0 ∧ ∀ (test : SeqTest Unit Bool) (T : ℕ), alarmProb passiveChannel0 test [] T = alarmProb passiveChannel1 test [] T ∧ alarmProb passiveChannel0 test [] T + (1 - alarmProb passiveChannel1 test [] T) = 1) ∧ (0 < actionKL activeChannel1 activeChannel0 true ∧ alarmProb activeChannel0 oneStepProbeTest [] 1 = 1 / 4 ∧ 1 - alarmProb activeChannel1 oneStepProbeTest [] 1 = 1 / 4 ∧ expectedStop activeChannel1 oneStepProbeTest [] 1 = 1 ∧ binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) / maxActionKL activeChannel1 activeChannel0 = expectedStop activeChannel1 oneStepProbeTest [] 1)
     ```
@@ -314,17 +314,17 @@
 - **一级权威 Lean 4 签名（自动拉取）：**
   - `ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean` L251-L261)
     ```lean
-    theorem crossing_le_exp_of_dvObjective {Obs : Type*} [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β) (hfull : ∀ h, ¬ Ville.crossed V U h → OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o)) (hvar : ∀ h, ¬ Ville.crossed V U h → ∀ q : Obs → ℝ, OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q → OperationalSpace.DonskerVaradhan.dvObjective Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0) (T : ℕ) : Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V []))
+    theorem crossing_le_exp_of_dvObjective {Obs : Type*} [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β) (hfull : ∀ h, ¬ Ville.crossed V U h → ProbabilityCore.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o)) (hvar : ∀ h, ¬ Ville.crossed V U h → ∀ q : Obs → ℝ, ProbabilityCore.DonskerVaradhan.IsSimplexDist Finset.univ q → ProbabilityCore.DonskerVaradhan.dvObjective Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0) (T : ℕ) : Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V []))
     ```
-  - `ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L505-L518)
+  - `ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean` L308-L321)
     ```lean
     theorem moving_target_sgd_certifies_kernel {d : ℕ} {μ L η b_noise δ_drift R : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → (Fin d → ℝ)) (hcoco : ∀ wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) (hball : contractRate μ L η * R + (η * b_noise + δ_drift) ≤ R) : Becoming.Viability.Certificate (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) (trackingGuard R) ∧ (∀ s, trackingGuard R s → Becoming.Viability.Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s) ∧ (∀ s, trackingGuard R s → ∀ dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ), (∀ t, admissibleDisturbance b_noise δ_drift (dist t)) → ∀ t : ℕ, trackingGuard R (Becoming.Viability.history (movingTargetLaw gradAt η) s dist t))
     ```
-  - `ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L776-L783)
+  - `ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean` L77-L84)
     ```lean
     theorem sgd_overshoot_diverges_wall {L η : ℝ} (hL : 0 < L) (hη : 2 / L < η) {w₀ wStar : Fin 1 → ℝ} (hne : w₀ ≠ wStar) : IsMuLCocoercive L L (quad1DGrad L wStar) wStar ∧ (∀ t : ℕ, eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar) = |1 - η * L| ^ t * eucNorm (w₀ - wStar)) ∧ (∀ t : ℕ, eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar) < eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ (t + 1) - wStar)) ∧ (∀ R : ℝ, ∃ t : ℕ, R < eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar))
     ```
-  - `ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L887-L895)
+  - `ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean` L188-L196)
     ```lean
     theorem drift_exceeds_tracking_ball_wall {μ L η R b_noise δ_drift : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (hR : 0 ≤ R) (hb : 0 ≤ b_noise) (hδ : 0 ≤ δ_drift) (hexceed : R < contractRate μ L η * R + η * b_noise + δ_drift) : ∃ (gradAt : (Fin 1 → ℝ) → (Fin 1 → ℝ) → (Fin 1 → ℝ)) (s₀ : (Fin 1 → ℝ) × (Fin 1 → ℝ)), (∀ wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) ∧ trackingGuard R s₀ ∧ ¬ Becoming.Viability.Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s₀
     ```
@@ -341,15 +341,15 @@
 - **一级权威 Lean 4 签名（自动拉取）：**
   - `Becoming.CatalyticBlockViability.catalytic_block_gfp_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticBlockViability.lean` L160-L179)
     ```lean
-    theorem catalytic_block_gfp_viability {V : Type u} {M : DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z} (D : DiscreteDissipative V M X U Y) (hI : DissipativeOpen.Interchange M) (hCancel : RightCancellative M) {Allowed : X → U → Prop} {σ : Nat → Nat} (hStrict : Strict σ) {Epoch : Nat → X → Prop} (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x') (s d : U → V) (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.supply u (D.out x u))) (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.draw u (D.out x u)) (d u)) (R B : V) (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k → Trace (D.toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s)) (hBorrow : ∀ k x₀ w u, Epoch (σ k) x₀ → w.length < σ (k + 1) - σ k → Trace (D.toProcess Allowed) x₀ w u → M.le (M.sum w d) (M.add B (M.sum w s))) {guard : X → Prop} (hSound : ∀ x, D.sublevel (M.add R B) x → guard x) {x₀ : X} (hEp₀ : Epoch (σ 0) x₀) (hSub₀ : D.sublevel R x₀) : Closed (D.allowedStepRel Allowed) (catalyticBlockSet D Allowed σ Epoch R) ∧ Gfp (guardBoxOp (D.allowedStepRel Allowed) guard) x₀ ∧ (∀ x', (∃ us, Trace (D.toProcess Allowed) x₀ us x') → guard x')
+    theorem catalytic_block_gfp_viability {V : Type u} {M : DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z} (D : DiscreteDissipative V M X U Y) (hI : DissipativeOpen.Interchange M) (hCancel : RightCancellative M) {Allowed : X → U → Prop} {σ : Nat → Nat} (hStrict : Strict σ) {Epoch : Nat → X → Prop} (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x') (s d : U → V) (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (D.outRate u (D.out x u))) (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (D.inRate u (D.out x u)) (d u)) (R B : V) (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k → Trace (D.toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s)) (hBorrow : ∀ k x₀ w u, Epoch (σ k) x₀ → w.length < σ (k + 1) - σ k → Trace (D.toProcess Allowed) x₀ w u → M.le (M.sum w d) (M.add B (M.sum w s))) {guard : X → Prop} (hSound : ∀ x, D.sublevel (M.add R B) x → guard x) {x₀ : X} (hEp₀ : Epoch (σ 0) x₀) (hSub₀ : D.sublevel R x₀) : Closed (D.allowedStepRel Allowed) (catalyticBlockSet D Allowed σ Epoch R) ∧ Gfp (guardBoxOp (D.allowedStepRel Allowed) guard) x₀ ∧ (∀ x', (∃ us, Trace (D.toProcess Allowed) x₀ us x') → guard x')
     ```
   - `Becoming.CatalyticBlockViability.catalytic_stride_two_strict_separation` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticBlockViability.lean` L674-L701)
     ```lean
-    theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) : let D := catBuf B let guard : (Nat × Bool) → Prop := fun x => D.storage x ≤ R + B (∃ x u, catAllowed x u ∧ D.supply u (D.out x u) < D.draw u (D.out x u)) ∧ (∀ R', ¬ Closed (D.allowedStepRel catAllowed) (D.sublevel R')) ∧ (∀ I : Nat → Prop, I (D.storage (R, false)) → Closed (D.allowedStepRel catAllowed) (fun x => I (D.storage x)) → ¬ ∀ x, I (D.storage x) → guard x) ∧ (∀ {ActQ : Type} {R_macro : Process Nat ActQ} {σ : Nat → Nat} (sim : LaxSim (D.toProcess catAllowed) R_macro D.storage σ SlackDist.nat), (∀ k, σ (k + 1) = σ k + 1) → (∀ q b q', R_macro.step q b q' → q' ≤ q) → (∀ t₁ t₂ x, sim.Epoch t₁ x → sim.Epoch t₂ x) → (∀ t x y, D.storage x = D.storage y → sim.Epoch t x → sim.Epoch t y) → sim.Epoch (σ 0) (R, false) → ∀ Δ : Nat, ¬ (sim.α Δ + sim.ε ≤ Δ)) ∧ (Gfp (guardBoxOp (D.allowedStepRel catAllowed) guard) (R, false) ∧ ((catBuf_stride_two_symmetric_laxSim B).α 0 + (catBuf_stride_two_symmetric_laxSim B).ε ≤ 0) ∧ Viability.Kernel (D.toProcess catAllowed) guard (R, false) ∧ Viability.Kernel (D.toProcess catAllowed) guard (R, true) ∧ (∀ k, (oscRun R B).state (2 * k) = (R, false) ∧ (oscRun R B).state (2 * k + 1) = (R + B, true)))
+    theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) : let D := catBuf B let guard : (Nat × Bool) → Prop := fun x => D.storage x ≤ R + B (∃ x u, catAllowed x u ∧ D.outRate u (D.out x u) < D.inRate u (D.out x u)) ∧ (∀ R', ¬ Closed (D.allowedStepRel catAllowed) (D.sublevel R')) ∧ (∀ I : Nat → Prop, I (D.storage (R, false)) → Closed (D.allowedStepRel catAllowed) (fun x => I (D.storage x)) → ¬ ∀ x, I (D.storage x) → guard x) ∧ (∀ {ActQ : Type} {R_macro : Process Nat ActQ} {σ : Nat → Nat} (sim : LaxSim (D.toProcess catAllowed) R_macro D.storage σ SlackDist.nat), (∀ k, σ (k + 1) = σ k + 1) → (∀ q b q', R_macro.step q b q' → q' ≤ q) → (∀ t₁ t₂ x, sim.Epoch t₁ x → sim.Epoch t₂ x) → (∀ t x y, D.storage x = D.storage y → sim.Epoch t x → sim.Epoch t y) → sim.Epoch (σ 0) (R, false) → ∀ Δ : Nat, ¬ (sim.α Δ + sim.ε ≤ Δ)) ∧ (Gfp (guardBoxOp (D.allowedStepRel catAllowed) guard) (R, false) ∧ ((catBuf_stride_two_symmetric_laxSim B).α 0 + (catBuf_stride_two_symmetric_laxSim B).ε ≤ 0) ∧ Viability.Kernel (D.toProcess catAllowed) guard (R, false) ∧ Viability.Kernel (D.toProcess catAllowed) guard (R, true) ∧ (∀ k, (oscRun R B).state (2 * k) = (R, false) ∧ (oscRun R B).state (2 * k + 1) = (R + B, true)))
     ```
-  - `Becoming.CatalyticDiagonal.catalytic_compression_diagonal` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticDiagonal.lean` L132-L139)
+  - `Becoming.CatalyticDiagonal.catalytic_compression_diagonal` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticDiagonal.lean` L133-L140)
     ```lean
-    theorem catalytic_compression_diagonal {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w} {C : Type z} {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : Modal.AdmissibleMap B C} (hDPI : IsScaleDPI dB dC obs) {f : B → B} (ψ : A → A → B) {g : A → B} {r₁ r₂ : V} (hMovesC : ∀ b, ¬ M.le (dC.d (obs.apply b) (obs.apply (f b))) (M.add r₁ r₂)) (hClose : ∀ x, M.le (dB.d (g x) (Diagonal.gap f ψ x)) r₂) : ¬ approx dB ψ g r₁
+    theorem catalytic_compression_diagonal {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w} {C : Type z} {dB : QuasiDist M B} {dC : QuasiDist M C} {obs : B → C} (hDPI : IsScaleDPI dB dC obs) {f : B → B} (ψ : A → A → B) {g : A → B} {r₁ r₂ : V} (hMovesC : ∀ b, ¬ M.le (dC.d (obs b) (obs (f b))) (M.add r₁ r₂)) (hClose : ∀ x, M.le (dB.d (g x) (Diagonal.gap f ψ x)) r₂) : ¬ approx dB ψ g r₁
     ```
   - `ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean` L2516-L2519)
     ```lean
@@ -382,7 +382,7 @@
     ```lean
     theorem diagonal_unrepresentable (D : Derivability imp box Prov) {A : Type v} (sub : A → A → Sen) {P : Sen} (trust : Prov (imp (box P) P)) (unproved : ¬ Prov P) : ¬ Kernel.Diagonal.Says (ProvEq imp Prov) sub (Kernel.Diagonal.gap (fun s => imp (box s) P) sub)
     ```
-  - `OpenOntology.open_ontology_universal_non_sealing` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean` L442-L454)
+  - `OpenOntology.open_ontology_universal_non_sealing` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean` L442-L454)
     ```lean
     theorem open_ontology_universal_non_sealing (O : OntologyStage.{u}) (s₀ : O.State) (hKern : Viability.Kernel O.proc O.fullGuard s₀) (hHeadroom : ∃ a : O.Act, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀) : let O' := nonSealingExtensionStage O s₀ let ext := nonSealingExtensionRefining O s₀ ∃ h : AdmissibleHandoff O O' s₀ (.inl s₀) 0, h.pullback = ext.pullback ∧ ¬ SealingConstraint ext ∧ Reach O'.proc (.inl s₀) (.inr PUnit.unit) ∧ Viability.Kernel O'.proc O'.fullGuard (.inl s₀) ∧ Viability.Kernel O'.proc O'.fullGuard (.inr PUnit.unit) ∧ O.anchorGuard (h.pullback.projState (.inl s₀)) ∧ O.anchorGuard (h.pullback.projState (.inr PUnit.unit))
     ```

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "zh": "凡一个过程的运行经映射是同一历程之处，配置数为 N 时，前段从 2N − 1 起确定它，与确定的律一样。在分开之处，没有外推，无论被给予什么（过程在内），在两个运行上都对；列出、可判定的过程中，依过程所建的外推恰在不分开之处都对。",
     "en": "Wherever a process's runs have one course through the map, a prefix fixes it from 2N − 1 on with N configurations. At a parting no extrapolation, whatever it is given, is right on both runs; for listed, decided processes the one built from the process is right exactly where none part."
@@ -479,7 +479,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
       "declarations": [
         "Becoming.bool_of_and_true",
         "Becoming.bool_and_true",
@@ -492,7 +492,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identification.lean",
       "role": "proof",
-      "sha256": "5f8eaa5d7e6255243ab0a72df9a711c0a49da7e361b0b413c906adedc84d31ac",
+      "sha256": "6a0230aa9a82d36f00d2ade955d98d50b0c43f86daee99ac90c272e27277d6d2",
       "declarations": [
         "Becoming.Identification.leastBound",
         "Becoming.Identification.leastBound_exact",
@@ -506,7 +506,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
       "role": "proof",
-      "sha256": "31837d1865eb799fe2984710cf36cf121f4ff45f88a9040c8c5b238c2f017c10",
+      "sha256": "1bf89793becc271f89c2800bb72a1ce8c5c55737f992a756d97ef55868d13b0d",
       "declarations": [
         "Becoming.Learning.prefixOf",
         "Becoming.Learning.prefix_congr",
@@ -555,7 +555,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
       "role": "proof",
-      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
+      "sha256": "0d0c1affbe07822bf3fa0de7002b62c4e11a9d7da4fee1b76ee75185b9faa872",
       "declarations": [
         "Becoming.Run"
       ]
@@ -601,7 +601,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",
       "role": "proof",
-      "sha256": "4c9174a15c4b2d231adfaaca47a503c73b363a87711950c1ec5ee0db24ba9cb5",
+      "sha256": "0e5f014f4ceab265c38b0589b2367a8573088edc293246542ffb0229da65dc8c",
       "declarations": [
         "Becoming.Lasting.Continues",
         "Becoming.Lasting.Unbounded"
@@ -613,19 +613,19 @@
       "sha256": "b2c60f7ef5e8308c08783018c8abb617276c4e6c806bde11cc4d99ca15044f5b"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "b0671432537ffe4567435405c95960adb4d8f6ad9f908273c8b0ce6ec2385ef2",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Iteration.iter_iff_all",
         "Becoming.Iteration.iter_persists"
       ],
-      "sha256": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "role": "receipt",
-      "sha256": "1ec744cb4c729e50c98eeacc21a4a7ebb4a77b275ef7c9da249ccf8209233f2a",
-      "declarations": []
+      "sha256": "579cd2818f63ba6ddabae477793e43c63614152a99bc7a0408d19350efde7132"
     }
   ],
   "proof_bindings": [
@@ -714,9 +714,9 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.PredicateIteration",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.PredicateIteration",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -775,6 +775,9 @@
     {
       "en": "22 November 2026, board row FM (one law of what a list holds, and its cases): the ninth law re-told. Parting.continues_persists and continues_any keep their statements; their proofs are now calls of the law of a monotone step applied as many times as a list is long (Becoming.Iteration.iter_persists and iter_iff_all, in the new module Becoming.PredicateIteration), through Parting.courseStep, course_mono and iter_iff_continues, which join the law's declarations. Parting.continues_cycle is deleted and leaves the lists. The law no longer says that the course repeats a configuration and can go round, which told the former proof. The other laws, the statement and the hypotheses are unchanged. Bound to core run 20261121T212524.793950Z.",
       "zh": "2026年11月22日，工作板条目 FM（一条关于列表所持者的律及其诸例）：第九条规律重述。Parting.continues_persists 与 continues_any 陈述不变，其证明改为调用“单调的一步施行列表长度那么多次”之律（Becoming.Iteration.iter_persists 与 iter_iff_all，在新模块 Becoming.PredicateIteration），经 Parting.courseStep、course_mono 与 iter_iff_continues，三者加入该律的声明。Parting.continues_cycle 删去，从各列表除去。该律不再说长 N 的历程重复一个配置而可以绕行，那是旧证明。其余诸律、陈述与前提不变。绑定于核心运行 20261121T212524.793950Z。"
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "text_versions": [

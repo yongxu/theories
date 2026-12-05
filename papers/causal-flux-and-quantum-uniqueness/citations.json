@@ -1,0 +1,891 @@
+{
+  "paper": "paper17",
+  "package": "QuantumUniqueness",
+  "receipt_sha256": "ebb36b910b5425e1987f6f8a7ad5cccd100e31ca8d7bd7e90dcdbe63b4711594",
+  "receipt_utc": "20261205T013756Z",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "zero_axiom_theorems": [
+    "QuantumUniqueness.almost_quantum_static_law_cannot_separate",
+    "QuantumUniqueness.quantum_uniqueness_open_frontier_wall"
+  ],
+  "forbidden_claim_patterns": [
+    "permits.*ballDim\\s*=\\s*4",
+    "allows.*dim\\s*=\\s*4",
+    "fixes every state",
+    "constructs.*\\\\tilde\\{Q\\}",
+    "derives.*Bloch",
+    "permits\\s+prBox"
+  ],
+  "anchors": [
+    {
+      "id": "P1.1",
+      "full_name": "QuantumUniqueness.prBoxState_matches_prBoxTable",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 167,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBoxState_matches_prBoxTable (a b x y : Bool) : gbitBipartiteComposite.prodForm (gbitOutcomeEffect x a).form (gbitOutcomeEffect y b).form prBoxState.val = prBoxTable.p a b x y",
+      "required_claim_terms": [
+        "prBoxState",
+        "prBoxTable.p"
+      ]
+    },
+    {
+      "id": "P1.2",
+      "full_name": "QuantumUniqueness.depolarize_nsBox_isotropic",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 219,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem depolarize_nsBox_isotropic (box : NSBox) : depolarizeBox box = isotropicBox (chshScore box / 4) (abs_chshScore_div_four_le_one box)",
+      "required_claim_terms": [
+        "local",
+        "shared-randomness",
+        "isotropic"
+      ]
+    },
+    {
+      "id": "P1.3",
+      "full_name": "QuantumUniqueness.vanDam_tree_bias_eq",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 327,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem vanDam_tree_bias_eq (E : ℝ) (n : ℕ) : vanDamTreeSuccess E n = (1 + E ^ n) / 2",
+      "required_claim_terms": [
+        "i.i.d.",
+        "bias-product",
+        "(1 + E^n)/2"
+      ]
+    },
+    {
+      "id": "P1.4",
+      "full_name": "QuantumUniqueness.log2_sub_binEnt_ge_half_sq",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 449,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem log2_sub_binEnt_ge_half_sq (u : ℝ) (hu : |u| ≤ 1) : u ^ 2 / 2 ≤ Real.log 2 - InevitableLaws.binEnt ((1 + u) / 2)",
+      "required_claim_terms": [
+        "quadratic",
+        "u^2/2",
+        "binEnt"
+      ]
+    },
+    {
+      "id": "P1.5",
+      "full_name": "QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 476,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem depolarized_vanDam_ic_iff_tsirelson (p : NSBox) : SatisfiesDepolarizedVanDamIC p ↔ |chshScore p| ≤ 2 * Real.sqrt 2",
+      "required_claim_terms": [
+        "depolarized",
+        "SatisfiesDepolarizedVanDamIC",
+        "2√2"
+      ]
+    },
+    {
+      "id": "P1.6",
+      "full_name": "QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 563,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_violates_depolarized_ic_at_depth_one : ¬ SatisfiesDepolarizedVanDamIC prBoxTable",
+      "required_claim_terms": [
+        "depolarized",
+        "n = 1"
+      ]
+    },
+    {
+      "id": "P1.7",
+      "full_name": "QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink",
+      "module": "QuantumUniqueness.InformationCausality",
+      "file": "QuantumUniqueness/InformationCausality.lean",
+      "line": 614,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem allcock_biased_box_passes_depolarized_ic_exceeds_uffink : SatisfiesDepolarizedVanDamIC allcockBiasedBox ∧ 1 < ((chshCorr allcockBiasedBox false false + chshCorr allcockBiasedBox false true) / 2) ^ 2 + ((chshCorr allcockBiasedBox true false - chshCorr allcockBiasedBox true true) / 2) ^ 2",
+      "required_claim_terms": [
+        "Allcock-family",
+        "allcockBiasedBox",
+        "uniform marginals",
+        "221/200"
+      ]
+    },
+    {
+      "id": "P2.1",
+      "full_name": "QuantumUniqueness.prBox_satisfies_lo1",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 204,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_satisfies_lo1 (L : List (LOEvent 2)) (hLO : PairwiseLO L) : (L.map prBoxEventProb1).sum ≤ 1",
+      "required_claim_terms": [
+        "LO₁",
+        "≤ 1"
+      ]
+    },
+    {
+      "id": "P2.2",
+      "full_name": "QuantumUniqueness.prBox_two_copies_violates_lo2",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 281,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_two_copies_violates_lo2 : ∃ L : List (LOEvent 4), PairwiseLO L ∧ 1 < (L.map prBoxEventProb2).sum",
+      "required_claim_terms": [
+        "LO₂",
+        "lo2Clique",
+        "5/4"
+      ]
+    },
+    {
+      "id": "P2.3",
+      "full_name": "QuantumUniqueness.isotropic_lo2_threshold",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 299,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem isotropic_lo2_threshold (E : ℝ) (hE : 0 ≤ E) : 1 < (lo2Clique.map (isoBoxEventProb2 E)).sum ↔ 4 / Real.sqrt 5 - 1 < E",
+      "required_claim_terms": [
+        "lo2Clique",
+        "4/√5 - 1"
+      ]
+    },
+    {
+      "id": "P2.4",
+      "full_name": "QuantumUniqueness.tsirelson_satisfies_lo2_clique",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 328,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem tsirelson_satisfies_lo2_clique : (lo2Clique.map (isoBoxEventProb2 (1 / Real.sqrt 2))).sum ≤ 1",
+      "required_claim_terms": [
+        "Tsirelson",
+        "lo2Clique",
+        "≤ 1"
+      ]
+    },
+    {
+      "id": "P2.5",
+      "full_name": "QuantumUniqueness.quantum_projective_satisfies_lo",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 500,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_projective_satisfies_lo {m : ℕ} {d : Fin m → Type*} [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)] (proj : (i : Fin m) → Bool → Bool → Matrix (d i) (d i) ℂ) (hproj : ∀ i x, IsOrthoProjFamily (proj i x)) (ρ : DensityState (∀ i, d i)) (L : List (LOEvent m)) (hLO : PairwiseLO L) : L.Pairwise (fun e₁ e₂ => loTensorProj proj e₁ * loTensorProj proj e₂ = 0) ∧ IsStarProjection (L.map (loTensorProj proj)).sum ∧ (L.map (fun e => (loTensorProj proj e * ρ.mat).trace.re)).sum ≤ 1",
+      "required_claim_terms": [
+        "binary inputs",
+        "binary outcomes",
+        "LO"
+      ]
+    },
+    {
+      "id": "P2.6",
+      "full_name": "QuantumUniqueness.almost_quantum_lo_boundary_firewall",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 740,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem almost_quantum_lo_boundary_firewall : ¬ (∀ p tag, staticLawWithModelTag p tag → tag = true)",
+      "required_claim_terms": [
+        "ParamIndep",
+        "Std 3",
+        "StaticLOAndTsirelson",
+        "uniformBox"
+      ]
+    },
+    {
+      "id": "P2.7",
+      "full_name": "QuantumUniqueness.almost_quantum_static_law_cannot_separate",
+      "module": "QuantumUniqueness.LocalOrthogonality",
+      "file": "QuantumUniqueness/LocalOrthogonality.lean",
+      "line": 755,
+      "axioms": [],
+      "header_signature": "theorem almost_quantum_static_law_cannot_separate {D : Type*} (staticLaw : D → Bool → Prop) (hInd : Becoming.Kernel.Modal.ParamIndep staticLaw) {d : D} {tag : Bool} (hHolds : staticLaw d tag) : (staticLaw d false ∧ ¬ (false = true)) ∧ ¬ (∀ d' tag', staticLaw d' tag' → tag' = true)",
+      "required_claim_terms": [
+        "0-axiom",
+        "ParamIndep",
+        "hSat",
+        "tag = false"
+      ]
+    },
+    {
+      "id": "P3.1",
+      "full_name": "QuantumUniqueness.gbit_revAuto_is_d4",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 323,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbit_revAuto_is_d4 (T : RevAuto gbitBaseNormSpace) : ∃ swap s₁ s₂ : Bool, ∀ v : GbitVec, T.fwd.map v = d4LinearMap swap s₁ s₂ v",
+      "required_claim_terms": [
+        "RevAuto",
+        "D₄"
+      ]
+    },
+    {
+      "id": "P3.2",
+      "full_name": "QuantumUniqueness.gbit_no_continuous_revAuto_path",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 508,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbit_no_continuous_revAuto_path (γ : ℝ → (GbitVec →ₗ[ℝ] GbitVec)) (hcont : ∀ v : GbitVec, Continuous (fun t => γ t v)) (h0 : γ 0 = LinearMap.id) (hrev : ∀ t ∈ Set.Icc (0 : ℝ) 1, IsRevAuto gbitBaseNormSpace (γ t)) : γ 1 = LinearMap.id",
+      "required_claim_terms": [
+        "continuous",
+        "RevAuto",
+        "constant"
+      ]
+    },
+    {
+      "id": "P3.3",
+      "full_name": "QuantumUniqueness.gbitBip_every_effect_separable",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 898,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbitBip_every_effect_separable (E : Effect gbitBipBaseNormSpace) : ∃ c : Fin 4 × Fin 4 → ℝ, (∀ p : Fin 4 × Fin 4, 0 ≤ c p) ∧ ∀ M : GbitBip, E.form M = ∑ p : Fin 4 × Fin 4, c p * (gbitProdRay p.1 p.2).form M",
+      "required_claim_terms": [
+        "16",
+        "product rays"
+      ]
+    },
+    {
+      "id": "P3.4",
+      "full_name": "QuantumUniqueness.gbitBip_revAuto_preserves_zeroRayCount",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 1317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbitBip_revAuto_preserves_zeroRayCount (T : RevAuto gbitBipBaseNormSpace) (s : State gbitBipBaseNormSpace) : zeroRayCount (T.fwd.applyState s) = zeroRayCount s",
+      "required_claim_terms": [
+        "RevAuto",
+        "zeroRayCount"
+      ]
+    },
+    {
+      "id": "P3.5",
+      "full_name": "QuantumUniqueness.gbitBip_no_reversible_entangling_gate",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 1384,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbitBip_no_reversible_entangling_gate (T : RevAuto gbitBipBaseNormSpace) (a b c d : Bool) : T.fwd.applyState (gbitBipartiteComposite.prodState (gbitVertex a b) (gbitVertex c d)) ≠ prBoxState",
+      "required_claim_terms": [
+        "product vertex",
+        "prBoxState"
+      ]
+    },
+    {
+      "id": "P3.6",
+      "full_name": "QuantumUniqueness.gbitBip_no_product_to_nonlocal_chsh",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 1807,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem gbitBip_no_product_to_nonlocal_chsh (T : RevAuto gbitBipBaseNormSpace) (s₁ s₂ : State gbitBaseNormSpace) (a₀ a₁ b₀ b₁ : Effect gbitBaseNormSpace) : |gbitBipartiteComposite.chshValue a₀ a₁ b₀ b₁ (T.fwd.applyState (gbitBipartiteComposite.prodState s₁ s₂))| ≤ 2",
+      "required_claim_terms": [
+        "separability",
+        "≤ 2"
+      ]
+    },
+    {
+      "id": "P3.7",
+      "full_name": "QuantumUniqueness.quantum_has_reversible_entangling_gate",
+      "module": "QuantumUniqueness.BoxworldDynamicalTriviality",
+      "file": "QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "line": 1938,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_has_reversible_entangling_gate : ∃ (T : RevAuto (quantumBaseNormSpace (Fin 2 × Fin 2))) (s₁ s₂ : State (quantumBaseNormSpace (Fin 2))) (a₀ a₁ b₀ b₁ : Effect (quantumBaseNormSpace (Fin 2))), T.fwd.applyState ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState s₁ s₂) = densityToState bellPhiPlus ∧ (quantumBipartiteComposite (Fin 2) (Fin 2)).chshValue a₀ a₁ b₀ b₁ (T.fwd.applyState ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState s₁ s₂)) = 2 * Real.sqrt 2 ∧ 2 < (quantumBipartiteComposite (Fin 2) (Fin 2)).chshValue a₀ a₁ b₀ b₁ (T.fwd.applyState ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState s₁ s₂))",
+      "required_claim_terms": [
+        "(I ⊗ H) * CZ",
+        "bellPhiPlus"
+      ]
+    },
+    {
+      "id": "P4.1",
+      "full_name": "QuantumUniqueness.prBox_pure_state_nonzero_measEnt",
+      "module": "QuantumUniqueness.EntropicObstruction",
+      "file": "QuantumUniqueness/EntropicObstruction.lean",
+      "line": 336,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_pure_state_nonzero_measEnt : IsExtremeState gbitBipBaseNormSpace prBoxState ∧ (∀ x y : Bool, gbitBipMeasEntAt prBoxState x y = Real.log 2) ∧ gbitBipMinMeasEnt prBoxState = Real.log 2 ∧ 0 < gbitBipMinMeasEnt prBoxState ∧ (∀ a b c d : Bool, gbitBipMinMeasEnt (gbitBipartiteComposite.prodState (gbitVertex a b) (gbitVertex c d)) = 0) ∧ vonNeumannEnt bellPhiPlus = 0",
+      "required_claim_terms": [
+        "CHSH",
+        "product settings",
+        "log 2"
+      ]
+    },
+    {
+      "id": "P4.2",
+      "full_name": "QuantumUniqueness.no_consistent_causal_entropy_on_prBox",
+      "module": "QuantumUniqueness.EntropicObstruction",
+      "file": "QuantumUniqueness/EntropicObstruction.lean",
+      "line": 414,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem no_consistent_causal_entropy_on_prBox : ¬ Nonempty ConsistentCausalEntropyOnPRBox",
+      "required_claim_terms": [
+        "Short–Wehner",
+        "Al-Safi–Short",
+        "ConsistentCausalEntropyOnPRBox"
+      ]
+    },
+    {
+      "id": "P4.3",
+      "full_name": "QuantumUniqueness.prBox_joint_dist_contradiction",
+      "module": "QuantumUniqueness.EntropicObstruction",
+      "file": "QuantumUniqueness/EntropicObstruction.lean",
+      "line": 608,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_joint_dist_contradiction : ¬ Nonempty ClassicalJointPRDist",
+      "required_claim_terms": [
+        "counterfactual",
+        "ClassicalJointPRDist"
+      ]
+    },
+    {
+      "id": "P4.4",
+      "full_name": "QuantumUniqueness.quantum_satisfies_causal_entropy_balance",
+      "module": "QuantumUniqueness.EntropicObstruction",
+      "file": "QuantumUniqueness/EntropicObstruction.lean",
+      "line": 672,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_satisfies_causal_entropy_balance : let ω := DensityState.maxMixed (Fin 2) let ρ' := (unitaryKrausChannel czUnitary czUnitary_isUnitary.1).applyDensity (DensityState.kronecker CausalFlowPhysics.ketPlusState ω) let ρ'S := partialTraceB_density ρ' let ρ'E := partialTraceA_density ρ' vonNeumannEnt (stateToDensity (densityToState bellPhiPlus)) = 0 ∧ vonNeumannEnt (partialTraceB_density (stateToDensity (densityToState bellPhiPlus))) = Real.log 2 ∧ (∀ (U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (hU : IsUnitary U) (ρS : DensityState (Fin 2)) (ωE : DensityState (Fin 2)), SupportLe (partialTraceA_density ((unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρS ωE))).mat ωE.mat → let σ' := (unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρS ωE) localEntropyProduction ρS (partialTraceB_density σ') (partialTraceA_density σ') ωE = quantumMutualInfo σ' + umegakiRelEnt (partialTraceA_density σ') ωE ∧ 0 ≤ localEntropyProduction ρS (partialTraceB_density σ') (partialTraceA_density σ') ωE) ∧ vonNeumannEnt ρ' = Real.log 2 ∧ ρ'S = pinch.applyDensity CausalFlowPhysics.ketPlusState ∧ quantumMutualInfo ρ' = Real.log 2 ∧ localEntropyProduction CausalFlowPhysics.ketPlusState ρ'S ρ'E ω = Real.log 2 ∧ 0 < localEntropyProduction CausalFlowPhysics.ketPlusState ρ'S ρ'E ω",
+      "required_claim_terms": [
+        "QuantumL3",
+        "Reeb–Wolf",
+        "einselection"
+      ]
+    },
+    {
+      "id": "P5.1",
+      "full_name": "QuantumUniqueness.ballGPT_self_dual",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 324,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_self_dual (D : ℕ) (w : BallVec D) : (∀ v : BallVec D, (ballBaseNormSpace D).cone v → 0 ≤ w 0 * v 0 + ∑ i : Fin D, w i.succ * v i.succ) ↔ (ballBaseNormSpace D).cone w",
+      "required_claim_terms": [
+        "Lorentz cone",
+        "self-dual"
+      ]
+    },
+    {
+      "id": "P5.2",
+      "full_name": "QuantumUniqueness.ballGPT_orthogonal_pure_transitive",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 438,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_orthogonal_pure_transitive (D : ℕ) (u v : Fin D → ℝ) (hu : IsUnitVec D u) (hv : IsUnitVec D v) : ∃ (O : Matrix (Fin D) (Fin D) ℝ) (hO : Oᵀ * O = 1), (ballOrthogonalChannel D O hO).map (ballPureVec D u) = ballPureVec D v",
+      "required_claim_terms": [
+        "Householder",
+        "transitivity"
+      ]
+    },
+    {
+      "id": "P5.3",
+      "full_name": "QuantumUniqueness.ballGPT_continuous_reversible_ge_two",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 710,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_continuous_reversible_ge_two {D : ℕ} (hD : 2 ≤ D) : (∀ θ : ℝ, (ballGPT_rotChannel D (-θ)).comp (ballGPT_rotChannel D θ) = PositiveUnitMap.id (ballBaseNormSpace D)) ∧ (∀ θ : ℝ, (ballGPT_rotChannel D θ).comp (ballGPT_rotChannel D (-θ)) = PositiveUnitMap.id (ballBaseNormSpace D)) ∧ ballGPT_rotChannel D 0 = PositiveUnitMap.id (ballBaseNormSpace D) ∧ (∀ v : BallVec D, Continuous (fun θ : ℝ => (ballGPT_rotChannel D θ).map v)) ∧ (∃ x y : State (ballBaseNormSpace D), x.val = Fin.cons 1 (fun i => if i.val = 0 then 1 else 0) ∧ y.val = Fin.cons 1 (fun i => if i.val = 1 then 1 else 0) ∧ (ballGPT_rotChannel D (Real.pi / 2)).applyState x = y)",
+      "required_claim_terms": [
+        "SO(2)",
+        "(1, 2)"
+      ]
+    },
+    {
+      "id": "P5.4",
+      "full_name": "QuantumUniqueness.ballGPT_one_iso_classicalBit",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 856,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_one_iso_classicalBit : (bitToBallOneChannel.comp ballOneToBitChannel = PositiveUnitMap.id (ballBaseNormSpace 1)) ∧ (ballOneToBitChannel.comp bitToBallOneChannel = PositiveUnitMap.id (classicalBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseSeminorm (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseSeminorm v) ∧ (∀ u v : BallVec 1, (classicalBaseNormSpace (Fin 2)).baseDist (ballOneToBitChannel.map u) (ballOneToBitChannel.map v) = (ballBaseNormSpace 1).baseDist u v)",
+      "required_claim_terms": [
+        "D = 1",
+        "classicalBaseNormSpace"
+      ]
+    },
+    {
+      "id": "P5.5",
+      "full_name": "QuantumUniqueness.ballGPT_two_iso_realRebit",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1008,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_two_iso_realRebit : (realRebitToBallTwoChannel.comp ballTwoToRealRebitChannel = PositiveUnitMap.id (ballBaseNormSpace 2)) ∧ (ballTwoToRealRebitChannel.comp realRebitToBallTwoChannel = PositiveUnitMap.id (realQuantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).cone (ballTwoToRealRebitChannel.map v) ↔ (ballBaseNormSpace 2).cone v) ∧ (∀ v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseSeminorm (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseSeminorm v) ∧ (∀ u v : BallVec 2, (realQuantumBaseNormSpace (Fin 2)).baseDist (ballTwoToRealRebitChannel.map u) (ballTwoToRealRebitChannel.map v) = (ballBaseNormSpace 2).baseDist u v)",
+      "required_claim_terms": [
+        "D = 2",
+        "realQuantumBaseNormSpace"
+      ]
+    },
+    {
+      "id": "P5.6",
+      "full_name": "QuantumUniqueness.ballGPT_three_iso_complexQubit",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1193,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballGPT_three_iso_complexQubit : (qubitToBallThreeChannel.comp ballThreeToQubitChannel = PositiveUnitMap.id (ballBaseNormSpace 3)) ∧ (ballThreeToQubitChannel.comp qubitToBallThreeChannel = PositiveUnitMap.id (quantumBaseNormSpace (Fin 2))) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).cone (ballThreeToQubitChannel.map v) ↔ (ballBaseNormSpace 3).cone v) ∧ (∀ v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseSeminorm (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseSeminorm v) ∧ (∀ u v : BallVec 3, (quantumBaseNormSpace (Fin 2)).baseDist (ballThreeToQubitChannel.map u) (ballThreeToQubitChannel.map v) = (ballBaseNormSpace 3).baseDist u v)",
+      "required_claim_terms": [
+        "D = 3",
+        "quantumBaseNormSpace"
+      ]
+    },
+    {
+      "id": "P5.7",
+      "full_name": "QuantumUniqueness.ballBip_pairing_unique",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1342,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballBip_pairing_unique {D : ℕ} (hD : 1 ≤ D) (B : BallBip D →ₗ[ℝ] BallBip D →ₗ[ℝ] ℝ) (hB : ∀ a b c d : Fin D → ℝ, IsUnitVec D a → IsUnitVec D b → IsUnitVec D c → IsUnitVec D d → B (ballProdMat D a b) (ballProdMat D c d) = ((1 + ∑ k : Fin D, a k * c k) / 2) * ((1 + ∑ k : Fin D, b k * d k) / 2)) : ∀ M N : BallBip D, B M N = ballBipInner D M N",
+      "required_claim_terms": [
+        "1 ≤ D",
+        "ballBipInner D"
+      ]
+    },
+    {
+      "id": "P5.8",
+      "full_name": "QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1506,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem selfDual_ballBip_epr_forces_D_eq_three (D : ℕ) (O : Matrix (Fin D) (Fin D) ℝ) (hO : Oᵀ * O = 1) : (ballBipInner D (ballEPRMat D O) (ballEPRMat D O) = 1 ↔ D = 3) ∧ (4 ≤ D → 1 < ballBipInner D (ballEPRMat D O) (ballEPRMat D O)) ∧ (D ≤ 2 → ballBipInner D (ballEPRMat D O) (ballEPRMat D O) < 1)",
+      "required_claim_terms": [
+        "local-tomography",
+        "self-dual",
+        "D = 3"
+      ]
+    },
+    {
+      "id": "P5.9",
+      "full_name": "QuantumUniqueness.selfDual_ansatz_epr_candidate_forces_D_eq_three",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1542,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem selfDual_ansatz_epr_candidate_forces_D_eq_three {D : ℕ} {E : BallBip D} (hE : IsSelfDualAnsatzEPRCandidate D E) : D = 3",
+      "required_claim_terms": [
+        "IsSelfDualAnsatzEPRCandidate",
+        "D = 3"
+      ]
+    },
+    {
+      "id": "P5.10",
+      "full_name": "QuantumUniqueness.selfDual_bilinear_epr_forces_D_eq_three",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1550,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem selfDual_bilinear_epr_forces_D_eq_three {D : ℕ} (hD : 1 ≤ D) (B : BallBip D →ₗ[ℝ] BallBip D →ₗ[ℝ] ℝ) (hB : ∀ a b c d : Fin D → ℝ, IsUnitVec D a → IsUnitVec D b → IsUnitVec D c → IsUnitVec D d → B (ballProdMat D a b) (ballProdMat D c d) = ((1 + ∑ k : Fin D, a k * c k) / 2) * ((1 + ∑ k : Fin D, b k * d k) / 2)) (O : Matrix (Fin D) (Fin D) ℝ) (hO : Oᵀ * O = 1) (hself : B (ballEPRMat D O) (ballEPRMat D O) = 1) : D = 3",
+      "required_claim_terms": [
+        "1 ≤ D",
+        "bilinear",
+        "D = 3"
+      ]
+    },
+    {
+      "id": "P5.11",
+      "full_name": "QuantumUniqueness.ballBip_D3_bell_basis_orthonormal",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1615,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballBip_D3_bell_basis_orthonormal (i j : Fin 4) : ballBipInner 3 (ballEPRMat 3 (ballBellRefl i)) (ballEPRMat 3 (ballBellRefl j)) = if i = j then 1 else 0",
+      "required_claim_terms": [
+        "4-vector Gram",
+        "BallBip 3"
+      ]
+    },
+    {
+      "id": "P5.12",
+      "full_name": "QuantumUniqueness.ballBip_D3_chiral_exclusion",
+      "module": "QuantumUniqueness.BlochBallUniqueness",
+      "file": "QuantumUniqueness/BlochBallUniqueness.lean",
+      "line": 1626,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem ballBip_D3_chiral_exclusion : ballBipInner 3 (ballEPRMat 3 1) (ballEPRMat 3 (-1)) = -1 / 2 ∧ ballBipInner 3 (ballEPRMat 3 1) (ballEPRMat 3 (-1)) < 0",
+      "required_claim_terms": [
+        "+I",
+        "-I",
+        "-1/2"
+      ]
+    },
+    {
+      "id": "P6.1",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_inhabited",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_inhabited : QuantumUniquenessLaw quantumUniquenessSystemWitness",
+      "required_claim_terms": [
+        "unpadded",
+        "QuantumUniquenessLaw",
+        "inhabited"
+      ]
+    },
+    {
+      "id": "P6.2",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_forces_tsirelson_and_dim",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 131,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_forces_tsirelson_and_dim (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : |chshScore sys.box| ≤ 2 * Real.sqrt 2 ∧ sys.ballDim = 3",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "2√2",
+        "ballDim = 3"
+      ]
+    },
+    {
+      "id": "P6.3",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_iso_lo2_clique",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_iso_lo2_clique (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : (lo2Clique.map (isoBoxEventProb2 (|chshScore sys.box| / 4))).sum ≤ 1",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "lo2Clique",
+        "≤ 1"
+      ]
+    },
+    {
+      "id": "P6.4",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_preserves_gbit_separability",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 163,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_preserves_gbit_separability (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : IsSeparableState gbitBipartiteComposite (sys.gbitAuto.fwd.applyState sys.gbitState)",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "separability"
+      ]
+    },
+    {
+      "id": "P6.5",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_forbids_dim_four",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 169,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_forbids_dim_four (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : sys.ballDim ≠ 4",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "ballDim = 4"
+      ]
+    },
+    {
+      "id": "P6.6",
+      "full_name": "QuantumUniqueness.quantumUniquenessLaw_forbids_prBox_state",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 175,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantumUniquenessLaw_forbids_prBox_state (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : sys.gbitState ≠ prBoxState",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "prBoxState"
+      ]
+    },
+    {
+      "id": "P6.7",
+      "full_name": "QuantumUniqueness.prBox_inadmissible_under_uniqueness_law",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 188,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_inadmissible_under_uniqueness_law (sys : QuantumUniquenessSystem) (h : QuantumUniquenessLaw sys) : sys.box ≠ prBoxTable ∧ sys.gbitState ≠ prBoxState",
+      "required_claim_terms": [
+        "prBoxTable",
+        "prBoxState"
+      ]
+    },
+    {
+      "id": "P6.8",
+      "full_name": "QuantumUniqueness.prBox_joint_ic_and_entropy_refutation",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 199,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem prBox_joint_ic_and_entropy_refutation : ¬ SatisfiesDepolarizedVanDamIC prBoxTable ∧ ¬ Nonempty ConsistentCausalEntropyOnPRBox",
+      "required_claim_terms": [
+        "depolarized",
+        "Short–Wehner"
+      ]
+    },
+    {
+      "id": "P6.9",
+      "full_name": "QuantumUniqueness.empirical_prefix_monitor_sound_never_certifies",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 257,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem empirical_prefix_monitor_sound_never_certifies (samples : List NSBox) : (EmpiricalPrefixMonitor samples = some false → ¬ ∀ b ∈ samples, SatisfiesDepolarizedVanDamIC b) ∧ ((∀ b ∈ samples, SatisfiesDepolarizedVanDamIC b) → EmpiricalPrefixMonitor samples = none) ∧ EmpiricalPrefixMonitor samples ≠ some true",
+      "required_claim_terms": [
+        "EmpiricalPrefixMonitor",
+        "exact-table",
+        "some true"
+      ]
+    },
+    {
+      "id": "P6.10",
+      "full_name": "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 283,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_uniqueness_firewall1_prefix_wall (T : ℕ) (refutes : List NSBox → Bool) (hSound : ∀ tr, AlwaysDepolarizedIC tr → refutes (boxPrefixOf T tr) = false) (cert : List NSBox → Prop) : refutes (boxPrefixOf T (prReleaseTrace T)) = false ∧ ¬ AlwaysDepolarizedIC (prReleaseTrace T) ∧ ¬ ((∀ tr, AlwaysDepolarizedIC tr → cert (boxPrefixOf T tr)) ∧ (∀ tr, cert (boxPrefixOf T tr) → AlwaysDepolarizedIC tr))",
+      "required_claim_terms": [
+        "T + 1",
+        "uniformBoxTrace",
+        "prReleaseTrace",
+        "AlwaysDepolarizedIC"
+      ]
+    },
+    {
+      "id": "P6.11",
+      "full_name": "QuantumUniqueness.quantum_uniqueness_open_frontier_wall",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 319,
+      "axioms": [],
+      "header_signature": "theorem quantum_uniqueness_open_frontier_wall {D : Type*} (staticLaw : D → Bool → Prop) (hIndTag : ParamIndep staticLaw) {d0 : D} {tag0 : Bool} (hStatic : staticLaw d0 tag0) (qubitBallLaw : D → ℕ → Prop) (hIndDim : ParamIndep qubitBallLaw) {d1 : D} {hilbDim : ℕ} (hBall : qubitBallLaw d1 hilbDim) : ¬ (∀ d' tag', staticLaw d' tag' → tag' = true) ∧ ¬ (∀ d' dim', qubitBallLaw d' dim' → dim' = 2)",
+      "required_claim_terms": [
+        "0-axiom",
+        "ParamIndep",
+        "`d`-blind"
+      ]
+    },
+    {
+      "id": "P6.12",
+      "full_name": "QuantumUniqueness.quantum_uniqueness_firewall_not_entails",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 348,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_uniqueness_firewall_not_entails {Pos F : Type} (p : Pos) (f : F) : let w := quantumUniquenessFirewallWitness p f ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧ ¬ Becoming.Unrestricted w.adverseEval",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "Becoming.Unrestricted"
+      ]
+    },
+    {
+      "id": "P6.13",
+      "full_name": "QuantumUniqueness.quantum_uniqueness_param_indep_firewall",
+      "module": "QuantumUniqueness",
+      "file": "QuantumUniqueness.lean",
+      "line": 358,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "header_signature": "theorem quantum_uniqueness_param_indep_firewall {V : Type*} (target : V → Prop) (v₀ : V) (hFail : ¬ target v₀) : ParamIndep (fun (d : QuantumUniquenessSystem) (_ : V) => QuantumUniquenessLaw d) ∧ ¬ (∀ (d : QuantumUniquenessSystem) (v : V), QuantumUniquenessLaw d → target v)",
+      "required_claim_terms": [
+        "QuantumUniquenessLaw",
+        "ParamIndep",
+        "counter-value"
+      ]
+    }
+  ]
+}

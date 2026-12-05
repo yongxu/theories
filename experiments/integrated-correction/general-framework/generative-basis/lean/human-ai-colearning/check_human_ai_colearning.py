@@ -119,6 +119,11 @@ def require(cond: bool, msg: object) -> None:
 def module_index(require_all: bool = True) -> dict[str, list[Path]]:
     """Return the `lean/` module index and verify all `HumanAICoLearning` files resolve."""
     index = core.module_index()
+    for mod, paths in list(index.items()):
+        if "." not in mod and len(paths) > 1:
+            rooted = [p for p in paths if p.parent.parent == LEAN_ROOT]
+            if rooted:
+                index[mod] = rooted
     if require_all:
         for mod in ED_MODULES:
             expected = HERE / (mod.replace(".", "/") + ".lean")

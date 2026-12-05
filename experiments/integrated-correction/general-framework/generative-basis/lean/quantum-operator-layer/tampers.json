@@ -1,0 +1,96 @@
+{
+  "target": "QuantumOperatorLayer",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.PetzRecovery",
+        "QuantumOperatorLayer.QuantumCommutativeBridge",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "QuantumOperatorLayer.QuantumOperatorBase",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "QuantumOperatorLayer",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import QuantumOperatorLayer.QuantumOperatorBase\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "positive_baseline",
+      "kind": "lean_positive",
+      "body": "import QuantumOperatorLayer\n#check @QuantumOperatorLayer.pauli_xz_no_joint_povm\n#check @QuantumOperatorLayer.diagState_traceDist_eq_tvDist\n"
+    },
+    {
+      "name": "flip_pauli_no_joint_povm_fails",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "QuantumOperatorLayer/IncompatibleObservables.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "theorem pauli_xz_no_joint_povm :\n    \u00ac \u2203 G : Bool \u00d7 Bool \u2192 Matrix (Fin 2) (Fin 2) \u2102,",
+        "new": "theorem pauli_xz_no_joint_povm :\n    \u2203 G : Bool \u00d7 Bool \u2192 Matrix (Fin 2) (Fin 2) \u2102,"
+      }
+    },
+    {
+      "name": "commuting_pair_needs_cross_commutation",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import QuantumOperatorLayer.CommutingBroadcast\nopen OperationalSpace.Quantum QuantumOperatorLayer\nexample {n : Type*} [Fintype n] [DecidableEq n] (\u03c1 \u03c3 : DensityState n) (h : Commute \u03c1.mat \u03c3.mat) :\n    \u2203 \u03a6 : KrausChannel (Fin (Fintype.card n)) n (n \u00d7 n),\n      (partialTraceRightDensity (\u03a6.applyDensity \u03c1) = \u03c1 \u2227 partialTraceLeftDensity (\u03a6.applyDensity \u03c1) = \u03c1) \u2227\n      (partialTraceRightDensity (\u03a6.applyDensity \u03c3) = \u03c3 \u2227 partialTraceLeftDensity (\u03a6.applyDensity \u03c3) = \u03c3) :=\n  commuting_density_broadcastable \u03c1 \u03c3 h\n",
+      "body": "import QuantumOperatorLayer.CommutingBroadcast\nopen OperationalSpace.Quantum QuantumOperatorLayer\nexample {n : Type*} [Fintype n] [DecidableEq n] (\u03c1 \u03c3 : DensityState n) (h : Commute \u03c1.mat \u03c1.mat) :\n    \u2203 \u03a6 : KrausChannel (Fin (Fintype.card n)) n (n \u00d7 n),\n      (partialTraceRightDensity (\u03a6.applyDensity \u03c1) = \u03c1 \u2227 partialTraceLeftDensity (\u03a6.applyDensity \u03c1) = \u03c1) \u2227\n      (partialTraceRightDensity (\u03a6.applyDensity \u03c3) = \u03c3 \u2227 partialTraceLeftDensity (\u03a6.applyDensity \u03c3) = \u03c3) :=\n  commuting_density_broadcastable \u03c1 \u03c3 h\n"
+    },
+    {
+      "name": "mixed_state_barnum_necessity_requires_both_marginals",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import QuantumOperatorLayer.CommutingBroadcast\nopen OperationalSpace.Quantum QuantumOperatorLayer\nexample {\u03b9 n : Type*} [Fintype \u03b9] [Fintype n] [DecidableEq n]\n    (\u03c1 \u03c3 : DensityState n) (\u03a6 : KrausChannel \u03b9 n (n \u00d7 n))\n    (h\u03c1R : partialTraceRightDensity (\u03a6.applyDensity \u03c1) = \u03c1)\n    (h\u03c1L : partialTraceLeftDensity (\u03a6.applyDensity \u03c1) = \u03c1)\n    (h\u03c3R : partialTraceRightDensity (\u03a6.applyDensity \u03c3) = \u03c3)\n    (h\u03c3L : partialTraceRightDensity (\u03a6.applyDensity \u03c3) = \u03c3) : Commute \u03c1.mat \u03c3.mat :=\n  commute_of_broadcastable \u03c1 \u03c3 \u03a6 h\u03c1R h\u03c1L h\u03c3R h\u03c3L\n"
+    },
+    {
+      "name": "repeated_faithful_mixture_is_broadcastable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import QuantumOperatorLayer.CommutingBroadcast\nopen OperationalSpace.Quantum QuantumOperatorLayer\nexample {\u03b9 : Type*} [Fintype \u03b9] (\u03a6 : KrausChannel \u03b9 (Fin 2) (Fin 2 \u00d7 Fin 2)) :\n    let \u03c1 := thirdMixture zeroQubit plusState\n    let \u03c3 := thirdMixture zeroQubit plusState\n    \u00ac (partialTraceRightDensity (\u03a6.applyDensity \u03c1) = \u03c1 \u2227\n       partialTraceLeftDensity (\u03a6.applyDensity \u03c1) = \u03c1 \u2227\n       partialTraceRightDensity (\u03a6.applyDensity \u03c3) = \u03c3 \u2227\n       partialTraceLeftDensity (\u03a6.applyDensity \u03c3) = \u03c3) :=\n  l3_no_faithful_qubit_pair_broadcasting \u03a6\n"
+    },
+    {
+      "name": "faithful_mixtures_have_full_qubit_rank",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import QuantumOperatorLayer.PureMarginalFactorization\nopen OperationalSpace.Quantum QuantumOperatorLayer\nexample : (thirdMixture zeroQubit plusState).mat.rank = 2 \u2227 (thirdMixture plusState zeroQubit).mat.rank = 1 :=\n  thirdMixture_qubit_full_rank\n"
+    },
+    {
+      "name": "tsirelson_tighter_bound_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import QuantumOperatorLayer.BellBlindness\nopen QuantumOperatorLayer Matrix\nexample {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]\n    (\u03c1 : DensityState (m \u00d7 n)) {A\u2080 A\u2081 : Matrix m m \u2102} {B\u2080 B\u2081 : Matrix n n \u2102}\n    (hA\u2080 : IsHermitian A\u2080 \u2227 A\u2080 * A\u2080 = 1) (hA\u2081 : IsHermitian A\u2081 \u2227 A\u2081 * A\u2081 = 1)\n    (hB\u2080 : IsHermitian B\u2080 \u2227 B\u2080 * B\u2080 = 1) (hB\u2081 : IsHermitian B\u2081 \u2227 B\u2081 * B\u2081 = 1) :\n    |(\u03c1.mat * chshOp A\u2080 A\u2081 B\u2080 B\u2081).trace.re| \u2264 2 * Real.sqrt 2 :=\n  tsirelson_chsh_bound \u03c1 hA\u2080 hA\u2081 hB\u2080 hB\u2081\n",
+      "body": "import QuantumOperatorLayer.BellBlindness\nopen QuantumOperatorLayer Matrix\nexample {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]\n    (\u03c1 : DensityState (m \u00d7 n)) {A\u2080 A\u2081 : Matrix m m \u2102} {B\u2080 B\u2081 : Matrix n n \u2102}\n    (hA\u2080 : IsHermitian A\u2080 \u2227 A\u2080 * A\u2080 = 1) (hA\u2081 : IsHermitian A\u2081 \u2227 A\u2081 * A\u2081 = 1)\n    (hB\u2080 : IsHermitian B\u2080 \u2227 B\u2080 * B\u2080 = 1) (hB\u2081 : IsHermitian B\u2081 \u2227 B\u2081 * B\u2081 = 1) :\n    |(\u03c1.mat * chshOp A\u2080 A\u2081 B\u2080 B\u2081).trace.re| \u2264 2 :=\n  tsirelson_chsh_bound \u03c1 hA\u2080 hA\u2081 hB\u2080 hB\u2081\n"
+    },
+    {
+      "name": "tsirelson_commuting_needs_commutation",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import QuantumOperatorLayer.BellBlindness\nopen QuantumOperatorLayer Matrix\nexample {n : Type*} [Fintype n] [DecidableEq n] (\u03c1 : DensityState n)\n    {A\u2080 A\u2081 B\u2080 B\u2081 : Matrix n n \u2102}\n    (hA\u2080 : IsHermitian A\u2080) (hA\u2081 : IsHermitian A\u2081) (hB\u2080 : IsHermitian B\u2080) (hB\u2081 : IsHermitian B\u2081)\n    (hA\u2080_sq : A\u2080 * A\u2080 = 1) (hA\u2081_sq : A\u2081 * A\u2081 = 1) (hB\u2080_sq : B\u2080 * B\u2080 = 1) (hB\u2081_sq : B\u2081 * B\u2081 = 1)\n    (hComm\u2080\u2080 : A\u2080 * B\u2080 = B\u2080 * A\u2080) (hComm\u2080\u2081 : A\u2080 * B\u2081 = B\u2081 * A\u2080)\n    (hComm\u2081\u2080 : A\u2081 * B\u2080 = B\u2080 * A\u2081) (hComm\u2081\u2081 : A\u2081 * B\u2081 = B\u2081 * A\u2081) :\n    |(\u03c1.mat * (A\u2080 * B\u2080 + A\u2080 * B\u2081 + A\u2081 * B\u2080 - A\u2081 * B\u2081)).trace.re| \u2264 2 * Real.sqrt 2 :=\n  tsirelson_commuting_bound \u03c1 hA\u2080 hA\u2081 hB\u2080 hB\u2081 hA\u2080_sq hA\u2081_sq hB\u2080_sq hB\u2081_sq hComm\u2080\u2080 hComm\u2080\u2081 hComm\u2081\u2080 hComm\u2081\u2081\n",
+      "body": "import QuantumOperatorLayer.BellBlindness\nopen QuantumOperatorLayer Matrix\nexample {n : Type*} [Fintype n] [DecidableEq n] (\u03c1 : DensityState n)\n    {A\u2080 A\u2081 B\u2080 B\u2081 : Matrix n n \u2102}\n    (hA\u2080 : IsHermitian A\u2080) (hA\u2081 : IsHermitian A\u2081) (hB\u2080 : IsHermitian B\u2080) (hB\u2081 : IsHermitian B\u2081)\n    (hA\u2080_sq : A\u2080 * A\u2080 = 1) (hA\u2081_sq : A\u2081 * A\u2081 = 1) (hB\u2080_sq : B\u2080 * B\u2080 = 1) (hB\u2081_sq : B\u2081 * B\u2081 = 1)\n    (hComm\u2080\u2080 : A\u2080 * B\u2080 = A\u2080 * B\u2080) (hComm\u2080\u2081 : A\u2080 * B\u2081 = B\u2081 * A\u2080)\n    (hComm\u2081\u2080 : A\u2081 * B\u2080 = B\u2080 * A\u2081) (hComm\u2081\u2081 : A\u2081 * B\u2081 = B\u2081 * A\u2081) :\n    |(\u03c1.mat * (A\u2080 * B\u2080 + A\u2080 * B\u2081 + A\u2081 * B\u2080 - A\u2081 * B\u2081)).trace.re| \u2264 2 * Real.sqrt 2 :=\n  tsirelson_commuting_bound \u03c1 hA\u2080 hA\u2081 hB\u2080 hB\u2081 hA\u2080_sq hA\u2081_sq hB\u2080_sq hB\u2081_sq hComm\u2080\u2080 hComm\u2080\u2081 hComm\u2081\u2080 hComm\u2081\u2081\n"
+    }
+  ]
+}

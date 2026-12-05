@@ -1,5 +1,6 @@
 import Becoming.Prelude
 import Becoming.Segmentation
+import Becoming.LegacyPrelude
 
 /-!
 # Cross-situational resolution: what a form names, read across the occasions it was met

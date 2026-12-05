@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T00:26:28+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Nonexpansive maps preserve distinguishability bounds and contractive tubes certify viability. Four classical predicates separate finite probabilistic and quantum models. Commuting density pairs admit one broadcaster, while two explicit faithful qubit states resist every candidate channel."
   },
@@ -277,7 +277,7 @@
         "UniversalKernel.universalBellLocality_of_chshBounded",
         "UniversalKernel.stateBroadcastable_iff_universalBroadcastable"
       ],
-      "sha256": "c16eb0f222a864ee1fb0d3af2169c612557b35591ad1741c133ae9d4b61e06bb"
+      "sha256": "60eba50bc9e063f811ea2fdccd8884236f11e2323cd4389a1a4681e4588a3875"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
@@ -304,7 +304,7 @@
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals"
       ],
-      "sha256": "1338f85e88eaa2a12ca854bfd906bf2ea3e58c607a31a3b488fe3cdbb2a4ebfd"
+      "sha256": "3060c1cf070935a2d9b350b0b62acc817c58e1065bbd3d888b853e0672e662ca"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -317,7 +317,7 @@
         "Becoming.widening_heals_iff",
         "Becoming.widening_heals_pair_breaks_agree"
       ],
-      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f"
+      "sha256": "0d0c1affbe07822bf3fa0de7002b62c4e11a9d7da4fee1b76ee75185b9faa872"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -325,22 +325,22 @@
       "declarations": [
         "Becoming.SeamLoop.agree_refutes_factorizing_cert"
       ],
-      "sha256": "f7d6c2d214eb249a815c64e6061f82421fa16b1c142c69233a46b25adbe4f18d"
+      "sha256": "cf1b9086150ff4383bf885a06d75fbeea0c1cd04b064c9ed4fecbd3eccd0729c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "34bbd2f899f1453efc58961a461c01ec6d690abf22638abe2cedb44eb2f5197e"
+      "sha256": "81378fccb4d3b20af2d6efd85691fe619c5fb3e6dfebb74932ccd22dd2ea6f2e"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "9c80e7d06f5ee89f5fec03580c5c3cd6fc11bea17cacdbe81ca1262514799e14"
+      "sha256": "60846dfead15baffb10d4ff32352ed513b98b25bd7cc31894e99b249d6449406"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "a55dc445d53e82dfeed1ee2420aff5cd4a5d39f5a452fdc7266917b38d6a2129",
+      "sha256": "1068156e504a0a1377e8a6f82a27c2b6e0bc53006816e27c90e029377cf81e74",
       "declarations": []
     },
     {
@@ -350,28 +350,34 @@
         "OperationalSpace.metaethical_firewall_universal",
         "OperationalSpace.baseDist_mixState_le"
       ],
-      "sha256": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6"
+      "sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean",
       "role": "proof",
       "declarations": [
         "OperationalSpace.Quantum.commuting_density_broadcastable"
       ],
-      "sha256": "488d7d3614be9c98a6862662b5b96b68b174399f31375a920e8ba34bbf826578"
+      "sha256": "22a74411fb4200f76cd4cc2321a21789c7abdf3d1ba48374404921d4db9b8a38"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "role": "proof",
       "declarations": [
         "OperationalSpace.Quantum.thirdMixture_qubit_faithful",
         "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
         "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
       ],
-      "sha256": "8b4334ac740a82e7c5c7c62377ba5c2433a030da2415540848dc22982c788778"
+      "sha256": "ba58fc221564d3785c1d19bed87c8a23ef367104e6e378058bace4826793f6b4"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "role": "proof",
       "declarations": [
         "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
@@ -381,13 +387,13 @@
         "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
         "OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState"
       ],
-      "sha256": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81"
+      "sha256": "8409be5d6ae4a5e59a18059141bb93b92b83ba05a0de94d03bb7dbfaf5cc6340"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a01e195e8490db7dada3a0114a84f380254b37fba8f5fe6bf658d0db82805d4f"
+      "sha256": "136d2f08c5503e52fea7476246bf1a6473b9abb6a826425ba3846aa6b250e2f7"
     }
   ],
   "proof_bindings": [
@@ -406,23 +412,23 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256_pointer": "/source_sha256/OperationalSpace.CommutingBroadcast",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.CommutingBroadcast",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256_pointer": "/source_sha256/OperationalSpace.PureMarginalFactorization",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.PureMarginalFactorization",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256_pointer": "/source_sha256/OperationalSpace.Models.QuantumL3",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "sha256_pointer": "/source_sha256/QuantumOperatorLayer.QuantumL3",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -445,6 +451,9 @@
     },
     {
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): law 2 names the four joins to OperationalSpace's matrix-free predicates (jointPOVMCompatiblePair_iff_jointEffectCompatible, instrumentNonDisturbing_of_projectiveNonDisturbing, universalBellLocality_of_chshBounded, stateBroadcastable_iff_universalBroadcastable) and the QuantumL3 theorems they use; l3_no_universal_quantum_cloning, l3_separable_bell_local and l3_pauliZ_not_nondisturbing are now calls of QuantumL3, with names and statements unchanged; law 3 gives l3_mixDensity_contractive as a case of baseDist_mixState_le; the unused rational witnesses and traceNormSplit_real_smul_le are retired; QuantumL3.lean is added to the references and proof bindings; a scope line on what the joins do not show. Later the same day: the finite-kernel TV-DPI is told as going through OperationalSpace's base-norm DPI, which l2_kernel_tv_dpi_from_quantum now delegates to, not QuantumOperatorLayer.traceDist_data_processing; 'rational' is dropped from the no-cloning theorem; and the tamper suite's PSD tamper, which had targeted the retired cloning witness, now runs the live proof of broadcastSplitP_psd on a non-PSD copy. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 3 moved Lean file(s); added 3 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "former_ids": [

@@ -6,6 +6,7 @@ import Becoming.OpenComposition
 import Becoming.TurningInTime
 import Becoming.LineOnAStock
 import Becoming.CoreHelpers
+import Becoming.LegacyPrelude
 
 /-!
 # Evolutionary Drawdown: Derived Selection-to-Collapse, Multi-Site Exchange Bridges, and Compositional Transitions

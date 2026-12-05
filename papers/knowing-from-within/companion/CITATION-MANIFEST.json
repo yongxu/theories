@@ -11,7 +11,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T164633.825741Z",
+      "utc": "20261204T204957.078905Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Groups 1,2,5,6,7 + FS2 + PT1 (Core L0/L1 Init-only, 605 closure modules / 583 core, 27874 thms / 39704 decls, 0 authored axioms, 469 generated injEq propext; includes Becoming.PassThroughDiscovery 17 thms / 40 decls)"
@@ -21,7 +21,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_linear_blankets.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T172028.406341Z",
+      "utc": "20261205T001600.737262Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 2 (LinearBlankets, 62 thms, Std 3)"
@@ -31,7 +31,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_linear_internal_model.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261130T204402.642100Z",
+      "utc": "20261203T224954.188304Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1 MP8/MP9 (64 thms, Std 3)"
@@ -41,7 +41,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_robust_internal_model.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261130T205155.384316Z",
+      "utc": "20261203T225008.074160Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1 MP9 (48 thms, Std 3)"
@@ -51,7 +51,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_learned_internal_model.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261130T215213.880401Z",
+      "utc": "20261203T225016.635914Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1 MP10 (20 thms, Std 3)"
@@ -61,7 +61,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/check_dual_gluing.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133009.886742Z",
+      "utc": "20261204T153403.347469Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.2 DualGluing (8 thms, Std 3)"
@@ -71,7 +71,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175118.696533Z",
+      "utc": "20261205T003516.353804Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.3 PauliCompatibility (7 thms, Std 3)"
@@ -81,7 +81,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175204.274749Z",
+      "utc": "20261205T003547.973572Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.3 LayerJoins.Dephasing (11 thms, Std 3)"
@@ -91,7 +91,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175243.988079Z",
+      "utc": "20261205T003613.525526Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.2 GlobalTables (18 thms, Std 3)"
@@ -101,7 +101,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T172559.408501Z",
+      "utc": "20261204T230641.512751Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 3 Core Kernel II (12 modules, Std 3)"
@@ -111,7 +111,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/check_constructive_synthesis.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175315.375986Z",
+      "utc": "20261204T233331.253403Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 4 ConstructiveSynthesis (11 modules; ReflectiveCaptureAndOpenFuture [] axioms, Mathlib modules Std 3)"
@@ -121,7 +121,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/check_scale_irreducibility.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175309.629504Z",
+      "utc": "20261205T003641.285782Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 5 ScaleIrreducibility (5 modules; Core [] axioms 79 thms, L2/L3 Std 3)"
@@ -131,7 +131,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/interface-bits-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/check_interface_bits.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133058.229900Z",
+      "utc": "20261204T154006.384559Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 5 InterfaceBits (55 thms, Std 3)"
@@ -141,7 +141,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/check_open_ontology.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175324.813468Z",
+      "utc": "20261205T021426.620980Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 5 OpenOntology (6 modules; Core authored [] axioms, OperatorTower Std 3)"
@@ -151,7 +151,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/check_concern_emergence.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T175710.716983Z",
+      "utc": "20261205T025206.256787Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 6.2 OpenConcern (8 modules; Core authored [] axioms, OperatorConcern Std 3)"
@@ -161,7 +161,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T180806.322757Z",
+      "utc": "20261205T005314.711222Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "Auxiliary main receipt covering GenerativeViability modules cited across portfolio"
@@ -171,7 +171,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T172519.939295Z",
+      "utc": "20261205T002409.547075Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "Auxiliary main receipt covering ObservationalFidelity cited across portfolio"
@@ -181,7 +181,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/check_resource_spectrum.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T180027.804576Z",
+      "utc": "20261205T004036.722515Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "FS1 landed onto main via FS-TRAIN (dc6c9921d7): AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls) = 139 thms (205 decls), Std 3"
@@ -191,7 +191,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/check_overlapping_boundaries.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T180028.476529Z",
+      "utc": "20261205T010323.334101Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "OB1 + OB2 landed on main via OB-TRAIN (6f2db6b244): OverlappingBoundaries.Core (9 thms / 18 decls, [] authored axioms, *.injEq propext) + DynamicsAndRegimes (10 thms / 15 decls, Std 3) + OB2 StoppingConflictCore (9 thms / 16 decls, [] axioms) + StoppingConflictDynamics (8 thms / 12 decls, Std 3) = 36 thms / 61 decls / 157 env constants (PP1 cites 33 OB1 decls; OB2 cited in Paper 4)"
@@ -201,10 +201,55 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T180027.946021Z",
+      "utc": "20261205T004342.097261Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "PT1 PassThrough.* landed on main: PassThrough.OperationalDichotomy (18 thms / 28 decls, Std 3) + PassThrough.WaldChernoffBridge (17 thms / 22 decls, Std 3) = 35 thms / 50 decls"
+    },
+    {
+      "id": "quantumoperatorlayer",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261204T232353.000522Z",
+      "expected_status": "passed",
+      "notes": "Auto-added for migrated Wave B split package"
+    },
+    {
+      "id": "observationalchannels",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261205T004925.477556Z",
+      "expected_status": "passed",
+      "notes": "Auto-added for migrated Wave B split package"
+    },
+    {
+      "id": "probabilitycore",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261204T231129.938113Z",
+      "expected_status": "passed",
+      "notes": "Auto-added for migrated Wave B split package"
+    },
+    {
+      "id": "freeenergyreals",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261205T001449.376007Z",
+      "expected_status": "passed",
+      "notes": "Auto-added for migrated Wave B split package"
+    },
+    {
+      "id": "realdynamics",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261205T005127.108003Z",
+      "expected_status": "passed",
+      "notes": "Auto-added for migrated Wave B split package"
     }
   ],
   "companion_receipts": [],
@@ -3754,9 +3799,9 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.CatalyticRateLive",
-      "module": "ScaleIrreducibility.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "id": "ScaleIrreducibility.CatalyticRateLive",
+      "module": "ScaleIrreducibility.CoreCatalytic",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
       "line": 1288,
       "kind": "def",
       "axiom_profile": [],
@@ -3770,7 +3815,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+      "id": "ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 58,
@@ -3790,7 +3835,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "id": "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 179,
@@ -3810,7 +3855,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
+      "id": "ScaleIrreducibility.ContinuousMargin.convex_mixture_hedges_half_and_capped",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 305,
@@ -3830,7 +3875,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
+      "id": "ScaleIrreducibility.ContinuousMargin.l2_probabilistic_anti_ranking",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 280,
@@ -3850,7 +3895,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
+      "id": "ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 356,
@@ -3870,7 +3915,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
+      "id": "ScaleIrreducibility.ContinuousMargin.scale_lift_strict_bit_jump",
       "module": "ScaleIrreducibility.ContinuousMargin",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
       "line": 257,
@@ -3890,14 +3935,14 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.ExactSummary",
-      "module": "ScaleIrreducibility.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "id": "Becoming.Kernel.Modal.ExactSummary",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "line": 186,
-      "kind": "abbrev",
+      "kind": "def",
       "axiom_profile": [],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "ExactSummary",
         "ScaleIrreducibility.Core.ExactSummary",
@@ -3906,7 +3951,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "id": "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
       "module": "ScaleIrreducibility.OperatorBoundary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "line": 269,
@@ -3926,7 +3971,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
+      "id": "ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
       "module": "ScaleIrreducibility.OperatorBoundary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "line": 388,
@@ -3946,7 +3991,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
+      "id": "ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
       "module": "ScaleIrreducibility.OperatorBoundary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "line": 173,
@@ -3966,7 +4011,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
+      "id": "ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
       "module": "ScaleIrreducibility.OperatorBoundary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "line": 131,
@@ -3986,7 +4031,7 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "id": "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "module": "ScaleIrreducibility.OperatorBoundary",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
       "line": 218,
@@ -4006,9 +4051,9 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-      "module": "ScaleIrreducibility.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "id": "ScaleIrreducibility.catalyticRate_anti_ranking",
+      "module": "ScaleIrreducibility.CoreCatalytic",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
       "line": 1377,
       "kind": "theorem",
       "axiom_profile": [],
@@ -4022,9 +4067,9 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound",
-      "module": "ScaleIrreducibility.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "id": "ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound",
+      "module": "ScaleIrreducibility.CoreCatalytic",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
       "line": 1405,
       "kind": "theorem",
       "axiom_profile": [],
@@ -4038,9 +4083,9 @@
       "notes": ""
     },
     {
-      "id": "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-      "module": "ScaleIrreducibility.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+      "id": "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "module": "ScaleIrreducibility.CoreCatalytic",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean",
       "line": 1455,
       "kind": "theorem",
       "axiom_profile": [],
@@ -4902,8 +4947,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.always_defect_in_selfGenSet",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 982,
       "kind": "theorem",
       "axiom_profile": [
@@ -4923,8 +4968,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.always_defect_not_in_grand_coalition_selfGenSet",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1015,
       "kind": "theorem",
       "axiom_profile": [
@@ -4944,8 +4989,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1281,
       "kind": "theorem",
       "axiom_profile": [
@@ -4965,8 +5010,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coop_impossible_below_threshold",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1168,
       "kind": "theorem",
       "axiom_profile": [
@@ -4986,8 +5031,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1262,
       "kind": "theorem",
       "axiom_profile": [
@@ -5007,8 +5052,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.mem_selfGenSet_iff_coalition_ppe",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 687,
       "kind": "theorem",
       "axiom_profile": [
@@ -5028,8 +5073,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 704,
       "kind": "theorem",
       "axiom_profile": [
@@ -5049,8 +5094,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.one_shot_deviation_principle",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 586,
       "kind": "theorem",
       "axiom_profile": [
@@ -5175,8 +5220,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.POGame",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
       "line": 60,
       "kind": "structure",
       "axiom_profile": [],
@@ -5192,8 +5237,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.execSynthPolicy",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
       "line": 743,
       "kind": "def",
       "axiom_profile": [
@@ -5213,8 +5258,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
       "line": 795,
       "kind": "theorem",
       "axiom_profile": [
@@ -5234,8 +5279,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
       "line": 1163,
       "kind": "theorem",
       "axiom_profile": [
@@ -5255,8 +5300,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
       "line": 1014,
       "kind": "theorem",
       "axiom_profile": [
@@ -5276,8 +5321,8 @@
     },
     {
       "id": "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
-      "module": "ConstructiveSynthesis.PartialObsSynthesis",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+      "module": "ConstructiveSynthesis.PartialObsSynthesisTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisTheory.lean",
       "line": 389,
       "kind": "theorem",
       "axiom_profile": [
@@ -5297,8 +5342,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.NominalSound",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "line": 934,
       "kind": "def",
       "axiom_profile": [],
@@ -5314,8 +5359,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.OpenFuture",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1293,
       "kind": "def",
       "axiom_profile": [],
@@ -5331,8 +5376,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
       "line": 107,
       "kind": "def",
       "axiom_profile": [],
@@ -5348,8 +5393,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
       "line": 627,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5365,8 +5410,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
       "line": 673,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5382,8 +5427,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1337,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5399,8 +5444,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_unrestricted",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1660,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5416,8 +5461,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_stronger_than_arbitrary_safety",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1454,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5433,8 +5478,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
       "line": 1524,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5450,8 +5495,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
       "line": 99,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5467,8 +5512,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "line": 1201,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5484,8 +5529,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
       "line": 239,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5501,8 +5546,8 @@
     },
     {
       "id": "ConstructiveSynthesis.SGDTracking.cocoercive_implies_grad_step_contraction",
-      "module": "ConstructiveSynthesis.NonStationarySGDTracking",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+      "module": "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean",
       "line": 363,
       "kind": "theorem",
       "axiom_profile": [
@@ -5522,8 +5567,8 @@
     },
     {
       "id": "ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel",
-      "module": "ConstructiveSynthesis.NonStationarySGDTracking",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+      "module": "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean",
       "line": 505,
       "kind": "theorem",
       "axiom_profile": [
@@ -5543,8 +5588,8 @@
     },
     {
       "id": "ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall",
-      "module": "ConstructiveSynthesis.NonStationarySGDTracking",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+      "module": "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingWitnesses.lean",
       "line": 776,
       "kind": "theorem",
       "axiom_profile": [
@@ -5564,8 +5609,8 @@
     },
     {
       "id": "ConstructiveSynthesis.SGDTracking.stochastic_rms_tracking_step",
-      "module": "ConstructiveSynthesis.NonStationarySGDTracking",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+      "module": "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTrackingTheory.lean",
       "line": 607,
       "kind": "theorem",
       "axiom_profile": [
@@ -5690,8 +5735,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
       "line": 801,
       "kind": "theorem",
       "axiom_profile": [
@@ -5711,8 +5756,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "line": 1173,
       "kind": "theorem",
       "axiom_profile": [
@@ -5732,8 +5777,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "line": 1257,
       "kind": "theorem",
       "axiom_profile": [
@@ -5753,8 +5798,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "line": 1022,
       "kind": "theorem",
       "axiom_profile": [
@@ -5881,9 +5926,9 @@
       "notes": ""
     },
     {
-      "id": "GenerativeViability.assimilation_collapses_while_plurality_survives",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 788,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5895,9 +5940,9 @@
       "notes": "Assimilation collapses while plurality survives"
     },
     {
-      "id": "GenerativeViability.careFieldGate",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.careFieldGate",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 957,
       "kind": "def",
       "axiom_profile": [],
@@ -5909,9 +5954,9 @@
       "notes": ""
     },
     {
-      "id": "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 1131,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5923,7 +5968,7 @@
       "notes": "Non-possessive care keeps floors only; enabling survives exit (Firewall 2)"
     },
     {
-      "id": "GenerativeViability.delusionalCliffModel",
+      "id": "GenerativeViability.PlanTransferAndOptions.delusionalCliffModel",
       "module": "GenerativeViability.PlanTransferAndOptions",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/PlanTransferAndOptions.lean",
       "line": 234,
@@ -5937,7 +5982,7 @@
       "notes": "Delusional cliff offline model witness"
     },
     {
-      "id": "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
+      "id": "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "module": "GenerativeViability.CoRegulationAndNetworks",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean",
       "line": 331,
@@ -5951,9 +5996,9 @@
       "notes": "Majority voting locks while scoped non-possessive network propagates"
     },
     {
-      "id": "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 491,
       "kind": "theorem",
       "axiom_profile": [],
@@ -5965,7 +6010,7 @@
       "notes": "Duty-cycle care cone remains viable and rescues"
     },
     {
-      "id": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+      "id": "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
       "module": "GenerativeViability.RefinedReadingPartitions",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean",
       "line": 241,
@@ -5979,7 +6024,7 @@
       "notes": "Flow tension metacognition births concept and opens correction"
     },
     {
-      "id": "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "id": "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
       "module": "GenerativeViability.CoRegulationAndNetworks",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoRegulationAndNetworks.lean",
       "line": 175,
@@ -5993,9 +6038,9 @@
       "notes": "Guardian-free mutual co-regulation echo vs bootstrap witness"
     },
     {
-      "id": "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 885,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6007,9 +6052,9 @@
       "notes": "Indispensability trap vs self-effacing handoff"
     },
     {
-      "id": "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 275,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6021,7 +6066,7 @@
       "notes": "Anti-martyrdom witness: overgiving crashes both giver and dependent"
     },
     {
-      "id": "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+      "id": "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
       "module": "GenerativeViability.RefinedReadingPartitions",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean",
       "line": 43,
@@ -6035,7 +6080,7 @@
       "notes": "Metacognitive diagonal tower breaches metabolic cone"
     },
     {
-      "id": "GenerativeViability.offline_imagination_safe_transfer",
+      "id": "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
       "module": "GenerativeViability.PlanTransferAndOptions",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/PlanTransferAndOptions.lean",
       "line": 95,
@@ -6049,9 +6094,9 @@
       "notes": "Offline imagination safe policy transfer"
     },
     {
-      "id": "GenerativeViability.openInterface_preserves_internal_autonomy",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 729,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6063,9 +6108,9 @@
       "notes": "Open interface preserves internal autonomy"
     },
     {
-      "id": "GenerativeViability.plural_mixed_preferences_coexist_viably",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 849,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6077,9 +6122,9 @@
       "notes": "Two systems with mixed preferences coexist viably on shared pool"
     },
     {
-      "id": "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "module": "GenerativeViability.NonPossessiveSupportTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean",
       "line": 633,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6092,9 +6137,9 @@
       "notes": "Possessive control mimics enabling care on reserve traces"
     },
     {
-      "id": "GenerativeViability.redundant_witness_worsens_burden",
-      "module": "GenerativeViability.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
+      "id": "GenerativeViability.Core.redundant_witness_worsens_burden",
+      "module": "GenerativeViability.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreWitnesses.lean",
       "line": 1490,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6106,9 +6151,9 @@
       "notes": "Redundant witnesses worsen monitoring burden"
     },
     {
-      "id": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "module": "GenerativeViability.NonPossessiveSupport",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "id": "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "module": "GenerativeViability.NonPossessiveSupportWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "line": 983,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6121,8 +6166,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.HasGlobalTable",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 36,
       "kind": "def",
       "axiom_profile": [
@@ -6131,7 +6176,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "HasGlobalTable"
       ],
@@ -6139,8 +6184,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.agreement",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 223,
       "kind": "def",
       "axiom_profile": [
@@ -6149,7 +6194,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "agreement"
       ],
@@ -6157,8 +6202,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.hasGlobalTable_of_sharp",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 91,
       "kind": "theorem",
       "axiom_profile": [
@@ -6167,7 +6212,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "hasGlobalTable_of_sharp"
       ],
@@ -6175,8 +6220,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.noisy_triangle",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 250,
       "kind": "theorem",
       "axiom_profile": [
@@ -6185,7 +6230,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "GlobalTables.noisy_triangle",
         "noisy_triangle"
@@ -6194,8 +6239,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 59,
       "kind": "theorem",
       "axiom_profile": [
@@ -6204,7 +6249,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "not_hasGlobalTable_of_noGlobal"
       ],
@@ -6212,8 +6257,8 @@
     },
     {
       "id": "LayerJoins.GlobalTables.triangle_agreement_bound",
-      "module": "LayerJoins.GlobalTables",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "module": "QuantumOperatorLayer.GlobalTables",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "line": 228,
       "kind": "theorem",
       "axiom_profile": [
@@ -6222,7 +6267,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "triangle_agreement_bound"
       ],
@@ -6230,8 +6275,8 @@
     },
     {
       "id": "LayerJoins.partialPinch",
-      "module": "LayerJoins.Dephasing",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "line": 105,
       "kind": "def",
       "axiom_profile": [
@@ -6240,7 +6285,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "partialPinch"
       ],
@@ -6248,8 +6293,8 @@
     },
     {
       "id": "LayerJoins.partialPinch_zx_joint_iff",
-      "module": "LayerJoins.Dephasing",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "line": 143,
       "kind": "theorem",
       "axiom_profile": [
@@ -6258,7 +6303,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "LayerJoins.Dephasing.partialPinch_zx_joint_iff",
         "partialPinch_zx_joint_iff"
@@ -6267,8 +6312,8 @@
     },
     {
       "id": "LayerJoins.partial_same_diag_distance",
-      "module": "LayerJoins.Dephasing",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "line": 120,
       "kind": "theorem",
       "axiom_profile": [
@@ -6277,7 +6322,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "partial_same_diag_distance"
       ],
@@ -6285,8 +6330,8 @@
     },
     {
       "id": "LayerJoins.pinch",
-      "module": "LayerJoins.Dephasing",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "line": 23,
       "kind": "def",
       "axiom_profile": [
@@ -6295,7 +6340,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "pinch"
       ],
@@ -6303,8 +6348,8 @@
     },
     {
       "id": "LayerJoins.recording_reduces_to_pinch",
-      "module": "LayerJoins.Dephasing",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "module": "QuantumOperatorLayer.Dephasing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
       "line": 97,
       "kind": "theorem",
       "axiom_profile": [
@@ -6313,7 +6358,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "recording_reduces_to_pinch"
       ],
@@ -6321,8 +6366,8 @@
     },
     {
       "id": "LayerJoins.unsharpEffect",
-      "module": "LayerJoins.PauliCompatibility",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
       "line": 45,
       "kind": "def",
       "axiom_profile": [
@@ -6331,7 +6376,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "unsharpEffect"
       ],
@@ -6339,8 +6384,8 @@
     },
     {
       "id": "LayerJoins.unsharp_xz_joint_iff",
-      "module": "LayerJoins.PauliCompatibility",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+      "module": "QuantumOperatorLayer.PauliCompatibility",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
       "line": 115,
       "kind": "theorem",
       "axiom_profile": [
@@ -6349,7 +6394,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "LayerJoins.PauliCompatibility.unsharp_xz_joint_iff",
         "PauliCompatibility.unsharp_xz_joint_iff",
@@ -6359,8 +6404,8 @@
     },
     {
       "id": "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
-      "module": "ObservationalFidelity",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
+      "module": "ObservationalChannels.ObservationalFidelity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
       "line": 238,
       "kind": "theorem",
       "axiom_profile": [
@@ -6369,7 +6414,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "aliases": [
         "zero_tv_does_not_prevent_fiber_viability_split"
       ],
@@ -6377,8 +6422,8 @@
     },
     {
       "id": "OpenConcern.ConcernPullback",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 150,
       "kind": "structure",
       "axiom_profile": [],
@@ -6392,8 +6437,8 @@
     },
     {
       "id": "OpenConcern.ConcernSealing",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 208,
       "kind": "def",
       "axiom_profile": [],
@@ -6407,8 +6452,8 @@
     },
     {
       "id": "OpenConcern.ConcernStage",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 110,
       "kind": "structure",
       "axiom_profile": [],
@@ -6441,8 +6486,8 @@
     },
     {
       "id": "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_refines_behavRefineEq",
-      "module": "OpenConcern.HarmAwareCondensation",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+      "module": "OpenConcern.HarmAwareCondensationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean",
       "line": 125,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6455,8 +6500,8 @@
     },
     {
       "id": "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
-      "module": "OpenConcern.HarmAwareCondensation",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+      "module": "OpenConcern.HarmAwareCondensationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean",
       "line": 770,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6469,8 +6514,8 @@
     },
     {
       "id": "OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority",
-      "module": "OpenConcern.HarmAwareCondensation",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+      "module": "OpenConcern.HarmAwareCondensationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean",
       "line": 878,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6483,8 +6528,8 @@
     },
     {
       "id": "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "module": "OpenConcern.OperatorConcern",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
+      "module": "OpenConcern.OperatorConcernTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
       "line": 616,
       "kind": "theorem",
       "axiom_profile": [
@@ -6502,8 +6547,8 @@
     },
     {
       "id": "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
-      "module": "OpenConcern.OperatorConcern",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
+      "module": "OpenConcern.OperatorConcernTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
       "line": 202,
       "kind": "theorem",
       "axiom_profile": [
@@ -6521,8 +6566,8 @@
     },
     {
       "id": "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-      "module": "OpenConcern.OperatorConcern",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
+      "module": "OpenConcern.OperatorConcernTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
       "line": 381,
       "kind": "theorem",
       "axiom_profile": [
@@ -6540,8 +6585,8 @@
     },
     {
       "id": "OpenConcern.ReplicatorThresholds.l2_real_myopia_not_entails",
-      "module": "OpenConcern.ReplicatorThresholds",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
+      "module": "OpenConcern.ReplicatorThresholdsWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholdsWitnesses.lean",
       "line": 1103,
       "kind": "theorem",
       "axiom_profile": [
@@ -6558,8 +6603,8 @@
     },
     {
       "id": "OpenConcern.anchored_concernHandoff_rejects_amnesia",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 594,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6573,8 +6618,8 @@
     },
     {
       "id": "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 783,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6588,8 +6633,8 @@
     },
     {
       "id": "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 718,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6603,8 +6648,8 @@
     },
     {
       "id": "OpenConcern.anchored_concernHandoff_rejects_wireheading",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 619,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6618,8 +6663,8 @@
     },
     {
       "id": "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
       "line": 1736,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6633,8 +6678,8 @@
     },
     {
       "id": "OpenConcern.concern_diagonal_escapes_fixed_live_context",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
       "line": 1312,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6648,8 +6693,8 @@
     },
     {
       "id": "OpenConcern.concern_tower_exceeds_every_fixed_circle",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
       "line": 1249,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6663,8 +6708,8 @@
     },
     {
       "id": "OpenConcern.open_concern_universal_non_sealing",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
       "line": 1012,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6678,8 +6723,8 @@
     },
     {
       "id": "OpenConcern.scope_ladder_concern_escalation",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreWitnesses.lean",
       "line": 1575,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6693,8 +6738,8 @@
     },
     {
       "id": "OpenConcern.w1RelabelProbeB_admissible_baseHandoff",
-      "module": "OpenConcern.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
+      "module": "OpenConcern.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CoreTheory.lean",
       "line": 683,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6708,8 +6753,8 @@
     },
     {
       "id": "OpenOntology.OntologyStage",
-      "module": "OpenOntology.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
+      "module": "OpenOntology.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean",
       "line": 75,
       "kind": "structure",
       "axiom_profile": [],
@@ -6723,8 +6768,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean",
       "line": 1140,
       "kind": "theorem",
       "axiom_profile": [
@@ -6742,8 +6787,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
       "line": 447,
       "kind": "theorem",
       "axiom_profile": [
@@ -6761,8 +6806,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.tower_center_strict_growth",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
       "line": 404,
       "kind": "theorem",
       "axiom_profile": [
@@ -6780,8 +6825,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
       "line": 585,
       "kind": "theorem",
       "axiom_profile": [
@@ -6799,8 +6844,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
       "line": 808,
       "kind": "theorem",
       "axiom_profile": [
@@ -6818,8 +6863,8 @@
     },
     {
       "id": "OpenOntology.SealingConstraint",
-      "module": "OpenOntology.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
+      "module": "OpenOntology.CoreTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean",
       "line": 169,
       "kind": "def",
       "axiom_profile": [],
@@ -6833,8 +6878,8 @@
     },
     {
       "id": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
-      "module": "OpenOntology.Core",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
+      "module": "OpenOntology.CoreBridges",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreBridges.lean",
       "line": 968,
       "kind": "theorem",
       "axiom_profile": [],
@@ -6888,7 +6933,7 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.BaseNormSpace.baseNorm",
+      "id": "OperationalSpace.BaseNormSpace.baseSeminorm",
       "module": "OperationalSpace.Base",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
       "line": 248,
@@ -6949,9 +6994,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.IsFullSupportPrior",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "ProbabilityCore.DonskerVaradhan.IsFullSupportPrior",
+      "module": "ProbabilityCore.DonskerVaradhan",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "line": 65,
       "kind": "def",
       "axiom_profile": [
@@ -6960,7 +7005,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "DonskerVaradhan.IsFullSupportPrior",
         "IsFullSupportPrior"
@@ -6968,9 +7013,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.donsker_varadhan_isLUB",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "ProbabilityCore.DonskerVaradhan.donsker_varadhan_isLUB",
+      "module": "ProbabilityCore.DonskerVaradhan",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "line": 221,
       "kind": "theorem",
       "axiom_profile": [
@@ -6979,7 +7024,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "DonskerVaradhan.donsker_varadhan_isLUB",
         "donsker_varadhan_isLUB"
@@ -6987,9 +7032,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "GenerativeViability.dv_atTop_min_act_recovers_totalBurden",
+      "module": "GenerativeViability.ContinuousFEPBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
       "line": 562,
       "kind": "theorem",
       "axiom_profile": [
@@ -6998,7 +7043,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "aliases": [
         "DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden",
         "dv_atTop_min_act_recovers_totalBurden"
@@ -7006,9 +7051,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy",
+      "module": "FreeEnergyReals",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean",
       "line": 463,
       "kind": "theorem",
       "axiom_profile": [
@@ -7017,7 +7062,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "DonskerVaradhan.dv_at_one_recovers_freeEnergy",
         "dv_at_one_recovers_freeEnergy"
@@ -7025,9 +7070,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "ProbabilityCore.DonskerVaradhan.dv_gap_eq_kl",
+      "module": "ProbabilityCore.DonskerVaradhan",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "line": 146,
       "kind": "theorem",
       "axiom_profile": [
@@ -7036,7 +7081,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "DonskerVaradhan.dv_gap_eq_kl",
         "dv_gap_eq_kl"
@@ -7044,9 +7089,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_atTop",
+      "module": "ProbabilityCore.DonskerVaradhan",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "line": 335,
       "kind": "theorem",
       "axiom_profile": [
@@ -7055,7 +7100,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "DonskerVaradhan.tendsto_riskSensitiveValue_atTop",
         "tendsto_riskSensitiveValue_atTop"
@@ -7063,9 +7108,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right",
-      "module": "OperationalSpace.DonskerVaradhan",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
+      "id": "ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right",
+      "module": "ProbabilityCore.DonskerVaradhan",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
       "line": 391,
       "kind": "theorem",
       "axiom_profile": [
@@ -7074,7 +7119,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "DonskerVaradhan.tendsto_riskSensitiveValue_zero_right",
         "tendsto_riskSensitiveValue_zero_right"
@@ -7102,7 +7147,7 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.JointEffectCompatible",
+      "id": "OperationalSpace.BinaryEffectCompatible",
       "module": "OperationalSpace.Classicality",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
       "line": 184,
@@ -7123,8 +7168,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 619,
       "kind": "theorem",
       "axiom_profile": [
@@ -7133,7 +7178,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.jointEffectCompatible_iff_psd_table",
         "QuantumL3.jointEffectCompatible_iff_psd_table",
@@ -7143,8 +7188,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 911,
       "kind": "theorem",
       "axiom_profile": [
@@ -7153,7 +7198,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_chsh_separable_vs_entangled",
         "QuantumL3.l3_chsh_separable_vs_entangled",
@@ -7163,8 +7208,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 1052,
       "kind": "theorem",
       "axiom_profile": [
@@ -7173,7 +7218,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_commutative_recovers_l2",
         "QuantumL3.l3_commutative_recovers_l2",
@@ -7183,8 +7228,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 193,
       "kind": "theorem",
       "axiom_profile": [
@@ -7193,7 +7238,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
         "QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
@@ -7203,8 +7248,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 990,
       "kind": "theorem",
       "axiom_profile": [
@@ -7213,7 +7258,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_no_cloning_zeroQubit_plusState",
         "QuantumL3.l3_no_cloning_zeroQubit_plusState",
@@ -7223,8 +7268,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 1007,
       "kind": "theorem",
       "axiom_profile": [
@@ -7233,7 +7278,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi",
         "QuantumL3.l3_no_universal_broadcasting_via_operational_dpi",
@@ -7243,8 +7288,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 745,
       "kind": "theorem",
       "axiom_profile": [
@@ -7253,7 +7298,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_pauliZ_instrument_disturbs",
         "QuantumL3.l3_pauliZ_instrument_disturbs",
@@ -7263,8 +7308,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 682,
       "kind": "theorem",
       "axiom_profile": [
@@ -7273,7 +7318,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.l3_pauli_not_joint_effect_compatible",
         "QuantumL3.l3_pauli_not_joint_effect_compatible",
@@ -7283,8 +7328,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 926,
       "kind": "theorem",
       "axiom_profile": [
@@ -7293,7 +7338,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.pure_uniqueProductMarginal",
         "QuantumL3.pure_uniqueProductMarginal",
@@ -7303,8 +7348,8 @@
     },
     {
       "id": "OperationalSpace.Models.QuantumL3.quantumBaseNormSpace",
-      "module": "OperationalSpace.Models.QuantumL3",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "module": "QuantumOperatorLayer.QuantumL3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumL3.lean",
       "line": 93,
       "kind": "def",
       "axiom_profile": [
@@ -7313,7 +7358,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "Models.QuantumL3.quantumBaseNormSpace",
         "QuantumL3.quantumBaseNormSpace",
@@ -7386,8 +7431,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 883,
       "kind": "theorem",
       "axiom_profile": [
@@ -7396,7 +7441,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.l3_no_faithful_qubit_pair_broadcasting",
         "PureMarginalFactorization.l3_no_faithful_qubit_pair_broadcasting",
@@ -7407,8 +7452,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.l3_no_universal_quantum_broadcasting",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 746,
       "kind": "theorem",
       "axiom_profile": [
@@ -7417,7 +7462,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.l3_no_universal_quantum_broadcasting",
         "PureMarginalFactorization.l3_no_universal_quantum_broadcasting",
@@ -7428,8 +7473,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.pure_both_marginals_eq_prod",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 614,
       "kind": "theorem",
       "axiom_profile": [
@@ -7438,7 +7483,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.pure_both_marginals_eq_prod",
         "PureMarginalFactorization.pure_both_marginals_eq_prod",
@@ -7449,8 +7494,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.pure_broadcasting_eq_cloning",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 627,
       "kind": "theorem",
       "axiom_profile": [
@@ -7459,7 +7504,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.pure_broadcasting_eq_cloning",
         "PureMarginalFactorization.pure_broadcasting_eq_cloning",
@@ -7470,8 +7515,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.pure_marginals_force_product",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 589,
       "kind": "theorem",
       "axiom_profile": [
@@ -7480,7 +7525,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.pure_marginals_force_product",
         "PureMarginalFactorization.pure_marginals_force_product",
@@ -7491,8 +7536,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.pure_right_marginal_factorization_mat",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 447,
       "kind": "theorem",
       "axiom_profile": [
@@ -7501,7 +7546,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.pure_right_marginal_factorization_mat",
         "PureMarginalFactorization.pure_right_marginal_factorization_mat",
@@ -7512,8 +7557,8 @@
     },
     {
       "id": "OperationalSpace.Quantum.thirdMixture",
-      "module": "OperationalSpace.PureMarginalFactorization",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "module": "QuantumOperatorLayer.PureMarginalFactorization",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "line": 805,
       "kind": "def",
       "axiom_profile": [
@@ -7522,7 +7567,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "aliases": [
         "OperationalSpace.PureMarginalFactorization.thirdMixture",
         "PureMarginalFactorization.thirdMixture",
@@ -7532,9 +7577,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le",
-      "module": "OperationalSpace.RelativeEntropyDPI",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+      "id": "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le",
+      "module": "ProbabilityCore.RelativeEntropyDPI",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
       "line": 252,
       "kind": "theorem",
       "axiom_profile": [
@@ -7543,7 +7588,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "RelativeEntropyDPI.divergence_kpush_le",
         "divergence_kpush_le"
@@ -7551,9 +7596,9 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
-      "module": "OperationalSpace.RelativeEntropyDPI",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+      "id": "ProbabilityCore.RelativeEntropyDPI.divergence_push_le",
+      "module": "ProbabilityCore.RelativeEntropyDPI",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
       "line": 140,
       "kind": "theorem",
       "axiom_profile": [
@@ -7562,7 +7607,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "aliases": [
         "RelativeEntropyDPI.divergence_push_le",
         "divergence_push_le"
@@ -7713,7 +7758,7 @@
       "notes": ""
     },
     {
-      "id": "OperationalSpace.jointEffectCompatible_of_nonDisturbing_binary",
+      "id": "OperationalSpace.binaryEffectCompatible_of_nonDisturbing_binary",
       "module": "OperationalSpace.Classicality",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
       "line": 339,
@@ -12537,7 +12582,7 @@
       "notes": "FS2 0-axiom Init-only companion-verified on antigravity/train-fs-20261202 @ cff82371e5 (not yet on main)."
     },
     {
-      "id": "Becoming.Kernel.Enriched.BoundaryCone.no_self_tracking_catalytic",
+      "id": "Becoming.Kernel.Enriched.ContractiveSublevel.no_self_tracking_catalytic",
       "module": "Becoming.CatalyticDiagonal",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticDiagonal.lean",
       "line": 343,
@@ -13186,8 +13231,8 @@
     },
     {
       "id": "PassThrough.residualChannel",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 56,
       "kind": "def",
       "axiom_profile": [
@@ -13196,7 +13241,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel",
         "residualChannel"
@@ -13205,8 +13250,8 @@
     },
     {
       "id": "PassThrough.residualChannel_apply",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 67,
       "kind": "theorem",
       "axiom_profile": [
@@ -13215,7 +13260,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_apply",
         "residualChannel_apply"
@@ -13224,8 +13269,8 @@
     },
     {
       "id": "PassThrough.residualChannel_baseDist_upper",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 74,
       "kind": "theorem",
       "axiom_profile": [
@@ -13234,7 +13279,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_baseDist_upper",
         "residualChannel_baseDist_upper"
@@ -13242,9 +13287,9 @@
       "notes": "PT1 companion-verified on antigravity/passthrough-discovery-20261202 @ 007ac7919e (pass-through-verification.json, 20261202T134922.890374Z); not yet merged onto main."
     },
     {
-      "id": "PassThrough.baseNorm_sub_le_add",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "id": "PassThrough.baseSeminorm_sub_le_add",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 83,
       "kind": "theorem",
       "axiom_profile": [
@@ -13253,7 +13298,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.baseNorm_sub_le_add",
         "baseNorm_sub_le_add"
@@ -13262,8 +13307,8 @@
     },
     {
       "id": "PassThrough.residualChannel_baseDist_lower",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 93,
       "kind": "theorem",
       "axiom_profile": [
@@ -13272,7 +13317,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_baseDist_lower",
         "residualChannel_baseDist_lower"
@@ -13281,8 +13326,8 @@
     },
     {
       "id": "PassThrough.bitFlipChannel",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 115,
       "kind": "def",
       "axiom_profile": [
@@ -13291,7 +13336,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlipChannel",
         "bitFlipChannel"
@@ -13300,8 +13345,8 @@
     },
     {
       "id": "PassThrough.boolDirac",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 129,
       "kind": "def",
       "axiom_profile": [
@@ -13310,7 +13355,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.boolDirac",
         "boolDirac"
@@ -13319,8 +13364,8 @@
     },
     {
       "id": "PassThrough.boolDirac_baseDist_eq_one",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 134,
       "kind": "theorem",
       "axiom_profile": [
@@ -13329,7 +13374,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.boolDirac_baseDist_eq_one",
         "boolDirac_baseDist_eq_one"
@@ -13338,8 +13383,8 @@
     },
     {
       "id": "PassThrough.bitFlip_residual_attains_lower",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 146,
       "kind": "theorem",
       "axiom_profile": [
@@ -13348,7 +13393,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlip_residual_attains_lower",
         "bitFlip_residual_attains_lower"
@@ -13357,8 +13402,8 @@
     },
     {
       "id": "PassThrough.bitFlip_half_collapses",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 173,
       "kind": "theorem",
       "axiom_profile": [
@@ -13367,7 +13412,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlip_half_collapses",
         "bitFlip_half_collapses"
@@ -13376,8 +13421,8 @@
     },
     {
       "id": "PassThrough.ResidualLayer",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 186,
       "kind": "structure",
       "axiom_profile": [
@@ -13386,7 +13431,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualLayer",
         "ResidualLayer"
@@ -13395,8 +13440,8 @@
     },
     {
       "id": "PassThrough.ResidualLayer.toChannel",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 193,
       "kind": "def",
       "axiom_profile": [
@@ -13405,7 +13450,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualLayer.toChannel",
         "ResidualLayer.toChannel"
@@ -13414,8 +13459,8 @@
     },
     {
       "id": "PassThrough.composeResidualStack",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 198,
       "kind": "def",
       "axiom_profile": [
@@ -13424,7 +13469,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack",
         "composeResidualStack"
@@ -13433,8 +13478,8 @@
     },
     {
       "id": "PassThrough.composeResidualStack_nil",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 203,
       "kind": "theorem",
       "axiom_profile": [
@@ -13443,7 +13488,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack_nil",
         "composeResidualStack_nil"
@@ -13452,8 +13497,8 @@
     },
     {
       "id": "PassThrough.composeResidualStack_cons",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 207,
       "kind": "theorem",
       "axiom_profile": [
@@ -13462,7 +13507,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack_cons",
         "composeResidualStack_cons"
@@ -13471,8 +13516,8 @@
     },
     {
       "id": "PassThrough.prod_one_sub_ge_one_sub_sum",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 214,
       "kind": "theorem",
       "axiom_profile": [
@@ -13481,7 +13526,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.prod_one_sub_ge_one_sub_sum",
         "prod_one_sub_ge_one_sub_sum"
@@ -13490,8 +13535,8 @@
     },
     {
       "id": "PassThrough.residualStack_baseDist_lower_prod",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 238,
       "kind": "theorem",
       "axiom_profile": [
@@ -13500,7 +13545,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualStack_baseDist_lower_prod",
         "residualStack_baseDist_lower_prod"
@@ -13509,8 +13554,8 @@
     },
     {
       "id": "PassThrough.residualStack_baseDist_uniform_floor",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 270,
       "kind": "theorem",
       "axiom_profile": [
@@ -13519,7 +13564,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualStack_baseDist_uniform_floor",
         "residualStack_baseDist_uniform_floor"
@@ -13528,8 +13573,8 @@
     },
     {
       "id": "PassThrough.operational_passthrough_dichotomy",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 301,
       "kind": "theorem",
       "axiom_profile": [
@@ -13538,7 +13583,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.operational_passthrough_dichotomy",
         "operational_passthrough_dichotomy"
@@ -13547,8 +13592,8 @@
     },
     {
       "id": "PassThrough.residualVecMap",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 331,
       "kind": "def",
       "axiom_profile": [
@@ -13557,7 +13602,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecMap",
         "residualVecMap"
@@ -13566,8 +13611,8 @@
     },
     {
       "id": "PassThrough.IsLipBound",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 335,
       "kind": "def",
       "axiom_profile": [
@@ -13576,7 +13621,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "IsLipBound",
         "OperationalDichotomy.IsLipBound"
@@ -13585,8 +13630,8 @@
     },
     {
       "id": "PassThrough.ResidualVecLayer",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 339,
       "kind": "structure",
       "axiom_profile": [
@@ -13595,7 +13640,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualVecLayer",
         "ResidualVecLayer"
@@ -13604,8 +13649,8 @@
     },
     {
       "id": "PassThrough.applyVecStack",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 347,
       "kind": "def",
       "axiom_profile": [
@@ -13614,7 +13659,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.applyVecStack",
         "applyVecStack"
@@ -13623,8 +13668,8 @@
     },
     {
       "id": "PassThrough.residualVec_bilipschitz_lower",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 354,
       "kind": "theorem",
       "axiom_profile": [
@@ -13633,7 +13678,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVec_bilipschitz_lower",
         "residualVec_bilipschitz_lower"
@@ -13642,8 +13687,8 @@
     },
     {
       "id": "PassThrough.residualVec_bilipschitz_upper",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 371,
       "kind": "theorem",
       "axiom_profile": [
@@ -13652,7 +13697,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVec_bilipschitz_upper",
         "residualVec_bilipschitz_upper"
@@ -13661,8 +13706,8 @@
     },
     {
       "id": "PassThrough.residualVecStack_lower_prod",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 382,
       "kind": "theorem",
       "axiom_profile": [
@@ -13671,7 +13716,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecStack_lower_prod",
         "residualVecStack_lower_prod"
@@ -13680,8 +13725,8 @@
     },
     {
       "id": "PassThrough.residualVecStack_uniform_floor",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 410,
       "kind": "theorem",
       "axiom_profile": [
@@ -13690,7 +13735,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecStack_uniform_floor",
         "residualVecStack_uniform_floor"
@@ -13699,8 +13744,8 @@
     },
     {
       "id": "PassThrough.residual_cancellation_wall",
-      "module": "PassThrough.OperationalDichotomy",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
+      "module": "RealDynamics.OperationalDichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
       "line": 430,
       "kind": "theorem",
       "axiom_profile": [
@@ -13709,7 +13754,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "aliases": [
         "OperationalDichotomy.residual_cancellation_wall",
         "residual_cancellation_wall"
@@ -13718,8 +13763,8 @@
     },
     {
       "id": "PassThrough.binaryKL_ge_two_sq",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 53,
       "kind": "theorem",
       "axiom_profile": [
@@ -13728,7 +13773,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.binaryKL_ge_two_sq",
         "binaryKL_ge_two_sq"
@@ -13737,8 +13782,8 @@
     },
     {
       "id": "PassThrough.finDist_pinsker",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 183,
       "kind": "theorem",
       "axiom_profile": [
@@ -13747,7 +13792,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDist_pinsker",
         "finDist_pinsker"
@@ -13756,8 +13801,8 @@
     },
     {
       "id": "PassThrough.ClassicalResidualLayer",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 281,
       "kind": "structure",
       "axiom_profile": [
@@ -13766,7 +13811,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "ClassicalResidualLayer",
         "WaldChernoffBridge.ClassicalResidualLayer"
@@ -13775,8 +13820,8 @@
     },
     {
       "id": "PassThrough.ClassicalResidualLayer.toResidualLayer",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 288,
       "kind": "def",
       "axiom_profile": [
@@ -13785,7 +13830,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "ClassicalResidualLayer.toResidualLayer",
         "WaldChernoffBridge.ClassicalResidualLayer.toResidualLayer"
@@ -13794,8 +13839,8 @@
     },
     {
       "id": "PassThrough.applyClassicalLayer",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 296,
       "kind": "def",
       "axiom_profile": [
@@ -13804,7 +13849,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer",
         "applyClassicalLayer"
@@ -13813,8 +13858,8 @@
     },
     {
       "id": "PassThrough.finDistToState_applyClassicalLayer",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 301,
       "kind": "theorem",
       "axiom_profile": [
@@ -13823,7 +13868,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDistToState_applyClassicalLayer",
         "finDistToState_applyClassicalLayer"
@@ -13832,8 +13877,8 @@
     },
     {
       "id": "PassThrough.applyClassicalStack",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 308,
       "kind": "def",
       "axiom_profile": [
@@ -13842,7 +13887,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalStack",
         "applyClassicalStack"
@@ -13851,8 +13896,8 @@
     },
     {
       "id": "PassThrough.finDistToState_applyClassicalStack",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 314,
       "kind": "theorem",
       "axiom_profile": [
@@ -13861,7 +13906,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDistToState_applyClassicalStack",
         "finDistToState_applyClassicalStack"
@@ -13870,8 +13915,8 @@
     },
     {
       "id": "PassThrough.applyClassicalLayer_weight",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 327,
       "kind": "theorem",
       "axiom_profile": [
@@ -13880,7 +13925,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer_weight",
         "applyClassicalLayer_weight"
@@ -13889,8 +13934,8 @@
     },
     {
       "id": "PassThrough.applyClassicalLayer_absCont",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 334,
       "kind": "theorem",
       "axiom_profile": [
@@ -13899,7 +13944,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer_absCont",
         "applyClassicalLayer_absCont"
@@ -13908,8 +13953,8 @@
     },
     {
       "id": "PassThrough.residualStack_preserves_absCont",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 363,
       "kind": "theorem",
       "axiom_profile": [
@@ -13918,7 +13963,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_preserves_absCont",
         "residualStack_preserves_absCont"
@@ -13927,8 +13972,8 @@
     },
     {
       "id": "PassThrough.residualStack_actionKL_uniform_floor",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 380,
       "kind": "theorem",
       "axiom_profile": [
@@ -13937,7 +13982,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_actionKL_uniform_floor",
         "residualStack_actionKL_uniform_floor"
@@ -13946,8 +13991,8 @@
     },
     {
       "id": "PassThrough.residualStack_maxActionKL_uniform_floor",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 421,
       "kind": "theorem",
       "axiom_profile": [
@@ -13956,7 +14001,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_maxActionKL_uniform_floor",
         "residualStack_maxActionKL_uniform_floor"
@@ -13965,8 +14010,8 @@
     },
     {
       "id": "PassThrough.divergence_le_sq_div",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 447,
       "kind": "theorem",
       "axiom_profile": [
@@ -13975,7 +14020,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.divergence_le_sq_div",
         "divergence_le_sq_div"
@@ -13984,8 +14029,8 @@
     },
     {
       "id": "PassThrough.depolarizeStep",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 485,
       "kind": "def",
       "axiom_profile": [
@@ -13994,7 +14039,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep",
         "depolarizeStep"
@@ -14003,8 +14048,8 @@
     },
     {
       "id": "PassThrough.depolarizeStep_weight",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 490,
       "kind": "theorem",
       "axiom_profile": [
@@ -14013,7 +14058,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_weight",
         "depolarizeStep_weight"
@@ -14022,8 +14067,8 @@
     },
     {
       "id": "PassThrough.depolarizeStep_iter_diff",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 497,
       "kind": "theorem",
       "axiom_profile": [
@@ -14032,7 +14077,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_iter_diff",
         "depolarizeStep_iter_diff"
@@ -14041,8 +14086,8 @@
     },
     {
       "id": "PassThrough.depolarizeStep_iter_lower",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 517,
       "kind": "theorem",
       "axiom_profile": [
@@ -14051,7 +14096,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_iter_lower",
         "depolarizeStep_iter_lower"
@@ -14060,8 +14105,8 @@
     },
     {
       "id": "PassThrough.finDist_sum_sq_diff_le_four",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 531,
       "kind": "theorem",
       "axiom_profile": [
@@ -14070,7 +14115,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDist_sum_sq_diff_le_four",
         "finDist_sum_sq_diff_le_four"
@@ -14079,8 +14124,8 @@
     },
     {
       "id": "PassThrough.depolarizeStep_actionKL_upper",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 559,
       "kind": "theorem",
       "axiom_profile": [
@@ -14089,7 +14134,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_actionKL_upper",
         "depolarizeStep_actionKL_upper"
@@ -14098,8 +14143,8 @@
     },
     {
       "id": "PassThrough.bottleneck_depth_breaks_competing_clocks",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 601,
       "kind": "theorem",
       "axiom_profile": [
@@ -14108,7 +14153,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.bottleneck_depth_breaks_competing_clocks",
         "bottleneck_depth_breaks_competing_clocks"
@@ -14117,8 +14162,8 @@
     },
     {
       "id": "PassThrough.passthrough_preserves_dist_yet_unaligned_ignores",
-      "module": "PassThrough.WaldChernoffBridge",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
+      "module": "ConstructiveSynthesis.PassThroughWaldBridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PassThroughWaldBridge.lean",
       "line": 694,
       "kind": "theorem",
       "axiom_profile": [
@@ -14127,7 +14172,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "aliases": [
         "WaldChernoffBridge.passthrough_preserves_dist_yet_unaligned_ignores",
         "passthrough_preserves_dist_yet_unaligned_ignores"
@@ -14233,7 +14278,7 @@
       "module": "OperationalSpace.Base",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
       "line": 576,
-      "kind": "structure",
+      "kind": "abbrev",
       "axiom_profile": [
         "Classical.choice",
         "Quot.sound",
@@ -14332,8 +14377,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.SelfGenSet",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 247,
       "kind": "def",
       "axiom_profile": [
@@ -14353,8 +14398,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.UnilateralIC",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 153,
       "kind": "def",
       "axiom_profile": [
@@ -14374,8 +14419,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.CoalitionStrongIC",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
       "line": 162,
       "kind": "def",
       "axiom_profile": [
@@ -14395,8 +14440,8 @@
     },
     {
       "id": "ConstructiveSynthesis.APS.GuardedCommons3Spec",
-      "module": "ConstructiveSynthesis.APSSelfGeneration",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+      "module": "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
       "line": 1337,
       "kind": "structure",
       "axiom_profile": [
@@ -14416,8 +14461,8 @@
     },
     {
       "id": "ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv",
-      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+      "module": "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
       "line": 813,
       "kind": "def",
       "axiom_profile": [],
@@ -14433,8 +14478,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.ActionAbsCont",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
       "line": 78,
       "kind": "def",
       "axiom_profile": [
@@ -14599,8 +14644,8 @@
     },
     {
       "id": "OpenOntology.OperatorTower.StageSector",
-      "module": "OpenOntology.OperatorTower",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+      "module": "OpenOntology.OperatorTowerTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean",
       "line": 65,
       "kind": "abbrev",
       "axiom_profile": [],
@@ -14614,8 +14659,8 @@
     },
     {
       "id": "OpenConcern.OperatorConcern.QuantumConcernStage",
-      "module": "OpenConcern.OperatorConcern",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
+      "module": "OpenConcern.OperatorConcernTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcernTheory.lean",
       "line": 96,
       "kind": "structure",
       "axiom_profile": [
@@ -14633,8 +14678,8 @@
     },
     {
       "id": "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
-      "module": "OpenConcern.HarmAwareCondensation",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+      "module": "OpenConcern.HarmAwareCondensationW3",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean",
       "line": 990,
       "kind": "theorem",
       "axiom_profile": [],
@@ -14816,8 +14861,8 @@
     },
     {
       "id": "ConstructiveSynthesis.WaldChernoff.SeqTest",
-      "module": "ConstructiveSynthesis.WaldChernoffDetection",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "module": "ConstructiveSynthesis.WaldChernoffDetectionTheory",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
       "line": 335,
       "kind": "structure",
       "axiom_profile": [],

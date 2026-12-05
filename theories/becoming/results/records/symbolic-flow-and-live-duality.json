@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-03T06:52:16+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "Within trusted feedback-coupled regimes, symbolic-valence routing keeps systems inside a viability cone, whereas decoupled hijacking triggers active immune rejection, two-phase trust-to-audit collapse, and frozen self-refitting judgment; write-access separation, inhibitory damping, and nonzero residual pass-through restore cooperative equilibrium and moving-ground tracking while honoring both firewalls."
   },
@@ -40,7 +40,7 @@
       "declarations": [
         "SymbolicFlow.write_access_separation_lowers_trust_threshold",
         "SymbolicFlow.trust_flow_phase_flip_under_separation",
-        "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+        "OverlappingBoundaries.strong_passthrough_eliminates_one_shot_temptation",
         "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
       ]
     },
@@ -170,10 +170,9 @@
       "declarations": [
         "SymbolicFlow.write_access_separation_lowers_trust_threshold",
         "SymbolicFlow.trust_flow_phase_flip_under_separation",
-        "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
         "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy"
       ],
-      "sha256": "d4a861b1f2ca67ef6913c914913dd5dccaa3f8d8580fa4e14aa2686054dec53c"
+      "sha256": "768d28ea0a3650812b40c7ca6c1700cd4f5d3cd3494b91e19260cc59434bb146"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
@@ -185,25 +184,42 @@
         "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
         "SymbolicFlow.zhi_guan_damping_and_recalibration_stability"
       ],
-      "sha256": "88a0416613833a4e08263ba3b7e3249fcf4669696ce7e90022f5d51c6eb8c6c0"
+      "sha256": "11f24bcfae69fcda42e53cb360584aa78b5560d1746e58423fd2e496f713a092"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c73f44c627218ea8f6701d64c0e043ea1b3f3aad9ea4243007cb5f1d781d05d0"
+      "sha256": "eea357a34928c5156fa757a3697f1902e77d213153d58bdddb51e38e729f0c35"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/test_symbolic_flow_tampers.py",
       "role": "counterexample",
       "declarations": [],
       "sha256": "06477895f8b28ed6524558e9018ab466d463c7b363d5fadac9a22b1d689a4c92"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
+      "role": "proof",
+      "declarations": [
+        "OverlappingBoundaries.strong_passthrough_eliminates_one_shot_temptation"
+      ],
+      "sha256": "b82a5d4b750f156043c0a00c3f9791002b2b737b0056e49e714de992ea772b6a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "2ef3a1ad77dde318009e4791255823ab33b6148894298adbfa25bfe4c7543197"
     }
   ],
   "related": [],
   "history": [
     {
       "en": "3 December 2026: Registered SymbolicFlow (Rows SF1 and SF2, 5 modules, 57 theorems / 97 declarations across L1 zero-axiom and L2 Mathlib) into unified periphery-manifest.json and canonical result records. AI-written."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s); updated 1 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ],
   "counterexamples": [
@@ -247,6 +263,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
       "sha256_pointer": "/source_sha256/SymbolicFlow.Tripartite",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
+      "sha256_pointer": "/source_sha256/OverlappingBoundaries.DynamicsAndRegimes",
       "success_pointer": "/status",
       "success_value": "passed"
     }

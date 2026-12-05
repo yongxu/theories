@@ -35,16 +35,7 @@ from guarded_alignment import (
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = PACKAGE_DIR.parent.parent
 DAOLI_CLI = REPO_ROOT / "tools" / "daoli.py"
-GENERATED_GUIDE_PATH = (
-    REPO_ROOT
-    / "experiments"
-    / "integrated-correction"
-    / "general-framework"
-    / "generative-basis"
-    / "lean"
-    / "human-ai-colearning"
-    / "HUMAN-AI-COLEARNING-SA.zh.md"
-)
+GENERATED_GUIDE_PATH = REPO_ROOT / "theories/becoming/HUMAN-AI-COLEARNING-SA.zh.md"
 
 
 def _run_daoli(*args: str) -> subprocess.CompletedProcess[str]:

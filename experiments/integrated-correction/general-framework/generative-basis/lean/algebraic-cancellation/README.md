@@ -9,13 +9,15 @@ Which features of a permutation sum survive row operations, restrictions on arit
 | [ArithmeticCircuits](AlgebraicCancellation/ArithmeticCircuits.lean) | 13 | 12 | 3 | 11 | Row addition preserves the determinant. The all-ones permanent is $n!$. |
 | [SignImpossibilityAndLowerBounds](AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean) | 47 | 32 | 2 | 16 | Pólya scaling obstruction, Jerrum–Snir-style lower bound for total registers (inputs and constants included), Nisan layer and total-width bounds. |
 | [BosonSamplingPermanent](AlgebraicCancellation/BosonSamplingPermanent.lean) | 17 | 8 | 0 | 9 | Unit normalization (`bosonicState_norm_one`, `fermionicState_norm_one`) and exchange symmetry (`bosonicState_exchange_symm`, `fermionicState_exchange_antisymm`) for every collision-free injection. Submatrix permanents and determinants give the transition amplitudes. At the Hadamard beamsplitter the induced channel preserves trace distance. |
-| [AlgebraicBooleanFirewall](AlgebraicCancellation/AlgebraicBooleanFirewall.lean) | 8 | 7 | 5 | 8 | ParamIndep refutes universal evaluative entailment. ProjectionAudit rules out exact semantic classification from the machine view. |
+| [AlgebraicBooleanFirewall](AlgebraicCancellation/AlgebraicBooleanFirewall.lean) | 6 | 6 | 4 | 6 | ParamIndep refutes universal evaluative entailment. ProjectionAudit rules out exact semantic classification from the machine view. |
 | [AlgebraicCancellation](AlgebraicCancellation.lean) | 2 | 4 | 1 | 2 | The same observations admit opposite classifications of polynomial growth and of class equality in the model. |
-| **Total** | 87 | 63 | 11 | 46 | 161 authored declarations and 23 named controls. |
+| **Total** | 85 | 62 | 10 | 44 | 157 authored declarations and 22 named controls. |
 
 ¹ Includes abbreviations. Types count authored structures and inductives.
 
 [HeadlineContracts.lean](HeadlineContracts.lean) pins the type of every headline with a direct, fully explicit theorem reference. It compiles separately against the five audited modules. The [receipt](algebraic-cancellation-verification.json) records each module’s imports and the axiom dependencies of every module-owned constant, including generated helpers.
+
+Bürgisser (2000) gives the conditional implication from GRH and NP ⊈ P/poly to VP ≠ VNP over ℂ. The proof-record model addresses a different question. Two `FormalProofArtifact` records can share the statement and verdict label while only one satisfies `interpretedTruth`. [Bürgisser, *Cook’s versus Valiant’s hypothesis*](https://www.sciencedirect.com/science/article/pii/S0304397599001838)
 
 ## Reproduce locally
 

@@ -16,6 +16,7 @@ if __name__ == "__main__":
         retained_dir=HERE / "closed-cones-checks",
         scope="For a finite-dimensional base-norm space whose positive cone is its own double dual and whose states are bounded, every pair of effects has a joint table exactly where a linear equivalence carries its cone and unit onto a finite classical model’s; the finitely generated case; an open quadrant shows the double-dual premise is needed.",
         caller_file=Path(__file__),
-        layer="L0-universal",
-        package="BecomingUniversal",
+        layer="L3-operator",
+        package="BecomingOperator",
+        allow_empty_target=True,
     )

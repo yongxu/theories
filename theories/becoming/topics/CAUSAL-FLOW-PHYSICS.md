@@ -128,7 +128,7 @@ python3 -B -O test_causal_flow_physics_tampers.py
 [regions]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BalanceRegions.lean
 [presence]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Presence.lean
 [feeding]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean
-[dv]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean
+[dv]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean
 [coverage]: ../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/PHYSICAL-COVERAGE.md
 [seeing]: ../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean
 [chain]: IMMANENT-CAUSAL-CHAIN.md

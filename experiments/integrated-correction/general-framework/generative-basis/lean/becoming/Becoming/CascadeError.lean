@@ -1,5 +1,6 @@
 import Becoming.JudgingTogether
 import Becoming.ReachedCascade
+import Becoming.LegacyPrelude
 
 /-!
 # Verdicts heard in turn leave the majority a floor of error (从众之误)

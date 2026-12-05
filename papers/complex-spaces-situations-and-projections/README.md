@@ -39,7 +39,7 @@ The Lean harness also supports non-overwriting verification of the frozen receip
 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/check_causal_space_projection.py --check-only
 ```
 
-That command re-elaborates the package and verifies the existing receipt without overwriting it (verified live at `95cb9418a77cc891dfadea131bebf7f4fc1d8f9b176f1c7bc30b075302ff8637`). A failed harness run does not overwrite the passing receipt. Step A expanded `FROZEN` to 20 entries, including all nine upstream root Lean files, and supplied a non-vacuous one-dimensional, singular-outcome `RealNetworkModel` witness for the real-ceiling control.
+That command re-elaborates the package and verifies the existing receipt without overwriting it (verified live at `060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e`). A failed harness run does not overwrite the passing receipt. Step A expanded `FROZEN` to 20 entries, including all nine upstream root Lean files, and supplied a non-vacuous one-dimensional, singular-outcome `RealNetworkModel` witness for the real-ceiling control.
 
 Shared collection registration is deferred to HC1 on HC-TRAIN-9; the CFP2 board row is to be updated at freeze.
 

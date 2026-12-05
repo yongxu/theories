@@ -19,9 +19,9 @@
   },
   "order": 6,
   "lean_anchors": [
-    "GenerativeViability.boundary_sweet_spot_sandwich",
-    "GenerativeViability.headroom_gated_refinement_bound_and_kernel",
-    "GenerativeViability.inductiveRenewSafe_gives_certificate"
+    "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+    "GenerativeViability.Core.headroom_gated_refinement_bound_and_kernel",
+    "GenerativeViability.Core.inductiveRenewSafe_gives_certificate"
   ],
   "record_ids": [
     "generative-viability-core"

@@ -14,20 +14,20 @@
 {"name": "Becoming.JoinedInTime.ReachesWithin.wholes", "uses": ["Becoming.Flow.wholes_fedBy_iff", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.JoinedInTime.closure_timed", "uses": ["Becoming.JoinedInTime.links_within", "Becoming.JoinedInTime.within_withinFeedingFrom", "Becoming.WithinClosure.refl", "Becoming.«及之所闭»", "Becoming.«所闭之单调»", "Becoming.«所闭之逆»", "Becoming.«所闭当且仅当同一或及»"]}
 {"name": "Becoming.JoinedInTime.flood", "uses": ["Becoming.JoinedInTime.flood_round", "Becoming.JoinedInTime.without_one", "Becoming.ListTests.not_mem_nil", "Becoming.le_of_add_le_add_right", "Becoming.nil_of_length_zero", "Becoming.«所闭当且仅当同一或及»"]}
-{"name": "Becoming.JoinedInTime.flood_round", "uses": ["Becoming.JoinedInTime.without_one", "Becoming.«及».brecOn"]}
+{"name": "Becoming.JoinedInTime.flood_round", "uses": ["Becoming.JoinedInTime.without_one", "Becoming.Kernel.FiniteCounting.Reach.brecOn"]}
 {"name": "Becoming.JoinedInTime.gave_once_apart_in_time", "uses": ["Becoming.Flow.feeding_whole_of_common", "Becoming.JoinedInTime.quits_not_reaching", "Becoming.JoinedInTime.quits_not_reaching_within", "Becoming.ListTests.mem_bools", "Becoming.WhatLasts.SharesNeed.of_totals", "Becoming.le_dest", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.JoinedInTime.joined_without_every_link_recurring", "uses": ["Becoming.JoinedInTime.rotation_uniform_window_attained", "Becoming.Naturals.succ_ne_zero", "Becoming.Undecided.mem_upto", "Becoming.«所闭之单调»"]}
 {"name": "Becoming.JoinedInTime.lasting_ring_within", "uses": ["Becoming.JoinedInTime.sole_giver_within", "Becoming.«所闭之单调»"]}
 {"name": "Becoming.JoinedInTime.least_uniform_windows", "uses": ["Becoming.JoinedInTime.OnePieceWithin.inTime", "Becoming.JoinedInTime.ReachesInTime.within"]}
 {"name": "Becoming.JoinedInTime.link_within", "uses": ["Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.le_dest"]}
-{"name": "Becoming.JoinedInTime.links_within", "uses": ["Becoming.JoinedInTime.link_within", "Becoming.WhatLasts.feedsBefore_reach", "Becoming.«及».brecOn"]}
+{"name": "Becoming.JoinedInTime.links_within", "uses": ["Becoming.JoinedInTime.link_within", "Becoming.Kernel.FiniteCounting.Reach.brecOn", "Becoming.WhatLasts.feedsBefore_reach"]}
 {"name": "Becoming.JoinedInTime.no_collapsed_condition_decides_in_time", "uses": ["Becoming.JoinedInTime.gave_once_apart_in_time"]}
 {"name": "Becoming.JoinedInTime.one_piece_in_time_iff_within", "uses": ["Becoming.JoinedInTime.OnePieceWithin.inTime", "Becoming.JoinedInTime.ReachesInTime.within"]}
 {"name": "Becoming.JoinedInTime.one_piece_in_time_of_recurring", "uses": ["Becoming.JoinedInTime.OnePieceWithin.inTime", "Becoming.JoinedInTime.ReachesWithin.of_recurs"]}
 {"name": "Becoming.JoinedInTime.pulse_in_time_not_within_sooner", "uses": ["Becoming.UnifiedDrawdown.cycleRem_mul_add", "Becoming.WhatLasts.Rotation.clock", "Becoming.WhatLasts.Rotation.phase_le", "Becoming.le_dest", "Becoming.«及之首步»", "Becoming.«所闭当且仅当同一或及»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.JoinedInTime.quits_not_reaching", "uses": ["Becoming.JoinedInTime.ReachesInTime.within", "Becoming.JoinedInTime.quits_not_reaching_within", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.le_dest", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.JoinedInTime.quits_not_reaching_within", "uses": ["Becoming.«及之首步»", "Becoming.«所闭当且仅当同一或及»"]}
-{"name": "Becoming.JoinedInTime.reach_later", "uses": ["Becoming.«及».brecOn"]}
+{"name": "Becoming.JoinedInTime.reach_later", "uses": ["Becoming.Kernel.FiniteCounting.Reach.brecOn"]}
 {"name": "Becoming.JoinedInTime.rotation_fedBy_prefix", "uses": ["Becoming.WhatLasts.Rotation.refills_bound"]}
 {"name": "Becoming.JoinedInTime.rotation_lasting", "uses": ["Becoming.WhatLasts.Rotation.link", "Becoming.WhatLasts.Rotation.premises", "Becoming.WhatLasts.keeps_of_capped"]}
 {"name": "Becoming.JoinedInTime.rotation_not_reaching_sooner", "uses": ["Becoming.JoinedInTime.rotation_reach_not_sooner", "Becoming.Naturals.succ_ne_zero", "Becoming.«所闭当且仅当同一或及»"]}

@@ -2,6 +2,7 @@ import Becoming.Laws
 import Becoming.Viability
 import Becoming.Sampling
 import Becoming.CoreHelpers
+import Becoming.LegacyPrelude
 
 /-!
 # Multi-scale viability: lax `(π, σ)` simulations and vertical composition

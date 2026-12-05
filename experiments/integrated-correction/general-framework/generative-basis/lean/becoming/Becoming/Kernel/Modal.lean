@@ -1,23 +1,20 @@
-import Becoming.GrammarLaws
 import GenerativeCore
 
 /-!
 # Core Kernel I — Modal Box, Indistinguishability Bus, Parameter Firewall, and `Gfp` (`Becoming.Kernel.Modal`)
 
 Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only relational modal nucleus
-depending only on `Becoming.Prelude`, `Becoming.GrammarLaws`, and `GenerativeCore` (`0` axioms,
-`0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
+depending only on `GenerativeCore` (`0` axioms, `0` `propext`, `0` `Classical.choice`,
+`0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
 Unifies four recurring relational primitives across the `Becoming` spine under one modal operator:
 1. **Unified Relational Modal Box (`Box`, `Closed`):**
-   `Box R P x := ∀ y, R x y → P y` (definitionally `«承» («逆» R) P x` in `Becoming.GrammarLaws`),
-   and `Closed R P := ∀ x, P x → Box R P x` (equivalent to `«闭» R P` and `Respects R P`).
+   `Box R P x := ∀ y, R x y → P y`, and `Closed R P := ∀ x, P x → Box R P x`.
 2. **Indistinguishability Bus & Contextual Summaries:**
    `factorizing_cert_iff_closed`, `agree_refutes_closed_cert`, `widening_preserves_closed`,
    `widening_refines_separates` (genuinely consuming `hRefines` to connect coarse preservation with
-   strict pair separation), typed operational maps (`AdmissibleMap`), and `0`-axiom contextual
-   summary factorization (`ContextEq`, `ContextDominates`, `ExactSummary`, `exactSummary_iff_fibers`,
-   `exactSummary_iff_closed_fibers`).
+   strict pair separation), and `0`-axiom contextual summary factorization (`ContextEq`,
+   `ContextDominates`, `ExactSummary`, `exactSummary_iff_fibers`, `exactSummary_iff_closed_fibers`).
 3. **3-Line Universal Parameter Firewall (`Closed.not_entails`, `ParamIndep`):**
    Identifies parameter independence `ParamIndep law` with modal closure under same-dynamics pairs
    (`paramIndep_iff_closed`), deriving `ParamIndep.not_entails`, `ParamIndep.not_entails_dep`,
@@ -30,14 +27,12 @@ Unifies four recurring relational primitives across the `Becoming` spine under o
    For any relation `Agree : U → U → Prop` (no symmetry or equivalence assumed), `SoundFor Agree S T`
    (`Closed Agree S ∧ ∀ u, S u → T u`) is equivalent to `PostFixed (guardBoxOp Agree T) S`
    (`soundFor_iff_postFixed`); `BestSound Agree T := Gfp (guardBoxOp Agree T)` is itself sound
-   (`best_soundFor`), pointwise contains every `SoundFor Agree S T` (`SoundFor.within_best`), and
-   holds at `u` iff `T` holds throughout the closure `«所闭» Agree u` (`best_iff_closure`). Every
+   (`best_soundFor`) and pointwise contains every `SoundFor Agree S T` (`SoundFor.within_best`). Every
    `SoundFor Agree S T` refuses `u₁` whenever `Agree u₁ u₂` and `¬ T u₂` (`SoundFor.refuses_blurred`).
 -/
 
 namespace Becoming.Kernel.Modal
 
-open Becoming
 open Generative
 
 universe u v w
@@ -63,16 +58,6 @@ theorem box_antitone_rel {S : Type u} {R R' : S → S → Prop}
     Box R' P x :=
   fun y hxy => hBox y (hRefines x y hxy)
 
-/-- `Box R P` coincides definitionally with the grammar's `«承» («逆» R) P`. -/
-theorem box_iff_grammar_held {S : Type u} {R : «际» S} {P : S → Prop} {x : S} :
-    Box R P x ↔ «承» («逆» R) P x :=
-  Iff.rfl
-
-/-- `Closed R P` is equivalent to the grammar's closed region `«闭» R P`. -/
-theorem closed_iff_grammar_closed {S : Type u} {R : «际» S} {P : S → Prop} :
-    Closed R P ↔ «闭» R P :=
-  ⟨fun h x y hx hr => h x hx y hr, fun h x hx y hr => h x y hx hr⟩
-
 /-- `Closed R P` is equivalent to relation-respecting invariance `∀ x y, R x y → P x → P y`. -/
 theorem closed_iff_respects {S : Type u} {R : S → S → Prop} {P : S → Prop} :
     Closed R P ↔ ∀ x y, R x y → P x → P y :=
@@ -83,11 +68,6 @@ theorem closed_antitone_rel {S : Type u} {R R' : S → S → Prop}
     (hRefines : ∀ x y, R' x y → R x y) {P : S → Prop} (hClosed : Closed R P) :
     Closed R' P :=
   fun x hx y hxy => hClosed x hx y (hRefines x y hxy)
-
-/-- A closed predicate holding at `x` holds throughout `x`'s grammar closure `«所闭» R x`. -/
-theorem closed_closure {S : Type u} {R : «际» S} {P : S → Prop}
-    (hClosed : Closed R P) {x y : S} (hx : P x) (hWithin : «所闭» R x y) : P y :=
-  «闭含所闭» (closed_iff_grammar_closed.mp hClosed) hx hWithin
 
 /-- One-step unlabeled transition relation induced by a `Generative.Process`. -/
 def procStepRel {S : Type u} {A : Type v} (P : Process S A) : S → S → Prop :=
@@ -100,20 +80,7 @@ theorem closed_iff_process_invariant {S : Type u} {A : Type v}
   ⟨fun hClosed s a t hStep hs => hClosed s hs t ⟨a, hStep⟩,
    fun hInv s hs t ⟨a, hStep⟩ => hInv s a t hStep hs⟩
 
-/-! ## 2. Typed Operational Maps, Indistinguishability Bus, and Contextual Summaries -/
-
-/-- Typed operational map `S → T` whose carrier types encode state admissibility. -/
-structure AdmissibleMap (S : Type u) (T : Type v) where
-  apply : S → T
-
-/-- Identity admissible map on any carrier `S`. -/
-def AdmissibleMap.id (S : Type u) : AdmissibleMap S S :=
-  ⟨fun s => s⟩
-
-/-- Sequential composition of typed admissible maps `S → T → W`. -/
-def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
-    (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
-  ⟨fun s => g.apply (f.apply s)⟩
+/-! ## 2. Indistinguishability Bus and Contextual Summaries -/
 
 /-- An `Agree`-closed certificate pointwise equivalent to `PropU` exists iff `PropU` is `Agree`-closed. -/
 theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} :
@@ -284,14 +251,6 @@ def ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : 
 def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) : Prop :=
   ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
-
-/-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
-theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
-    «类» (ContextEq live) :=
-  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
-    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
-    trans := fun h1 h2 c =>
-      ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
 
 /-- **Zero-Axiom Contextual Summary Factorization (`exactSummary_iff_fibers`):**
 `q : S → Q` admits a pointwise-exact decoder across all contexts `c : C` iff `q`-fibers preserve
@@ -491,16 +450,6 @@ theorem postFixed_guardBoxOp_iff {S : Type u} (R : S → S → Prop) (guard K : 
   ⟨fun hPost => ⟨fun x hx => (hPost x hx).1, fun x hx => (hPost x hx).2⟩,
    fun ⟨hWithin, hClosed⟩ x hx => ⟨hWithin x hx, hClosed x hx⟩⟩
 
-/-- `Gfp (guardBoxOp R guard)` holds at `x` iff `guard` holds throughout `x`'s grammar closure `«所闭» R x`. -/
-theorem gfp_guardBoxOp_iff_within_closure {S : Type u} (R : «际» S) (guard : S → Prop) (x : S) :
-    Gfp (guardBoxOp R guard) x ↔ ∀ y, «所闭» R x y → guard y :=
-  ⟨fun ⟨_, hPost, hx⟩ y hWithin =>
-     (hPost y (closed_closure (fun a ha => (hPost a ha).2) hx hWithin)).1,
-   fun hAll =>
-     ⟨fun z => ∀ y, «所闭» R z y → guard y,
-      fun z hz => ⟨hz z («所闭之自反» R z), fun _ hr y hwy => hz y («所闭之传递» («缘在所闭» hr) hwy)⟩,
-      hAll⟩⟩
-
 /-! ### Soundness through a relation (`SoundFor`, `BestSound`)
 
 For any relation `Agree : U → U → Prop` (no symmetry, reflexivity, or transitivity assumed), a
@@ -540,12 +489,6 @@ hypotheses on `Agree` or `T`. -/
 theorem best_soundFor {U : Type u} (Agree : U → U → Prop) (T : U → Prop) :
     SoundFor Agree (BestSound Agree T) T :=
   soundFor_iff_postFixed.mpr (gfp_postfixed (guardBoxOp_mono Agree T))
-
-/-- **`BestSound Agree T u` holds iff `T` holds throughout `«所闭» Agree u`** (the forward
-`Agree`-closure from `u`, `gfp_guardBoxOp_iff_within_closure`). -/
-theorem best_iff_closure {U : Type u} (Agree : «际» U) (T : U → Prop) (u : U) :
-    BestSound Agree T u ↔ ∀ y, «所闭» Agree u y → T y :=
-  gfp_guardBoxOp_iff_within_closure Agree T u
 
 /-- **Every `SoundFor Agree S T` refuses `u₁` (`¬ S u₁`) whenever `Agree u₁ u₂` and `¬ T u₂`**,
 without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.not_entails`). -/
@@ -587,5 +530,119 @@ theorem gfp_step_viability_iff_cert {S : Type u} {A : Type v}
    fun ⟨K, hs, hWithin, hInv⟩ =>
      ⟨K, (postFixed_guardBoxOp_iff (procStepRel P) guard K).mpr
            ⟨hWithin, closed_iff_process_invariant.mpr hInv⟩, hs⟩⟩
+
+/-! ## 5. Unified Reading/Firewall Mother Theorem & Dual Fixed Points (`Diamond`, `PreFixed`, `Lfp`) -/
+
+/-- Modal closure `Closed R P` is definitionally identical (`rfl`) to `PostFixed (Box R) P`. -/
+theorem closed_iff_postFixed {S : Type u} (R : S → S → Prop) (P : S → Prop) :
+    Closed R P ↔ PostFixed (Box R) P :=
+  Iff.rfl
+
+/-- **2-Line Unified Judging/Refuting/Firewall Mother Theorem (`respecting_reads_alike`, `0` axioms):**
+Whenever one output `w` reads at most one answer up to `same` (`hOne`), an `R`-step `u₁ → u₂`
+carries reading `a` from `j u₁` to `j u₂` (`hPass`), and `j u₂` reads `b`, then `same a b`.
+Unifies summary judging (`merged_reads_alike`), indistinguishability refutation
+(`agree_refutes_closed_cert`), and the universal modal firewall (`Closed.not_entails`). -/
+theorem respecting_reads_alike {U : Type u} {W : Type v} {V : Type w}
+    {R : U → U → Prop} {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {j : U → W} {u₁ u₂ : U} (hR : R u₁ u₂) {a b : V}
+    (hPass : R u₁ u₂ → reads (j u₁) a → reads (j u₂) a)
+    (ha : reads (j u₁) a) (hb : reads (j u₂) b) : same a b :=
+  hOne (j u₂) a b (hPass hR ha) hb
+
+/-- `Closed.not_entails` recovered in one call to `respecting_reads_alike` (`0` axioms). -/
+theorem closed_not_entails_of_respecting {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) (hEntails : ∀ u, P u → Target u)
+    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
+  fun hu =>
+    respecting_reads_alike (R := R)
+      (reads := fun (c : Prop) (b : Bool) => Bool.casesOn b (¬ c) c)
+      (same := fun (a b : Bool) => Bool.casesOn a True (Bool.casesOn b False True))
+      (fun _ a => Bool.casesOn a
+        (fun _ _ _ => trivial)
+        (fun b => Bool.casesOn b (fun ha hb => hb ha) (fun _ _ => trivial)))
+      (j := P) (a := true) (b := false) hRel
+      (fun hR hPu => hClosed u hPu u₀ hR) hu (fun hPu₀ => hFails (hEntails u₀ hPu₀))
+
+/-- Relational modal diamond (dual of `Box`): some `R`-successor of `x` satisfies `P`. -/
+def Diamond {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
+  ∃ y, R x y ∧ P y
+
+/-- `Diamond` is monotone in its predicate argument. -/
+theorem diamond_mono {S : Type u} {R : S → S → Prop} {P Q : S → Prop}
+    (hSub : ∀ x, P x → Q x) {x : S} (hDia : Diamond R P x) : Diamond R Q x :=
+  match hDia with
+  | ⟨y, hxy, hy⟩ => ⟨y, hxy, hSub y hy⟩
+
+/-- `Diamond` is monotone in its transition relation. -/
+theorem diamond_mono_rel {S : Type u} {R R' : S → S → Prop}
+    (hSub : ∀ x y, R x y → R' x y) {P : S → Prop} {x : S} (hDia : Diamond R P x) :
+    Diamond R' P x :=
+  match hDia with
+  | ⟨y, hxy, hy⟩ => ⟨y, hSub x y hxy, hy⟩
+
+/-- Constructive one-step box/diamond duality (`0` axioms, no excluded middle). -/
+theorem box_not_diamond_not {S : Type u} {R : S → S → Prop} {P : S → Prop} {x : S}
+    (hBox : Box R P x) : ¬ Diamond R (fun y => ¬ P y) x :=
+  fun ⟨y, hxy, hNotP⟩ => hNotP (hBox y hxy)
+
+/-- A pre-fixed point (inductive invariant) of `F`: `F K ⊆ K`. -/
+def PreFixed {S : Type u} (F : (S → Prop) → (S → Prop)) (K : S → Prop) : Prop :=
+  ∀ x, F K x → K x
+
+/-- Impredicative `0`-axiom Knaster–Tarski least fixed point of `F`: intersection of all
+pre-fixed points. -/
+def Lfp {S : Type u} (F : (S → Prop) → (S → Prop)) (x : S) : Prop :=
+  ∀ K, PreFixed F K → K x
+
+/-- `Lfp F` is contained in every pre-fixed point of `F` (induction principle). -/
+theorem lfp_least {S : Type u} {F : (S → Prop) → (S → Prop)} {K : S → Prop}
+    (hPre : PreFixed F K) : ∀ x, Lfp F x → K x :=
+  fun _ hx => hx K hPre
+
+/-- For monotone `F`, `Lfp F` is itself a pre-fixed point (`F (Lfp F) ⊆ Lfp F`). -/
+theorem lfp_prefixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    PreFixed F (Lfp F) :=
+  fun x hfx K hPre => hPre x (hMono (Lfp F) K (lfp_least hPre) x hfx)
+
+/-- For monotone `F`, `Lfp F` is also a post-fixed point (`Lfp F ⊆ F (Lfp F)`). -/
+theorem lfp_postfixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    ∀ x, Lfp F x → F (Lfp F) x :=
+  lfp_least (fun x hfx => hMono (F (Lfp F)) (Lfp F) (lfp_prefixed hMono) x hfx)
+
+/-- **Knaster–Tarski Least Fixed-Point Theorem (`lfp_fixed`, `0` axioms):**
+For every monotone operator `F : (S → Prop) → (S → Prop)`, `Lfp F` is pointwise a fixed point of `F`. -/
+theorem lfp_fixed {S : Type u} {F : (S → Prop) → (S → Prop)} (hMono : MonotoneOp F) :
+    ∀ x, Lfp F x ↔ F (Lfp F) x :=
+  fun x => ⟨lfp_postfixed hMono x, lfp_prefixed hMono x⟩
+
+/-- `Lfp` is monotone in its operator `F`. -/
+theorem lfp_mono {S : Type u} {F G : (S → Prop) → (S → Prop)}
+    (hLe : ∀ P x, F P x → G P x) : ∀ x, Lfp F x → Lfp G x :=
+  fun _ hx K hPreG => hx K (fun y hfy => hPreG y (hLe K y hfy))
+
+/-- **3-Line Constructive Modal Fixed-Point Duality (`lfp_box_not_gfp_diamond`, `0` axioms):**
+Any state in the well-founded termination kernel `Lfp (Box R)` cannot lie in the eternal
+continuation kernel `Gfp (Diamond R)` (zero excluded middle). -/
+theorem lfp_box_not_gfp_diamond {S : Type u} {R : S → S → Prop} {x : S}
+    (hLfp : Lfp (Box R) x) : ¬ Gfp (Diamond R) x :=
+  hLfp (fun u => ¬ Gfp (Diamond R) u) fun u hBox hGfp =>
+    match gfp_postfixed (F := Diamond R) (fun _ _ hSub _ => diamond_mono hSub) u hGfp with
+    | ⟨v, huv, hGfpV⟩ => hBox v huv hGfpV
+
+/-- **Guarded Modal Fixed-Point Duality (`lfp_force_not_gfp_avoid`, `0` axioms):**
+Any state inevitably forced into `Q` (`Lfp (fun K u => Q u ∨ Box R K u)`, i.e. `AF Q`) cannot
+eternally avoid `Q` along an `R`-path (`Gfp (fun K u => ¬ Q u ∧ Diamond R K u)`, i.e. `EG ¬Q`). -/
+theorem lfp_force_not_gfp_avoid {S : Type u} {R : S → S → Prop} {Q : S → Prop} {x : S}
+    (hForce : Lfp (fun K u => Q u ∨ Box R K u) x) :
+    ¬ Gfp (fun K u => ¬ Q u ∧ Diamond R K u) x :=
+  hForce (fun u => ¬ Gfp (fun K y => ¬ Q y ∧ Diamond R K y) u) fun u hStep hGfp =>
+    match gfp_postfixed (F := fun K y => ¬ Q y ∧ Diamond R K y)
+        (fun _ _ hSub _ h => ⟨h.1, diamond_mono hSub h.2⟩) u hGfp with
+    | ⟨hNotQ, ⟨v, huv, hGfpV⟩⟩ =>
+      match hStep with
+      | .inl hQ => hNotQ hQ
+      | .inr hBox => hBox v huv hGfpV
 
 end Becoming.Kernel.Modal

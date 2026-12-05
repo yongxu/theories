@@ -15,7 +15,7 @@ flowchart LR
     ACT1["第一幕 · EA1（37 定理）<br/>单标量障碍 + 代谢甜点<br/>假说 M：情绪作为多维快速路由"]
     ACT2["第二幕 · EA2（38 定理）<br/>参照·位次·视角编码（假说 M2）<br/>悬崖：解耦模型中一阶读准 ≠ 关爱"]
     ACT3A["第三幕上 · EA3（支柱 1–3）<br/>加入阈值耦合供养前提<br/>无我边界 + 耦合反噬 + LivingDance"]
-    ACT3B["第三幕中 · EA3（支柱 4）<br/>站回耦合共舞重审旧模型<br/>定相 ≠ 共舞 · 零成本妒亦崩 · 殉道拖垮伴侣"]
+    ACT3B["第三幕中 · EA3（支柱 4）<br/>站回耦合共舞重审旧模型<br/>定相 ≠ 共舞 · 损伴无自损亦崩 · 无界单向转移枯竭"]
     ACT3C["第三幕下 · EA3（支柱 5）<br/>三类因果划分 + 视界临界墙<br/>+ 防火墙 1 共享前缀未决 + 防火墙 2 生生不息"]
 
     ACT1 --> ACT2 --> ACT3A --> ACT3B --> ACT3C
@@ -55,13 +55,13 @@ flowchart LR
 |---|---|---|
 | 静态知足 | `constantFalseEnv` 中固定相态平衡虽保 `Viability.Kernel`，却**严格失败于 `LivingDance`**（读作“静态知足 ≠ 活喜乐”属 Stratum 2/3 诠释） | [`reexam_joy_static_sufficiency_vs_generative_dance`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L935) |
 | 恶意嫉妒 | `0 < floor, upkeep, peerHit` 且双初值可行时，**零直接自损**伤害不可替代伙伴触发 `upkeep` 失血，至迟于 `rB + rA` 步双归零 | [`reexam_costless_envy_sabotage_backfires_under_interdependence`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L977) |
-| 封闭猜疑 | `0 < floor, mismatchCost`、`floor ≤ r₀` 且设定闭/开通道下，**零内在焦虑**僵化闭通道于 `2 * r₀` 步归零；同步开通道保 `LivingDance` | [`reexam_paranoia_severs_dance_synchronization`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1106) |
-| 慈悲与无我 | 守恒转移 `gift = natMin resA burn` 的**无底线殉道**在己破线后亦致伴侣失血，至迟于 `T_mar = rA + (rB + rA * burn)` 双归零；`nonselfMutualCare` 原样保持双初储 | [`reexam_nonself_preserves_dancer_vs_martyrdom_burnout`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) |
+| 封闭探询通道 | `0 < floor, mismatchCost`、`floor ≤ r₀` 且设定闭/开通道下，**零内在焦虑**僵化闭通道于 `2 * r₀` 步归零；同步开通道保 `LivingDance` | [`reexam_closed_channel_severs_dance_synchronization`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1106) |
+| 单向转移与共同储备保持 | 守恒转移 `gift = natMin resA burn` 且不设供方储备底线的**无界单向转移**在己破线后亦致伴侣失血，至迟于 `T_mar = rA + (rB + rA * burn)` 双归零；`nonselfMutualCare` 原样保持双初储 | [`reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1254) |
 
 ### 3. 完整终局：三类因果划分 + 视界墙 + 正交两道防火墙
 - **构造性三类因果划分**（[`causal_dependence_three_way_exhaustive_partition`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1391)）：任意 `(ego, other)` 无条件互斥地分属**持续供养者**、**退役供养者**或**永不供养者**（双可判定下穷尽）。
 - **视界贴现相变墙**（[`horizon_discount_phase_boundary_iff`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L299)）：在 `0 ≤ β < 1`、`0 < bonus`、`v_post < v_coop` 下，闭式 $\beta_{\mathrm{crit}} = \mathrm{bonus}/(\mathrm{bonus} + (v_{\mathrm{coop}} - v_{\mathrm{post}})) \in (0, 1)$ 精确满足 $\mathrm{pvCoop} > \mathrm{pvExtract} \iff \beta > \beta_{\mathrm{crit}}$（套用到储量模型时须显式赋给两策略对应收益流并采用净现值最大化决策规则——短视优化器在真实耦合世界里依然会榨取）。
-- **单向下游与退役供养者的诚实天花板**（[`regime3_uncoupled_and_retired_feeder_limit`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1462)、[`continuous_downstream_firewall_not_entails`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L398)）：零回流单向下游模型中自身完整 `LivingDance` 仍 `ParamIndep` 不蕴含下游保护，并列导出 `Flow Bool Bool` 退役供养与 `Clearing` 保持性分离。
+- **单向下游与退役供养者的诚实天花板**（[`regime3_uncoupled_and_retired_feeder_limit`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1462)、[`continuous_downstream_firewall_not_entails`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L398)）：零回流单向下游模型中自身完整 `LivingDance` 仍 `ParamIndep` 不能推出下游储备达到底线，并列导出 `Flow Bool Bool` 退役供养与 `Clearing` 保持性分离。
 - **正交两道防火墙闭环**：
   1. **防火墙 1 共享前缀未决**（[`regime4_finite_uncoupling_never_certifies_irrelevance`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1636)）：对任意有限期 `T`，存在共享 `0..T` 观测前缀的两条轨迹使可靠监测器在该前缀上皆输出 `.u`（由此采取预防性保全多元属显式的二阶–三阶设计解读）；
   2. **防火墙 2 生生不息的条件落座**（[`exact_seat_of_shengsheng_boundary_invariance`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1730)）：在**全覆盖**与**每个立场均具活体关切 `SubTrue`** 的前提下（缺活体关切则会落入 `EA1` 的零关切反例 `coldNeutralSig`），从护己供养闭包跃升至普遍的**生生不息**（`Unrestricted`），精确只差公开站立于三阶的唯一一步——对各立场的**边界不变性 `(∀ p, BoundaryInvariant …)`（等价于 `StandpointInvariant`）**。

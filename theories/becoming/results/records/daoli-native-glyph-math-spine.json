@@ -133,7 +133,7 @@
       "path": "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "8ed3e639911ab7d53c1aa435740974d6b2a230dfc685ed25000cade814a14ac4"
+      "sha256": "8dd1f6056f1c254b0bd57474790d6be129f2f3197967b32d5b4e7797fc236f3d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
@@ -154,7 +154,7 @@
         "Daoli.Native.«通而不封»",
         "Daoli.Native.«四盾判真伪»"
       ],
-      "sha256": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8"
+      "sha256": "426f0326d7868e63e3620b01008186f5f056c782483b902fb695b9d0cf64687d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
@@ -170,7 +170,7 @@
         "Daoli.NativePeriphery.«小耦环守核»",
         "Daoli.NativePeriphery.«逾耦环必逸»"
       ],
-      "sha256": "6ccde2dc09254fb15061f511ca3bbc64849254e52afdecf02c701c4fd6d75107"
+      "sha256": "0c5c1b331c79d0743a8df53aa82cb9e5bdaac2967bba665e8bf373590112cca7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
@@ -186,19 +186,19 @@
         "Daoli.NativeSynthesis.«协步界守核»",
         "Daoli.NativeSynthesis.«逾步必逸»"
       ],
-      "sha256": "7552d0136e1ea599b5e94bf47bd33f441ddc20430b879f29662023195d8118a4"
+      "sha256": "cb923eb389a2ee2531e4ab2d515704e3caee11b57af9de02d3d8799e23b6783c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "353542741bd59545553164641bcfeb29244949f4862a5ba301277722a0becd29"
+      "sha256": "61128d5a5792aa40ca48e781109a087beaa575103199c69384bbf467a5e683fd"
     },
     {
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "f3b290553fd56800639f732d0585e35d75727a2d50d35b757cdd81e39cc30dae"
+      "sha256": "89e653c728ccc8ec79b94ec63de30644fb4d94f7b6726237761ceeddefe5db82"
     }
   ],
   "related": [],

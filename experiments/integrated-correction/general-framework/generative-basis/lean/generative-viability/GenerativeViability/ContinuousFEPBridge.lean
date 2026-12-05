@@ -1,8 +1,8 @@
 import GenerativeViability.Core
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import FreeEnergyReals
 import ExpectedFreeEnergyReals
-import OperationalSpace.DonskerVaradhan
+import ProbabilityCore.DonskerVaradhan
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.BigOperators.Field
@@ -51,7 +51,7 @@ Layer 2 (`L2`) bridge leaf connecting `GenerativeViability.Core` (`L1`) to
      fixed partition `{p0, p1a}|{p1b}` stays viable.
 4. **Continuous Donsker–Varadhan Unification (`θ ∈ (0, ∞]`, additive Core Kernel II bridge):**
    - `l2Burden_eq_neg_dvObjective_add_iface` & `donskerVaradhan_supersedes_binary_tau_switch`:
-     links `l2Burden` at `τ = 1` to `-OperationalSpace.DonskerVaradhan.dvObjective` at `θ = 1`
+     links `l2Burden` at `τ = 1` to `-ProbabilityCore.DonskerVaradhan.dvObjective` at `θ = 1`
      (exact Bayesian free energy, surprisal, and tilted posterior), links the `τ = 0` minimax
      (`variational_burden_minimax_at_zero` / `totalBurden`) to the continuous `θ → +∞` limit
      (`dv_atTop_min_act_recovers_totalBurden`), and exposes the `θ > 0` risk-neutral expectation
@@ -832,19 +832,173 @@ theorem phase_coupled_fixed_partition_wall :
 
 /-! ## 4. Continuous Donsker–Varadhan Unification (`θ ∈ (0, ∞]`) -/
 
+/-- Helper: a nonempty list converts to a nonempty `Finset`. -/
+theorem listToFinset_nonempty {α : Type*} [DecidableEq α] {l : List α} (hNe : l ≠ []) :
+    l.toFinset.Nonempty := by
+  cases l with
+  | nil => exact absurd rfl hNe
+  | cons a _ => exact ⟨a, List.mem_toFinset.mpr (.head _)⟩
+
+/-- Helper: lower bound for `Becoming.EndogenousHeadroomDP.foldExtMin`. -/
+theorem le_foldExtMin_of_all {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+    {c : Becoming.EndogenousHeadroomDP.ExtNat} :
+    ∀ {xs : List α}, (∀ x, x ∈ xs → Becoming.EndogenousHeadroomDP.ExtLe c (f x)) →
+      Becoming.EndogenousHeadroomDP.ExtLe c (Becoming.EndogenousHeadroomDP.foldExtMin xs f)
+  | [], _ => by cases c <;> rfl
+  | x :: xs, hall => by
+    unfold Becoming.EndogenousHeadroomDP.foldExtMin
+    dsimp only [List.foldr]
+    unfold Becoming.EndogenousHeadroomDP.extMin
+    split_ifs
+    · exact hall x (.head _)
+    · exact le_foldExtMin_of_all (fun y hy => hall y (.tail x hy))
+
+/-- Helper: `foldExtMax` of finite natural values over a nonempty list equals `Finset.sup'`. -/
+theorem foldExtMax_eq_fin_sup' {U : Type} [DecidableEq U]
+    (l : List U) (hNe : l ≠ []) (f : U → Nat) :
+    Becoming.EndogenousHeadroomDP.foldExtMax l (fun y => .fin (f y)) =
+      .fin (l.toFinset.sup' (listToFinset_nonempty hNe) f) := by
+  apply GenerativeViability.extLe_antisymm
+  · refine Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all
+      (GenerativeViability.extLe_fin_zero _) fun y hy => ?_
+    exact (Becoming.CoreHelpers.natBle_true_iff _ _).mpr
+      (Finset.le_sup' f (List.mem_toFinset.mpr hy))
+  · obtain ⟨y₀, hy₀, hmax⟩ := Finset.exists_mem_eq_sup' (listToFinset_nonempty hNe) f
+    rw [hmax]
+    exact Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem
+      (f := fun y => Becoming.EndogenousHeadroomDP.ExtNat.fin (f y))
+      (List.mem_toFinset.mp hy₀)
+
+/-- Helper: `foldExtMin` of finite natural values over a nonempty list equals `Finset.inf'`. -/
+theorem foldExtMin_eq_fin_inf' {Act : Type} [DecidableEq Act]
+    (l : List Act) (hNe : l ≠ []) (f : Act → Nat) :
+    Becoming.EndogenousHeadroomDP.foldExtMin l (fun a => .fin (f a)) =
+      .fin (l.toFinset.inf' (listToFinset_nonempty hNe) f) := by
+  apply GenerativeViability.extLe_antisymm
+  · obtain ⟨a₀, ha₀, hmin⟩ := Finset.exists_mem_eq_inf' (listToFinset_nonempty hNe) f
+    rw [hmin]
+    exact Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem
+      (f := fun a => Becoming.EndogenousHeadroomDP.ExtNat.fin (f a))
+      (List.mem_toFinset.mp ha₀)
+  · refine le_foldExtMin_of_all fun a ha => ?_
+    exact (Becoming.CoreHelpers.natBle_true_iff _ _).mpr
+      (Finset.inf'_le f (List.mem_toFinset.mpr ha))
+
+/-- Finite `Finset.inf'` of real-valued functions commutes with limits along any filter. -/
+theorem tendsto_finset_inf' {α β : Type*} {l : Filter α}
+    (s : Finset β) (hs : s.Nonempty) (f : β → α → ℝ) (g : β → ℝ)
+    (hf : ∀ b ∈ s, Filter.Tendsto (f b) l (nhds (g b))) :
+    Filter.Tendsto (fun x => s.inf' hs (fun b => f b x)) l (nhds (s.inf' hs g)) := by
+  induction hs using Finset.Nonempty.cons_induction with
+  | singleton a =>
+    simpa [Finset.inf'_singleton] using hf a (Finset.mem_singleton_self a)
+  | cons a t ha ht ih =>
+    have haT : Filter.Tendsto (f a) l (nhds (g a)) := hf a (Finset.mem_cons_self a t)
+    have htT : Filter.Tendsto (fun x => t.inf' ht (fun b => f b x)) l (nhds (t.inf' ht g)) :=
+      ih (fun b hb => hf b (Finset.mem_cons_of_mem hb))
+    simpa [Finset.inf'_cons ht] using haT.min htT
+
+/-- **Endpoint B (`θ → +∞` + Outer Finite Action Min recovers `L1` `GenerativeViability.Core.totalBurden`)**:
+on any inhabited fiber `F := (GenerativeViability.fiber xs O b).toFinset`, inhabited finite action
+list `acts ≠ []`, finite step draws `stepDraw : U → Act → Nat`, interface draw `ifaceDraw`, and
+full-support prior `π` on `F`, minimizing `ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => (stepDraw u a : ℝ)) θ + (ifaceDraw O : ℝ)`
+over `a ∈ acts` converges as `θ → +∞` to the exact `L1` `GenerativeViability.totalBurden`. -/
+theorem dv_atTop_min_act_recovers_totalBurden {U Act : Type} [DecidableEq U] [DecidableEq Act]
+    (xs : List U) (acts : List Act) (hActs : acts ≠ [])
+    (stepDraw : U → Act → Nat) (ifaceDraw : GenerativeViability.Partition U → Nat)
+    (O : GenerativeViability.Partition U) (b : Nat)
+    (hFibNe : GenerativeViability.fiber xs O b ≠ [])
+    (π : U → ℝ) (hπ : ProbabilityCore.DonskerVaradhan.IsFullSupportPrior (GenerativeViability.fiber xs O b).toFinset π) :
+    let F := (GenerativeViability.fiber xs O b).toFinset
+    let hActsNe : acts.toFinset.Nonempty := listToFinset_nonempty hActs
+    let actValue : ℝ → Act → ℝ := fun θ a =>
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => (stepDraw u a : ℝ)) θ + (ifaceDraw O : ℝ)
+    ∃ v : Nat,
+      GenerativeViability.totalBurden xs acts (fun u a => .fin (stepDraw u a)) ifaceDraw O b =
+        .fin v ∧
+      Filter.Tendsto (fun θ => acts.toFinset.inf' hActsNe (actValue θ))
+        Filter.atTop (nhds (v : ℝ)) := by
+  intro F hActsNe actValue
+  have hFNe : F.Nonempty := listToFinset_nonempty hFibNe
+  let v0 : Nat := acts.toFinset.inf' hActsNe (fun a => F.sup' hFNe (fun u => stepDraw u a))
+  refine ⟨v0 + ifaceDraw O, ?_, ?_⟩
+  · unfold GenerativeViability.totalBurden
+    rw [GenerativeViability.fiberHeadroom_eq_foldExtMin]
+    have hInner : ∀ a : Act,
+        Becoming.EndogenousHeadroomDP.foldExtMax (GenerativeViability.fiber xs O b)
+            (fun y => .fin (stepDraw y a)) =
+          .fin (F.sup' hFNe (fun u => stepDraw u a)) :=
+      fun a => foldExtMax_eq_fin_sup' (GenerativeViability.fiber xs O b) hFibNe (fun y => stepDraw y a)
+    have hCongr : Becoming.EndogenousHeadroomDP.foldExtMin acts
+          (fun a => Becoming.EndogenousHeadroomDP.foldExtMax (GenerativeViability.fiber xs O b)
+            (fun y => .fin (stepDraw y a))) =
+        Becoming.EndogenousHeadroomDP.foldExtMin acts
+          (fun a => .fin (F.sup' hFNe (fun u => stepDraw u a))) := by
+      apply GenerativeViability.extLe_antisymm
+      · refine le_foldExtMin_of_all fun a ha => ?_
+        rw [← hInner a]
+        exact Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem ha
+      · refine le_foldExtMin_of_all fun a ha => ?_
+        rw [hInner a]
+        exact Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem ha
+    rw [hCongr, foldExtMin_eq_fin_inf' acts hActs (fun a => F.sup' hFNe (fun u => stepDraw u a))]
+    rfl
+  · let g : Act → ℝ := fun a =>
+      F.sup' hFNe (fun u => (stepDraw u a : ℝ)) + (ifaceDraw O : ℝ)
+    have hPointwise : ∀ a ∈ acts.toFinset,
+        Filter.Tendsto (fun θ => actValue θ a) Filter.atTop (nhds (g a)) := by
+      intro a _
+      exact (ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_atTop F hFNe π (fun u => (stepDraw u a : ℝ)) hπ).add
+        tendsto_const_nhds
+    have hLim := tendsto_finset_inf' acts.toFinset hActsNe (fun a θ => actValue θ a) g hPointwise
+    have hTargetEq : acts.toFinset.inf' hActsNe g = ((v0 + ifaceDraw O : Nat) : ℝ) := by
+      have hGeq : ∀ a ∈ acts.toFinset,
+          g a = ((F.sup' hFNe (fun u => stepDraw u a) + ifaceDraw O : Nat) : ℝ) := by
+        intro a _
+        have hRealSup : F.sup' hFNe (fun u => (stepDraw u a : ℝ)) =
+            ((F.sup' hFNe (fun u => stepDraw u a) : Nat) : ℝ) :=
+          (Finset.comp_sup'_eq_sup'_comp hFNe Nat.cast
+            (fun x y => by
+              rcases le_total x y with h | h <;>
+                simp [sup_of_le_left, sup_of_le_right, h, Nat.cast_le.mpr h])).symm
+        simp only [g, hRealSup, Nat.cast_add]
+      rw [Finset.inf'_congr hActsNe rfl hGeq]
+      have hCastInf : acts.toFinset.inf' hActsNe
+            (fun a => ((F.sup' hFNe (fun u => stepDraw u a) + ifaceDraw O : Nat) : ℝ)) =
+          ((acts.toFinset.inf' hActsNe
+            (fun a => F.sup' hFNe (fun u => stepDraw u a) + ifaceDraw O) : Nat) : ℝ) :=
+        (Finset.comp_inf'_eq_inf'_comp hActsNe Nat.cast
+          (fun x y => by
+            rcases le_total x y with h | h <;>
+              simp [inf_of_le_left, inf_of_le_right, h, Nat.cast_le.mpr h])).symm
+      rw [hCastInf]
+      have hShift : acts.toFinset.inf' hActsNe
+            (fun a => F.sup' hFNe (fun u => stepDraw u a) + ifaceDraw O) =
+          v0 + ifaceDraw O := by
+        refine le_antisymm ?_ ?_
+        · obtain ⟨aOpt, haOpt, hEq⟩ := Finset.exists_mem_eq_inf' hActsNe
+            (fun a => F.sup' hFNe (fun u => stepDraw u a))
+          rw [show v0 = F.sup' hFNe (fun u => stepDraw u aOpt) from hEq]
+          exact Finset.inf'_le
+            (fun a => F.sup' hFNe (fun u => stepDraw u a) + ifaceDraw O) haOpt
+        · refine Finset.le_inf' _ _ fun a ha => ?_
+          exact Nat.add_le_add_right (Finset.inf'_le _ ha) (ifaceDraw O)
+      rw [hShift]
+    rwa [hTargetEq] at hLim
+
 /-- Exact pointwise duality between `l2Burden` at `τ = 1 / θ` with negated observable `-ℓ`
-and `-OperationalSpace.DonskerVaradhan.dvObjective` plus interface draw `ifaceDraw O`. -/
+and `-ProbabilityCore.DonskerVaradhan.dvObjective` plus interface draw `ifaceDraw O`. -/
 theorem l2Burden_eq_neg_dvObjective_add_iface {U Act : Type}
     (S : Finset U) (q π ℓ : U → ℝ) (ifaceDraw : Partition U → Nat) (O : Partition U)
     (a : Act) (θ : ℝ) :
     l2Burden S q π (fun u _ => -ℓ u) ifaceDraw O a (1 / θ) =
-      -OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q + (ifaceDraw O : ℝ) := by
-  unfold l2Burden OperationalSpace.DonskerVaradhan.dvObjective
+      -ProbabilityCore.DonskerVaradhan.dvObjective S π ℓ θ q + (ifaceDraw O : ℝ) := by
+  unfold l2Burden ProbabilityCore.DonskerVaradhan.dvObjective
   simp only [mul_neg, Finset.sum_neg_distrib]
   ring
 
 /-- **Continuous Donsker–Varadhan Unification (`donskerVaradhan_supersedes_binary_tau_switch`):**
-The single-parameter risk-sensitive family `OperationalSpace.DonskerVaradhan` (`θ ∈ (0, ∞]`)
+The single-parameter risk-sensitive family `ProbabilityCore.DonskerVaradhan` (`θ ∈ (0, ∞]`)
 continuously supersedes the binary `τ ∈ {0, 1}` switch of `l2Burden` on any inhabited fiber
 `F := (fiber xs O b).toFinset` with full-support prior `π`:
 1. **Bayesian Endpoint (`τ = 1` ↔ `θ = 1`):** `l2Burden` at `τ = 1` with `-Real.log ∘ lik`
@@ -865,7 +1019,7 @@ theorem donskerVaradhan_supersedes_binary_tau_switch {U Act : Type}
     (stepDraw : U → Act → Nat) (ifaceDraw : Partition U → Nat)
     (O : Partition U) (b : Nat) (hFibNe : fiber xs O b ≠ [])
     (π lik q : U → ℝ)
-    (hπ : OperationalSpace.DonskerVaradhan.IsFullSupportPrior (fiber xs O b).toFinset π)
+    (hπ : ProbabilityCore.DonskerVaradhan.IsFullSupportPrior (fiber xs O b).toFinset π)
     (hlik : ∀ u ∈ (fiber xs O b).toFinset, 0 < lik u)
     (hq : IsDistOn (fiber xs O b).toFinset q)
     (a₀ : Act) :
@@ -878,16 +1032,16 @@ theorem donskerVaradhan_supersedes_binary_tau_switch {U Act : Type}
     let actBurdenZero : Act → ℝ := fun a =>
       sSup { r : ℝ | ∃ q' : U → ℝ, IsDistOn F q' ∧ r = l2Burden F q' π stepLoss ifaceDraw O a 0 }
     let actRiskSensitive : ℝ → Act → ℝ := fun θ a =>
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ + cO
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ + cO
     (l2Burden F q π negLogLik ifaceDraw O a₀ 1 =
-        -OperationalSpace.DonskerVaradhan.dvObjective F π logLik 1 q + cO ∧
+        -ProbabilityCore.DonskerVaradhan.dvObjective F π logLik 1 q + cO ∧
       l2Burden F q π negLogLik ifaceDraw O a₀ 1 = freeEnergy F q p + cO ∧
-      -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 =
+      -ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π logLik 1 =
         surprisal (∑ u ∈ F, p u) ∧
-      l2Burden F (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
+      l2Burden F (ProbabilityCore.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
           ifaceDraw O a₀ 1 =
-        -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO ∧
-      (∀ u ∈ F, OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1 u = posterior F p u)) ∧
+        -ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO ∧
+      (∀ u ∈ F, ProbabilityCore.DonskerVaradhan.tiltedLaw F π logLik 1 u = posterior F p u)) ∧
     (∃ v : Nat,
       totalBurden xs acts (fun u a => .fin (stepDraw u a)) ifaceDraw O b = .fin v ∧
       acts.toFinset.inf' (l2ListToFinsetNonempty hActs) actBurdenZero = (v : ℝ) ∧
@@ -896,36 +1050,36 @@ theorem donskerVaradhan_supersedes_binary_tau_switch {U Act : Type}
         Filter.atTop (nhds (v : ℝ))) ∧
     (∀ (a : Act) {θ : ℝ}, 0 < θ →
       (∑ u ∈ F, π u * stepLoss u a) ≤
-        OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ) ∧
+        ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ) ∧
     (∀ (a : Act) {θ₁ θ₂ : ℝ}, 0 < θ₁ → θ₁ ≤ θ₂ →
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₁ ≤
-        OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₂) ∧
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₁ ≤
+        ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₂) ∧
     (∀ a : Act,
       Filter.Tendsto
-        (fun θ => OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ)
+        (fun θ => ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ)
         (nhdsWithin 0 (Set.Ioi 0))
         (nhds (∑ u ∈ F, π u * stepLoss u a))) := by
   intro F cO logLik negLogLik p stepLoss actBurdenZero actRiskSensitive
   have hPointDv :
       l2Burden F q π negLogLik ifaceDraw O a₀ 1 =
-        -OperationalSpace.DonskerVaradhan.dvObjective F π logLik 1 q + cO := by
+        -ProbabilityCore.DonskerVaradhan.dvObjective F π logLik 1 q + cO := by
     simpa [negLogLik, logLik, cO] using
       l2Burden_eq_neg_dvObjective_add_iface F q π logLik ifaceDraw O a₀ 1
-  have hDvOne := OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy F π lik q hπ hlik
+  have hDvOne := Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy F π lik q hπ hlik
   have hFep := variational_burden_freeEnergy_and_cone_iff F q π lik ifaceDraw O a₀ 0 0
     hπ.1 (fun u hu => (hlik u hu).le) (fun u hu hz => absurd hz (hlik u hu).ne') hq.1 hq.2
   have hTiltVal :
-      l2Burden F (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
+      l2Burden F (ProbabilityCore.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
           ifaceDraw O a₀ 1 =
-        -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO := by
+        -ProbabilityCore.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO := by
     have hTiltPt := l2Burden_eq_neg_dvObjective_add_iface F
-      (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π logLik ifaceDraw O a₀ 1
-    have hTiltDv := OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw F π logLik hπ zero_lt_one
+      (ProbabilityCore.DonskerVaradhan.tiltedLaw F π logLik 1) π logLik ifaceDraw O a₀ 1
+    have hTiltDv := ProbabilityCore.DonskerVaradhan.dvObjective_tiltedLaw F π logLik hπ zero_lt_one
     simpa [negLogLik, logLik, cO, hTiltDv] using hTiltPt
   obtain ⟨_, v0, hTot0, hInf0⟩ :=
     variational_burden_minimax_at_zero xs acts hActs stepDraw ifaceDraw O b hFibNe π
   obtain ⟨v1, hTot1, hLim1⟩ :=
-    OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden
+    dv_atTop_min_act_recovers_totalBurden
       xs acts hActs stepDraw ifaceDraw O b hFibNe π hπ
   have hvEq : v0 = v1 := by
     injection hTot0.symm.trans hTot1
@@ -933,10 +1087,10 @@ theorem donskerVaradhan_supersedes_binary_tau_switch {U Act : Type}
   refine ⟨⟨hPointDv, hFep.1, hDvOne.2.1, hTiltVal, hDvOne.2.2⟩,
     ⟨v0, hTot0, hInf0, hLim1⟩,
     fun a _ hθ =>
-      OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue F π (fun u => stepLoss u a) hπ hθ,
+      ProbabilityCore.DonskerVaradhan.expected_le_riskSensitiveValue F π (fun u => stepLoss u a) hπ hθ,
     fun a _ _ hθ₁ hle =>
-      OperationalSpace.DonskerVaradhan.riskSensitiveValue_mono_theta F π (fun u => stepLoss u a) hπ hθ₁ hle,
+      ProbabilityCore.DonskerVaradhan.riskSensitiveValue_mono_theta F π (fun u => stepLoss u a) hπ hθ₁ hle,
     fun a =>
-      OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right F π (fun u => stepLoss u a) hπ⟩
+      ProbabilityCore.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right F π (fun u => stepLoss u a) hπ⟩
 
 end GenerativeViability

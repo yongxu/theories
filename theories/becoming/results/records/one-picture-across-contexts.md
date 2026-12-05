@@ -66,11 +66,13 @@ The rankings result is a separate calculation on six strict orders. Interpreting
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean) | `LayerJoins.GlobalTables.hasGlobalTable_of_sharp`, `LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal`, `LayerJoins.GlobalTables.sharp_needed`, `LayerJoins.GlobalTables.triangle_agreement_bound`, `LayerJoins.GlobalTables.noisy_triangle`, `LayerJoins.GlobalTables.rankings_mixture_iff`, `LayerJoins.GlobalTables.rankings_weights_reproduce`, `LayerJoins.GlobalTables.rankings_nine_tenths` |
+| proof | [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean) | — |
 | integration | [check_global_tables.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py) | — |
 | receipt | [global-tables-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json) | — |
 | review | [README.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md) | — |
 | provenance | [2026-12-01-no-single-picture-and-contexts.md](../../../../sources/15-codex-theory-conversations/2026-12-01-no-single-picture-and-contexts.md) | — |
+| proof | [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean) | `LayerJoins.GlobalTables.hasGlobalTable_of_sharp`, `LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal`, `LayerJoins.GlobalTables.sharp_needed`, `LayerJoins.GlobalTables.triangle_agreement_bound`, `LayerJoins.GlobalTables.noisy_triangle`, `LayerJoins.GlobalTables.rankings_mixture_iff`, `LayerJoins.GlobalTables.rankings_weights_reproduce`, `LayerJoins.GlobalTables.rankings_nine_tenths` |
+| receipt | [quantum-operator-layer-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json) | — |
 
 Aliases: `LayerJoins.GlobalTables.hasGlobalTable_of_sharp`, `LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal`, `LayerJoins.GlobalTables.sharp_needed`, `LayerJoins.GlobalTables.triangle_agreement_bound`, `LayerJoins.GlobalTables.noisy_triangle`, `LayerJoins.GlobalTables.rankings_mixture_iff`, `LayerJoins.GlobalTables.rankings_weights_reproduce`, `LayerJoins.GlobalTables.rankings_nine_tenths`
 
@@ -78,7 +80,8 @@ Aliases: `LayerJoins.GlobalTables.hasGlobalTable_of_sharp`, `LayerJoins.GlobalTa
 ### History
 
 - 1 December 2026. Row GT followed two independent AI strategy readings. The module received an independent AI reading and was revised before installation.
+- 2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: added 1 split/target Lean module binding(s), and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts.
 
 </details>
 
-Documentary review UTC: `2026-11-30T21:10:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-05T03:45:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

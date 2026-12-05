@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T15:40:00+00:00",
+  "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
     "en": "A map that keeps the distance between two states within what it was makes the pair a dissipative system, with the distance as storage and zero supply, so states within a bound stay within it. Under coarse-graining, relative entropy stays within its value before, by the variational law."
   },
@@ -35,15 +35,15 @@
     {
       "en": "For a full-support prior and a distribution on a finite set and a map into another, the relative entropy of the pushed-forward pair is within that of the pair, with no positivity asked of the pushed-forward distribution; so it does not rise along two maps in turn.",
       "declarations": [
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos",
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_le",
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le"
       ]
     },
     {
       "en": "The same holds for a row-stochastic kernel in place of a map, through the joint weights on pairs projected to the second coordinate.",
       "declarations": [
-        "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+        "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le"
       ]
     }
   ],
@@ -98,7 +98,7 @@
   "aliases": [
     "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
     "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
-    "OperationalSpace.RelativeEntropyDPI.divergence_push_le"
+    "ProbabilityCore.RelativeEntropyDPI.divergence_push_le"
   ],
   "dependencies": [
     {
@@ -128,7 +128,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
       "role": "proof",
-      "sha256": "67ce46e33b14e3380662d950603637fa555af7c09dd8d89db595986c3992eda2",
+      "sha256": "00f4cf71877ded5d0b3cf486b8dc861737c2dd7a7beab84cbc7cb99e531bf0ad",
       "declarations": [
         "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
         "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
@@ -143,21 +143,27 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
-      "role": "proof",
-      "sha256": "bcf82e5aa665b10f8f0b59854591f71d02f116193959f5f6eb430e521fad918d",
-      "declarations": [
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
-        "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le",
-        "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
-      ]
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
-      "sha256": "a01e195e8490db7dada3a0114a84f380254b37fba8f5fe6bf658d0db82805d4f",
+      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
+      "role": "proof",
+      "declarations": [
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_le_of_pos",
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_le",
+        "ProbabilityCore.RelativeEntropyDPI.divergence_push_push_le",
+        "ProbabilityCore.RelativeEntropyDPI.divergence_kpush_le"
+      ],
+      "sha256": "3ecd2add818a66c5041d618b4119234e743bf9ffc781d484e1fe835a0a952324"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "de1404629ca6e12a98cae0807d389d5ab50e086136e024c77b010800740093b2"
     }
   ],
   "proof_bindings": [
@@ -169,9 +175,9 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256_pointer": "/source_sha256/OperationalSpace.RelativeEntropyDPI",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilityCore.RelativeEntropyDPI",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -185,6 +191,9 @@
     },
     {
       "en": "29 November 2026. An edge to a-network-of-dissipative-parts-is-one-part was added: the proofs call that record's Willems sublevel laws, now among its declarations."
+    },
+    {
+      "en": "2026-12-05: Wave B lean-architecture rebinding after module splits and downward moves: re-pointed 1 moved Lean file(s); added 1 split/target Lean module binding(s); updated 4 namespace-qualified declaration name(s) to match elaborated receipts, and refreshed source/receipt hashes against the sealed Lean 4.30.0-rc2 receipts."
     }
   ]
 }

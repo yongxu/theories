@@ -68421,11 +68421,11 @@
     "ObservationalFidelity.diagSupport",
     "ObservationalFidelity.per_query_not_implies_joint_marginal",
     "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
-    "ObservationalFidelity.FinKernel",
-    "ObservationalFidelity.pushKernel_tv_step",
-    "ObservationalFidelity.sequential_kernel_tv_bound",
-    "ObservationalFidelity.tvDist_prodDist_le",
-    "ObservationalFidelity.independent_tensor_tv_bound",
+    "FiniteProb.FinKernel",
+    "FiniteProb.pushKernel_tv_step",
+    "FiniteProb.sequential_kernel_tv_bound",
+    "FiniteProb.tvDist_prodDist_le",
+    "FiniteProb.independent_tensor_tv_bound",
     "ObservationalFidelity.rowDefect",
     "ObservationalFidelity.optimal_floor_le_rowDefect",
     "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -68607,11 +68607,11 @@
       "ObservationalFidelity.diagSupport",
       "ObservationalFidelity.per_query_not_implies_joint_marginal",
       "ObservationalFidelity.joint_marginal_not_implies_joint_dist",
-      "ObservationalFidelity.FinKernel",
-      "ObservationalFidelity.pushKernel_tv_step",
-      "ObservationalFidelity.sequential_kernel_tv_bound",
-      "ObservationalFidelity.tvDist_prodDist_le",
-      "ObservationalFidelity.independent_tensor_tv_bound",
+      "FiniteProb.FinKernel",
+      "FiniteProb.pushKernel_tv_step",
+      "FiniteProb.sequential_kernel_tv_bound",
+      "FiniteProb.tvDist_prodDist_le",
+      "FiniteProb.independent_tensor_tv_bound",
       "ObservationalFidelity.rowDefect",
       "ObservationalFidelity.optimal_floor_le_rowDefect",
       "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -75317,21 +75317,21 @@
     }
    ],
    "declarations": [
-    "GenerativeViability.fiberHeadroom_mono_of_refines",
-    "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
-    "GenerativeViability.boundary_sweet_spot_sandwich",
-    "GenerativeViability.empirical_residual_triggers_split_proposal",
-    "GenerativeViability.inductiveRenewSafe_gives_certificate",
-    "GenerativeViability.complementary_xor_strict_gain_witness",
-    "GenerativeViability.openComponents_sharedPool_gate_bridge",
+    "GenerativeViability.Core.fiberHeadroom_mono_of_refines",
+    "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
+    "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+    "GenerativeViability.Core.empirical_residual_triggers_split_proposal",
+    "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+    "GenerativeViability.Core.complementary_xor_strict_gain_witness",
+    "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
     "GenerativeViability.refined_macro_kernel_certifies_viability",
     "GenerativeViability.variational_burden_minimax_at_zero",
     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
-    "GenerativeViability.operational_widening_qubit_witness",
-    "GenerativeViability.commutative_subalgebra_reduces_to_partition",
-    "GenerativeViability.incompatible_probe_raises_l3_burden",
-    "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-    "GenerativeViability.universal_tension_split_opens_correction"
+    "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness",
+    "GenerativeViability.DynamicSubalgebraBoundary.commutative_subalgebra_reduces_to_partition",
+    "GenerativeViability.DynamicSubalgebraBoundary.incompatible_probe_raises_l3_burden",
+    "GenerativeViability.Core.closedLoopKeepsFloorAndSplits_phaseSys",
+    "GenerativeViability.Core.universal_tension_split_opens_correction"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75372,7 +75372,7 @@
    "standing_without_record": null,
    "premises": [
     {
-     "law": "GenerativeViability.inductiveRenewSafe_gives_certificate",
+     "law": "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
      "takes": [
       "card-discrete-steps",
       "gv-inductive-renew-safe-and-monotone-iface"
@@ -75389,21 +75389,21 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
-      "GenerativeViability.fiberHeadroom_mono_of_refines",
-      "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
-      "GenerativeViability.boundary_sweet_spot_sandwich",
-      "GenerativeViability.empirical_residual_triggers_split_proposal",
-      "GenerativeViability.inductiveRenewSafe_gives_certificate",
-      "GenerativeViability.complementary_xor_strict_gain_witness",
-      "GenerativeViability.openComponents_sharedPool_gate_bridge",
+      "GenerativeViability.Core.fiberHeadroom_mono_of_refines",
+      "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
+      "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+      "GenerativeViability.Core.empirical_residual_triggers_split_proposal",
+      "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+      "GenerativeViability.Core.complementary_xor_strict_gain_witness",
+      "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
       "GenerativeViability.refined_macro_kernel_certifies_viability",
       "GenerativeViability.variational_burden_minimax_at_zero",
       "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
-      "GenerativeViability.operational_widening_qubit_witness",
-      "GenerativeViability.commutative_subalgebra_reduces_to_partition",
-      "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-      "GenerativeViability.universal_tension_split_opens_correction"
+      "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness",
+      "GenerativeViability.DynamicSubalgebraBoundary.commutative_subalgebra_reduces_to_partition",
+      "GenerativeViability.DynamicSubalgebraBoundary.incompatible_probe_raises_l3_burden",
+      "GenerativeViability.Core.closedLoopKeepsFloorAndSplits_phaseSys",
+      "GenerativeViability.Core.universal_tension_split_opens_correction"
      ]
     },
     "no_row": {
@@ -75432,18 +75432,18 @@
     }
    ],
    "declarations": [
-    "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-    "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-    "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-    "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-    "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-    "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-    "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-    "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-    "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+    "ScaleIrreducibility.generated_context_hierarchy_strict",
+    "ScaleIrreducibility.catalyticRate_anti_ranking",
+    "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+    "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+    "ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+    "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+    "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+    "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+    "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+    "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75484,7 +75484,7 @@
    "standing_without_record": null,
    "premises": [
     {
-     "law": "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
+     "law": "ScaleIrreducibility.generated_context_hierarchy_strict",
      "takes": [
       "card-discrete-steps"
      ]
@@ -75500,18 +75500,18 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
-      "Becoming.ScaleIrreducibility.generated_context_hierarchy_strict",
-      "Becoming.ScaleIrreducibility.catalyticRate_anti_ranking",
-      "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
-      "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
-      "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
-      "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-      "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-      "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
+      "ScaleIrreducibility.generated_context_hierarchy_strict",
+      "ScaleIrreducibility.catalyticRate_anti_ranking",
+      "ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
+      "ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+      "ScaleIrreducibility.crossSupply_withdrawal_kills_both",
+      "ScaleIrreducibility.symmetric_harvest_pooling_rescues",
+      "ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+      "ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer",
+      "ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
+      "ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+      "ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
+      "ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
      ]
     },
     "no_row": {
@@ -75645,45 +75645,43 @@
     }
    ],
    "declarations": [
-    "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-    "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-    "GenerativeViability.constructive_inner_ecology_viable",
-    "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-    "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-    "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-    "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-    "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-    "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
-    "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-    "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-    "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-    "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-    "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-    "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
-    "GenerativeViability.inhibitory_hold_joins_heldForReading",
-    "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-    "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-    "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-    "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-    "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-    "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-    "GenerativeViability.offline_imagination_safe_transfer",
-    "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-    "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-    "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-    "GenerativeViability.holdKeepsFloorSteerFalls_witness",
-    "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-    "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-    "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-    "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-    "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-    "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-    "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-    "GenerativeViability.bidirectional_material_attentional_coupling",
-    "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-    "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-    "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-    "GenerativeViability.cf2_precision_agility_tradeoff_l2"
+    "GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches",
+    "GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate",
+    "GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable",
+    "GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach",
+    "GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage",
+    "GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival",
+    "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+    "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates",
+    "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+    "GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom",
+    "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+    "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom",
+    "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
+    "GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading",
+    "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
+    "GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing",
+    "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+    "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+    "GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+    "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+    "GenerativeViability.PlanTransferAndOptions.imagination_transfer_creative_leap_and_delusion_wall",
+    "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+    "GenerativeViability.PlanTransferAndOptions.macro_option_synthesis_rescues_perfect_observation_deadlock",
+    "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness",
+    "GenerativeViability.ReserveCoupledReadingBridges.l2_fep_coarse_blindness_vs_refined_flow_viability",
+    "GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff",
+    "GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich",
+    "GenerativeViability.ReserveCoupledReadingBridges.l3_noncommuting_measurement_disturbs_commuting_widens",
+    "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+    "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+    "GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom",
+    "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+    "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+    "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75724,36 +75722,21 @@
    "standing_without_record": null,
    "premises": [
     {
-     "law": "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "law": "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
      "takes": [
       "card-discrete-steps",
       "cf-inhibitory-hold-and-tension-refinement"
      ]
     },
     {
-     "law": "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "law": "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
      "takes": [
       "card-discrete-steps",
       "cf-inhibitory-hold-and-tension-refinement"
      ]
     },
     {
-     "law": "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-     "takes": [
-      "card-discrete-steps",
-      "gv-inductive-renew-safe-and-monotone-iface",
-      "cf-inhibitory-hold-and-tension-refinement"
-     ]
-    },
-    {
-     "law": "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-     "takes": [
-      "card-discrete-steps",
-      "cf-inhibitory-hold-and-tension-refinement"
-     ]
-    },
-    {
-     "law": "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "law": "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
      "takes": [
       "card-discrete-steps",
       "gv-inductive-renew-safe-and-monotone-iface",
@@ -75761,7 +75744,22 @@
      ]
     },
     {
-     "law": "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+     "law": "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "takes": [
+      "card-discrete-steps",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+     "takes": [
+      "card-discrete-steps",
+      "gv-inductive-renew-safe-and-monotone-iface",
+      "cf-inhibitory-hold-and-tension-refinement"
+     ]
+    },
+    {
+     "law": "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
      "takes": [
       "card-discrete-steps",
       "cf-inhibitory-hold-and-tension-refinement"
@@ -75778,45 +75776,43 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
-      "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-      "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-      "GenerativeViability.constructive_inner_ecology_viable",
-      "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-      "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-      "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-      "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-      "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-      "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
-      "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-      "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-      "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-      "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-      "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-      "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
-      "GenerativeViability.inhibitory_hold_joins_heldForReading",
-      "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-      "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-      "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-      "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-      "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-      "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-      "GenerativeViability.offline_imagination_safe_transfer",
-      "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-      "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-      "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.holdKeepsFloorSteerFalls_witness",
-      "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-      "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-      "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-      "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-      "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-      "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-      "GenerativeViability.bidirectional_material_attentional_coupling",
-      "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
+      "GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches",
+      "GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate",
+      "GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable",
+      "GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach",
+      "GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage",
+      "GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival",
+      "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+      "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+      "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates",
+      "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+      "GenerativeViability.HoldBeforeSteering.direct_flow_steering_viable_iff_headroom",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+      "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom",
+      "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+      "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_joins_heldForReading",
+      "GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone",
+      "GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing",
+      "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+      "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+      "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+      "GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+      "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+      "GenerativeViability.PlanTransferAndOptions.imagination_transfer_creative_leap_and_delusion_wall",
+      "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+      "GenerativeViability.PlanTransferAndOptions.macro_option_synthesis_rescues_perfect_observation_deadlock",
+      "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_fep_coarse_blindness_vs_refined_flow_viability",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich",
+      "GenerativeViability.ReserveCoupledReadingBridges.l3_noncommuting_measurement_disturbs_commuting_widens",
+      "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+      "GenerativeViability.HoldBeforeSteering.scale_inhibitory_hold_widens_headroom",
+      "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2"
      ]
     },
     "no_row": {
@@ -75845,18 +75841,18 @@
     }
    ],
    "declarations": [
-    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-    "GenerativeViability.openInterface_preserves_internal_autonomy",
-    "GenerativeViability.assimilation_collapses_while_plurality_survives",
-    "GenerativeViability.plural_mixed_preferences_coexist_viably",
-    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-    "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-    "GenerativeViability.unguarded_field_predator_drain_wall",
-    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+    "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+    "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+    "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+    "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+    "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+    "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+    "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75897,42 +75893,42 @@
    "standing_without_record": null,
    "premises": [
     {
-     "law": "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+     "law": "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
      ]
     },
     {
-     "law": "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "law": "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
      ]
     },
     {
-     "law": "GenerativeViability.assimilation_collapses_while_plurality_survives",
+     "law": "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
      ]
     },
     {
-     "law": "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+     "law": "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
      ]
     },
     {
-     "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+     "law": "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
      ]
     },
     {
-     "law": "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+     "law": "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
@@ -75949,18 +75945,18 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
-      "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-      "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-      "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
-      "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-      "GenerativeViability.openInterface_preserves_internal_autonomy",
-      "GenerativeViability.assimilation_collapses_while_plurality_survives",
-      "GenerativeViability.plural_mixed_preferences_coexist_viably",
-      "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-      "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
-      "GenerativeViability.unguarded_field_predator_drain_wall",
-      "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+      "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+      "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+      "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue",
+      "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "GenerativeViability.NonPossessiveSupport.openInterface_preserves_internal_autonomy",
+      "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+      "GenerativeViability.NonPossessiveSupport.plural_mixed_preferences_coexist_viably",
+      "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+      "GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member",
+      "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall",
+      "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
      ]
     },
     "no_row": {
@@ -114632,7 +114628,7 @@
    "kind": "hypothesis of a law",
    "lean": [
     "ObservationalFidelity.FinDist",
-    "ObservationalFidelity.FinKernel",
+    "FiniteProb.FinKernel",
     "ObservationalFidelity.rowDefect"
    ],
    "holds_in": [],
@@ -115500,7 +115496,7 @@
    },
    "kind": "hypothesis of a law",
    "lean": [
-    "GenerativeViability.inductiveRenewSafe_gives_certificate"
+    "GenerativeViability.Core.inductiveRenewSafe_gives_certificate"
    ],
    "holds_in": [],
    "fails_in": [],
@@ -115541,29 +115537,29 @@
    },
    "kind": "hypothesis of a law",
    "lean": [
-    "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-    "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-    "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
-    "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-    "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-    "GenerativeViability.offline_imagination_safe_transfer",
-    "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-    "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-    "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-    "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
-    "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-    "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-    "GenerativeViability.bidirectional_material_attentional_coupling",
-    "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-    "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-    "GenerativeViability.cf2_precision_agility_tradeoff_l2"
+    "GenerativeViability.HoldBeforeSteering.inhibitory_hold_strictly_widens_steerable_headroom",
+    "GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue",
+    "GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification",
+    "GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank",
+    "GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap",
+    "GenerativeViability.PlanTransferAndOptions.offline_imagination_safe_transfer",
+    "GenerativeViability.PlanTransferAndOptions.option_synthesis_certifies_macro_viability_kernel",
+    "GenerativeViability.CoRegulationAndNetworks.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+    "GenerativeViability.CoRegulationAndNetworks.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+    "GenerativeViability.CoRegulationAndNetworks.distributed_wisdom_majority_locks_while_scoped_network_propagates",
+    "GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction",
+    "GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_and_avoids_debit",
+    "GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling",
+    "GenerativeViability.ReserveCoupledReadingBridges.l2_parametric_ecology_and_fep_flow_bridge",
+    "GenerativeViability.ReserveCoupledReadingBridges.l3_parametric_commuting_vs_pauli_wall",
+    "GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2"
    ],
    "holds_in": [
-    "GenerativeViability.holdKeepsFloorSteerFalls_witness"
+    "GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness"
    ],
    "fails_in": [
-    "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-    "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom"
+    "GenerativeViability.HoldBeforeSteering.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+    "GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom"
    ],
    "home": "theories/becoming/results/records/reserve-coupled-reading.md#conditions--条件",
    "seeded_from": [
@@ -115581,19 +115577,19 @@
    },
    "kind": "hypothesis of a law",
    "lean": [
-    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
-    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
-    "GenerativeViability.assimilation_collapses_while_plurality_survives",
-    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+    "GenerativeViability.NonPossessiveSupport.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.NonPossessiveSupport.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.NonPossessiveSupport.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.NonPossessiveSupport.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+    "GenerativeViability.NonPossessiveSupport.solo_carer_deficit_impossibility_and_coalition_rescue"
    ],
    "holds_in": [
-    "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
+    "GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
    ],
    "fails_in": [
-    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
-    "GenerativeViability.unguarded_field_predator_drain_wall"
+    "GenerativeViability.NonPossessiveSupport.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall"
    ],
    "home": "theories/becoming/results/records/non-possessive-support.md#conditions--条件",
    "seeded_from": [
@@ -220850,18 +220846,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "009b442cb071d417f50e508ab095470097fdadd0",
-   "core_run": "20261203T133131.197834Z"
+   "commit": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
+   "core_run": "20261204T204957.078905Z"
   },
-  "core_sources_sha256": "61ff954cfb23fa18fe839ec575f98c5f4c9feb6eef87bb10e5c14118394e4804",
+  "core_sources_sha256": "09734d57ab1c684010dbba5ae116711d392e5bc576bc990209c34346a95bb24b",
   "counts": {
-   "modules": 605,
-   "theorems": 29120,
+   "modules": 612,
+   "theorems": 29165,
    "uses_without_row": 124
   },
   "counted": {
-   "modules": 605,
-   "theorems": 29120,
+   "modules": 612,
+   "theorems": 29165,
    "uses_without_row": 124
   },
   "binds_receipt": true,

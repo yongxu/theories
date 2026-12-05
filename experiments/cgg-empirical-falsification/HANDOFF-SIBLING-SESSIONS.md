@@ -2,7 +2,7 @@
 
 - **Owner Row:** `CGG4` / `CGG4-B` (`antigravity/cgg4-empirical-falsification-20261204`)
 - **Empirical Source:** [`GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md`](GLOBAL-DIAGNOSIS-AND-REFACTOR-ROADMAP.md)
-- **Lean Mathematical Backing (`0`-axiom `Init`-only):** `CognitiveEmpiricalFoundations` ([`lean/`](lean/CognitiveEmpiricalFoundations.lean))
+- **Lean Mathematical Backing (`0`-axiom `Init`-only):** `CognitiveEmpiricalFoundations` ([`lean/`](../integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean))
 
 These packets hand off the two non-Lean engineering/lexical fronts uncovered by `Option C` (`CGG4`) cleanly to sibling sessions already owning those files, with **zero worktree collisions**.
 

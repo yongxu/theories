@@ -1,5 +1,6 @@
 import Becoming.Description
 import Becoming.Refinement
+import Becoming.LegacyPrelude
 
 /-!
 # Identification: what a bounded prefix fixes

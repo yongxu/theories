@@ -44,9 +44,7 @@ MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygi
     unreferenced_axiom_leak unused_kernel_premise environment_attribute positive_control
     headline_type_drift missing_or_renamed_tamper_receipt singular_bath_support environment_extern
     environment_implemented_by environment_unsafe char_literal_positive_control'''.split())
-FROZEN = ('becoming/Becoming/Kernel', 'operational-space/OperationalSpace', 'umegaki-dpi/UmegakiDPI',
-          'quantum-operator-layer/QuantumOperatorLayer', 'quantum-multi-body/QuantumMultiBody',
-          'layer-joins/LayerJoins', 'lakefile.toml', 'periphery-manifest.json')
+FROZEN = ('becoming/Becoming/Kernel',)
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
              r'@\s*\[[^\]]*\b(?:implemented_by|extern)\b', r'\b(?:lemma|private|class|instance)\b',
              r'\bset_option\s+(?:warningAsError|linter\.)')

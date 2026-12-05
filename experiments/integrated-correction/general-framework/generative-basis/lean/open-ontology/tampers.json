@@ -1,0 +1,301 @@
+{
+  "target": "OpenOntology",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": [
+        "OpenOntology.Core",
+        "OpenOntology.ScaleCondensation",
+        "OpenOntology.ContinuousCondensation",
+        "OpenOntology.OperatorTower",
+        "OpenOntology.CrossLayerCondensation",
+        "OpenOntology"
+      ]
+    },
+    {
+      "name": "isolation_rejects_mathlib_in_core",
+      "kind": "source_mutation",
+      "module": "OpenOntology.Core",
+      "source_rel": "OpenOntology/Core.lean",
+      "check": "isolation",
+      "mutation": {
+        "op": "prepend",
+        "text": "import Mathlib.Data.Real.Basic\n"
+      },
+      "expect_error": "Zero-axiom"
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "OpenOntology.Core",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import Becoming.Kernel.Modal\nnamespace T\ntheorem bad : False := by sorry\nend T\n"
+      },
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_non_empty_root_barrel",
+      "kind": "source_mutation",
+      "module": "OpenOntology",
+      "check": "scan",
+      "mutation": {
+        "op": "inline_source",
+        "source": "import OpenOntology.Core\ndef extra : Nat := 0\n"
+      },
+      "expect_error": "Root umbrella must hold imports only"
+    },
+    {
+      "name": "T1_drop_proj_source_in_source_obligation",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreWitnesses.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology",
+        "text": "\ntheorem admissibleHandoff_preserves_source_obligation_probe\n    {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}\n    {s₁ : O₁.State} {s₂ : O₂.State} {switchDraw : Nat}\n    (pullback : AnchorPullback O₁ O₂)\n    (proj_source : pullback.projState s₂ = s₁)\n    (afford_switch : O₁.floor s₁ + switchDraw ≤ O₁.reserve s₁)\n    (reserve_after_switch : switchDraw + O₂.reserve s₂ ≤ O₁.reserve s₁)\n    (headroom_cone : ∃ a₂ : O₂.Act, O₂.floor s₂ + O₂.stepDraw s₂ a₂ + O₂.ifaceDraw s₂ ≤ O₂.reserve s₂)\n    (target_cert : ∃ K₂ : O₂.State → Prop, K₂ s₂ ∧ Viability.Certificate O₂.proc O₂.fullGuard K₂) :\n    O₁.floor s₁ ≤ O₂.floor s₂ ∧\n    O₂.floor s₂ ≤ O₂.reserve s₂ ∧\n    O₁.floor s₁ ≤ O₂.reserve s₂ ∧\n    switchDraw + O₂.reserve s₂ ≤ O₁.reserve s₁ ∧\n    O₁.floor s₁ + switchDraw ≤ O₁.reserve s₁ ∧\n    O₁.anchorGuard s₁ :=\n  admissibleHandoff_preserves_source_obligation\n    { pullback := pullback\n      proj_source := proj_source\n      afford_switch := afford_switch\n      reserve_after_switch := reserve_after_switch\n      headroom_cone := headroom_cone\n      target_cert := target_cert }\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology",
+        "text": "\ntheorem admissibleHandoff_preserves_source_obligation_probe\n    {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}\n    {s₁ : O₁.State} {s₂ : O₂.State} {switchDraw : Nat}\n    (pullback : AnchorPullback O₁ O₂)\n    (proj_source : True)\n    (afford_switch : O₁.floor s₁ + switchDraw ≤ O₁.reserve s₁)\n    (reserve_after_switch : switchDraw + O₂.reserve s₂ ≤ O₁.reserve s₁)\n    (headroom_cone : ∃ a₂ : O₂.Act, O₂.floor s₂ + O₂.stepDraw s₂ a₂ + O₂.ifaceDraw s₂ ≤ O₂.reserve s₂)\n    (target_cert : ∃ K₂ : O₂.State → Prop, K₂ s₂ ∧ Viability.Certificate O₂.proc O₂.fullGuard K₂) :\n    O₁.floor s₁ ≤ O₂.floor s₂ ∧\n    O₂.floor s₂ ≤ O₂.reserve s₂ ∧\n    O₁.floor s₁ ≤ O₂.reserve s₂ ∧\n    switchDraw + O₂.reserve s₂ ≤ O₁.reserve s₁ ∧\n    O₁.floor s₁ + switchDraw ≤ O₁.reserve s₁ ∧\n    O₁.anchorGuard s₁ :=\n  admissibleHandoff_preserves_source_obligation\n    { pullback := pullback\n      proj_source := proj_source\n      afford_switch := afford_switch\n      reserve_after_switch := reserve_after_switch\n      headroom_cone := headroom_cone\n      target_cert := target_cert }\n"
+      }
+    },
+    {
+      "name": "T2_drop_headroom_cone_in_handoff_derivation",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hCone : ∃ a₂ : O₂.Act, O₂.floor s₂ + O₂.stepDraw s₂ a₂ + O₂.ifaceDraw s₂ ≤ O₂.reserve s₂)",
+        "new": "(hCone : True)"
+      }
+    },
+    {
+      "name": "T3_flip_non_sealing_to_sealing",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "      h.pullback = ext.pullback ∧\n      ¬ SealingConstraint ext ∧",
+        "new": "      h.pullback = ext.pullback ∧\n      SealingConstraint ext ∧"
+      }
+    },
+    {
+      "name": "T4_drop_diagonal_negation_in_guard_split",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreBridges.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hDiag1 : ¬ vocab s₁ s₁) (hDiag2 : vocab s₂ s₂) :",
+        "new": "(hDiag1 : True) (hDiag2 : vocab s₂ s₂) :"
+      }
+    },
+    {
+      "name": "T5_inflate_sharp_carrier_count",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreBridges.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(towerLiveStates B).length = B + 1) ∧",
+        "new": "(towerLiveStates B).length = B + 2) ∧"
+      }
+    },
+    {
+      "name": "T6_drop_anchor_flag_in_epoch_adapter",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreBridges.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(gate : OpenEndedComposition.SwitchoverHandoffGate F AllowUpgrade switchDraw true x e₁ e₂ p₂) :",
+        "new": "(gate : OpenEndedComposition.SwitchoverHandoffGate F AllowUpgrade switchDraw false x e₁ e₂ p₂) :"
+      }
+    },
+    {
+      "name": "T7_drop_micro_congruence",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(next : S → Act → S) (hCong : MicroCongruent next eqB) :",
+        "new": "(next : S → Act → S) (hCong : True) :"
+      }
+    },
+    {
+      "name": "T8_drop_guard_invariance_in_kernel_iff",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(P : Process S Act) (hConst : MicroConstant P eqB)\n    (guard : S → Prop) (hGuardResp : ∀ x y, eqB x y = true → guard x → guard y) (s : S) :",
+        "new": "(P : Process S Act) (hConst : MicroConstant P eqB)\n    (guard : S → Prop) (hGuardResp : True) (s : S) :"
+      }
+    },
+    {
+      "name": "T9_drop_bool_equiv_in_canonRep",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "theorem canonRep_eq_iff {S : Type} {dom : List S} {eqB : S → S → Bool} (hEq : BoolEquiv eqB)",
+        "new": "theorem canonRep_eq_iff {S : Type} {dom : List S} {eqB : S → S → Bool} (hEq : True)"
+      }
+    },
+    {
+      "name": "T10_tighten_w1_sharp_cone_ceiling",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationWalls.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(GenerativeViability.worstTotalBurden dom4 coneActs coneDebit coneIface coneOCond) = .fin 3 ∧",
+        "new": "(GenerativeViability.worstTotalBurden dom4 coneActs coneDebit coneIface coneOCond) = .fin 2 ∧"
+      }
+    },
+    {
+      "name": "T11_weaken_fast_contraction_in_decay",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ContinuousCondensationWitnesses.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.ContinuousCondensation",
+        "text": "\ntheorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}\n    (dFast : Distinguishability Fast)\n    (slowStep : Macro → Fast → Macro)\n    (fastStep : Macro → Fast → Fast)\n    (manifold : Macro → Fast)\n    (lamFast : ℝ)\n    (hLamFastNonneg : 0 ≤ lamFast)\n    (hLamFastLtOne : lamFast < 1)\n    (hFastContract : ∀ x y,\n      dFast.dist (fastStep x y) (manifold (slowStep x y)) ≤\n        lamFast * dFast.dist y (manifold x))\n    (x₀ : Macro) (y₀ : Fast) :\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      dFast.dist\n        (Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀)).2\n        (manifold (Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀)).1) < ε := by\n  let M : FastSlowManifold Macro Fast :=\n    { dMacro :=\n        { dist := fun _ _ => 0\n          dist_nonneg := fun _ _ => le_rfl\n          dist_self := fun _ => rfl\n          dist_symm := fun _ _ => rfl\n          dist_triangle := fun _ _ _ => by norm_num }\n      dFast := dFast\n      slowStep := slowStep\n      fastStep := fastStep\n      condMacroStep := fun x => x\n      manifold := manifold\n      macroRef := fun x => x\n      lamFast := lamFast\n      δFast := 0\n      lamSlow := 0\n      δSlow := 0\n      lipCouple := 0\n      lipRef := 0\n      hLamFastNonneg := hLamFastNonneg\n      hLamFastLtOne := hLamFastLtOne\n      hDeltaFastNonneg := le_rfl\n      hLamSlowNonneg := le_rfl\n      hLamSlowLtOne := by norm_num\n      hDeltaSlowNonneg := le_rfl\n      hLipCoupleNonneg := le_rfl\n      hLipRefNonneg := le_rfl\n      hFastContract := fun x y => by rw [add_zero]; exact hFastContract x y\n      hSlowCouple := fun _ _ => by simp\n      hCondContract := fun _ => by simp\n      hRefLip := fun _ _ => by simp }\n  have hOrb : ∀ n : ℕ,\n      M.coupledOrbit x₀ y₀ n =\n        Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀) := by\n    intro n\n    induction n with\n    | zero => rfl\n    | succ n ih =>\n      simp only [FastSlowManifold.coupledOrbit, Function.iterate_succ_apply', ih]\n      rfl\n  intro ε hε\n  obtain ⟨N, hN⟩ := (fastSlow_exact_decay_to_manifold M rfl x₀ y₀).2 ε hε\n  refine ⟨N, fun n hn => ?_⟩\n  rw [← hOrb n]\n  exact hN n hn\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.ContinuousCondensation",
+        "text": "\ntheorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}\n    (dFast : Distinguishability Fast)\n    (slowStep : Macro → Fast → Macro)\n    (fastStep : Macro → Fast → Fast)\n    (manifold : Macro → Fast)\n    (lamFast : ℝ)\n    (hLamFastNonneg : 0 ≤ lamFast)\n    (hLamFastLtOne : lamFast ≤ 1)\n    (hFastContract : ∀ x y,\n      dFast.dist (fastStep x y) (manifold (slowStep x y)) ≤\n        lamFast * dFast.dist y (manifold x))\n    (x₀ : Macro) (y₀ : Fast) :\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      dFast.dist\n        (Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀)).2\n        (manifold (Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀)).1) < ε := by\n  let M : FastSlowManifold Macro Fast :=\n    { dMacro :=\n        { dist := fun _ _ => 0\n          dist_nonneg := fun _ _ => le_rfl\n          dist_self := fun _ => rfl\n          dist_symm := fun _ _ => rfl\n          dist_triangle := fun _ _ _ => by norm_num }\n      dFast := dFast\n      slowStep := slowStep\n      fastStep := fastStep\n      condMacroStep := fun x => x\n      manifold := manifold\n      macroRef := fun x => x\n      lamFast := lamFast\n      δFast := 0\n      lamSlow := 0\n      δSlow := 0\n      lipCouple := 0\n      lipRef := 0\n      hLamFastNonneg := hLamFastNonneg\n      hLamFastLtOne := hLamFastLtOne\n      hDeltaFastNonneg := le_rfl\n      hLamSlowNonneg := le_rfl\n      hLamSlowLtOne := by norm_num\n      hDeltaSlowNonneg := le_rfl\n      hLipCoupleNonneg := le_rfl\n      hLipRefNonneg := le_rfl\n      hFastContract := fun x y => by rw [add_zero]; exact hFastContract x y\n      hSlowCouple := fun _ _ => by simp\n      hCondContract := fun _ => by simp\n      hRefLip := fun _ _ => by simp }\n  have hOrb : ∀ n : ℕ,\n      M.coupledOrbit x₀ y₀ n =\n        Nat.iterate (fun s : Macro × Fast => (slowStep s.1 s.2, fastStep s.1 s.2)) n (x₀, y₀) := by\n    intro n\n    induction n with\n    | zero => rfl\n    | succ n ih =>\n      simp only [FastSlowManifold.coupledOrbit, Function.iterate_succ_apply', ih]\n      rfl\n  intro ε hε\n  obtain ⟨N, hN⟩ := (fastSlow_exact_decay_to_manifold M rfl x₀ y₀).2 ε hε\n  refine ⟨N, fun n hn => ?_⟩\n  rw [← hOrb n]\n  exact hN n hn\n"
+      }
+    },
+    {
+      "name": "T12_relax_leakage_slack_bound",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ContinuousCondensationTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hSlack : C.δ ≤ (1 - C.lamMacro) * Δ)",
+        "new": "(hSlack : C.δ ≤ (1 - C.lamMacro) * Δ + 1)"
+      }
+    },
+    {
+      "name": "T13_weaken_tower_native_disturbance_scale",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/OperatorTowerTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "theorem tower_stage_noncommuting_disturbance_wall (k scale : ℕ) (hScale : 1 ≤ scale) :",
+        "new": "theorem tower_stage_noncommuting_disturbance_wall (k scale : ℕ) (hScale : 0 ≤ scale) :"
+      }
+    },
+    {
+      "name": "T14_weaken_l3_center_growth_branching",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/OperatorTowerTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 1 ≤ m) :",
+        "new": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 0 ≤ m) :"
+      }
+    },
+    {
+      "name": "T15_drop_inhabited_witness_on_not_entails_schema",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CrossLayerCondensation.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.CrossLayerCondensation",
+        "text": "\ntheorem openOntology_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenOntologyWitness → Prop)\n    (hInhab : ∃ w, law w) :\n    ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),\n        law w → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, hw₀⟩ => (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀\n      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.CrossLayerCondensation",
+        "text": "\ntheorem openOntology_witness_not_entails_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenOntologyWitness → Prop)\n    (hInhab : True) :\n    ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),\n        law w → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, hw₀⟩ => (EvaluativeIndependence.independent_of_dynamics\n      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) law).cannot_entail\n      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀\n      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))\n"
+      }
+    },
+    {
+      "name": "T16_drop_independent_on_cannot_entail_schema",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CrossLayerCondensation.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.CrossLayerCondensation",
+        "text": "\ntheorem openOntology_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenOntologyWitness → (Pos → Nat → F → Prop) → Prop)\n    (hInd : EvaluativeIndependence.Independent law)\n    (hInhab : ∃ w sig, law w sig) :\n    ¬ (∀ w sig, law w sig → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, _, hHold⟩ => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.CrossLayerCondensation",
+        "text": "\ntheorem openOntology_independent_cannot_entail_probe\n    {Pos F : Type} (p : Pos) (f : F)\n    (law : OpenOntologyWitness → (Pos → Nat → F → Prop) → Prop)\n    (hInd : True)\n    (hInhab : ∃ w sig, law w sig) :\n    ¬ (∀ w sig, law w sig → Unrestricted sig) :=\n  match hInhab with\n  | ⟨_, _, hHold⟩ => hInd.cannot_entail (Target := Unrestricted) hHold\n      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))\n"
+      }
+    },
+    {
+      "name": "T17_relax_w1_partition_uniqueness_ceiling",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationWalls.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "        (Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n          (GenerativeViability.totalBurden dom4 coneActs coneDebit coneIface O (O.obs x)))\n        (.fin 3)) :",
+        "new": "        (Becoming.EndogenousHeadroomDP.extAdd (.fin 1)\n          (GenerativeViability.totalBurden dom4 coneActs coneDebit coneIface O (O.obs x)))\n        (.fin 6)) :"
+      }
+    },
+    {
+      "name": "T18_drop_stabilization_in_behavRefineEq",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationTheory.lean",
+      "mutation": {
+        "op": "replace",
+        "old": "(hStab : ∀ x y, x ∈ dom → y ∈ dom →\n      behavRefineEq acts guardB debitB next k x y = true →\n      behavRefineEq acts guardB debitB next (k + 1) x y = true) :",
+        "new": "(hStab : True) :"
+      }
+    },
+    {
+      "name": "T19_drop_reserve_after_switch_in_overdraft",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/CoreWitnesses.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology",
+        "text": "\ntheorem switchover_overdraft_rejected_probe\n    (O₂ : OntologyStage.{0}) (s₂ : O₂.State)\n    (hAfter : 4 + O₂.reserve s₂ ≤ 3) : False := by\n  have hLe : 4 ≤ 3 := Nat.le_trans (Nat.le_add_right 4 (O₂.reserve s₂)) hAfter\n  exact Nat.not_succ_le_zero 0\n    (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe)))\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology",
+        "text": "\ntheorem switchover_overdraft_rejected_probe\n    (O₂ : OntologyStage.{0}) (s₂ : O₂.State)\n    (hAfter : O₂.reserve s₂ ≤ 3 - 4) : False := by\n  have hLe : 4 ≤ 3 := Nat.le_trans (Nat.le_add_right 4 (O₂.reserve s₂)) hAfter\n  exact Nat.not_succ_le_zero 0\n    (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe)))\n"
+      }
+    },
+    {
+      "name": "T20_relax_micro_exhaustion_iface_draw",
+      "kind": "lean_negative",
+      "mode": "mutate_file",
+      "source_rel": "OpenOntology/ScaleCondensationWalls.lean",
+      "control_mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.ScaleCondensation",
+        "text": "\ntheorem microConeStage_exhausts_at_reserve_3_probe\n    (iDraw : Nat) (hDraw : iDraw = 4) :\n    ∀ x : Bool × Bool, ∀ a : Bool,\n      (coneReserveStep iDraw (x, 3) a).2 = 0 ∧\n      ¬ (1 ≤ (coneReserveStep iDraw (x, 3) a).2) := by\n  subst hDraw\n  exact microConeStage_exhausts_at_reserve_3.1\n"
+      },
+      "mutation": {
+        "op": "insert_before",
+        "marker": "end OpenOntology.ScaleCondensation",
+        "text": "\ntheorem microConeStage_exhausts_at_reserve_3_probe\n    (iDraw : Nat) (hDraw : iDraw = 1) :\n    ∀ x : Bool × Bool, ∀ a : Bool,\n      (coneReserveStep iDraw (x, 3) a).2 = 0 ∧\n      ¬ (1 ≤ (coneReserveStep iDraw (x, 3) a).2) := by\n  subst hDraw\n  exact microConeStage_exhausts_at_reserve_3.1\n"
+      }
+    }
+  ]
+}

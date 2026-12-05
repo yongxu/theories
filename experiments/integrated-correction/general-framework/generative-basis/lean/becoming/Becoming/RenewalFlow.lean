@@ -1,4 +1,5 @@
 import Becoming.Continuation
+import Becoming.LegacyPrelude
 
 /-!
 # The support-gated renewal law as a balanced flow

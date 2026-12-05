@@ -1,4 +1,4 @@
-import SymbolicFlow.Core
+import OverlappingBoundaries.DynamicsAndRegimes
 import SymbolicFlow.Dynamics
 import OpenFrontier.NonMarkovRobustness
 import Becoming.Viability
