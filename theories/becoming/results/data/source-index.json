@@ -13406,6 +13406,7 @@
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {
       "title": "Unconditional Constant-Depth Quantum Advantage (`QNC^0` vs. Randomized `NC^0`)",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
@@ -13421,6 +13422,7 @@
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md": {
       "title": "无条件浅层量子优势（`QNC^0` 严格超越随机 `NC^0`）",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/HeadlineContracts.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
