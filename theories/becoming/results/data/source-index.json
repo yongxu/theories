@@ -12740,6 +12740,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
         "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
       ]
     },
@@ -12757,6 +12758,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.md"
       ]
     },
@@ -12776,7 +12778,9 @@
         "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
-        "theories/becoming/topics/COMPUTATIONAL-ARROW.zh.md"
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/topics/COMPUTATIONAL-ARROW.zh.md",
+        "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.md"
       ]
     },
     "theories/becoming/topics/COMPUTATIONAL-ARROW.zh.md": {
@@ -12795,7 +12799,9 @@
         "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
-        "theories/becoming/topics/COMPUTATIONAL-ARROW.md"
+        "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/topics/COMPUTATIONAL-ARROW.md",
+        "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md"
       ]
     },
     "theories/becoming/topics/FROM-AFFECT-TO-LIVING-DANCE.md": {
