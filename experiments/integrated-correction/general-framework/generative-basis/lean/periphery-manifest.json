@@ -1586,6 +1586,19 @@
       "source": "infinite-dim-operational/InfiniteDimOperational.lean",
       "receipt": "infinite-dim-operational/infinite-dim-operational-verification.json",
       "checker": "infinite-dim-operational/check_infinite_dim_operational.py"
+    },
+    {
+      "module": "CrossScaleUnification",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "cross-scale-unification-strong-composition-as-renormalization-conditioning-kl-dv-window-order-and-split-divergence-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "cross-scale-unification/CrossScaleUnification.lean",
+      "receipt": "cross-scale-unification/cross-scale-unification-verification.json",
+      "checker": "cross-scale-unification/check_cross_scale_unification.py"
     }
   ]
 }

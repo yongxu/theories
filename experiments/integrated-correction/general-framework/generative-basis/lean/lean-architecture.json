@@ -159,7 +159,8 @@
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
-        "InfiniteDimOperational"
+        "InfiniteDimOperational",
+        "CrossScaleUnification"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -196,7 +197,8 @@
         "DaoliGrammarHostBridge",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
-        "InfiniteDimOperational"
+        "InfiniteDimOperational",
+        "CrossScaleUnification"
       ]
     },
     "bridges-legacy": {

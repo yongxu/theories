@@ -543,3 +543,8 @@ roots = ["StatisticalLearningBounds"]
 name = "InfiniteDimOperational"
 srcDir = "infinite-dim-operational"
 roots = ["InfiniteDimOperational"]
+
+[[lean_lib]]
+name = "CrossScaleUnification"
+srcDir = "cross-scale-unification"
+roots = ["CrossScaleUnification"]

@@ -505,7 +505,7 @@ def scan_only(with_tampers: bool) -> int:
     """Zero-Lean scan: hygiene of every module and checker file, static counts, static tampers."""
     sources = {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
     report: dict = {
-        "row": "CSU1",
+        "row": "GU0",
         "mode": "scan_only",
         "package": PACKAGE,
         "bridge_module": PACKAGE,
@@ -568,7 +568,7 @@ def main() -> int:
 
     sources = {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
     receipt: dict = {
-        "row": "CSU1",
+        "row": "GU0",
         "package": PACKAGE,
         "bridge_module": PACKAGE,
         "status": "failed",

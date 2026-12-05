@@ -52,7 +52,9 @@ WALLS = {
         """∀ z : Fin 2 → Bool, probeCircuit.eval z 0 = true ↔ z 1 = true""",
         """intro hall
   unfold BadClaim at hall
-  exact lightCone_blind_to_split_target probeCircuit 0 (x := fun _ => true)
+  exact lightCone_blind_to_split_target probeCircuit 0
+    (T := fun z : Fin 2 → Bool => z 1 = true)
+    (x := fun _ => true)
     (x' := fun i => i.val == 0)
     (fun i hi => by
       simp [probeCircuit, QuantumShallowAdvantage.ClassicalCircuit.lightCone] at hi

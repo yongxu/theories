@@ -143,11 +143,10 @@ def condLaw {U : Type*} [DecidableEq U] (E : Finset U) (π : U → ℝ) (u : U) 
   if u ∈ E then π u / ∑ v ∈ E, π v else 0
 
 /-- The conditioned law vanishes off `E`. -/
-theorem condLaw_supported {U : Type*} [DecidableEq U] (S E : Finset U) (π : U → ℝ) :
-    ∀ u ∈ S, u ∉ E → condLaw E π u = 0 :=
-  fun u _ hu => by
-    unfold condLaw
-    exact if_neg hu
+theorem condLaw_supported {U : Type*} [DecidableEq U] (E : Finset U) (π : U → ℝ)
+    {u : U} (hu : u ∉ E) : condLaw E π u = 0 := by
+  unfold condLaw
+  exact if_neg hu
 
 /-- The conditioned law of weights positive on a nonempty `E ⊆ S` is a distribution on `S`. -/
 theorem condLaw_isSimplexDist {U : Type*} [DecidableEq U] {S E : Finset U} {π : U → ℝ}
@@ -161,7 +160,7 @@ theorem condLaw_isSimplexDist {U : Type*} [DecidableEq U] {S E : Finset U} {π :
       exact div_nonneg (hπE u hu).le hP.le
     · simp only [if_neg hu, le_refl]
   · have h1 : ∑ u ∈ S, condLaw E π u = ∑ u ∈ E, condLaw E π u :=
-      (Finset.sum_subset hES (condLaw_supported S E π)).symm
+      (Finset.sum_subset hES (fun _ _ hu => condLaw_supported E π hu)).symm
     have h2 : ∑ u ∈ E, condLaw E π u = ∑ u ∈ E, π u / ∑ v ∈ E, π v :=
       Finset.sum_congr rfl fun u hu => by
         unfold condLaw
@@ -173,7 +172,7 @@ theorem kl_condLaw_eq_log_inv_mass {U : Type*} [DecidableEq U] (S E : Finset U) 
     (hπE : ∀ u ∈ E, 0 < π u) (hES : E ⊆ S) (hE : E.Nonempty) :
     ProbabilityCore.klDiv S (condLaw E π) π = Real.log (1 / ∑ v ∈ E, π v) := by
   rw [kl_supported_chain_rule S E π (condLaw E π) hπE (condLaw_isSimplexDist hπE hES hE) hES
-    (condLaw_supported S E π)]
+    (fun _ _ hu => condLaw_supported E π hu)]
   have hZero : ProbabilityCore.klDiv E (condLaw E π) (fun u => π u / ∑ v ∈ E, π v) = 0 := by
     unfold ProbabilityCore.klDiv
     refine Finset.sum_eq_zero fun u hu => ?_
