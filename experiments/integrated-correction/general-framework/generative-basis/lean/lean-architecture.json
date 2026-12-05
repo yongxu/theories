@@ -267,7 +267,8 @@
         "OpenCarrierEmergence",
         "KRWComposition",
         "QuantumShallowAdvantage",
-        "OverlapGapGluing"
+        "OverlapGapGluing",
+        "QuantumAC0Advantage"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -317,7 +318,8 @@
         "OpenCarrierEmergence",
         "KRWComposition",
         "QuantumShallowAdvantage",
-        "OverlapGapGluing"
+        "OverlapGapGluing",
+        "QuantumAC0Advantage"
       ]
     }
   }

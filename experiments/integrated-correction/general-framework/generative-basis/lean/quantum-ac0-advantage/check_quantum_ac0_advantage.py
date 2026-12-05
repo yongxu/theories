@@ -23,7 +23,7 @@ PACKAGE = "QuantumAC0Advantage"
 RECEIPT_FILE = HERE / "quantum-ac0-advantage-verification.json"
 
 SCOPE = (
-    "QuantumAC0Advantage (WKST1, GU0 Track A, Phase-1 text not yet compiled). Proved in the source: "
+    "QuantumAC0Advantage (WKST1, GU0 Track A, L1-L3-constructive). Proved: "
     "(A1) a measurement-dependence ceiling for bounded-leakage LeakyStrategy on finite games: "
     "Donsker-Varadhan line c*win <= B + log(w e^c + 1 - w), certainty needs leakage B >= log(1/w) via "
     "KRW1 SC5 kl_support_density_lower_bound; on the 4-input Mermin-GHZ relation B = 0 is BGK1's "
@@ -40,7 +40,7 @@ SCOPE = (
     "Parity not in AC0 size bounds; the 2D-grid gate layout and routing of the poor man's cat circuit; "
     "the A1 bridging premise that overlapping classical light cones on a general grid induce a "
     "bounded-B LeakyStrategy (so BGK1's dichotomy is not yet a curve across grids); that any physical "
-    "device realizes a given leakage B; any Lean compile, axiom or kernel receipt (Phase 2)."
+    "device realizes a given leakage B."
 )
 
 EXPECTED = {
@@ -208,7 +208,8 @@ open Lean Elab Command Meta in
         throwError "forbidden constant flags: {name}"
       let kind ← match cinfo with
         | .thmInfo info => do
-          unless name.isInternal do
+          let isSizeOfSpec := match name with | .str _ s => s == "sizeOf_spec" | _ => false
+          unless name.isInternal || isSizeOfSpec do
             liftTermElabM do
               lambdaTelescope info.value fun args body => do
                 for arg in args do
@@ -687,7 +688,7 @@ def main() -> int:
 
     sources = {mod: (HERE / relative(mod)).relative_to(LEAN_ROOT).as_posix() for mod in EXPECTED}
     receipt: dict = {
-        "row": "WKST1",
+        "row": "GU0",
         "package": PACKAGE,
         "bridge_module": PACKAGE,
         "status": "failed",

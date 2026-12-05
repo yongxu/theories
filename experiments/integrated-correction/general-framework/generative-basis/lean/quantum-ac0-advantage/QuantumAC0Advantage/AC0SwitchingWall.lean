@@ -93,7 +93,7 @@ theorem card_true_flipAt (x : V → Bool) (i : V) :
       by_cases hj : j = i
       · subst hj
         simp [flipAt, hxi]
-      · simp [flipAt, Function.update_of_ne hj, hj]
+      · simp [flipAt, hj]
     rw [hset]
     exact Finset.card_erase_add_one (by simp [hxi])
   · rw [if_neg hxi]
@@ -102,7 +102,7 @@ theorem card_true_flipAt (x : V → Bool) (i : V) :
       by_cases hj : j = i
       · subst hj
         simp [flipAt, hxi]
-      · simp [flipAt, Function.update_of_ne hj, hj]
+      · simp [flipAt, hj]
     rw [hset]
     exact Finset.card_insert_of_notMem (by simp [hxi])
 
@@ -183,12 +183,14 @@ theorem DTree.card_vars_lt : ∀ T : DTree V, T.vars.card + 1 ≤ 2 ^ T.depth
     generalize 2 ^ max t₀.depth t₁.depth = P at hp₀ hp₁ ⊢
     omega
 
+omit [DecidableEq V] in
 theorem DTree.neg_eval : ∀ (T : DTree V) (x : V → Bool), T.neg.eval x = !T.eval x
   | .leaf _, _ => rfl
   | .node v t₀ t₁, x => by
     simp only [DTree.neg, DTree.eval, DTree.neg_eval t₀ x, DTree.neg_eval t₁ x]
     cases x v <;> rfl
 
+omit [DecidableEq V] in
 theorem DTree.neg_depth : ∀ T : DTree V, T.neg.depth = T.depth
   | .leaf _ => rfl
   | .node _ t₀ t₁ => by simp only [DTree.neg, DTree.depth, DTree.neg_depth t₀, DTree.neg_depth t₁]
@@ -298,6 +300,7 @@ def DTree.toDNF : DTree V → List (List (V × Bool))
   | .node v t₀ t₁ =>
       (t₀.toDNF.map fun c => (v, false) :: c) ++ (t₁.toDNF.map fun c => (v, true) :: c)
 
+omit [DecidableEq V] in
 /-- **Trees are DNFs (`DTree.toDNF_eval`).** -/
 theorem DTree.toDNF_eval : ∀ (T : DTree V) (x : V → Bool), dnfEval T.toDNF x = T.eval x
   | .leaf b, x => by cases b <;> simp [DTree.toDNF, dnfEval, termSat, DTree.eval]
@@ -309,6 +312,7 @@ theorem DTree.toDNF_eval : ∀ (T : DTree V) (x : V → Bool), dnfEval T.toDNF x
       List.all_cons] at h₀ h₁ ⊢
     cases hxv : x v <;> simp [DTree.eval, hxv, h₀, h₁]
 
+omit [DecidableEq V] in
 /-- **Narrow terms (`DTree.toDNF_width`):** every term has width at most the depth. -/
 theorem DTree.toDNF_width : ∀ (T : DTree V), ∀ c ∈ T.toDNF, c.length ≤ T.depth
   | .leaf b => by cases b <;> simp [DTree.toDNF, DTree.depth]
@@ -326,6 +330,7 @@ theorem DTree.toDNF_width : ∀ (T : DTree V), ∀ c ∈ T.toDNF, c.length ≤ T
       simp only [List.length_cons]
       omega
 
+omit [DecidableEq V] in
 /-- **The CNF side (`DTree.toDNF_neg_eval`):** the negated tree's DNF, of width at most the same
 depth, computes the complement; read through De Morgan this is a width-`t` CNF of `T`. -/
 theorem DTree.toDNF_neg_eval (T : DTree V) (x : V → Bool) :
@@ -351,7 +356,7 @@ theorem parity_dnf_term_covers (F : List (List (V × Bool))) (A : Finset V) (z :
     ∀ i ∈ A, ∃ b, (i, b) ∈ c := by
   intro i hi
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hsat' : termSat c (flipAt x i) = true := by
     unfold termSat at hsat ⊢
     rw [List.all_eq_true] at hsat ⊢

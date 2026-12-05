@@ -74,6 +74,7 @@ theorem dtree_family_readsOnly {ι : Type*} (F : (V → Bool) → ι → Bool) (
   rw [hagree j x hx, hagree j x' hx']
   exact DTree.eval_congr (T j) x x' hag
 
+omit [Fintype V] in
 /-- A decision tree of depth at most `t` queries at most `2^t` variables. -/
 theorem DTree.card_vars_le_pow (T : DTree V) {t : ℕ} (hdepth : T.depth ≤ t) :
     T.vars.card ≤ 2 ^ t :=
@@ -157,6 +158,7 @@ def rphpWinCountOn (ends : E → V × V) (Y : (V → Bool) → V → Bool) (Dd :
     (T : Finset (V → Bool)) : ℕ :=
   (T.filter fun x => hw x % 2 = 0 ∧ RPHPWins ends x (Dd x) (Y x)).card
 
+omit [DecidableEq E] in
 /-- **Collapsed `RPHP` solvers obey the WKST ceiling (`collapsed_rphp_success_le`):** if on the slice
 `A z` every vertex output `Y_v` and every edge output `Dd_e` of an `RPHP` solver agrees with a
 decision tree of depth at most `t`, then the parity-lifted family `reductionOutput R (Y x) x (Dd x)`
@@ -189,6 +191,7 @@ theorem collapsed_rphp_success_le {ends : E → V × V} (R : Routing ends)
   have hpos : (0 : ℝ) < 2 ^ (A.card - 1) := by positivity
   exact div_le_div_of_nonneg_right (by exact_mod_cast hle) hpos.le
 
+omit [DecidableEq E] in
 /-- **Collapsed `RPHP` solvers lose somewhere (`collapsed_rphp_loses_somewhere`):** when the alive
 set is large against the parity-lifted locality,
 `4 ((2^t + 1) ⌊2 m' (2^t + 1) / |A|⌋ + 1) < |A|` with `m' = |V| + ∑_v |walk v|`, some even-weight

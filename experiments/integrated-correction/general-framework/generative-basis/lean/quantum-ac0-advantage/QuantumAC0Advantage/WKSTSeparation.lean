@@ -145,13 +145,14 @@ def stateAmp (C : Finset (V → Bool)) (x y : V → Bool) : ℂ :=
 def ComplClosed (C : Finset (V → Bool)) : Prop :=
   ∀ z ∈ C, complVec z ∈ C
 
+omit [DecidableEq V] in
 /-- **Complement pairing (`stateAmp_ne_zero_wins`):** for complement-closed `C` and even `|x|`, a
 nonzero amplitude at `y` forces some `z ∈ C` with `|y| ≡ |x|/2 + |x ∧ z| (mod 2)`. -/
 theorem stateAmp_ne_zero_wins [Nonempty V] (C : Finset (V → Bool)) (hC : ComplClosed C)
     (x y : V → Bool) (hx : hw x % 2 = 0) (hne : stateAmp C x y ≠ 0) :
     ∃ z ∈ C, hw y % 2 = (hw x / 2 + hw (andVec x z)) % 2 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hne
   unfold stateAmp
   refine Finset.sum_involution (fun z _ => complVec z) ?_ ?_ ?_ ?_
@@ -176,6 +177,7 @@ theorem stateAmp_ne_zero_wins [Nonempty V] (C : Finset (V → Bool)) (hC : Compl
 /-- The cat state `|0…0⟩ + |1…1⟩` as a set of assignments. -/
 def catSet : Finset (V → Bool) := {fun _ => false, fun _ => true}
 
+omit [DecidableEq V] in
 theorem catSet_complClosed : ComplClosed (catSet : Finset (V → Bool)) := by
   intro z hz
   simp only [catSet, Finset.mem_insert, Finset.mem_singleton] at hz ⊢
@@ -187,14 +189,17 @@ theorem catSet_complClosed : ComplClosed (catSet : Finset (V → Bool)) := by
     funext v
     simp [complVec]
 
+omit [DecidableEq V] in
 theorem hw_and_false (x : V → Bool) : hw (andVec x fun _ => false) = 0 := by
   unfold hw andVec
   simp
 
+omit [Fintype V] [DecidableEq V] in
 theorem andVec_true (x : V → Bool) : andVec x (fun _ => true) = x := by
   funext v
   simp [andVec]
 
+omit [DecidableEq V] in
 /-- **Cat-state PHP exactness (`php_cat_exact`):** every outcome with nonzero amplitude wins `PHP`. -/
 theorem php_cat_exact [Nonempty V] (x y : V → Bool) (hx : hw x % 2 = 0)
     (hne : stateAmp catSet x y ≠ 0) : PHPWins x y := by
@@ -207,6 +212,7 @@ theorem php_cat_exact [Nonempty V] (x y : V → Bool) (hx : hw x % 2 = 0)
     show hw y % 2 = (hw x / 2) % 2
     omega
 
+omit [DecidableEq V] in
 /-- **Exact cat-state amplitude (`php_cat_amp_eq`):** `1 + I^{|x|} (-1)^{|y|}`. -/
 theorem php_cat_amp_eq [Nonempty V] (x y : V → Bool) :
     stateAmp catSet x y = 1 + I ^ hw x * (-1 : ℂ) ^ hw y := by
@@ -237,7 +243,7 @@ theorem parity_count [Nonempty V] (r : ℕ) (hr : r < 2) :
   set Ev := ((univ : Finset (V → Bool)).filter fun y => hw y % 2 = 0).card with hEv
   set Od := ((univ : Finset (V → Bool)).filter fun y => ¬ hw y % 2 = 0).card with hOd
   have htot : Ev + Od = 2 ^ Fintype.card V := by
-    rw [hEv, hOd, Finset.filter_card_add_filter_neg_card_eq_card, Finset.card_univ,
+    rw [hEv, hOd, Finset.card_filter_add_card_filter_not, Finset.card_univ,
       Fintype.card_fun, Fintype.card_bool]
   have hsigned : ((Ev : ℂ) - (Od : ℂ)) = 0 := by
     rw [← sum_neg_one_pow_hw (V := V)]
@@ -311,6 +317,7 @@ def consistentSet (ends : E → V × V) (d : E → Bool) : Finset (V → Bool) :
 abbrev RPHPWins (ends : E → V × V) (x : V → Bool) (d : E → Bool) (y : V → Bool) : Prop :=
   ∃ z ∈ consistentSet ends d, hw y % 2 = (hw x / 2 + hw (andVec x z)) % 2
 
+omit [DecidableEq E] in
 theorem consistentSet_complClosed (ends : E → V × V) (d : E → Bool) :
     ComplClosed (consistentSet ends d) := by
   intro z hz
@@ -320,6 +327,7 @@ theorem consistentSet_complClosed (ends : E → V × V) (d : E → Bool) :
   unfold complVec
   cases z (ends e).1 <;> cases z (ends e).2 <;> rfl
 
+omit [DecidableEq E] in
 /-- **Poor man's cat exactness (`rphp_quantum_exact`):** after `|+⟩^V`, edge-parity measurement with
 outcome `d` (post-measurement support `consistentSet ends d`), `S^{x_v}` and `H^{⊗V}`, every outcome
 with nonzero amplitude wins `RPHP`, on every graph. -/
@@ -379,10 +387,10 @@ theorem prod_split_by_owner {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Type
     · intro _
       by_cases h : ∃ i ∈ S, i ∈ D j
       · exact Or.inl h
-      · push_neg at h
+      · push Not at h
         exact Or.inr h
     · intro _
-      exact Finset.mem_univ j
+      trivial
   · refine Finset.disjoint_left.mpr fun j hj hfree => ?_
     simp only [Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and] at hj hfree
     obtain ⟨i, hi, hij⟩ := hj
@@ -464,9 +472,17 @@ theorem subslice_norm {ι : Type*} [Fintype ι] [DecidableEq ι] (F : (V → Boo
     intro i
     by_cases hi : i ∈ S
     · rw [if_pos hi, if_pos hi, Fintype.sum_bool]
-      simp only [ψ, if_pos hi, bv]
-      simp only [if_true, if_false, pow_one, pow_zero, one_mul]
-      rw [add_comm]
+      have ht : ψ i true = I * σ i true := by
+        show I ^ bv true * (if i ∈ S then σ i true else 1) = I * σ i true
+        rw [if_pos hi]
+        show I ^ 1 * σ i true = I * σ i true
+        rw [pow_one]
+      have hf : ψ i false = σ i false := by
+        show I ^ bv false * (if i ∈ S then σ i false else 1) = σ i false
+        rw [if_pos hi]
+        show I ^ 0 * σ i false = σ i false
+        rw [pow_zero, one_mul]
+      rw [ht, hf, add_comm]
       exact norm_pm_add_I_pm _ _ (hσ i false) (hσ i true)
     · rw [if_neg hi, if_neg hi, Finset.sum_singleton]
       simp only [ψ, if_neg hi, mul_one]
@@ -545,6 +561,7 @@ def winCount {ι : Type*} [Fintype ι] (F : (V → Bool) → ι → Bool) (T : F
 def loseCount {ι : Type*} [Fintype ι] (F : (V → Bool) → ι → Bool) (T : Finset (V → Bool)) : ℕ :=
   (T.filter fun x => hw x % 2 = 0 ∧ ¬ PHPWins x (F x)).card
 
+omit [DecidableEq V] in
 /-- The real part of `I^{|x|} (-1)^{|y|}` is `±1` on even `|x|` (win / loss) and `0` on odd `|x|`. -/
 theorem php_signal_re {ι : Type*} [Fintype ι] (x : V → Bool) (y : ι → Bool) :
     (I ^ hw x * (-1 : ℂ) ^ hw y).re =
@@ -566,7 +583,8 @@ theorem php_signal_re {ι : Type*} [Fintype ι] (x : V → Bool) (y : ι → Boo
   · have hx1 : hw x % 2 = 1 := Nat.odd_iff.mp ho
     have hk : hw x = 2 * (hw x / 2) + 1 := by omega
     have hI : I ^ hw x = (-1 : ℂ) ^ (hw x / 2) * I := by
-      rw [hk, pow_succ, pow_mul, I_sq, Nat.mul_div_cancel_left _ (by norm_num : 0 < 2)]
+      conv_lhs => rw [hk]
+      rw [pow_succ, pow_mul, I_sq]
     rw [hI, if_neg (by omega), if_neg (by omega)]
     rcases neg_one_pow_eq_or ℂ (hw x / 2) with h1 | h1 <;>
       rcases neg_one_pow_eq_or ℂ (hw y) with h2 | h2 <;> rw [h1, h2] <;> simp
@@ -595,13 +613,15 @@ theorem slice_even_count (A : Finset V) (hA : A.Nonempty) (z : V → Bool) :
   set Ev := ((slice A z).filter fun x => hw x % 2 = 0).card with hEv
   set Od := ((slice A z).filter fun x => ¬ hw x % 2 = 0).card with hOd
   have htot : Ev + Od = 2 ^ A.card := by
-    rw [hEv, hOd, Finset.filter_card_add_filter_neg_card_eq_card, card_slice]
+    rw [hEv, hOd, Finset.card_filter_add_card_filter_not, card_slice]
   have hsigned : ∑ x ∈ slice A z, (-1 : ℂ) ^ hw x = 0 := by
     simp_rw [neg_one_pow_hw]
     unfold slice
-    rw [← Finset.prod_univ_sum]
+    rw [← Finset.prod_univ_sum (fun i => if i ∈ A then (univ : Finset Bool) else {z i})
+      (fun _ b => (-1 : ℂ) ^ bv b)]
     obtain ⟨a, ha⟩ := hA
     refine Finset.prod_eq_zero (Finset.mem_univ a) ?_
+    show ∑ b ∈ (if a ∈ A then (univ : Finset Bool) else {z a}), (-1 : ℂ) ^ bv b = 0
     rw [if_pos ha]
     simp [bv]
   have hEO : (Ev : ℂ) - (Od : ℂ) = 0 := by
@@ -621,11 +641,12 @@ theorem slice_even_count (A : Finset V) (hA : A.Nonempty) (z : V → Bool) :
   have hEq : Ev = Od := by exact_mod_cast this
   omega
 
+omit [DecidableEq V] in
 theorem win_add_lose {ι : Type*} [Fintype ι] (F : (V → Bool) → ι → Bool) (T : Finset (V → Bool)) :
     winCount F T + loseCount F T = (T.filter fun x => hw x % 2 = 0).card := by
   unfold winCount loseCount
   rw [← Finset.filter_filter, ← Finset.filter_filter]
-  exact Finset.filter_card_add_filter_neg_card_eq_card _
+  exact Finset.card_filter_add_card_filter_not _
 
 /-- **Success ceiling on a slice (`slice_php_success_le`):** `W / 2^{|A|-1} ≤ 1/2 + 1/(√2)^{|S|}`. -/
 theorem slice_php_success_le {ι : Type*} [Fintype ι] [DecidableEq ι] (F : (V → Bool) → ι → Bool)
@@ -657,7 +678,6 @@ theorem slice_php_success_le {ι : Type*} [Fintype ι] [DecidableEq ι] (F : (V 
       2 ^ (A.card - 1) / 2 + 2 ^ A.card / (2 * Real.sqrt 2 ^ S.card) := by
     rw [← hM]
     field_simp
-    ring
   rw [hrhs]
   have : 2 ^ A.card / (2 * Real.sqrt 2 ^ S.card) = (2 ^ A.card / Real.sqrt 2 ^ S.card) / 2 := by
     field_simp
@@ -666,6 +686,7 @@ theorem slice_php_success_le {ι : Type*} [Fintype ι] [DecidableEq ι] (F : (V 
 
 /-! ## 4. Greedy separated sets from locality -/
 
+omit [Fintype V] in
 /-- Greedy independent set under a symmetric relation of bounded degree. -/
 theorem greedy_independent (R : V → V → Prop) [DecidableRel R] (hsymm : ∀ a b, R a b → R b a)
     (Δ : ℕ) : ∀ U : Finset V, (∀ v ∈ U, (U.filter fun w => w ≠ v ∧ R v w).card ≤ Δ) →
@@ -694,14 +715,14 @@ theorem greedy_independent (R : V → V → Prop) [DecidableRel R] (hsymm : ∀ 
         · rcases Finset.mem_insert.mp hb with rfl | hb'
           · exact absurd rfl hab
           · intro hR
-            have hbU' := hS'U' hb'
-            simp only [U', Finset.mem_sdiff, Finset.mem_erase, N, Finset.mem_filter] at hbU'
-            exact hbU'.2 ⟨hbU'.1.1, hR⟩
+            obtain ⟨hbE, hbN⟩ := Finset.mem_sdiff.mp (hS'U' hb')
+            exact hbN (Finset.mem_filter.mpr
+              ⟨Finset.mem_of_mem_erase hbE, Finset.ne_of_mem_erase hbE, hR⟩)
         · rcases Finset.mem_insert.mp hb with rfl | hb'
           · intro hR
-            have haU' := hS'U' ha'
-            simp only [U', Finset.mem_sdiff, Finset.mem_erase, N, Finset.mem_filter] at haU'
-            exact haU'.2 ⟨haU'.1.1, hsymm _ _ hR⟩
+            obtain ⟨haE, haN⟩ := Finset.mem_sdiff.mp (hS'U' ha')
+            exact haN (Finset.mem_filter.mpr
+              ⟨Finset.mem_of_mem_erase haE, Finset.ne_of_mem_erase haE, hsymm _ _ hR⟩)
           · exact hind a ha' b hb' hab
       · have hcover : U ⊆ U' ∪ insert v N := by
           intro w hw
@@ -741,7 +762,7 @@ theorem exists_separated_large {ι : Type*} [Fintype ι] [DecidableEq ι] (D : �
       _ = m * ℓ := by rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
   let U := A.filter fun i => n * r i ≤ 2 * m * ℓ
   let B := A.filter fun i => ¬ n * r i ≤ 2 * m * ℓ
-  have hUB : U.card + B.card = n := Finset.filter_card_add_filter_neg_card_eq_card _
+  have hUB : U.card + B.card = n := Finset.card_filter_add_card_filter_not _
   have hBsum : B.card * (2 * m * ℓ + 1) ≤ n * (m * ℓ) := by
     calc B.card * (2 * m * ℓ + 1) = ∑ _i ∈ B, (2 * m * ℓ + 1) := by
           rw [Finset.sum_const, smul_eq_mul]
@@ -816,6 +837,7 @@ inductive IsWalk (ends : E → V × V) : V → List E → V → Prop
   | cons {u w v : V} (e : E) (p : List E) (he : ends e = (u, w) ∨ ends e = (w, u))
       (hp : IsWalk ends w p v) : IsWalk ends u (e :: p) v
 
+omit [DecidableEq E] in
 /-- **Telescoping along walks (`walk_telescope`):** a consistent `z` changes along a walk by the
 parity of the edge outcomes it crosses. -/
 theorem walk_telescope (ends : E → V × V) (d : E → Bool) (z : V → Bool)
@@ -852,6 +874,7 @@ def reductionOutput {ends : E → V × V} (R : Routing ends) (y x : V → Bool) 
   | Sum.inl v => y v
   | Sum.inr ⟨v, k⟩ => x v && d ((R.path v)[k.1])
 
+omit [DecidableEq E] in
 /-- **Reduction correctness (`rphp_reduction_correct`):** every `RPHP` win becomes a `PHP` win of the
 reduction output. -/
 theorem rphp_reduction_correct {ends : E → V × V} (R : Routing ends) (x y : V → Bool) (d : E → Bool)
@@ -891,6 +914,7 @@ def reductionReads {ends : E → V × V} (R : Routing ends) (DY : V → Finset V
   | Sum.inl v => DY v
   | Sum.inr ⟨v, k⟩ => insert v (DD ((R.path v)[k.1]))
 
+omit [Fintype V] [Fintype E] [DecidableEq E] in
 theorem reduction_readsOnly {ends : E → V × V} (R : Routing ends) (Y : (V → Bool) → V → Bool)
     (Dd : (V → Bool) → E → Bool) (DY : V → Finset V) (DD : E → Finset V) (T : Finset (V → Bool))
     (hY : ReadsOnlyOn Y DY T) (hD : ReadsOnlyOn Dd DD T) :
@@ -902,6 +926,7 @@ theorem reduction_readsOnly {ends : E → V × V} (R : Routing ends) (Y : (V →
     rw [hagree v (Finset.mem_insert_self _ _),
       hD _ x hx x' hx' fun i hi => hagree i (Finset.mem_insert_of_mem hi)]
 
+omit [Fintype V] [Fintype E] [DecidableEq E] in
 theorem reduction_locality {ends : E → V × V} (R : Routing ends) (DY : V → Finset V)
     (DD : E → Finset V) (ℓ : ℕ) (hY : ∀ v, (DY v).card ≤ ℓ) (hD : ∀ e, (DD e).card ≤ ℓ) :
     ∀ j, (reductionReads R DY DD j).card ≤ ℓ + 1 := by
@@ -909,6 +934,7 @@ theorem reduction_locality {ends : E → V × V} (R : Routing ends) (DY : V → 
   · exact le_trans (hY v) (Nat.le_succ ℓ)
   · exact le_trans (Finset.card_insert_le _ _) (Nat.succ_le_succ (hD _))
 
+omit [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem card_reduction_outputs {ends : E → V × V} (R : Routing ends) :
     Fintype.card (V ⊕ ExtraIdx R) = Fintype.card V + ∑ v, (R.path v).length := by
   rw [Fintype.card_sum, Fintype.card_sigma]
@@ -918,6 +944,7 @@ theorem card_reduction_outputs {ends : E → V × V} (R : Routing ends) :
 def rphpWinCount (ends : E → V × V) (Y : (V → Bool) → V → Bool) (Dd : (V → Bool) → E → Bool) : ℕ :=
   ((univ : Finset (V → Bool)).filter fun x => hw x % 2 = 0 ∧ RPHPWins ends x (Dd x) (Y x)).card
 
+omit [DecidableEq E] in
 /-- **`RPHP` local ceiling (`rphp_local_success_le`, WKST Thm. 20 for local solvers):** if `Y` and
 `Dd` read at most `ℓ` coordinates per output, then for some separated `S` with
 `|V| ≤ 2 |S| ((ℓ+1) ⌊2 m' (ℓ+1) / |V|⌋ + 1)`, `m' = |V| + ∑_v |walk v|`, the `RPHP` success is at most

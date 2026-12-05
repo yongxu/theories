@@ -84,6 +84,7 @@ def postWin (S : LeakyStrategy T Λ) (wins : Λ → T → Bool) (l : Λ) : ℝ :
 def winProb (S : LeakyStrategy T Λ) (wins : Λ → T → Bool) : ℝ :=
   ∑ l, S.weight l * postWin S wins l
 
+omit [DecidableEq T] in
 theorem uniformLaw_isFullSupportPrior [Nonempty T] :
     IsFullSupportPrior Finset.univ (uniformLaw T) := by
   have hN : (0 : ℝ) < ((Finset.univ : Finset T).card : ℝ) := by
@@ -153,7 +154,6 @@ theorem posterior_mass_dv_bound [Nonempty T] (q : T → ℝ) (hq : IsSimplexDist
       ring
     rw [h1, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum, hcard]
     field_simp
-    ring
   have hec : 0 ≤ Real.exp c - 1 := by
     have := Real.add_one_le_exp c
     linarith
@@ -337,12 +337,13 @@ theorem ghz_card_eq_listFilter (p : Bool × Bool × Bool → Bool) :
     (Finset.univ.filter fun i : Fin 4 => p (ghzTriple i) = true).card =
       (QuantumShallowAdvantage.listFilter p QuantumShallowAdvantage.ghzPromiseTriples).length := by
   rw [Finset.card_filter, Fin.sum_univ_four]
-  simp only [ghzTriple, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.cons_val_three, Matrix.head_cons, QuantumShallowAdvantage.ghzPromiseTriples]
+  show (if p (false, false, false) = true then 1 else 0) + (if p (false, true, true) = true then 1 else 0) +
+      (if p (true, false, true) = true then 1 else 0) + (if p (true, true, false) = true then 1 else 0) =
+    (QuantumShallowAdvantage.listFilter p
+      [(false, false, false), (false, true, true), (true, false, true), (true, true, false)]).length
   cases ha : p (false, false, false) <;> cases hb : p (false, true, true) <;>
     cases hc : p (true, false, true) <;> cases hd : p (true, true, false) <;>
-    simp [QuantumShallowAdvantage.listFilter_true, QuantumShallowAdvantage.listFilter_false,
-      QuantumShallowAdvantage.listFilter, ha, hb, hc, hd]
+    simp [QuantumShallowAdvantage.listFilter, ha, hb, hc, hd]
 
 /-- A deterministic local Mermin–GHZ response `(f₁, f₂, f₃)`. -/
 abbrev LocalGHZ : Type := (Bool → Bool) × (Bool → Bool) × (Bool → Bool)
@@ -352,6 +353,7 @@ def ghzLocalWins (f : LocalGHZ) (i : Fin 4) : Bool :=
   QuantumShallowAdvantage.ghzWins (ghzTriple i).1 (ghzTriple i).2.1 (ghzTriple i).2.2
     (f.1 (ghzTriple i).1) (f.2.1 (ghzTriple i).2.1) (f.2.2 (ghzTriple i).2.2)
 
+omit [Fintype Λ] in
 /-- Every local response wins at most `3` of the `4` triples (`BGK1`'s wall, as a density). -/
 theorem ghz_local_won_density (resp : Λ → LocalGHZ) (l : Λ) :
     ((wonSet (fun l i => ghzLocalWins (resp l) i) l).card : ℝ) ≤
@@ -468,8 +470,10 @@ def thresholdStrategy : LeakyStrategy (Fin 4) (Fin 4) where
   weight_nonneg := fun _ => by norm_num
   weight_sum := by norm_num [Fin.sum_univ_four]
   post_simplex := fun k => by
-    refine ⟨fun t _ => by split_ifs <;> norm_num, ?_⟩
-    fin_cases k <;> simp [Fin.sum_univ_four] <;> norm_num
+    refine ⟨fun t _ => ?_, ?_⟩
+    · show (0 : ℝ) ≤ if t = k then 0 else 1 / 3
+      split_ifs <;> norm_num
+    · fin_cases k <;> simp [Fin.sum_univ_four] <;> norm_num
   marginal := fun t => by
     fin_cases t <;> simp [Fin.sum_univ_four, uniformLaw] <;> norm_num
 
@@ -478,9 +482,8 @@ leakage exactly `log (4/3)` and wins every promise triple with probability `1`. 
 theorem leaky_ghz_threshold_tight :
     leakage thresholdStrategy = Real.log (4 / 3) ∧
       winProb thresholdStrategy (fun l i => ghzLocalWins (thresholdResp l) i) = 1 := by
-  have hlog : Real.log (1 / 3) - Real.log (1 / 4) = Real.log (4 / 3) := by
-    rw [← Real.log_div (by norm_num) (by norm_num)]
-    norm_num
+  have hlog : Real.log (4 / 3) = Real.log 4 - Real.log 3 :=
+    Real.log_div (by norm_num) (by norm_num)
   have hkl : ∀ k : Fin 4,
       ProbabilityCore.klDiv Finset.univ (thresholdStrategy.post k) (uniformLaw (Fin 4)) =
         Real.log (4 / 3) := by
@@ -495,11 +498,18 @@ theorem leaky_ghz_threshold_tight :
       unfold leakage
       exact Finset.sum_congr rfl fun k _ => by rw [hkl k]
     rw [hsum, ← Finset.sum_mul, thresholdStrategy.weight_sum, one_mul]
-  · -- one closing call: `norm_num [..]` runs the simp set and the numeric normalizer together, so
-    -- it cannot fail with "no goals" the way `simp [..]; norm_num` does when `simp` already closes
-    unfold winProb postWin wonSet
-    norm_num [thresholdStrategy, thresholdResp, ghzLocalWins, ghzTriple, Fin.sum_univ_four,
-      QuantumShallowAdvantage.ghzWins, QuantumShallowAdvantage.ghzTarget]
+  · have hwin : ∀ k : Fin 4,
+        postWin thresholdStrategy (fun l i => ghzLocalWins (thresholdResp l) i) k = 1 := by
+      intro k
+      unfold postWin wonSet thresholdStrategy
+      rw [Fin.sum_univ_four]
+      fin_cases k <;>
+        simp [thresholdResp, ghzLocalWins, ghzTriple, QuantumShallowAdvantage.ghzWins,
+          QuantumShallowAdvantage.ghzTarget] <;>
+        norm_num
+    unfold winProb
+    simp_rw [hwin, mul_one]
+    exact thresholdStrategy.weight_sum
 
 end
 
