@@ -1133,20 +1133,24 @@
         "member": "crates/daoli-elab",
         "name": "daoli-elab",
         "dependencies": [
+          "daoli-core",
           "daoli-goal",
-          "daoli-kernel"
+          "daoli-kernel",
+          "daoli-smt"
         ],
-        "src_files": 10,
-        "src_bytes": 283087,
+        "src_files": 12,
+        "src_bytes": 388902,
         "file_sha256": {
-          "daoli-wasm/crates/daoli-elab/src/ast.rs": "73c4a68a9cddf66463de99c8f09ed4df5c50a0af96e49faebf607efe288dad09",
-          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "89632009f3bfff32d8b7ae7e841ac1974339eca11a7d7dbdf7ad2a9b4ec943b0",
+          "daoli-wasm/crates/daoli-elab/src/ast.rs": "0e990dfb82c14fa88597086a00a71434e614eaa8163ac35a7e014f4fa926ba8c",
+          "daoli-wasm/crates/daoli-elab/src/bundle.rs": "31dbd2a04195c5296f53ec80889d586229faf665f6ec6bc4d31a99954133ace5",
           "daoli-wasm/crates/daoli-elab/src/cgg_hooks.rs": "d394ed463e8089561a3ffa6b6b89905ac82d3b5c566fe137944db55ae780d9de",
-          "daoli-wasm/crates/daoli-elab/src/elab.rs": "f55fce1fca7fa0419a381658baefa2e9b536622a03b34c8b7ac6b8d508d3d53c",
-          "daoli-wasm/crates/daoli-elab/src/error.rs": "119805007e851c80eb6b73ef0ed9c433b7de469b4e3d1182c2c963621b8ca8b8",
-          "daoli-wasm/crates/daoli-elab/src/lib.rs": "47ef589dc79a46f3cf023e2733dd795e3ea9168f6573b1c91ea187fbc5c6a13a",
-          "daoli-wasm/crates/daoli-elab/src/surface.rs": "77e7e7508e2d8190c642018ac7890b21e09717c826d95fe3724cb3c302e15eae",
-          "daoli-wasm/crates/daoli-elab/src/tactic.rs": "b3d3a7325acc16cecd1c00c5295044a7399ef0fd7ba98c0a5162b887a82ee163",
+          "daoli-wasm/crates/daoli-elab/src/elab.rs": "81379aee41d1dcd4e0833187f8e16a218f764f52f5453327304a925d41af007b",
+          "daoli-wasm/crates/daoli-elab/src/error.rs": "0fb82f10ebeba79de03f9be2ed10b668f9f430026fd29ea407c10592cbcb9b65",
+          "daoli-wasm/crates/daoli-elab/src/lib.rs": "f6e5a027c3b3053395d2dafe9b300295e2bfbc437854d13cbf3b891c795dc43b",
+          "daoli-wasm/crates/daoli-elab/src/module_graph.rs": "57b18ff5149b0f1b3ca6f51da53754d94ac76ca900803b2ce64cc0aa43774abd",
+          "daoli-wasm/crates/daoli-elab/src/smt_bridge.rs": "eafa6de1468f49ff58608e3e30b367b126e1504d8900b701b65cb6519a79f1e9",
+          "daoli-wasm/crates/daoli-elab/src/surface.rs": "01de173c492c6c0e294d7e3a0ce3baf27d508c52a015e5271f76b2f8e2239807",
+          "daoli-wasm/crates/daoli-elab/src/tactic.rs": "6af01b210b447f027a83a4d1019f9aa5bca74dd29c3e4db0ef92c09b5c074b2e",
           "daoli-wasm/crates/daoli-elab/src/unify.rs": "7b8dc67ae2aaa396ffebc96539388478c5e073f9fb9223f10ecde80f3266727e",
           "daoli-wasm/crates/daoli-elab/src/wall_suite.rs": "7ca092b859b5bc87a95f434f71d02acb236ca100b64c416fa2054159a9200478"
         },
@@ -1177,7 +1181,10 @@
             "Rfl",
             "Decide",
             "Rewrite",
-            "Unify"
+            "Unify",
+            "Have",
+            "Calc",
+            "Smt"
           ],
           "SExpr": [
             "Sort",
@@ -1202,7 +1209,10 @@
             "Inductive",
             "Def",
             "Offer",
-            "Reading"
+            "Reading",
+            "Import",
+            "Struct",
+            "Instance"
           ],
           "ETerm": [
             "Sort",
@@ -1236,7 +1246,16 @@
             "PartialInLogical",
             "MissingGoalRoot",
             "UnknownCggHook",
-            "LimitExceeded"
+            "LimitExceeded",
+            "ModuleCycle",
+            "UnknownModule",
+            "checksum",
+            "or",
+            "InstanceDepth",
+            "InstanceAmbiguous",
+            "InstanceNotFound",
+            "kernel",
+            "UndecidableDelegate"
           ],
           "TokKind": [
             "Ident",
@@ -1283,7 +1302,15 @@
             "Rfl",
             "Decide",
             "Rewrite",
-            "Unify"
+            "Unify",
+            "Import",
+            "Struct",
+            "Class",
+            "Instance",
+            "Smt",
+            "Simp",
+            "Have",
+            "Calc"
           ],
           "Sym": [
             "LParen",
@@ -1316,22 +1343,31 @@
           ]
         },
         "pub_structs": [
+          "CacheEntry",
           "CggHookOutcome",
           "CggHookSpec",
           "CompiledProof",
           "DeclElabMeta",
           "ElabContext",
           "ElabState",
+          "GraphProof",
+          "ImportSeed",
           "InsideWallSpec",
+          "InstanceInfo",
           "LocalBinder",
           "MetaEntry",
           "MetaSnapshot",
+          "ModuleArtifact",
+          "ModuleElab",
           "OutsideWallSpec",
           "Parser",
+          "PendingInst",
           "SBinder",
           "SCtor",
           "SEff",
           "SModule",
+          "StructInfo",
+          "TcRegistry",
           "Token",
           "WallCaseReport",
           "WallSuiteReport"
@@ -1347,9 +1383,9 @@
           "daoli-kernel"
         ],
         "src_files": 1,
-        "src_bytes": 23372,
+        "src_bytes": 32033,
         "file_sha256": {
-          "daoli-wasm/crates/daoli-elab-wasm/src/lib.rs": "e454ab9883d22f47c6b77a34bcb20520dc72e33761896baec5809f8fa72d168b"
+          "daoli-wasm/crates/daoli-elab-wasm/src/lib.rs": "3010b33f15bf94bffbc0773441a35411e11348dbd29820f276f40a576d5ca1fe"
         },
         "pub_enums": {},
         "pub_structs": [],
@@ -1422,19 +1458,19 @@
           "daoli-smt"
         ],
         "src_files": 11,
-        "src_bytes": 470146,
+        "src_bytes": 497083,
         "file_sha256": {
           "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "e87a8f8e27619ff385d690b5cf90764df6bd1a2bc99b671e2b160a6e045a9525",
           "daoli-wasm/cgg/daoli-cgg/src/field_smt.rs": "c4978bc2e34f073f57219601edbbbba9808149c3cf8e39c502ed9f74f1ed602e",
           "daoli-wasm/cgg/daoli-cgg/src/ir.rs": "155efb6e44c1544db5a8e46d3dd69c4e9c74e16243a2aa34305c5a821b98c06a",
           "daoli-wasm/cgg/daoli-cgg/src/json.rs": "f83444a538e7a7fba55862c164845436ab054c49e215c22f69e2796d2ed0ec20",
-          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "6eee62fe21c6f641f562985b665dd98a5c64a37f3b90b385ae8690ae8439d891",
+          "daoli-wasm/cgg/daoli-cgg/src/lib.rs": "211e14b5cfcd824b22aac75e3ef5cc3fa8470b3520fe6cd8d35a42326d9243fb",
           "daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs": "4ff0858023a6be0008d5920c6622a232e331671ff4dc629eb8b317aa4209b03d",
           "daoli-wasm/cgg/daoli-cgg/src/lower_ucic.rs": "c98843a1d020457293e96d7e74aa483500075e3cb5e9ace962d48b8af1bef343",
           "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs": "1618fdf688c8c1f94aed659d4d3dce9b014e8bb483bd3733c0ba1da52f48f07c",
           "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "d993671a7fb8d6635676ba38bc256548c738413fe671b3414e3b2417fde8bed5",
           "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "55b375d4beac0d585e27248088bea7c4d42950e1b5133a8422fb6c1bab4753a3",
-          "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "71dc710cbe35c3804372ccd42105ec31d57b464a1e531df5e32bee334dddca36"
+          "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "5b5800ba6baa662ec6fdfa0b95af1ca5b0b429a01b6e0bf762be8890b9b5ab3c"
         },
         "pub_enums": {
           "SurfaceLang": [
