@@ -24,6 +24,7 @@ from typing import Any
 
 from .. import prc_ir
 from .algebra import OVERALL_CERTIFICATION, FirewallError, OperatorKind, SemExpr
+from .bridge_cgg import ENVIRONMENT_STATUSES, differential_check_cgg_wasm
 from .bridge_target_b import export_to_target_b_claim
 from .bridge_zh_grammar import compare_zh_grammar_and_semantic_compiler
 from .evaluator import (
@@ -510,7 +511,52 @@ def _format_compile_text(payload: Mapping[str, Any]) -> str:
         lines.append(f"zh_grammar_fw2_agreed: {align.get('fw2_agreed')}")
         if align.get("discrepancies"):
             lines.append(f"zh_grammar_discrepancies: {', '.join(align['discrepancies'])}")
+    if "kernel_verification" in payload:
+        kv = payload["kernel_verification"]
+        lines.append(
+            f"kernel_verification: {kv.get('status')} "
+            f"(ok={kv.get('ok')}, kernel_verified={kv.get('kernel_verified')}, "
+            f"python_agree={kv.get('python_agree')})"
+        )
+        if kv.get("error_codes"):
+            lines.append(f"kernel_error_codes: {', '.join(str(c) for c in kv['error_codes'])}")
+        if kv.get("differential_mismatches"):
+            lines.append(
+                f"kernel_differential_mismatches: {', '.join(kv['differential_mismatches'])}"
+            )
     return "\n".join(lines)
+
+
+def _run_kernel_verification(expr: SemExpr | None) -> tuple[dict[str, Any], int]:
+    """Run ``daoli-cgg`` WASM Op 12 plus the Python differential; return (report, exit_code).
+
+    Exit code: ``0`` when the kernel/FW2/Rule 2 report is ``ok`` and Python and Rust
+    agree; ``4`` when the report is ``ok == False`` or the two referees disagree;
+    ``2`` when the WASM or Node is unavailable (an environment failure, not a verdict).
+    """
+    if expr is None:
+        return (
+            {
+                "ok": False,
+                "status": "NO_EXPR",
+                "kernel_verified": False,
+                "error": {"code": "E-CGG-NO-EXPR", "message": "No compiled expression to verify"},
+                "error_codes": ["E-CGG-NO-EXPR"],
+                "overall_certification": OVERALL_CERTIFICATION,
+            },
+            4,
+        )
+    diff = differential_check_cgg_wasm(expr)
+    report: dict[str, Any] = dict(diff["wasm_result"])
+    report["python_agree"] = diff["agree"]
+    report["differential_mismatches"] = diff["mismatches"]
+    report["python_verdict"] = diff["python_verdict"]
+    status = str(report.get("status", ""))
+    if status in ENVIRONMENT_STATUSES:
+        return report, 2
+    if report.get("ok") is False or not diff["agree"]:
+        return report, 4
+    return report, 0
 
 
 def _format_judge_text(payload: Mapping[str, Any]) -> str:
@@ -632,6 +678,15 @@ def handle_zh_compile(args: argparse.Namespace) -> int:
             context_school=eff_school,
             registry=reg,
         )
+
+    if getattr(args, "verify_kernel", False):
+        kv_report, kv_exit = _run_kernel_verification(res.expr)
+        payload["kernel_verification"] = kv_report
+        if exit_code == 0 and kv_exit != 0:
+            exit_code = kv_exit
+            payload["exit_code"] = exit_code
+            if kv_exit == 4:
+                payload["verdict"] = "KERNEL_VERIFICATION_FAILED"
 
     safe_payload = _json_safe(payload)
     if args.as_json:
@@ -830,6 +885,15 @@ def add_zh_compiler_commands(sub: argparse._SubParsersAction) -> None:
         "--compare-zh-grammar",
         action="store_true",
         help="Compare semantic_compiler output with daoli.zh_grammar temporal & Rule 2 checks.",
+    )
+    p_comp.add_argument(
+        "--verify-kernel",
+        action="store_true",
+        dest="verify_kernel",
+        help=(
+            "Send the SemExpr's cgg-wall3-v1 wire through daoli-cgg WASM Op 12 "
+            "(Rust FW2 re-check, Rule 2, daoli-kernel DCERT) and diff it against Python."
+        ),
     )
     p_comp.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 

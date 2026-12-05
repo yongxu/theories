@@ -1351,22 +1351,31 @@ def _eval_node(
             )
         else:
             target = binding.resolve_entity(binding.active_prop or binding.active_target)
+        # Inner negated view (the view slot itself is NOT(P), possibly nested):
+        # unwrap every NOT layer, toggling polarity, down to the viewed predicate.
         actual_view_node = view_node
         negate_view = False
-        if isinstance(view_node, SemExpr) and view_node.kind is OperatorKind.NOT:
-            negate_view = True
+        while isinstance(actual_view_node, SemExpr) and actual_view_node.kind is OperatorKind.NOT:
+            negate_view = not negate_view
             actual_view_node = (
-                role_dict(view_node).get("inner")
-                or (view_node.args[0] if view_node.args else None)
+                role_dict(actual_view_node).get("inner")
+                or (actual_view_node.args[0] if actual_view_node.args else None)
             )
         attr_key = binding.resolve_attr(actual_view_node.label) if isinstance(actual_view_node, SemExpr) else situation.ground_attr
 
         if meta.get("separates_view_from_ground"):
             view_label = actual_view_node.label if isinstance(actual_view_node, SemExpr) else ""
             view_spec = binding.get_pred(view_label) if view_label else None
-            expected_view = view_spec.target_or_value if view_spec is not None else True
-            if negate_view and isinstance(expected_view, bool):
-                expected_view = not expected_view
+            inner_expected = view_spec.target_or_value if view_spec is not None else True
+            expected_view = inner_expected
+            # Boolean views invert exactly; non-boolean views keep the positive
+            # value and flip the comparison instead.
+            flip_compare = False
+            if negate_view:
+                if isinstance(inner_expected, bool):
+                    expected_view = not bool(inner_expected)
+                else:
+                    flip_compare = True
             checked_putative = 0
             for st in states:
                 for (vw, tgt, k), vw_val in st.views:
@@ -1375,7 +1384,7 @@ def _eval_node(
                     if target_node is not None and tgt != target and k != attr_key:
                         continue
                     checked_putative += 1
-                    if vw_val != expected_view:
+                    if (vw_val != expected_view) != flip_compare:
                         return SituationalJudgment(
                             verdict=VerdictKind.REFUTED,
                             reasons=("putative_view_mismatch_within_window",),
@@ -1387,6 +1396,7 @@ def _eval_node(
                                 "attr": k,
                                 "actual": vw_val,
                                 "expected": expected_view,
+                                "view_negated": negate_view,
                             },
                             expr_kind=op_name,
                         )
@@ -1394,7 +1404,13 @@ def _eval_node(
                 return SituationalJudgment(
                     verdict=VerdictKind.HOLD_WITHIN_WINDOW,
                     reasons=("putative_view_confirmed_within_window",),
-                    witness={"viewer": viewer, "target": target, "attr": attr_key, "expected": expected_view},
+                    witness={
+                        "viewer": viewer,
+                        "target": target,
+                        "attr": attr_key,
+                        "expected": expected_view,
+                        "view_negated": negate_view,
+                    },
                     expr_kind=op_name,
                 )
 
